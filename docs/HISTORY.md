@@ -10,7 +10,7 @@ The campaign layouts follow the numbered atlas. The two large cities each occupy
 
 The 80 atlas destinations bind to 78 named Tarot sources and 30 regional palettes. The independent game registers 48 materials for walls and flats. MAP01, MAP02, MAP03 and CABAIRES retain their identities. The three opening maps count toward the 78 pre-lunar destinations. The lunar crater and palace occupy slots 79 and 80.
 
-GZDoom 4.14.2 verified the 80 destination IDs and 96 wall/flat lookups on MAP01 with sound disabled. The seven supplied skin entries matched their published bytes in the independent game. A muted CABAIRES session rendered the first and fourth poses of packaged animation bindings for Domingo, the bull, Pombero, Cuero Uñudo and Nahuelito. Native frames and images are in assets/validation_v5_18_21. The layout patch tracks traversal.
+GZDoom 4.14.2 verified the 80 destination IDs and 96 wall/flat lookups on MAP01 with sound disabled. The seven supplied skin entries matched their published bytes in the independent game. A muted CABAIRES session rendered the first and fourth poses of packaged animation bindings for Domingo, the bull, Pombero, Cuero Uñudo and Nahuelito. Native frames and images are in assets/validation_v5_18_21. The interactive test selected all five models and switched between held and cycling poses. The layout patch tracks traversal.
 
 ## 5.18.20 - Matching helmet pickups (#933)
 
