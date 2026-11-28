@@ -24,7 +24,7 @@ class Navigation:
         self.scale=3
         self.w,self.h=plan["width"],plan["height"]
         areas,trees=geometry(plan)
-        solids=[p for role,p in areas if role in ("rock","wall","chamber") or role.startswith("gate")]
+        solids=[p for role,p in areas if role in ("rock","wall","window","doorway","chamber") or role.startswith("gate")]
         solids.extend(Point(x,y).buffer(3.2 if typ in (18004,18007,30987) else .65) for typ,x,y,ang,args,tid in things if (31970<=typ<31976) or typ in (18004,18007,30987))
         solids.extend(Point(x,y).buffer(1.2) for x,y in trees)
         blocked=union_all(solids).buffer(1.15,quad_segs=3)

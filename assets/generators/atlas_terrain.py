@@ -82,16 +82,6 @@ def geometry(plan,joinery=None):
     buildings=combined.get("building",Polygon())
     routes=union_all([combined.get(k,Polygon()) for k in ("main","return","street")],grid_size=GRID)
     buildings=snapped(buildings.difference(routes))
-    parts=defaultdict(list)
-    for block in polygon_parts(buildings):
-        pieces,hinge,windows=partition(block,routes)
-        for kind,part in pieces.items():parts[kind].append(part)
-        if joinery is not None and hinge:
-            joinery["doors"].append(hinge)
-            joinery["windows"].extend(windows)
-    for kind,parts_for_kind in parts.items():
-        combined[kind]=snapped(union_all(parts_for_kind,grid_size=GRID))
-    combined.pop("building",None)
     # A moving crossing lies across a secondary trail, leaving the main road
     # usable. Keep the sector tag local to the corresponding district puzzle.
     from shapely.ops import nearest_points
@@ -139,6 +129,28 @@ def geometry(plan,joinery=None):
     if dive:
         # Flood the marked landing. Adjacent passageways and the bell remain breathable.
         combined["dive"]=snapped(Point(dict(plan["markers"])[dive]).buffer(8.5,quad_segs=3))
+    from shapely.prepared import prep
+    raised=combined.get("rock",Polygon()).difference(routes)
+    barriers=union_all([combined[k] for k in ["chamber",*gates] if k in combined])
+    excluded=union_all([buildings,raised,barriers])
+    outdoors=prep(bounds.difference(excluded))
+    hard_out=prep(bounds.difference(union_all([buildings,barriers])))
+    aprons=[]
+    parts=defaultdict(list)
+    mouths=[]
+    for block in polygon_parts(buildings):
+        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons)
+        for kind,part in pieces.items():parts[kind].append(part)
+        for hx,hy,dx,dy in hinges:
+            x=hx+dx;y=hy+dy
+            mouths.append(Polygon([(x+dx*t-dy*s,y+dy*t+dx*s) for t,s in ((-1.05,-2),(1.05,-2),(1.05,.60),(-1.05,.60))]))
+        if joinery is not None and hinges:
+            joinery["doors"].extend(hinges)
+            joinery["windows"].extend(windows)
+    if aprons:combined["street"]=snapped(union_all([combined.get("street",Polygon()),*aprons]))
+    for kind,parts_for_kind in parts.items():
+        combined[kind]=snapped(union_all(parts_for_kind,grid_size=GRID))
+    combined.pop("building",None)
     order=["chamber",*gates,"dive","main","return","street","wall","room","doorway","window","water","rock","field"]
     # Disjoint regions first. Noding their boundaries together ensures that
     # rooms, doors and long curved streets share identical edge endpoints.
@@ -155,6 +167,8 @@ def geometry(plan,joinery=None):
     index=STRtree(polys)
     borders=union_all([p.boundary for p in polys],grid_size=GRID)
     sectors=[]
+    mouth_zone=prep(union_all(mouths).buffer(.035)) if mouths else None
+    doorway_edges=prep(combined.get("doorway",Polygon()).buffer(.04))
     for face in get_parts(polygonize(list(get_parts(borders)))):
         if face.area<=0:continue
         sample=face.representative_point()
@@ -162,7 +176,12 @@ def geometry(plan,joinery=None):
         # Snapping adjoining overlaps can leave slivers thinner than one map
         # unit but hundreds of metres long. They still need a two-sided sector.
         owner=int(hits[0]) if len(hits) else int(index.nearest(sample))
-        sectors.append((roles[owner],orient(face,sign=-1)))
+        role=roles[owner]
+        # Grid noding can leave a sub-unit wall along an otherwise clear
+        # threshold. Such a sliver would still block native player collision.
+        if role=="wall" and mouth_zone is not None and mouth_zone.intersects(face) and face.buffer(-.04).is_empty and doorway_edges.intersects(face):
+            role="ground"
+        sectors.append((role,orient(face,sign=-1)))
     sectors.sort(key=lambda pair:(pair[1].bounds,pair[0],pair[1].area))
     walk=combined.get("main",Polygon()).union(combined.get("return",Polygon()))
     clearance=walk.buffer(1)
@@ -198,6 +217,9 @@ def compile_map(name, plan, materials, things, foliage):
         key=(round(p[0]*UNITS),round(p[1]*UNITS))
         if key not in vertices:vertices[key]=len(vertices)
         return vertices[key]
+    hinges=[Point(x+dx-dy*.21,y+dy+dx*.21) for x,y,dx,dy in joinery["doors"]]
+    door_index=STRtree(hinges)
+    door_sectors={}
     for role,polygon in areas:
         gate=role.startswith("gate")
         floor,flat=(96,wall) if gate else (512,stone) if role=="chamber" else surface[role]
@@ -206,6 +228,9 @@ def compile_map(name, plan, materials, things, foliage):
         sector=len(sectors)
         wet=submerged and role in ("dive","water")
         tag=f"id={role[4:]}; " if gate else f"id={TAGS[role]}; " if role in TAGS else "id=237; " if wet else ""
+        if role=="doorway" and hinges:
+            door_sectors[sector]=int(door_index.nearest(polygon.representative_point()))
+            tag=f"id={13000+door_sectors[sector]}; "
         sectors.append(f'sector {{ {tag}heightfloor={floor}; heightceiling={ceiling}; texturefloor="{flat}"; textureceiling="{upper}"; lightlevel={160 if role=="room" or indoor else 208}; }}')
         for ring in [polygon.exterior,*polygon.interiors]:
             ids=[vertex(p) for p in ring.coords]
@@ -230,6 +255,9 @@ def compile_map(name, plan, materials, things, foliage):
             side.append(f'sidedef {{ sector={sector}; texturetop="{wall}"; texturebottom="{wall}"; }}')
             side.append(f'sidedef {{ sector={other}; texturetop="{wall}"; texturebottom="{wall}"; }}')
             prop=f"sideback={front+1}; twosided=true;"
+            if (sector in door_sectors) != (other in door_sectors):
+                identity=door_sectors[sector] if sector in door_sectors else door_sectors[other]
+                prop+=f" special=249; arg0={12000+identity}; arg1=32; arg2=32; playeruse=true; playeruseback=true; repeatspecial=true;"
         lines.append(f"linedef {{ v1={a}; v2={b}; sidefront={front}; {prop} }}")
     if submerged and any("id=237;" in sector for sector in sectors):
         # Native nonsolid water uses the campaign trial's 160/2 floor special.
