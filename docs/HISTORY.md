@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.23** - 2026-11-28.
+Documentation version: **5.18.24** - 2026-11-28.
+
+## 5.18.24 - Finite roofs and street joinery (#941)
+
+Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows admit a sight line above the sill. Native swinging wooden doors open onto roofed interiors. LoadSave and the atlas terminal retain the original geometry of visited 5.18.22 locations.
 
 ## 5.18.23 - Barracas siege presentation survey (#940)
 

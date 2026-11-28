@@ -6,11 +6,13 @@
       1920,
       1536
     ],
-    "sha256": "9ae04ed4d7c9ebc5c4222d88656351dc9ced9940a9fb9fbca57a2517325b14d7",
-    "sectors": 498,
-    "lines": 3451,
-    "vertices": 3332,
-    "things": 115
+    "sha256": "417aa59a043bad7ce1d9822fd6a0bc9ebe91b91a19d7856180d53ae7fe0f2851",
+    "sectors": 1079,
+    "lines": 5379,
+    "vertices": 4684,
+    "things": 155,
+    "doors": 20,
+    "windows": 139
   },
   "CABAPLAN": {
     "sheet": 4,
@@ -19,11 +21,13 @@
       1792,
       1792
     ],
-    "sha256": "a4de14d33410a3595d07f554bce70d791450a83b2d44a487dd9f941536f5cdb5",
-    "sectors": 1231,
-    "lines": 10592,
-    "vertices": 9881,
-    "things": 209
+    "sha256": "a00b95afe3fe8432c353bc959b1ba12bf46e02c77ab8346b3a2d54e9ad4ea776",
+    "sectors": 13224,
+    "lines": 50489,
+    "vertices": 37783,
+    "things": 1037,
+    "doors": 414,
+    "windows": 2885
   },
   "CAAT05": {
     "sheet": 5,
@@ -32,11 +36,13 @@
       1504,
       1023
     ],
-    "sha256": "a33e88ca5336076a5430ce732a9ff61b2dbb6d92a14fc9fc5d51acab89043424",
-    "sectors": 159,
-    "lines": 1704,
-    "vertices": 1615,
-    "things": 73
+    "sha256": "6de7cbf06cb92ffaf217b53c7e8f1ce35d5864c95be101ee705cfff3c03dc584",
+    "sectors": 1056,
+    "lines": 4581,
+    "vertices": 3599,
+    "things": 113,
+    "doors": 20,
+    "windows": 220
   },
   "CAAT06": {
     "sheet": 6,
@@ -45,11 +51,13 @@
       1376,
       936
     ],
-    "sha256": "5a0de8a9955e1528bc504cd4858e17eaa8497d8e42987d6f0a12c8e3054f8280",
-    "sectors": 133,
-    "lines": 1489,
-    "vertices": 1427,
-    "things": 85
+    "sha256": "ebc33ad660de8a964c06d07fb06d4159cf89e90e7c3493eb1e1c2809ec2173fd",
+    "sectors": 421,
+    "lines": 2474,
+    "vertices": 2129,
+    "things": 113,
+    "doors": 14,
+    "windows": 67
   },
   "CAAT07": {
     "sheet": 7,
@@ -58,11 +66,13 @@
       1792,
       1219
     ],
-    "sha256": "7e4eabe8560fddb20d40f1dc38834ee8bee1e68cdb0245e2c1a981a2b9eb6b75",
-    "sectors": 110,
-    "lines": 1165,
-    "vertices": 1123,
-    "things": 64
+    "sha256": "3da71689b8b5bb0ba334db7c68619f6014255a435f88f35f17aa1a3f133dd8cd",
+    "sectors": 386,
+    "lines": 2080,
+    "vertices": 1767,
+    "things": 86,
+    "doors": 11,
+    "windows": 65
   },
   "CAAT08": {
     "sheet": 8,
@@ -71,11 +81,13 @@
       1856,
       1262
     ],
-    "sha256": "d043f6a7cc0ef099327f56a8a3981d72cf91930284e55b8f1eb86e33be721b10",
-    "sectors": 128,
-    "lines": 1558,
-    "vertices": 1489,
-    "things": 73
+    "sha256": "48b2d87687e655f6c379d073c2fd6e41981a40dd03b64e3118ccbb9be3144929",
+    "sectors": 362,
+    "lines": 2331,
+    "vertices": 2033,
+    "things": 93,
+    "doors": 10,
+    "windows": 54
   },
   "CAAT09": {
     "sheet": 9,
@@ -84,11 +96,13 @@
       1728,
       1175
     ],
-    "sha256": "85e392f160c622f0a8bf0fb1ef73f1bd4966de32dc2974dbd37a08f38f5e15fb",
-    "sectors": 115,
-    "lines": 1431,
-    "vertices": 1383,
-    "things": 86
+    "sha256": "7bd0a1e9eb6aa556130be32b3befa531b1aa9148c8b79058b42ae8b7d5b4395e",
+    "sectors": 372,
+    "lines": 2292,
+    "vertices": 1992,
+    "things": 104,
+    "doors": 9,
+    "windows": 61
   },
   "CAAT10": {
     "sheet": 10,
@@ -97,11 +111,13 @@
       1792,
       1219
     ],
-    "sha256": "70f3dfb20b077f1b4b2f48c23fb2fa07d8351c2abe18778a0b076d9681311997",
-    "sectors": 153,
-    "lines": 1617,
-    "vertices": 1543,
-    "things": 81
+    "sha256": "f3ebfb5177f798a7bad43f6ea8a37adb2af3e52cb38efdc78e8d49a1474b7f6d",
+    "sectors": 667,
+    "lines": 3394,
+    "vertices": 2811,
+    "things": 127,
+    "doors": 23,
+    "windows": 123
   },
   "CAAT11": {
     "sheet": 11,
@@ -110,11 +126,13 @@
       1856,
       1262
     ],
-    "sha256": "20eb4578850daa68282d912e611a32f162c02c742691b4c8117df605f641323b",
-    "sectors": 125,
-    "lines": 1516,
-    "vertices": 1467,
-    "things": 86
+    "sha256": "9fc75eaf02599bcd657b6150c6ae481ab4ff557eac7c92d21140638e3238cda6",
+    "sectors": 535,
+    "lines": 2860,
+    "vertices": 2406,
+    "things": 118,
+    "doors": 16,
+    "windows": 97
   },
   "CAAT12": {
     "sheet": 12,
@@ -123,11 +141,13 @@
       1728,
       1175
     ],
-    "sha256": "a5ed4a79ebacdebc668ce2ab7e5dc599212ebf1c45779c3fa5a26753e7890725",
-    "sectors": 134,
-    "lines": 1553,
-    "vertices": 1486,
-    "things": 78
+    "sha256": "11f7a76909f09e85fce49ace0cbc903eac831f90a328b10d7e58edb9d25ef655",
+    "sectors": 497,
+    "lines": 2790,
+    "vertices": 2365,
+    "things": 106,
+    "doors": 14,
+    "windows": 86
   },
   "CAAT13": {
     "sheet": 13,
@@ -136,11 +156,13 @@
       1536,
       1044
     ],
-    "sha256": "65a079c0f5e6481d4d1fead2acc7edd2c1bed5e5aaac48d71268edd86602005b",
-    "sectors": 77,
-    "lines": 1176,
-    "vertices": 1119,
-    "things": 250
+    "sha256": "83e55ab9e6013958bb0e51ddc070661c68ea789c65470c18339c21d19c6d739b",
+    "sectors": 862,
+    "lines": 3732,
+    "vertices": 2895,
+    "things": 296,
+    "doors": 23,
+    "windows": 189
   },
   "CAAT14": {
     "sheet": 14,
@@ -149,11 +171,13 @@
       1728,
       1175
     ],
-    "sha256": "a5f1d4398de0950b7351b3c8b030acf7635a4651fc919ddf13b796319ff8bccc",
-    "sectors": 127,
-    "lines": 1384,
-    "vertices": 1327,
-    "things": 102
+    "sha256": "092cc7a4ba0b104c7c0dfb025cc49aadd60210070980b9d0bc3f2ef58ff07cc4",
+    "sectors": 422,
+    "lines": 2408,
+    "vertices": 2061,
+    "things": 128,
+    "doors": 13,
+    "windows": 70
   },
   "CAAT15": {
     "sheet": 15,
@@ -162,11 +186,13 @@
       1792,
       1792
     ],
-    "sha256": "23b322cf1c464c72a221970aa739ab4d79b692d92529aa5d4447c69b062a2334",
-    "sectors": 864,
-    "lines": 7538,
-    "vertices": 7026,
-    "things": 196
+    "sha256": "e52c05edda43a5971e082891b7abbea116cee9f9e1e80b3a7c0aa5df6a5752f0",
+    "sectors": 7878,
+    "lines": 31029,
+    "vertices": 23504,
+    "things": 692,
+    "doors": 248,
+    "windows": 1689
   },
   "CAAT16": {
     "sheet": 16,
@@ -175,11 +201,13 @@
       1664,
       1132
     ],
-    "sha256": "e1978a9a370e8c8c9bbd21800759f2b8ce374b666aceb758ee3c5f1b99e1facf",
-    "sectors": 57,
-    "lines": 1104,
-    "vertices": 1060,
-    "things": 89
+    "sha256": "999ab40a8da435967d9c1d3f7fafa129fbb9d7404b00dc5080abcb6440ec5148",
+    "sectors": 325,
+    "lines": 1982,
+    "vertices": 1675,
+    "things": 113,
+    "doors": 12,
+    "windows": 63
   },
   "CAAT17": {
     "sheet": 17,
@@ -188,11 +216,13 @@
       1728,
       1175
     ],
-    "sha256": "05cfdc9f1b4f7dc72048db3d9d10b3e6e5879ea9bd164716a4503e3aafd297ec",
-    "sectors": 133,
-    "lines": 1403,
-    "vertices": 1339,
-    "things": 105
+    "sha256": "10f31e4edc08b046495b761a47f215ca18675b77acd3d28191a7ad7ddf3458f8",
+    "sectors": 407,
+    "lines": 2338,
+    "vertices": 2005,
+    "things": 129,
+    "doors": 12,
+    "windows": 63
   },
   "CAAT18": {
     "sheet": 18,
@@ -201,11 +231,13 @@
       1600,
       1088
     ],
-    "sha256": "d73241855ca086e6ce9219d2b7d454ba633ed6b53f5b963a7fa125a18aef9742",
-    "sectors": 137,
-    "lines": 1471,
-    "vertices": 1399,
-    "things": 112
+    "sha256": "16ca203e2da4f9fac5f6acb6ce2ca1bf2abb0a1f409d4a4fa61682e6a8985002",
+    "sectors": 483,
+    "lines": 2571,
+    "vertices": 2158,
+    "things": 132,
+    "doors": 10,
+    "windows": 83
   },
   "CAAT19": {
     "sheet": 19,
@@ -214,11 +246,13 @@
       1856,
       1262
     ],
-    "sha256": "f98ccfed6d91bede202b595b8dbf7d52dfbd4fbb69043124045cc4121787ea44",
-    "sectors": 72,
-    "lines": 1958,
-    "vertices": 1893,
-    "things": 118
+    "sha256": "d9abfbe9a409dd112d484b967c3eab8c9ec785aa382c1f7226938382ec36ae8a",
+    "sectors": 385,
+    "lines": 2986,
+    "vertices": 2613,
+    "things": 140,
+    "doors": 11,
+    "windows": 74
   },
   "CAAT20": {
     "sheet": 20,
@@ -227,11 +261,13 @@
       1920,
       1306
     ],
-    "sha256": "23f4e1ef79a1a127aa70a342f8e772d61df14c4fac78c492c88b11f7cffc31ef",
-    "sectors": 84,
-    "lines": 1647,
-    "vertices": 1572,
-    "things": 113
+    "sha256": "74bcbacac907294fda1ffe31b971fb24b3a4b26a0b697b12322fe8fd243a5f3a",
+    "sectors": 543,
+    "lines": 3241,
+    "vertices": 2712,
+    "things": 147,
+    "doors": 17,
+    "windows": 109
   },
   "CAAT21": {
     "sheet": 21,
@@ -240,11 +276,13 @@
       1152,
       783
     ],
-    "sha256": "151031eaf0d63b9c1bf436a42e43c92a2c3fc0fc78e6485310dd0f5d92fa8a7f",
-    "sectors": 57,
-    "lines": 1033,
-    "vertices": 992,
-    "things": 41
+    "sha256": "9e5f69f142cd5530c16c3e5257ca49ee1527a63a783ed691a41a0d9d383912b8",
+    "sectors": 266,
+    "lines": 1733,
+    "vertices": 1487,
+    "things": 65,
+    "doors": 12,
+    "windows": 48
   },
   "CAAT22": {
     "sheet": 22,
@@ -253,11 +291,13 @@
       1728,
       1175
     ],
-    "sha256": "35e09c5a6177aae01b5739389c46453679cbc0703085f7d3cf9b414f5d041286",
-    "sectors": 95,
-    "lines": 1695,
-    "vertices": 1618,
-    "things": 108
+    "sha256": "5ef5e65d646af260689d31aa48ddc1a07119e9d00915fe84a7008e0336dcb9d6",
+    "sectors": 604,
+    "lines": 3379,
+    "vertices": 2798,
+    "things": 154,
+    "doors": 23,
+    "windows": 120
   },
   "CAAT23": {
     "sheet": 23,
@@ -266,11 +306,13 @@
       1920,
       1306
     ],
-    "sha256": "b12babc1357cdae083990a1c0265de948e46f19ce493c8efcae48e9ed6ba9626",
-    "sectors": 80,
-    "lines": 1713,
-    "vertices": 1645,
-    "things": 109
+    "sha256": "8c8476f108edcd8e6be068719ba89177d75b95b5d433656c4447c0c4ef3bd51b",
+    "sectors": 447,
+    "lines": 2950,
+    "vertices": 2520,
+    "things": 135,
+    "doors": 13,
+    "windows": 86
   },
   "CAAT24": {
     "sheet": 24,
@@ -279,11 +321,13 @@
       1792,
       1219
     ],
-    "sha256": "f3c62df48718c170300140f8e89d25efc94df3de3aef4d91b57e5e13b8e5a35a",
-    "sectors": 77,
-    "lines": 1572,
-    "vertices": 1506,
-    "things": 99
+    "sha256": "6c0a75a60f24164f3d52edc8b01d8cdc3aad7f7dd1c3c139eba6d7396e8119ac",
+    "sectors": 434,
+    "lines": 2771,
+    "vertices": 2353,
+    "things": 125,
+    "doors": 13,
+    "windows": 83
   },
   "CAAT25": {
     "sheet": 25,
@@ -292,11 +336,13 @@
       1856,
       1262
     ],
-    "sha256": "806a62ccb955b4f18ce097bc8690389091c8447b8730a9cb0964c88245d815f9",
-    "sectors": 107,
-    "lines": 1687,
-    "vertices": 1598,
-    "things": 119
+    "sha256": "14e77bb2ab246e50c0b30f4908029daf4b348fc89bc796aeb8c1895a50199660",
+    "sectors": 978,
+    "lines": 4531,
+    "vertices": 3576,
+    "things": 165,
+    "doors": 23,
+    "windows": 211
   },
   "CAAT26": {
     "sheet": 26,
@@ -305,11 +351,13 @@
       1920,
       1306
     ],
-    "sha256": "91bce3be29b4d2ce60b4fb3469c47603f6346324d20ddd4ef1d581d1c32e8cce",
-    "sectors": 80,
-    "lines": 1696,
-    "vertices": 1626,
-    "things": 115
+    "sha256": "387ab998bcc77f779b87879731e75e3d5d3c9d575fb22864804538a48909e016",
+    "sectors": 493,
+    "lines": 3051,
+    "vertices": 2573,
+    "things": 147,
+    "doors": 16,
+    "windows": 98
   },
   "CAAT27": {
     "sheet": 27,
@@ -318,11 +366,13 @@
       1664,
       1132
     ],
-    "sha256": "633cd7d0f2a73c4ea0810b070417d3bfab1a9367023a259c63e7f45ff8c3d517",
-    "sectors": 246,
-    "lines": 2362,
-    "vertices": 2231,
-    "things": 113
+    "sha256": "1a47ec31464a0570b4e71bb41f935a374817c7af209400a1a49bd7a9b8b9fcd1",
+    "sectors": 1208,
+    "lines": 5564,
+    "vertices": 4476,
+    "things": 191,
+    "doors": 39,
+    "windows": 230
   },
   "CAAT28": {
     "sheet": 28,
@@ -331,11 +381,13 @@
       1728,
       1175
     ],
-    "sha256": "da91002cad2bc41b1a561e385bb1464da837ca9093695d824e03f1ee28461eb4",
-    "sectors": 127,
-    "lines": 1530,
-    "vertices": 1470,
-    "things": 86
+    "sha256": "089cb05736b4568133536eb78963f99b22870674992dfe12655a7a1d2e7d5a16",
+    "sectors": 540,
+    "lines": 2953,
+    "vertices": 2485,
+    "things": 118,
+    "doors": 16,
+    "windows": 96
   },
   "CAAT29": {
     "sheet": 29,
@@ -344,11 +396,13 @@
       1792,
       1219
     ],
-    "sha256": "326c973ee65e6fb9242759cca99d9a694cb7368f970c679f93d0b6e3131b04f2",
-    "sectors": 51,
-    "lines": 1088,
-    "vertices": 1050,
-    "things": 90
+    "sha256": "a763331848442fc5c65a73ab0470b8c1d4b87d765636ba0b0784c7a51c0d9962",
+    "sectors": 236,
+    "lines": 1701,
+    "vertices": 1483,
+    "things": 106,
+    "doors": 8,
+    "windows": 43
   },
   "CAAT30": {
     "sheet": 30,
@@ -357,11 +411,13 @@
       1664,
       1132
     ],
-    "sha256": "1dd422018902f2de878d3950ec19df50472c8331f5d5587123e9f77618b78474",
-    "sectors": 58,
-    "lines": 1272,
-    "vertices": 1229,
-    "things": 96
+    "sha256": "fdee2835c092007f7ae247b261a2b4804bab7dacfd86eee185b65d83885edef4",
+    "sectors": 309,
+    "lines": 2110,
+    "vertices": 1821,
+    "things": 116,
+    "doors": 10,
+    "windows": 59
   },
   "CAAT31": {
     "sheet": 31,
@@ -370,11 +426,13 @@
       1728,
       1175
     ],
-    "sha256": "b002a08d1a75e4a3db1a0577a426794035a37aea87977d4e039a83d42b4753a7",
-    "sectors": 118,
-    "lines": 1152,
-    "vertices": 1107,
-    "things": 106
+    "sha256": "feb1c2f5f4d18ac377cb4a4f4467caa371270dcca29db7a98eb6ee3302bb969a",
+    "sectors": 503,
+    "lines": 2436,
+    "vertices": 2011,
+    "things": 138,
+    "doors": 16,
+    "windows": 91
   },
   "CAAT32": {
     "sheet": 32,
@@ -383,11 +441,13 @@
       1792,
       1219
     ],
-    "sha256": "f889200cfcc0cc1938b89de1e7bdb5572a241cbe58ba429f04af11edeaed2a2a",
-    "sectors": 57,
-    "lines": 1259,
-    "vertices": 1214,
-    "things": 89
+    "sha256": "3192501b4cf9b1d4e1b7c6c3643baa91eec520d13bf7c88f277a5fde410a7643",
+    "sectors": 379,
+    "lines": 2330,
+    "vertices": 1968,
+    "things": 115,
+    "doors": 13,
+    "windows": 76
   },
   "CAAT33": {
     "sheet": 33,
@@ -396,11 +456,13 @@
       1728,
       1175
     ],
-    "sha256": "369af33a35282ebc632654a59ea78b5d3b7f2482601afed462d3e78981812e0e",
-    "sectors": 179,
-    "lines": 2004,
-    "vertices": 1885,
-    "things": 40
+    "sha256": "080609addd40335ce0b844ccf87b011b68403c25171e155272d4677ae3c98004",
+    "sectors": 1233,
+    "lines": 5507,
+    "vertices": 4339,
+    "things": 132,
+    "doors": 46,
+    "windows": 249
   },
   "CAAT34": {
     "sheet": 34,
@@ -409,11 +471,13 @@
       1792,
       1219
     ],
-    "sha256": "24df08713a351286c2a04dd1350938e3c9c7bf13823cb25f78a1b53961e4462a",
-    "sectors": 54,
-    "lines": 1047,
-    "vertices": 1009,
-    "things": 40
+    "sha256": "d59cf70fe7c0855d3bc215b673e931645c2630cc58cc3d2b09425a4ac8c9417c",
+    "sectors": 438,
+    "lines": 2306,
+    "vertices": 1889,
+    "things": 70,
+    "doors": 15,
+    "windows": 91
   },
   "CAAT35": {
     "sheet": 35,
@@ -422,11 +486,13 @@
       1920,
       1306
     ],
-    "sha256": "508b5fd543fabf2d67839d9f3d0b9503f9d813b25bf2422eb03faa83778829d2",
-    "sectors": 94,
-    "lines": 1309,
-    "vertices": 1251,
-    "things": 40
+    "sha256": "88cebd1c8907247d490e3f975897ffcb278b774cb84e958c61b6175f9d55274c",
+    "sectors": 646,
+    "lines": 3152,
+    "vertices": 2547,
+    "things": 88,
+    "doors": 24,
+    "windows": 130
   },
   "CAAT36": {
     "sheet": 36,
@@ -435,11 +501,13 @@
       1792,
       1219
     ],
-    "sha256": "615644de15dd62c203a59cb230f17daad5d0beb2ce647797e35a8fee83c98a73",
-    "sectors": 55,
-    "lines": 1038,
-    "vertices": 1005,
-    "things": 41
+    "sha256": "91cbcb88822c6daa5cd5e91f6b63d961dbe4bb040246c1b4a6358494101b7e9a",
+    "sectors": 481,
+    "lines": 2445,
+    "vertices": 1991,
+    "things": 67,
+    "doors": 13,
+    "windows": 102
   },
   "CAAT37": {
     "sheet": 37,
@@ -448,11 +516,13 @@
       1152,
       783
     ],
-    "sha256": "befb670500a44c07986fbe610bf05d7b7f576bb9bc9b359353b5b978f8641aa0",
-    "sectors": 78,
-    "lines": 1516,
-    "vertices": 1449,
-    "things": 40
+    "sha256": "1adf115ba5a93e62db55c2854d6f32fd8badc80c3ca00d671d43b93596603354",
+    "sectors": 207,
+    "lines": 1950,
+    "vertices": 1759,
+    "things": 56,
+    "doors": 8,
+    "windows": 29
   },
   "CAAT38": {
     "sheet": 38,
@@ -461,11 +531,13 @@
       1216,
       827
     ],
-    "sha256": "c5e086184ebdc50189220a746e7fd32f58c4e8843cede55f083535530b1106e2",
-    "sectors": 76,
-    "lines": 1395,
-    "vertices": 1334,
-    "things": 41
+    "sha256": "6ec8f196008443788002168a3a76fee03c5dc0604a4093a8340769fda223ecb2",
+    "sectors": 193,
+    "lines": 1789,
+    "vertices": 1616,
+    "things": 53,
+    "doors": 6,
+    "windows": 26
   },
   "CAAT39": {
     "sheet": 39,
@@ -474,11 +546,13 @@
       1536,
       1044
     ],
-    "sha256": "999cc060d1dc0fa51d46ba13921edd5490e090dffef1de4e3ec4c30f369d743a",
-    "sectors": 63,
-    "lines": 1134,
-    "vertices": 1082,
-    "things": 253
+    "sha256": "96a06bd3c5ee9ea2d48d3bc1077f5225ce1d71775cc5689023be8532806d89ad",
+    "sectors": 299,
+    "lines": 1944,
+    "vertices": 1661,
+    "things": 277,
+    "doors": 12,
+    "windows": 55
   },
   "CAAT40": {
     "sheet": 40,
@@ -487,11 +561,13 @@
       1792,
       1219
     ],
-    "sha256": "4da1bca67f4a8ec0dd63c78428a93902c82b8cdfeec63b7b9eab2be4aa7ac271",
-    "sectors": 27,
-    "lines": 977,
-    "vertices": 957,
-    "things": 38
+    "sha256": "ea39217ac6e2a207b31faba21b439d976292e2bd955272d03c246f5672a19b4d",
+    "sectors": 186,
+    "lines": 1504,
+    "vertices": 1330,
+    "things": 50,
+    "doors": 6,
+    "windows": 37
   },
   "CAAT41": {
     "sheet": 41,
@@ -500,11 +576,13 @@
       1856,
       1262
     ],
-    "sha256": "c965e2417aed8cec2cdc0d0e33af5ccd40377041d8467f34a8256e2944d99bcd",
-    "sectors": 60,
-    "lines": 1279,
-    "vertices": 1230,
-    "things": 264
+    "sha256": "f05212199d0865c2d41b82ee301e0506514f6ca542002c57639485efb14ddf07",
+    "sectors": 382,
+    "lines": 2394,
+    "vertices": 2028,
+    "things": 290,
+    "doors": 13,
+    "windows": 76
   },
   "CAAT42": {
     "sheet": 42,
@@ -513,11 +591,13 @@
       1728,
       1175
     ],
-    "sha256": "18cb18b3157a6f89d2d3e272552395c1fa4ff44586b5db117173b743c11453f1",
-    "sectors": 89,
-    "lines": 1585,
-    "vertices": 1517,
-    "things": 238
+    "sha256": "9653554fe9c2305c2bfeb07e61e41d31171ad03c865125c1367adcbc9736be70",
+    "sectors": 554,
+    "lines": 3114,
+    "vertices": 2586,
+    "things": 278,
+    "doors": 20,
+    "windows": 110
   },
   "CAAT43": {
     "sheet": 43,
@@ -526,11 +606,13 @@
       1792,
       1219
     ],
-    "sha256": "19a2060dbb39ea70337a4a8077c9632678ffa06d21467a2828d57f47f4fb77f6",
-    "sectors": 81,
-    "lines": 1273,
-    "vertices": 1212,
-    "things": 243
+    "sha256": "44db7b9c944a72f57346552c14b29a6dd709ec980757dbb1edae4243467df240",
+    "sectors": 873,
+    "lines": 3857,
+    "vertices": 3009,
+    "things": 289,
+    "doors": 23,
+    "windows": 191
   },
   "CAAT44": {
     "sheet": 44,
@@ -539,11 +621,13 @@
       1856,
       1262
     ],
-    "sha256": "2fd138e84ff5b50625f4cb68e2a91c9082508482c22dc092f3495c30907384ff",
-    "sectors": 69,
-    "lines": 1655,
-    "vertices": 1596,
-    "things": 254
+    "sha256": "0bdd69c2328bfb0d700069c40dbd824fb6c84381e29fe597c02b5ce0c6faf9c6",
+    "sectors": 444,
+    "lines": 2914,
+    "vertices": 2485,
+    "things": 280,
+    "doors": 13,
+    "windows": 90
   },
   "CAAT45": {
     "sheet": 45,
@@ -552,11 +636,13 @@
       1664,
       1132
     ],
-    "sha256": "e5864f54fdd3a0fe7192a6fb355528c918a7f3e1a5c1ea94fa386665b6b0604f",
-    "sectors": 52,
-    "lines": 1235,
-    "vertices": 1195,
-    "things": 241
+    "sha256": "297d207ed1695629d00a0df8b520cc87fcee5e3ec8b41df45ae31445d359dd3a",
+    "sectors": 269,
+    "lines": 1972,
+    "vertices": 1720,
+    "things": 261,
+    "doors": 10,
+    "windows": 50
   },
   "CAAT46": {
     "sheet": 46,
@@ -565,11 +651,13 @@
       1728,
       1175
     ],
-    "sha256": "854bef6b9086f5b0debc65cac80b01fa6369df3056955cb4ac35487196efc2c5",
-    "sectors": 53,
-    "lines": 1117,
-    "vertices": 1077,
-    "things": 259
+    "sha256": "f5e73d8d5de1537b2a0082a23cdde9a4cb6de0b7f7e055811d7959a2b7adde6c",
+    "sectors": 327,
+    "lines": 2052,
+    "vertices": 1743,
+    "things": 281,
+    "doors": 11,
+    "windows": 65
   },
   "CAAT47": {
     "sheet": 47,
@@ -578,11 +666,13 @@
       1792,
       1219
     ],
-    "sha256": "648a322875244b03016dcc4e60cb7957c245cec2699a5270fa986b39fecb1a17",
-    "sectors": 64,
-    "lines": 1272,
-    "vertices": 1219,
-    "things": 232
+    "sha256": "900d5bb381978bf6c9f2aa912fa22f2a1eaf0299653bb751867f5a65e2078f80",
+    "sectors": 537,
+    "lines": 2883,
+    "vertices": 2362,
+    "things": 268,
+    "doors": 18,
+    "windows": 114
   },
   "CAAT48": {
     "sheet": 48,
@@ -591,11 +681,13 @@
       1664,
       1132
     ],
-    "sha256": "a91b05b304e43272b066f20e4b742641632fc898080217b4b6efd112989b575e",
-    "sectors": 99,
-    "lines": 1603,
-    "vertices": 1518,
-    "things": 248
+    "sha256": "71a5b035a3f07a7b17d68e2e4aba6c92128b487e0e91b74b684920082c966781",
+    "sectors": 1142,
+    "lines": 4959,
+    "vertices": 3834,
+    "things": 298,
+    "doors": 25,
+    "windows": 253
   },
   "CAAT49": {
     "sheet": 49,
@@ -604,11 +696,13 @@
       1728,
       1175
     ],
-    "sha256": "ff5735945497a878e4e76a23e8a05823d3667446104e07c2db4f665b4aa2bfd9",
-    "sectors": 53,
-    "lines": 1101,
-    "vertices": 1059,
-    "things": 253
+    "sha256": "02a8f5051be31312465d0f64fb95d075216cf9f6e37f6712dfab9226d4701e67",
+    "sectors": 295,
+    "lines": 1922,
+    "vertices": 1643,
+    "things": 277,
+    "doors": 12,
+    "windows": 56
   },
   "CAAT50": {
     "sheet": 50,
@@ -621,7 +715,9 @@
     "sectors": 56,
     "lines": 1773,
     "vertices": 1725,
-    "things": 39
+    "things": 39,
+    "doors": 0,
+    "windows": 0
   },
   "CAAT51": {
     "sheet": 51,
@@ -634,7 +730,9 @@
     "sectors": 57,
     "lines": 1453,
     "vertices": 1405,
-    "things": 38
+    "things": 38,
+    "doors": 0,
+    "windows": 0
   },
   "CAAT52": {
     "sheet": 52,
@@ -643,11 +741,13 @@
       1440,
       979
     ],
-    "sha256": "e1bcf1a218a5bfe4f52bc1edb80ade27149cbed5999b67822a1eb8dbbd310eb6",
-    "sectors": 53,
-    "lines": 1430,
-    "vertices": 1382,
-    "things": 38
+    "sha256": "68e48d7971736ba6c8413e5aa93f209121bd014d89c88aa0389a89e90abd693a",
+    "sectors": 232,
+    "lines": 1982,
+    "vertices": 1760,
+    "things": 44,
+    "doors": 3,
+    "windows": 43
   },
   "CAAT53": {
     "sheet": 53,
@@ -656,11 +756,13 @@
       1920,
       1306
     ],
-    "sha256": "5e7340e2aa8d676854c5f30ab4423831a301b8ec13e7e14ffa14d728cd63c429",
-    "sectors": 75,
-    "lines": 1177,
-    "vertices": 1118,
-    "things": 40
+    "sha256": "267fca6118a3f1f999a40e2607f125f54deabc4857b9899f3429e7604b0a61b7",
+    "sectors": 660,
+    "lines": 3112,
+    "vertices": 2473,
+    "things": 86,
+    "doors": 23,
+    "windows": 139
   },
   "CAAT54": {
     "sheet": 54,
@@ -669,11 +771,13 @@
       1856,
       1262
     ],
-    "sha256": "41bca3382c3e561e5fa1625857ced7946360ea8351c9d447a8d88b5d2cb76f29",
-    "sectors": 47,
-    "lines": 991,
-    "vertices": 956,
-    "things": 40
+    "sha256": "08e795a42a20dff77db9ab09dd9156f549107caa8c3b9b26a888f31045a88769",
+    "sectors": 364,
+    "lines": 2040,
+    "vertices": 1693,
+    "things": 64,
+    "doors": 12,
+    "windows": 74
   },
   "CAAT55": {
     "sheet": 55,
@@ -682,11 +786,13 @@
       1792,
       1219
     ],
-    "sha256": "3824819de18c0b0bce9f62c3d1db38130b586c1df5c81862d71172427190674b",
-    "sectors": 51,
-    "lines": 1376,
-    "vertices": 1335,
-    "things": 143
+    "sha256": "838c60c722d59ce681a77f99799ccb33dfad455f0cea0872b6da60434643afe2",
+    "sectors": 435,
+    "lines": 2653,
+    "vertices": 2233,
+    "things": 167,
+    "doors": 12,
+    "windows": 91
   },
   "CAAT56": {
     "sheet": 56,
@@ -695,11 +801,13 @@
       1856,
       1262
     ],
-    "sha256": "82ec7e495df47991bd123dd7f115e967e8a04162bdd0001a49d97b6eb7e9a9c6",
-    "sectors": 56,
-    "lines": 1401,
-    "vertices": 1358,
-    "things": 151
+    "sha256": "d90e8e5809680c2267bf003c5709312fc52d271387dbcaaccf47da1ee5fb4294",
+    "sectors": 311,
+    "lines": 2263,
+    "vertices": 1970,
+    "things": 171,
+    "doors": 10,
+    "windows": 60
   },
   "CAAT57": {
     "sheet": 57,
@@ -708,11 +816,13 @@
       1728,
       1175
     ],
-    "sha256": "501cf584c6170ef0c42582fc4f2aa0f8c93d38ec8754560563424ed41d37c989",
-    "sectors": 57,
-    "lines": 1253,
-    "vertices": 1210,
-    "things": 54
+    "sha256": "575ad42f5c714569bfe879fa3f13cfd1866ad3251633c20f279ca874045b993f",
+    "sectors": 458,
+    "lines": 2577,
+    "vertices": 2138,
+    "things": 86,
+    "doors": 16,
+    "windows": 95
   },
   "CAAT58": {
     "sheet": 58,
@@ -721,11 +831,13 @@
       1856,
       1262
     ],
-    "sha256": "8441977b2ba8bdf74d4936519564aa10046feb1cdc7e2848958d8ff0b58c74a3",
-    "sectors": 75,
-    "lines": 1425,
-    "vertices": 1367,
-    "things": 80
+    "sha256": "f3c32980321060fa8c1d1a40b4994badd6bdd617045919185832cc5af6426fc5",
+    "sectors": 691,
+    "lines": 3426,
+    "vertices": 2757,
+    "things": 126,
+    "doors": 23,
+    "windows": 147
   },
   "CAAT59": {
     "sheet": 59,
@@ -734,11 +846,13 @@
       1920,
       1306
     ],
-    "sha256": "13b069c8349d032129c67519bccb7c977aca2dc425833667f9fdf7a61e80aeea",
-    "sectors": 42,
-    "lines": 1252,
-    "vertices": 1223,
-    "things": 86
+    "sha256": "11f820b6859b33c8223d450badcfc3268f8c57092d81aa44249d39dd868fb482",
+    "sectors": 325,
+    "lines": 2189,
+    "vertices": 1882,
+    "things": 104,
+    "doors": 9,
+    "windows": 67
   },
   "CAAT60": {
     "sheet": 60,
@@ -747,11 +861,13 @@
       1728,
       1175
     ],
-    "sha256": "ab78a8775ae6c3e677c82fbeb6409865059a8efd426d8c84cc448de783bb4d0b",
-    "sectors": 47,
-    "lines": 1185,
-    "vertices": 1149,
-    "things": 40
+    "sha256": "f4a6e2cee039baa34c2b769348606c6e7017b967c04172f64aa4bfd41b2319d1",
+    "sectors": 356,
+    "lines": 2214,
+    "vertices": 1874,
+    "things": 64,
+    "doors": 12,
+    "windows": 73
   },
   "CAAT61": {
     "sheet": 61,
@@ -760,11 +876,13 @@
       1792,
       1219
     ],
-    "sha256": "f7b627d0b92c031083566015f4046d52e547c9b7411839848d9d2fc89471ae09",
-    "sectors": 49,
-    "lines": 1260,
-    "vertices": 1223,
-    "things": 40
+    "sha256": "549a98d5edef4f62b601d50dfecc2d53a54806fb1ecfdf1169d13095debe90ba",
+    "sectors": 305,
+    "lines": 2153,
+    "vertices": 1865,
+    "things": 64,
+    "doors": 12,
+    "windows": 59
   },
   "CAAT62": {
     "sheet": 62,
@@ -773,11 +891,13 @@
       1920,
       1306
     ],
-    "sha256": "6ebf4a03d56b8491f3fd822f0a45e9fa19ff5990da9400dcae3643a70c761fa5",
-    "sectors": 61,
-    "lines": 1160,
-    "vertices": 1108,
-    "things": 87
+    "sha256": "998c886d8a7b58824ecd24f0572dc56decac918a253ce6ed77b6587f44e709e3",
+    "sectors": 535,
+    "lines": 2723,
+    "vertices": 2202,
+    "things": 119,
+    "doors": 16,
+    "windows": 112
   },
   "CAAT63": {
     "sheet": 63,
@@ -786,11 +906,13 @@
       1792,
       1219
     ],
-    "sha256": "79ceb65454711459d43edbc44aff9caf9b03f6c3975a723d211bfd61dd53e074",
-    "sectors": 65,
-    "lines": 1487,
-    "vertices": 1430,
-    "things": 78
+    "sha256": "e1332b3dd0d2b5bfca6b0496c71b5d394cca435e8b0656da093935ce0973907f",
+    "sectors": 752,
+    "lines": 3881,
+    "vertices": 3142,
+    "things": 118,
+    "doors": 20,
+    "windows": 165
   },
   "CAAT64": {
     "sheet": 64,
@@ -799,11 +921,13 @@
       1856,
       1262
     ],
-    "sha256": "074f52b03fb8894059b1cdbbd67de044fc0e037598723a6327574cd8d680fda0",
-    "sectors": 35,
-    "lines": 770,
-    "vertices": 742,
-    "things": 40
+    "sha256": "0394dc78bfc6cdd20c7360eb8d4f0cc24243d634efbc351eaa372f80941f802b",
+    "sectors": 187,
+    "lines": 1275,
+    "vertices": 1100,
+    "things": 54,
+    "doors": 7,
+    "windows": 35
   },
   "CAAT65": {
     "sheet": 65,
@@ -812,11 +936,13 @@
       1920,
       1306
     ],
-    "sha256": "3a2d41b195f8fb37d1de4b3718ccf4ea8faf3b7d6987e6d5992e3bb41e9525bb",
-    "sectors": 22,
-    "lines": 1057,
-    "vertices": 1037,
-    "things": 38
+    "sha256": "ad9e137218219087e29028524b9ad806cc892f434281fc2cc47b40c046bf1d1f",
+    "sectors": 110,
+    "lines": 1359,
+    "vertices": 1256,
+    "things": 44,
+    "doors": 3,
+    "windows": 20
   },
   "CAAT66": {
     "sheet": 66,
@@ -825,11 +951,13 @@
       1792,
       1219
     ],
-    "sha256": "598290e6fdb2bfeaecadd43240ef25a130edcb2b273b06769cc92d33d71bd753",
-    "sectors": 41,
-    "lines": 998,
-    "vertices": 966,
-    "things": 40
+    "sha256": "751f9591a3f7e09a72f6ee8b0544917a89285d0325e3df3b640ed1258caee14d",
+    "sectors": 432,
+    "lines": 2239,
+    "vertices": 1821,
+    "things": 56,
+    "doors": 8,
+    "windows": 94
   },
   "CAAT67": {
     "sheet": 67,
@@ -842,7 +970,9 @@
     "sectors": 33,
     "lines": 1173,
     "vertices": 1145,
-    "things": 38
+    "things": 38,
+    "doors": 0,
+    "windows": 0
   },
   "CAAT68": {
     "sheet": 68,
@@ -851,11 +981,13 @@
       1600,
       1088
     ],
-    "sha256": "46dd523baf0e8a166d4a97417e4f039327ab0d136bc4bd7ede52999259836636",
-    "sectors": 46,
-    "lines": 1045,
-    "vertices": 1008,
-    "things": 40
+    "sha256": "8a8d9ce58092654d29b2642a0fb8c7378c8c76633fa6b4a83710cfdd8b671721",
+    "sectors": 288,
+    "lines": 1862,
+    "vertices": 1588,
+    "things": 58,
+    "doors": 9,
+    "windows": 58
   },
   "CAAT69": {
     "sheet": 69,
@@ -864,11 +996,13 @@
       1472,
       1001
     ],
-    "sha256": "c0e8cca44c0a8424a6e76115c593ff1a341e20dd3c2c63be9a695d2f5cf8d519",
-    "sectors": 31,
-    "lines": 932,
-    "vertices": 904,
-    "things": 38
+    "sha256": "d73c61db40f48e0f13b413d91b34b8d7be38b430c3728da6ecf19ca60f6c6cda",
+    "sectors": 96,
+    "lines": 1139,
+    "vertices": 1051,
+    "things": 42,
+    "doors": 2,
+    "windows": 14
   },
   "CAAT70": {
     "sheet": 70,
@@ -877,11 +1011,13 @@
       1600,
       1088
     ],
-    "sha256": "36d22f085a2269a9351e4f8395e0f62c4817d0d18780dfab5a7d566bb1804921",
-    "sectors": 79,
-    "lines": 2457,
-    "vertices": 2400,
-    "things": 40
+    "sha256": "a5a3126043681362fcccb323403a937cc4065d0c1763d840c3a5546b0d832aa1",
+    "sectors": 568,
+    "lines": 4135,
+    "vertices": 3594,
+    "things": 78,
+    "doors": 19,
+    "windows": 117
   },
   "CAAT71": {
     "sheet": 71,
@@ -890,11 +1026,13 @@
       1664,
       1132
     ],
-    "sha256": "33d3d7e7c14c424d5524a3e90176afdf5517bd767a0a29fd8d42606b9b4c3b5e",
-    "sectors": 82,
-    "lines": 1989,
-    "vertices": 1923,
-    "things": 40
+    "sha256": "9c11a6912fcd4cc4019955c5fc7fecf57e86bedb735c9118785bbb9c90ab3e3d",
+    "sectors": 627,
+    "lines": 3817,
+    "vertices": 3211,
+    "things": 78,
+    "doors": 19,
+    "windows": 130
   },
   "CAAT72": {
     "sheet": 72,
@@ -903,11 +1041,13 @@
       1536,
       1044
     ],
-    "sha256": "cf4eb6170bba50353be38b249f99701290d99abc52b146f2bbb8849b75f01606",
-    "sectors": 72,
-    "lines": 2030,
-    "vertices": 1976,
-    "things": 40
+    "sha256": "5bc6902c1233a450adf725499739989668097ca438999b09d8b5f6fb33aa1d25",
+    "sectors": 542,
+    "lines": 3599,
+    "vertices": 3080,
+    "things": 82,
+    "doors": 21,
+    "windows": 110
   },
   "CAAT73": {
     "sheet": 73,
@@ -916,11 +1056,13 @@
       1664,
       1132
     ],
-    "sha256": "388301f893c77e2ea12b831040b7fb85ba4d7570fece38e27ec303eb954ca675",
-    "sectors": 57,
-    "lines": 1569,
-    "vertices": 1521,
-    "things": 40
+    "sha256": "e3fa3568df5212838c10372d6393b09dfebb8eb934bba02a378289e9e379c150",
+    "sectors": 468,
+    "lines": 2975,
+    "vertices": 2521,
+    "things": 70,
+    "doors": 15,
+    "windows": 97
   },
   "CAAT74": {
     "sheet": 74,
@@ -929,11 +1071,13 @@
       1728,
       1175
     ],
-    "sha256": "08e82701e480b745696b42dbc524e9e24508ef0ea8a7ec23e459dc058092df78",
-    "sectors": 63,
-    "lines": 2168,
-    "vertices": 2118,
-    "things": 41
+    "sha256": "a09650b378d755f1651670ba5a729700f7ee6e0c4a86e23bc6dc20da95cc0a05",
+    "sectors": 359,
+    "lines": 3171,
+    "vertices": 2830,
+    "things": 65,
+    "doors": 12,
+    "windows": 70
   },
   "CAAT75": {
     "sheet": 75,
@@ -942,11 +1086,13 @@
       1600,
       1088
     ],
-    "sha256": "70930ba43179a1f4b228ad880183eb24d69619b7a47f2eea09ddaa9632bcf935",
-    "sectors": 63,
-    "lines": 1759,
-    "vertices": 1706,
-    "things": 40
+    "sha256": "c1da6732de0ad271d4c9c5c01049f7d58d6c00e156cf813609ee59d212e51f3b",
+    "sectors": 437,
+    "lines": 3032,
+    "vertices": 2609,
+    "things": 68,
+    "doors": 14,
+    "windows": 89
   },
   "CAAT76": {
     "sheet": 76,
@@ -955,11 +1101,13 @@
       1664,
       1132
     ],
-    "sha256": "f47763e62e6ddc946f14ed6db793c5a02d1339c5c356db9ea23d06f465f98d24",
-    "sectors": 65,
-    "lines": 1930,
-    "vertices": 1879,
-    "things": 40
+    "sha256": "a486b26c71a35857ebe7912572690b46d6e63ea1ebe60feddd030742ae05c3e8",
+    "sectors": 702,
+    "lines": 4013,
+    "vertices": 3330,
+    "things": 76,
+    "doors": 18,
+    "windows": 152
   },
   "CAAT77": {
     "sheet": 77,
@@ -968,11 +1116,13 @@
       1728,
       1175
     ],
-    "sha256": "ca5368e3bb7a03cadcac8390c46caad1b4235b9a257ad3fde6631512d465dfa1",
-    "sectors": 77,
-    "lines": 2240,
-    "vertices": 2174,
-    "things": 40
+    "sha256": "7c3c1462908b265380a504884a77926baf5e601aedcd8e747d63be4a09863ac6",
+    "sectors": 649,
+    "lines": 4127,
+    "vertices": 3494,
+    "things": 78,
+    "doors": 19,
+    "windows": 137
   },
   "CAAT78": {
     "sheet": 78,
@@ -981,11 +1131,13 @@
       1600,
       1088
     ],
-    "sha256": "6cb997e8db50c73956f2a79073d385a5e6797cbed145615870a920117a8b79dd",
-    "sectors": 59,
-    "lines": 1586,
-    "vertices": 1540,
-    "things": 38
+    "sha256": "9ef65389d94dd3d15867c947f0eb71854e2490c8ce67407214e44a185913344b",
+    "sectors": 445,
+    "lines": 2870,
+    "vertices": 2443,
+    "things": 68,
+    "doors": 15,
+    "windows": 90
   },
   "CAAT79": {
     "sheet": 79,
@@ -998,7 +1150,9 @@
     "sectors": 64,
     "lines": 1862,
     "vertices": 1838,
-    "things": 36
+    "things": 36,
+    "doors": 0,
+    "windows": 0
   },
   "CAAT80": {
     "sheet": 80,
@@ -1007,10 +1161,12 @@
       1344,
       914
     ],
-    "sha256": "cfd32f216e605e85876bf7acdbd870f824d2102bf6d9a08b1fd565d7759049f2",
-    "sectors": 119,
-    "lines": 1921,
-    "vertices": 1825,
-    "things": 35
+    "sha256": "a5423070738ef03d10f1b11ac1d3c644c5bd0b1b527497facf0685536e4a3c60",
+    "sectors": 646,
+    "lines": 3628,
+    "vertices": 3010,
+    "things": 55,
+    "doors": 10,
+    "windows": 127
   }
 }

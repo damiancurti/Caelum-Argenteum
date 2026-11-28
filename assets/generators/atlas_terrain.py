@@ -1,5 +1,6 @@
 """Build connected UDMF sectors from the vectors of one campaign plan, in metres."""
 from collections import defaultdict
+from atlas_houses import HOUSE,TAGS,append_native,partition
 import math
 import struct
 
@@ -32,7 +33,7 @@ def snapped(geometry):
     return set_precision(geometry, GRID)
 
 
-def geometry(plan):
+def geometry(plan,joinery=None):
     width, height = plan["width"], plan["height"]
     bounds = box(-width/2, -height/2, width/2, height/2)
     layers = defaultdict(list)
@@ -81,24 +82,15 @@ def geometry(plan):
     buildings=combined.get("building",Polygon())
     routes=union_all([combined.get(k,Polygon()) for k in ("main","return","street")],grid_size=GRID)
     buildings=snapped(buildings.difference(routes))
-    # Walk-in rooms have a roof sector, a full-height external wall and a
-    # doorway onto the closest street or path. Very small huts stay solid.
-    walls=[];rooms=[];sills=[]
-    if not routes.is_empty:
-        from shapely.ops import nearest_points
-        for block in polygon_parts(buildings):
-            inside=block.buffer(-.45,join_style="mitre")
-            if inside.is_empty or inside.area<8 or block.area<20:
-                walls.append(block);continue
-            start,street=nearest_points(block.exterior,routes)
-            centre=block.representative_point()
-            if start.distance(centre)<1:
-                walls.append(block);continue
-            passage=LineString([street,start,centre]).buffer(1.05,quad_segs=2)
-            rim=block.difference(inside)
-            walls.append(rim.difference(passage));rooms.append(inside);sills.append(rim.intersection(passage))
-    combined["wall"]=snapped(union_all(walls,grid_size=GRID))
-    combined["room"]=snapped(union_all(rooms+sills,grid_size=GRID))
+    parts=defaultdict(list)
+    for block in polygon_parts(buildings):
+        pieces,hinge,windows=partition(block,routes)
+        for kind,part in pieces.items():parts[kind].append(part)
+        if joinery is not None and hinge:
+            joinery["doors"].append(hinge)
+            joinery["windows"].extend(windows)
+    for kind,parts_for_kind in parts.items():
+        combined[kind]=snapped(union_all(parts_for_kind,grid_size=GRID))
     combined.pop("building",None)
     # A moving crossing lies across a secondary trail, leaving the main road
     # usable. Keep the sector tag local to the corresponding district puzzle.
@@ -147,7 +139,7 @@ def geometry(plan):
     if dive:
         # Flood the marked landing. Adjacent passageways and the bell remain breathable.
         combined["dive"]=snapped(Point(dict(plan["markers"])[dive]).buffer(8.5,quad_segs=3))
-    order=["chamber",*gates,"dive","main","return","street","wall","room","water","rock","field"]
+    order=["chamber",*gates,"dive","main","return","street","wall","room","doorway","window","water","rock","field"]
     # Disjoint regions first. Noding their boundaries together ensures that
     # rooms, doors and long curved streets share identical edge endpoints.
     visible=[]
@@ -187,7 +179,9 @@ def wad(name, text):
 
 
 def compile_map(name, plan, materials, things, foliage):
-    areas, trees=geometry(plan)
+    joinery={"doors":[],"windows":[]}
+    areas, trees=geometry(plan,joinery)
+    things=list(things)
     submerged=plan["sheet"] in FIELD_DATA["submerged_destinations"]
     land,road,wall,stone=materials
     indoor=plan["sheet"] in (37,38,40,51,52,65,66,67,68,69,70,71,72,80)
@@ -197,7 +191,7 @@ def compile_map(name, plan, materials, things, foliage):
     surface={
         "ground":(0,land),"main":(0,road),"return":(0,stone),"street":(0,road),
         "field":(4,land),"rock":(96,stone),"water":(-16,"CVPL06"),
-        "room":(0,stone),"wall":(144,roof),"dive":(0,road),
+        "room":(0,stone),"doorway":(0,stone),"window":(HOUSE["window_sill"],"CMWD01"),"wall":(HOUSE["height"],roof),"dive":(0,road),
     }
     vertices={};edges={};side=[];sectors=[];lines=[]
     def vertex(p):
@@ -207,11 +201,11 @@ def compile_map(name, plan, materials, things, foliage):
     for role,polygon in areas:
         gate=role.startswith("gate")
         floor,flat=(96,wall) if gate else (512,stone) if role=="chamber" else surface[role]
-        ceiling=144 if role=="room" else 512 if indoor else 2048
-        upper=roof if role=="room" else stone if indoor else "F_SKY1"
+        ceiling=512 if indoor else 2048
+        upper=stone if indoor else "F_SKY1"
         sector=len(sectors)
         wet=submerged and role in ("dive","water")
-        tag=f"id={role[4:]}; " if gate else "id=237; " if wet else ""
+        tag=f"id={role[4:]}; " if gate else f"id={TAGS[role]}; " if role in TAGS else "id=237; " if wet else ""
         sectors.append(f'sector {{ {tag}heightfloor={floor}; heightceiling={ceiling}; texturefloor="{flat}"; textureceiling="{upper}"; lightlevel={160 if role=="room" or indoor else 208}; }}')
         for ring in [polygon.exterior,*polygon.interiors]:
             ids=[vertex(p) for p in ring.coords]
@@ -250,6 +244,7 @@ def compile_map(name, plan, materials, things, foliage):
             side.append(f'sidedef {{ sector={control}; texturemiddle="CAPOOL01"; }}')
             special="special=160; arg0=237; arg1=2; arg3=128;" if i==0 else ""
             lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; blocking=true; {special} }}')
+    append_native({role for role,_ in areas},joinery["doors"],plan,roof,wall,vertices,lines,side,sectors,things,vertex)
     if foliage:
         things=things+[(foliage,x,y,0,(),0) for x,y in trees]
     objects=[]
@@ -258,4 +253,4 @@ def compile_map(name, plan, materials, things, foliage):
         objects.append(f"thing {{ type={typ}; x={round(x*UNITS)}; y={round(y*UNITS)}; angle={angle}; id={tid}; {flags} skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }}")
     text='\n'.join(['namespace="ZDoom";',*(f"vertex {{ x={x}; y={y}; }}" for x,y in vertices),
                     *lines,*side,*sectors,*objects,''])
-    return wad(name,text),dict(sectors=len(sectors),lines=len(lines),vertices=len(vertices),things=len(objects))
+    return wad(name,text),dict(sectors=len(sectors),lines=len(lines),vertices=len(vertices),things=len(objects),doors=len(joinery["doors"]),windows=len(joinery["windows"]))
