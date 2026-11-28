@@ -59,9 +59,15 @@ class CaelumAtlasSite : Actor
         journal.Opponent=body;journal.EncounterStarted=true;
     }
 
-    static String Emblem(int index)
+    String Emblem(int index)
     {
-        return StringTable.Localize(index==0?"CA_ATLAS_CIRCLE":index==1?"CA_ATLAS_DIAMOND":"CA_ATLAS_CROSS",false);
+        static const String keys[]={
+            "CA_ATLAS_CIRCLE","CA_ATLAS_DIAMOND","CA_ATLAS_CROSS",
+            "CA_ATLAS_WEIGHT_SMALL","CA_ATLAS_WEIGHT_MEDIUM","CA_ATLAS_WEIGHT_LARGE",
+            "CA_ATLAS_WATER_LOW","CA_ATLAS_WATER_MEDIUM","CA_ATLAS_WATER_HIGH",
+            "CA_ATLAS_RAIL_LEFT","CA_ATLAS_RAIL_STRAIGHT","CA_ATLAS_RAIL_RIGHT"
+        };
+        return StringTable.Localize(keys[3*CaelumAtlasLayoutData.Indicator(args[0],args[3])+index],false);
     }
 
     void ReadMarks(CaelumPlayer user)
@@ -90,6 +96,7 @@ class CaelumAtlasSite : Actor
         if(sheet==52 && (journal.Seen&((1<<SIDE_A)|(1<<SIDE_B)))!=((1<<SIDE_A)|(1<<SIDE_B)))
         {Say(user,"CA_ATLAS_TRIBUNAL");return false;}
         journal.Resolved=true;
+        CaelumAtlasApparatus.ActivateAt(0);
         Floor_LowerToLowest(9370,8);
         Say(user,sheet==52?"CA_ATLAS_BANISH":"CA_ATLAS_RESOLVED");
         return true;
@@ -194,7 +201,14 @@ class CaelumAtlasEncounter : CaelumAtlasSite
 
 class CaelumAtlasSeal : CaelumAtlasSite
 {
-    override void PostBeginPlay(){Super.PostBeginPlay();frame=15+args[1];SetTag(Emblem(args[1]));}
+    override void PostBeginPlay()
+    {
+        Super.PostBeginPlay();
+        static const String sprites[]={"ATWM","ATWG","ATWL","ATRL"};
+        int theme=CaelumAtlasLayoutData.Indicator(args[0],args[3]);
+        sprite=GetSpriteIndex(sprites[theme]);frame=(theme==0?15:0)+args[1];
+        SetTag(Emblem(args[1]));
+    }
     override bool Used(Actor activator)
     {
         let user=CaelumPlayer(activator);let journal=Journal();
@@ -204,7 +218,7 @@ class CaelumAtlasSeal : CaelumAtlasSite
             int district=args[3]-(args[0]==4?5:10),bit=1<<district;
             if((journal.DistrictClues&bit)==0){Say(user,"CA_ATLAS_DISTRICT_CLUE");return true;}
             if(args[1]!=(args[4]+args[3])%3){Say(user,"CA_ATLAS_MISMATCH");return true;}
-            journal.DistrictSolved|=bit;Floor_LowerToLowest(9371+district,8);Say(user,"CA_ATLAS_RESOLVED");return true;
+            journal.DistrictSolved|=bit;CaelumAtlasApparatus.ActivateAt(args[3]);Floor_LowerToLowest(9371+district,8);Say(user,"CA_ATLAS_RESOLVED");return true;
         }
         if(args[1]!=args[4]){Say(user,"CA_ATLAS_MISMATCH");return true;}
         if(Resolve(journal,user))Offer(user);

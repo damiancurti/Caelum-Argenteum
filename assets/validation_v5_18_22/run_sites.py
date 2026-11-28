@@ -31,7 +31,7 @@ def main():
             results[name]={"passed":len(lines)==1 and "failures=0" in lines[0],"events":lines}
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
     folder=out/"hub"
-    commands="wait 105; netevent atlas_sites; wait 15; netevent atlas_next; wait 150; netevent atlas_back; wait 150; netevent atlas_saved; wait 6; save atlas-return; wait 10; quit"
+    commands="wait 105; netevent atlas_sites; wait 145; netevent atlas_next; wait 150; netevent atlas_back; wait 150; netevent atlas_saved; wait 6; save atlas-return; wait 10; quit"
     log=run(game,folder,["+map","CAAT05"],commands,[probe],timeout=180)
     valid=("ATLAS937 USE CAAT05 failures=0" in log and "ATLAS937 USE CAAT06 failures=0" in log and
            "ATLAS937 RETAIN CAAT05 failures=0" in log and (folder/"atlas-return.zds").exists())

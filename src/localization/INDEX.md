@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `7d7026675a3603084ad596f2a44828d3287325e7e50f45f04fae504f37424b86`. Locations include every definition; the last one per language wins.
+SHA-256: `7f91599aea44e49e3e67c214e50aa12ce09c0f4834f89e0c114cf8945cbd0168`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -27,7 +27,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_ARENA | 20 | CA_ARENA_ASK | CA_ARENA_YOUR_TEAM |
 | CA_ARGENTO | 1 | CA_ARGENTO_NAME | CA_ARGENTO_NAME |
 | CA_ARMOR | 13 | CA_ARMOR_BASE_NOTHING | CA_ARMOR_TYPE_MEDIUM |
-| CA_ATLAS | 23 | CA_ATLAS_AUDIENCE | CA_ATLAS_WORLD |
+| CA_ATLAS | 32 | CA_ATLAS_AUDIENCE | CA_ATLAS_WORLD |
 | CA_ATTACK | 4 | CA_ATTACK_HIT | CA_ATTACK_NO_ANIMA |
 | CA_ATTRIBUTE | 12 | CA_ATTRIBUTE_AGILITY | CA_ATTRIBUTE_TOUGHNESS |
 | CA_AWAKEN | 10 | CA_AWAKEN_BOUND | CA_AWAKEN_UNAVAILABLE |

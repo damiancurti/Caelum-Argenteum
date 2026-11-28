@@ -85,7 +85,7 @@
       },
       "source_notes": "Una referencia visual representativa del grupo.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -93,7 +93,10 @@
       "actor_class": "CaelumBestiary002",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        40
+      ]
     },
     {
       "id": "CA-FOLK-003",
@@ -123,7 +126,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -131,7 +134,10 @@
       "actor_class": "CaelumBestiary003",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        7
+      ]
     },
     {
       "id": "CA-FOLK-004",
@@ -202,7 +208,7 @@
         "class": "CaelumRulo",
         "contract": "Rulo remains the named Ucumar NPC; the repeatable species does not duplicate him."
       },
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -210,7 +216,10 @@
       "actor_class": "CaelumBestiary005",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        34
+      ]
     },
     {
       "id": "CA-FOLK-006",
@@ -240,7 +249,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": "assets/bestiary/models/pombero/models/caelum/folklore/pombero/pombero.md3",
       "rig": "15 hierarchical procedural mesh parts in DESIGN.json; no skeleton/armature delivered",
@@ -265,8 +274,11 @@
       },
       "actor_class": "CaelumBestiary006",
       "combat_template": "CaelumMandinga",
-      "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "combat_art": "painted_native_model",
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        24
+      ]
     },
     {
       "id": "CA-FOLK-007",
@@ -369,7 +381,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -377,7 +389,10 @@
       "actor_class": "CaelumBestiary009",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        33
+      ]
     },
     {
       "id": "CA-FOLK-010",
@@ -629,7 +644,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -637,7 +652,10 @@
       "actor_class": "CaelumBestiary016",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        29
+      ]
     },
     {
       "id": "CA-FOLK-017",
@@ -778,7 +796,7 @@
       },
       "source_notes": "Gigante.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -786,7 +804,10 @@
       "actor_class": "CaelumBestiary020",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        41
+      ]
     },
     {
       "id": "CA-FOLK-021",
@@ -1039,7 +1060,7 @@
       },
       "source_notes": "Forma central definida; efectos luminosos pueden agregarse en producción.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1047,7 +1068,10 @@
       "actor_class": "CaelumBestiary027",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        11
+      ]
     },
     {
       "id": "CA-FOLK-028",
@@ -1191,7 +1215,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1199,7 +1223,10 @@
       "actor_class": "CaelumBestiary031",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        10
+      ]
     },
     {
       "id": "CA-FOLK-032",
@@ -1229,7 +1256,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1237,7 +1264,10 @@
       "actor_class": "CaelumBestiary032",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        6
+      ]
     },
     {
       "id": "CA-FOLK-033",
@@ -1266,7 +1296,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1274,7 +1304,10 @@
       "actor_class": "CaelumBestiary033",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        27
+      ]
     },
     {
       "id": "CA-FOLK-034",
@@ -1303,7 +1336,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1311,7 +1344,10 @@
       "actor_class": "CaelumBestiary034",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        56
+      ]
     },
     {
       "id": "CA-FOLK-035",
@@ -1340,7 +1376,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1348,7 +1384,10 @@
       "actor_class": "CaelumBestiary035",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        57
+      ]
     },
     {
       "id": "CA-FOLK-036",
@@ -1636,7 +1675,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1644,7 +1683,10 @@
       "actor_class": "CaelumBestiary043",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        37
+      ]
     },
     {
       "id": "CA-FOLK-044",
@@ -1674,7 +1716,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1682,7 +1724,10 @@
       "actor_class": "CaelumBestiary044",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        9
+      ]
     },
     {
       "id": "CA-FOLK-045",
@@ -1785,7 +1830,7 @@
       },
       "source_notes": "Referencia corregida: siete cabezas caninas. Sustituye la imagen anterior de cabezas reptilianas.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1793,7 +1838,10 @@
       "actor_class": "CaelumBestiary047",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        49
+      ]
     },
     {
       "id": "CA-FOLK-048",
@@ -1859,7 +1907,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1867,7 +1915,10 @@
       "actor_class": "CaelumBestiary049",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        45
+      ]
     },
     {
       "id": "CA-FOLK-050",
@@ -1934,7 +1985,7 @@
       },
       "source_notes": "",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1942,7 +1993,10 @@
       "actor_class": "CaelumBestiary051",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        22
+      ]
     },
     {
       "id": "CA-FOLK-052",
@@ -1972,7 +2026,7 @@
       },
       "source_notes": "Serpiente con cabeza de perro.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -1980,7 +2034,11 @@
       "actor_class": "CaelumBestiary052",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        19,
+        46
+      ]
     },
     {
       "id": "CA-FOLK-053",
@@ -2064,7 +2122,7 @@
       },
       "source_notes": "Criatura voladora hematófaga, de anatomía serpentiforme.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -2072,7 +2130,10 @@
       "actor_class": "CaelumBestiary054",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        59
+      ]
     },
     {
       "id": "CA-FOLK-055",
@@ -2101,7 +2162,7 @@
       },
       "source_notes": "Gran criatura lacustre.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": "assets/bestiary/models/nahuelito/models/caelum/folklore/nahuelito/nahuelito.md3",
       "rig": "Procedural articulated mesh controls in DESIGN.json and generate_nahuelito_model.py; no skeleton/armature delivered",
@@ -2126,8 +2187,11 @@
       },
       "actor_class": "CaelumBestiary055",
       "combat_template": "CaelumMandinga",
-      "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "combat_art": "painted_native_model",
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        55
+      ]
     },
     {
       "id": "CA-FOLK-056",
@@ -2230,7 +2294,7 @@
       },
       "source_notes": "Manifestación de gran ave sobrenatural.",
       "protected_existing_identity": null,
-      "production_status": "provisional_combat_unplaced",
+      "production_status": "atlas_encounter_in_review",
       "engine_id": null,
       "mesh": null,
       "rig": null,
@@ -2238,7 +2302,10 @@
       "actor_class": "CaelumBestiary058",
       "combat_template": "CaelumMandinga",
       "combat_art": "inherited_Mandinga_placeholder",
-      "campaign_spawning": false
+      "campaign_spawning": true,
+      "atlas_sheets": [
+        53
+      ]
     }
   ]
 }

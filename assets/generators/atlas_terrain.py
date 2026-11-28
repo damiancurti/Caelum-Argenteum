@@ -8,8 +8,11 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.strtree import STRtree
 
-# The sheets name these Tarot powers only for optional return paths.
-REVISIT = {8:11, 21:2, 23:1, 25:5, 29:3, 38:8, 48:13, 50:5, 62:16, 74:18}
+from pathlib import Path
+import json
+
+FIELD_DATA=json.loads((Path(__file__).resolve().parents[2]/"assets/campaign/ATLAS_FIELD_DATA.json").read_bytes())
+REVISIT={int(sheet):card for sheet,card in FIELD_DATA["optional_return_powers"].items()}
 UNITS = 32
 GRID = 1 / UNITS
 
@@ -140,7 +143,11 @@ def geometry(plan):
         centre=Point(dict(plan["markers"])["E"])
         enclosure=centre.buffer(12,quad_segs=4).boundary.buffer(.45,join_style="mitre")
         combined["chamber"]=snapped(enclosure)
-    order=["chamber",*gates,"main","return","street","wall","room","water","rock","field"]
+    dive=FIELD_DATA["dive_landmarks"].get(str(plan["sheet"]))
+    if dive:
+        # Flood the marked landing. Adjacent passageways and the bell remain breathable.
+        combined["dive"]=snapped(Point(dict(plan["markers"])[dive]).buffer(8.5,quad_segs=3))
+    order=["chamber",*gates,"dive","main","return","street","wall","room","water","rock","field"]
     # Disjoint regions first. Noding their boundaries together ensures that
     # rooms, doors and long curved streets share identical edge endpoints.
     visible=[]
@@ -181,6 +188,7 @@ def wad(name, text):
 
 def compile_map(name, plan, materials, things, foliage):
     areas, trees=geometry(plan)
+    submerged=plan["sheet"] in FIELD_DATA["submerged_destinations"]
     land,road,wall,stone=materials
     indoor=plan["sheet"] in (37,38,40,51,52,65,66,67,68,69,70,71,72,80)
     if plan["sheet"] in (3,4):
@@ -189,7 +197,7 @@ def compile_map(name, plan, materials, things, foliage):
     surface={
         "ground":(0,land),"main":(0,road),"return":(0,stone),"street":(0,road),
         "field":(4,land),"rock":(96,stone),"water":(-16,"CVPL06"),
-        "room":(0,stone),"wall":(144,roof),
+        "room":(0,stone),"wall":(144,roof),"dive":(0,road),
     }
     vertices={};edges={};side=[];sectors=[];lines=[]
     def vertex(p):
@@ -202,7 +210,8 @@ def compile_map(name, plan, materials, things, foliage):
         ceiling=144 if role=="room" else 512 if indoor else 2048
         upper=roof if role=="room" else stone if indoor else "F_SKY1"
         sector=len(sectors)
-        tag=f"id={role[4:]}; " if gate else ""
+        wet=submerged and role in ("dive","water")
+        tag=f"id={role[4:]}; " if gate else "id=237; " if wet else ""
         sectors.append(f'sector {{ {tag}heightfloor={floor}; heightceiling={ceiling}; texturefloor="{flat}"; textureceiling="{upper}"; lightlevel={160 if role=="room" or indoor else 208}; }}')
         for ring in [polygon.exterior,*polygon.interiors]:
             ids=[vertex(p) for p in ring.coords]
@@ -228,6 +237,19 @@ def compile_map(name, plan, materials, things, foliage):
             side.append(f'sidedef {{ sector={other}; texturetop="{wall}"; texturebottom="{wall}"; }}')
             prop=f"sideback={front+1}; twosided=true;"
         lines.append(f"linedef {{ v1={a}; v2={b}; sidefront={front}; {prop} }}")
+    if submerged and any("id=237;" in sector for sector in sectors):
+        # Native nonsolid water uses the campaign trial's 160/2 floor special.
+        # Its top follows the existing 144-unit room ceiling; swimmers can surface
+        # in the taller passage. This does not alter the floor or threshold heights.
+        control=len(sectors)
+        sectors.append('sector { heightfloor=-16; heightceiling=144; texturefloor="CAPOOL01"; textureceiling="CAPOOL01"; lightlevel=160; }')
+        x=plan["width"]/2+2
+        corners=[(x,0),(x,1),(x+1,1),(x+1,0)]
+        for i,(a,b) in enumerate(zip(corners,corners[1:]+corners[:1])):
+            front=len(side)
+            side.append(f'sidedef {{ sector={control}; texturemiddle="CAPOOL01"; }}')
+            special="special=160; arg0=237; arg1=2; arg3=128;" if i==0 else ""
+            lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; blocking=true; {special} }}')
     if foliage:
         things=things+[(foliage,x,y,0,(),0) for x,y in trees]
     objects=[]

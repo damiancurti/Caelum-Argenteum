@@ -4,6 +4,20 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-284 - Walk both sides of snapped atlas sector boundaries
+
+Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #937 / 5.18.22,
+2026-11-28, Windows 11 and standalone GZDoom 4.14.2. See assets/validation_v5_18_22.
+
+Four paths built from the atlas looked continuous in the geometric route planner.
+Native player collision stopped on internal one-sided lines. Snapping adjacent
+surfaces to one map unit produced narrow faces that extended across the trail.
+Dropping a face by area could turn its long edge into an impassable wall.
+Node all boundaries together and assign every positive-area polygonized face
+a sector. Reject single-sided edges away from the actual perimeter. Walk the
+result with the normal actor radius and collision, including district crossings
+in both directions. Preserve separate checks for a gate that is intentionally closed.
+
 ## CA-KP-283 - Select the verifier checkpoint without suppressing narrative saves
 
 Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #468 / 5.18.2,

@@ -8671,16 +8671,16 @@ CA_ATLAS_CIRCLE = "circle";
 CA_ATLAS_DIAMOND = "diamond";
 CA_ATLAS_CROSS = "cross";
 CA_ATLAS_IMPRINTS = "Two surviving marks: %s and %s. Compare the other landmark.";
-CA_ATLAS_DISTRICT_MARK = "The surviving mark is a %s. Use that emblem on the district mechanism.";
-CA_ATLAS_SELECT = "Use the matching emblem on one of the three stands beside this site.";
+CA_ATLAS_DISTRICT_MARK = "The surviving mark is a %s. Use that setting on the district mechanism.";
+CA_ATLAS_SELECT = "Compare the evidence and use the matching setting on one of the three stands.";
 CA_ATLAS_MISMATCH = "The marks do not match. Recheck the original evidence.";
 [es]
 CA_ATLAS_CIRCLE = "círculo";
 CA_ATLAS_DIAMOND = "rombo";
 CA_ATLAS_CROSS = "aspa";
 CA_ATLAS_IMPRINTS = "Quedan dos marcas: %s y %s. Comparalas con las del otro hito.";
-CA_ATLAS_DISTRICT_MARK = "Se distingue esta marca: %s. Usá ese emblema en el mecanismo del barrio.";
-CA_ATLAS_SELECT = "Usá el emblema que coincide en uno de los tres soportes junto a este puesto.";
+CA_ATLAS_DISTRICT_MARK = "Se distingue esta marca: %s. Elegí esa opción en el mecanismo del barrio.";
+CA_ATLAS_SELECT = "Cotejá la evidencia y usá la opción que coincide en uno de los tres soportes.";
 CA_ATLAS_MISMATCH = "Las marcas difieren. Volvé a cotejar la evidencia original.";
 
 [enu default]
@@ -8699,3 +8699,25 @@ CA_ATLAS_REVISIT = "Activá %s acá para abrir el paso opcional de regreso.";
 CA_ATLAS_LANDMARK = "Surveyed landmark";
 [es]
 CA_ATLAS_LANDMARK = "Hito explorado";
+
+[enu default]
+CA_ATLAS_WEIGHT_SMALL = "small weight";
+CA_ATLAS_WEIGHT_MEDIUM = "medium weight";
+CA_ATLAS_WEIGHT_LARGE = "large weight";
+CA_ATLAS_WATER_LOW = "low water mark";
+CA_ATLAS_WATER_MEDIUM = "middle water mark";
+CA_ATLAS_WATER_HIGH = "high water mark";
+CA_ATLAS_RAIL_LEFT = "left siding";
+CA_ATLAS_RAIL_STRAIGHT = "straight rail";
+CA_ATLAS_RAIL_RIGHT = "right siding";
+
+[es]
+CA_ATLAS_WEIGHT_SMALL = "pesa chica";
+CA_ATLAS_WEIGHT_MEDIUM = "pesa mediana";
+CA_ATLAS_WEIGHT_LARGE = "pesa grande";
+CA_ATLAS_WATER_LOW = "cota baja";
+CA_ATLAS_WATER_MEDIUM = "cota media";
+CA_ATLAS_WATER_HIGH = "cota alta";
+CA_ATLAS_RAIL_LEFT = "desvío izquierdo";
+CA_ATLAS_RAIL_STRAIGHT = "vía recta";
+CA_ATLAS_RAIL_RIGHT = "desvío derecho";

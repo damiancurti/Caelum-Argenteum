@@ -1,0 +1,27 @@
+Model CaelumAtlasApparatus
+{
+    Path "models/caelum/atlas"
+    Scale 1 1 1
+    CorrectPixelStretch
+    DontCullBackFaces
+    Model 0 "scale_off.obj"
+    FrameIndex ATWM A 0 0
+    Model 0 "scale_level.obj"
+    FrameIndex ATWM B 0 0
+    Model 0 "waterwheel_0.obj"
+    FrameIndex ATWM C 0 0
+    Model 0 "waterwheel_1.obj"
+    FrameIndex ATWM D 0 0
+    Model 0 "waterwheel_2.obj"
+    FrameIndex ATWM E 0 0
+    Model 0 "waterwheel_3.obj"
+    FrameIndex ATWM F 0 0
+    Model 0 "flood_gauge.obj"
+    FrameIndex ATWM G 0 0
+    Path "models/caelum/vehicles"
+    Model 0 "ca_steam_train.obj"
+    FrameIndex ATWM H 0 0
+    Path "models/caelum/atlas"
+    Model 0 "lunar_ferry.obj"
+    FrameIndex ATWM I 0 0
+}

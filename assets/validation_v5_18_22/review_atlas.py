@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"assets/generators"))
@@ -13,9 +14,25 @@ from campaign_atlas import destinations
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game",type=Path,default=ROOT/"build/CaelumArgenteum-5.18.22-atlas/caelum_argenteum.ipk3")
+    parser.add_argument("--game",type=Path,help="Use an already packaged standalone game")
     args=parser.parse_args()
-    game=args.game.resolve(strict=True);engine=Path(os.environ.get("GZDOOM_EXE",r"C:\Program Files (x86)\GZDoom\gzdoom.exe"))
+    if args.game:
+        game=args.game.resolve(strict=True)
+    else:
+        directory=ROOT/"build/CaelumArgenteum-5.18.22-playtest"
+        game=directory/"caelum_argenteum.ipk3"
+        if not game.is_file():
+            directory.parent.mkdir(exist_ok=True,parents=True)
+            with tempfile.TemporaryDirectory(dir=directory.parent,prefix="atlas-pack-") as staging:
+                candidate=Path(staging)/"release"
+                print("Preparando el juego independiente para el atlas…",flush=True)
+                subprocess.run([sys.executable,str(ROOT/"build_release.py"),"--output",str(candidate)],cwd=ROOT,check=True)
+                try:
+                    candidate.rename(directory)
+                except FileExistsError:
+                    if not game.is_file():
+                        raise RuntimeError(f"La carpeta de destino está incompleta: {directory}")
+    engine=Path(os.environ.get("GZDOOM_EXE",r"C:\Program Files (x86)\GZDoom\gzdoom.exe"))
     rows=destinations(ROOT)
     keys={str(row["numero"]):(row["lump"],row["titulo"]) for row in rows}
     keys.update({"3b":("CABARRAS","Barracas al Sud · barrios y quintas"),"4b":("CABAPLAN","Buenos Aires · cuatro barrios")})
@@ -30,6 +47,7 @@ def main():
         print("1–3  Prólogo       3b  Afueras de Barracas       4b  Barrios de Buenos Aires")
         print("15   Córdoba      78  Embarcadero lunar         79  Cráter        80  Palacio")
         print("\nElegí un número del 1 al 80. «lista» muestra todos los destinos.")
+        print("5  Balanza del mercado     36  Tren del Cielo     68–71  Inmersión")
         print("En el atlas, Usar examina hitos y pistas. Las flechas conducen a otra zona.")
         print("Probá los cruces A–D en las dos ciudades y los emblemas junto al puesto P.")
         print("El audio está desactivado. Al salir del juego podés abrir otro mapa desde acá.")

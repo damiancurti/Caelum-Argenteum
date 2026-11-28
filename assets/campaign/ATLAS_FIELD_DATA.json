@@ -1,0 +1,140 @@
+{
+  "source_issue": 937,
+  "source_pdf": "assets/references/campaign_layouts_937/Atlas_bocetos_Caelum_80.pdf",
+  "foliage_editor_numbers": {
+    "BA": 18068,
+    "PA": 18062,
+    "ES": 18064,
+    "AT": 18065,
+    "CM": 18067,
+    "SE": 18054,
+    "YU": 18053,
+    "DE": 18055,
+    "CH": 18051,
+    "EP": 18052,
+    "CU": 18052,
+    "NO": 18050,
+    "PU": 18050,
+    "AN": 18059,
+    "TU": 18056,
+    "TF": 18057,
+    "CO": 18060
+  },
+  "folklore_encounters": {
+    "6": 32,
+    "7": 3,
+    "9": 44,
+    "10": 31,
+    "11": 27,
+    "19": 52,
+    "22": 51,
+    "24": 6,
+    "27": 33,
+    "29": 16,
+    "33": 9,
+    "34": 5,
+    "37": 43,
+    "40": 2,
+    "41": 20,
+    "45": 49,
+    "46": 52,
+    "49": 47,
+    "53": 58,
+    "55": 55,
+    "56": 34,
+    "57": 35,
+    "59": 54
+  },
+  "existing_character_encounters": {
+    "8": "CaelumRulo",
+    "12": "CaelumRonnie",
+    "17": "CaelumArgento",
+    "21": "CaelumCaella",
+    "50": "CaelumMandinga",
+    "51": "CaelumZupayColossus"
+  },
+  "city_side_connections": {
+    "4": [
+      [
+        6,
+        "B"
+      ]
+    ],
+    "6": [
+      [
+        4,
+        "a"
+      ]
+    ],
+    "15": [
+      [
+        17,
+        "D"
+      ],
+      [
+        18,
+        "C"
+      ]
+    ],
+    "17": [
+      [
+        15,
+        "a"
+      ]
+    ],
+    "18": [
+      [
+        15,
+        "a"
+      ]
+    ]
+  },
+  "optional_return_powers": {
+    "8": 11,
+    "21": 2,
+    "23": 1,
+    "25": 5,
+    "29": 3,
+    "38": 8,
+    "48": 13,
+    "50": 5,
+    "62": 16,
+    "74": 18
+  },
+  "dive_landmarks": {
+    "68": "2",
+    "69": "2",
+    "70": "3",
+    "71": "2"
+  },
+  "submerged_destinations": [
+    68,
+    69,
+    70,
+    71,
+    72
+  ],
+  "night_skies": {
+    "78": "CAATNITE",
+    "79": "CAATLUNA"
+  },
+  "puzzle_indicators": {
+    "weight": [
+      5,
+      38
+    ],
+    "water": [
+      9,
+      12,
+      22,
+      27,
+      46
+    ],
+    "rail": [
+      36
+    ],
+    "water_district_pages": [
+      10
+    ]
+  }
+}

@@ -1702,3 +1702,7 @@ src/caelum/data/CaelumAtlasHubData.zs text eol=lf
 src/caelum/data/CaelumAtlasLayoutData.zs text eol=lf
 src/caelum/data/atlas_layouts.mapinfo text eol=lf
 src/caelum/world/CaelumAtlasSites.zs text eol=lf
+assets/campaign/ATLAS_FIELD_DATA.json text eol=lf
+assets/generators/atlas_machinery.py text eol=lf
+src/models/caelum/atlas/*.obj text eol=lf
+src/caelum/data/atlas_apparatus.modeldef text eol=lf

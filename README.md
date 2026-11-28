@@ -8,6 +8,8 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.22.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
+Open the [campaign atlas terminal](assets/validation_v5_18_22/Atlas.cmd) to explore the numbered maps with sound off. It prepares an independent build on first use. Enter 3b or 4b for the Barracas and Buenos Aires extensions, 15 for Córdoba, 68–71 for the dive sites, and 78–80 for the lunar route. The palace audience and the Selene design proposal are available for review.
+
 On Windows, run [the silent model inspection room](assets/validation_v5_18_14/Revisar.cmd) from the source checkout. F6 opens the stationary gallery, F7 the death roster, and F8 Zupay's ground slam. Use Page Up and Page Down to select a figure and R to replay its fall.
 
 Open the [model inspection terminal](assets/validation_v5_18_10/Galeria.cmd) on Windows with Python, Pillow and GZDoom 4.14.2 installed. It builds the current independent game if needed. WASD and the mouse move around the room. Page Up and Page Down step through the roster. Keys 1 through 6 jump to players, new creatures, the bull, the bestiary, clothing and equipment. The numbered catalogue is generated in `build/model-gallery/catalogo.txt`.

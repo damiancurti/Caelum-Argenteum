@@ -603,7 +603,7 @@ map CAAT78 "El embarcadero del cielo nocturno"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAATNITE", 0
 }
 
 map CAAT79 "La Luna, el cráter de El Mundo"
@@ -611,7 +611,7 @@ map CAAT79 "La Luna, el cráter de El Mundo"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAATLUNA", 0
 }
 
 map CAAT80 "La Luna, el palacio de Selene"
@@ -627,4 +627,5 @@ DoomEdNums { 31970 = CaelumAtlasSite
  31972 = CaelumAtlasWitness
  31973 = CaelumAtlasSeal
  31974 = CaelumAtlasEncounter
- 31975 = CaelumAtlasRevisit }
+ 31975 = CaelumAtlasRevisit
+ 31976 = CaelumAtlasApparatus }

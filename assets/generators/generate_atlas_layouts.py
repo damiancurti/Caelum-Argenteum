@@ -6,23 +6,19 @@ import math
 import re
 from pathlib import Path
 
-from atlas_terrain import REVISIT,compile_map
+from atlas_terrain import FIELD_DATA, REVISIT, compile_map
 from atlas_waymarks import signs
+from atlas_machinery import resources as machinery
 from campaign_atlas import ROOT, destinations
 from read_campaign_plans import read
 
 OUTSKIRTS = {3: "CABARRAS", 4: "CABAPLAN"}
 LABELS = "1234abXPEHABCD"
 SITE, PASSAGE, WITNESS, SEAL, ENCOUNTER = 31970, 31971, 31972, 31973, 31974
-FOREST = dict(BA=18068, PA=18062, ES=18064, AT=18065, CM=18067, SE=18054, YU=18053, DE=18055, CH=18051, EP=18052, CU=18052,
-              NO=18050, PU=18050, AN=18059, TU=18056, TF=18057, CO=18060)
-# Extra physical connections are listed in the city detail sheets.
-BRANCHES = {4: [(6,"B")], 6: [(4,"a")], 15: [(17,"D"),(18,"C")],
-            17: [(15,"a")], 18: [(15,"a")]}
-FOLK = {6:32,7:3,9:44,10:31,11:27,19:52,22:51,24:6,27:33,29:16,33:9,
-        34:5,37:43,40:2,41:20,45:49,46:52,49:47,53:58,55:55,56:34,57:35,59:54}
-BODIES = {8:"CaelumRulo",12:"CaelumRonnie",17:"CaelumArgento",21:"CaelumCaella",
-          50:"CaelumMandinga",51:"CaelumZupayColossus"}
+FOREST=FIELD_DATA["foliage_editor_numbers"]
+BRANCHES={int(sheet):links for sheet,links in FIELD_DATA["city_side_connections"].items()}
+FOLK={int(sheet):actor for sheet,actor in FIELD_DATA["folklore_encounters"].items()}
+BODIES={int(sheet):actor for sheet,actor in FIELD_DATA["existing_character_encounters"].items()}
 
 
 def lump(n):
@@ -94,6 +90,15 @@ def features(plan,row,catalogue):
         typ=WITNESS if key=="H" else ENCOUNTER if key=="E" and not page else SITE
         things.append((typ,x,y,0,(n,kind,i,page,seal),32000+i))
         annotations.append(note)
+        if key=="P" and (n in (5,12,36) or (n==15 and page==10)):
+            kind=0 if n==5 else 3 if n==36 else 1
+            target=points["4"]
+            facing=round(math.degrees(math.atan2(target[1]-y,target[0]-x)))%360
+            things.append((31976,x+4,y-4 if n!=36 else y-17,(facing+90)%360,(kind,facing),33400+page))
+        if key in "X2" and n in (9,19,20,22,24,27,46,57) or key=="X" and n==15 and page==10:
+            things.append((31976,x+2.8,y-1,0,(2,),0))
+        if key=="4" and n==78:
+            things.append((31976,x+4.5,y-4,0,(4,),33400))
         if key=="b" and n in REVISIT:
             things.append((31975,x-2.4,y+2,0,(n,REVISIT[n]),32620))
         if key=="H":
@@ -155,6 +160,7 @@ def build(root,check):
         else:
             target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
     for filename,pixels in signs(root):output(filename,pixels)
+    for filename,model in machinery():output(filename,model)
     for row in rows[2:]:
         n=row["numero"];plan=plans[n];name=lump(n)
         things,annotations,foe=features(plan,row,catalogue)
@@ -162,7 +168,8 @@ def build(root,check):
         output(f"src/maps/{name}.wad",data)
         manifest[name]=dict(sheet=n,page=plan["page"],metres=[plan["width"],plan["height"]],
                             sha256=hashlib.sha256(data).hexdigest(),**counts)
-        declarations.append(f'map {name} {quote(row["titulo"])}\n{{\n cluster = 434\n nointermission\n UnFreezeSinglePlayerConversations\n sky1 = "CABASKY", 0\n}}\n')
+        sky=FIELD_DATA["night_skies"].get(str(n),"CABASKY")
+        declarations.append(f'map {name} {quote(row["titulo"])}\n{{\n cluster = 434\n nointermission\n UnFreezeSinglePlayerConversations\n sky1 = "{sky}", 0\n}}\n')
         scripts.append(f"case {n}: {{ static const String notes[] = {{{', '.join(map(quote,annotations))}}}; return idx>=0 && idx<notes.Size()?notes[idx]:\"\"; }}")
         foes.append(quote(foe))
         titles.append(quote(row["titulo"]))
@@ -170,11 +177,18 @@ def build(root,check):
         spanish.append(quote(row["objetivo"]))
         print(f'{name}: {counts}',flush=True)
     output("assets/campaign/ATLAS_LAYOUTS.json",(json.dumps(manifest,indent=2)+"\n").encode())
-    declarations.append('DoomEdNums { 31970 = CaelumAtlasSite\n 31971 = CaelumAtlasPassage\n 31972 = CaelumAtlasWitness\n 31973 = CaelumAtlasSeal\n 31974 = CaelumAtlasEncounter\n 31975 = CaelumAtlasRevisit }\n')
+    declarations.append('DoomEdNums { 31970 = CaelumAtlasSite\n 31971 = CaelumAtlasPassage\n 31972 = CaelumAtlasWitness\n 31973 = CaelumAtlasSeal\n 31974 = CaelumAtlasEncounter\n 31975 = CaelumAtlasRevisit\n 31976 = CaelumAtlasApparatus }\n')
     output("src/caelum/data/atlas_layouts.mapinfo",("\n".join(declarations)).encode())
     code='// Generado de las leyendas y las posiciones del atlas de trazados.\nclass CaelumAtlasLayoutData : Object {\n'
     for fn,vals in [('Opponent',foes),('Title',titles),('BriefEnglish',briefs),('BriefSpanish',spanish)]:
         code+=f' static clearscope String {fn}(int sheet) {{ static const String values[] = {{{", ".join(vals)}}}; return sheet>=3 && sheet<=80?values[sheet-3]:""; }}\n'
+    themes=FIELD_DATA["puzzle_indicators"]
+    code+=" static clearscope int Indicator(int sheet,int page) {\n"
+    for index,key in enumerate(("weight","water","rail"),1):
+        choices=" || ".join(f"sheet=={i}" for i in themes[key])
+        code+=f" if(page==0 && ({choices}))return {index};\n"
+    district=" || ".join(f"page=={i}" for i in themes["water_district_pages"])
+    code+=f" if(sheet==15 && ({district}))return 2;\n return 0; }}\n"
     code+=' static clearscope String Note(int sheet,int idx) { switch(sheet) {\n'+'\n'.join(scripts)+'\n} return ""; }\n}\n'
     output("src/caelum/data/CaelumAtlasLayoutData.zs",code.encode())
     catpath="assets/map_catalogue/MAPS.json"

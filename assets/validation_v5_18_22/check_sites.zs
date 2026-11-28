@@ -26,6 +26,9 @@ class Atlas937Sites : EventHandler
             int card=CaelumAtlasData.Card(n);
             let record=user.GetPersistentCharacterState(false);
             Check(record!=null && record.ArcanaAvailable[card],"personal source");
+            let sectors=level.CreateSectorTagIterator(9370);int index,count=0;
+            while((index=sectors.Next())>=0){Check(level.sectors[index].floorplane.ZatPoint((0,0))<1,"physical return gate");count++;}
+            Check(count>0,"registered gate floor");
             Console.Printf("ATLAS937 RETAIN %s failures=%d",level.MapName,Failed);return;
         }
         if(e.Name=="atlas_next" || e.Name=="atlas_back")
@@ -74,6 +77,9 @@ class Atlas937Sites : EventHandler
             if(site==null || site.args[1]!=CaelumAtlasSite.PUZZLE)continue;
             let first=CaelumAtlasSeal(ActorIterator.Create(33000+i*3,"CaelumAtlasSeal").Next());
             if(first==null)continue;
+            if(n==5 || n==38)Check(first.sprite==Actor.GetSpriteIndex("ATWG"),"physical weight markings");
+            if(n==36)Check(first.sprite==Actor.GetSpriteIndex("ATRL"),"rail siding markings");
+            if(n==9 || (n==15 && first.args[3]==10))Check(first.sprite==Actor.GetSpriteIndex("ATWL"),"flood level markings");
             int answer=(first.args[4]+first.args[3])%3;
             let wrong=ActorIterator.Create(33000+i*3+(answer+1)%3,"CaelumAtlasSeal").Next();
             let right=ActorIterator.Create(33000+i*3+answer,"CaelumAtlasSeal").Next();
@@ -94,6 +100,12 @@ class Atlas937Sites : EventHandler
         {
             int card=CaelumAtlasData.Card(n);let record=user.GetPersistentCharacterState(false);
             Check(record!=null && record.ArcanaAvailable[card] && !record.TarotOwned[card],"offer and personal capture");
+        }
+        if(n==5 || n==12 || n==36 || n==15 || n==78)
+        {
+            int tag=n==15?33410:33400;
+            let rig=CaelumAtlasApparatus(ActorIterator.Create(tag,"CaelumAtlasApparatus").Next());
+            Check(rig!=null && rig.Operated,"working scale, wheel, turntable or lunar vessel");
         }
         Console.Printf("ATLAS937 INTERACT %s notes=%d puzzles=%d districts=%d failures=%d",level.MapName,notes,panels,districts,Failed);
     }
