@@ -5,6 +5,7 @@ class CaelumAtlasSite : Actor
     enum SiteKind { FIRST, SECOND, THIRD, FOURTH, SIDE_A, SIDE_B, DISCOVERY, PUZZLE, ENCOUNTER, INHABITANT }
     int Seen, DistrictClues, DistrictSolved;
     bool Resolved, EncounterStarted, RevisitOpened;
+    int PlantingRevision;
     Actor Opponent;
 
     static CaelumAtlasSite Journal()
@@ -283,6 +284,12 @@ class CaelumAtlasHubEvents : EventHandler
 {
     override void WorldLoaded(WorldEvent e)
     {
+        let site=CaelumAtlasSite.Journal();
+        if(site!=null && site.PlantingRevision<1)
+        {
+            CaelumAtlasPlantings.Install(site.args[0]);
+            site.PlantingRevision=1;
+        }
         int core=level.MapName=="MAP03"?83:level.MapName=="CABAIRES"?84:0;
         if(core==0 || ActorIterator.Create(32510,"CaelumAtlasPassage").Next()!=null)return;
         let marker=CaelumAtlasPassage(Actor.Spawn("CaelumAtlasPassage",CaelumAtlasHubData.CoreExit(core),NO_REPLACE));

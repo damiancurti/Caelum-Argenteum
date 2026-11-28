@@ -13,6 +13,7 @@ from atlas_terrain import geometry,polygon_parts
 from campaign_atlas import destinations
 from generate_atlas_layouts import features,lump
 from read_campaign_plans import read
+from atlas_ecology import DATA, Habitat, vegetation
 from shapely import union_all
 from shapely.geometry import LineString,Point,Polygon,box
 from shapely.prepared import prep
@@ -24,7 +25,7 @@ class Navigation:
         self.scale=3
         self.w,self.h=plan["width"],plan["height"]
         areas,trees=geometry(plan)
-        solids=[p for role,p in areas if role in ("rock","wall","chamber") or role.startswith("gate")]
+        solids=[p for role,p in areas if role in ("rock","wall","window","doorway","chamber") or role.startswith("gate")]
         solids.extend(Point(x,y).buffer(3.2 if typ in (18004,18007,30987) else .65) for typ,x,y,ang,args,tid in things if (31970<=typ<31976) or typ in (18004,18007,30987))
         solids.extend(Point(x,y).buffer(1.2) for x,y in trees)
         blocked=union_all(solids).buffer(1.15,quad_segs=3)
@@ -83,6 +84,9 @@ class Navigation:
 
 def route(plan,row,cats):
     things,_,_=features(plan,row,cats);nav=Navigation(plan,things)
+    if row["region_id"] in DATA["palettes"] and row["numero"] not in DATA["excluded_sheets"]:
+        planted=vegetation(Habitat(plan,row,cats),row)
+        nav.obstacles=prep(union_all([nav.obstacles.context,*(Point(x/32,y/32).buffer(4) for _,x,y,_ in planted)]))
     points=dict(plan["markers"])
     start=next((x,y) for typ,x,y,_,args,_ in things if typ==1 and args==(0,))
     current=start;result=[];crossings=0

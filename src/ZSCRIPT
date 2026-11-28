@@ -678,5 +678,6 @@ version "4.14"
 
 #include "caelum/data/CaelumAtlasHubData.zs"
 #include "caelum/data/CaelumAtlasLayoutData.zs"
+#include "caelum/data/CaelumAtlasPlantings.zs"
 #include "caelum/world/CaelumAtlasSites.zs"
 #include "caelum/world/CaelumAtlasApparatus.zs"
