@@ -43,6 +43,9 @@ SCRIPT=r'''class AtlasHouseProbe : EventHandler
             Check(moved,"walk across the threshold");
             u.SetOrigin(Mid+56*Inward,false);u.Angle=angle+180;u.Pitch=0;u.Vel=(0,0,0);
         }
+        if(e.Name=="house_closed_again"){
+            Check(Trace(u,Mid+32*Inward+(0,0,60),VectorAngle(-Inward.X,-Inward.Y),0,64),"reclosed after use");
+        }
         if(e.Name=="house_return"){
             Check(!Trace(u,Mid+32*Inward+(0,0,60),VectorAngle(-Inward.X,-Inward.Y),0,64),"opened from interior");
             Console.Printf("HOUSE941 DONE failures=%d",Failures);
@@ -56,6 +59,7 @@ SCRIPT=r'''class AtlasHouseProbe : EventHandler
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("game",type=Path);p.add_argument("out",type=Path)
+    p.add_argument("--overlay",type=Path,action="append",default=[])
     args=p.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);plans=read(ROOT);results={}
     for sheet,name in ((3,"CABARRAS"),(4,"CABAPLAN"),(15,"CAAT15")):
         found={"doors":[],"windows":[]};geometry(plans[sheet],found)
@@ -73,8 +77,8 @@ def main():
         folder=out/name;folder.mkdir(exist_ok=True);probe=folder/"house.pk3"
         with zipfile.ZipFile(probe,"w") as z:
             z.writestr("ZSCRIPT",'version "4.14.2"\n'+source);z.writestr("MAPINFO",'gameinfo { AddEventHandlers="AtlasHouseProbe" }')
-        cmd="wait 120; netevent house_start; wait 8; +use; wait 2; -use; wait 24; netevent house_open; wait 230; +use; wait 2; -use; wait 24; netevent house_return; netevent house_photo; wait 12; screenshot house.png; wait 8; quit"
-        log=run(args.game.resolve(),folder,["+map",name],cmd,[probe],timeout=240)
+        cmd="wait 120; netevent house_start; wait 8; +use; wait 2; -use; wait 45; netevent house_open; wait 230; netevent house_closed_again; +use; wait 2; -use; wait 45; netevent house_return; netevent house_photo; wait 12; screenshot house.png; wait 8; quit"
+        log=run(args.game.resolve(),folder,["+map",name],cmd,[*(a.resolve() for a in args.overlay),probe],timeout=420)
         results[name]=[line for line in log.splitlines() if line.startswith("HOUSE941")]
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
     if not all("HOUSE941 DONE failures=0" in v for v in results.values()):raise SystemExit(1)

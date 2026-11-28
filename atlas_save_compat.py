@@ -30,9 +30,11 @@ def overlay_for(save,game,cache):
             name=entry[:-9].upper()
             if name not in old_hashes:continue
             digest=bytes(json.loads(slot.read(entry))["checksum"]).hex()
-            if digest!=old_hashes[name]:continue
             member=f"maps/{name}.wad"
-            if textmap_md5(current.read(member))!=digest:selected.append(member)
+            if textmap_md5(current.read(member))==digest:continue
+            if digest!=old_hashes[name]:
+                raise ValueError(f"{name}: unknown atlas geometry {digest}. Open this save with its original release.")
+            selected.append(member)
         if not selected:return None
         selected.sort()
         key=hashlib.sha256("".join(old_hashes[Path(x).stem] for x in selected).encode()).hexdigest()

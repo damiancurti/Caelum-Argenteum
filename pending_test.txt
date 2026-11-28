@@ -7,3 +7,8 @@ CA937-ATLAS-01 | Origin: 5.18.22 / #937
 Prerequisites: independent atlas build in GZDoom 4.14.2.
 Steps: Enter 3b and 4b in the atlas terminal for the original cities’ extensions. Cross A–D in both directions in Buenos Aires (4b) and Córdoba (15). Compare the weights at the market (5), the mill water marks (15), the railway alignment (36) and full immersion and recovery (68–71). Use a saved slot to revisit an unlocked path. Follow the dock, crater and palace return route on sheets 78–80.
 Expected: The routes and neighborhoods match their numbered sheets. Travel and revisits preserve the player and services.
+
+CA941-HOUSES-01 | Origin: 5.18.24 / #941
+Prerequisites: standalone atlas review, GZDoom 4.14.2.
+Steps: Open the Barracas outskirts, inspect a street window, use the wooden door and enter. Wait for it to close and use it again from inside. Look at the same roof from the street and the room.
+Expected: The roof ends at one storey, the sill and wooden panel block movement, and the open door allows passage from both sides.

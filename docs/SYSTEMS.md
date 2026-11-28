@@ -2,6 +2,11 @@
 
 Documentation version: **5.18.25** - 2026-11-28.
 
+## Atlas house entrances
+
+Use a wooden street door from either side to lower its solid panel. It returns after the native delay. A sill allows a view into the room above 64 map units. The ceiling is at 160 units and the upper roof surface is at 184. The original city cores retain their own doors.
+
+
 ## 5.18.22 - Atlas navigation and capture review (#937)
 
 Use the arrows to travel. Walking between the four sectors of either large city keeps the player in the same level. The core streets and services of MAP03 and CABAIRES retain their saved geometry. The outer neighborhoods share the campaign hub. Travel uses the existing consent and justice machinery. On the outskirts of Barracas the occupation check still applies to departure.

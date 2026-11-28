@@ -33,11 +33,11 @@ def measure(game,layer,folder,width,height,repeat):
         z.writestr("ZSCRIPT",'version "4.14.2"\n'+(HERE/"siege.zs").read_text("utf8").replace("ORDER",str(repeat)))
         z.writestr("MAPINFO",'gameinfo { AddEventHandlers="CaelumSiegeSurvey" }')
     ini=folder/"native.ini"
-    ini.write_text(f"[GlobalSettings]\nvid_vsync=false\nvid_maxfps=0\ncl_capfps=false\nvid_preferbackend=1\nvid_fullscreen=false\nvid_activeinbackground=true\nvid_lowerinbackground=false\ni_pauseinbackground=false\nwin_w={width+16}\nwin_h={height+39}\nvid_defwidth={width}\nvid_defheight={height}\nsnd_mastervolume=0\nuse_mouse=false\n")
+    ini.write_text(f"[GlobalSettings]\nvid_vsync=false\nvid_maxfps=0\ncl_capfps=false\nvid_preferbackend=1\nvid_fullscreen={'true' if height==1080 else 'false'}\nvid_activeinbackground=true\nvid_lowerinbackground=false\ni_pauseinbackground=false\nwin_w={width+16}\nwin_h={height+39}\nvid_defwidth={width}\nvid_defheight={height}\nsnd_mastervolume=0\nuse_mouse=false\n")
     commands=folder/"finish.cfg";commands.write_text("wait 8110; quit\n")
     trace=folder/"presents.csv";log=folder/"engine.log"
     env=os.environ.copy();env.update(VK_LAYER_PATH=str(layer),VK_INSTANCE_LAYERS="VK_LAYER_CA_presentation",CA_PRESENT_TRACE=str(trace))
-    args=[str(ENGINE),"-iwad",str(game),"-file",str(overlay),"-noautoload","-nosound","-nomouse","-rngseed","428","-window","-width",str(width),"-height",str(height),
+    args=[str(ENGINE),"-iwad",str(game),"-file",str(overlay),"-noautoload","-nosound","-nomouse","-rngseed","428","-fullscreen" if height==1080 else "-window","-width",str(width),"-height",str(height),
           "-config",str(ini),"-savedir",str(folder),"+map","MAP03","+logfile",str(log),"+exec",str(commands)]
     stamps={}
     with (folder/"process.log").open("wb") as stream:
@@ -77,7 +77,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("game","layer","out"):p.add_argument(arg,type=Path)
     a=p.parse_args();game=a.game.resolve();layer=a.layer.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    meta={"game_sha256":digest(game),"layer_sha256":digest(layer/"ca_presentation.dll"),"seed":428,"runs":{}}
+    meta={"engine":"GZDoom 4.14.2","renderer":"Vulkan","window_mode":{"1280x720":"window","1920x1080":"fullscreen"},"audio":"disabled","v_sync":False,"game_sha256":digest(game),"layer_sha256":digest(layer/"ca_presentation.dll"),"seed":428,"runs":{}}
     for repeat in range(3):
         for w,h in (SIZES if repeat%2==0 else reversed(SIZES)):
             key=f"{w}x{h}-r{repeat+1}";folder=out/key
