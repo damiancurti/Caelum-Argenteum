@@ -5842,8 +5842,3 @@ Graphic "CA518_DOMIZ0_1", 142, 88 { Patch "graphics/caelum/death_repair/domingo-
 #include "caelum/data/zupay_slam.textures"
 
 #include "caelum/data/palomo_fall.textures"
-
-
-// Cielos del embarcadero y del cráter lunar, según las fichas 78 y 79.
-Texture "CAATNITE", 1024, 256 { Patch "graphics/ca_atlas/CAATNITE.png", 0, 0 }
-Texture "CAATLUNA", 1024, 256 { Patch "graphics/ca_atlas/CAATLUNA.png", 0, 0 }

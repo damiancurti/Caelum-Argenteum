@@ -19,7 +19,7 @@ def main():
     if args.game:
         game=args.game.resolve(strict=True)
     else:
-        directory=ROOT/"build/CaelumArgenteum-5.18.22-playtest"
+        directory=ROOT/"build/CaelumArgenteum-5.18.22-atlas-review"
         game=directory/"caelum_argenteum.ipk3"
         if not game.is_file():
             directory.parent.mkdir(exist_ok=True,parents=True)
@@ -51,14 +51,20 @@ def main():
         print("En el atlas, Usar examina hitos y pistas. Las flechas conducen a otra zona.")
         print("Probá los cruces A–D en las dos ciudades y los emblemas junto al puesto P.")
         print("El audio está desactivado. Al salir del juego podés abrir otro mapa desde acá.")
+        print("«pieles» abre los cinco modelos pintados de Buenos Aires.")
         print("Los guardados de esta prueba están en",folder)
         while True:
-            try:key=input("\nMapa, lista, cargar o salir > ").strip().lower()
+            try:key=input("\nMapa, lista, pieles, cargar o salir > ").strip().lower()
             except (KeyboardInterrupt,EOFError):break
             if key in ("salir","q"):break
             if key=="lista":
                 for row in rows:print(f'{row["numero"]:2}  {row["titulo"]}')
                 print("3b  Barrios de Barracas\n4b  Barrios de Buenos Aires");continue
+            if key=="pieles":
+                result=subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_21/animated_skins.py"),
+                                       str(game),str(folder/"pieles"),"--interactive"],cwd=ROOT)
+                if result.returncode:print("Revisá el registro del probador en",folder/"pieles")
+                continue
             if key=="cargar":
                 saves=sorted(folder.glob("*.zds"),key=lambda p:-p.stat().st_mtime)
                 if not saves:print("Todavía no hay guardados de prueba.");continue
