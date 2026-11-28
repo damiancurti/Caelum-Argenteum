@@ -1,0 +1,63 @@
+Model CaelumWildCapybara
+{
+    Path "models/caelum/fauna"
+    Model 0 "capybara.md3"
+    Skin 0 "capybara.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex ACPY A 0 0
+    FrameIndex ACPY B 0 1
+    FrameIndex ACPY C 0 2
+    FrameIndex ACPY D 0 3
+    FrameIndex ACPY E 0 4
+    FrameIndex ACPY F 0 5
+    FrameIndex ACPY G 0 6
+    FrameIndex ACPY H 0 7
+    FrameIndex ACPY I 0 8
+    FrameIndex ACPY J 0 9
+    FrameIndex ACPY K 0 10
+    FrameIndex ACPY L 0 11
+}
+
+Model CaelumWildRhea
+{
+    Path "models/caelum/fauna"
+    Model 0 "rhea.md3"
+    Skin 0 "rhea.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex ARHE A 0 0
+    FrameIndex ARHE B 0 1
+    FrameIndex ARHE C 0 2
+    FrameIndex ARHE D 0 3
+    FrameIndex ARHE E 0 4
+    FrameIndex ARHE F 0 5
+    FrameIndex ARHE G 0 6
+    FrameIndex ARHE H 0 7
+    FrameIndex ARHE I 0 8
+    FrameIndex ARHE J 0 9
+    FrameIndex ARHE K 0 10
+    FrameIndex ARHE L 0 11
+}
+
+Model CaelumWildGuanaco
+{
+    Path "models/caelum/fauna"
+    Model 0 "guanaco.md3"
+    Skin 0 "guanaco.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex AGUA A 0 0
+    FrameIndex AGUA B 0 1
+    FrameIndex AGUA C 0 2
+    FrameIndex AGUA D 0 3
+    FrameIndex AGUA E 0 4
+    FrameIndex AGUA F 0 5
+    FrameIndex AGUA G 0 6
+    FrameIndex AGUA H 0 7
+    FrameIndex AGUA I 0 8
+    FrameIndex AGUA J 0 9
+    FrameIndex AGUA K 0 10
+    FrameIndex AGUA L 0 11
+}
+

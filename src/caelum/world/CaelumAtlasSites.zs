@@ -5,7 +5,7 @@ class CaelumAtlasSite : Actor
     enum SiteKind { FIRST, SECOND, THIRD, FOURTH, SIDE_A, SIDE_B, DISCOVERY, PUZZLE, ENCOUNTER, INHABITANT }
     int Seen, DistrictClues, DistrictSolved;
     bool Resolved, EncounterStarted, RevisitOpened;
-    int PlantingRevision;
+    int PlantingRevision, WildlifeRevision;
     Actor Opponent;
 
     static CaelumAtlasSite Journal()
@@ -304,6 +304,11 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
         {
             CaelumAtlasPlantings.Install(site.args[0]);
             site.PlantingRevision=1;
+        }
+        if(site!=null && site.WildlifeRevision<1)
+        {
+            CaelumWildlifePlacement.Install(site.args[0]);
+            site.WildlifeRevision=1;
         }
     }
 }

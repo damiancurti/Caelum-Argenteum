@@ -1,6 +1,11 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.25** - 2026-11-28.
+Documentation version: **5.18.26** - 2026-11-28.
+
+## Native wildlife of the atlas
+
+Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, a locally authored texture and twelve matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
+
 
 ## Regional planting along the atlas
 

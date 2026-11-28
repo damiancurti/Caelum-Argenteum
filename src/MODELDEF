@@ -4839,3 +4839,5 @@ Model CaelumBarricadeVisual
 #include "caelum/data/bestiary_deaths.modeldef"
 
 #include "caelum/data/atlas_apparatus.modeldef"
+
+#include "caelum/data/atlas_wildlife.modeldef"
