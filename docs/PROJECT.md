@@ -1,6 +1,23 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.21** - 2026-11-28.
+Documentation version: **5.18.22** - 2026-11-28.
+
+## 5.18.22 - Playable atlas layouts (#937)
+
+The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+### Selene encounter proposal for author review
+
+At landmark 3 on sheet 80, Selene appears as the figure behind the voice heard in the mansion. Her face uses painted planes in the style of the existing witches. The silver crescent of her mantle makes her silhouette readable from the opposite gallery. A dark inner lining becomes visible as she turns. Both attacks give a visual cue before their sound, so the fight can be played muted.
+
+| Moment | What the player sees and can do |
+| --- | --- |
+| Audience | The atrium and balcony remain accessible. The chamber threshold checks whether one consenting participant personally has all 78 essences and at least +250 reputation with one eligible faction. |
+| First half | Selene traces a crescent along the floor. The line brightens before the sweep. The player can move through the open side or shelter behind a pier. The recovery exposes Selene to the existing unified Tarot power. |
+| Second half | The mantle opens and a band of shadow travels between the two galleries. Following its trailing edge gives a route back into the chamber. The crescent retains its original cue. |
+| Defeat and return | The mantle falls as Selene kneels. The balcony leads back to the crater. The party keeps its cards and may revisit the campaign. A saved victory suppresses a second encounter. |
+
+For an isolated tuning build, start with Zupay's existing 44,022 health as the upper reference and try Selene at half that value (22,011). Start the gallery pattern at half health, with a two-second visual warning and a three-second recovery. Keep the current Tarot activation, cooldown and deity-damage rules. Compare one complete fight solo and with two consenting players before settling on damage, health or timing. These values and phases are proposed for review. The current build checks the audience conditions and keeps the combat chamber closed.
 
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 

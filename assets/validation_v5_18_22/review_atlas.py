@@ -1,0 +1,61 @@
+"""Author's interactive atlas review. Keeps saves/config separate and starts GZDoom muted."""
+import argparse
+import ctypes
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"assets/generators"))
+from campaign_atlas import destinations
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game",type=Path,default=ROOT/"build/CaelumArgenteum-5.18.22-atlas/caelum_argenteum.ipk3")
+    args=parser.parse_args()
+    game=args.game.resolve(strict=True);engine=Path(os.environ.get("GZDOOM_EXE",r"C:\Program Files (x86)\GZDoom\gzdoom.exe"))
+    rows=destinations(ROOT)
+    keys={str(row["numero"]):(row["lump"],row["titulo"]) for row in rows}
+    keys.update({"3b":("CABARRAS","Barracas al Sud · barrios y quintas"),"4b":("CABAPLAN","Buenos Aires · cuatro barrios")})
+    folder=ROOT/"build/issue937-prueba-del-autor";folder.mkdir(exist_ok=True,parents=True)
+    config=folder/"galeria.ini"
+    if not config.exists():config.write_text("[GlobalSettings]\nvid_fullscreen=false\nvid_preferbackend=1\nlanguage=es\nsnd_mastervolume=0\n",encoding="utf8")
+    awake=ctypes.windll.kernel32.SetThreadExecutionState
+    awake.argtypes=[ctypes.c_uint];awake.restype=ctypes.c_uint
+    awake(0x80000001)
+    try:
+        print("\nCAELUM ARGENTEUM  ·  ATLAS DE CAMPAÑA\n")
+        print("1–3  Prólogo       3b  Afueras de Barracas       4b  Barrios de Buenos Aires")
+        print("15   Córdoba      78  Embarcadero lunar         79  Cráter        80  Palacio")
+        print("\nElegí un número del 1 al 80. «lista» muestra todos los destinos.")
+        print("En el atlas, Usar examina hitos y pistas. Las flechas conducen a otra zona.")
+        print("Probá los cruces A–D en las dos ciudades y los emblemas junto al puesto P.")
+        print("El audio está desactivado. Al salir del juego podés abrir otro mapa desde acá.")
+        print("Los guardados de esta prueba están en",folder)
+        while True:
+            try:key=input("\nMapa, lista, cargar o salir > ").strip().lower()
+            except (KeyboardInterrupt,EOFError):break
+            if key in ("salir","q"):break
+            if key=="lista":
+                for row in rows:print(f'{row["numero"]:2}  {row["titulo"]}')
+                print("3b  Barrios de Barracas\n4b  Barrios de Buenos Aires");continue
+            if key=="cargar":
+                saves=sorted(folder.glob("*.zds"),key=lambda p:-p.stat().st_mtime)
+                if not saves:print("Todavía no hay guardados de prueba.");continue
+                for i,save in enumerate(saves,1):print(i,save.name)
+                choice=input("Guardado > ").strip()
+                if not choice.isdecimal() or not 1<=int(choice)<=len(saves):continue
+                entry=["-loadgame",saves[int(choice)-1].name]
+            else:
+                if key.isdecimal():key=str(int(key))
+                if key not in keys:print("Escribí un número del 1 al 80, 3b o 4b.");continue
+                name,title=keys[key];entry=["+map",name];print("\nAbriendo",title,flush=True)
+            code=subprocess.call([str(engine),"-noautoload","-nosound","-iwad",str(game),"-config",str(config),"-savedir",str(folder),
+                                  "-window","+snd_mastervolume","0","+logfile",str(folder/"engine.log"),*entry],cwd=folder)
+            if code:print("GZDoom salió con código",code,"·",folder/"engine.log")
+    finally:awake(0x80000000)
+
+
+if __name__=="__main__":main()

@@ -8638,3 +8638,64 @@ CA_POI_STATION = "Estación";
 CA_POI_TRANSPORT = "Transporte";
 CA_TAROT_CAPACITY_REMOVE = "Liberá los espacios adicionales de cartas o de la Caja antes de quitar este Arcano.";
 CA_TAROT_ORDER = "Lugar en la secuencia: %d. Equipar una carta la coloca al final.";
+
+[enu default]
+CA_ATLAS_WORLD = "The World can be captured here after acquiring the other 77 essences. The return dock is open.";
+CA_ATLAS_EVIDENCE = "Examine landmarks 2 and 3, then use the puzzle site (P). Check the local witness for the destination.";
+CA_ATLAS_FIRST = "Examine the evidence at landmark 1 as well.";
+CA_ATLAS_ENCOUNTER = "Resolve the marked encounter (E) before returning with the evidence.";
+CA_ATLAS_TRIBUNAL = "Hear the testimony from both galleries (a and b), then return to the tribunal.";
+CA_ATLAS_BANISH = "The prince is banished. The testimony reveals his intervention on the Moon.";
+CA_ATLAS_CLUE = "Discovery recorded. Return to the mechanism in this district.";
+CA_ATLAS_DISTRICT_CLUE = "Inspect the discovery (X) in this district. Use its clue at the mechanism (P).";
+CA_ATLAS_RESOLVED = "The passage is open. This resolution will persist on your return.";
+CA_ATLAS_AUDIENCE = "The group qualifies for the audience. Selene's combat awaits the author's review.";
+CA_ATLAS_SELENE = "Facing Selene requires one participant with all 78 essences and +250 reputation with one eligible faction. Return by the balcony.";
+CA_ATLAS_BOARD = "Obtain passage at the navigation station. Compare the two docks and present the findings at P.";
+[es]
+CA_ATLAS_WORLD = "El Mundo se puede capturar acá al reunir las otras 77 esencias. El muelle de retorno está abierto.";
+CA_ATLAS_EVIDENCE = "Examiná los hitos 2 y 3. Usá lo que encontraste en el sitio P. El habitante local conoce el destino.";
+CA_ATLAS_FIRST = "Examiná también la evidencia del hito 1.";
+CA_ATLAS_ENCOUNTER = "Resolvé el encuentro marcado E antes de volver con la evidencia.";
+CA_ATLAS_TRIBUNAL = "Escuchá los testimonios de ambas galerías (a y b) y volvé al tribunal.";
+CA_ATLAS_BANISH = "El príncipe queda desterrado. Los testimonios revelan su intervención en la Luna.";
+CA_ATLAS_CLUE = "Descubrimiento registrado. Volvé al mecanismo de este barrio.";
+CA_ATLAS_DISTRICT_CLUE = "Inspeccioná el descubrimiento X de este barrio y aplicá la pista en el mecanismo P.";
+CA_ATLAS_RESOLVED = "Paso habilitado. La resolución se conserva al regresar.";
+CA_ATLAS_AUDIENCE = "El grupo cumple los requisitos de audiencia. El combate con Selene está en revisión del autor.";
+CA_ATLAS_SELENE = "Para enfrentar a Selene, un participante debe tener las 78 esencias y +250 con una facción válida. Podés volver por el balcón.";
+CA_ATLAS_BOARD = "Obtené el pasaje en navegación. Compará los dos muelles y presentá lo encontrado en P.";
+
+[enu default]
+CA_ATLAS_CIRCLE = "circle";
+CA_ATLAS_DIAMOND = "diamond";
+CA_ATLAS_CROSS = "cross";
+CA_ATLAS_IMPRINTS = "Two surviving marks: %s and %s. Compare the other landmark.";
+CA_ATLAS_DISTRICT_MARK = "The surviving mark is a %s. Use that emblem on the district mechanism.";
+CA_ATLAS_SELECT = "Use the matching emblem on one of the three stands beside this site.";
+CA_ATLAS_MISMATCH = "The marks do not match. Recheck the original evidence.";
+[es]
+CA_ATLAS_CIRCLE = "círculo";
+CA_ATLAS_DIAMOND = "rombo";
+CA_ATLAS_CROSS = "aspa";
+CA_ATLAS_IMPRINTS = "Quedan dos marcas: %s y %s. Comparalas con las del otro hito.";
+CA_ATLAS_DISTRICT_MARK = "Se distingue esta marca: %s. Usá ese emblema en el mecanismo del barrio.";
+CA_ATLAS_SELECT = "Usá el emblema que coincide en uno de los tres soportes junto a este puesto.";
+CA_ATLAS_MISMATCH = "Las marcas difieren. Volvé a cotejar la evidencia original.";
+
+[enu default]
+CA_ATLAS_SOURCE_LANG = "en";
+[es]
+CA_ATLAS_SOURCE_LANG = "es";
+
+[enu default]
+CA_ATLAS_BEARING = "%s · %d m · bearing %d° (east is 0°)";
+CA_ATLAS_REVISIT = "Activate %s here to open the optional return passage.";
+[es]
+CA_ATLAS_BEARING = "%s · %d m · rumbo %d° (este = 0°)";
+CA_ATLAS_REVISIT = "Activá %s acá para abrir el paso opcional de regreso.";
+
+[enu default]
+CA_ATLAS_LANDMARK = "Surveyed landmark";
+[es]
+CA_ATLAS_LANDMARK = "Hito explorado";

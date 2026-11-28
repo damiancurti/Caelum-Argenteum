@@ -37,14 +37,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT23",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 23,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT23"
     },
     {
       "card_id": 2,
@@ -54,14 +55,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": "Caella",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT21",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 21,
-      "atlas_region": "TE"
+      "atlas_region": "TE",
+      "source_map": "CAAT21"
     },
     {
       "card_id": 3,
@@ -71,14 +73,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT29",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 29,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT29"
     },
     {
       "card_id": 4,
@@ -88,14 +91,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": "Argento",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT17",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 17,
-      "atlas_region": "CO"
+      "atlas_region": "CO",
+      "source_map": "CAAT17"
     },
     {
       "card_id": 5,
@@ -105,14 +109,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT25",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 25,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT25"
     },
     {
       "card_id": 6,
@@ -122,14 +127,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT31",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 31,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT31"
     },
     {
       "card_id": 7,
@@ -139,14 +145,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT26",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 26,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT26"
     },
     {
       "card_id": 8,
@@ -156,14 +163,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT38",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 38,
-      "atlas_region": "MI"
+      "atlas_region": "MI",
+      "source_map": "CAAT38"
     },
     {
       "card_id": 9,
@@ -173,14 +181,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": "Ronnie",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT12",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 12,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT12"
     },
     {
       "card_id": 10,
@@ -190,14 +199,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT36",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 36,
-      "atlas_region": "TR"
+      "atlas_region": "TR",
+      "source_map": "CAAT36"
     },
     {
       "card_id": 11,
@@ -207,14 +217,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": "Rulo",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT08",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 8,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT08"
     },
     {
       "card_id": 12,
@@ -224,14 +235,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT44",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 44,
-      "atlas_region": "CH"
+      "atlas_region": "CH",
+      "source_map": "CAAT44"
     },
     {
       "card_id": 13,
@@ -241,14 +253,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": "Definitive Zupay encounter",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT51",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 51,
-      "atlas_region": "IN"
+      "atlas_region": "IN",
+      "source_map": "CAAT51"
     },
     {
       "card_id": 14,
@@ -258,14 +271,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT56",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 56,
-      "atlas_region": "AN"
+      "atlas_region": "AN",
+      "source_map": "CAAT56"
     },
     {
       "card_id": 15,
@@ -275,14 +289,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": "Infernal prince banishment",
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT52",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 52,
-      "atlas_region": "IN"
+      "atlas_region": "IN",
+      "source_map": "CAAT52"
     },
     {
       "card_id": 16,
@@ -292,14 +307,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT62",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 62,
-      "atlas_region": "AT"
+      "atlas_region": "AT",
+      "source_map": "CAAT62"
     },
     {
       "card_id": 17,
@@ -309,14 +325,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT66",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 66,
-      "atlas_region": "GL"
+      "atlas_region": "GL",
+      "source_map": "CAAT66"
     },
     {
       "card_id": 18,
@@ -326,14 +343,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT70",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 70,
-      "atlas_region": "SU"
+      "atlas_region": "SU",
+      "source_map": "CAAT70"
     },
     {
       "card_id": 19,
@@ -343,14 +361,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT74",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 74,
-      "atlas_region": "AE"
+      "atlas_region": "AE",
+      "source_map": "CAAT74"
     },
     {
       "card_id": 20,
@@ -360,14 +379,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT76",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 76,
-      "atlas_region": "AE"
+      "atlas_region": "AE",
+      "source_map": "CAAT76"
     },
     {
       "card_id": 21,
@@ -377,7 +397,7 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": "Moon",
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT79",
       "opening_route_node": null,
       "requires_acquired_essence_ids": [
@@ -462,7 +482,8 @@
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 79,
-      "atlas_region": "LU"
+      "atlas_region": "LU",
+      "source_map": "CAAT79"
     },
     {
       "card_id": 22,
@@ -472,14 +493,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CABAIRES",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 4,
-      "atlas_region": "BA"
+      "atlas_region": "BA",
+      "source_map": "CABAPLAN"
     },
     {
       "card_id": 23,
@@ -489,14 +511,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT13",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 13,
-      "atlas_region": "EP"
+      "atlas_region": "EP",
+      "source_map": "CAAT13"
     },
     {
       "card_id": 24,
@@ -506,14 +529,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT15",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 15,
-      "atlas_region": "CO"
+      "atlas_region": "CO",
+      "source_map": "CAAT15"
     },
     {
       "card_id": 25,
@@ -523,14 +547,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT32",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 32,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT32"
     },
     {
       "card_id": 26,
@@ -540,14 +565,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT34",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 34,
-      "atlas_region": "NO"
+      "atlas_region": "NO",
+      "source_map": "CAAT34"
     },
     {
       "card_id": 27,
@@ -557,14 +583,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT39",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 39,
-      "atlas_region": "YU"
+      "atlas_region": "YU",
+      "source_map": "CAAT39"
     },
     {
       "card_id": 28,
@@ -574,14 +601,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT40",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 40,
-      "atlas_region": "NO"
+      "atlas_region": "NO",
+      "source_map": "CAAT40"
     },
     {
       "card_id": 29,
@@ -591,14 +619,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT48",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 48,
-      "atlas_region": "SE"
+      "atlas_region": "SE",
+      "source_map": "CAAT48"
     },
     {
       "card_id": 30,
@@ -608,14 +637,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT55",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 55,
-      "atlas_region": "AN"
+      "atlas_region": "AN",
+      "source_map": "CAAT55"
     },
     {
       "card_id": 31,
@@ -625,14 +655,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT60",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 60,
-      "atlas_region": "MA"
+      "atlas_region": "MA",
+      "source_map": "CAAT60"
     },
     {
       "card_id": 32,
@@ -642,14 +673,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT65",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 65,
-      "atlas_region": "GL"
+      "atlas_region": "GL",
+      "source_map": "CAAT65"
     },
     {
       "card_id": 33,
@@ -659,14 +691,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT71",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 71,
-      "atlas_region": "SU"
+      "atlas_region": "SU",
+      "source_map": "CAAT71"
     },
     {
       "card_id": 34,
@@ -676,14 +709,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT75",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 75,
-      "atlas_region": "AE"
+      "atlas_region": "AE",
+      "source_map": "CAAT75"
     },
     {
       "card_id": 35,
@@ -693,14 +727,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT77",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 77,
-      "atlas_region": "AE"
+      "atlas_region": "AE",
+      "source_map": "CAAT77"
     },
     {
       "card_id": 36,
@@ -727,14 +762,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT06",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 6,
-      "atlas_region": "BA"
+      "atlas_region": "BA",
+      "source_map": "CAAT06"
     },
     {
       "card_id": 38,
@@ -744,14 +780,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT10",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 10,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT10"
     },
     {
       "card_id": 39,
@@ -761,14 +798,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT18",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 18,
-      "atlas_region": "CO"
+      "atlas_region": "CO",
+      "source_map": "CAAT18"
     },
     {
       "card_id": 40,
@@ -778,14 +816,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT19",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 19,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT19"
     },
     {
       "card_id": 41,
@@ -795,14 +834,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT24",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 24,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT24"
     },
     {
       "card_id": 42,
@@ -812,14 +852,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT27",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 27,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT27"
     },
     {
       "card_id": 43,
@@ -829,14 +870,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT30",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 30,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT30"
     },
     {
       "card_id": 44,
@@ -846,14 +888,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT42",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 42,
-      "atlas_region": "CH"
+      "atlas_region": "CH",
+      "source_map": "CAAT42"
     },
     {
       "card_id": 45,
@@ -863,14 +906,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT46",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 46,
-      "atlas_region": "SE"
+      "atlas_region": "SE",
+      "source_map": "CAAT46"
     },
     {
       "card_id": 46,
@@ -880,14 +924,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT53",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 53,
-      "atlas_region": "ES"
+      "atlas_region": "ES",
+      "source_map": "CAAT53"
     },
     {
       "card_id": 47,
@@ -897,14 +942,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT58",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 58,
-      "atlas_region": "TF"
+      "atlas_region": "TF",
+      "source_map": "CAAT58"
     },
     {
       "card_id": 48,
@@ -914,14 +960,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT63",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 63,
-      "atlas_region": "AT"
+      "atlas_region": "AT",
+      "source_map": "CAAT63"
     },
     {
       "card_id": 49,
@@ -931,14 +978,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT68",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 68,
-      "atlas_region": "AB"
+      "atlas_region": "AB",
+      "source_map": "CAAT68"
     },
     {
       "card_id": 50,
@@ -948,14 +996,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT14",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 14,
-      "atlas_region": "CO"
+      "atlas_region": "CO",
+      "source_map": "CAAT14"
     },
     {
       "card_id": 51,
@@ -965,14 +1014,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT07",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 7,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT07"
     },
     {
       "card_id": 52,
@@ -982,14 +1032,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT16",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 16,
-      "atlas_region": "CO"
+      "atlas_region": "CO",
+      "source_map": "CAAT16"
     },
     {
       "card_id": 53,
@@ -999,14 +1050,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT22",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 22,
-      "atlas_region": "CM"
+      "atlas_region": "CM",
+      "source_map": "CAAT22"
     },
     {
       "card_id": 54,
@@ -1016,14 +1068,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT33",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 33,
-      "atlas_region": "NO"
+      "atlas_region": "NO",
+      "source_map": "CAAT33"
     },
     {
       "card_id": 55,
@@ -1033,14 +1086,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT41",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 41,
-      "atlas_region": "CH"
+      "atlas_region": "CH",
+      "source_map": "CAAT41"
     },
     {
       "card_id": 56,
@@ -1050,14 +1104,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT45",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 45,
-      "atlas_region": "SE"
+      "atlas_region": "SE",
+      "source_map": "CAAT45"
     },
     {
       "card_id": 57,
@@ -1067,14 +1122,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT49",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 49,
-      "atlas_region": "SE"
+      "atlas_region": "SE",
+      "source_map": "CAAT49"
     },
     {
       "card_id": 58,
@@ -1084,14 +1140,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT54",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 54,
-      "atlas_region": "ES"
+      "atlas_region": "ES",
+      "source_map": "CAAT54"
     },
     {
       "card_id": 59,
@@ -1101,14 +1158,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT59",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 59,
-      "atlas_region": "TF"
+      "atlas_region": "TF",
+      "source_map": "CAAT59"
     },
     {
       "card_id": 60,
@@ -1135,14 +1193,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT64",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 64,
-      "atlas_region": "GL"
+      "atlas_region": "GL",
+      "source_map": "CAAT64"
     },
     {
       "card_id": 62,
@@ -1152,14 +1211,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT69",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 69,
-      "atlas_region": "AB"
+      "atlas_region": "AB",
+      "source_map": "CAAT69"
     },
     {
       "card_id": 63,
@@ -1169,14 +1229,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT73",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 73,
-      "atlas_region": "AE"
+      "atlas_region": "AE",
+      "source_map": "CAAT73"
     },
     {
       "card_id": 64,
@@ -1186,14 +1247,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT09",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 9,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT09"
     },
     {
       "card_id": 65,
@@ -1203,14 +1265,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT05",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 5,
-      "atlas_region": "BA"
+      "atlas_region": "BA",
+      "source_map": "CAAT05"
     },
     {
       "card_id": 66,
@@ -1220,14 +1283,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT11",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 11,
-      "atlas_region": "PA"
+      "atlas_region": "PA",
+      "source_map": "CAAT11"
     },
     {
       "card_id": 67,
@@ -1237,14 +1301,15 @@
       "chapter": "chapter_1",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT20",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 20,
-      "atlas_region": "DE"
+      "atlas_region": "DE",
+      "source_map": "CAAT20"
     },
     {
       "card_id": 68,
@@ -1254,14 +1319,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT28",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 28,
-      "atlas_region": "CU"
+      "atlas_region": "CU",
+      "source_map": "CAAT28"
     },
     {
       "card_id": 69,
@@ -1271,14 +1337,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT35",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 35,
-      "atlas_region": "PU"
+      "atlas_region": "PU",
+      "source_map": "CAAT35"
     },
     {
       "card_id": 70,
@@ -1288,14 +1355,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT37",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 37,
-      "atlas_region": "MI"
+      "atlas_region": "MI",
+      "source_map": "CAAT37"
     },
     {
       "card_id": 71,
@@ -1305,14 +1373,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT43",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 43,
-      "atlas_region": "CH"
+      "atlas_region": "CH",
+      "source_map": "CAAT43"
     },
     {
       "card_id": 72,
@@ -1322,14 +1391,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT47",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 47,
-      "atlas_region": "SE"
+      "atlas_region": "SE",
+      "source_map": "CAAT47"
     },
     {
       "card_id": 73,
@@ -1339,14 +1409,15 @@
       "chapter": "chapter_2",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT50",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 50,
-      "atlas_region": "IN"
+      "atlas_region": "IN",
+      "source_map": "CAAT50"
     },
     {
       "card_id": 74,
@@ -1356,14 +1427,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT57",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 57,
-      "atlas_region": "TU"
+      "atlas_region": "TU",
+      "source_map": "CAAT57"
     },
     {
       "card_id": 75,
@@ -1373,14 +1445,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT61",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 61,
-      "atlas_region": "MA"
+      "atlas_region": "MA",
+      "source_map": "CAAT61"
     },
     {
       "card_id": 76,
@@ -1390,14 +1463,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT67",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 67,
-      "atlas_region": "GL"
+      "atlas_region": "GL",
+      "source_map": "CAAT67"
     },
     {
       "card_id": 77,
@@ -1407,14 +1481,15 @@
       "chapter": "chapter_3",
       "approved_story_anchor": null,
       "approved_region": null,
-      "acquisition_status": "atlas_destination_assigned",
+      "acquisition_status": "atlas_source_in_review",
       "map": "CAAT72",
       "opening_route_node": null,
       "requires_acquired_essence_ids": null,
       "recovery_policy": "recoverable_without_automatic_grant",
       "authored_alternative_route": null,
       "atlas_sheet": 72,
-      "atlas_region": "SU"
+      "atlas_region": "SU",
+      "source_map": "CAAT72"
     }
   ],
   "audit": {
@@ -1428,83 +1503,7 @@
       36,
       60
     ],
-    "unassigned_acquisition_ids": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49,
-      50,
-      51,
-      52,
-      53,
-      54,
-      55,
-      56,
-      57,
-      58,
-      59,
-      61,
-      62,
-      63,
-      64,
-      65,
-      66,
-      67,
-      68,
-      69,
-      70,
-      71,
-      72,
-      73,
-      74,
-      75,
-      76,
-      77
-    ],
+    "unassigned_acquisition_ids": [],
     "unassigned_chapter_ids": [],
     "world_prerequisite_ids": [
       0,
@@ -1587,6 +1586,83 @@
     ],
     "full_campaign_reachability": "not_established",
     "complete": false,
-    "unassigned_destination_ids": []
+    "unassigned_destination_ids": [],
+    "source_ids_in_review": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ]
   }
 }

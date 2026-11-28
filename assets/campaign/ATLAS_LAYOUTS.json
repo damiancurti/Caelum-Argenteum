@@ -1,0 +1,1016 @@
+{
+  "CABARRAS": {
+    "sheet": 3,
+    "page": 3,
+    "metres": [
+      1920,
+      1536
+    ],
+    "sha256": "9ae04ed4d7c9ebc5c4222d88656351dc9ced9940a9fb9fbca57a2517325b14d7",
+    "sectors": 498,
+    "lines": 3451,
+    "vertices": 3332,
+    "things": 115
+  },
+  "CABAPLAN": {
+    "sheet": 4,
+    "page": 4,
+    "metres": [
+      1792,
+      1792
+    ],
+    "sha256": "a4de14d33410a3595d07f554bce70d791450a83b2d44a487dd9f941536f5cdb5",
+    "sectors": 1231,
+    "lines": 10592,
+    "vertices": 9881,
+    "things": 209
+  },
+  "CAAT05": {
+    "sheet": 5,
+    "page": 16,
+    "metres": [
+      1504,
+      1023
+    ],
+    "sha256": "63c653ae79a53a389517d4765516379b31ec2636811f81ab28b00ae94a34a080",
+    "sectors": 159,
+    "lines": 1704,
+    "vertices": 1615,
+    "things": 72
+  },
+  "CAAT06": {
+    "sheet": 6,
+    "page": 17,
+    "metres": [
+      1376,
+      936
+    ],
+    "sha256": "5a0de8a9955e1528bc504cd4858e17eaa8497d8e42987d6f0a12c8e3054f8280",
+    "sectors": 133,
+    "lines": 1489,
+    "vertices": 1427,
+    "things": 85
+  },
+  "CAAT07": {
+    "sheet": 7,
+    "page": 18,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "7e4eabe8560fddb20d40f1dc38834ee8bee1e68cdb0245e2c1a981a2b9eb6b75",
+    "sectors": 110,
+    "lines": 1165,
+    "vertices": 1123,
+    "things": 64
+  },
+  "CAAT08": {
+    "sheet": 8,
+    "page": 19,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "d043f6a7cc0ef099327f56a8a3981d72cf91930284e55b8f1eb86e33be721b10",
+    "sectors": 128,
+    "lines": 1558,
+    "vertices": 1489,
+    "things": 73
+  },
+  "CAAT09": {
+    "sheet": 9,
+    "page": 20,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "ec7740c4dd14285af5b162a89deb125ab53f01d50faf6597eb71d796638947ac",
+    "sectors": 115,
+    "lines": 1431,
+    "vertices": 1383,
+    "things": 84
+  },
+  "CAAT10": {
+    "sheet": 10,
+    "page": 21,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "70f3dfb20b077f1b4b2f48c23fb2fa07d8351c2abe18778a0b076d9681311997",
+    "sectors": 153,
+    "lines": 1617,
+    "vertices": 1543,
+    "things": 81
+  },
+  "CAAT11": {
+    "sheet": 11,
+    "page": 22,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "20eb4578850daa68282d912e611a32f162c02c742691b4c8117df605f641323b",
+    "sectors": 125,
+    "lines": 1516,
+    "vertices": 1467,
+    "things": 86
+  },
+  "CAAT12": {
+    "sheet": 12,
+    "page": 23,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "25c3464fcdffd0002986fafef4127bc270f7f99fb566994032beda39184496fb",
+    "sectors": 134,
+    "lines": 1553,
+    "vertices": 1486,
+    "things": 77
+  },
+  "CAAT13": {
+    "sheet": 13,
+    "page": 24,
+    "metres": [
+      1536,
+      1044
+    ],
+    "sha256": "65a079c0f5e6481d4d1fead2acc7edd2c1bed5e5aaac48d71268edd86602005b",
+    "sectors": 77,
+    "lines": 1176,
+    "vertices": 1119,
+    "things": 250
+  },
+  "CAAT14": {
+    "sheet": 14,
+    "page": 25,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "a5f1d4398de0950b7351b3c8b030acf7635a4651fc919ddf13b796319ff8bccc",
+    "sectors": 127,
+    "lines": 1384,
+    "vertices": 1327,
+    "things": 102
+  },
+  "CAAT15": {
+    "sheet": 15,
+    "page": 9,
+    "metres": [
+      1792,
+      1792
+    ],
+    "sha256": "a9dc7bc7da1ecc3918a40fdc261ebd988eb4abf875b59a4f8df2ef2a7cbd9a96",
+    "sectors": 864,
+    "lines": 7538,
+    "vertices": 7026,
+    "things": 194
+  },
+  "CAAT16": {
+    "sheet": 16,
+    "page": 26,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "e1978a9a370e8c8c9bbd21800759f2b8ce374b666aceb758ee3c5f1b99e1facf",
+    "sectors": 57,
+    "lines": 1104,
+    "vertices": 1060,
+    "things": 89
+  },
+  "CAAT17": {
+    "sheet": 17,
+    "page": 27,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "05cfdc9f1b4f7dc72048db3d9d10b3e6e5879ea9bd164716a4503e3aafd297ec",
+    "sectors": 133,
+    "lines": 1403,
+    "vertices": 1339,
+    "things": 105
+  },
+  "CAAT18": {
+    "sheet": 18,
+    "page": 28,
+    "metres": [
+      1600,
+      1088
+    ],
+    "sha256": "d73241855ca086e6ce9219d2b7d454ba633ed6b53f5b963a7fa125a18aef9742",
+    "sectors": 137,
+    "lines": 1471,
+    "vertices": 1399,
+    "things": 112
+  },
+  "CAAT19": {
+    "sheet": 19,
+    "page": 29,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "3e3cf0cf0eb76119e4312fa643ade357ff0bacf5532f0f9d5b3eca176165a019",
+    "sectors": 72,
+    "lines": 1958,
+    "vertices": 1893,
+    "things": 116
+  },
+  "CAAT20": {
+    "sheet": 20,
+    "page": 30,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "5a05e902edfff1a5fb8dcb33903492d3972b7000f538a40f33e1f036e7fa595f",
+    "sectors": 84,
+    "lines": 1647,
+    "vertices": 1572,
+    "things": 111
+  },
+  "CAAT21": {
+    "sheet": 21,
+    "page": 31,
+    "metres": [
+      1152,
+      783
+    ],
+    "sha256": "151031eaf0d63b9c1bf436a42e43c92a2c3fc0fc78e6485310dd0f5d92fa8a7f",
+    "sectors": 57,
+    "lines": 1033,
+    "vertices": 992,
+    "things": 41
+  },
+  "CAAT22": {
+    "sheet": 22,
+    "page": 32,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "14d24268b7d857de8e8f69053fd98e7e051b193e357b136329c104bfd0783936",
+    "sectors": 95,
+    "lines": 1695,
+    "vertices": 1618,
+    "things": 106
+  },
+  "CAAT23": {
+    "sheet": 23,
+    "page": 33,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "b12babc1357cdae083990a1c0265de948e46f19ce493c8efcae48e9ed6ba9626",
+    "sectors": 80,
+    "lines": 1713,
+    "vertices": 1645,
+    "things": 109
+  },
+  "CAAT24": {
+    "sheet": 24,
+    "page": 34,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "c7dfef39c8d6193b7fe24af53845c8c1e0337905d4c4968e6123c44d7e5b1fbe",
+    "sectors": 77,
+    "lines": 1572,
+    "vertices": 1506,
+    "things": 97
+  },
+  "CAAT25": {
+    "sheet": 25,
+    "page": 35,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "806a62ccb955b4f18ce097bc8690389091c8447b8730a9cb0964c88245d815f9",
+    "sectors": 107,
+    "lines": 1687,
+    "vertices": 1598,
+    "things": 119
+  },
+  "CAAT26": {
+    "sheet": 26,
+    "page": 36,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "91bce3be29b4d2ce60b4fb3469c47603f6346324d20ddd4ef1d581d1c32e8cce",
+    "sectors": 80,
+    "lines": 1696,
+    "vertices": 1626,
+    "things": 115
+  },
+  "CAAT27": {
+    "sheet": 27,
+    "page": 37,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "85fd3559e6ad0f9e30a0e4302fc0d6fe2519009ec6073dcbdce5613f7a16427f",
+    "sectors": 246,
+    "lines": 2362,
+    "vertices": 2231,
+    "things": 111
+  },
+  "CAAT28": {
+    "sheet": 28,
+    "page": 38,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "da91002cad2bc41b1a561e385bb1464da837ca9093695d824e03f1ee28461eb4",
+    "sectors": 127,
+    "lines": 1530,
+    "vertices": 1470,
+    "things": 86
+  },
+  "CAAT29": {
+    "sheet": 29,
+    "page": 39,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "326c973ee65e6fb9242759cca99d9a694cb7368f970c679f93d0b6e3131b04f2",
+    "sectors": 51,
+    "lines": 1088,
+    "vertices": 1050,
+    "things": 90
+  },
+  "CAAT30": {
+    "sheet": 30,
+    "page": 40,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "1dd422018902f2de878d3950ec19df50472c8331f5d5587123e9f77618b78474",
+    "sectors": 58,
+    "lines": 1272,
+    "vertices": 1229,
+    "things": 96
+  },
+  "CAAT31": {
+    "sheet": 31,
+    "page": 41,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "b002a08d1a75e4a3db1a0577a426794035a37aea87977d4e039a83d42b4753a7",
+    "sectors": 118,
+    "lines": 1152,
+    "vertices": 1107,
+    "things": 106
+  },
+  "CAAT32": {
+    "sheet": 32,
+    "page": 42,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "f889200cfcc0cc1938b89de1e7bdb5572a241cbe58ba429f04af11edeaed2a2a",
+    "sectors": 57,
+    "lines": 1259,
+    "vertices": 1214,
+    "things": 89
+  },
+  "CAAT33": {
+    "sheet": 33,
+    "page": 43,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "369af33a35282ebc632654a59ea78b5d3b7f2482601afed462d3e78981812e0e",
+    "sectors": 179,
+    "lines": 2004,
+    "vertices": 1885,
+    "things": 40
+  },
+  "CAAT34": {
+    "sheet": 34,
+    "page": 44,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "24df08713a351286c2a04dd1350938e3c9c7bf13823cb25f78a1b53961e4462a",
+    "sectors": 54,
+    "lines": 1047,
+    "vertices": 1009,
+    "things": 40
+  },
+  "CAAT35": {
+    "sheet": 35,
+    "page": 45,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "508b5fd543fabf2d67839d9f3d0b9503f9d813b25bf2422eb03faa83778829d2",
+    "sectors": 94,
+    "lines": 1309,
+    "vertices": 1251,
+    "things": 40
+  },
+  "CAAT36": {
+    "sheet": 36,
+    "page": 46,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "aa32e19e44781c1519eef7ed98d421af9c8437cb0acd7588da5eda03aaa60216",
+    "sectors": 55,
+    "lines": 1038,
+    "vertices": 1005,
+    "things": 40
+  },
+  "CAAT37": {
+    "sheet": 37,
+    "page": 47,
+    "metres": [
+      1152,
+      783
+    ],
+    "sha256": "befb670500a44c07986fbe610bf05d7b7f576bb9bc9b359353b5b978f8641aa0",
+    "sectors": 78,
+    "lines": 1516,
+    "vertices": 1449,
+    "things": 40
+  },
+  "CAAT38": {
+    "sheet": 38,
+    "page": 48,
+    "metres": [
+      1216,
+      827
+    ],
+    "sha256": "c5e086184ebdc50189220a746e7fd32f58c4e8843cede55f083535530b1106e2",
+    "sectors": 76,
+    "lines": 1395,
+    "vertices": 1334,
+    "things": 41
+  },
+  "CAAT39": {
+    "sheet": 39,
+    "page": 49,
+    "metres": [
+      1536,
+      1044
+    ],
+    "sha256": "999cc060d1dc0fa51d46ba13921edd5490e090dffef1de4e3ec4c30f369d743a",
+    "sectors": 63,
+    "lines": 1134,
+    "vertices": 1082,
+    "things": 253
+  },
+  "CAAT40": {
+    "sheet": 40,
+    "page": 50,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "4da1bca67f4a8ec0dd63c78428a93902c82b8cdfeec63b7b9eab2be4aa7ac271",
+    "sectors": 27,
+    "lines": 977,
+    "vertices": 957,
+    "things": 38
+  },
+  "CAAT41": {
+    "sheet": 41,
+    "page": 51,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "c965e2417aed8cec2cdc0d0e33af5ccd40377041d8467f34a8256e2944d99bcd",
+    "sectors": 60,
+    "lines": 1279,
+    "vertices": 1230,
+    "things": 264
+  },
+  "CAAT42": {
+    "sheet": 42,
+    "page": 52,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "18cb18b3157a6f89d2d3e272552395c1fa4ff44586b5db117173b743c11453f1",
+    "sectors": 89,
+    "lines": 1585,
+    "vertices": 1517,
+    "things": 238
+  },
+  "CAAT43": {
+    "sheet": 43,
+    "page": 53,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "19a2060dbb39ea70337a4a8077c9632678ffa06d21467a2828d57f47f4fb77f6",
+    "sectors": 81,
+    "lines": 1273,
+    "vertices": 1212,
+    "things": 243
+  },
+  "CAAT44": {
+    "sheet": 44,
+    "page": 54,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "2fd138e84ff5b50625f4cb68e2a91c9082508482c22dc092f3495c30907384ff",
+    "sectors": 69,
+    "lines": 1655,
+    "vertices": 1596,
+    "things": 254
+  },
+  "CAAT45": {
+    "sheet": 45,
+    "page": 55,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "e5864f54fdd3a0fe7192a6fb355528c918a7f3e1a5c1ea94fa386665b6b0604f",
+    "sectors": 52,
+    "lines": 1235,
+    "vertices": 1195,
+    "things": 241
+  },
+  "CAAT46": {
+    "sheet": 46,
+    "page": 56,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "1af1437ecd4b9ede00eb9512ed55b0e4b992b78e47f257f5b986262f272e0c78",
+    "sectors": 53,
+    "lines": 1117,
+    "vertices": 1077,
+    "things": 257
+  },
+  "CAAT47": {
+    "sheet": 47,
+    "page": 57,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "648a322875244b03016dcc4e60cb7957c245cec2699a5270fa986b39fecb1a17",
+    "sectors": 64,
+    "lines": 1272,
+    "vertices": 1219,
+    "things": 232
+  },
+  "CAAT48": {
+    "sheet": 48,
+    "page": 58,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "a91b05b304e43272b066f20e4b742641632fc898080217b4b6efd112989b575e",
+    "sectors": 99,
+    "lines": 1603,
+    "vertices": 1518,
+    "things": 248
+  },
+  "CAAT49": {
+    "sheet": 49,
+    "page": 59,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "ff5735945497a878e4e76a23e8a05823d3667446104e07c2db4f665b4aa2bfd9",
+    "sectors": 53,
+    "lines": 1101,
+    "vertices": 1059,
+    "things": 253
+  },
+  "CAAT50": {
+    "sheet": 50,
+    "page": 60,
+    "metres": [
+      1504,
+      1023
+    ],
+    "sha256": "78b4238000f986f8747caf66c446f826c45a84aa8c849a5f3ec9041e232703fb",
+    "sectors": 56,
+    "lines": 1773,
+    "vertices": 1725,
+    "things": 39
+  },
+  "CAAT51": {
+    "sheet": 51,
+    "page": 61,
+    "metres": [
+      1376,
+      936
+    ],
+    "sha256": "0af40d4c87b8b28d3b1900ba2c76fe20afb749a6122b357f1d0fd4557fa4c72a",
+    "sectors": 57,
+    "lines": 1453,
+    "vertices": 1405,
+    "things": 38
+  },
+  "CAAT52": {
+    "sheet": 52,
+    "page": 62,
+    "metres": [
+      1440,
+      979
+    ],
+    "sha256": "e1bcf1a218a5bfe4f52bc1edb80ade27149cbed5999b67822a1eb8dbbd310eb6",
+    "sectors": 53,
+    "lines": 1430,
+    "vertices": 1382,
+    "things": 38
+  },
+  "CAAT53": {
+    "sheet": 53,
+    "page": 63,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "5e7340e2aa8d676854c5f30ab4423831a301b8ec13e7e14ffa14d728cd63c429",
+    "sectors": 75,
+    "lines": 1177,
+    "vertices": 1118,
+    "things": 40
+  },
+  "CAAT54": {
+    "sheet": 54,
+    "page": 64,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "41bca3382c3e561e5fa1625857ced7946360ea8351c9d447a8d88b5d2cb76f29",
+    "sectors": 47,
+    "lines": 991,
+    "vertices": 956,
+    "things": 40
+  },
+  "CAAT55": {
+    "sheet": 55,
+    "page": 65,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "3824819de18c0b0bce9f62c3d1db38130b586c1df5c81862d71172427190674b",
+    "sectors": 51,
+    "lines": 1376,
+    "vertices": 1335,
+    "things": 143
+  },
+  "CAAT56": {
+    "sheet": 56,
+    "page": 66,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "82ec7e495df47991bd123dd7f115e967e8a04162bdd0001a49d97b6eb7e9a9c6",
+    "sectors": 56,
+    "lines": 1401,
+    "vertices": 1358,
+    "things": 151
+  },
+  "CAAT57": {
+    "sheet": 57,
+    "page": 67,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "f7d5b31fc087dc93afe2cb046ca3ba3b9a0aff6b60846d7188fbb4a5716012eb",
+    "sectors": 57,
+    "lines": 1253,
+    "vertices": 1210,
+    "things": 52
+  },
+  "CAAT58": {
+    "sheet": 58,
+    "page": 68,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "8441977b2ba8bdf74d4936519564aa10046feb1cdc7e2848958d8ff0b58c74a3",
+    "sectors": 75,
+    "lines": 1425,
+    "vertices": 1367,
+    "things": 80
+  },
+  "CAAT59": {
+    "sheet": 59,
+    "page": 69,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "13b069c8349d032129c67519bccb7c977aca2dc425833667f9fdf7a61e80aeea",
+    "sectors": 42,
+    "lines": 1252,
+    "vertices": 1223,
+    "things": 86
+  },
+  "CAAT60": {
+    "sheet": 60,
+    "page": 70,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "ab78a8775ae6c3e677c82fbeb6409865059a8efd426d8c84cc448de783bb4d0b",
+    "sectors": 47,
+    "lines": 1185,
+    "vertices": 1149,
+    "things": 40
+  },
+  "CAAT61": {
+    "sheet": 61,
+    "page": 71,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "f7b627d0b92c031083566015f4046d52e547c9b7411839848d9d2fc89471ae09",
+    "sectors": 49,
+    "lines": 1260,
+    "vertices": 1223,
+    "things": 40
+  },
+  "CAAT62": {
+    "sheet": 62,
+    "page": 72,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "6ebf4a03d56b8491f3fd822f0a45e9fa19ff5990da9400dcae3643a70c761fa5",
+    "sectors": 61,
+    "lines": 1160,
+    "vertices": 1108,
+    "things": 87
+  },
+  "CAAT63": {
+    "sheet": 63,
+    "page": 73,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "79ceb65454711459d43edbc44aff9caf9b03f6c3975a723d211bfd61dd53e074",
+    "sectors": 65,
+    "lines": 1487,
+    "vertices": 1430,
+    "things": 78
+  },
+  "CAAT64": {
+    "sheet": 64,
+    "page": 74,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "074f52b03fb8894059b1cdbbd67de044fc0e037598723a6327574cd8d680fda0",
+    "sectors": 35,
+    "lines": 770,
+    "vertices": 742,
+    "things": 40
+  },
+  "CAAT65": {
+    "sheet": 65,
+    "page": 75,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "3a2d41b195f8fb37d1de4b3718ccf4ea8faf3b7d6987e6d5992e3bb41e9525bb",
+    "sectors": 22,
+    "lines": 1057,
+    "vertices": 1037,
+    "things": 38
+  },
+  "CAAT66": {
+    "sheet": 66,
+    "page": 76,
+    "metres": [
+      1792,
+      1219
+    ],
+    "sha256": "598290e6fdb2bfeaecadd43240ef25a130edcb2b273b06769cc92d33d71bd753",
+    "sectors": 41,
+    "lines": 998,
+    "vertices": 966,
+    "things": 40
+  },
+  "CAAT67": {
+    "sheet": 67,
+    "page": 77,
+    "metres": [
+      1856,
+      1262
+    ],
+    "sha256": "8a481b81df7c7f2f60234a8b43ee97819e03bc1906e1fe21bf8dc62aefb07a25",
+    "sectors": 33,
+    "lines": 1173,
+    "vertices": 1145,
+    "things": 38
+  },
+  "CAAT68": {
+    "sheet": 68,
+    "page": 78,
+    "metres": [
+      1600,
+      1088
+    ],
+    "sha256": "77c92395cafd75910195784d4f62da16f0d8bcf6858f2c568d2fea181fecd3dc",
+    "sectors": 43,
+    "lines": 1037,
+    "vertices": 1002,
+    "things": 40
+  },
+  "CAAT69": {
+    "sheet": 69,
+    "page": 79,
+    "metres": [
+      1472,
+      1001
+    ],
+    "sha256": "ba02911fe63be8e5cdf6eb8aed6f7efe46be4dcccb5ab6d2bc613ac07f4c2626",
+    "sectors": 28,
+    "lines": 924,
+    "vertices": 898,
+    "things": 38
+  },
+  "CAAT70": {
+    "sheet": 70,
+    "page": 80,
+    "metres": [
+      1600,
+      1088
+    ],
+    "sha256": "2cb6659bcd98a44164cb096d6698257845868553005640b96ec5312ffcfacee1",
+    "sectors": 76,
+    "lines": 2449,
+    "vertices": 2394,
+    "things": 40
+  },
+  "CAAT71": {
+    "sheet": 71,
+    "page": 81,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "f02e07b7ecb6dffc39538eeb34eba65f9be6d85e0c1d90268e9b548060e0e224",
+    "sectors": 79,
+    "lines": 1981,
+    "vertices": 1917,
+    "things": 40
+  },
+  "CAAT72": {
+    "sheet": 72,
+    "page": 82,
+    "metres": [
+      1536,
+      1044
+    ],
+    "sha256": "0897e25fb5dac96c425138e4154038113787249784373537e2bee42449e2a941",
+    "sectors": 71,
+    "lines": 2026,
+    "vertices": 1972,
+    "things": 40
+  },
+  "CAAT73": {
+    "sheet": 73,
+    "page": 83,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "388301f893c77e2ea12b831040b7fb85ba4d7570fece38e27ec303eb954ca675",
+    "sectors": 57,
+    "lines": 1569,
+    "vertices": 1521,
+    "things": 40
+  },
+  "CAAT74": {
+    "sheet": 74,
+    "page": 84,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "08e82701e480b745696b42dbc524e9e24508ef0ea8a7ec23e459dc058092df78",
+    "sectors": 63,
+    "lines": 2168,
+    "vertices": 2118,
+    "things": 41
+  },
+  "CAAT75": {
+    "sheet": 75,
+    "page": 85,
+    "metres": [
+      1600,
+      1088
+    ],
+    "sha256": "70930ba43179a1f4b228ad880183eb24d69619b7a47f2eea09ddaa9632bcf935",
+    "sectors": 63,
+    "lines": 1759,
+    "vertices": 1706,
+    "things": 40
+  },
+  "CAAT76": {
+    "sheet": 76,
+    "page": 86,
+    "metres": [
+      1664,
+      1132
+    ],
+    "sha256": "f47763e62e6ddc946f14ed6db793c5a02d1339c5c356db9ea23d06f465f98d24",
+    "sectors": 65,
+    "lines": 1930,
+    "vertices": 1879,
+    "things": 40
+  },
+  "CAAT77": {
+    "sheet": 77,
+    "page": 87,
+    "metres": [
+      1728,
+      1175
+    ],
+    "sha256": "ca5368e3bb7a03cadcac8390c46caad1b4235b9a257ad3fde6631512d465dfa1",
+    "sectors": 77,
+    "lines": 2240,
+    "vertices": 2174,
+    "things": 40
+  },
+  "CAAT78": {
+    "sheet": 78,
+    "page": 88,
+    "metres": [
+      1600,
+      1088
+    ],
+    "sha256": "6576ea6afebebdfc49323beac4c5db8f680e22e788c1868c4aa13589e978bea8",
+    "sectors": 59,
+    "lines": 1586,
+    "vertices": 1540,
+    "things": 37
+  },
+  "CAAT79": {
+    "sheet": 79,
+    "page": 89,
+    "metres": [
+      1920,
+      1306
+    ],
+    "sha256": "58a564fd53f234a96813fa516059007aa9a338cc63054dfead5006d5ec7b5c17",
+    "sectors": 64,
+    "lines": 1862,
+    "vertices": 1838,
+    "things": 36
+  },
+  "CAAT80": {
+    "sheet": 80,
+    "page": 90,
+    "metres": [
+      1344,
+      914
+    ],
+    "sha256": "cfd32f216e605e85876bf7acdbd870f824d2102bf6d9a08b1fd565d7759049f2",
+    "sectors": 119,
+    "lines": 1921,
+    "vertices": 1825,
+    "things": 35
+  }
+}

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.21** - 2026-11-28.
+Documentation version: **5.18.22** - 2026-11-28.
+
+## 5.18.22 - Playable atlas layouts (#937)
+
+The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 

@@ -2,3 +2,8 @@ CA906-ATLAS-01 | Origin: 5.18.21 / #906
 Prerequisites: independent atlas build in GZDoom 4.14.2.
 Steps: Inspect regional surfaces on the authored routes and revisit the crater and palace.
 Expected: The correct regional materials load and the protected opening and lunar prerequisites remain intact.
+
+CA937-ATLAS-01 | Origin: 5.18.22 / #937
+Prerequisites: independent atlas build in GZDoom 4.14.2.
+Steps: Walk the main and side routes, use the city crossings in both directions and revisit an unlocked path after loading a save.
+Expected: The routes and neighborhoods match their numbered sheets. Travel and revisits preserve the player and services.
