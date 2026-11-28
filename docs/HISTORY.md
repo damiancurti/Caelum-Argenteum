@@ -4,7 +4,7 @@ Documentation version: **5.18.24** - 2026-11-28.
 
 ## 5.18.24 - Finite roofs and street joinery (#941)
 
-Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows admit a sight line above the sill. Usable wooden panels retract into their sill, then close after the native delay. Each habitable component has a clear threshold and a finite cover. LoadSave and the atlas terminal retain the original geometry of visited 5.18.22 locations.
+Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows admit a sight line above the sill. Usable wooden panels retract into their sill, then close after the native delay. Each habitable component has a clear threshold and a finite cover. LoadSave and the atlas terminal retain the original geometry of visited 5.18.22 locations. The WAD audit found 1,745 habitable rooms with an accessible door and exterior window. GZDoom verified the closed and open panel, threshold, sill, roof and return from inside in Barracas, Buenos Aires and Córdoba. Author visual review is pending.
 
 ## 5.18.23 - Barracas siege presentation survey (#940)
 

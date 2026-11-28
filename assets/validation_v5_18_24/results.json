@@ -1,0 +1,106 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "audio": "disabled",
+  "package_sha256": "9a81c1064cc37cd23a2026e676f1d5350c92ecfffe7b9bebe2a3184576c9655c",
+  "static_geometry": {
+    "rooms_with_no_directly_exterior_window": [],
+    "rooms_with_no_window_edge": [],
+    "min_width_street": [
+      60.530983801686226,
+      "CAAT17",
+      9
+    ],
+    "min_width_interior": [
+      65.43699259593154,
+      "CABAPLAN",
+      50
+    ],
+    "maps_with_doors": 74,
+    "declared_doors": 1745,
+    "roofed_room_sectors": 1745,
+    "windowsill_sectors": 22987,
+    "structure_errors": [],
+    "fully_sealed_sectors_with_room_roof_map_sectorindex_areaMU2": [],
+    "entrances_with_access_flags_but_narrow_or_missing_neighbors": [],
+    "habitable_components_by_area": 1745,
+    "total": 2549,
+    "doors": 1745,
+    "admitted": 1733,
+    "below_room_area_policy": 816,
+    "admitted_has_disconnected_room_polygons": 12
+  },
+  "native": {
+    "CABARRAS": [
+      "HOUSE941 SECTOR -3 (-14616 -8984) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -2 (-14639 -9007) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -1 (-14662 -9029) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 0 (-14686 -9051) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 1 (-14709 -9073) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 2 (-14732 -9095) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 3 (-14755 -9118) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 4 (-14778 -9140) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ],
+    "CABAPLAN": [
+      "HOUSE941 SECTOR -3 (-20411 -10556) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -2 (-20423 -10586) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -1 (-20435 -10615) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 0 (-20448 -10645) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 1 (-20460 -10675) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 2 (-20472 -10704) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 3 (-20484 -10734) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 4 (-20496 -10764) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ],
+    "CAAT15": [
+      "HOUSE941 SECTOR -3 (-14563 -10902) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -2 (-14540 -10879) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR -1 (-14517 -10857) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 0 (-14495 -10834) floor=0 ceiling=2048 slabs=0",
+      "HOUSE941 SECTOR 1 (-14472 -10811) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 2 (-14449 -10789) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 3 (-14426 -10766) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 SECTOR 4 (-14404 -10744) floor=0 ceiling=2048 slabs=1",
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ]
+  },
+  "legacy_geometry": {
+    "archived_maps_verified_byte_for_byte": 78,
+    "real_original_hub_maps": [
+      "CAAT07",
+      "CAAT24"
+    ],
+    "loaded_original_then_returned_and_resaved": true
+  },
+  "author_acceptance": "pending"
+}
