@@ -9,6 +9,11 @@ import argparse
 import json
 import sys
 
+try:
+    from .campaign_atlas import destinations
+except ImportError:
+    from campaign_atlas import destinations
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -83,8 +88,9 @@ def audit(plan):
         check(cooperative["same_participant_must_meet_both_requirements"] is True, "Do not aggregate partial requirements across players")
         check(cooperative["group_travel_consent_required"] is True, "Finale travel retains group consent")
         check(cooperative["copy_personal_essences_or_reputation"] is False, "Finale entry must not copy personal progress")
-    unassigned = sorted(card_ids - set(placed))
-    pending.append(f"Campaign acquisition assignments outside opening route: {len(unassigned)}")
+    unassigned = sorted(card_ids - {r["carta_id"] for r in destinations()})
+    if unassigned:
+        pending.append(f"Campaign destinations without an essence assignment: {unassigned}")
     pending.append("Full regional geographic/ability graph and circular-lock audit remain unauthored")
     check(not plan["runtime_enabled"], "This authoring plan must not silently enable runtime behavior")
     return {"issue": plan["issue"], "errors": errors, "pending_authoring": pending,

@@ -1,0 +1,673 @@
+// Caelum Argenteum - regional material proposal.
+Texture "CXSILVIO", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXSILVIO.png", 0, 0
+}
+Flat "CXSILVIO", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXSILVIO.png", 0, 0
+}
+Texture "CXMOSGRA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMOSGRA.png", 0, 0
+}
+Flat "CXMOSGRA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMOSGRA.png", 0, 0
+}
+Texture "CXLADHUM", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLADHUM.png", 0, 0
+}
+Flat "CXLADHUM", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLADHUM.png", 0, 0
+}
+Texture "CXREJHIE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREJHIE.png", 0, 0
+}
+Flat "CXREJHIE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREJHIE.png", 0, 0
+}
+Texture "CXADOQUI", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXADOQUI.png", 0, 0
+}
+Flat "CXADOQUI", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXADOQUI.png", 0, 0
+}
+Texture "CXREVOQU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREVOQU.png", 0, 0
+}
+Flat "CXREVOQU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREVOQU.png", 0, 0
+}
+Texture "CXCHAFAB", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCHAFAB.png", 0, 0
+}
+Flat "CXCHAFAB", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCHAFAB.png", 0, 0
+}
+Texture "CXTABMUE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTABMUE.png", 0, 0
+}
+Flat "CXTABMUE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTABMUE.png", 0, 0
+}
+Texture "CXPASOLI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPASOLI.png", 0, 0
+}
+Flat "CXPASOLI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPASOLI.png", 0, 0
+}
+Texture "CXHUECAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHUECAR.png", 0, 0
+}
+Flat "CXHUECAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHUECAR.png", 0, 0
+}
+Texture "CXGRASER", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGRASER.png", 0, 0
+}
+Flat "CXGRASER", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGRASER.png", 0, 0
+}
+Texture "CXPIRROS", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPIRROS.png", 0, 0
+}
+Flat "CXPIRROS", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPIRROS.png", 0, 0
+}
+Texture "CXLIMCAN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLIMCAN.png", 0, 0
+}
+Flat "CXLIMCAN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLIMCAN.png", 0, 0
+}
+Texture "CXHOJANE", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHOJANE.png", 0, 0
+}
+Flat "CXHOJANE", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHOJANE.png", 0, 0
+}
+Texture "CXCOSTER", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCOSTER.png", 0, 0
+}
+Flat "CXCOSTER", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCOSTER.png", 0, 0
+}
+Texture "CXQUEBAR", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXQUEBAR.png", 0, 0
+}
+Flat "CXQUEBAR", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXQUEBAR.png", 0, 0
+}
+Texture "CXGRAALU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGRAALU.png", 0, 0
+}
+Flat "CXGRAALU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGRAALU.png", 0, 0
+}
+Texture "CXADOBEC", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXADOBEC.png", 0, 0
+}
+Flat "CXADOBEC", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXADOBEC.png", 0, 0
+}
+Texture "CXESTROJ", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXESTROJ.png", 0, 0
+}
+Flat "CXESTROJ", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXESTROJ.png", 0, 0
+}
+Texture "CXSALPUN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXSALPUN.png", 0, 0
+}
+Flat "CXSALPUN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXSALPUN.png", 0, 0
+}
+Texture "CXVETAMI", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXVETAMI.png", 0, 0
+}
+Flat "CXVETAMI", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXVETAMI.png", 0, 0
+}
+Texture "CXROCTAL", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXROCTAL.png", 0, 0
+}
+Flat "CXROCTAL", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXROCTAL.png", 0, 0
+}
+Texture "CXARCCHA", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXARCCHA.png", 0, 0
+}
+Flat "CXARCCHA", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXARCCHA.png", 0, 0
+}
+Texture "CXPAJSEC", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPAJSEC.png", 0, 0
+}
+Flat "CXPAJSEC", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPAJSEC.png", 0, 0
+}
+Texture "CXLATERI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLATERI.png", 0, 0
+}
+Flat "CXLATERI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLATERI.png", 0, 0
+}
+Texture "CXMANTHO", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMANTHO.png", 0, 0
+}
+Flat "CXMANTHO", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMANTHO.png", 0, 0
+}
+Texture "CXRAILIA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXRAILIA.png", 0, 0
+}
+Flat "CXRAILIA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXRAILIA.png", 0, 0
+}
+Texture "CXPIRSEL", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPIRSEL.png", 0, 0
+}
+Flat "CXPIRSEL", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPIRSEL.png", 0, 0
+}
+Texture "CXESCORI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXESCORI.png", 0, 0
+}
+Flat "CXESCORI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXESCORI.png", 0, 0
+}
+Texture "CXMURBRA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMURBRA.png", 0, 0
+}
+Flat "CXMURBRA", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMURBRA.png", 0, 0
+}
+Texture "CXBASRIT", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXBASRIT.png", 0, 0
+}
+Flat "CXBASRIT", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXBASRIT.png", 0, 0
+}
+Texture "CXPLAHIE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPLAHIE.png", 0, 0
+}
+Flat "CXPLAHIE", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPLAHIE.png", 0, 0
+}
+Texture "CXCOIRON", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCOIRON.png", 0, 0
+}
+Flat "CXCOIRON", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCOIRON.png", 0, 0
+}
+Texture "CXHOJLEN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHOJLEN.png", 0, 0
+}
+Flat "CXHOJLEN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHOJLEN.png", 0, 0
+}
+Texture "CXTURFUE", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTURFUE.png", 0, 0
+}
+Flat "CXTURFUE", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTURFUE.png", 0, 0
+}
+Texture "CXLAJSUR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLAJSUR.png", 0, 0
+}
+Flat "CXLAJSUR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLAJSUR.png", 0, 0
+}
+Texture "CXTUSSOC", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTUSSOC.png", 0, 0
+}
+Flat "CXTUSSOC", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXTUSSOC.png", 0, 0
+}
+Texture "CXGUIMAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGUIMAR.png", 0, 0
+}
+Flat "CXGUIMAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXGUIMAR.png", 0, 0
+}
+Texture "CXNIEPOL", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXNIEPOL.png", 0, 0
+}
+Flat "CXNIEPOL", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXNIEPOL.png", 0, 0
+}
+Texture "CXHIEAZU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHIEAZU.png", 0, 0
+}
+Flat "CXHIEAZU", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXHIEAZU.png", 0, 0
+}
+Texture "CXLIMABI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLIMABI.png", 0, 0
+}
+Flat "CXLIMABI", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLIMABI.png", 0, 0
+}
+Texture "CXROCMAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXROCMAR.png", 0, 0
+}
+Flat "CXROCMAR", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXROCMAR.png", 0, 0
+}
+Texture "CXPLASUB", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPLASUB.png", 0, 0
+}
+Flat "CXPLASUB", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXPLASUB.png", 0, 0
+}
+Texture "CXCERAER", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCERAER.png", 0, 0
+}
+Flat "CXCERAER", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXCERAER.png", 0, 0
+}
+Texture "CXREGLUN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREGLUN.png", 0, 0
+}
+Flat "CXREGLUN", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXREGLUN.png", 0, 0
+}
+Texture "CXANORTO", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXANORTO.png", 0, 0
+}
+Flat "CXANORTO", 256, 256
+{
+    XScale 2
+    YScale 2
+    WorldPanning
+    Patch "graphics/ca_atlas/CXANORTO.png", 0, 0
+}
+Texture "CXMALLUN", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMALLUN.png", 0, 0
+}
+Flat "CXMALLUN", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXMALLUN.png", 0, 0
+}
+Texture "CXLAMSEL", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLAMSEL.png", 0, 0
+}
+Flat "CXLAMSEL", 256, 256
+{
+    XScale 4
+    YScale 4
+    WorldPanning
+    Patch "graphics/ca_atlas/CXLAMSEL.png", 0, 0
+}

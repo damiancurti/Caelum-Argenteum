@@ -1,0 +1,13 @@
+{
+  "issue": 906,
+  "engine": "GZDoom 4.14.2",
+  "map": "MAP01",
+  "audio": "-nosound",
+  "ipk3_sha256": "e015922d41d17eca9c3c89e8848f4a5eb9a94cd30d7ce8ff57533e3429d1d38f",
+  "destinations": 80,
+  "unique_tarot_ids": 78,
+  "regions": 30,
+  "wall_and_flat_checks": 96,
+  "painted_skins": 7,
+  "engine_errors": 0
+}
