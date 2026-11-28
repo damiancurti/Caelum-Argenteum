@@ -6,6 +6,12 @@ Documentation version: **5.18.22** - 2026-11-28.
 
 The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
+Native collision checks covered the 78 added layouts in 1,096,519 movement steps and crossed all four marked connections in each city both ways. The interaction suite examined 801 sites and checked 82 puzzle panels, including eight district mechanisms. A second GZDoom client verified that a single vote held the group in place and unanimous acceptance moved both players. Hub return and native reload preserved an unlocked passage and the personal capture state. The four deep-water checks recorded water levels 0, 3 and 0 at the refuge, flooded landmark and return.
+
+The original sewer extraction probe cleared its hazards and then let each of the four followers walk out under its own AI. Zupay retreated after the critical-wound fixture and the Ace remained required to leave. The Barracas front deployed at all four gates. The crater offered the World after the prior 77 essences and the palace checked Tarot and reputation on the same participant. Selene's battle remains a design proposal. The author can inspect the 30 regional views and the 52 typed encounter placements in assets/validation_v5_18_22. Other marked sites include seasonal sightings, testimony and opponents whose individual behavior awaits design. Author playtesting remains open.
+
+On the RTX 3070 Ti and Ryzen 9 5950X, uncapped Vulkan queue submissions averaged 588.32 frames/s in the Córdoba street view and 791.91 in the salar at 1280 x 720. Their 99th-percentile frame intervals were 2.70 and 1.96 ms. At the Barracas siege front the capture averaged 1.92 frames/s, with 566.60 ms at p95, 609.63 ms at p99 and 32.56 simulation tics/s. The final siege registry contained 988 attacker entries and 601 defender entries. The siege remains below the project's target. RESULTS.json records the native test conditions and sampling windows.
+
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 
 The 80 atlas destinations bind to 78 named Tarot sources and 30 regional palettes. The independent game registers 48 materials for walls and flats. MAP01, MAP02, MAP03 and CABAIRES retain their identities. The three opening maps count toward the 78 pre-lunar destinations. The lunar crater and palace occupy slots 79 and 80.

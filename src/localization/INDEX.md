@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `7f91599aea44e49e3e67c214e50aa12ce09c0f4834f89e0c114cf8945cbd0168`. Locations include every definition; the last one per language wins.
+SHA-256: `ca7b1854fc00e9e1c993f846095df24282e0fd5bfce8d31eac084822922a6b15`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then

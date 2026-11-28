@@ -19,7 +19,7 @@ def main():
     if args.game:
         game=args.game.resolve(strict=True)
     else:
-        directory=ROOT/"build/CaelumArgenteum-5.18.22-atlas-review"
+        directory=ROOT/"build/CaelumArgenteum-5.18.22-prueba"
         game=directory/"caelum_argenteum.ipk3"
         if not game.is_file():
             directory.parent.mkdir(exist_ok=True,parents=True)
@@ -41,7 +41,8 @@ def main():
     if not config.exists():config.write_text("[GlobalSettings]\nvid_fullscreen=false\nvid_preferbackend=1\nlanguage=es\nsnd_mastervolume=0\n",encoding="utf8")
     awake=ctypes.windll.kernel32.SetThreadExecutionState
     awake.argtypes=[ctypes.c_uint];awake.restype=ctypes.c_uint
-    awake(0x80000001)
+    if not awake(0x80000001):
+        raise OSError("Windows no pudo activar la solicitud temporal para impedir la suspensión.")
     try:
         print("\nCAELUM ARGENTEUM  ·  ATLAS DE CAMPAÑA\n")
         print("1–3  Prólogo       3b  Afueras de Barracas       4b  Barrios de Buenos Aires")

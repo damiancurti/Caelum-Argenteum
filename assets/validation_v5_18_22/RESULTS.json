@@ -1,0 +1,1218 @@
+{
+  "issue": 937,
+  "release": "5.18.22",
+  "date": "2026-11-28",
+  "engine": {
+    "version": "GZDoom 4.14.2",
+    "os": "Windows 11 NT 10.0 build 26200",
+    "audio": "disabled with -nosound and master volume 0",
+    "gpu": "NVIDIA GeForce RTX 3070 Ti",
+    "cpu": "AMD Ryzen 9 5950X",
+    "vulkan_driver": "610.352.0"
+  },
+  "standalone": {
+    "sha256": "d4ce21e7a220a3ecca388f57dbf9b1254a3798e5f4c6537513e83483e214193f",
+    "lumps": 20084,
+    "opening_map_sha256": {
+      "MAP01": "fe7adb9480353fd8faf06d7e09d967836f45ba2fde8748e2fca356226e577de0",
+      "MAP02": "1f7052ef2c1bf5bbe612579c6675e2f4541f6c1e256f374d5fd9afabf6eb9fad",
+      "MAP03": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+      "CABAIRES": "cc031512b1e77f864377ddf2fb59dfd1c544f6194a1e168e64b737665c7b1916"
+    },
+    "atlas_pdf_sha256": "0191629763210cff634d04970955717ab8d2b5e0367934e17d246b12eb40e98d"
+  },
+  "build_comparison": {
+    "full_functional_suite_sha256": "ee7d69a2c97a14b9a78f69fa0488262ef216b42074491ec2bd789be4e39108a2",
+    "measured_build_sha256": "2ddef562814eaa843ad7dd4eed7ab1a492dcc89f45f5bd666f43b9e4a4331087",
+    "line_endings": {
+      "differ_only_in_line_endings": [
+        "LANGUAGE",
+        "TEXTURES",
+        "caelum/world/CaelumAtlasSites.zs"
+      ],
+      "identical_other_members": 20081,
+      "total_members": 20084
+    },
+    "author_build_index_update": {
+      "documentation_index_only": [
+        "localization/INDEX.md",
+        "localization/index.json"
+      ],
+      "identical_other_members": 20082,
+      "total_members": 20084
+    },
+    "exact_author_build_hub_and_checkpoint": {
+      "CAAT05": {
+        "passed": true,
+        "events": [
+          "ATLAS937 INTERACT CAAT05 notes=10 puzzles=1 districts=0 failures=0"
+        ]
+      },
+      "CAAT51": {
+        "passed": true,
+        "events": [
+          "ATLAS937 INTERACT CAAT51 notes=9 puzzles=1 districts=0 failures=0"
+        ]
+      },
+      "CAAT79": {
+        "passed": true,
+        "events": [
+          "ATLAS937 INTERACT CAAT79 notes=9 puzzles=0 districts=0 failures=0"
+        ]
+      },
+      "CAAT80": {
+        "passed": true,
+        "events": [
+          "ATLAS937 INTERACT CAAT80 notes=9 puzzles=0 districts=0 failures=0"
+        ]
+      },
+      "hub": {
+        "passed": true,
+        "events": [
+          "ATLAS937 INTERACT CAAT05 notes=10 puzzles=1 districts=0 failures=0",
+          "ATLAS937 USE CAAT05 failures=0",
+          "ATLAS937 USE CAAT06 failures=0",
+          "ATLAS937 RETAIN CAAT05 failures=0"
+        ]
+      },
+      "reload": {
+        "passed": true,
+        "events": [
+          "ATLAS937 RETAIN CAAT05 failures=0"
+        ]
+      }
+    },
+    "exact_author_build_skin_controls": [
+      "ATLAS906 LIVE Atlas906Domingo",
+      "ATLAS906 LIVE Atlas906Bull",
+      "ATLAS906 LIVE Atlas906Pombero",
+      "ATLAS906 LIVE Atlas906Cuero",
+      "ATLAS906 LIVE Atlas906Nahuelito",
+      "ATLAS906 CONTROL atlas906_still Atlas906Nahuelito",
+      "ATLAS906 CONTROL atlas906_cycle Atlas906Nahuelito"
+    ],
+    "delivery_rechecks": {
+      "hub_and_checkpoint": {
+        "CAAT05": {
+          "passed": true,
+          "events": [
+            "ATLAS937 INTERACT CAAT05 notes=10 puzzles=1 districts=0 failures=0"
+          ]
+        },
+        "CAAT51": {
+          "passed": true,
+          "events": [
+            "ATLAS937 INTERACT CAAT51 notes=9 puzzles=1 districts=0 failures=0"
+          ]
+        },
+        "CAAT79": {
+          "passed": true,
+          "events": [
+            "ATLAS937 INTERACT CAAT79 notes=9 puzzles=0 districts=0 failures=0"
+          ]
+        },
+        "CAAT80": {
+          "passed": true,
+          "events": [
+            "ATLAS937 INTERACT CAAT80 notes=9 puzzles=0 districts=0 failures=0"
+          ]
+        },
+        "hub": {
+          "passed": true,
+          "events": [
+            "ATLAS937 INTERACT CAAT05 notes=10 puzzles=1 districts=0 failures=0",
+            "ATLAS937 USE CAAT05 failures=0",
+            "ATLAS937 USE CAAT06 failures=0",
+            "ATLAS937 RETAIN CAAT05 failures=0"
+          ]
+        },
+        "reload": {
+          "passed": true,
+          "events": [
+            "ATLAS937 RETAIN CAAT05 failures=0"
+          ]
+        }
+      },
+      "core_and_lunar_travel": {
+        "barracas": {
+          "maps": [
+            "MAP03",
+            "CABARRAS",
+            "MAP03"
+          ],
+          "events": [
+            "ATLAS937 TRAVEL MAP03 PASS extension within reach of existing start",
+            "ATLAS937 TRAVEL MAP03 PASS core to extension",
+            "ATLAS937 TRAVEL CABARRAS PASS Barracas al Sud"
+          ],
+          "passed": true
+        },
+        "buenos-aires": {
+          "maps": [
+            "CABAIRES",
+            "CABAPLAN",
+            "CABAIRES"
+          ],
+          "events": [
+            "ATLAS937 TRAVEL CABAIRES PASS extension within reach of existing start",
+            "ATLAS937 TRAVEL CABAIRES PASS core to extension",
+            "ATLAS937 TRAVEL CABAPLAN PASS Buenos Aires"
+          ],
+          "passed": true
+        },
+        "moon": {
+          "maps": [
+            "CAAT78",
+            "CAAT79",
+            "CAAT80",
+            "CAAT79",
+            "CAAT78"
+          ],
+          "events": [
+            "ATLAS937 TRAVEL CAAT78 PASS La Luna, el cráter de El Mundo",
+            "ATLAS937 TRAVEL CAAT78 PASS La Luna, el cráter de El Mundo",
+            "ATLAS937 TRAVEL CAAT79 PASS La Luna, el palacio de Selene",
+            "ATLAS937 TRAVEL CAAT80 PASS reputation alone",
+            "ATLAS937 TRAVEL CAAT80 PASS Tarot alone",
+            "ATLAS937 TRAVEL CAAT80 PASS same participant meets both",
+            "ATLAS937 TRAVEL CAAT80 PASS La Luna, el cráter de El Mundo",
+            "ATLAS937 TRAVEL CAAT79 PASS El embarcadero del cielo nocturno"
+          ],
+          "passed": true
+        }
+      },
+      "two_native_peers": {
+        "passed": true,
+        "peers": [
+          [
+            "ATLAS937 COOP HELD one of two",
+            "ATLAS937 COOP ACCEPT both",
+            "ATLAS937 COOP ARRIVED both"
+          ],
+          [
+            "ATLAS937 COOP HELD one of two",
+            "ATLAS937 COOP ACCEPT both",
+            "ATLAS937 COOP ARRIVED both"
+          ]
+        ]
+      },
+      "underwater": {
+        "CAAT68": {
+          "water_levels": [
+            0,
+            3,
+            0
+          ],
+          "passed": true
+        },
+        "CAAT69": {
+          "water_levels": [
+            0,
+            3,
+            0
+          ],
+          "passed": true
+        },
+        "CAAT70": {
+          "water_levels": [
+            0,
+            3,
+            0
+          ],
+          "passed": true
+        },
+        "CAAT71": {
+          "water_levels": [
+            0,
+            3,
+            0
+          ],
+          "passed": true
+        }
+      }
+    }
+  },
+  "static": {
+    "project_validation_errors": [],
+    "byte_exact_derived_layouts": 78,
+    "city_dimensions_metres": {
+      "Barracas": [
+        1920,
+        1536
+      ],
+      "Buenos Aires": [
+        1792,
+        1792
+      ],
+      "Cordoba": [
+        1792,
+        1792
+      ]
+    },
+    "units_per_metre": 32
+  },
+  "walk": {
+    "passed_maps": 78,
+    "native_collision_steps": 1096519,
+    "city_crossings_in_both_directions": 16,
+    "notes": "Batched native TryMove steps with player collision from each entry through selected exploration markers and the exit. Map geometry retains the atlas scale."
+  },
+  "interaction": {
+    "passed_maps": 78,
+    "examined_sites": 801,
+    "mechanism_checks": 82,
+    "city_district_puzzles": 8,
+    "hub": {
+      "passed": true,
+      "events": [
+        "ATLAS937 INTERACT CAAT05 notes=10 puzzles=1 districts=0 failures=0",
+        "ATLAS937 USE CAAT05 failures=0",
+        "ATLAS937 USE CAAT06 failures=0",
+        "ATLAS937 RETAIN CAAT05 failures=0"
+      ]
+    },
+    "native_reload": {
+      "passed": true,
+      "events": [
+        "ATLAS937 RETAIN CAAT05 failures=0"
+      ]
+    },
+    "notes": "Inventory and reputation fixtures exercise the lunar requirements. The five required combat-source checks induce death after checking that a living foe blocks the reward. These runs do not measure fight difficulty."
+  },
+  "travel": {
+    "barracas": {
+      "maps": [
+        "MAP03",
+        "CABARRAS",
+        "MAP03"
+      ],
+      "events": [
+        "ATLAS937 TRAVEL MAP03 PASS extension within reach of existing start",
+        "ATLAS937 TRAVEL MAP03 PASS core to extension",
+        "ATLAS937 TRAVEL CABARRAS PASS Barracas al Sud"
+      ],
+      "passed": true
+    },
+    "buenos-aires": {
+      "maps": [
+        "CABAIRES",
+        "CABAPLAN",
+        "CABAIRES"
+      ],
+      "events": [
+        "ATLAS937 TRAVEL CABAIRES PASS extension within reach of existing start",
+        "ATLAS937 TRAVEL CABAIRES PASS core to extension",
+        "ATLAS937 TRAVEL CABAPLAN PASS Buenos Aires"
+      ],
+      "passed": true
+    },
+    "moon": {
+      "maps": [
+        "CAAT78",
+        "CAAT79",
+        "CAAT80",
+        "CAAT79",
+        "CAAT78"
+      ],
+      "events": [
+        "ATLAS937 TRAVEL CAAT78 PASS La Luna, el cráter de El Mundo",
+        "ATLAS937 TRAVEL CAAT78 PASS La Luna, el cráter de El Mundo",
+        "ATLAS937 TRAVEL CAAT79 PASS La Luna, el palacio de Selene",
+        "ATLAS937 TRAVEL CAAT80 PASS reputation alone",
+        "ATLAS937 TRAVEL CAAT80 PASS Tarot alone",
+        "ATLAS937 TRAVEL CAAT80 PASS same participant meets both",
+        "ATLAS937 TRAVEL CAAT80 PASS La Luna, el cráter de El Mundo",
+        "ATLAS937 TRAVEL CAAT79 PASS El embarcadero del cielo nocturno"
+      ],
+      "passed": true
+    }
+  },
+  "two_peer_network": {
+    "passed": true,
+    "peers": [
+      [
+        "ATLAS937 COOP HELD one of two",
+        "ATLAS937 COOP ACCEPT both",
+        "ATLAS937 COOP ARRIVED both"
+      ],
+      [
+        "ATLAS937 COOP HELD one of two",
+        "ATLAS937 COOP ACCEPT both",
+        "ATLAS937 COOP ARRIVED both"
+      ]
+    ]
+  },
+  "immersion_levels": {
+    "CAAT68": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT69": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT70": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT71": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    }
+  },
+  "opening": {
+    "escort": {
+      "passed": true,
+      "events": [
+        "CA454 ESCORT stage=0 PASS tics=6879 largest_step=16.406",
+        "CA454 ESCORT stage=1 PASS tics=6547 largest_step=16.451",
+        "CA454 ESCORT stage=2 PASS tics=8514 largest_step=3.267",
+        "CA454 ESCORT stage=3 PASS tics=3464 largest_step=3.733",
+        "CA454 ESCORT PASS all_four"
+      ]
+    },
+    "boss": {
+      "passed": true,
+      "events": [
+        "CA454 PAIR PASS A=(-2560.0,-4152.0) B=(-2816.0,-4104.0)",
+        "CA454 BOSS PASS retreat_tics=250 card_reachable=1 departure_requires_card=1",
+        "CA454 NATIVE PASS map=MAP02"
+      ]
+    },
+    "siege": {
+      "passed": true,
+      "events": [
+        "CA454 FRONT DEPLOY PASS failures=0 gates=4 machines=12 active_rams=3 large=1 queued=74 living=113",
+        "CA454 FRONT POLICY PASS failures=0"
+      ]
+    }
+  },
+  "survey": {
+    "maps": 78,
+    "regions_photographed": 30,
+    "placed_actor_by_map": {
+      "CAAT05": "CaelumTravelBandit",
+      "CAAT06": "CaelumBestiary032",
+      "CAAT07": "CaelumBestiary003",
+      "CAAT08": "CaelumRulo",
+      "CAAT09": "CaelumBestiary044",
+      "CAAT10": "CaelumBestiary031",
+      "CAAT11": "CaelumBestiary027",
+      "CAAT12": "CaelumRonnie",
+      "CAAT13": "CaelumTravelBandit",
+      "CAAT14": "CaelumTravelBandit",
+      "CAAT16": "CaelumTravelBandit",
+      "CAAT17": "CaelumArgento",
+      "CAAT19": "CaelumBestiary052",
+      "CAAT20": "CaelumTravelBandit",
+      "CAAT21": "CaelumCaella",
+      "CAAT22": "CaelumBestiary051",
+      "CAAT23": "CaelumTravelBandit",
+      "CAAT24": "CaelumBestiary006",
+      "CAAT26": "CaelumTravelBandit",
+      "CAAT27": "CaelumBestiary033",
+      "CAAT28": "CaelumTravelBandit",
+      "CAAT29": "CaelumBestiary016",
+      "CAAT30": "CaelumTravelBandit",
+      "CAAT31": "CaelumTravelBandit",
+      "CAAT32": "CaelumTravelBandit",
+      "CAAT33": "CaelumBestiary009",
+      "CAAT34": "CaelumBestiary005",
+      "CAAT35": "CaelumTravelBandit",
+      "CAAT36": "CaelumTravelBandit",
+      "CAAT37": "CaelumBestiary043",
+      "CAAT40": "CaelumBestiary002",
+      "CAAT41": "CaelumBestiary020",
+      "CAAT42": "CaelumTravelBandit",
+      "CAAT43": "CaelumTravelBandit",
+      "CAAT45": "CaelumBestiary049",
+      "CAAT46": "CaelumBestiary052",
+      "CAAT47": "CaelumTravelBandit",
+      "CAAT49": "CaelumBestiary047",
+      "CAAT50": "CaelumMandinga",
+      "CAAT51": "CaelumZupayColossus",
+      "CAAT53": "CaelumBestiary058",
+      "CAAT54": "CaelumTravelBandit",
+      "CAAT55": "CaelumBestiary055",
+      "CAAT56": "CaelumBestiary034",
+      "CAAT57": "CaelumBestiary035",
+      "CAAT59": "CaelumBestiary054",
+      "CAAT60": "CaelumTravelBandit",
+      "CAAT61": "CaelumTravelBandit",
+      "CAAT62": "CaelumTravelBandit",
+      "CAAT63": "CaelumTravelBandit",
+      "CAAT64": "CaelumTravelBandit",
+      "CAAT65": "CaelumTravelBandit"
+    },
+    "maps_with_typed_encounter": 52,
+    "scope": "Camera views of the original mansion, sewer and 28 regional settings. The native event confirms actual actors at typed encounter sites, including optional encounters. Other authored sites retain their source notes."
+  },
+  "frame_presentation": {
+    "method": "Vulkan vkQueuePresentKHR entry intervals, uncapped, fixed view; 150 ms excluded at each marker. FPS is queue presentation throughput; the reported tails are inter-present times.",
+    "measurements": {
+      "CAAT15": {
+        "frames": 5715,
+        "resolution": "1280 x 720",
+        "simulation_tics": 350,
+        "elapsed_ms": 9999.88,
+        "longest_ms": 3.79,
+        "mean_fps": 588.32,
+        "p95_ms": 2.2,
+        "p99_ms": 2.7,
+        "tics_per_second": 35.0,
+        "attacker_roster": 0,
+        "defender_roster": 0,
+        "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf"
+      },
+      "CAAT35": {
+        "frames": 7686,
+        "resolution": "1280 x 720",
+        "simulation_tics": 350,
+        "elapsed_ms": 9999.59,
+        "longest_ms": 2.79,
+        "mean_fps": 791.91,
+        "p95_ms": 1.69,
+        "p99_ms": 1.96,
+        "tics_per_second": 35.0,
+        "attacker_roster": 0,
+        "defender_roster": 0,
+        "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf"
+      },
+      "MAP03": {
+        "frames": 205,
+        "resolution": "1280 x 720",
+        "simulation_tics": 3500,
+        "elapsed_ms": 107493.54,
+        "longest_ms": 640.29,
+        "mean_fps": 1.92,
+        "p95_ms": 566.6,
+        "p99_ms": 609.63,
+        "tics_per_second": 32.56,
+        "attacker_roster": 988,
+        "defender_roster": 601,
+        "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf"
+      }
+    }
+  },
+  "author_acceptance": "Pending. The palace audience checks eligibility; Selene's combat and balance are proposed in PROJECT.md.",
+  "per_map": {
+    "CABARRAS": {
+      "sheet": 3,
+      "collision_steps": 15909,
+      "city_crossings": 0,
+      "examined_sites": 8,
+      "panels": 0,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CABAPLAN": {
+      "sheet": 4,
+      "collision_steps": 13223,
+      "city_crossings": 8,
+      "examined_sites": 26,
+      "panels": 5,
+      "districts": 4,
+      "encounter": "unassigned"
+    },
+    "CAAT05": {
+      "sheet": 5,
+      "collision_steps": 11725,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT06": {
+      "sheet": 6,
+      "collision_steps": 13752,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary032"
+    },
+    "CAAT07": {
+      "sheet": 7,
+      "collision_steps": 14438,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary003"
+    },
+    "CAAT08": {
+      "sheet": 8,
+      "collision_steps": 14502,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumRulo"
+    },
+    "CAAT09": {
+      "sheet": 9,
+      "collision_steps": 13213,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary044"
+    },
+    "CAAT10": {
+      "sheet": 10,
+      "collision_steps": 14214,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary031"
+    },
+    "CAAT11": {
+      "sheet": 11,
+      "collision_steps": 16852,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary027"
+    },
+    "CAAT12": {
+      "sheet": 12,
+      "collision_steps": 16279,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumRonnie"
+    },
+    "CAAT13": {
+      "sheet": 13,
+      "collision_steps": 16026,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT14": {
+      "sheet": 14,
+      "collision_steps": 12312,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT15": {
+      "sheet": 15,
+      "collision_steps": 10349,
+      "city_crossings": 8,
+      "examined_sites": 26,
+      "panels": 5,
+      "districts": 4,
+      "encounter": "unassigned"
+    },
+    "CAAT16": {
+      "sheet": 16,
+      "collision_steps": 14653,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT17": {
+      "sheet": 17,
+      "collision_steps": 13472,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumArgento"
+    },
+    "CAAT18": {
+      "sheet": 18,
+      "collision_steps": 14738,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT19": {
+      "sheet": 19,
+      "collision_steps": 12703,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary052"
+    },
+    "CAAT20": {
+      "sheet": 20,
+      "collision_steps": 18792,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT21": {
+      "sheet": 21,
+      "collision_steps": 10349,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumCaella"
+    },
+    "CAAT22": {
+      "sheet": 22,
+      "collision_steps": 19255,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary051"
+    },
+    "CAAT23": {
+      "sheet": 23,
+      "collision_steps": 16580,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT24": {
+      "sheet": 24,
+      "collision_steps": 17243,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary006"
+    },
+    "CAAT25": {
+      "sheet": 25,
+      "collision_steps": 11764,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT26": {
+      "sheet": 26,
+      "collision_steps": 13789,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT27": {
+      "sheet": 27,
+      "collision_steps": 13272,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary033"
+    },
+    "CAAT28": {
+      "sheet": 28,
+      "collision_steps": 16417,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT29": {
+      "sheet": 29,
+      "collision_steps": 12785,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary016"
+    },
+    "CAAT30": {
+      "sheet": 30,
+      "collision_steps": 20467,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT31": {
+      "sheet": 31,
+      "collision_steps": 16685,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT32": {
+      "sheet": 32,
+      "collision_steps": 14834,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT33": {
+      "sheet": 33,
+      "collision_steps": 9813,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary009"
+    },
+    "CAAT34": {
+      "sheet": 34,
+      "collision_steps": 10757,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary005"
+    },
+    "CAAT35": {
+      "sheet": 35,
+      "collision_steps": 23218,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT36": {
+      "sheet": 36,
+      "collision_steps": 15552,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT37": {
+      "sheet": 37,
+      "collision_steps": 7949,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary043"
+    },
+    "CAAT38": {
+      "sheet": 38,
+      "collision_steps": 8250,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT39": {
+      "sheet": 39,
+      "collision_steps": 11270,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT40": {
+      "sheet": 40,
+      "collision_steps": 16735,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary002"
+    },
+    "CAAT41": {
+      "sheet": 41,
+      "collision_steps": 15447,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary020"
+    },
+    "CAAT42": {
+      "sheet": 42,
+      "collision_steps": 15067,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT43": {
+      "sheet": 43,
+      "collision_steps": 14068,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT44": {
+      "sheet": 44,
+      "collision_steps": 15266,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT45": {
+      "sheet": 45,
+      "collision_steps": 13149,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary049"
+    },
+    "CAAT46": {
+      "sheet": 46,
+      "collision_steps": 13890,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary052"
+    },
+    "CAAT47": {
+      "sheet": 47,
+      "collision_steps": 14168,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT48": {
+      "sheet": 48,
+      "collision_steps": 17584,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT49": {
+      "sheet": 49,
+      "collision_steps": 15448,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary047"
+    },
+    "CAAT50": {
+      "sheet": 50,
+      "collision_steps": 8190,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumMandinga"
+    },
+    "CAAT51": {
+      "sheet": 51,
+      "collision_steps": 5684,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumZupayColossus"
+    },
+    "CAAT52": {
+      "sheet": 52,
+      "collision_steps": 8454,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT53": {
+      "sheet": 53,
+      "collision_steps": 13865,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary058"
+    },
+    "CAAT54": {
+      "sheet": 54,
+      "collision_steps": 14299,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT55": {
+      "sheet": 55,
+      "collision_steps": 19494,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary055"
+    },
+    "CAAT56": {
+      "sheet": 56,
+      "collision_steps": 18699,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary034"
+    },
+    "CAAT57": {
+      "sheet": 57,
+      "collision_steps": 10438,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary035"
+    },
+    "CAAT58": {
+      "sheet": 58,
+      "collision_steps": 14783,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT59": {
+      "sheet": 59,
+      "collision_steps": 13381,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumBestiary054"
+    },
+    "CAAT60": {
+      "sheet": 60,
+      "collision_steps": 17840,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT61": {
+      "sheet": 61,
+      "collision_steps": 14185,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT62": {
+      "sheet": 62,
+      "collision_steps": 14746,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT63": {
+      "sheet": 63,
+      "collision_steps": 20241,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT64": {
+      "sheet": 64,
+      "collision_steps": 17273,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT65": {
+      "sheet": 65,
+      "collision_steps": 9808,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "CaelumTravelBandit"
+    },
+    "CAAT66": {
+      "sheet": 66,
+      "collision_steps": 13675,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT67": {
+      "sheet": 67,
+      "collision_steps": 10710,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT68": {
+      "sheet": 68,
+      "collision_steps": 15125,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT69": {
+      "sheet": 69,
+      "collision_steps": 11042,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT70": {
+      "sheet": 70,
+      "collision_steps": 17958,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT71": {
+      "sheet": 71,
+      "collision_steps": 11381,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT72": {
+      "sheet": 72,
+      "collision_steps": 10389,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT73": {
+      "sheet": 73,
+      "collision_steps": 18073,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT74": {
+      "sheet": 74,
+      "collision_steps": 15801,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT75": {
+      "sheet": 75,
+      "collision_steps": 9818,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT76": {
+      "sheet": 76,
+      "collision_steps": 15724,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT77": {
+      "sheet": 77,
+      "collision_steps": 16102,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 1,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT78": {
+      "sheet": 78,
+      "collision_steps": 14716,
+      "city_crossings": 0,
+      "examined_sites": 10,
+      "panels": 0,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT79": {
+      "sheet": 79,
+      "collision_steps": 11205,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 0,
+      "districts": 0,
+      "encounter": "unassigned"
+    },
+    "CAAT80": {
+      "sheet": 80,
+      "collision_steps": 5197,
+      "city_crossings": 0,
+      "examined_sites": 9,
+      "panels": 0,
+      "districts": 0,
+      "encounter": "unassigned"
+    }
+  }
+}

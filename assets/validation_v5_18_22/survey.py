@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 import zipfile
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from run_layouts import ROOT, run
 
 sys.path.insert(0, str(ROOT/"assets/generators"))
@@ -38,22 +38,28 @@ PROBE = '''class Atlas937Landscape : EventHandler
         let first=ActorIterator.Create(32001).Next();let next=ActorIterator.Create(32002).Next();
         if(first==null || next==null)return;
         double heading=first.AngleTo(next);
-        user.bInvulnerable=true;user.SetOrigin(first.Pos+(-Cos(heading)*72,-Sin(heading)*72,0),false);
+        user.bInvulnerable=true;user.SetOrigin(first.Pos+(Cos(heading)*124-Sin(heading)*32,Sin(heading)*124+Cos(heading)*32,0),false);
         user.SetOrigin((user.Pos.X,user.Pos.Y,user.FloorZ),false);user.Vel=(0,0,0);
-        user.Angle=heading;user.Pitch=4;
+        user.Angle=heading;user.Pitch=6;
     }
 }'''
 
 
 def photograph_regions(game,out,photos):
     # The first two campaign regions retain the existing mansion and sewers.
-    run(game,out/"opening-views",["+map","MAP01"],
-        "screenblocks 12; r_drawplayersprites false; wait 140; screenshot MAP01.png; wait 8; map MAP02; "
-        "wait 130; screenshot MAP02.png; wait 8; quit")
+    for name in ("MAP01","MAP02"):
+        if next(out.glob("*/"+name+".png"),None) is None:
+            run(game,out/("opening-"+name),["+map",name],
+                f"screenblocks 12; r_drawplayersprites false; wait 85; screenshot {name}.png; wait 8; quit")
     photos={"LI":"MAP01","AL":"MAP02",**photos}
+    region_names={row["region_id"]:row["region"] for row in destinations(ROOT)}
+    try:
+        font=ImageFont.truetype("segoeui.ttf",13)
+    except OSError:
+        font=ImageFont.truetype("DejaVuSans.ttf",12)
     keys=list(photos)
     for offset in range(0,len(keys),10):
-        sheet=Image.new("RGB",(1100,308),(31,29,26))
+        sheet=Image.new("RGB",(1100,338),(31,29,26))
         draw=ImageDraw.Draw(sheet)
         for i,region in enumerate(keys[offset:offset+10]):
             name=photos[region]
@@ -61,9 +67,10 @@ def photograph_regions(game,out,photos):
             w,h=image.size
             image=image.crop((w*.08,h*.09,w*.92,h*.88))
             image.thumbnail((218,125))
-            x,y=(i%5)*220,(i//5)*154
+            x,y=(i%5)*220,(i//5)*169
             sheet.paste(image,(x+(220-image.width)//2,y))
-            draw.text((x+8,y+129),region+"  /  "+name,fill="#f1e5c8")
+            draw.text((x+8,y+128),region_names[region],fill="#f1e5c8",font=font)
+            draw.text((x+8,y+144),name,fill="#b8b3a8",font=font)
         sheet.save(out/f"regions-{offset//10+1}.jpg",quality=88)
 
 
@@ -71,7 +78,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game",type=Path)
     parser.add_argument("out",type=Path)
-    parser.add_argument("--finish-photos",action="store_true",help="Complete the contact sheets from an existing survey")
+    parser.add_argument("--regions-only",action="store_true",help="Inspect one native view per authored region")
+    parser.add_argument("--assemble",action="store_true",help="Reassemble completed region views and capture any missing opening views")
     args=parser.parse_args()
     out=args.out.resolve()
     out.mkdir(exist_ok=True,parents=True)
@@ -81,9 +89,11 @@ def main():
     for name,data in records:
         region=atlas[data["sheet"]]["region_id"]
         photos.setdefault(region,name)
-    if args.finish_photos:
+    if args.assemble:
         photograph_regions(args.game.resolve(),out,photos)
         return
+    if args.regions_only:
+        records=[row for row in records if row[0] in photos.values()]
     probe=out/"survey.pk3"
     with zipfile.ZipFile(probe,"w") as z:
         z.writestr("ZSCRIPT",'version "4.14.2"\n'+PROBE)
