@@ -1,0 +1,28 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "map": "CABAIRES",
+  "game_sha256": "e015922d41d17eca9c3c89e8848f4a5eb9a94cd30d7ce8ff57533e3429d1d38f",
+  "frames": {
+    "Domingo": [
+      0,
+      3
+    ],
+    "Bull": [
+      0,
+      3
+    ],
+    "Pombero": [
+      0,
+      3
+    ],
+    "Cuero": [
+      0,
+      3
+    ],
+    "Nahuelito": [
+      0,
+      3
+    ]
+  },
+  "scope": "Diagnostic animation states reuse the exact packaged MODELDEF bindings in the existing city. This checks appearance, not combat AI."
+}
