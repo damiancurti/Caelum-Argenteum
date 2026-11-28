@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.22** - 2026-11-28.
+Documentation version: **5.18.23** - 2026-11-28.
+
+## 5.18.23 - Barracas siege presentation survey (#940)
+
+The muted GZDoom matrix compares peace, deployment and five mature siege views at 720p and 1080p. Measurements and the recorded environment are under assets/validation_v5_18_23.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 
