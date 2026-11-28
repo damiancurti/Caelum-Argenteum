@@ -74,14 +74,21 @@ def write_placements(output, classname, locations):
              "    static Class<Actor> Species(int index)", "    {", "        switch(index)", "        {"]
     for i, actor in enumerate(types):
         lines.append(f'        case {i}: return "{actor}";')
-    lines += ["        }", "        return null;", "    }", "    static void Install(int sheet)", "    {", "        switch(sheet)", "        {"]
+    lines += ["        }", "        return null;", "    }",
+              "    static void Place(int kind,int x,int y,int angle)", "    {",
+              "        vector2 point=(x,y);", "        let surface=level.PointInSector(point);",
+              "        if(surface==null)return;", "        double z=surface.floorplane.ZatPoint(point);",
+              "        let placed=Actor.Spawn(Species(kind),(x,y,z),NO_REPLACE);",
+              "        if(placed!=null)placed.Angle=angle;", "    }"]
+    # GZDoom 4.14.2 has a limited VM register space per function. Keep the
+    # placement loops in separate functions for large destination catalogues.
     for n, spots in locations.items():
-        lines += [f"        case {n}:", "        {", "            static const int spots[] = {"]
-        lines += [f"                {types.index(actor)},{x},{y},{angle}" + ("," if i + 1 < len(spots) else "") for i, (actor, x, y, angle) in enumerate(spots)]
-        lines += ["            };", "            for(int i=0;i<spots.Size();i+=4)", "            {",
-                  "                let placed=Actor.Spawn(Species(spots[i]),(spots[i+1],spots[i+2],ONFLOORZ),NO_REPLACE);",
-                  "                if(placed!=null)placed.Angle=spots[i+3];", "            }", "            break;", "        }"]
-    output.write_bytes(("\n".join(lines + ["        }", "    }", "}", ""])).encode())
+        lines += [f"    static void Sheet{n}()", "    {", "        static const int spots[] = {"]
+        lines += [f"            {types.index(actor)},{x},{y},{angle}" + ("," if i+1<len(spots) else "") for i,(actor,x,y,angle) in enumerate(spots)]
+        lines += ["        };","        for(int i=0;i<spots.Size();i+=4) Place(spots[i],spots[i+1],spots[i+2],spots[i+3]);","    }"]
+    lines += ["    static void Install(int sheet)","    {","        switch(sheet)","        {"]
+    lines += [f"        case {n}: Sheet{n}(); break;" for n in locations]
+    output.write_bytes(("\n".join(lines+["        }","    }","}",""])).encode())
 
 
 def inputs():

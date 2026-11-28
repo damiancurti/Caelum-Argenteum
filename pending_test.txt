@@ -12,3 +12,8 @@ CA941-HOUSES-01 | Origin: 5.18.24 / #941
 Prerequisites: standalone atlas review, GZDoom 4.14.2.
 Steps: Open the Barracas outskirts, inspect a street window, use the wooden door and enter. Wait for it to close and use it again from inside. Look at the same roof from the street and the room.
 Expected: The roof ends at one storey, the sill and wooden panel block movement, and the open door allows passage from both sides.
+
+CA942-PLANTS-01 | Origin: 5.18.25 / #942
+Prerequisites: standalone atlas review.
+Steps: Review the vegetation beside the routes in the Delta and Misiones. Save beside a group, leave and return to it.
+Expected: The regional trees and understory remain in the same places, their paths stay open, and the group retains one plant at each position.

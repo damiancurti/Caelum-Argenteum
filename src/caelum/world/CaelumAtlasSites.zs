@@ -284,12 +284,6 @@ class CaelumAtlasHubEvents : EventHandler
 {
     override void WorldLoaded(WorldEvent e)
     {
-        let site=CaelumAtlasSite.Journal();
-        if(site!=null && site.PlantingRevision<1)
-        {
-            CaelumAtlasPlantings.Install(site.args[0]);
-            site.PlantingRevision=1;
-        }
         int core=level.MapName=="MAP03"?83:level.MapName=="CABAIRES"?84:0;
         if(core==0 || ActorIterator.Create(32510,"CaelumAtlasPassage").Next()!=null)return;
         let marker=CaelumAtlasPassage(Actor.Spawn("CaelumAtlasPassage",CaelumAtlasHubData.CoreExit(core),NO_REPLACE));
@@ -297,5 +291,19 @@ class CaelumAtlasHubEvents : EventHandler
         marker.args[0]=core;marker.args[1]=core-80;marker.args[2]=1;
         marker.SetOrigin((marker.Pos.X,marker.Pos.Y,marker.FloorZ),false);
         marker.SetTag(marker.TargetName());marker.ChangeTID(32510);
+    }
+}
+
+// También se activa al restaurar una partida de una versión anterior.
+class CaelumAtlasHabitatEvents : StaticEventHandler
+{
+    override void WorldLoaded(WorldEvent e)
+    {
+        let site=CaelumAtlasSite.Journal();
+        if(site!=null && site.PlantingRevision<1)
+        {
+            CaelumAtlasPlantings.Install(site.args[0]);
+            site.PlantingRevision=1;
+        }
     }
 }
