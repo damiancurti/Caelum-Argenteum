@@ -1,4 +1,4 @@
 CA906-ATLAS-01 | Origin: 5.18.21 / #906
 Prerequisites: independent atlas build in GZDoom 4.14.2.
-Steps: Inspect regional surfaces on the authored routes and revisit the crater and palace.
+Steps: Inspect regional surfaces on the authored routes and revisit the crater and palace. In the painted-skin review, cycle through the five models with 1–5, hold the first pose with P and resume with R.
 Expected: The correct regional materials load and the protected opening and lunar prerequisites remain intact.
