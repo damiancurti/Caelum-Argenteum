@@ -99,6 +99,7 @@ def main():
         print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
+        print("ataques abre el escenario del bestiario. Elegí personaje y ataque con las flechas y repetí con Espacio.")
         print("rostros abre las siete familias; ropa te lleva a Mandinga y Zupay. gestos abre las animaciones del personaje modular.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
@@ -122,6 +123,9 @@ def main():
             if parts and parts[0]=="animales":
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
                                 "--game",str(game)],cwd=ROOT)
+                continue
+            if key=="ataques":
+                subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_enemy_attack_motion/show.py"),"--game",str(game)],cwd=ROOT)
                 continue
             if key in ("rostros","ropa","gestos"):
                 if key=="gestos":

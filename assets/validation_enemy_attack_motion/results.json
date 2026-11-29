@@ -1,0 +1,65 @@
+{
+  "issue": 961,
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, -nosound, rngseed 961",
+  "baseline": "CaelumArgenteum 5.18.30",
+  "fixture": "Closed MOTION stage, real classes, perception target, native Melee/Missile entry points. The bandit with a carbine discharges the firearm from chase immediately after the nominal melee entry. Numerical comparisons cover the complete resulting cycle.",
+  "meshes": {
+    "actors": 58,
+    "melee_and_cast_takes": 57,
+    "bite_takes": 1,
+    "poses_per_take": 8,
+    "distinct_adjacent_poses": true,
+    "byte_identical_on_regeneration": true
+  },
+  "manual": {
+    "entries": 91,
+    "human_clone": {
+      "unarmed": true,
+      "equipped_sword_and_spell": true,
+      "real_equipped_weapon_cycles": true
+    },
+    "special": [
+      "CaelumBull",
+      "CaelumM00Bull",
+      "CaelumSummonedZupay",
+      "CaelumHuntGuardian",
+      "CaelumTarotAutomaton",
+      "14 CaelumTarotClone appearances"
+    ],
+    "hunt_and_summon_preview": "The stage provides the encounter lifetime for those two Zupay variants."
+  },
+  "native": {
+    "melee": {
+      "controllers": 72,
+      "dealt_damage": 72,
+      "total_projectiles": 1,
+      "distinct_drawn_pose_counts": {
+        "4": 9,
+        "7": 3,
+        "8": 58,
+        "25": 2
+      },
+      "prior_release_contact_tic_end_tic_projectiles_and_damage_identical": true,
+      "original_mid_windup_save_reloaded_with_identical_contact_tic_end_tic_projectiles_and_damage": true
+    },
+    "missile": {
+      "controllers": 67,
+      "dealt_damage": 67,
+      "total_projectiles": 67,
+      "distinct_drawn_pose_counts": {
+        "4": 8,
+        "6": 2,
+        "7": 57
+      },
+      "prior_release_contact_tic_end_tic_projectiles_and_damage_identical": true,
+      "original_mid_windup_save_reloaded_with_identical_contact_tic_end_tic_projectiles_and_damage": true
+    }
+  },
+  "previous_generators": {
+    "creature_families": 23,
+    "matching_export_manifests": 23,
+    "matching_legacy_art_outputs_with_approved_painted_overrides": 253,
+    "painted_skin_validation_errors": 0,
+    "full_project_validation_errors": 0
+  }
+}

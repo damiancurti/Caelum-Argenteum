@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.35** - 2026-11-29.
+Documentation version: **5.18.36** - 2026-11-29.
+
+## 5.18.36 - Distinct enemy combat movements (#961)
+
+The numbered bestiary, demons, rat and human opponents show attack preparation, impact and recovery. The silent native comparison tested 72 melee and 67 ranged cycles against 5.18.30, including mid-attack saves. Contact tic, end tic, damage and projectile counts matched. The review stage contains 91 entries including all fourteen Moon clone appearances.
 
 ## 5.18.35 - Modular character action animation (#960)
 

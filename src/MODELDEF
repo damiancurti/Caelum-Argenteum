@@ -4847,6 +4847,7 @@ Model CaelumBarricadeVisual
 #include "caelum/data/player_actions.modeldef"
 
 #include "caelum/data/zupay_slam.modeldef"
+#include "caelum/data/enemy_attacks.modeldef"
 
 #include "caelum/data/bestiary_deaths.modeldef"
 

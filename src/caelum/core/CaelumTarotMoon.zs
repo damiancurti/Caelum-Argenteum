@@ -193,9 +193,11 @@ class CaelumTarotClone : CaelumFolkloreCombatActor
             VisualPose=CaelumAppearance.PoseFor(CaelumAppearance.RegisteredSprite(
                 loadout.SelectedWeapon.ItemType==CaelumConstants.WEAPON_TYPE_SHOTGUN?"SourceSHGW":"SourceCAGN"),picture);
         }
-        if(loadout!=null && loadout.Magic!=null && loadout.Magic.Pending!=null)VisualPose=11;
-        if(Companion!=null && Companion.Loadout!=null && Companion.Loadout.Tools.Phase==CaelumResidentTools.MELEE_CYCLE)
-            VisualPose=Companion.Loadout.Tools.CycleProgress<Companion.Loadout.Tools.CycleDuration/2?9:10;
+        if(loadout!=null && !InStateSequence(CurState,FindState("Pain")))
+        {
+            int sample=CaelumEnemyAttackView.LoadoutSample(loadout);
+            if(sample>=0)VisualPose=CaelumAppearance.PoseFor(CaelumAppearance.RegisteredSprite("SourceDOMI"),10+sample);
+        }
         sprite=CaelumAppearance.SpriteFor(Look.Race,Look.Sex,Look.BeastForm,Look.SkinTone,VisualPose,Gloves);
         frame=VisualPose%26;Scale=CaelumAppearance.ScaleFor(Look.Race,Look.Sex,Look.BeastForm,Height,Gloves);
         if(Head!=null)Head.UpdateVisual();

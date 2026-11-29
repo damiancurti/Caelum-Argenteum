@@ -1,0 +1,1386 @@
+Model CaelumBestiary029
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mulanima.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary030
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "chancho_lata.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary022
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "shoort.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary023
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "tanu.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary024
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "halahaches.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary025
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "matan.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary026
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "ulen.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary045
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "cachiru.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary046
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "kakuy.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary058
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "kelenken.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary044
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "basilisco.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary003
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "lobizon.md3"
+    Scale 1.65239903094 1.65239903094 1.65239903094
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary004
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "uturunco.md3"
+    Scale 1.65253027445 1.65253027445 1.65253027445
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary005
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "ucumar.md3"
+    Scale 1.65253027445 1.65253027445 1.65253027445
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary008
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "curupi.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary036
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "gualicho.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary040
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "urituorko.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary042
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "maip.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary053
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "cuero.md3"
+    Scale 0.983703733333 0.983703733333 0.983703733333
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary021
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "xalpen.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary027
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "luzmala.md3"
+    Offset 0 0 16
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary034
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "anchimallen.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary056
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "huayrapuca.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary009
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mikilo.md3"
+    Scale 1.65199151302 1.65199151302 1.65199151302
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary010
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "coquena.md3"
+    Scale 1.65246858168 1.65246858168 1.65246858168
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary012
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "sachayoj.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary013
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "caapora.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary014
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "caayari.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary015
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "zapamzucum.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary007
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "yasi.md3"
+    Scale 1.65249803957 1.65249803957 1.65249803957
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary011
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "yastay.md3"
+    Scale 1.65250410205 1.65250410205 1.65250410205
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary028
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "umita.md3"
+    Offset 0 0 16
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary035
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "chonchon.md3"
+    Offset 0 0 16
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary048
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mboi_tui.md3"
+    Scale 1.70384489782 1.70384489782 1.70384489782
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary052
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mboi_yagua.md3"
+    Scale 1.57402035418 1.57402035418 1.57402035418
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary057
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "kasogonaga.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary020
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "noshtex.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary037
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "pampayoj.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary038
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mayumaman.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary039
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "orkomaman.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary041
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "nowet.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary055
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "nahuelito.md3"
+    Scale 0.183305235047 0.183305235047 0.183305235047
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary031
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "viuda.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary032
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "llorona.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary033
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "futre.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary054
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "peuchen.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary006
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "pombero.md3"
+    Scale 5.1644444 5.1644444 5.1644444
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary043
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "familiar.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary050
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "ao_ao.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary049
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "monai.md3"
+    Scale 1.62469843861 1.62469843861 1.62469843861
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary051
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mboi_tata.md3"
+    Scale 1.62469843861 1.62469843861 1.62469843861
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary047
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "teju_jagua.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary001
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "witch.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary002
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "salamanca.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary016
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "pericana.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary017
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "solapa.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumMandinga
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "mandinga.md3"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumGiantRat
+{
+    Path "models/caelum/enemy_attacks"
+    Model 0 "rat.md3"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex RABT A 0 0
+    FrameIndex RABT B 0 1
+    FrameIndex RABT C 0 2
+    FrameIndex RABT D 0 3
+    FrameIndex RABT E 0 4
+    FrameIndex RABT F 0 5
+    FrameIndex RABT G 0 6
+    FrameIndex RABT H 0 7
+}
