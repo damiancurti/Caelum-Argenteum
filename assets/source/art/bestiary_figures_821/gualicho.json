@@ -1511,6 +1511,54 @@
           "z": 91.954,
           "width_y": 1.3,
           "width_z": 1.56
+        },
+        {
+          "depth": -2.0904,
+          "y": -3.6856,
+          "z": 97.3224,
+          "width_y": 1.428,
+          "width_z": 1.3024,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.55744,
+          "y": -3.6856,
+          "z": 98.8008,
+          "width_y": 1.7,
+          "width_z": 0.7216,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.27872,
+          "y": -3.6856,
+          "z": 96.0024,
+          "width_y": 1.36,
+          "width_z": 0.6512,
+          "source_issue": 980
+        },
+        {
+          "depth": -2.0904,
+          "y": 3.6448,
+          "z": 97.164,
+          "width_y": 1.428,
+          "width_z": 1.3024,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.55744,
+          "y": 3.6448,
+          "z": 98.6424,
+          "width_y": 1.7,
+          "width_z": 0.7216,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.27872,
+          "y": 3.6448,
+          "z": 95.844,
+          "width_y": 1.36,
+          "width_z": 0.6512,
+          "source_issue": 980
         }
       ],
       "front_projection": {

@@ -12,7 +12,9 @@
     "assets/source/art/pombero_455/materials-v3.png": "6d72eeb0a43b98a279fb3119f28b06bffd5d353e9e39da0ab8036559e06f62cc",
     "assets/source/art/pombero_455/face-v1.png": "d342e4b31ec8da9f7933f216a14ca9fd92299ec8315ca72dd68cb857ff9b3a0c",
     "assets/source/art/pombero_455/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "assets/source/art/pombero_461/ANIMATION.json": "4eef77bb063d358e32695ba2b80d75b80a720f9917e7c74d31c0d3ffa0ac995a",
+    "assets/source/art/bestiary_portraits_980/materials/pombero461/face.png": "a3f234b55a57e3ada22e97d2fd1a598ff4b1529267f976434d79a1a701086e25",
+    "assets/source/art/pombero_455/COMBAT_FACE_980.json": "3149967f35bb69ff07ac341a54c9a6330553256e368bb07aa16735f33191fd61",
+    "assets/source/art/pombero_461/ANIMATION.json": "f30476cd2796430d2e75d8476fc136baad3743bff260918d582e6218649d8e5d",
     "assets/generators/generate_pombero_combat_model.py": "3a037e7f0006ee989fabdf761b9b6d9c19c2e01df605fa5d894942c7c95c580a"
   },
   "inherited_defaults": {
@@ -843,12 +845,17 @@
     {
       "material": "face",
       "vertices": 4096,
-      "triangles": 7204
+      "triangles": 7320
     },
     {
       "material": "face",
-      "vertices": 2823,
-      "triangles": 5164
+      "vertices": 924,
+      "triangles": 1592
+    },
+    {
+      "material": "portrait",
+      "vertices": 1862,
+      "triangles": 3456
     }
   ],
   "bounds": [
@@ -1133,9 +1140,10 @@
     "models/caelum/folklore/pombero461/materials.png": "6d72eeb0a43b98a279fb3119f28b06bffd5d353e9e39da0ab8036559e06f62cc",
     "models/caelum/folklore/pombero461/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "models/caelum/folklore/pombero461/face.png": "d342e4b31ec8da9f7933f216a14ca9fd92299ec8315ca72dd68cb857ff9b3a0c",
-    "models/caelum/folklore/pombero461/pombero.md3": "5ad5da0a1dad91e20ad5045bd9eeb435f687034bfa31cdea2bc08de601ed0bda",
+    "models/caelum/folklore/pombero461/portrait.png": "a3f234b55a57e3ada22e97d2fd1a598ff4b1529267f976434d79a1a701086e25",
+    "models/caelum/folklore/pombero461/pombero.md3": "cdadb26ca5d8afedcc7a651c086614b40d317bc1e2635b3ac262a53994f12dbc",
     "caelum/data/pombero_combat.modeldef": "b043c430efc30ad807f1c0450007251ea1f2c3f4b1d32702785be742d05237a8",
-    "pombero.obj": "72743b4c7eb3474878a77e06a04de7a433ab8bcea0a2b4ce5d9dbc4cac85b38e",
-    "pombero.mtl": "050e117e4f19a04ee4ad526bf3da5a8c1d13c981969ca758c28fa19fcec9b951"
+    "pombero.obj": "72127a1d165648229f81b0a131a95225db23b920940a0ccdaff79657d33ca168",
+    "pombero.mtl": "d8295160c3962ad37a96557941d63485a8f94b240761402b4d855c9fbf726fa6"
   }
 }

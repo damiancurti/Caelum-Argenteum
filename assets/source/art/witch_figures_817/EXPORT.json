@@ -1249,7 +1249,7 @@
             0.0
           ],
           "max": [
-            12.750896269194145,
+            12.750893987872608,
             22.059052309247324,
             100.04282564127617
           ]
@@ -1381,7 +1381,7 @@
             0.0
           ],
           "max": [
-            12.715145427611438,
+            12.715145424452897,
             22.059052309247324,
             99.64699810604988
           ]
@@ -1464,7 +1464,7 @@
             0.0
           ],
           "max": [
-            17.06652318714416,
+            17.06652317272933,
             22.7430727976959,
             100.0
           ]
@@ -1476,7 +1476,7 @@
             0.0
           ],
           "max": [
-            17.06652318714416,
+            17.06652317272933,
             22.7430727976959,
             100.0
           ]
@@ -1488,7 +1488,7 @@
             0.0
           ],
           "max": [
-            17.06652318714416,
+            17.06652317272933,
             22.7430727976959,
             100.0
           ]
@@ -1512,7 +1512,7 @@
             0.0
           ],
           "max": [
-            17.06652318714416,
+            17.06652317272933,
             22.7430727976959,
             100.0
           ]
@@ -1560,7 +1560,7 @@
             0.0
           ],
           "max": [
-            21.363541705934328,
+            21.363534974958167,
             22.7430727976959,
             98.70643696562081
           ]
@@ -1658,7 +1658,7 @@
           "max": [
             53.59966048081651,
             22.7430727976959,
-            36.366795476801464
+            36.366795462441495
           ]
         },
         {
@@ -1670,7 +1670,7 @@
           "max": [
             53.81597814342906,
             22.7430727976959,
-            35.614863144612336
+            35.61486313033779
           ]
         },
         {
@@ -1680,7 +1680,7 @@
             0.0
           ],
           "max": [
-            20.80248965730945,
+            20.802489642903396,
             22.7430727976959,
             99.03479469172312
           ]
@@ -1692,7 +1692,7 @@
             0.0
           ],
           "max": [
-            21.485387754683003,
+            21.485387740268173,
             22.7430727976959,
             98.8026737333032
           ]
@@ -1704,7 +1704,7 @@
             0.0
           ],
           "max": [
-            20.80248965730945,
+            20.802489642903396,
             22.7430727976959,
             99.03479469172312
           ]
@@ -1716,7 +1716,7 @@
             0.0
           ],
           "max": [
-            20.10362381344963,
+            20.103623799069908,
             22.7430727976959,
             99.24717586989748
           ]
@@ -1730,7 +1730,7 @@
           "max": [
             51.34918779395217,
             22.7430727976959,
-            35.747783462307645
+            35.7477834481118
           ]
         }
       ],
@@ -2082,12 +2082,13 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/17_solapa.png": "ee6b02e50e58b6bc31752f5c107ef24417d6b28cdd39d3b78f8e1751624d97ea",
     "assets/source/art/witch_figures_817/materials.png": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501",
     "assets/source/art/witch_figures_817/embroidered/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
-    "assets/source/art/witch_figures_817/ANIMATION.json": "b5908bb2b827b3c68eb7a2d278d64e87bfb93457c2be3b8835c619912eeb800c",
+    "assets/source/art/bestiary_portraits_980/materials/witch_figures_817/materials.png": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b",
+    "assets/source/art/witch_figures_817/ANIMATION.json": "3519666492a0e004645c07455b74d0e5eb473e3aca7f0d4e9f4f1051bdb2a4a4",
     "assets/source/art/witch_figures_817/PROVENANCE.json": "5bf7a635a358016b14075fdbbb46f034fa8f42c33316b21b22bc0e7b0e2e4c65",
-    "assets/source/art/witch_figures_817/witch.json": "bbd0f33724f907e3ae1d5f9aa8d795b542d4ff3cd721e6cd2822d32516c8bcce",
-    "assets/source/art/witch_figures_817/salamanca.json": "c404618bb5c9ebf9c96f8447ec4783a628e44d1f10647f1c797bd62a10782d41",
-    "assets/source/art/witch_figures_817/pericana.json": "6f02d8704d6dfb245815a35687058cf9ca5695dcba4898f195b8f479a8fbd75f",
-    "assets/source/art/witch_figures_817/solapa.json": "704e56231ca8e89c891d23dad85b1de4e4615116734c0bd54df4071cd383aeb1",
+    "assets/source/art/witch_figures_817/witch.json": "bdd5553a317e4bcd9b4cc496879c5f6b5b36538885379e776617fe15616c6003",
+    "assets/source/art/witch_figures_817/salamanca.json": "509be3f36bb49b4ef1b11c0d05c957b9fb5b42203847b306cd7b5e320ee25fae",
+    "assets/source/art/witch_figures_817/pericana.json": "3a9bf0f473f8b11abaad1a8c67de7d2d163cf4bae28c296441f96762633843d9",
+    "assets/source/art/witch_figures_817/solapa.json": "acc350a16a73e192bda4bb1722a1a3c7af950c461e1431c7f2faef61012e212e",
     "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_witch_figure_models.py": "e25cd495726ddbfff7a8b09b4f264d804c868d5047d53eb333c116a5177e4b07",
     "assets/generators/generate_head_apparition_models.py": "eb2e99ee0a9b479894d886c03566c7a3597b0f818b28d0984fcc9ad09983fb1d",
@@ -2103,18 +2104,18 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/witchfigures/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
-    "models/caelum/folklore/witchfigures/witch.md3": "0182fa148e7baf3b7d7eaa03f64ca7b5fa0c83c73b54e809a628285a5c69c3c9",
-    "editable/witch.obj": "4c39de4b01a8836d63208aef6f6278f2e05c7acafa2e2a5ee4eef3f6b9d02906",
+    "models/caelum/folklore/witchfigures/materials.png": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b",
+    "models/caelum/folklore/witchfigures/witch.md3": "789c7c9e36bb98b7e4c5bbb11a95261d956177b491c642b00af90f8a26756be1",
+    "editable/witch.obj": "0243367539a9dd1e2840235bcf4152a578ebcb81e895411519f0a9b76b9642af",
     "editable/witch.mtl": "0165b80cdcd40391d8213bcac4a6e3ea30860e6ee85a22a54d3c2afee33278d9",
-    "models/caelum/folklore/witchfigures/salamanca.md3": "322a8f012c83846ef708cada0eb50ec12fd37a8ee5ee23df1ea03281b299bee6",
-    "editable/salamanca.obj": "41d118b66f07ead220ed5ad5460efb51839b1e79314a8f175016f0a3c128e726",
+    "models/caelum/folklore/witchfigures/salamanca.md3": "bbe56b9310b91dab63b7c244cf909ea7366991b8895c3f7bb5404f069dd75007",
+    "editable/salamanca.obj": "af49f75fda7be1bb6253f44e0cae8aefcbb4a315846193d8d3e3ba758c25b945",
     "editable/salamanca.mtl": "0165b80cdcd40391d8213bcac4a6e3ea30860e6ee85a22a54d3c2afee33278d9",
-    "models/caelum/folklore/witchfigures/pericana.md3": "3963ef2225991df2d4a98607752c35e4b73cbdac6c8bbdb0c3a00306ba83ad63",
-    "editable/pericana.obj": "a440be656e3f97bccec56937a750fe5c9ae4aaa7a63df88a859a7ab4caad5536",
+    "models/caelum/folklore/witchfigures/pericana.md3": "71eb150fea442631f02f74b24abcdc57fae35cdf98f8c41c1829a21c202eaf30",
+    "editable/pericana.obj": "9c666339160e17f05101bdc1573fc9fa968613500f94892fcb89f26d5e2e1685",
     "editable/pericana.mtl": "0165b80cdcd40391d8213bcac4a6e3ea30860e6ee85a22a54d3c2afee33278d9",
-    "models/caelum/folklore/witchfigures/solapa.md3": "0797287620adfd639e6214f8f5222f250ef317a41aba79a3574c662f98047240",
-    "editable/solapa.obj": "7fc08842021c098db56b59fa7b836c0ddd30d9ea625af9b50f6c1cbff73df94c",
+    "models/caelum/folklore/witchfigures/solapa.md3": "081d959b7cda2ae21c41c31a7da6c79efb92bdd87a5acc9c178580db403d0275",
+    "editable/solapa.obj": "1ed53fc0c07fe8b07081f1907c82bfb8a96176e2baf9b1a101dc90e3af000474",
     "editable/solapa.mtl": "0165b80cdcd40391d8213bcac4a6e3ea30860e6ee85a22a54d3c2afee33278d9",
     "caelum/data/witch_figure_combat.modeldef": "576979906b7c1888a958a2fa2357ec2cc1303a639f4d824079d5d3671b396c64"
   }

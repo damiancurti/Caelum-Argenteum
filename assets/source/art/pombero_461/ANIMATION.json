@@ -4,7 +4,7 @@
   "catalogue_id": "CA-FOLK-006",
   "actor": "CaelumBestiary006",
   "status": "native_tested_pending_author_review",
-  "source_design": "assets/source/art/pombero_455/DESIGN.json",
+  "source_design": "assets/source/art/pombero_455/COMBAT_FACE_980.json",
   "profile_source": "src/caelum/actors/CaelumFolkloreCharacters.zs",
   "profile_class": "CaelumMandinga",
   "source_sha256": {
@@ -16,7 +16,9 @@
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/source/art/pombero_455/materials-v3.png": "6d72eeb0a43b98a279fb3119f28b06bffd5d353e9e39da0ab8036559e06f62cc",
     "assets/source/art/pombero_455/face-v1.png": "d342e4b31ec8da9f7933f216a14ca9fd92299ec8315ca72dd68cb857ff9b3a0c",
-    "assets/source/art/pombero_455/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4"
+    "assets/source/art/pombero_455/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+    "assets/source/art/bestiary_portraits_980/materials/pombero461/face.png": "a3f234b55a57e3ada22e97d2fd1a598ff4b1529267f976434d79a1a701086e25",
+    "assets/source/art/pombero_455/COMBAT_FACE_980.json": "3149967f35bb69ff07ac341a54c9a6330553256e368bb07aa16735f33191fd61"
   },
   "scale_policy": "Normalize the neutral visual height to the existing provisional Mandinga Height; divide out its unchanged Actor.Scale and use CorrectPixelStretch. No collision, mass, gameplay state or catalogue size decision changes.",
   "timing_policy": "Bind the existing inherited sprite/frame pairs, without replacing states, action functions or timings. Shared melee/magic prepare/release retain shared poses. Zero-tic TNT1 transitions remain unmapped.",

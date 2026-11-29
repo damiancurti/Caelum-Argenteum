@@ -936,7 +936,7 @@
             0.0
           ],
           "max": [
-            10.085744714276325,
+            10.085722334005263,
             18.669518149452852,
             103.28629937449088
           ]
@@ -1309,7 +1309,7 @@
           "max": [
             33.96298342793054,
             41.178162816169845,
-            82.17404174021816
+            82.17400498516471
           ]
         },
         {
@@ -1558,7 +1558,7 @@
             0.0
           ],
           "max": [
-            10.528629777847998,
+            10.528606460260864,
             19.421171455314,
             99.6259165495667
           ]
@@ -1869,7 +1869,7 @@
             0.0
           ],
           "max": [
-            11.228894294543382,
+            11.228894294541675,
             17.168949771689498,
             99.1655578727133
           ]
@@ -1907,7 +1907,7 @@
           "max": [
             27.174646032411754,
             17.168949771689498,
-            94.51477146249627
+            94.51477146339096
           ]
         },
         {
@@ -1919,7 +1919,7 @@
           "max": [
             30.817343772718942,
             17.168949771689498,
-            93.01815957221346
+            93.01815957310811
           ]
         },
         {
@@ -1931,7 +1931,7 @@
           "max": [
             25.587509832685424,
             17.168949771689498,
-            80.30149522887939
+            80.30235398467462
           ]
         },
         {
@@ -1948,7 +1948,7 @@
         },
         {
           "min": [
-            -46.723149108906696,
+            -46.723149108169075,
             -17.168949771689498,
             0.0
           ],
@@ -2180,7 +2180,7 @@
             0.0
           ],
           "max": [
-            10.34791065469447,
+            10.347910609289578,
             17.06709966694652,
             100.32793764247785
           ]
@@ -2218,7 +2218,7 @@
           "max": [
             27.403066065626465,
             17.06709966694652,
-            94.65632689819988
+            94.6563268685783
           ]
         },
         {
@@ -2230,7 +2230,7 @@
           "max": [
             31.092007311898318,
             17.06709966694652,
-            93.13972066249306
+            93.1397206328715
           ]
         },
         {
@@ -2242,7 +2242,7 @@
           "max": [
             26.553882608532138,
             17.06709966694652,
-            80.55505148458906
+            80.55551811542978
           ]
         },
         {
@@ -2259,7 +2259,7 @@
         },
         {
           "min": [
-            -46.27780722070609,
+            -46.27780722009352,
             -17.06709966694652,
             0.0
           ],
@@ -2373,13 +2373,14 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/26_ulen.png": "a4deb7e4db3ab372bdce95c23613201c2ebeb812c5f7dca735d56ddf43bd70ba",
     "assets/source/art/austral_figures_815/materials.png": "a5f58f3de714fe906bdd2156f542bf6806146177d8f926baf775ddd443b13e4a",
     "assets/source/art/austral_figures_815/embroidered/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
-    "assets/source/art/austral_figures_815/ANIMATION.json": "0d741fb041153ba8f08406b610ab29692ce862b414e719b47be284637d0ff312",
+    "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743",
+    "assets/source/art/austral_figures_815/ANIMATION.json": "70af8766c412662794cf8c0b2a36f9d5781d58ba772e4e28b9207a95f08ebb7b",
     "assets/source/art/austral_figures_815/PROVENANCE.json": "6ec52181f6b2f82b027f78e1a68e371a4b2c951c86ff937f36d9c7a262cd1a9f",
-    "assets/source/art/austral_figures_815/shoort.json": "ab96f4045e875ce760cb12d0ab62a2a2fe42bc41037f1f4acf3e3981fb9e432c",
-    "assets/source/art/austral_figures_815/tanu.json": "a40fba84da5c2ec89245e7be8bf7df4eab3b93e2b9e64d4fd0e816ee7cca2f9b",
-    "assets/source/art/austral_figures_815/halahaches.json": "c971bdbe779bd3aea6704ea73915ac9e8854edfb8eac45dd75b6e9dc3fb5d36b",
-    "assets/source/art/austral_figures_815/matan.json": "c177976d0a3e32a8e31961eb7f87359b7359723528ef4fb10f3085da98a6f317",
-    "assets/source/art/austral_figures_815/ulen.json": "6be66a0875fcc62ade4edb90a59fd41e6d95c3b6885cdd66be44a4a704a8a61f",
+    "assets/source/art/austral_figures_815/shoort.json": "fb47bf1bc8f5b868df46c901f7dc5609113109982f3e851643c843057a6755a2",
+    "assets/source/art/austral_figures_815/tanu.json": "0dddd8d914a13c2b4bbd6abb9ffcd33772316d904cc68cdee4727eac7f8b01ff",
+    "assets/source/art/austral_figures_815/halahaches.json": "94161fbde65b2b72f9e61b6cc739fa30b9add7eb1883c649f1a279bcab8dba17",
+    "assets/source/art/austral_figures_815/matan.json": "70d850b9f3072856cd4279b1e3c32b2b34b46974c662ceafe0e321301075760c",
+    "assets/source/art/austral_figures_815/ulen.json": "3b831ea9d89b94f6d18ca7b81ca38a18696cdca557a19f4ae8d7151ab3231339",
     "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_austral_figure_models.py": "cb98958f588b992233b97b1cc5c86a9965fb9b9e012d274e5f0a623193d4ca0b",
     "assets/generators/generate_head_apparition_models.py": "eb2e99ee0a9b479894d886c03566c7a3597b0f818b28d0984fcc9ad09983fb1d",
@@ -2395,21 +2396,21 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/australfigures/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
-    "models/caelum/folklore/australfigures/shoort.md3": "da29f953d240ab327bb52e50a1d4202c1a95f2ac341a2da7404d87b22c2de0eb",
-    "editable/shoort.obj": "ff33e04bb5af5bee07e8a0decc47be5f86d9f5798a9242308397e50f987efdd8",
+    "models/caelum/folklore/australfigures/materials.png": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743",
+    "models/caelum/folklore/australfigures/shoort.md3": "dce3ec3ad6f2bd8852b2da1811e3f56e3ebb722de3d18873b7a20b2589e71874",
+    "editable/shoort.obj": "10c3af2133846a206073ff6f2a58b2387ee3b7f4707c837bac42942298225531",
     "editable/shoort.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",
-    "models/caelum/folklore/australfigures/tanu.md3": "c09157a73a358f7a4cdf75d9894ab03eb8acf35c3b99a3e7b39d0f9e43ecc8c8",
-    "editable/tanu.obj": "b9f4896ef1aed862126a555a7a875df7053789fd351dfc99af33416e28208d9f",
+    "models/caelum/folklore/australfigures/tanu.md3": "4c24a090b2126d237a65bac87d772889125244131f8dce24d8878a8928dcd890",
+    "editable/tanu.obj": "b4a4ff4b8827c7f86ef8bdd572b2c6a339a072feda5545a594356ac291b4397f",
     "editable/tanu.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",
-    "models/caelum/folklore/australfigures/halahaches.md3": "2f6898e9cb3daa07d3ee1f6525804227d60c6498ee6df7077691c62821b24c77",
-    "editable/halahaches.obj": "4e1c7077ab2f4a04d91f355b402387edf34036fb7bc4a7e8eb9afc45485a5ae7",
+    "models/caelum/folklore/australfigures/halahaches.md3": "25033f90266864e51e8906f20a59241ba0c925092866aa80c5ff4f18799a7264",
+    "editable/halahaches.obj": "63fd94c23be156dcb950d12346b078ce68543f8e694e6a856fdda2773b2876f6",
     "editable/halahaches.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",
-    "models/caelum/folklore/australfigures/matan.md3": "ab4be529cbf18bf9ab236de32792c2d491909975c83bdfa80e90f82303df89e1",
-    "editable/matan.obj": "9675b80055a1fa12eecdf4f66075e04061123ded8931dabad4da7ec42694063c",
+    "models/caelum/folklore/australfigures/matan.md3": "aea9a0fb0e77be342ee86a6321af3f722107095fb43bb0bf0513e92c6f849cd1",
+    "editable/matan.obj": "7256398c5bce7222f8a46fd7ad8f0464a4e0bc328673119063d3bb5e6fbe4323",
     "editable/matan.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",
-    "models/caelum/folklore/australfigures/ulen.md3": "e230ce943306156bff6b2834d4feed17ddabd093128c699c58aef3d9dc22ecec",
-    "editable/ulen.obj": "b87ccb5e2b2057622d4f6263821d8d34efb8ec3ec6f525d8f51be6d2f2b17b41",
+    "models/caelum/folklore/australfigures/ulen.md3": "13a6414f1ef8351adf0f3a109eafdda485d73515f25c49eb445e40a8e52c8631",
+    "editable/ulen.obj": "ee8035ca3e111abdc3628cf0fc2273d5a29bc0d4103e00a72f24d40baf6eff5d",
     "editable/ulen.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",
     "caelum/data/austral_figure_combat.modeldef": "3914071115943f0a565007f0206d7a13f862b3b158220eee12b96dbd10408e61"
   }

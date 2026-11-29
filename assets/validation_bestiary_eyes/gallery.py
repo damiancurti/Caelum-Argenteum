@@ -15,10 +15,10 @@ from exhibit import make_wad
 from check_street_views import run_private
 
 
-def gallery(game,data,out,overlay=True):
+def gallery(game,data,out,overlay=True,*,include_teju=True,archive_members=(),angles=(0,1),wait_ticks=(40,18)):
     data=dict(data)
-    teju=data["teju_jagua"]
-    for head in range(7):
+    for head in range(7 if include_teju else 0):
+        teju=data["teju_jagua"]
         options=[v for v in teju["sightlines"] if v["label"].startswith(f"h{head}_")]
         v=min(options,key=lambda eye:(eye["clearance_angle"],eye["direction"][1]))
         data[f"teju-head-{head+1}"]=dict(teju,camera_anchor=v["native_pupil"],normal=v["direction"])
@@ -29,17 +29,19 @@ def gallery(game,data,out,overlay=True):
     for i in range(4):wad+=f'linedef {{v1={i};v2={(i+1)%4};sidefront={i};blocking=true;}}\nsidedef {{ sector=0; texturemiddle="CMWD01"; }}\n'
     wad+='sector {heightfloor=0;heightceiling=512;texturefloor="CMGR02";textureceiling="CMWD01";lightlevel=230;}\nthing {type=1;x=0;y=-180;skill1=true;skill2=true;skill3=true;skill4=true;skill5=true;single=true;}\n'
     with zipfile.ZipFile(fixture,"w",compression=zipfile.ZIP_DEFLATED) as z:
+        for member in sorted(archive_members):
+            z.write(ROOT/"src"/member,member)
         for i,(name,r) in enumerate(data.items()):
             path=Path(r["model"]);actor=f"Eye970Figure{i}"
             scripts.append(f"class {actor}:Actor {{Default {{+NOINTERACTION +NOGRAVITY}} States {{Spawn: ACPY A -1; Stop;}}}}")
-            bindings.append(f'Model {actor} {{Path "{path.parent.as_posix()}" Model 0 "{path.name}" CorrectPixelStretch DontCullBackFaces FrameIndex ACPY A 0 0}}')
+            bindings.append(f'Model {actor} {{Path "{path.parent.as_posix()}" Model 0 "{path.name}" CorrectPixelStretch DontCullBackFaces FrameIndex ACPY A 0 {r.get("frame",0)}}}')
             if overlay:z.write(ROOT/"src"/path,r["model"])
             x,y,zpos=r["camera_anchor"];nx,ny,nz=r["normal"]
             angle=math.degrees(math.atan2(ny,nx));tilt=math.degrees(math.asin(nz))
-            dist=max(12,r["eye_radius_md3"]*13)
+            dist=r.get("distance",max(12,r["eye_radius_md3"]*13))
             cases.append(f'case {i}: {{subject=Actor.Spawn("{actor}",(0,0,0),NO_REPLACE); target=({x:.4f},{y:.4f},{zpos/1.2-8:.4f}); angle={angle:.4f}; tilt={tilt:.4f};d={dist:.4f};break;}}')
-            for a in range(2):
-                commands+=[f"netevent eye970 {i} {a}","wait 40",f"screenshot {name}-{a}.png","wait 18"]
+            for a in angles:
+                commands+=[f"netevent eye970 {i} {a}",f"wait {wait_ticks[0]}",f"screenshot {name}-{a}.png",f"wait {wait_ticks[1]}"]
         commands.append("quit")
         scripts.append('''class Eye970Camera:Actor {Default {+NOINTERACTION +NOGRAVITY} States {Spawn:TNT1 A -1;Stop;}}
 class Eye970Guide:EventHandler {
@@ -66,10 +68,10 @@ class Eye970Guide:EventHandler {
     engine=Path("C:/Program Files (x86)/GZDoom/gzdoom.exe")
     cmd=[str(engine),"-noautoload","-nosound","-iwad",str(game),"-file",str(fixture),"-config",str(ini),"-savedir",str(out),
          "-shotdir",str(out),"-window","-width","960","-height","540","+logfile",str(log),"+map","OJO970","+exec",str(cfg)]
-    code=run_private(cmd,out,log,time.monotonic()+260)
+    code=run_private(cmd,out,log,time.monotonic()+max(260,len(data)*5))
     content=log.read_text(encoding="utf8",errors="replace")
-    if code or any(not (out/f"{name}-{a}.png").is_file() for name in data for a in range(2)) or len(set(re.findall(r"Captured ([\w-]+\.png)",content)))!=len(data)*2:raise ValueError(f"Native bestiary display failed: {log}")
-    for a in range(2):
+    if code or any(not (out/f"{name}-{a}.png").is_file() for name in data for a in angles) or len(set(re.findall(r"Captured ([\w-]+\.png)",content)))!=len(data)*len(angles):raise ValueError(f"Native bestiary display failed: {log}")
+    for a in angles:
         sheet=Image.new("RGB",(1200,math.ceil(len(data)/4)*175),(33,29,27));draw=ImageDraw.Draw(sheet)
         for i,name in enumerate(data):
             im=Image.open(out/f"{name}-{a}.png").convert("RGB")
