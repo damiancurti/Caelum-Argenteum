@@ -78,13 +78,18 @@ def main():
     for arg in ("game","layer","out"):p.add_argument(arg,type=Path)
     a=p.parse_args();game=a.game.resolve();layer=a.layer.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     meta={"engine":"GZDoom 4.14.2","renderer":"Vulkan","window_mode":{"1280x720":"window","1920x1080":"fullscreen"},"audio":"disabled","v_sync":False,"game_sha256":digest(game),"layer_sha256":digest(layer/"ca_presentation.dll"),"seed":428,"runs":{}}
+    meta["engine_sha256"]=digest(ENGINE)
+    meta["survey_sha256"]=digest(HERE/"siege.zs")
+    meta["measurement_sha256"]=digest(Path(__file__))
     for repeat in range(3):
         for w,h in (SIZES if repeat%2==0 else reversed(SIZES)):
             key=f"{w}x{h}-r{repeat+1}";folder=out/key
             previous=out/"results.json"
             if previous.exists():
                 cached=json.loads(previous.read_bytes())
-                if cached["game_sha256"]!=meta["game_sha256"] or cached["layer_sha256"]!=meta["layer_sha256"]:raise RuntimeError("Archive belongs to a different build")
+                for signature in ("game_sha256","layer_sha256","engine_sha256","survey_sha256","measurement_sha256"):
+                    if cached.get(signature)!=meta[signature]:
+                        raise RuntimeError(f"Existing survey uses a different {signature}")
                 meta["runs"].update(cached["runs"])
             if key not in meta["runs"]:
                 attempt=folder
