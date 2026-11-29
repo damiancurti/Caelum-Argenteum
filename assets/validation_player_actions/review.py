@@ -40,8 +40,8 @@ def main():
         extra=["netevent gesture_select 7", "wait 4", "netevent gesture_view", "wait 40",
                "screenshot tarot-hand.png", "wait 3", "netevent gesture_view", "wait 4"]
         for form in range(1,14):
-            extra+=["netevent gesture_form 1", "wait 4"]
-        extra+=["quit"]
+            extra+=["netevent gesture_form 1", "wait 12"]
+        extra+=["wait 35", "quit"]
         (folder/"formas.cfg").write_text("; ".join(extra)+"\n",encoding="ascii")
         cfg+=["exec formas.cfg"]
     (folder/'gestos.cfg').write_text('; '.join(cfg)+'\n',encoding='ascii')
