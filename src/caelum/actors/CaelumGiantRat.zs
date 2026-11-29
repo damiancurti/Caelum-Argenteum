@@ -75,8 +75,8 @@ class CaelumGiantRat : CaelumCombatActor
     States
     {
     Spawn:
-        RATG A 10 A_CaelumBudgetedLook;
-        Loop;
+        RJAW A 10 A_CaelumBudgetedLook;
+        Goto IdleJawContinue;
     See:
         TNT1 A 0 A_JumpIf(
             CombatLucidityPhysicalStunRemaining > 0.0,
@@ -105,5 +105,8 @@ class CaelumGiantRat : CaelumCombatActor
     RestLying:
         SLRT A -1;
         Stop;
+    IdleJawContinue:
+        RJAW BCD 10 A_CaelumBudgetedLook;
+        Goto Spawn;
     }
 }

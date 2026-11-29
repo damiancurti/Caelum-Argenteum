@@ -83,7 +83,15 @@ def main():
     objects = [bpy.data.objects['Bull_surface']]
     # Sample counts/timings are art data. Runtime action timings remain native.
     design = json.loads((ART / 'DESIGN.json').read_text(encoding='utf-8'))
-    sculpt_bull(objects[0], design)
+    sys.path.insert(0,str(ART))
+    from jaw import attach, articulate
+    from mathutils import Vector
+    bull=objects[0]
+    moving,hinge,lower,upper=attach(bull,design)
+    sculpt_bull(bull, design)
+    jaw_rest={i:bull.data.vertices[i].co.copy() for i in moving}
+    jaw_pivot=sum((bull.data.vertices[i].co for i in hinge),Vector((0,0,0)))/len(hinge)
+    jaw_samples=[]
     config = design['export_actions']
     visual_scale = design.get('visual_scale_revision', {}).get('factor', 1)
     export_scale = design['export_transform']['scale'] * visual_scale
@@ -109,6 +117,10 @@ def main():
     for frame_number, (name, frame) in enumerate(frames):
         rig.animation_data.action = bpy.data.actions[name]
         scene.frame_set(frame)
+        peak=design["jaw_motion"].get(name.lower()+"_max_degrees",0)
+        phase=sample_times[frame_number]/actions[name]["tics"]
+        degrees=peak*(1-math.cos(math.tau*phase))/2
+        articulate(bull.data,jaw_rest,jaw_pivot,degrees)
         graph = bpy.context.evaluated_depsgraph_get()
         locations = []
         cursor = 0
@@ -116,6 +128,11 @@ def main():
             evaluated = obj.evaluated_get(graph)
             data = evaluated.to_mesh()
             data.calc_loop_triangles()
+            if name in ("Idle","Rest"):
+                def marker(indices):
+                    return sum((evaluated.matrix_world @ data.vertices[i].co for i in indices),Vector((0,0,0)))*(export_scale/len(indices))
+                jaw_samples.append({"action":name,"sample":frame,"degrees":round(degrees,3),
+                                    "lip_centers_apart_mu":round((marker(upper)-marker(lower)).length,4)})
             if frame_number == 0:
                 lookup = {}
                 local_map = []
@@ -225,7 +242,7 @@ def main():
     (output / 'bull_invisible.png').write_bytes(transparent)
     report = {'source': source.relative_to(ROOT).as_posix(), 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
               'blender': bpy.app.version_string, 'surfaces': 1, 'vertices': len(uv), 'triangles': len(triangles),
-              'frames': len(frames), 'bytes': len(blob), 'md3_sha256': hashlib.sha256(blob).hexdigest(), 'actions': actions, 'bounds': bounds}
+              'frames': len(frames), 'bytes': len(blob), 'jaw_samples':jaw_samples, 'md3_sha256': hashlib.sha256(blob).hexdigest(), 'actions': actions, 'bounds': bounds}
     (output / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     if args.install:
         for source_name, target in [
@@ -247,7 +264,7 @@ def main():
         last = content.index(end, first)
         content = content[:first] + begin + '\n'.join(model) + content[last:]
         modeldef.write_text(content, encoding='utf-8', newline='\n')
-    print('CA369 EXPORT', json.dumps({k: v for k, v in report.items() if k not in ('actions','bounds')}))
+    print('CA369 EXPORT', json.dumps({k: v for k, v in report.items() if k not in ('actions','bounds','jaw_samples')}))
 
 
 if __name__ == '__main__':

@@ -122,3 +122,8 @@ CA985-REVIEW | Origin: 5.18.46 / #985
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open sala and press G to cycle through the port guard, both road bandits and the subcaptain. Press F to inspect the four uniformed guard faces. Rotate around them and inspect their weapon, face and fall. Use asedio in the atlas to inspect the southern gate.
 Expected: The same actor stays modeled throughout movement, attack and death. The guard retains the selected uniform face.
+
+CA988-REVIEW | Origin: 5.18.47 / #988
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open the faunarium, use 7 for the maned wolf or 8 for the caiman, and press V to inspect the neck and feet from above. Press M for the mouth in profile, J to close, K to open and R to resume. Compare the other ten species. L returns to the full profile.
+Expected: All twelve lower jaws or beaks move. The ears follow the maned wolf head, and the caiman shows a visible gape, low limbs, separate toes and hindfoot webbing.

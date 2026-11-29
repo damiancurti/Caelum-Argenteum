@@ -561,6 +561,19 @@ Model CaelumZupayColossus
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
+    Model 0 "rat_idle_jaw.md3"
+    Skin 0 "ratga.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex RJAW A 0 0
+    FrameIndex RJAW B 0 1
+    FrameIndex RJAW C 0 2
+    FrameIndex RJAW D 0 3
+}
+
+Model CaelumGiantRat
+{
+    Path "models/caelum/creatures/rat"
     Model 0 "ratga.md3"
     Skin 0 "ratga.png"
     CorrectPixelStretch

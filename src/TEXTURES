@@ -5845,3 +5845,4 @@ Graphic "CA518_DOMIZ0_1", 142, 88 { Patch "graphics/caelum/death_repair/domingo-
 
 #include "caelum/data/palomo_fall.textures"
 Texture CAUWIND, 32, 184 { Patch "graphics/caelum/urban_window.png", 0, 0 }
+#include "caelum/data/animal_jaw.textures"

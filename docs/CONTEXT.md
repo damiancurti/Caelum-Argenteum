@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.46** - 2026-11-29.
+Documentation version: **5.18.47** - 2026-11-29.
 
-5.18.46: Port soldiers and road bandits in 3D. See HISTORY for evidence.
+5.18.47: Articulated animal mouths and caiman anatomy. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.

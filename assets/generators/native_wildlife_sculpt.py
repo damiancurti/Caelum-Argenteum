@@ -2,6 +2,14 @@
 from math import cos, sin, pi, sqrt
 
 from animal_eye_socket import carve
+from caiman_limbs import move_limb, sculpt_limbs
+from native_wildlife_mouth import MOUTH_COLORS, bird_beak, caiman_mouth, mammal_mouth, pose_mouth
+
+
+def pose_native_anatomy(kind, part, x, y, z, phase, walking):
+    if part.startswith('caiman_limb'):
+        return move_limb(part,x,y,z,phase,walking)
+    return pose_mouth(kind,part,x,y,z,phase,walking)
 
 
 def sculpt(kind, mesh, joints):
@@ -27,7 +35,6 @@ def sculpt(kind, mesh, joints):
 
     if kind in ('Puma','Jaguar','ManedWolf'):
         wolf=kind=='ManedWolf'
-        cat=not wolf
         jag=kind=='Jaguar'
         cx,cz=(-2,32) if wolf else ((-2,25) if jag else (-2,23))
         rx,ry,rz=(17,6,7) if wolf else ((22,9,9) if jag else (20,7,8))
@@ -35,14 +42,22 @@ def sculpt(kind, mesh, joints):
         oval((4,0,cz-3),(rx*.66,ry*.93,rz*.77),1)
         oval((12,0,cz+1),(9.2,ry*.98,rz*1.08))
         hx,hz=(22,39) if wolf else (22,30 if jag else 28)
+        skull_start=len(mesh.vertices)
         oval((hx,0,hz),(7.8,6.55 if jag else 5.15,6.9 if jag else 6.0),0,'head')
+        # Taper the forward underside into the cheek instead of filling the
+        # space between the upper muzzle and the opening lower jaw.
+        for i in range(skull_start,len(mesh.vertices)):
+            x,y,z=mesh.vertices[i]
+            if x>hx+1.7 and z<hz:
+                extent=min(1,(hz-z)/2.8)
+                mesh.vertices[i]=(x-(x-hx-1.7)*extent*.83,y,z)
+        mammal_mouth(mesh,kind,hz)
         if wolf:
-            bone([(24,0,hz,3.7,3.5),(29,0,hz-1,3,2.6),(34,0,hz-1.8,1.8,1.8)],0,'head')
             for i in range(7):
                 x=12-i*2
                 plate([(x-2,-1.2,cz+5),(x+1,-1,cz+6),(x+1.2,0,cz+11-i*.5),(x-3,1.2,cz+6)],3,'body')
         else:
-            for side in (-1,1):oval((hx+5,side*2.25,hz-2),(3.7,2.65,2.5),4,'head')
+            for side in (-1,1):oval((hx+4.9,side*2.2,hz-1.15),(3.1,2.32,1.67),4,'head')
         oval((33.4 if wolf else 29.5,0,hz-1.1),(1.65,2.0,1.4),3,'head',4,10)
         length=15 if wolf else 26 if not jag else 21
         bone([(-rx,0,cz+1,3,3),(-rx-6,1,cz-1,3.4,3.1),(-rx-length*.68,2,cz-7,2.4,2.5),
@@ -51,10 +66,22 @@ def sculpt(kind, mesh, joints):
               (-rx-length-5,4,cz-7,.42,.45)],4 if wolf else 3,'tail')
         for side in (-1,1):
             if wolf:
-                base=[(19,side*2.6,hz+3.4),(21.6,side*5.4,hz+3.8),(18.7,side*8,hz+3.5),(16.8,side*5,hz+3.2)]
-                tip=(17,side*8.8,hz+12)
-                for i,v in enumerate(base):plate([v,base[(i+1)%4],tip],2 if i!=1 else 0,'head')
-                plate([(21.7,side*5.3,hz+4.5),(19.7,side*7.1,hz+4.6),(17.6,side*8.05,hz+10.2)],1,'head')
+                # A broad pinna folds back from the temporal root onto the
+                # nape. Its dark outer edge sits proud of the continuous cheek.
+                rim=[(22.0,4.15,hz+3.25),(20.7,3.45,hz+4.9),
+                     (17.55,3.72,hz+4.3),(14.15,3.25,hz-.55),
+                     (14.25,4.10,hz-1.65),(17.5,5.07,hz+1.1),(20.3,5.24,hz+1.48)]
+                top=[(x,side*y,z) for x,y,z in rim]
+                inset=[(18.8+(x-18.8)*.69,side*(4.92+(y-4.5)*.55),hz+2.7+(z-hz-2.7)*.67)
+                       for x,y,z in rim]
+                for i,v in enumerate(top):
+                    j=(i+1)%len(top)
+                    plate([v,top[j],inset[j],inset[i]],2,'head')
+                plate(inset,1,'head')
+                for i in range(len(top)):
+                    j=(i+1)%len(top)
+                    plate([top[i],top[j],(top[j][0],top[j][1]-side*.65,top[j][2]-.5),
+                           (top[i][0],top[i][1]-side*.65,top[i][2]-.5)],2,'head')
                 plate([(18,side*5.2,hz-1),(22,side*4.6,hz-3),(17,side*5.4,hz-7),(13,side*4.0,hz-7)],4,'head')
             else:
                 oval((hx-3.5,side*4.25,hz+4.45),(2.1,1.75,2.75),2,'head')
@@ -85,23 +112,17 @@ def sculpt(kind, mesh, joints):
 
     if kind=='Caiman':
         oval((-2,0,7),(24,8.5,5.2))
-        oval((17,0,9),(10,6.8,4.15),0,'head')
-        bone([(21,0,8,5.6,3.1),(30,0,7.8,5,2.0),(37,0,7.7,3.5,1.5)],0,'head')
-        bone([(22,0,6.5,5.5,1.4),(33,0,6.1,4.2,1.0),(37,0,6.5,3,.5)],1,'head')
+        oval((15.2,0,8.9),(6.8,6.4,4.2),0,'head')
+        caiman_mouth(mesh)
+        sculpt_limbs(mesh)
         bone([(-18,0,7,6,4.8),(-31,0,6,4.8,3.6),(-43,2,5,2.8,2),(-54,6,4,.5,.6)],0,'tail')
         for side in (-1,1):
             oval((20,side*4.5,11),(3.4,1.8,2.2),2,'head')
             carve(mesh,'head',side,(20.6,11.6),(1.2,.68),.29,2,3,4,3)
-            oval((35.1,side*2.2,9.05),(.8,.55,.28),3,'head')
+            oval((35.0,side*2.35,9.39),(.69,.48,.26),3,'head')
             for k in range(7):
                 x=-19+k*5.5
                 plate([(x-1.8,side*2.9,11),(x+.9,side*2.9,11),(x+.1,side*3.4,14.2),(x-.7,side*4.3,11.3)],2,'body')
-            for x in (-14,11):
-                key='leg'+str(len(joints))
-                joints[key]=((x,side*5,6),(x-2,side*9,3),side if x>0 else -side)
-                bone([(x,side*5,6,2.3,2.2),(x-2,side*9,3,1.7,1.3),(x+1,side*12,1.25,1.1,.8)],2,key)
-                for toe in (-1,0,1):
-                    bone([(x+1,side*12,1,.8,.62),(x+3.2+toe,side*(14+toe),.38,.26,.2)],5,key+'L')
         return
 
     condor=kind=='Condor'
@@ -117,8 +138,7 @@ def sculpt(kind, mesh, joints):
     boval((1,0,z-2),(9,5.6,4.6),0 if condor else 1)
     boval((8,0,z+2),(5.3,4.5,4.1),4)
     boval((12,0,z+4),(4.3,3.2,3.5),5 if condor else 0,'head')
-    bbone([(14,0,z+4,2.1,1.9),(18,0,z+3.8,1.5,1.5),(19.1,0,z+1.5,.4,.47)] if condor else
-          [(14,0,z+4,1.4,1.3),(20,0,z+3,.3,.3)],1 if condor else 5,'head')
+    bird_beak(mesh,condor)
     if condor:boval((12.3,0,z+6.45),(2.35,1.0,1.35),5,'head')
     for side in (-1,1):
         carve(mesh,'head',side,((13.1)*k,(z+4.65)*k),(1*k,.7*k),.19*k,5 if condor else 0,3,2,3)

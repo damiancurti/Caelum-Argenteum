@@ -1,0 +1,15 @@
+{
+  "game_sha256": "d0ce66e16d0e7f8a02bd9ccc3afbb8b40e4dda1dd36bdfff3ec7eb8b78af5091",
+  "gallery_sha256": "89be41224e1e9424eda443e30f77fc65a7b0454bf04e9c9c5233ed1467bc6b2b",
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, muted",
+  "entrypoint": "assets/validation_v5_18_27/review.py --prueba --game <standalone.ipk3>",
+  "room_exhibits": 12,
+  "room_and_subject_views": 13,
+  "full_body_rotations": 24,
+  "individual_mouth_closeups": 12,
+  "dorsal_views": [
+    "Maned wolf",
+    "Broad-snouted caiman"
+  ],
+  "captures": 51
+}

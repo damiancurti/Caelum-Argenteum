@@ -14,7 +14,7 @@ def play(game, qa=False, initial=0):
     engine=os.environ.get('GZDOOM_EXE',r'C:\Program Files (x86)\GZDoom\gzdoom.exe')
     cfg=folder/'controles.cfg'
     commands=['r_drawplayersprites false','screenblocks 12','snd_mastervolume 0',
-              'crosshair 0','con_notifytime 0','vid_fps 0','bind q quit', 'bind f "netevent fauna_giro 1"', 'bind l "netevent fauna_giro 2"', 'bind t "netevent fauna_giro 0"',
+              'crosshair 0','con_notifytime 0','vid_fps 0','bind q quit', 'bind m "netevent fauna_detalle 0"', 'bind v "netevent fauna_detalle 1"', 'bind j "netevent fauna_boca 0"', 'bind k "netevent fauna_boca 1"', 'bind r "netevent fauna_boca 2"', 'bind f "netevent fauna_giro 1"', 'bind l "netevent fauna_giro 2"', 'bind t "netevent fauna_giro 0"',
               *(f'bind {key} "netevent fauna_ver {i}"' for i,key in enumerate(["0","1","2","3","4","5","6","7","8","9","f10","f11","f12"][:COUNT+1]))]
     seq=['wait 60',f'netevent fauna_ver {initial}']
     if qa:
@@ -25,13 +25,26 @@ def play(game, qa=False, initial=0):
             seq.append(f'netevent fauna_ver {i}')
             for angle in range(3):
                 seq.extend([f'netevent fauna_giro {angle}','wait 8',f'screenshot animal{i}-{angle}.png','wait 2'])
-        seq+=['quit']
-    cfg.write_text('\n'.join([*commands,'; '.join(seq)])+'\n','utf8')
+        for i in range(1,COUNT+1):
+            seq.extend([f'netevent fauna_ver {i}','wait 3','netevent fauna_detalle 0','netevent fauna_boca 1',
+                        'wait 7',f'screenshot boca{i}.png','netevent fauna_boca 2'])
+            if i in (7,8):
+                seq.extend(['netevent fauna_detalle 1','wait 7',f'screenshot dorsal{i}.png'])
+        seq+=['wait 10','quit']
+    # Chain short console lines so the engine can schedule waits across every view.
+    chunks=[seq[i:i+24] for i in range(0,len(seq),24)]
+    for i,chunk in enumerate(chunks):
+        script=folder/f'visita-{i}.cfg'
+        if i+1<len(chunks):
+            chunk.append(f'exec "{(folder/f"visita-{i+1}.cfg").as_posix()}"')
+        script.write_text('; '.join(chunk)+'\n',encoding='utf8')
+    commands.append(f'exec "{(folder/"visita-0.cfg").as_posix()}"')
+    cfg.write_text('\n'.join(commands)+'\n',encoding='utf8')
     ini=folder/'galeria.ini'
     if not ini.exists():
         ini.write_text('[GlobalSettings]\nvid_fullscreen=false\nvid_preferbackend=1\nvid_activeinbackground=true\ni_pauseinbackground=false\nlanguage=es\nsnd_mastervolume=0\n','utf8')
     log=folder/('motor-'+str(time.time_ns())+'.log')
-    args=[engine,'-noautoload','-nosound','-window','-width','1280','-height','720','-config',str(ini),'-savedir',str(folder),
+    args=[engine,'-noautoload','-nosound','-window','-width','1280','-height','720','-config',str(ini),'-savedir',str(folder),'-shotdir',str(folder),
           '-iwad',str(game),'-file',str(OUT/'faunario.pk3'),'+logfile',str(log),'+map','FAUNARIO','+exec',str(cfg)]
     with (folder/'consola.log').open('wb') as output:
         proc=subprocess.Popen(args,cwd=folder,stdout=output,stderr=output)
@@ -48,8 +61,11 @@ def play(game, qa=False, initial=0):
         report=log.read_text('utf8',errors='replace')
         views=re.findall(r'FAUNARIO view=(\d+) exhibits=(\d+)',report)
         shots=[f'vista{i}.png' for i in range(COUNT+1)]+[f'animal{i}-{angle}.png' for i in (4,6,*range(7,COUNT+1)) for angle in range(3)]
-        fresh=all(f'Captured {shot}' in report and (folder/shot).is_file() for shot in shots)
-        if status or not fresh or views!=[(str(i),str(COUNT)) for i in [*range(COUNT+1),*(k for k in (4,6,*range(7,COUNT+1)) for _ in range(4))]]:
+        shots.extend([f'boca{i}.png' for i in range(1,COUNT+1)]+['dorsal7.png','dorsal8.png'])
+        details=re.findall(r'FAUNARIO detail=(\d+) selection=(\d+)',report)
+        expected_details=[(str(view),str(i)) for i in range(1,COUNT+1) for view in ((0,1) if i in (7,8) else (0,))]
+        fresh=details==expected_details and all(f'Captured {shot}' in report and (folder/shot).is_file() for shot in shots)
+        if status or not fresh or views!=[(str(i),str(COUNT)) for i in [*range(COUNT+1),*(k for k in (4,6,*range(7,COUNT+1)) for _ in range(4)),*range(1,COUNT+1)]]:
             raise RuntimeError(f'{log}: {views}\n{report[-1400:]}')
         print('Verificadas la sala, todas las vistas y los ángulos frontal, lateral y de tres cuartos.',flush=True)
     elif status:
@@ -80,6 +96,8 @@ def main():
             print(f'{i}  {name}')
         print('\nEn el juego podés caminar, usar 0–9 o F10–F12 para acercarte y pulsar Q para volver acá.\nAudio apagado.',flush=True)
         print('F = frente   L = lateral   T = tres cuartos',flush=True)
+        print('M = primer plano de la boca   V = vista desde arriba   L = volver al perfil del cuerpo',flush=True)
+        print('J = cerrar boca   K = abrir boca   R = reanudar el movimiento',flush=True)
         play(game,initial=args.animal)
         while True:
             try:

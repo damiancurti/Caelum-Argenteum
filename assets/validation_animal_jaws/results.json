@@ -1,0 +1,508 @@
+{
+  "issue": 988,
+  "version": "5.18.47",
+  "game_sha256": "d0ce66e16d0e7f8a02bd9ccc3afbb8b40e4dda1dd36bdfff3ec7eb8b78af5091",
+  "engine": "GZDoom 4.14.2",
+  "renderer": "Vulkan",
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "resolution": [
+    1520,
+    825
+  ],
+  "audio": "-nosound, master 0",
+  "gallery": {
+    "map": "FAUNARIO",
+    "sha256": "3cc3db6aa8486c1713fbe716c7819fcd5adcb1942e9238904dde1bbc66f28d8c",
+    "subjects": 12,
+    "stamped_native_captures": 57,
+    "returns_to_animation": 12,
+    "native_method": "Selected each real review actor with fauna_ver and fauna_giro. fauna_boca selected each closed/open state and resumed its timed loop. The camera checked the actor state and encoded species, pose and view into each screenshot.",
+    "views": "Paired fixed profile and three-quarter for all twelve, additional head, front, body, dorsal and foot views for anatomy."
+  },
+  "export_method": "Quantized MD3 vertices at actual actor and MODELDEF scale. Compare gaps in the lateral triangle projection across the distal muzzle or beak, before the renderer pixel-aspect transform. Units are scaled model units.",
+  "subjects": {
+    "CaelumWildCapybara": {
+      "station": 1,
+      "name": "Carpincho",
+      "geometry": {
+        "opening_change": 4.2224,
+        "open_gap": 4.2224,
+        "closed_gap": 0.0,
+        "x": 30.5453,
+        "bottom_z": 15.5188,
+        "top_z": 19.7412
+      },
+      "changed_vertices": 285,
+      "max_vertex_travel": 4.644516466019364,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/capybara.md3",
+            "index": 0,
+            "sha256": "d36c43eda2f26a3409b0fa223d193358ba5185bb2820e83fdd353a3adc91aa87"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/capybara.md3",
+            "index": 2,
+            "sha256": "d36c43eda2f26a3409b0fa223d193358ba5185bb2820e83fdd353a3adc91aa87"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "ACPY A",
+        "Open": "ACPY C"
+      }
+    },
+    "CaelumWildRhea": {
+      "station": 2,
+      "name": "Ñandú",
+      "geometry": {
+        "opening_change": 3.6388,
+        "open_gap": 3.6388,
+        "closed_gap": 0.0,
+        "x": 23.5771,
+        "bottom_z": 50.8389,
+        "top_z": 54.4777
+      },
+      "changed_vertices": 124,
+      "max_vertex_travel": 3.761862747114121,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/rhea.md3",
+            "index": 0,
+            "sha256": "75c1af283a0cb6f559790e8fc1f06ba621171eec9c92ee5256e9712ba0953706"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/rhea.md3",
+            "index": 2,
+            "sha256": "75c1af283a0cb6f559790e8fc1f06ba621171eec9c92ee5256e9712ba0953706"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "ARHE A",
+        "Open": "ARHE C"
+      }
+    },
+    "CaelumWildGuanaco": {
+      "station": 3,
+      "name": "Guanaco",
+      "geometry": {
+        "opening_change": 3.8245,
+        "open_gap": 3.8245,
+        "closed_gap": 0.0,
+        "x": 27.3667,
+        "bottom_z": 51.2951,
+        "top_z": 55.1196
+      },
+      "changed_vertices": 296,
+      "max_vertex_travel": 3.9288409252125494,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/guanaco.md3",
+            "index": 0,
+            "sha256": "f276a35c96ca511c29c749ba72cce2fddbe549c18779f6d77923a43dda7e2751"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/guanaco.md3",
+            "index": 2,
+            "sha256": "f276a35c96ca511c29c749ba72cce2fddbe549c18779f6d77923a43dda7e2751"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "AGUA A",
+        "Open": "AGUA C"
+      }
+    },
+    "CaelumBullModelBody": {
+      "station": 4,
+      "name": "Toro",
+      "geometry": {
+        "opening_change": 6.1582,
+        "open_gap": 6.1582,
+        "closed_gap": 0.0,
+        "x": 47.1997,
+        "bottom_z": 18.0736,
+        "top_z": 24.2318
+      },
+      "changed_vertices": 944,
+      "max_vertex_travel": 7.2397051098870735,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/bull/bull.md3",
+            "index": 0,
+            "sha256": "48c4b1535f3f061dde08bb86b3c4c6a5232994ce69175f9560c69017f47cd621"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/bull/bull.md3",
+            "index": 10,
+            "sha256": "48c4b1535f3f061dde08bb86b3c4c6a5232994ce69175f9560c69017f47cd621"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "B300 A",
+        "Open": "B300 K"
+      }
+    },
+    "CaelumGiantRat": {
+      "station": 5,
+      "name": "Rata gigante",
+      "geometry": {
+        "opening_change": 0.8272,
+        "open_gap": 0.8272,
+        "closed_gap": 0.0,
+        "x": 11.8207,
+        "bottom_z": 3.0382,
+        "top_z": 3.8653
+      },
+      "changed_vertices": 206,
+      "max_vertex_travel": 1.7460816694212964,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/creatures/rat/rat_idle_jaw.md3",
+            "index": 0,
+            "sha256": "f3655b6785e5a13aaaa2c831396960d0b626cd1997b06d88d5603922cb1f14b2"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/creatures/rat/rat_idle_jaw.md3",
+            "index": 2,
+            "sha256": "f3655b6785e5a13aaaa2c831396960d0b626cd1997b06d88d5603922cb1f14b2"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "RJAW A",
+        "Open": "RJAW C"
+      }
+    },
+    "CaelumRidingHorse": {
+      "station": 6,
+      "name": "Caballo de montar",
+      "geometry": {
+        "opening_change": 4.0829,
+        "open_gap": 4.0829,
+        "closed_gap": 0.0,
+        "x": 34.4612,
+        "bottom_z": 46.2706,
+        "top_z": 50.3535
+      },
+      "changed_vertices": 158,
+      "max_vertex_travel": 5.115773898260653,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/vehicles/riding_horse.md3",
+            "index": 0,
+            "sha256": "37ee43b7fab3bc38970801d7f18d3990d210bcba74c37baaf33ee9f5bf6f0172"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/vehicles/riding_horse.md3",
+            "index": 2,
+            "sha256": "37ee43b7fab3bc38970801d7f18d3990d210bcba74c37baaf33ee9f5bf6f0172"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "CHRS A",
+        "Open": "CHRS C"
+      }
+    },
+    "CaelumWildManedWolf": {
+      "station": 7,
+      "name": "Aguará guazú",
+      "geometry": {
+        "opening_change": 6.2771,
+        "open_gap": 6.2771,
+        "closed_gap": 0.0,
+        "x": 30.7935,
+        "bottom_z": 30.1897,
+        "top_z": 36.4668
+      },
+      "changed_vertices": 211,
+      "max_vertex_travel": 6.688850622958327,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/manedwolf.md3",
+            "index": 0,
+            "sha256": "12de7931ee1a51b76ee27a225586f2a0ba0651dffb110f855c71c54458866b34"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/manedwolf.md3",
+            "index": 2,
+            "sha256": "12de7931ee1a51b76ee27a225586f2a0ba0651dffb110f855c71c54458866b34"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "AGWZ A",
+        "Open": "AGWZ C"
+      }
+    },
+    "CaelumWildCaiman": {
+      "station": 8,
+      "name": "Yacaré",
+      "geometry": {
+        "opening_change": 15.718,
+        "open_gap": 15.718,
+        "closed_gap": 0.0,
+        "x": 34.3521,
+        "bottom_z": 3.6606,
+        "top_z": 19.3786
+      },
+      "changed_vertices": 3666,
+      "max_vertex_travel": 12.036910194532897,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/caiman.md3",
+            "index": 0,
+            "sha256": "4b1d944d7f27f25324bf8a46bb13bc59c7f53770e4483b930960d30cfa3704a0"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/caiman.md3",
+            "index": 2,
+            "sha256": "4b1d944d7f27f25324bf8a46bb13bc59c7f53770e4483b930960d30cfa3704a0"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "AYAC A",
+        "Open": "AYAC C"
+      }
+    },
+    "CaelumWildHornero": {
+      "station": 9,
+      "name": "Hornero",
+      "geometry": {
+        "opening_change": 0.9752,
+        "open_gap": 1.0072,
+        "closed_gap": 0.0319,
+        "x": 4.5492,
+        "bottom_z": 3.6213,
+        "top_z": 4.6284
+      },
+      "changed_vertices": 132,
+      "max_vertex_travel": 1.0691428371597502,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/hornero.md3",
+            "index": 0,
+            "sha256": "4ce33a24b1f13b73611d1ee4811617e2d8775a56290601fb6ee174100064cb44"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/hornero.md3",
+            "index": 2,
+            "sha256": "4ce33a24b1f13b73611d1ee4811617e2d8775a56290601fb6ee174100064cb44"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "AHOR A",
+        "Open": "AHOR C"
+      }
+    },
+    "CaelumWildPuma": {
+      "station": 10,
+      "name": "Puma",
+      "geometry": {
+        "opening_change": 4.6187,
+        "open_gap": 4.6187,
+        "closed_gap": 0.0,
+        "x": 27.6096,
+        "bottom_z": 20.5884,
+        "top_z": 25.2071
+      },
+      "changed_vertices": 211,
+      "max_vertex_travel": 5.110712745363899,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/puma.md3",
+            "index": 0,
+            "sha256": "f256ab14ad57adffda33559386f088e3a03f492ac95d23ae3b5562ac82bc56e6"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/puma.md3",
+            "index": 2,
+            "sha256": "f256ab14ad57adffda33559386f088e3a03f492ac95d23ae3b5562ac82bc56e6"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "APUM A",
+        "Open": "APUM C"
+      }
+    },
+    "CaelumWildJaguar": {
+      "station": 11,
+      "name": "Jaguar (yaguareté)",
+      "geometry": {
+        "opening_change": 4.4832,
+        "open_gap": 4.4832,
+        "closed_gap": 0.0,
+        "x": 27.6363,
+        "bottom_z": 22.7246,
+        "top_z": 27.2077
+      },
+      "changed_vertices": 211,
+      "max_vertex_travel": 4.988585603968825,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/jaguar.md3",
+            "index": 0,
+            "sha256": "edf46e21cfb35a04e446ace073566c2b7aeaa0c8fd515ab71a6eab6b1a07bb49"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/jaguar.md3",
+            "index": 2,
+            "sha256": "edf46e21cfb35a04e446ace073566c2b7aeaa0c8fd515ab71a6eab6b1a07bb49"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "AJAG A",
+        "Open": "AJAG C"
+      }
+    },
+    "CaelumWildCondor": {
+      "station": 12,
+      "name": "Cóndor andino",
+      "geometry": {
+        "opening_change": 2.8435,
+        "open_gap": 2.935,
+        "closed_gap": 0.0915,
+        "x": 17.3562,
+        "bottom_z": 14.6013,
+        "top_z": 17.5363
+      },
+      "changed_vertices": 132,
+      "max_vertex_travel": 2.8720263153825734,
+      "static_frames": {
+        "Closed": [
+          {
+            "file": "models/caelum/fauna/condor.md3",
+            "index": 0,
+            "sha256": "92124df88ff0971f2e9641a283cc3595c24f529291a814d5ae274002c9364305"
+          }
+        ],
+        "Open": [
+          {
+            "file": "models/caelum/fauna/condor.md3",
+            "index": 2,
+            "sha256": "92124df88ff0971f2e9641a283cc3595c24f529291a814d5ae274002c9364305"
+          }
+        ]
+      },
+      "native_states": {
+        "Closed": "ACND A",
+        "Open": "ACND C"
+      }
+    }
+  },
+  "maned_wolf_ears": [
+    {
+      "side": -1,
+      "tip_setback": 7.796875,
+      "tip_descent": 4.349998474121094,
+      "highest_point_below_crown": 1.09375,
+      "max_tip_skin_clearance": -0.19514735288516505
+    },
+    {
+      "side": 1,
+      "tip_setback": 7.796875,
+      "tip_descent": 4.349998474121094,
+      "highest_point_below_crown": 1.09375,
+      "max_tip_skin_clearance": -0.19514735288516505
+    }
+  ],
+  "caiman_feet": {
+    "front_-1": {
+      "digits": 5,
+      "web": false,
+      "joint_x_relative_to_root": -4.0859375,
+      "outermost_digit_y": 18.859375,
+      "highest_digit_z": 1.234375
+    },
+    "hind_-1": {
+      "digits": 4,
+      "web": true,
+      "joint_x_relative_to_root": 3.8671875,
+      "outermost_digit_y": 20.546875,
+      "highest_digit_z": 1.234375
+    },
+    "front_1": {
+      "digits": 5,
+      "web": false,
+      "joint_x_relative_to_root": -4.0859375,
+      "outermost_digit_y": 18.859375,
+      "highest_digit_z": 1.234375
+    },
+    "hind_1": {
+      "digits": 4,
+      "web": true,
+      "joint_x_relative_to_root": 3.8671875,
+      "outermost_digit_y": 20.546875,
+      "highest_digit_z": 1.234375
+    }
+  },
+  "water": {
+    "map": "CAAT24",
+    "actor": "CaelumWildCaiman",
+    "native_rest_frames": [
+      0,
+      2
+    ],
+    "origin_xyz": [
+      -15811.0,
+      -5179.0,
+      -15.0
+    ],
+    "native_water_level": 1.0,
+    "water_above_actor_origin": 7.0,
+    "captures": 6,
+    "camera_height_relative_to_surface": [
+      13.82,
+      -3.0,
+      33.82
+    ]
+  },
+  "water_method": "The naturally placed CaelumWildCaiman on CAAT24 stayed at the same origin in the same swimmable volume. Held the native Spawn A and C frames at their initial elapsed time. Cameras were above and below the waterline. The uncropped captures contain the water surface and production HUD.",
+  "plates": {
+    "jaws-01-06.jpg": "f4ff51ce8f3faf3cc2ab27223a68c198ad9b6b9ae8006b28fb5c565f5950bdab",
+    "jaws-07-12.jpg": "23863602bc989621f3f79313ff69550307fe3904fe22f3d46aa447b4c0eabea9",
+    "ears-and-limbs.jpg": "63fa8fd38bb2a9d1e2b76df77277714f74d364657a35a86b4270eef0e53c862d",
+    "caiman-feet.jpg": "226e789956246daf4b2942d391b95b4cfd7b15b32ccba8dcbbad5600c887ed1b",
+    "caiman-water.jpg": "6a199a5a52e839aae90bdf6c8457bb76b5e9f0953d89bb9f0cff86dca5398535"
+  }
+}

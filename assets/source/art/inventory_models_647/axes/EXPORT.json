@@ -294,7 +294,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "df928e9daac59d9b432fb81da80e6619f64a733600c2ec255072fe5843489bef",
+    "DESIGN.json": "29c1b86204fc6b8f2af0f80ad65feeb4c2ea8df93e2d1043e8285f348cd787b9",
     "PROVENANCE.json": "ab5f44ff3f0f05c320c95704aa87a358df851ffa617790890739a3ada752294e"
   },
   "external_source_sha256": {
@@ -315,7 +315,7 @@
     "src/graphics/caelum/icons/ca_hatchet.png": "8112f0cf14112dafd2097c4033a30fc2d67f5f3a2417feefcb8cc4b65a78dbb5",
     "src/graphics/caelum/icons/ca_axe.png": "d3a1c36b2506b4b0bdc1d85e4e849040b54b4fa38749b668baa612911b20890c",
     "src/graphics/caelum/icons/ca_war_axe.png": "d814932f5439709600ebd06b2a666ce053b06e04c621f1bc6bcc1c97a51dab53",
-    "src/TEXTURES": "47176435b1e578aff29eba80f209a084578abb3b1cf572eede29d1b7182b55cd"
+    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841"
   },
   "generator_sha256": {
     "generate_inventory_ammunition_models.py": "aa7ffdc02cc126b116b87782ae962bdbb54e9bf060301344058aa4475f946b86",
