@@ -18,6 +18,8 @@ a sector. Reject single-sided edges away from the actual perimeter. Walk the
 result with the normal actor radius and collision, including district crossings
 in both directions. Preserve separate checks for a gate that is intentionally closed.
 
+The #941 native walk exposed a second failure on the large maps. At apparently bare ground in CAAT47 and CAAT77, PointInSector selected an off-map roof controller with a floor at 120 map units. Moving a one-sided control island merely moved the error. Giving the outer face of every control cell a two-sided connection to the map sector eliminated these contacts in both affected routes and in 36,864 samples on each map. The bounds probe in assets/validation_v5_18_24 checks all atlas destinations.
+
 ## CA-KP-283 - Select the verifier checkpoint without suppressing narrative saves
 
 Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #468 / 5.18.2,

@@ -1,0 +1,122 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "audio": "disabled",
+  "package_sha256": "de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b",
+  "static_geometry": {
+    "rooms_with_no_directly_exterior_window": [],
+    "rooms_with_no_window_edge": [],
+    "min_width_street": [
+      60.530983801686226,
+      "CAAT17",
+      9
+    ],
+    "min_width_interior": [
+      65.43699259593154,
+      "CABAPLAN",
+      50
+    ],
+    "maps_with_doors": 74,
+    "declared_doors": 1745,
+    "roofed_room_sectors": 1745,
+    "windowsill_sectors": 22987,
+    "structure_errors": [],
+    "fully_sealed_sectors_with_room_roof_map_sectorindex_areaMU2": [],
+    "entrances_with_access_flags_but_narrow_or_missing_neighbors": [],
+    "habitable_components_by_area": 1745,
+    "total": 2549,
+    "doors": 1745,
+    "admitted": 1733,
+    "below_room_area_policy": 816,
+    "admitted_has_disconnected_room_polygons": 12
+  },
+  "native": {
+    "CABARRAS": [
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ],
+    "CABAPLAN": [
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ],
+    "CAAT15": [
+      "HOUSE941 PASS closed door",
+      "HOUSE941 PASS window sight line",
+      "HOUSE941 PASS solid sill",
+      "HOUSE941 PASS interior ceiling",
+      "HOUSE941 PASS sky above cover",
+      "HOUSE941 PASS solid roof from above",
+      "HOUSE941 PASS opened using street face",
+      "HOUSE941 PASS walk across the threshold",
+      "HOUSE941 PASS reclosed after use",
+      "HOUSE941 PASS opened from interior",
+      "HOUSE941 DONE failures=0"
+    ]
+  },
+  "legacy_geometry": {
+    "archived_maps_verified_byte_for_byte": 78,
+    "real_original_hub_maps": [
+      "CAAT07",
+      "CAAT24"
+    ],
+    "loaded_original_then_returned_and_resaved": true
+  },
+  "author_acceptance": "pending",
+  "native_bounds": {
+    "maps": 78,
+    "samples_per_map": 36864,
+    "examined": 2875392,
+    "off_map_control_contacts": 0
+  },
+  "native_flooded_sites": {
+    "CAAT68": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT69": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT70": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT71": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    }
+  }
+}

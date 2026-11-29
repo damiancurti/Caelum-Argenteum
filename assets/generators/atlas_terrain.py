@@ -270,9 +270,10 @@ def compile_map(name, plan, materials, things, foliage):
         for i,(a,b) in enumerate(zip(corners,corners[1:]+corners[:1])):
             front=len(side)
             side.append(f'sidedef {{ sector={control}; texturemiddle="CAPOOL01"; }}')
+            side.append('sidedef { sector=0; texturemiddle="-"; }')
             special="special=160; arg0=237; arg1=2; arg3=128;" if i==0 else ""
-            lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; blocking=true; {special} }}')
-    append_native({role for role,_ in areas},joinery["doors"],plan,roof,wall,vertices,lines,side,sectors,things,vertex)
+            lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; sideback={front+1}; twosided=true; blocking=true; {special} }}')
+    append_native({role for role,_ in areas},joinery["doors"],plan,roof,wall,lines,side,sectors,vertex)
     if foliage:
         things=things+[(foliage,x,y,0,(),0) for x,y in trees]
     objects=[]
