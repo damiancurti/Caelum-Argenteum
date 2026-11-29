@@ -92,3 +92,8 @@ CA970-REVIEW | Origin: 5.18.40 / #970
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open ojos for the Lobizon. Enter ojos 68 for the seven heads of the Teju Jagua. Orbit the figures, then use ataques to watch them move.
 Expected: The eyes sit within the skull and eyelids in profile and during an attack or fall. Original colors and textiles remain visible.
+
+CA976-REVIEW | Origin: 5.18.41 / #976
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open sala, walk between the rows, inspect each family and jump to Mandinga, Zupay and the giant rat. Use the left and right arrows to repeat a gesture and Space to hold it. Press 7 to watch Domingo sit, eat and drink.
+Expected: All forms and creatures remain present and visibly animate on their marks. Close the game to return to the atlas.

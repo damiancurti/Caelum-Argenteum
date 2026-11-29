@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.40** - 2026-11-29.
+Documentation version: **5.18.41** - 2026-11-29.
+
+## Combined animation hall
+
+The atlas command `sala` opens the player and enemy casts together. Fourteen modular player forms use their race gesture and eight shared gestures. The 91 attack exhibits occupy the same physical space. A separate Domingo exhibit uses the pilot body’s native rest, eating and drinking models. The room reads the existing art and presents each sequence in place with sound disabled.
 
 ## Recessed eyes on the regional bestiary
 
