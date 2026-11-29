@@ -28,6 +28,21 @@ in both directions. Preserve separate checks for a gate that is intentionally cl
 
 The #941 native walk exposed a second failure on the large maps. At apparently bare ground in CAAT47 and CAAT77, PointInSector selected an off-map roof controller with a floor at 120 map units. Moving a one-sided control island merely moved the error. Giving the outer face of every control cell a two-sided connection to the map sector eliminated these contacts in both affected routes and in 36,864 samples on each map. The bounds probe in assets/validation_v5_18_24 checks all atlas destinations.
 
+### Signed 16.16 distances in large atlas BSP trees
+
+ENGINE-VERIFIED, #981, 2026-11-29, GZDoom 4.14.2 on Windows 11. In CAAT19 the player and a yacaré stood on an apparent floor at zero, 642 map units inside a river polygon whose authored floor was −96. The same coordinates were underwater in 5.18.43. Rebuilding surrounding houses changed which BSP dividers the runtime selected. In GZDoom 4.14.2, `R_PointOnSide` subtracts each partition origin from the query in signed 16.16 coordinates. An axis difference beyond 32,767 map units can reverse the selected child even when both coordinates fit individually.
+
+Compare native sector lookups with authored polygons at the same coordinates, including water and dry land on both sides of the map. The #981 sweep found additional regressions in sixteen streets. The offline bake builds GL nodes at quarter scale, restores vertex and bounding-box coordinates and moves each divider origin along its original plane until every reachable point fits both signed differences. The delivered ZNODES leave TEXTMAP byte-identical. Restore a player saved at rest over the erroneous floor as a separate test. Native saves retain the previous current-sector reference until it is refreshed. Re-linking only a mismatched restored player gives the correct floor and water level at the saved position. The probe and results are recorded in `assets/validation_atlas_dwellings/`.
+
+Also sample narrow polygons between points on the regular grid. In six maps,
+the reduced direction vectors discarded too much precision in the integer
+cross product. GZDoom still supported the player's radius at +184 on a narrow
+platform in CAAT25, but its point query selected the neighbouring +64 sector.
+Both previous releases selected +184 at those coordinates. Increasing the
+direction by an exact power of two preserves the divider and gives the native
+side test enough precision. The nine recorded locations supplement the regular
+grid and the physical door round trips.
+
 ## CA-KP-283 - Select the verifier checkpoint without suppressing narrative saves
 
 Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #468 / 5.18.2,

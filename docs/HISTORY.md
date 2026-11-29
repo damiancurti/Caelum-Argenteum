@@ -6,6 +6,8 @@ Documentation version: **5.18.45** - 2026-11-29.
 
 The 377 added house interiors span 37 atlas sheets. All 26 entries on sheets 55 and 56 passed native Use in both directions. Existing hubs, 41 puzzle barriers and 608 access points for landmarks and services passed the geometry audit. The managed launcher reopened old saves made inside the former street rooms.
 
+A native comparison of 44,200 points across 26 shoreline maps found sector lookup regressions on 17 maps, including both reported sheets. The corrected extended nodes preserve each original TEXTMAP. On the delivery build, all 28,900 sampled floors, ceilings and sector tags, including 2,690 water samples, agreed with the authored sectors. Nine additional points on narrow platforms also resolved correctly. A stationary player saved on the old Paraná phantom floor returned to the riverbed on load. A final visit through UH55008 and UH56002 returned to their own doors on sheets 55 and 56. The release launcher also reopened a 5.18.42 Iberá save with its original six capybaras. All ten animals present after migration survived a trip to CAAT22, the return to CAAT24 and a second load, with their original home and instance phases preserved.
+
 ## 5.18.44 - Sculpted faces for the remaining modeled bestiary (#980)
 
 The 35 remaining painted or projected faces gained sculpted orbital relief. The audit checked 73 meshes across 105 rest, attack and fall combinations and preserved the seven approved #906 painted textures. Native comparison covers 140 images, including head-on and oblique views.
