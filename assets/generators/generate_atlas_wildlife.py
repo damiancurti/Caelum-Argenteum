@@ -12,6 +12,7 @@ from atlas_ecology import DATA, Habitat, inputs, vegetation, write_placements
 from campaign_atlas import ROOT, destinations
 from generate_nahuelito_model import Mesh, md3
 from animal_eye_socket import carve
+from native_wildlife_sculpt import sculpt, move_attachment
 
 WILDLIFE = json.loads((ROOT / "assets/campaign/ATLAS_WILDLIFE.json").read_bytes())
 PALETTES = {
@@ -24,7 +25,7 @@ PALETTES = {
 SPRITES={"Capybara":"ACPY","Rhea":"ARHE","Guanaco":"AGUA"}
 
 
-def build_model(kind, sprite_dir=None):
+def build_model(kind, sprite_dir=None, species=None):
     mesh = Mesh()
     joints = {}
     def oval(center, radii, color=0, part="body", rings=6, sides=12):
@@ -79,15 +80,20 @@ def build_model(kind, sprite_dir=None):
             oval((28,side*1.55,57.3),(.75,.58,.55),3,"head",4,8)
             leg(9,side*5.8,28,8,14,10,1.55,2.7)
             leg(-13,side*6,28,-17,14,-14,1.6,3.2)
+    if species is not None:
+        sculpt(kind,mesh,joints)
     # Six hand-picked material ramps share one atlas. UVs remain inside
     # their swatch so texture filtering never mixes fur with eyes or hooves.
-    palette=PALETTES[kind]
+    palette=species["palette"] if species else PALETTES[kind]
     tex=Image.new("RGB",(96,32))
     rng=random.Random(943)
     for y in range(32):
         for x in range(96):
             color=palette[x//16]
             grain=rng.randrange(-7,8)+int(4*math.cos(y*.45+(x%16)*.3))
+            if species:
+                # A broad material ramp reveals carved forms in evenly lit atlas sectors.
+                color=[round(channel*(1.16-.57*y/31)) for channel in color]
             tex.putpixel((x,y),tuple(max(0,min(255,c+grain)) for c in color))
     png=io.BytesIO();tex.save(png,format="PNG")
     for material,tri in mesh.faces:
@@ -95,6 +101,19 @@ def build_model(kind, sprite_dir=None):
             if isinstance(mesh.uv[i],list):continue
             u,v=mesh.uv[i]
             mesh.uv[i]=[(int(material)*16+2+12*(u%1))/96,(2+28*(v%1))/32]
+    if species:
+        import numpy as np
+        xyz=np.asarray(mesh.vertices);triangles=np.asarray([t for _,t in mesh.faces])
+        a,b,c=xyz[triangles].transpose(1,0,2)
+        normals=np.cross(b-a,c-a)
+        # Some caps and mirrored plates are double-sided. Use the position
+        # from each torso for the side sign when estimating the baked key light.
+        accum=np.zeros_like(xyz)
+        for k in range(3):np.add.at(accum,triangles[:,k],normals)
+        accum/=np.maximum(1.e-7,np.linalg.norm(accum,axis=1,keepdims=True))
+        for i,(nx,ny,nz) in enumerate(accum):
+            illumination=max(.04,min(.97,.47+.22*nx-.22*ny+.42*nz))
+            mesh.uv[i]=(mesh.uv[i][0],(2+28*(1-illumination))/32)
     colored_faces=list(mesh.faces)
     mesh.faces=[("fur",tri) for _,tri in mesh.faces]
     def rotate(x,z,ox,oz,angle):
@@ -112,8 +131,10 @@ def build_model(kind, sprite_dir=None):
                     x,z=rotate(x,z,kx,kz,-max(0,math.cos(phase)*sign)*.23)
                 x,z=rotate(x,z,hx,hz,wave*(.29 if kind!="Capybara" else .36))
             elif part=="head":
-                ox,oz={"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
+                ox,oz=species["pivot"] if species else {"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
                 x,z=rotate(x,z,ox,oz,math.sin(phase)*(.038 if walking else .065))
+            if species:
+                x,y,z=move_attachment(kind,part,x,y,z,phase,walking)
             if not part.startswith("leg"):
                 z+=.4*math.sin(phase*(2 if walking else 1))
             points.append((x,y,max(.1,z)))
@@ -128,10 +149,10 @@ def build_model(kind, sprite_dir=None):
             for color,tri in sorted(colored_faces,key=depth):
                 points=[pose[v] for v in tri]
                 screen=[(round(48+x*.95-y*.32),round(78-z+(x*.32+y*.95)*.08)) for x,y,z in points]
-                light=.82+.18*sum(q[2] for q in points)/(3*WILDLIFE["species"][kind]["height"])
+                light=.82+.18*sum(q[2] for q in points)/(3*(species or WILDLIFE["species"][kind])["height"])
                 draw.polygon(screen,fill=tuple(round(c*light) for c in palette[int(color)])+(255,))
             meta=PngImagePlugin.PngInfo();meta.add(b"grAb",struct.pack(">ii",48,78))
-            canvas.save(sprite_dir/(SPRITES[kind]+chr(65+i)+"0.png"),pnginfo=meta)
+            canvas.save(sprite_dir/((species["sprite"] if species else SPRITES[kind])+chr(65+i)+"0.png"),pnginfo=meta)
     name=kind.lower()
     binary,_,_=md3(mesh,frames,{"fur":f"models/caelum/fauna/{name}.png"})
     # The reusable exporter labels its original pilot. Name this model correctly.

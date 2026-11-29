@@ -310,5 +310,10 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
             CaelumWildlifePlacement.Install(site.args[0]);
             site.WildlifeRevision=1;
         }
+        if(site!=null && site.WildlifeRevision<2)
+        {
+            CaelumNativeWildlifePlacement.Install(site.args[0]);
+            site.WildlifeRevision=2;
+        }
     }
 }

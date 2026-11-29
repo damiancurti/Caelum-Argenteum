@@ -1,0 +1,125 @@
+Model CaelumWildManedWolf
+{
+    Path "models/caelum/fauna"
+    Model 0 "manedwolf.md3"
+    Skin 0 "manedwolf.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex AGWZ A 0 0
+    FrameIndex AGWZ B 0 1
+    FrameIndex AGWZ C 0 2
+    FrameIndex AGWZ D 0 3
+    FrameIndex AGWZ E 0 4
+    FrameIndex AGWZ F 0 5
+    FrameIndex AGWZ G 0 6
+    FrameIndex AGWZ H 0 7
+    FrameIndex AGWZ I 0 8
+    FrameIndex AGWZ J 0 9
+    FrameIndex AGWZ K 0 10
+    FrameIndex AGWZ L 0 11
+}
+
+Model CaelumWildCaiman
+{
+    Path "models/caelum/fauna"
+    Model 0 "caiman.md3"
+    Skin 0 "caiman.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex AYAC A 0 0
+    FrameIndex AYAC B 0 1
+    FrameIndex AYAC C 0 2
+    FrameIndex AYAC D 0 3
+    FrameIndex AYAC E 0 4
+    FrameIndex AYAC F 0 5
+    FrameIndex AYAC G 0 6
+    FrameIndex AYAC H 0 7
+    FrameIndex AYAC I 0 8
+    FrameIndex AYAC J 0 9
+    FrameIndex AYAC K 0 10
+    FrameIndex AYAC L 0 11
+}
+
+Model CaelumWildHornero
+{
+    Path "models/caelum/fauna"
+    Model 0 "hornero.md3"
+    Skin 0 "hornero.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex AHOR A 0 0
+    FrameIndex AHOR B 0 1
+    FrameIndex AHOR C 0 2
+    FrameIndex AHOR D 0 3
+    FrameIndex AHOR E 0 4
+    FrameIndex AHOR F 0 5
+    FrameIndex AHOR G 0 6
+    FrameIndex AHOR H 0 7
+    FrameIndex AHOR I 0 8
+    FrameIndex AHOR J 0 9
+    FrameIndex AHOR K 0 10
+    FrameIndex AHOR L 0 11
+}
+
+Model CaelumWildPuma
+{
+    Path "models/caelum/fauna"
+    Model 0 "puma.md3"
+    Skin 0 "puma.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex APUM A 0 0
+    FrameIndex APUM B 0 1
+    FrameIndex APUM C 0 2
+    FrameIndex APUM D 0 3
+    FrameIndex APUM E 0 4
+    FrameIndex APUM F 0 5
+    FrameIndex APUM G 0 6
+    FrameIndex APUM H 0 7
+    FrameIndex APUM I 0 8
+    FrameIndex APUM J 0 9
+    FrameIndex APUM K 0 10
+    FrameIndex APUM L 0 11
+}
+
+Model CaelumWildJaguar
+{
+    Path "models/caelum/fauna"
+    Model 0 "jaguar.md3"
+    Skin 0 "jaguar.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex AJAG A 0 0
+    FrameIndex AJAG B 0 1
+    FrameIndex AJAG C 0 2
+    FrameIndex AJAG D 0 3
+    FrameIndex AJAG E 0 4
+    FrameIndex AJAG F 0 5
+    FrameIndex AJAG G 0 6
+    FrameIndex AJAG H 0 7
+    FrameIndex AJAG I 0 8
+    FrameIndex AJAG J 0 9
+    FrameIndex AJAG K 0 10
+    FrameIndex AJAG L 0 11
+}
+
+Model CaelumWildCondor
+{
+    Path "models/caelum/fauna"
+    Model 0 "condor.md3"
+    Skin 0 "condor.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex ACND A 0 0
+    FrameIndex ACND B 0 1
+    FrameIndex ACND C 0 2
+    FrameIndex ACND D 0 3
+    FrameIndex ACND E 0 4
+    FrameIndex ACND F 0 5
+    FrameIndex ACND G 0 6
+    FrameIndex ACND H 0 7
+    FrameIndex ACND I 0 8
+    FrameIndex ACND J 0 9
+    FrameIndex ACND K 0 10
+    FrameIndex ACND L 0 11
+}

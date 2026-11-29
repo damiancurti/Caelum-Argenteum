@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.42** - 2026-11-29.
+Documentation version: **5.18.43** - 2026-11-29.
+
+## 5.18.43 - Six native wildlife species in regional habitats (#979)
+
+Six original native animals have rigged motion and neutral behavior. The habitat catalogue adds 68 animals across 22 sheets and preserves the previous populations. The faunarium includes all twelve review subjects.
 
 ## 5.18.42 - Named residents, prisoners and Palomo in 3D (#978)
 

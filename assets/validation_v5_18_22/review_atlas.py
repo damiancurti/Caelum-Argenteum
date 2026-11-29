@@ -32,7 +32,9 @@ def siege_setup(game, directory, total):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game",type=Path,help="Use an already packaged standalone game")
-    parser.add_argument("--sala", action="store_true", help="Open the animation hall as soon as the atlas starts.")
+    start=parser.add_mutually_exclusive_group()
+    start.add_argument("--animales",action="store_true",help="Open the complete 3D wildlife gallery on startup.")
+    start.add_argument("--sala", action="store_true", help="Open the animation hall as soon as the atlas starts.")
     args=parser.parse_args()
     if args.game:
         game=args.game.resolve(strict=True)
@@ -113,13 +115,13 @@ def main():
         print("sala reúne a los jugadores y enemigos animados en una misma habitación.")
         print("gestos abre las animaciones del personaje modular.")
         print("ojos muestra al Lobizón. Probá ojos 68 para ver las siete cabezas del Tejú Jaguá.")
-        print("animales abre la galería 3D del caballo, el toro y la fauna.")
+        print("animales abre el faunario completo. animales 7 a animales 12 llevan a las seis especies nuevas.")
         print("Los guardados de esta prueba están en",folder)
-        first_visit = args.sala
+        first_visit = "sala" if args.sala else "animales" if args.animales else ""
         while True:
-            try:key="sala" if first_visit else input("\nMapa, visita, lista, pieles, cargar o salir > ").strip().lower()
+            try:key=first_visit or input("\nMapa, visita, lista, pieles, cargar o salir > ").strip().lower()
             except (KeyboardInterrupt,EOFError):break
-            first_visit = False
+            first_visit = ""
             if key in ("salir","q"):break
             if key == "sala":
                 subprocess.run([sys.executable, "-X", "utf8", str(ROOT/"assets/validation_animation_hall/room.py"), "--game", str(game)], cwd=ROOT)
@@ -138,8 +140,11 @@ def main():
             launch_config=config
             parts=key.split()
             if parts and parts[0]=="animales":
+                if len(parts)>2 or (len(parts)==2 and (not parts[1].isdecimal() or not 0<=int(parts[1])<=12)):
+                    print("Escribí animales o animales seguido del puesto, de 1 a 12.")
+                    continue
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
-                                "--game",str(game)],cwd=ROOT)
+                                "--game",str(game),"--animal",parts[1] if len(parts)==2 else "0"],cwd=ROOT)
                 continue
             if key=="ataques":
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_enemy_attack_motion/show.py"),"--game",str(game)],cwd=ROOT)
