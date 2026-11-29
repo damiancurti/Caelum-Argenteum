@@ -1,0 +1,82 @@
+{
+  "issue": 978,
+  "release": "5.18.42",
+  "engine": "GZDoom 4.14.2 on Windows 11, Vulkan, isolated Windows desktop, -nosound",
+  "previous_game_sha256": "66bed99a0f6057c8c0fea701e4b04ba319d8e88d28747e1ae8ae48dd4c01d8eb",
+  "packaged_game_sha256": "03ba170fbcbcb91f7e70aad78a01e713d79702b200eb7cd051dae8c6c6fb954f",
+  "packaged_identity_bindings_checked": 544,
+  "native_visibility": {
+    "frames_and_role_samples": 738,
+    "ordinary_actor_samples": 360,
+    "derived_actor_samples": 320,
+    "standalone_third_person_samples": 58,
+    "sprite_fallbacks_detected": 0,
+    "most_magenta_pixels_in_candidate_subject_crop": 0,
+    "fewest_visible_subject_pixels": 140,
+    "method": "Temporarily replace the original sprite pictures with a magenta marker, calibrate each position against the previous game, and compare occupied image pixels and marker pixels on the candidate."
+  },
+  "gameplay_and_saves": {
+    "matching_native_actor_records": 1116,
+    "compared": [
+      "sprite",
+      "frame",
+      "state tics",
+      "alive/dead",
+      "target health"
+    ],
+    "previous_game_midfall_save_final_native_corpses": 9
+  },
+  "companion_equipment": {
+    "identities": 8,
+    "transitions": [
+      "identity default to dagger",
+      "dagger to empty hands",
+      "empty hands to spear"
+    ],
+    "previous_and_current_spear_saves_preserve_selected_item": true,
+    "old_save_vs_direct_spear_changed_pixels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "current_save_vs_direct_spear_changed_pixels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "portrait_sheet": "resident-views.jpg",
+  "author_visual_acceptance": "pending",
+  "animation_hall": {
+    "performers": 107,
+    "players": 14,
+    "enemy_roster": 91,
+    "rest_pilot": 1,
+    "palomo": 1,
+    "resident_shortcut": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      107
+    ],
+    "minimum_frame_changes": 55,
+    "samples_per_modular_gesture": 5,
+    "palomo_demonstrations": 14,
+    "fixture_sha256": "872950180af8d290fa38a4c606f75c2fa5a7c29fc88982e5da773638b63ba40b"
+  }
+}
