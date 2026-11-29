@@ -1,6 +1,17 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.41** - 2026-11-29.
+Documentation version: **5.18.42** - 2026-11-29.
+
+## Mansion cast and prisoners in 3D (#978)
+
+The named actors use their existing native sprite states as model keys. Their individual
+wardrobes, materials and colors follow the approved mansion and port turnarounds.
+Rulo and Santos use the bear anatomy, Caella and Leonor the goblin anatomy, Ronnie
+and Rufino the Caelith anatomy, and Argento and Leandro the human anatomy.
+Palomo has a sculpted pigeon head, inset amber eyes, beak, top hat and traveling coat.
+His six dialogue expressions have their own articulated tracks. The identity table in
+`assets/source/art/resident_models/wardrobes.json` and `generate_resident_models.py`
+reproduce the native meshes, bindings and hand-painted material palettes.
 
 ## Combined animation hall
 

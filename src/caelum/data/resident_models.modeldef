@@ -1,0 +1,1316 @@
+Model CaelumRulo
+{
+    Path "models/caelum/residents"
+    Model 0 "rulo.md3"
+    Skin 0 "rulo.png"
+    Scale 0.934664 0.934664 0.934664
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w7_1.md3"
+    Skin 1 "w7_1.png"
+    FrameIndex RUID A 0 0
+    FrameIndex RUID A 1 0
+    FrameIndex RUID B 0 1
+    FrameIndex RUID B 1 1
+    FrameIndex RURN A 0 4
+    FrameIndex RURN A 1 4
+    FrameIndex RURN B 0 5
+    FrameIndex RURN B 1 5
+    FrameIndex RURN C 0 29
+    FrameIndex RURN C 1 29
+    FrameIndex RURN D 0 30
+    FrameIndex RURN D 1 30
+    FrameIndex RULO A 0 0
+    FrameIndex RULO A 1 0
+    FrameIndex RULO C 0 9
+    FrameIndex RULO C 1 9
+    FrameIndex RULO D 0 31
+    FrameIndex RULO D 1 31
+    FrameIndex RULO E 0 10
+    FrameIndex RULO E 1 10
+    FrameIndex RULO F 0 11
+    FrameIndex RULO F 1 11
+    FrameIndex RULO G 0 12
+    FrameIndex RULO G 1 -1
+    FrameIndex RULO H 0 13
+    FrameIndex RULO H 1 -1
+    FrameIndex RULO I 0 33
+    FrameIndex RULO I 1 -1
+    FrameIndex RULO J 0 14
+    FrameIndex RULO J 1 -1
+    FrameIndex RULO K 0 34
+    FrameIndex RULO K 1 -1
+    FrameIndex RULO L 0 15
+    FrameIndex RULO L 1 -1
+    FrameIndex RSRU A 0 16
+    FrameIndex RSRU A 1 -1
+    FrameIndex RSRU B 0 17
+    FrameIndex RSRU B 1 -1
+    FrameIndex RSRU C 0 6
+    FrameIndex RSRU C 1 6
+    FrameIndex RSRU D 0 7
+    FrameIndex RSRU D 1 7
+    FrameIndex RSRU E 0 8
+    FrameIndex RSRU E 1 8
+    FrameIndex RSRU F 0 7
+    FrameIndex RSRU F 1 7
+    FrameIndex RSRU G 0 8
+    FrameIndex RSRU G 1 8
+}
+
+Model CaelumStandalonePlayer
+{
+    Path "models/caelum/residents"
+    Model 0 "rulo.md3"
+    Skin 0 "rulo.png"
+    Scale 0.934664 0.934664 0.934664
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w7_1.md3"
+    Skin 1 "w7_1.png"
+    FrameIndex RUID A 0 0
+    FrameIndex RUID A 1 0
+    FrameIndex RUID B 0 1
+    FrameIndex RUID B 1 1
+    FrameIndex RURN A 0 4
+    FrameIndex RURN A 1 4
+    FrameIndex RURN B 0 5
+    FrameIndex RURN B 1 5
+    FrameIndex RURN C 0 29
+    FrameIndex RURN C 1 29
+    FrameIndex RURN D 0 30
+    FrameIndex RURN D 1 30
+    FrameIndex RULO A 0 0
+    FrameIndex RULO A 1 0
+    FrameIndex RULO C 0 9
+    FrameIndex RULO C 1 9
+    FrameIndex RULO D 0 31
+    FrameIndex RULO D 1 31
+    FrameIndex RULO E 0 10
+    FrameIndex RULO E 1 10
+    FrameIndex RULO F 0 11
+    FrameIndex RULO F 1 11
+    FrameIndex RULO G 0 12
+    FrameIndex RULO G 1 -1
+    FrameIndex RULO H 0 13
+    FrameIndex RULO H 1 -1
+    FrameIndex RULO I 0 33
+    FrameIndex RULO I 1 -1
+    FrameIndex RULO J 0 14
+    FrameIndex RULO J 1 -1
+    FrameIndex RULO K 0 34
+    FrameIndex RULO K 1 -1
+    FrameIndex RULO L 0 15
+    FrameIndex RULO L 1 -1
+    FrameIndex RSRU A 0 16
+    FrameIndex RSRU A 1 -1
+    FrameIndex RSRU B 0 17
+    FrameIndex RSRU B 1 -1
+    FrameIndex RSRU C 0 6
+    FrameIndex RSRU C 1 6
+    FrameIndex RSRU D 0 7
+    FrameIndex RSRU D 1 7
+    FrameIndex RSRU E 0 8
+    FrameIndex RSRU E 1 8
+    FrameIndex RSRU F 0 7
+    FrameIndex RSRU F 1 7
+    FrameIndex RSRU G 0 8
+    FrameIndex RSRU G 1 8
+}
+
+Model CaelumPassiveRulo
+{
+    Path "models/caelum/residents"
+    Model 0 "rulo.md3"
+    Skin 0 "rulo.png"
+    Scale 0.934664 0.934664 0.934664
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w7_1.md3"
+    Skin 1 "w7_1.png"
+    FrameIndex RUID A 0 0
+    FrameIndex RUID A 1 0
+    FrameIndex RUID B 0 1
+    FrameIndex RUID B 1 1
+    FrameIndex RURN A 0 4
+    FrameIndex RURN A 1 4
+    FrameIndex RURN B 0 5
+    FrameIndex RURN B 1 5
+    FrameIndex RURN C 0 29
+    FrameIndex RURN C 1 29
+    FrameIndex RURN D 0 30
+    FrameIndex RURN D 1 30
+    FrameIndex RULO A 0 0
+    FrameIndex RULO A 1 0
+    FrameIndex RULO C 0 9
+    FrameIndex RULO C 1 9
+    FrameIndex RULO D 0 31
+    FrameIndex RULO D 1 31
+    FrameIndex RULO E 0 10
+    FrameIndex RULO E 1 10
+    FrameIndex RULO F 0 11
+    FrameIndex RULO F 1 11
+    FrameIndex RULO G 0 12
+    FrameIndex RULO G 1 -1
+    FrameIndex RULO H 0 13
+    FrameIndex RULO H 1 -1
+    FrameIndex RULO I 0 33
+    FrameIndex RULO I 1 -1
+    FrameIndex RULO J 0 14
+    FrameIndex RULO J 1 -1
+    FrameIndex RULO K 0 34
+    FrameIndex RULO K 1 -1
+    FrameIndex RULO L 0 15
+    FrameIndex RULO L 1 -1
+    FrameIndex RSRU A 0 16
+    FrameIndex RSRU A 1 -1
+    FrameIndex RSRU B 0 17
+    FrameIndex RSRU B 1 -1
+    FrameIndex RSRU C 0 6
+    FrameIndex RSRU C 1 6
+    FrameIndex RSRU D 0 7
+    FrameIndex RSRU D 1 7
+    FrameIndex RSRU E 0 8
+    FrameIndex RSRU E 1 8
+    FrameIndex RSRU F 0 7
+    FrameIndex RSRU F 1 7
+    FrameIndex RSRU G 0 8
+    FrameIndex RSRU G 1 8
+}
+
+Model CaelumCaella
+{
+    Path "models/caelum/residents"
+    Model 0 "caella.md3"
+    Skin 0 "caella.png"
+    Scale 0.711891 0.711891 0.711891
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w1_1.md3"
+    Skin 1 "w1_1.png"
+    FrameIndex CAID A 0 0
+    FrameIndex CAID A 1 0
+    FrameIndex CAID B 0 1
+    FrameIndex CAID B 1 1
+    FrameIndex CARN A 0 4
+    FrameIndex CARN A 1 4
+    FrameIndex CARN B 0 5
+    FrameIndex CARN B 1 5
+    FrameIndex CARN C 0 29
+    FrameIndex CARN C 1 29
+    FrameIndex CARN D 0 30
+    FrameIndex CARN D 1 30
+    FrameIndex CAEL A 0 0
+    FrameIndex CAEL A 1 0
+    FrameIndex CAEL C 0 9
+    FrameIndex CAEL C 1 9
+    FrameIndex CAEL D 0 31
+    FrameIndex CAEL D 1 31
+    FrameIndex CAEL E 0 10
+    FrameIndex CAEL E 1 10
+    FrameIndex CAEL F 0 11
+    FrameIndex CAEL F 1 11
+    FrameIndex CAEL G 0 12
+    FrameIndex CAEL G 1 -1
+    FrameIndex CAEL H 0 13
+    FrameIndex CAEL H 1 -1
+    FrameIndex CAEL I 0 33
+    FrameIndex CAEL I 1 -1
+    FrameIndex CAEL J 0 14
+    FrameIndex CAEL J 1 -1
+    FrameIndex CAEL K 0 34
+    FrameIndex CAEL K 1 -1
+    FrameIndex CAEL L 0 15
+    FrameIndex CAEL L 1 -1
+    FrameIndex RSCA A 0 16
+    FrameIndex RSCA A 1 -1
+    FrameIndex RSCA B 0 17
+    FrameIndex RSCA B 1 -1
+    FrameIndex RSCA C 0 6
+    FrameIndex RSCA C 1 6
+    FrameIndex RSCA D 0 7
+    FrameIndex RSCA D 1 7
+    FrameIndex RSCA E 0 8
+    FrameIndex RSCA E 1 8
+    FrameIndex RSCA F 0 7
+    FrameIndex RSCA F 1 7
+    FrameIndex RSCA G 0 8
+    FrameIndex RSCA G 1 8
+}
+
+Model CaelumStandalonePlayer
+{
+    Path "models/caelum/residents"
+    Model 0 "caella.md3"
+    Skin 0 "caella.png"
+    Scale 0.711891 0.711891 0.711891
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w1_1.md3"
+    Skin 1 "w1_1.png"
+    FrameIndex CAID A 0 0
+    FrameIndex CAID A 1 0
+    FrameIndex CAID B 0 1
+    FrameIndex CAID B 1 1
+    FrameIndex CARN A 0 4
+    FrameIndex CARN A 1 4
+    FrameIndex CARN B 0 5
+    FrameIndex CARN B 1 5
+    FrameIndex CARN C 0 29
+    FrameIndex CARN C 1 29
+    FrameIndex CARN D 0 30
+    FrameIndex CARN D 1 30
+    FrameIndex CAEL A 0 0
+    FrameIndex CAEL A 1 0
+    FrameIndex CAEL C 0 9
+    FrameIndex CAEL C 1 9
+    FrameIndex CAEL D 0 31
+    FrameIndex CAEL D 1 31
+    FrameIndex CAEL E 0 10
+    FrameIndex CAEL E 1 10
+    FrameIndex CAEL F 0 11
+    FrameIndex CAEL F 1 11
+    FrameIndex CAEL G 0 12
+    FrameIndex CAEL G 1 -1
+    FrameIndex CAEL H 0 13
+    FrameIndex CAEL H 1 -1
+    FrameIndex CAEL I 0 33
+    FrameIndex CAEL I 1 -1
+    FrameIndex CAEL J 0 14
+    FrameIndex CAEL J 1 -1
+    FrameIndex CAEL K 0 34
+    FrameIndex CAEL K 1 -1
+    FrameIndex CAEL L 0 15
+    FrameIndex CAEL L 1 -1
+    FrameIndex RSCA A 0 16
+    FrameIndex RSCA A 1 -1
+    FrameIndex RSCA B 0 17
+    FrameIndex RSCA B 1 -1
+    FrameIndex RSCA C 0 6
+    FrameIndex RSCA C 1 6
+    FrameIndex RSCA D 0 7
+    FrameIndex RSCA D 1 7
+    FrameIndex RSCA E 0 8
+    FrameIndex RSCA E 1 8
+    FrameIndex RSCA F 0 7
+    FrameIndex RSCA F 1 7
+    FrameIndex RSCA G 0 8
+    FrameIndex RSCA G 1 8
+}
+
+Model CaelumPassiveCaella
+{
+    Path "models/caelum/residents"
+    Model 0 "caella.md3"
+    Skin 0 "caella.png"
+    Scale 0.711891 0.711891 0.711891
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w1_1.md3"
+    Skin 1 "w1_1.png"
+    FrameIndex CAID A 0 0
+    FrameIndex CAID A 1 0
+    FrameIndex CAID B 0 1
+    FrameIndex CAID B 1 1
+    FrameIndex CARN A 0 4
+    FrameIndex CARN A 1 4
+    FrameIndex CARN B 0 5
+    FrameIndex CARN B 1 5
+    FrameIndex CARN C 0 29
+    FrameIndex CARN C 1 29
+    FrameIndex CARN D 0 30
+    FrameIndex CARN D 1 30
+    FrameIndex CAEL A 0 0
+    FrameIndex CAEL A 1 0
+    FrameIndex CAEL C 0 9
+    FrameIndex CAEL C 1 9
+    FrameIndex CAEL D 0 31
+    FrameIndex CAEL D 1 31
+    FrameIndex CAEL E 0 10
+    FrameIndex CAEL E 1 10
+    FrameIndex CAEL F 0 11
+    FrameIndex CAEL F 1 11
+    FrameIndex CAEL G 0 12
+    FrameIndex CAEL G 1 -1
+    FrameIndex CAEL H 0 13
+    FrameIndex CAEL H 1 -1
+    FrameIndex CAEL I 0 33
+    FrameIndex CAEL I 1 -1
+    FrameIndex CAEL J 0 14
+    FrameIndex CAEL J 1 -1
+    FrameIndex CAEL K 0 34
+    FrameIndex CAEL K 1 -1
+    FrameIndex CAEL L 0 15
+    FrameIndex CAEL L 1 -1
+    FrameIndex RSCA A 0 16
+    FrameIndex RSCA A 1 -1
+    FrameIndex RSCA B 0 17
+    FrameIndex RSCA B 1 -1
+    FrameIndex RSCA C 0 6
+    FrameIndex RSCA C 1 6
+    FrameIndex RSCA D 0 7
+    FrameIndex RSCA D 1 7
+    FrameIndex RSCA E 0 8
+    FrameIndex RSCA E 1 8
+    FrameIndex RSCA F 0 7
+    FrameIndex RSCA F 1 7
+    FrameIndex RSCA G 0 8
+    FrameIndex RSCA G 1 8
+}
+
+Model CaelumRonnie
+{
+    Path "models/caelum/residents"
+    Model 0 "ronnie.md3"
+    Skin 0 "ronnie.png"
+    Scale 0.872721 0.872721 0.872721
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w0_1.md3"
+    Skin 1 "w0_1.png"
+    FrameIndex ROID A 0 0
+    FrameIndex ROID A 1 0
+    FrameIndex ROID B 0 1
+    FrameIndex ROID B 1 1
+    FrameIndex RORN A 0 4
+    FrameIndex RORN A 1 4
+    FrameIndex RORN B 0 5
+    FrameIndex RORN B 1 5
+    FrameIndex RORN C 0 29
+    FrameIndex RORN C 1 29
+    FrameIndex RORN D 0 30
+    FrameIndex RORN D 1 30
+    FrameIndex RONI A 0 0
+    FrameIndex RONI A 1 0
+    FrameIndex RONI C 0 9
+    FrameIndex RONI C 1 9
+    FrameIndex RONI D 0 31
+    FrameIndex RONI D 1 31
+    FrameIndex RONI E 0 10
+    FrameIndex RONI E 1 10
+    FrameIndex RONI F 0 11
+    FrameIndex RONI F 1 11
+    FrameIndex RONI G 0 12
+    FrameIndex RONI G 1 -1
+    FrameIndex RONI H 0 13
+    FrameIndex RONI H 1 -1
+    FrameIndex RONI I 0 33
+    FrameIndex RONI I 1 -1
+    FrameIndex RONI J 0 14
+    FrameIndex RONI J 1 -1
+    FrameIndex RONI K 0 34
+    FrameIndex RONI K 1 -1
+    FrameIndex RONI L 0 15
+    FrameIndex RONI L 1 -1
+    FrameIndex RSRO A 0 16
+    FrameIndex RSRO A 1 -1
+    FrameIndex RSRO B 0 17
+    FrameIndex RSRO B 1 -1
+    FrameIndex RSRO C 0 6
+    FrameIndex RSRO C 1 6
+    FrameIndex RSRO D 0 7
+    FrameIndex RSRO D 1 7
+    FrameIndex RSRO E 0 8
+    FrameIndex RSRO E 1 8
+    FrameIndex RSRO F 0 7
+    FrameIndex RSRO F 1 7
+    FrameIndex RSRO G 0 8
+    FrameIndex RSRO G 1 8
+}
+
+Model CaelumStandalonePlayer
+{
+    Path "models/caelum/residents"
+    Model 0 "ronnie.md3"
+    Skin 0 "ronnie.png"
+    Scale 0.872721 0.872721 0.872721
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w0_1.md3"
+    Skin 1 "w0_1.png"
+    FrameIndex ROID A 0 0
+    FrameIndex ROID A 1 0
+    FrameIndex ROID B 0 1
+    FrameIndex ROID B 1 1
+    FrameIndex RORN A 0 4
+    FrameIndex RORN A 1 4
+    FrameIndex RORN B 0 5
+    FrameIndex RORN B 1 5
+    FrameIndex RORN C 0 29
+    FrameIndex RORN C 1 29
+    FrameIndex RORN D 0 30
+    FrameIndex RORN D 1 30
+    FrameIndex RONI A 0 0
+    FrameIndex RONI A 1 0
+    FrameIndex RONI C 0 9
+    FrameIndex RONI C 1 9
+    FrameIndex RONI D 0 31
+    FrameIndex RONI D 1 31
+    FrameIndex RONI E 0 10
+    FrameIndex RONI E 1 10
+    FrameIndex RONI F 0 11
+    FrameIndex RONI F 1 11
+    FrameIndex RONI G 0 12
+    FrameIndex RONI G 1 -1
+    FrameIndex RONI H 0 13
+    FrameIndex RONI H 1 -1
+    FrameIndex RONI I 0 33
+    FrameIndex RONI I 1 -1
+    FrameIndex RONI J 0 14
+    FrameIndex RONI J 1 -1
+    FrameIndex RONI K 0 34
+    FrameIndex RONI K 1 -1
+    FrameIndex RONI L 0 15
+    FrameIndex RONI L 1 -1
+    FrameIndex RSRO A 0 16
+    FrameIndex RSRO A 1 -1
+    FrameIndex RSRO B 0 17
+    FrameIndex RSRO B 1 -1
+    FrameIndex RSRO C 0 6
+    FrameIndex RSRO C 1 6
+    FrameIndex RSRO D 0 7
+    FrameIndex RSRO D 1 7
+    FrameIndex RSRO E 0 8
+    FrameIndex RSRO E 1 8
+    FrameIndex RSRO F 0 7
+    FrameIndex RSRO F 1 7
+    FrameIndex RSRO G 0 8
+    FrameIndex RSRO G 1 8
+}
+
+Model CaelumPassiveRonnie
+{
+    Path "models/caelum/residents"
+    Model 0 "ronnie.md3"
+    Skin 0 "ronnie.png"
+    Scale 0.872721 0.872721 0.872721
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w0_1.md3"
+    Skin 1 "w0_1.png"
+    FrameIndex ROID A 0 0
+    FrameIndex ROID A 1 0
+    FrameIndex ROID B 0 1
+    FrameIndex ROID B 1 1
+    FrameIndex RORN A 0 4
+    FrameIndex RORN A 1 4
+    FrameIndex RORN B 0 5
+    FrameIndex RORN B 1 5
+    FrameIndex RORN C 0 29
+    FrameIndex RORN C 1 29
+    FrameIndex RORN D 0 30
+    FrameIndex RORN D 1 30
+    FrameIndex RONI A 0 0
+    FrameIndex RONI A 1 0
+    FrameIndex RONI C 0 9
+    FrameIndex RONI C 1 9
+    FrameIndex RONI D 0 31
+    FrameIndex RONI D 1 31
+    FrameIndex RONI E 0 10
+    FrameIndex RONI E 1 10
+    FrameIndex RONI F 0 11
+    FrameIndex RONI F 1 11
+    FrameIndex RONI G 0 12
+    FrameIndex RONI G 1 -1
+    FrameIndex RONI H 0 13
+    FrameIndex RONI H 1 -1
+    FrameIndex RONI I 0 33
+    FrameIndex RONI I 1 -1
+    FrameIndex RONI J 0 14
+    FrameIndex RONI J 1 -1
+    FrameIndex RONI K 0 34
+    FrameIndex RONI K 1 -1
+    FrameIndex RONI L 0 15
+    FrameIndex RONI L 1 -1
+    FrameIndex RSRO A 0 16
+    FrameIndex RSRO A 1 -1
+    FrameIndex RSRO B 0 17
+    FrameIndex RSRO B 1 -1
+    FrameIndex RSRO C 0 6
+    FrameIndex RSRO C 1 6
+    FrameIndex RSRO D 0 7
+    FrameIndex RSRO D 1 7
+    FrameIndex RSRO E 0 8
+    FrameIndex RSRO E 1 8
+    FrameIndex RSRO F 0 7
+    FrameIndex RSRO F 1 7
+    FrameIndex RSRO G 0 8
+    FrameIndex RSRO G 1 8
+}
+
+Model CaelumScheduledWorker
+{
+    Path "models/caelum/residents"
+    Model 0 "ronnie.md3"
+    Skin 0 "ronnie.png"
+    Scale 0.872721 0.872721 0.872721
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w0_1.md3"
+    Skin 1 "w0_1.png"
+    FrameIndex ROID A 0 0
+    FrameIndex ROID A 1 0
+    FrameIndex ROID B 0 1
+    FrameIndex ROID B 1 1
+    FrameIndex RORN A 0 4
+    FrameIndex RORN A 1 4
+    FrameIndex RORN B 0 5
+    FrameIndex RORN B 1 5
+    FrameIndex RORN C 0 29
+    FrameIndex RORN C 1 29
+    FrameIndex RORN D 0 30
+    FrameIndex RORN D 1 30
+    FrameIndex RONI A 0 0
+    FrameIndex RONI A 1 0
+    FrameIndex RONI C 0 9
+    FrameIndex RONI C 1 9
+    FrameIndex RONI D 0 31
+    FrameIndex RONI D 1 31
+    FrameIndex RONI E 0 10
+    FrameIndex RONI E 1 10
+    FrameIndex RONI F 0 11
+    FrameIndex RONI F 1 11
+    FrameIndex RONI G 0 12
+    FrameIndex RONI G 1 -1
+    FrameIndex RONI H 0 13
+    FrameIndex RONI H 1 -1
+    FrameIndex RONI I 0 33
+    FrameIndex RONI I 1 -1
+    FrameIndex RONI J 0 14
+    FrameIndex RONI J 1 -1
+    FrameIndex RONI K 0 34
+    FrameIndex RONI K 1 -1
+    FrameIndex RONI L 0 15
+    FrameIndex RONI L 1 -1
+    FrameIndex RSRO A 0 16
+    FrameIndex RSRO A 1 -1
+    FrameIndex RSRO B 0 17
+    FrameIndex RSRO B 1 -1
+    FrameIndex RSRO C 0 6
+    FrameIndex RSRO C 1 6
+    FrameIndex RSRO D 0 7
+    FrameIndex RSRO D 1 7
+    FrameIndex RSRO E 0 8
+    FrameIndex RSRO E 1 8
+    FrameIndex RSRO F 0 7
+    FrameIndex RSRO F 1 7
+    FrameIndex RSRO G 0 8
+    FrameIndex RSRO G 1 8
+}
+
+Model CaelumArgento
+{
+    Path "models/caelum/residents"
+    Model 0 "argento.md3"
+    Skin 0 "argento.png"
+    Scale 0.883017 0.883017 0.883017
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex ARID A 0 0
+    FrameIndex ARID A 1 0
+    FrameIndex ARID B 0 1
+    FrameIndex ARID B 1 1
+    FrameIndex ARRN A 0 4
+    FrameIndex ARRN A 1 4
+    FrameIndex ARRN B 0 5
+    FrameIndex ARRN B 1 5
+    FrameIndex ARRN C 0 29
+    FrameIndex ARRN C 1 29
+    FrameIndex ARRN D 0 30
+    FrameIndex ARRN D 1 30
+    FrameIndex ARGO A 0 0
+    FrameIndex ARGO A 1 0
+    FrameIndex ARGO C 0 9
+    FrameIndex ARGO C 1 9
+    FrameIndex ARGO D 0 31
+    FrameIndex ARGO D 1 31
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+    FrameIndex ARGO F 0 11
+    FrameIndex ARGO F 1 11
+    FrameIndex ARGO G 0 12
+    FrameIndex ARGO G 1 -1
+    FrameIndex ARGO H 0 13
+    FrameIndex ARGO H 1 -1
+    FrameIndex ARGO I 0 33
+    FrameIndex ARGO I 1 -1
+    FrameIndex ARGO J 0 14
+    FrameIndex ARGO J 1 -1
+    FrameIndex ARGO K 0 34
+    FrameIndex ARGO K 1 -1
+    FrameIndex ARGO L 0 15
+    FrameIndex ARGO L 1 -1
+    FrameIndex RSAR A 0 16
+    FrameIndex RSAR A 1 -1
+    FrameIndex RSAR B 0 17
+    FrameIndex RSAR B 1 -1
+    FrameIndex RSAR C 0 6
+    FrameIndex RSAR C 1 6
+    FrameIndex RSAR D 0 7
+    FrameIndex RSAR D 1 7
+    FrameIndex RSAR E 0 8
+    FrameIndex RSAR E 1 8
+    FrameIndex RSAR F 0 7
+    FrameIndex RSAR F 1 7
+    FrameIndex RSAR G 0 8
+    FrameIndex RSAR G 1 8
+}
+
+Model CaelumStandalonePlayer
+{
+    Path "models/caelum/residents"
+    Model 0 "argento.md3"
+    Skin 0 "argento.png"
+    Scale 0.883017 0.883017 0.883017
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex ARID A 0 0
+    FrameIndex ARID A 1 0
+    FrameIndex ARID B 0 1
+    FrameIndex ARID B 1 1
+    FrameIndex ARRN A 0 4
+    FrameIndex ARRN A 1 4
+    FrameIndex ARRN B 0 5
+    FrameIndex ARRN B 1 5
+    FrameIndex ARRN C 0 29
+    FrameIndex ARRN C 1 29
+    FrameIndex ARRN D 0 30
+    FrameIndex ARRN D 1 30
+    FrameIndex ARGO A 0 0
+    FrameIndex ARGO A 1 0
+    FrameIndex ARGO C 0 9
+    FrameIndex ARGO C 1 9
+    FrameIndex ARGO D 0 31
+    FrameIndex ARGO D 1 31
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+    FrameIndex ARGO F 0 11
+    FrameIndex ARGO F 1 11
+    FrameIndex ARGO G 0 12
+    FrameIndex ARGO G 1 -1
+    FrameIndex ARGO H 0 13
+    FrameIndex ARGO H 1 -1
+    FrameIndex ARGO I 0 33
+    FrameIndex ARGO I 1 -1
+    FrameIndex ARGO J 0 14
+    FrameIndex ARGO J 1 -1
+    FrameIndex ARGO K 0 34
+    FrameIndex ARGO K 1 -1
+    FrameIndex ARGO L 0 15
+    FrameIndex ARGO L 1 -1
+    FrameIndex RSAR A 0 16
+    FrameIndex RSAR A 1 -1
+    FrameIndex RSAR B 0 17
+    FrameIndex RSAR B 1 -1
+    FrameIndex RSAR C 0 6
+    FrameIndex RSAR C 1 6
+    FrameIndex RSAR D 0 7
+    FrameIndex RSAR D 1 7
+    FrameIndex RSAR E 0 8
+    FrameIndex RSAR E 1 8
+    FrameIndex RSAR F 0 7
+    FrameIndex RSAR F 1 7
+    FrameIndex RSAR G 0 8
+    FrameIndex RSAR G 1 8
+}
+
+Model CaelumPassiveArgento
+{
+    Path "models/caelum/residents"
+    Model 0 "argento.md3"
+    Skin 0 "argento.png"
+    Scale 0.883017 0.883017 0.883017
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex ARID A 0 0
+    FrameIndex ARID A 1 0
+    FrameIndex ARID B 0 1
+    FrameIndex ARID B 1 1
+    FrameIndex ARRN A 0 4
+    FrameIndex ARRN A 1 4
+    FrameIndex ARRN B 0 5
+    FrameIndex ARRN B 1 5
+    FrameIndex ARRN C 0 29
+    FrameIndex ARRN C 1 29
+    FrameIndex ARRN D 0 30
+    FrameIndex ARRN D 1 30
+    FrameIndex ARGO A 0 0
+    FrameIndex ARGO A 1 0
+    FrameIndex ARGO C 0 9
+    FrameIndex ARGO C 1 9
+    FrameIndex ARGO D 0 31
+    FrameIndex ARGO D 1 31
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+    FrameIndex ARGO F 0 11
+    FrameIndex ARGO F 1 11
+    FrameIndex ARGO G 0 12
+    FrameIndex ARGO G 1 -1
+    FrameIndex ARGO H 0 13
+    FrameIndex ARGO H 1 -1
+    FrameIndex ARGO I 0 33
+    FrameIndex ARGO I 1 -1
+    FrameIndex ARGO J 0 14
+    FrameIndex ARGO J 1 -1
+    FrameIndex ARGO K 0 34
+    FrameIndex ARGO K 1 -1
+    FrameIndex ARGO L 0 15
+    FrameIndex ARGO L 1 -1
+    FrameIndex RSAR A 0 16
+    FrameIndex RSAR A 1 -1
+    FrameIndex RSAR B 0 17
+    FrameIndex RSAR B 1 -1
+    FrameIndex RSAR C 0 6
+    FrameIndex RSAR C 1 6
+    FrameIndex RSAR D 0 7
+    FrameIndex RSAR D 1 7
+    FrameIndex RSAR E 0 8
+    FrameIndex RSAR E 1 8
+    FrameIndex RSAR F 0 7
+    FrameIndex RSAR F 1 7
+    FrameIndex RSAR G 0 8
+    FrameIndex RSAR G 1 8
+}
+
+Model CaelumDiagnosticNonExplosiveShooter
+{
+    Path "models/caelum/residents"
+    Model 0 "argento.md3"
+    Skin 0 "argento.png"
+    Scale 0.883017 0.883017 0.883017
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex ARID A 0 0
+    FrameIndex ARID A 1 0
+    FrameIndex ARID B 0 1
+    FrameIndex ARID B 1 1
+    FrameIndex ARRN A 0 4
+    FrameIndex ARRN A 1 4
+    FrameIndex ARRN B 0 5
+    FrameIndex ARRN B 1 5
+    FrameIndex ARRN C 0 29
+    FrameIndex ARRN C 1 29
+    FrameIndex ARRN D 0 30
+    FrameIndex ARRN D 1 30
+    FrameIndex ARGO A 0 0
+    FrameIndex ARGO A 1 0
+    FrameIndex ARGO C 0 9
+    FrameIndex ARGO C 1 9
+    FrameIndex ARGO D 0 31
+    FrameIndex ARGO D 1 31
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+    FrameIndex ARGO F 0 11
+    FrameIndex ARGO F 1 11
+    FrameIndex ARGO G 0 12
+    FrameIndex ARGO G 1 -1
+    FrameIndex ARGO H 0 13
+    FrameIndex ARGO H 1 -1
+    FrameIndex ARGO I 0 33
+    FrameIndex ARGO I 1 -1
+    FrameIndex ARGO J 0 14
+    FrameIndex ARGO J 1 -1
+    FrameIndex ARGO K 0 34
+    FrameIndex ARGO K 1 -1
+    FrameIndex ARGO L 0 15
+    FrameIndex ARGO L 1 -1
+    FrameIndex RSAR A 0 16
+    FrameIndex RSAR A 1 -1
+    FrameIndex RSAR B 0 17
+    FrameIndex RSAR B 1 -1
+    FrameIndex RSAR C 0 6
+    FrameIndex RSAR C 1 6
+    FrameIndex RSAR D 0 7
+    FrameIndex RSAR D 1 7
+    FrameIndex RSAR E 0 8
+    FrameIndex RSAR E 1 8
+    FrameIndex RSAR F 0 7
+    FrameIndex RSAR F 1 7
+    FrameIndex RSAR G 0 8
+    FrameIndex RSAR G 1 8
+}
+
+Model CaelumDiagnosticExplosiveShooter
+{
+    Path "models/caelum/residents"
+    Model 0 "argento.md3"
+    Skin 0 "argento.png"
+    Scale 0.883017 0.883017 0.883017
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex ARID A 0 0
+    FrameIndex ARID A 1 0
+    FrameIndex ARID B 0 1
+    FrameIndex ARID B 1 1
+    FrameIndex ARRN A 0 4
+    FrameIndex ARRN A 1 4
+    FrameIndex ARRN B 0 5
+    FrameIndex ARRN B 1 5
+    FrameIndex ARRN C 0 29
+    FrameIndex ARRN C 1 29
+    FrameIndex ARRN D 0 30
+    FrameIndex ARRN D 1 30
+    FrameIndex ARGO A 0 0
+    FrameIndex ARGO A 1 0
+    FrameIndex ARGO C 0 9
+    FrameIndex ARGO C 1 9
+    FrameIndex ARGO D 0 31
+    FrameIndex ARGO D 1 31
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+    FrameIndex ARGO F 0 11
+    FrameIndex ARGO F 1 11
+    FrameIndex ARGO G 0 12
+    FrameIndex ARGO G 1 -1
+    FrameIndex ARGO H 0 13
+    FrameIndex ARGO H 1 -1
+    FrameIndex ARGO I 0 33
+    FrameIndex ARGO I 1 -1
+    FrameIndex ARGO J 0 14
+    FrameIndex ARGO J 1 -1
+    FrameIndex ARGO K 0 34
+    FrameIndex ARGO K 1 -1
+    FrameIndex ARGO L 0 15
+    FrameIndex ARGO L 1 -1
+    FrameIndex RSAR A 0 16
+    FrameIndex RSAR A 1 -1
+    FrameIndex RSAR B 0 17
+    FrameIndex RSAR B 1 -1
+    FrameIndex RSAR C 0 6
+    FrameIndex RSAR C 1 6
+    FrameIndex RSAR D 0 7
+    FrameIndex RSAR D 1 7
+    FrameIndex RSAR E 0 8
+    FrameIndex RSAR E 1 8
+    FrameIndex RSAR F 0 7
+    FrameIndex RSAR F 1 7
+    FrameIndex RSAR G 0 8
+    FrameIndex RSAR G 1 8
+}
+
+Model CaelumPrisonerUnitario
+{
+    Path "models/caelum/residents"
+    Model 0 "prisonerunitario.md3"
+    Skin 0 "prisonerunitario.png"
+    Scale 0.711891 0.711891 0.711891
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w1_1.md3"
+    Skin 1 "w1_1.png"
+    FrameIndex PUNI A 0 0
+    FrameIndex PUNI A 1 0
+    FrameIndex PUNI B 0 1
+    FrameIndex PUNI B 1 1
+    FrameIndex PUNC A 0 4
+    FrameIndex PUNC A 1 4
+    FrameIndex PUNC B 0 5
+    FrameIndex PUNC B 1 5
+    FrameIndex PUNC C 0 29
+    FrameIndex PUNC C 1 29
+    FrameIndex PUNC D 0 30
+    FrameIndex PUNC D 1 30
+    FrameIndex PUNL A 0 0
+    FrameIndex PUNL A 1 0
+    FrameIndex PUNL C 0 9
+    FrameIndex PUNL C 1 9
+    FrameIndex PUNL D 0 31
+    FrameIndex PUNL D 1 31
+    FrameIndex PUNL E 0 10
+    FrameIndex PUNL E 1 10
+    FrameIndex PUNL F 0 11
+    FrameIndex PUNL F 1 11
+    FrameIndex PUNL G 0 12
+    FrameIndex PUNL G 1 -1
+    FrameIndex PUNL H 0 13
+    FrameIndex PUNL H 1 -1
+    FrameIndex PUNL I 0 33
+    FrameIndex PUNL I 1 -1
+    FrameIndex PUNL J 0 14
+    FrameIndex PUNL J 1 -1
+    FrameIndex PUNL K 0 34
+    FrameIndex PUNL K 1 -1
+    FrameIndex PUNL L 0 15
+    FrameIndex PUNL L 1 -1
+    FrameIndex PUNR A 0 16
+    FrameIndex PUNR A 1 -1
+    FrameIndex PUNR B 0 17
+    FrameIndex PUNR B 1 -1
+    FrameIndex PUNR C 0 6
+    FrameIndex PUNR C 1 6
+    FrameIndex PUNR D 0 7
+    FrameIndex PUNR D 1 7
+    FrameIndex PUNR E 0 8
+    FrameIndex PUNR E 1 8
+    FrameIndex PUNR F 0 7
+    FrameIndex PUNR F 1 7
+    FrameIndex PUNR G 0 8
+    FrameIndex PUNR G 1 8
+    FrameIndex CAEL E 0 10
+    FrameIndex CAEL E 1 10
+}
+
+Model CaelumPrisonerFederal
+{
+    Path "models/caelum/residents"
+    Model 0 "prisonerfederal.md3"
+    Skin 0 "prisonerfederal.png"
+    Scale 0.872721 0.872721 0.872721
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w0_1.md3"
+    Skin 1 "w0_1.png"
+    FrameIndex PFED A 0 0
+    FrameIndex PFED A 1 0
+    FrameIndex PFED B 0 1
+    FrameIndex PFED B 1 1
+    FrameIndex PFEC A 0 4
+    FrameIndex PFEC A 1 4
+    FrameIndex PFEC B 0 5
+    FrameIndex PFEC B 1 5
+    FrameIndex PFEC C 0 29
+    FrameIndex PFEC C 1 29
+    FrameIndex PFEC D 0 30
+    FrameIndex PFEC D 1 30
+    FrameIndex PFEL A 0 0
+    FrameIndex PFEL A 1 0
+    FrameIndex PFEL C 0 9
+    FrameIndex PFEL C 1 9
+    FrameIndex PFEL D 0 31
+    FrameIndex PFEL D 1 31
+    FrameIndex PFEL E 0 10
+    FrameIndex PFEL E 1 10
+    FrameIndex PFEL F 0 11
+    FrameIndex PFEL F 1 11
+    FrameIndex PFEL G 0 12
+    FrameIndex PFEL G 1 -1
+    FrameIndex PFEL H 0 13
+    FrameIndex PFEL H 1 -1
+    FrameIndex PFEL I 0 33
+    FrameIndex PFEL I 1 -1
+    FrameIndex PFEL J 0 14
+    FrameIndex PFEL J 1 -1
+    FrameIndex PFEL K 0 34
+    FrameIndex PFEL K 1 -1
+    FrameIndex PFEL L 0 15
+    FrameIndex PFEL L 1 -1
+    FrameIndex PFER A 0 16
+    FrameIndex PFER A 1 -1
+    FrameIndex PFER B 0 17
+    FrameIndex PFER B 1 -1
+    FrameIndex PFER C 0 6
+    FrameIndex PFER C 1 6
+    FrameIndex PFER D 0 7
+    FrameIndex PFER D 1 7
+    FrameIndex PFER E 0 8
+    FrameIndex PFER E 1 8
+    FrameIndex PFER F 0 7
+    FrameIndex PFER F 1 7
+    FrameIndex PFER G 0 8
+    FrameIndex PFER G 1 8
+    FrameIndex RONI E 0 10
+    FrameIndex RONI E 1 10
+}
+
+Model CaelumPrisonerBestia
+{
+    Path "models/caelum/residents"
+    Model 0 "prisonerbestia.md3"
+    Skin 0 "prisonerbestia.png"
+    Scale 0.934664 0.934664 0.934664
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w7_1.md3"
+    Skin 1 "w7_1.png"
+    FrameIndex PBES A 0 0
+    FrameIndex PBES A 1 0
+    FrameIndex PBES B 0 1
+    FrameIndex PBES B 1 1
+    FrameIndex PBRN A 0 4
+    FrameIndex PBRN A 1 4
+    FrameIndex PBRN B 0 5
+    FrameIndex PBRN B 1 5
+    FrameIndex PBRN C 0 29
+    FrameIndex PBRN C 1 29
+    FrameIndex PBRN D 0 30
+    FrameIndex PBRN D 1 30
+    FrameIndex PBEL A 0 0
+    FrameIndex PBEL A 1 0
+    FrameIndex PBEL C 0 9
+    FrameIndex PBEL C 1 9
+    FrameIndex PBEL D 0 31
+    FrameIndex PBEL D 1 31
+    FrameIndex PBEL E 0 10
+    FrameIndex PBEL E 1 10
+    FrameIndex PBEL F 0 11
+    FrameIndex PBEL F 1 11
+    FrameIndex PBEL G 0 12
+    FrameIndex PBEL G 1 -1
+    FrameIndex PBEL H 0 13
+    FrameIndex PBEL H 1 -1
+    FrameIndex PBEL I 0 33
+    FrameIndex PBEL I 1 -1
+    FrameIndex PBEL J 0 14
+    FrameIndex PBEL J 1 -1
+    FrameIndex PBEL K 0 34
+    FrameIndex PBEL K 1 -1
+    FrameIndex PBEL L 0 15
+    FrameIndex PBEL L 1 -1
+    FrameIndex PBER A 0 16
+    FrameIndex PBER A 1 -1
+    FrameIndex PBER B 0 17
+    FrameIndex PBER B 1 -1
+    FrameIndex PBER C 0 6
+    FrameIndex PBER C 1 6
+    FrameIndex PBER D 0 7
+    FrameIndex PBER D 1 7
+    FrameIndex PBER E 0 8
+    FrameIndex PBER E 1 8
+    FrameIndex PBER F 0 7
+    FrameIndex PBER F 1 7
+    FrameIndex PBER G 0 8
+    FrameIndex PBER G 1 8
+    FrameIndex RULO E 0 10
+    FrameIndex RULO E 1 10
+}
+
+Model CaelumPrisonerTarot
+{
+    Path "models/caelum/residents"
+    Model 0 "prisonertarot.md3"
+    Skin 0 "prisonertarot.png"
+    Scale 0.880460 0.880460 0.880460
+    CorrectPixelStretch
+    DontCullBackFaces
+    Path "models/caelum/players/gear"
+    Model 1 "w8_1.md3"
+    Skin 1 "w8_1.png"
+    FrameIndex PTAR A 0 0
+    FrameIndex PTAR A 1 0
+    FrameIndex PTAR B 0 1
+    FrameIndex PTAR B 1 1
+    FrameIndex PTRN A 0 4
+    FrameIndex PTRN A 1 4
+    FrameIndex PTRN B 0 5
+    FrameIndex PTRN B 1 5
+    FrameIndex PTRN C 0 29
+    FrameIndex PTRN C 1 29
+    FrameIndex PTRN D 0 30
+    FrameIndex PTRN D 1 30
+    FrameIndex PTEL A 0 0
+    FrameIndex PTEL A 1 0
+    FrameIndex PTEL C 0 9
+    FrameIndex PTEL C 1 9
+    FrameIndex PTEL D 0 31
+    FrameIndex PTEL D 1 31
+    FrameIndex PTEL E 0 10
+    FrameIndex PTEL E 1 10
+    FrameIndex PTEL F 0 11
+    FrameIndex PTEL F 1 11
+    FrameIndex PTEL G 0 12
+    FrameIndex PTEL G 1 -1
+    FrameIndex PTEL H 0 13
+    FrameIndex PTEL H 1 -1
+    FrameIndex PTEL I 0 33
+    FrameIndex PTEL I 1 -1
+    FrameIndex PTEL J 0 14
+    FrameIndex PTEL J 1 -1
+    FrameIndex PTEL K 0 34
+    FrameIndex PTEL K 1 -1
+    FrameIndex PTEL L 0 15
+    FrameIndex PTEL L 1 -1
+    FrameIndex PTER A 0 16
+    FrameIndex PTER A 1 -1
+    FrameIndex PTER B 0 17
+    FrameIndex PTER B 1 -1
+    FrameIndex PTER C 0 6
+    FrameIndex PTER C 1 6
+    FrameIndex PTER D 0 7
+    FrameIndex PTER D 1 7
+    FrameIndex PTER E 0 8
+    FrameIndex PTER E 1 8
+    FrameIndex PTER F 0 7
+    FrameIndex PTER F 1 7
+    FrameIndex PTER G 0 8
+    FrameIndex PTER G 1 8
+    FrameIndex ARGO E 0 10
+    FrameIndex ARGO E 1 10
+}
+
+Model CaelumPalomo
+{
+    Path "models/caelum/residents"
+    Model 0 "palomo.md3"
+    Skin 0 "palomo.png"
+    Scale 0.979235 0.979235 0.979235
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex PAID A 0 0
+    FrameIndex PAID B 0 1
+    FrameIndex PAWK A 0 2
+    FrameIndex PAWK B 0 3
+    FrameIndex PARN A 0 4
+    FrameIndex PARN B 0 5
+    FrameIndex PARN C 0 29
+    FrameIndex PARN D 0 30
+    FrameIndex RSPA A 0 16
+    FrameIndex RSPA B 0 17
+    FrameIndex PALM A 0 11
+    FrameIndex PALM D 0 1
+    FrameIndex PLDF A 0 12
+    FrameIndex PLDF B 0 13
+    FrameIndex PLDF C 0 33
+    FrameIndex PLDF D 0 14
+    FrameIndex PLLF A 0 35
+    FrameIndex PLLF B 0 36
+    FrameIndex PLLF C 0 37
+    FrameIndex PLLF D 0 38
+    FrameIndex PLAG A 0 39
+    FrameIndex PLAG B 0 40
+    FrameIndex PLAG C 0 41
+    FrameIndex PLAG D 0 42
+    FrameIndex PLJY A 0 43
+    FrameIndex PLJY B 0 44
+    FrameIndex PLJY C 0 45
+    FrameIndex PLJY D 0 46
+    FrameIndex PLSP A 0 47
+    FrameIndex PLSP B 0 48
+    FrameIndex PLSP C 0 49
+    FrameIndex PLSP D 0 50
+    FrameIndex PLSD A 0 51
+    FrameIndex PLSD B 0 52
+    FrameIndex PLSD C 0 53
+    FrameIndex PLSD D 0 54
+    FrameIndex PLTH A 0 55
+    FrameIndex PLTH B 0 56
+    FrameIndex PLTH C 0 57
+    FrameIndex PLTH D 0 58
+}
+
+Model CaelumStandalonePlayer
+{
+    Path "models/caelum/residents"
+    Model 0 "palomo.md3"
+    Skin 0 "palomo.png"
+    Scale 0.979235 0.979235 0.979235
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex PAID A 0 0
+    FrameIndex PAID B 0 1
+    FrameIndex PAWK A 0 2
+    FrameIndex PAWK B 0 3
+    FrameIndex PARN A 0 4
+    FrameIndex PARN B 0 5
+    FrameIndex PARN C 0 29
+    FrameIndex PARN D 0 30
+    FrameIndex RSPA A 0 16
+    FrameIndex RSPA B 0 17
+    FrameIndex PALM A 0 11
+    FrameIndex PALM D 0 1
+    FrameIndex PLDF A 0 12
+    FrameIndex PLDF B 0 13
+    FrameIndex PLDF C 0 33
+    FrameIndex PLDF D 0 14
+    FrameIndex PLLF A 0 35
+    FrameIndex PLLF B 0 36
+    FrameIndex PLLF C 0 37
+    FrameIndex PLLF D 0 38
+    FrameIndex PLAG A 0 39
+    FrameIndex PLAG B 0 40
+    FrameIndex PLAG C 0 41
+    FrameIndex PLAG D 0 42
+    FrameIndex PLJY A 0 43
+    FrameIndex PLJY B 0 44
+    FrameIndex PLJY C 0 45
+    FrameIndex PLJY D 0 46
+    FrameIndex PLSP A 0 47
+    FrameIndex PLSP B 0 48
+    FrameIndex PLSP C 0 49
+    FrameIndex PLSP D 0 50
+    FrameIndex PLSD A 0 51
+    FrameIndex PLSD B 0 52
+    FrameIndex PLSD C 0 53
+    FrameIndex PLSD D 0 54
+    FrameIndex PLTH A 0 55
+    FrameIndex PLTH B 0 56
+    FrameIndex PLTH C 0 57
+    FrameIndex PLTH D 0 58
+}
+
+Model CaelumHuntPalomo
+{
+    Path "models/caelum/residents"
+    Model 0 "palomo.md3"
+    Skin 0 "palomo.png"
+    Scale 0.979235 0.979235 0.979235
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex PAID A 0 0
+    FrameIndex PAID B 0 1
+    FrameIndex PAWK A 0 2
+    FrameIndex PAWK B 0 3
+    FrameIndex PARN A 0 4
+    FrameIndex PARN B 0 5
+    FrameIndex PARN C 0 29
+    FrameIndex PARN D 0 30
+    FrameIndex RSPA A 0 16
+    FrameIndex RSPA B 0 17
+    FrameIndex PALM A 0 11
+    FrameIndex PALM D 0 1
+    FrameIndex PLDF A 0 12
+    FrameIndex PLDF B 0 13
+    FrameIndex PLDF C 0 33
+    FrameIndex PLDF D 0 14
+    FrameIndex PLLF A 0 35
+    FrameIndex PLLF B 0 36
+    FrameIndex PLLF C 0 37
+    FrameIndex PLLF D 0 38
+    FrameIndex PLAG A 0 39
+    FrameIndex PLAG B 0 40
+    FrameIndex PLAG C 0 41
+    FrameIndex PLAG D 0 42
+    FrameIndex PLJY A 0 43
+    FrameIndex PLJY B 0 44
+    FrameIndex PLJY C 0 45
+    FrameIndex PLJY D 0 46
+    FrameIndex PLSP A 0 47
+    FrameIndex PLSP B 0 48
+    FrameIndex PLSP C 0 49
+    FrameIndex PLSP D 0 50
+    FrameIndex PLSD A 0 51
+    FrameIndex PLSD B 0 52
+    FrameIndex PLSD C 0 53
+    FrameIndex PLSD D 0 54
+    FrameIndex PLTH A 0 55
+    FrameIndex PLTH B 0 56
+    FrameIndex PLTH C 0 57
+    FrameIndex PLTH D 0 58
+}

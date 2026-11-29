@@ -97,3 +97,8 @@ CA976-REVIEW | Origin: 5.18.41 / #976
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open sala, walk between the rows, inspect each family and jump to Mandinga, Zupay and the giant rat. Use the left and right arrows to repeat a gesture and Space to hold it. Press 7 to watch Domingo sit, eat and drink.
 Expected: All forms and creatures remain present and visibly animate on their marks. Close the game to return to the atlas.
+
+CA978-REVIEW | Origin: 5.18.42 / #978
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Inspect the four mansion residents, the four prisoners and Palomo in the animation hall. Cycle their actions and check their silhouettes from the side.
+Expected: Every named figure has a distinct three-dimensional appearance during movement, gesture and rest.
