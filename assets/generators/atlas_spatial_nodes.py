@@ -81,7 +81,7 @@ def reachable_origin(node, region):
     return tuple(node[i] + step * (node[i+2] // steps) for i in (0, 1))
 
 
-def restore_scale(raw, bounds):
+def restore_scale(raw, bounds, refine_short):
     if raw[:4] != b"XGL3":
         raise ValueError("Expected uncompressed GL nodes with fixed-point partition coordinates")
     buf = bytearray(raw)
@@ -111,6 +111,13 @@ def restore_scale(raw, bounds):
         direction = (node[2] / FIXED, node[3] / FIXED)
         if region:
             node[0], node[1] = reachable_origin(node, region)
+        if refine_short:
+            # DMulScale discards the low 32 product bits. Increase small
+            # directions exactly along their plane to retain sub-unit edges.
+            magnitude = max(abs(node[2]), abs(node[3]))
+            shift = max(0, ((8192 * FIXED) // magnitude).bit_length() - 1)
+            node[2] <<= shift
+            node[3] <<= shift
         # An outward-rounded box in reduced units also encloses the original segs.
         node[4:12] = [max(-32768, min(32767, value * SCALE)) for value in node[4:12]]
         NODE.pack_into(buf, offset, *node)
@@ -143,6 +150,8 @@ def bake(path, compiler):
     scaled = re.sub(rb"(\b[xy]=)(-?\d+);",
                     lambda m: m[1] + str(int(m[2])/SCALE).encode() + b";", source)
     name = path.stem.upper()
+    entry = INDEX_DATA["maps"].setdefault(name, {})
+    refine_short = entry.get("refine_short_dividers", False)
     with tempfile.TemporaryDirectory() as tmp:
         work, output = Path(tmp) / "input.wad", Path(tmp) / "output.wad"
         end = len(scaled) + 12
@@ -158,15 +167,15 @@ def bake(path, compiler):
             subprocess.run([compiler, "-q", "-X", "-g", f"-p{candidates}", f"-d{diagonal}", f"-s{cost}", "-o", output, work],
                            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
-                nodes = restore_scale(lumps(output.read_bytes())["ZNODES"], bounds)
+                nodes = restore_scale(lumps(output.read_bytes())["ZNODES"], bounds, refine_short)
                 break
             except UnsafePartition:
                 continue
         else:
             raise UnsafePartition(f"{name}: no range-safe partition was found")
     (DIRECTORY / (name + ".znodes")).write_bytes(nodes)
-    INDEX_DATA["maps"][name] = dict(textmap_sha256=hashlib.sha256(source).hexdigest(),
-                                   nodes_sha256=hashlib.sha256(nodes).hexdigest())
+    entry.update(textmap_sha256=hashlib.sha256(source).hexdigest(),
+                 nodes_sha256=hashlib.sha256(nodes).hexdigest())
     INDEX.write_text(json.dumps(INDEX_DATA, indent=2) + "\n", encoding="utf8", newline="\n")
 
 

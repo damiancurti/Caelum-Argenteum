@@ -19,11 +19,13 @@
     },
     "CAAT12": {
       "textmap_sha256": "17cbc7a292798f0b1344e8dbe086c460f8b220bf5351feb9ba1d391fb163e4f2",
-      "nodes_sha256": "330e00acfa5f2f5fd83030d5ed8a86bb8abcba924ac96965d3ed9fb24d78c507"
+      "nodes_sha256": "a4810af765b07e96339397503f033562df9bea35f41f90c5ace3451347cb7d8a",
+      "refine_short_dividers": true
     },
     "CAAT20": {
       "textmap_sha256": "7098bd95d2e0a7a135d12fdbe420bb24d922553ecfa1c8f48e1e1d47d0bb5352",
-      "nodes_sha256": "fa9c4cbd9fd595293afd74b96a0e0aa6d8fbd31d6bf25fe56ca72863e139ab23"
+      "nodes_sha256": "737ba826d36150a54393ae629cd044bd7537e3bf5c40077a9b67fe3a55c13899",
+      "refine_short_dividers": true
     },
     "CAAT24": {
       "textmap_sha256": "50ccae28a4c1955c96bf6c64862d48a87ccc73ef9bc340f73728cdbf542dd0ac",
@@ -35,7 +37,8 @@
     },
     "CAAT30": {
       "textmap_sha256": "f689d426abfe48655d9bca6ff125bb8444437ebfe4cd3600d5ceb5f1bf902b32",
-      "nodes_sha256": "4128293226dba4e61c8d58568c0aebb0d552a88baba66ae1745df6925b46f1ec"
+      "nodes_sha256": "70ff768d119320ca85d6f4796e81c123500508b3ebb5cb7cffd81dfb4d27217f",
+      "refine_short_dividers": true
     },
     "CAAT44": {
       "textmap_sha256": "66f177e1c107d08b51facb3408d48a401aaa76f434da7e125959844bef9252a7",
@@ -63,15 +66,18 @@
     },
     "CAAT63": {
       "textmap_sha256": "da757b34cb2d6df0ef1c27f6a0fe43c57ce824041a057956ed2f2eef968ac9ac",
-      "nodes_sha256": "fcf08abcb69d17b8461a02fea0148eeedb3b832ceaebbae2d4a3a4b7cbe3cfa0"
+      "nodes_sha256": "217a605ab5779653667ad696eb361f43e0d4373b775de15f49e79ab1a06e118d",
+      "refine_short_dividers": true
     },
     "CAAT25": {
       "textmap_sha256": "c015bc97dceb71ff37d06eb39b355d76977964c5d06f0b41a4f01c85d99f69e1",
-      "nodes_sha256": "0ac07f4fa9d2adfee0197ec0bf78c3c796f49f9e08454109cbc4d915e8bef9c4"
+      "nodes_sha256": "a9a638a0810ba5a33c96c359b5103fdbc5fd2698a62526cde196db4fbe08f9df",
+      "refine_short_dividers": true
     },
     "CAAT62": {
       "textmap_sha256": "b240c6d9d7ab8c1f50a8b49d6a78570fbb274eddac7e54c828571046eab5fbc1",
-      "nodes_sha256": "8eafa6bff8c70870a6161f02ca6ee69f0fe0fea032add246c5abddc8c07fbd3e"
+      "nodes_sha256": "41bbf6d5a556c390fb96618979acfe9c5110cbdc9934731310a9706cb9d14054",
+      "refine_short_dividers": true
     }
   }
 }
