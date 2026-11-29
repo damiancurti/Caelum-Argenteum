@@ -19,6 +19,10 @@ NODE = struct.Struct("<4i8hII")
 INDEX_DATA = json.loads(INDEX.read_bytes())
 
 
+class UnsafePartition(ValueError):
+    """A divider cannot serve every point that can reach it with signed 16.16 arithmetic."""
+
+
 def shipped_nodes(name, textmap):
     entry = INDEX_DATA["maps"].get(name)
     if entry is None:
@@ -29,6 +33,12 @@ def shipped_nodes(name, textmap):
     if hashlib.sha256(nodes).hexdigest() != entry["nodes_sha256"]:
         raise ValueError(f"{name}: spatial nodes differ from their recorded digest")
     return nodes
+
+
+def restore_selector():
+    names = sorted(INDEX_DATA["maps"])
+    return (' static clearscope bool HasSpatialNodes(String mapName) { return '
+            + ' || '.join(f'mapName=="{name}"' for name in names) + '; }\n')
 
 
 def clip(polygon, origin, direction, side):
@@ -61,12 +71,12 @@ def reachable_origin(node, region):
             a, b = sorted(((lo - origin) / delta, (hi - origin) / delta))
             low, high = max(low, a), min(high, b)
         elif not lo <= origin <= hi:
-            raise ValueError("This divider needs another ZDBSP partition setting")
+            raise UnsafePartition("This divider needs another ZDBSP partition setting")
     # Only move by an exact lattice step along the same plane.
     steps = math.gcd(abs(node[2]), abs(node[3]))
     first, last = math.ceil(low * steps), math.floor(high * steps)
     if first > last:
-        raise ValueError("No reachable fixed-point origin on this divider")
+        raise UnsafePartition("No reachable fixed-point origin on this divider")
     step = max(first, min(last, 0))
     return tuple(node[i] + step * (node[i+2] // steps) for i in (0, 1))
 
@@ -139,9 +149,21 @@ def bake(path, compiler):
         directory = b"".join(struct.pack("<II8s", pos, size, label) for pos,size,label in
                              ((12,0,name.encode()), (12,len(scaled),b"TEXTMAP"), (end,0,b"ENDMAP")))
         work.write_bytes(struct.pack("<4sII", b"PWAD", 3, end) + scaled + directory)
-        subprocess.run([compiler, "-q", "-X", "-g", "-p32", "-o", output, work],
-                       check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        nodes = restore_scale(lumps(output.read_bytes())["ZNODES"], bounds)
+        # Different splitters can yield the same geometry. Accept the first
+        # complete tree whose dividers pass the signed-range proof.
+        partitions = (32, 16, 64, 96, 128, 24, 48, 8, 256)
+        settings = ((p,d,s) for d,s in ((16,8),(0,8),(64,8),(4,2),(32,32),(128,2),(2,32))
+                    for p in partitions)
+        for candidates,diagonal,cost in settings:
+            subprocess.run([compiler, "-q", "-X", "-g", f"-p{candidates}", f"-d{diagonal}", f"-s{cost}", "-o", output, work],
+                           check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                nodes = restore_scale(lumps(output.read_bytes())["ZNODES"], bounds)
+                break
+            except UnsafePartition:
+                continue
+        else:
+            raise UnsafePartition(f"{name}: no range-safe partition was found")
     (DIRECTORY / (name + ".znodes")).write_bytes(nodes)
     INDEX_DATA["maps"][name] = dict(textmap_sha256=hashlib.sha256(source).hexdigest(),
                                    nodes_sha256=hashlib.sha256(nodes).hexdigest())

@@ -405,7 +405,7 @@ class HallGuide : EventHandler
         int stage=(clockTics/BEATS)%StepCount(viewed);
         String title=overview?"Sala de animaciones":TitleOf(viewed);
         if(viewed==GUARD && !overview)title=String.Format("%s · Rostro %d/%d (F)",title,guardFace+1,CaelumPortWardrobeData.FACE_COUNT);
-        static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Re?r","Enojo","Alegr?a","Sorpresa","Tristeza","Reflexi?n","Dolor","Ca?da","Sentado","Acostado"};
+        static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Reír","Enojo","Alegría","Sorpresa","Tristeza","Reflexión","Dolor","Caída","Sentado","Acostado"};
         String motion=viewed==PALOMO?palomoMoves[stage]:viewed<FORMS?playerNames[stage]:enemyNames[stage];
         if(viewed<FORMS && stage==0 && !overview)
         {
