@@ -57,7 +57,7 @@ Model CaelumPortDefender
     FrameIndex CAGC A 0 26
     FrameIndex CAGC B 0 27
     FrameIndex CAGC C 0 28
-    FrameIndex CAGC D 0 26
+    FrameIndex CAGC D 0 28
     FrameIndex CAGC E 0 26
 }
 
@@ -280,7 +280,7 @@ Model CaelumTravelBandit
     FrameIndex CAGC A 0 26
     FrameIndex CAGC B 0 27
     FrameIndex CAGC C 0 28
-    FrameIndex CAGC D 0 26
+    FrameIndex CAGC D 0 28
     FrameIndex CAGC E 0 26
 }
 
@@ -307,7 +307,7 @@ Model CaelumTravelCarbineBandit
     FrameIndex CAGC A 0 26
     FrameIndex CAGC B 0 27
     FrameIndex CAGC C 0 28
-    FrameIndex CAGC D 0 26
+    FrameIndex CAGC D 0 28
     FrameIndex CAGC E 0 26
     FrameIndex DOMI A 0 11
     FrameIndex DOMI B 0 1
@@ -396,6 +396,6 @@ Model CaelumCompanionSubcaptain
     FrameIndex CAGC A 0 26
     FrameIndex CAGC B 0 27
     FrameIndex CAGC C 0 28
-    FrameIndex CAGC D 0 26
+    FrameIndex CAGC D 0 28
     FrameIndex CAGC E 0 26
 }

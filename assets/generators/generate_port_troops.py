@@ -166,7 +166,7 @@ def bake(role,face):
 def base_frames():
     frames={'DOID':{'A':0,'B':1},'DOWK':{'A':2,'B':3},
             'CAGN':dict(zip('ABCDEFGH',[18,19,20,21,22,22,18,18])),
-            'CAGC':dict(zip('ABCDE',[26,27,28,26,26]))}
+            'CAGC':dict(zip('ABCDE',[26,27,28,28,26]))}
     # Includes native pain, wound-up attack, impact, recovery and progressive collapse.
     frames['DOMI']=dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ',[11,1,9,31,10,32,11,1,2,3,9,31,10,10,32,32,32,12,12,13,33,14,34,15,15,15]))
     return frames
