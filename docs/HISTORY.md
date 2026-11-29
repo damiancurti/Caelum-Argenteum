@@ -4,7 +4,7 @@ Documentation version: **5.18.25** - 2026-11-28.
 
 ## 5.18.25 - Regional atlas planting (#942)
 
-The route margins gain 2,293 plants on 44 atlas maps. Native trees of different ages and flowering understory follow the regional habitat palettes. Plants are installed once per saved map from deterministic floor-plan placements. Review a Buenos Aires tala grove, the delta ceibos and the Misiones understory in the interactive atlas.
+The route margins gain 2,293 plants on 44 atlas maps. Native trees of different ages and flowering understory follow the regional habitat palettes. Plants are installed once per saved map from deterministic floor-plan placements. Native checks verified the planned plant classes and positions in Barracas, Córdoba, the Delta and Misiones with a lunar control. Loading an original two-map hub save placed each expected plant once. Returning to the Delta and reloading preserved those positions. Author visual review is pending.
 
 ## 5.18.24 - Finite roofs and street joinery (#941)
 
