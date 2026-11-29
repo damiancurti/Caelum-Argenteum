@@ -1,0 +1,475 @@
+{
+  "issue": 980,
+  "platform": "GZDoom 4.14.2, Windows 11, Vulkan, NVIDIA GeForce RTX 3070 Ti, 1520 x 825, -nosound",
+  "release_manifests": {
+    "CaelumArgenteum-5.18.41-ciudades": "66bed99a0f6057c8c0fea701e4b04ba319d8e88d28747e1ae8ae48dd4c01d8eb",
+    "CaelumArgenteum-5.18.44-rostros": "ba9cb58298d05da01b43b64e96e7d2e8c3cb020fd32bae0ec5325c2d153ad8d3"
+  },
+  "coverage": "Exact runtime actors on the .41 release and .44 with the candidate MODELDEF overlay. All underlying models and frame references inspected in both releases match the checkout. First and second captures mark 3D skin textures only. The third run uses the production colors. The two summoned creatures switch to a separate death image through the actual Die method.",
+  "aliases_sha256": "b2405f7e2033d601c01297f958ace25029ea0904089555e5326aa3b51eb6527d",
+  "binding_count_by_parent": {
+    "CaelumMandinga": 41,
+    "CaelumZupayColossus": 56,
+    "CaelumGiantRat": 22
+  },
+  "matched_aliases": {
+    "CaelumZupayColossus": "CaelumPortCommander",
+    "CaelumMandinga": "CaelumRamTrialOperator"
+  },
+  "existing_binding": "CaelumSummonedZupay and CaelumHuntGuardian select the Zupay model through PostBeginPlay. Both select it again for CaelumSummonDeathImage in Die. CaelumRamTrialOperator belongs to the optional TRESERV ram exercise. The remaining Mandinga-derived catalogue actors own separate designs. Rat descendants are diagnostic AI/physics controls.",
+  "presentation_only": "MODELDEF exact-class aliases cost no additional actor or thinker and introduce no save data. Production MAP03 uses one commander. Population performance baselines were measured separately; no FPS comparison was run for this change.",
+  "poses": "Idle/follow, walking, wind-up, clench, recovery, casting or pain, then first/mid/late death. Summon and HuntGuardian transition from idle to their native follower state. The late death sample is terminal ZUPY L / MNDG L, or RATG K before the terminal M.",
+  "evidence": {
+    "CaelumZupayColossus": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "clench",
+        "recover",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        21067,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "after_model_pixels": [
+        21067,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "native_frame": [
+        0,
+        0,
+        4,
+        13,
+        19,
+        12,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumZupayColossus"
+    },
+    "CaelumPortCommander": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "clench",
+        "recover",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_model_pixels": [
+        21067,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "native_frame": [
+        0,
+        0,
+        4,
+        13,
+        19,
+        12,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumPortCommander"
+    },
+    "CaelumSummonedZupay": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "clench",
+        "recover",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        20656,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "after_model_pixels": [
+        20656,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "native_frame": [
+        0,
+        0,
+        4,
+        13,
+        19,
+        12,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumSummonDeathImage"
+    },
+    "CaelumHuntGuardian": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "clench",
+        "recover",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        20656,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "after_model_pixels": [
+        20656,
+        20656,
+        20808,
+        21196,
+        13518,
+        21496,
+        21191,
+        19771,
+        12606
+      ],
+      "native_frame": [
+        0,
+        0,
+        4,
+        13,
+        19,
+        12,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumSummonDeathImage"
+    },
+    "CaelumMandinga": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        20482,
+        19463,
+        19463,
+        19785,
+        20598,
+        19261,
+        11235
+      ],
+      "after_model_pixels": [
+        20482,
+        19463,
+        19872,
+        19786,
+        20598,
+        19261,
+        11235
+      ],
+      "native_frame": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumMandinga"
+    },
+    "CaelumRamTrialOperator": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_model_pixels": [
+        20482,
+        19463,
+        19463,
+        19786,
+        20598,
+        19261,
+        11235
+      ],
+      "native_frame": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        8,
+        11
+      ],
+      "after_actor_on_death": "CaelumRamTrialOperator"
+    },
+    "CaelumGiantRat": {
+      "poses": [
+        "rest",
+        "walk",
+        "wind-up",
+        "cast / hurt",
+        "fall-start",
+        "fall-middle",
+        "fall-late"
+      ],
+      "before_model_pixels": [
+        35652,
+        34550,
+        40479,
+        36326,
+        35814,
+        35620,
+        32367
+      ],
+      "after_model_pixels": [
+        35652,
+        34550,
+        40479,
+        36326,
+        35814,
+        35620,
+        32367
+      ],
+      "native_frame": [
+        0,
+        1,
+        4,
+        4,
+        5,
+        7,
+        10
+      ],
+      "after_actor_on_death": "CaelumGiantRat"
+    }
+  },
+  "full_attack": {
+    "method": "A real target and native range/resource checks start one ground slam. The full first 25-frame cycle must progress in order; the source attack can begin a second time during the observation window.",
+    "native_frame_sequences": {
+      "CaelumZupayColossus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        0,
+        1,
+        2,
+        3
+      ],
+      "CaelumPortCommander": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        0,
+        1,
+        2,
+        3
+      ],
+      "CaelumSummonedZupay": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        0,
+        1,
+        2,
+        3
+      ],
+      "CaelumHuntGuardian": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        0,
+        1,
+        2
+      ]
+    },
+    "mesh_sha256": "6961b96f232ade75bb4a65505db9518ac0d2f8e3ebf67c7096829a5655ebfedf",
+    "authored_knuckle_contact": [
+      {
+        "tic": 48,
+        "grip": 1.0,
+        "knuckle_floor_gap": 0.0
+      },
+      {
+        "tic": 50,
+        "grip": 1.0,
+        "knuckle_floor_gap": 0.0
+      },
+      {
+        "tic": 53,
+        "grip": 1.0,
+        "knuckle_floor_gap": 0.0
+      }
+    ]
+  }
+}
