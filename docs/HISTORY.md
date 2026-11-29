@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.30** - 2026-11-29.
+Documentation version: **5.18.31** - 2026-11-29.
+
+## 5.18.31 - Recessed eyes on sculpted heads (#958)
+
+The fourteen player forms, the two clothed demons and the giant rat use concave eye sockets with continuous corneal surfaces and sculpted lids. A native four-angle player gallery recorded all fourteen forms. Selected three-quarter views are retained in assets/validation_v5_18_31/orbits.jpg.
 
 ## 5.18.30 - Measured siege populations at the Barracas southern gate (#953)
 

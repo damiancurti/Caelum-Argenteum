@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from character_mesh_frames import ROOT, Surface, animate, animate_boot, encode, rigid_track
-from sculpted_character_art import Sculpt, paint, surfaces
+from sculpted_character_art import Sculpt, paint, surfaces, inset_eye
 from wearable_helmet_fit import open_face, tuck
 from sculpted_humanoid import figure, head, skull_profile
 
@@ -58,20 +58,21 @@ def animal_head(family, female):
         ],
         18,
     )
-    m.loft(
-        j,
-        "fur",
-        [
-            (146, 3, 0, 6.7, width * 0.55),
-            (149.5, 2, 0, 9.4, width * 0.84),
-            (154.2, 0.8, 0, 10.7, width),
-            (159, -0.3, 0, 11.3, width * 1.03),
-            (163.5, -1.2, 0, 10.25, width * 0.98),
-            (166.5, -1.8, 0, 8.0, width * 0.80),
-            (168, -2.2, 0, 3.7, width * 0.43),
-        ],
-        20,
-    )
+    skull = [(146,3,0,6.7,width*0.55),(149.5,2,0,9.4,width*0.84),
+             (154.2,0.8,0,10.7,width),(159,-0.3,0,11.3,width*1.03),
+             (163.5,-1.2,0,10.25,width*0.98),(166.5,-1.8,0,8.0,width*0.80),
+             (168,-2.2,0,3.7,width*0.43)]
+    def hollow(angle,z):
+        return 2.8*np.exp(-((abs(angle)-0.81)/0.27)**4-((z-159.15)/1.78)**4)
+    def carve(x,y,z,t):
+        angle=(t+pi)%(2*pi)-pi
+        depth=hollow(angle,z)
+        return x-depth*cos(t),y-depth*sin(t),z
+    fine=[]
+    for a,b in zip(skull,skull[1:]):
+        steps=8 if 153<a[0]<161 else 1
+        fine.extend([tuple(v+(w-v)*k/steps for v,w in zip(a,b)) for k in range(steps)])
+    m.loft(j,"fur",[*fine,skull[-1]],76,sculpt=carve)
     if family == "jaguar":
         # Place rosettes in skull coordinates, preserving their shape in profile.
         levels = [
@@ -149,55 +150,18 @@ def animal_head(family, female):
         # A narrow lid rim and the bridge of the muzzle cover the orbital edges.
         def orbit(t, h, lift=0.12):
             levels = ((154.2, 0.8, 10.7, 1.0), (159, -0.3, 11.3, 1.03), (163.5, -1.2, 10.25, 0.98))
-            z = 158.4 + h
+            z = 159.15 + h
             _, cx, rx, ry = [np.interp(z, [v[0] for v in levels], [v[k] for v in levels]) for k in range(4)]
-            angle = 0.675 + t
+            angle = 0.81 + t
+            lift -= hollow(angle,z)
             return cx + (rx + lift) * cos(angle), s * (width * ry + lift) * sin(angle), z
 
-        contour = [
-            (-0.215, -0.22),
-            (-0.12, 0.61),
-            (0.025, 0.90),
-            (0.18, 0.70),
-            (0.225, 0.29),
-            (0.13, -0.40),
-            (-0.025, -0.69),
-            (-0.14, -0.54),
-        ]
-        for mat, scale, offset in (("dark", 1.15, 0.19), ("iris", 0.83, 0.41)):
-            m.patch(
-                j,
-                mat,
-                [orbit(t * scale, h * scale, offset) for t, h in contour],
-                orbit(0, 0.05, offset + 0.18),
-            )
-        m.patch(
-            j,
-            "pupil",
-            [orbit(0.064 * cos(a), 0.04 + 0.63 * sin(a), 0.68) for a in np.arange(12) * pi / 6],
-            orbit(0, 0.04, 0.71),
-        )
-        m.sweep(
-            j,
-            "furshade",
-            [
-                (*orbit(-0.235, -0.22, 0.17), 0.26, 0.25),
-                (*orbit(-0.10, 0.95, 0.27), 0.43, 0.39),
-                (*orbit(0.085, 1.20, 0.28), 0.56, 0.52),
-                (*orbit(0.25, 0.62, 0.14), 0.28, 0.26),
-            ],
-            8,
-        )
-        m.sweep(
-            j,
-            "furcream",
-            [
-                (*orbit(-0.17, -0.65, 0.16), 0.18, 0.18),
-                (*orbit(0.01, -0.96, 0.24), 0.28, 0.25),
-                (*orbit(0.19, -0.51, 0.12), 0.19, 0.16),
-            ],
-            7,
-        )
+        def cornea(u,v):
+            t,h=0.235*u,1.03*v
+            depth=hollow(0.81+t,159.15+h)-1.30-0.20*(u*u+v*v)
+            return orbit(t,h,depth)
+        inset_eye(m,cornea,lambda u,v:orbit(0.235*u,1.03*v,0.18),
+                  np.array([cos(0.81),s*sin(0.81),0]),"furshade","iris","iris")
         if canine:
             m.patch(
                 j,

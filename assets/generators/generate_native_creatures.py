@@ -383,26 +383,42 @@ def rodent():
         (45, 0, 28, 10.1, 11.6),
     ]
     m.sweep("torso", "fur", spine, 20)
-    m.sweep(
-        "head",
-        "fur",
-        [
-            (33, 0, 29, 10, 10),
-            (40, 0, 32, 13.2, 13.5),
-            (46, 0, 32.7, 12, 13),
-            (54, 0, 29, 9.6, 9.4),
-            (62, 0, 27.5, 6.5, 6.6),
-            (69, 0, 27.1, 3.2, 3.05),
-        ],
-        18,
-    )
+    skull=[(33,29,10,10),(40,32,13.2,13.5),(46,32.7,12,13),
+           (54,29,9.6,9.4),(62,27.5,6.5,6.6),(69,27.1,3.2,3.05)]
+    def section(x):
+        return [np.interp(x,[v[0] for v in skull],[v[i] for v in skull]) for i in (1,2,3)]
+    def inset(x,z):
+        return 2.2*np.exp(-((x-49.4)/3.35)**4-((z-35.5)/2.75)**4)
+    stations=sorted({v[0] for v in skull}|set(np.arange(44,55,0.68)))
+    rings=[]
+    for x in stations:
+        height,ry,rz=section(x)
+        ring=[]
+        for t in np.arange(48)*2*pi/48:
+            z=height+rz*sin(t)
+            ring.append((x,(ry-inset(x,z))*cos(t),z))
+        rings.append(ring)
+    m.rings("head","fur",rings)
     m.oval("head", "nose", (69, 0, 27.5), (2.9, 3.75, 2.65), 12, 7)
     m.sweep("jaw", "furcream", [(49, 0, 23, 7, 5), (56, 0, 22.2, 7.3, 4.1), (64, 0, 24.1, 3.4, 2.4)], 12)
     for side in (-1, 1):
         s = side
         m.oval("head", "furcream", (59.2, s * 5.1, 26.0), (7, 3.5, 3.4), 12, 7)
-        m.oval("head", "pupil", (49.4, s * 10.6, 35.5), (3.2, 1.8, 3.05), 12, 8)
-        m.oval("head", "glint", (50.4, s * 12.0, 36.45), (0.75, 0.4, 0.65), 8, 5)
+        def eye(u,v,lift):
+            x,z=49.4+u,35.5+v
+            height,ry,rz=section(x)
+            side_y=(ry-inset(x,z))*np.sqrt(max(0,1-((z-height)/rz)**2))
+            return (x,s*(side_y+lift),z)
+        outline=[(-2.65,0),(-1.4,1.45),(0.3,1.68),(2.1,1.01),(2.65,0.02),
+                 (1.5,-1.14),(-0.4,-1.30),(-1.9,-0.76)]
+        m.patch("head","pupil",[eye(u,v,0.29) for u,v in outline],eye(0,0,0.51))
+        m.patch("head","glint",[eye(0.7+0.36*cos(t),0.61+0.27*sin(t),0.57)
+                for t in np.arange(8)*pi/4],eye(0.7,0.61,0.59))
+        for chain,d in ((outline[:5],1),([outline[n] for n in (0,7,6,5,4)],-1)):
+            for a,b in zip(chain,chain[1:]):
+                rim=[eye(*a,0.38),eye(*b,0.38),eye(b[0]*1.13,b[1]+d*0.75,0.16),
+                     eye(a[0]*1.13,a[1]+d*0.75,0.16)]
+                m.patch("head","furshade",rim,np.mean(rim,axis=0))
         # Concave ears with a thick continuous rim, open towards the nose.
         rings = []
         for dx, radius in [(0, 0.68), (0.4, 1), (2.2, 0.98), (2.9, 0.77), (0.3, 0.47), (-0.4, 0.06)]:
