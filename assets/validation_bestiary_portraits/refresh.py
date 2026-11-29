@@ -12,7 +12,12 @@ def refresh():
     rows = json.loads((source / "bestiary_portraits_980/DESIGN.json").read_bytes())[
         "species"
     ].values()
-    changed = {ROOT / r["design"] for r in rows}
+    changed = {
+        ROOT / row[key]
+        for row in rows
+        for key in ("design", "original_design")
+        if key in row
+    }
     families = {p.parent for p in changed} | {source / "pombero_461"}
     changed.update(f / k for f in families for k in ("ANIMATION.json", "EXPORT.json"))
     files = sorted(
@@ -47,7 +52,10 @@ def refresh():
                     changed.add(p)
                     digest = hashlib.sha256(target.read_bytes()).hexdigest()
                     if digest != prior:
-                        data = data.replace(prior, digest)
+                        field = json.dumps(link, ensure_ascii=False) + ": "
+                        data = data.replace(
+                            field + json.dumps(prior), field + json.dumps(digest)
+                        )
             if data != original:
                 p.write_bytes(data.encode())
                 wrote = True

@@ -1468,7 +1468,7 @@
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
-    "assets/source/art/pombero_455/DESIGN.json": "3149967f35bb69ff07ac341a54c9a6330553256e368bb07aa16735f33191fd61",
+    "assets/source/art/pombero_455/DESIGN.json": "f66b4b190744155748aca7e92afaf8183c1acf6db8b64b295f3cf77b44eea025",
     "assets/source/art/pombero_461/ANIMATION.json": "f30476cd2796430d2e75d8476fc136baad3743bff260918d582e6218649d8e5d",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
