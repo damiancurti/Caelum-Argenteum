@@ -57,6 +57,8 @@ def main():
     shortcuts={"casa":("CABARRAS","house"),"flora":("CAAT47","plant"),"yerba":("CAAT47","yerba"),"carpincho":("CAAT24","wild"),
                "ñandú":("CAAT07","wild"),"guanaco":("CAAT53","wild"),"asedio":("MAP03","siege")}
     shortcuts.update({"nandu":shortcuts["ñandú"],"fauna":shortcuts["carpincho"]})
+    shores={"rio":("CAAT19",-10838,9344,0),"lago":("CAAT55",13681,-10112,0),"mar":("CAAT62",-23230,-12032,180)}
+    shores["río"]=shores["rio"]
     with zipfile.ZipFile(game) as package:
         homes={}
         for filename in package.namelist():
@@ -67,7 +69,8 @@ def main():
     overlay=folder/"habitat-review.pk3"
     with zipfile.ZipFile(overlay,"w") as z:
         scripts=['version "4.14.2"',(ROOT/"assets/validation_v5_18_26/review.zs").read_text("utf8")]
-        handlers=['CaelumHabitatReview']
+        scripts.append((ROOT/"assets/validation_atlas_water/shore_review.zs").read_text("utf8"))
+        handlers=['CaelumHabitatReview','AtlasShoreReview']
         if homes:
             scripts.append((ROOT/"assets/validation_v5_18_29/urban_house_probe.zs").read_text("utf8"))
             handlers.append("UrbanHouseReview")
@@ -95,6 +98,7 @@ def main():
             print("casas lista muestra las ciudades y los números de vivienda. Usá la puerta para entrar y volver.")
         print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
+        print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
         while True:
@@ -150,6 +154,11 @@ def main():
                 launch_cfg.write_text(f"wait 100; netevent urban952_seed; wait 8; netevent urban952_aim {sheet} {unit} 0\n",encoding="ascii")
                 entry=["+map",street,"+exec",str(launch_cfg)]
                 print("Estás frente a la casa. Pulsá Usar para entrar.",flush=True)
+            elif key in shores:
+                name,x,y,angle=shores[key]
+                launch_cfg=folder/"orilla.cfg"
+                launch_cfg.write_text(f"wait 90; netevent urban952_seed; wait 4; netevent atlas_shore {x} {y} {angle}\n",encoding="ascii")
+                entry=["+map",name,"+exec",str(launch_cfg)]
             elif key in shortcuts:
                 name,action=shortcuts[key]
                 launch_cfg=folder/"habitat.cfg"

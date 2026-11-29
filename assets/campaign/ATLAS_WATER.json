@@ -1,0 +1,19 @@
+{
+  "issue": 957,
+  "source": "Atlas_bocetos_Caelum_80.pdf aquatic vectors; the campaign coast uses native water with 16 MU shore steps. The connected-water installation places its high surface at -8 MU. The atlas uses 32 MU per metre.",
+  "shore_step_height_mu": 16,
+  "shore_tread_mu": 32,
+  "bed_depths_mu": [16, 32, 48, 64, 80, 96],
+  "surface_z_mu": -8,
+  "host_tag": 238,
+  "bed_flat": "CVPL02",
+  "water_flat": "CVPL06",
+  "marine_sheets": {
+    "58": "Tierra del Fuego coastal channel and island",
+    "59": "Seaward beach below the forest",
+    "60": "Tidal bay in the Malvinas",
+    "62": "Atlantic cliffs and tide",
+    "63": "Mar Argentino crossing"
+  },
+  "quality": "Marine surfaces use the existing SALT flag. Ordinary inland or unspecified water has no implicit potable or contamination flag; the submerged campaign trials retain their existing metadata."
+}

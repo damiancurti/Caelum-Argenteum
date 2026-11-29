@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.33** - 2026-11-29.
+Documentation version: **5.18.34** - 2026-11-29.
+
+## 5.18.34 - Swimmable atlas rivers, lakes and coastline (#957)
+
+Forty-two atlas maps now have native swimmable water with graded banks. An audit of 1,220 packaged WADs found 251 deep components. Live native tests crossed the Paraná, Nahuel Huapi and the Atlantic shore, resurfaced, dived again and reloaded submerged. A historical hub save retained its visited shallow basin and opened an unvisited lake with the current geometry.
 
 ## 5.18.33 - Barracas neighbourhood door restoration (#956)
 
