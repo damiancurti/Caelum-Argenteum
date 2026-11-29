@@ -1,0 +1,2006 @@
+{
+  "issue": 980,
+  "source_state": "46131fb1b",
+  "base_ipk3_sha256": "c5969332ce55f3afd7fdbb41eb9985d35a31ef1b3346520427211816bb67f752",
+  "mesh_census": {
+    "subjects": 35,
+    "unique_base_attack_fall_meshes": 73,
+    "class_state_combinations": 105,
+    "triangle_frame_samples": 27137481,
+    "animation_frames": 1383,
+    "model_deltas_in_zero_area_triangles": {}
+  },
+  "material_census": {
+    "reference_images": 13,
+    "face_cells": 35,
+    "untouched_pixels_and_alpha_outside_selected_regions": true,
+    "pombero": "All seven source images from #906 retain their exact pinned hashes. A separate batch samples the stylized Pombero face. Its body still uses the painted material."
+  },
+  "eyes": {
+    "landmarks": 70,
+    "minimum_recess": 0.16421,
+    "maximum_recess": 2.68144,
+    "units": "Native authoring-space units; barycentric sample on the same facial UV before and after the relief.",
+    "clear_front_sightlines": 68,
+    "covered": "The opaque ceremonial hood covers both Tanu eyes. Other 68 eye landmarks have a clear line of sight on the complete posed mesh.",
+    "species": {
+      "umita": {
+        "catalogue_id": "CA-FOLK-028",
+        "model": "models/caelum/folklore/heads/umita.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              14.520270726424732,
+              -12.952631784699715,
+              71.4315786476354
+            ],
+            "recess": 2.68144,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              14.255370814919267,
+              15.252631364080171,
+              71.14736813348965
+            ],
+            "recess": 2.09682,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "chonchon": {
+        "catalogue_id": "CA-FOLK-035",
+        "model": "models/caelum/folklore/heads/chonchon.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              16.40532285331214,
+              -18.57984482103318,
+              54.14071327797648
+            ],
+            "recess": 1.9744,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              16.8330912220597,
+              16.097804288434343,
+              54.72737727462798
+            ],
+            "recess": 2.3803,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "viuda": {
+        "catalogue_id": "CA-FOLK-031",
+        "model": "models/caelum/folklore/periodapparitions/viuda.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.55063739913412,
+              -2.633826667966442,
+              93.72955606998889
+            ],
+            "recess": 1.1902,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.433542483804441,
+              2.974674774321454,
+              93.85698676311702
+            ],
+            "recess": 1.02756,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "llorona": {
+        "catalogue_id": "CA-FOLK-032",
+        "model": "models/caelum/folklore/periodapparitions/llorona.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.606926541467066,
+              -2.8662231371043587,
+              93.58392099869909
+            ],
+            "recess": 1.00725,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.640554962312045,
+              2.943688427464418,
+              93.51110346305418
+            ],
+            "recess": 0.95067,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "sachayoj": {
+        "catalogue_id": "CA-FOLK-012",
+        "model": "models/caelum/folklore/forestguardians/sachayoj.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.6198582205737773,
+              -4.792789867211681,
+              95.82306117541998
+            ],
+            "recess": 0.28319,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.9679190993706617,
+              4.436448715376867,
+              95.73203924940148
+            ],
+            "recess": 0.46486,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "caapora": {
+        "catalogue_id": "CA-FOLK-013",
+        "model": "models/caelum/folklore/forestguardians/caapora.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.8054726778033725,
+              -5.324048357306381,
+              95.78665240501257
+            ],
+            "recess": 0.56131,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.705162599112077,
+              5.588050652498488,
+              95.62281290861426
+            ],
+            "recess": 0.53755,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "caayari": {
+        "catalogue_id": "CA-FOLK-014",
+        "model": "models/caelum/folklore/forestguardians/caayari.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.7052297090125297,
+              -3.043773905763543,
+              95.64101730757594
+            ],
+            "recess": 0.54781,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.691165894011018,
+              3.014646869999562,
+              95.71383486419778
+            ],
+            "recess": 0.54102,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "zapamzucum": {
+        "catalogue_id": "CA-FOLK-015",
+        "model": "models/caelum/folklore/forestguardians/zapamzucum.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.2632086346954186,
+              -3.9305986188392796,
+              95.75024363460518
+            ],
+            "recess": 0.5504,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.085186685859204,
+              4.186544395818695,
+              95.75024363460517
+            ],
+            "recess": 0.49028,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "shoort": {
+        "catalogue_id": "CA-FOLK-022",
+        "model": "models/caelum/folklore/australfigures/shoort.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              2.7201453447694846,
+              -3.0079773342013727,
+              77.22937448161926
+            ],
+            "recess": 0.40848,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              2.706948298188051,
+              2.930518870965629,
+              77.36210301418086
+            ],
+            "recess": 0.4246,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "tanu": {
+        "catalogue_id": "CA-FOLK-023",
+        "model": "models/caelum/folklore/australfigures/tanu.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.6355586720541373,
+              -5.933587032173537,
+              90.99793382091944
+            ],
+            "recess": 0.2071,
+            "front_occluders": [
+              [
+                "hood",
+                "ivory_cloth"
+              ]
+            ],
+            "direction": null,
+            "angle": null
+          },
+          {
+            "rest_md3": [
+              3.5665148028718248,
+              6.028146225421081,
+              90.89349322491576
+            ],
+            "recess": 0.22247,
+            "front_occluders": [
+              [
+                "hood",
+                "ivory_cloth"
+              ]
+            ],
+            "direction": null,
+            "angle": null
+          }
+        ]
+      },
+      "halahaches": {
+        "catalogue_id": "CA-FOLK-024",
+        "model": "models/caelum/folklore/australfigures/halahaches.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              2.850559924275015,
+              -3.2096585160061117,
+              77.37556374264156
+            ],
+            "recess": 0.39069,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              2.8868574157879268,
+              3.155940329001119,
+              77.39033927851006
+            ],
+            "recess": 0.41569,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "matan": {
+        "catalogue_id": "CA-FOLK-025",
+        "model": "models/caelum/folklore/australfigures/matan.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              2.0811786168458863,
+              -3.027397566955026,
+              95.47700578416602
+            ],
+            "recess": 0.17104,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              2.0397601028218113,
+              3.051141857569103,
+              95.49843435987256
+            ],
+            "recess": 0.16421,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "ulen": {
+        "catalogue_id": "CA-FOLK-026",
+        "model": "models/caelum/folklore/australfigures/ulen.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              2.231089146899931,
+              -2.9622313575184296,
+              95.51046402767273
+            ],
+            "recess": 0.22299,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              2.4361087920889943,
+              2.7734036779807365,
+              95.39022710928555
+            ],
+            "recess": 0.29222,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "witch": {
+        "catalogue_id": "CA-FOLK-001",
+        "model": "models/caelum/folklore/witchfigures/witch.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.3602762847896255,
+              -3.15026350957182,
+              94.55953908312239
+            ],
+            "recess": 0.71848,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.382796337597935,
+              3.253550770659343,
+              94.42347791851859
+            ],
+            "recess": 0.66809,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "salamanca": {
+        "catalogue_id": "CA-FOLK-002",
+        "model": "models/caelum/folklore/witchfigures/salamanca.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.13417999345969,
+              -3.305194446851652,
+              94.8996920723901
+            ],
+            "recess": 0.65255,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.155812604142994,
+              3.3051945287837343,
+              94.70920636418658
+            ],
+            "recess": 0.72959,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "pericana": {
+        "catalogue_id": "CA-FOLK-016",
+        "model": "models/caelum/folklore/witchfigures/pericana.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              12.510557379322329,
+              -3.3310163214752913,
+              94.51872073374125
+            ],
+            "recess": 0.6558,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              12.445487110096177,
+              3.4601253415640034,
+              94.54593296666201
+            ],
+            "recess": 0.58735,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "solapa": {
+        "catalogue_id": "CA-FOLK-017",
+        "model": "models/caelum/folklore/witchfigures/solapa.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              14.342094247079256,
+              -2.842549284105351,
+              82.29970057277808
+            ],
+            "recess": 0.70348,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              14.177668972571093,
+              3.213316146245573,
+              82.24049884338076
+            ],
+            "recess": 0.50077,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "noshtex": {
+        "catalogue_id": "CA-FOLK-020",
+        "model": "models/caelum/folklore/landfigures/noshtex.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              5.017670061503393,
+              -4.950178066301652,
+              94.32356446599813
+            ],
+            "recess": 0.67862,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              5.055515745625999,
+              4.967920492583424,
+              94.28287139352088
+            ],
+            "recess": 0.64708,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "pampayoj": {
+        "catalogue_id": "CA-FOLK-037",
+        "model": "models/caelum/folklore/landfigures/pampayoj.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.871022445623494,
+              -3.0906537606614095,
+              94.33712882349054
+            ],
+            "recess": 0.63132,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.8003941877413263,
+              3.3748515797353593,
+              94.2150496060588
+            ],
+            "recess": 0.46861,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "mayumaman": {
+        "catalogue_id": "CA-FOLK-038",
+        "model": "models/caelum/folklore/landfigures/mayumaman.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.117745098340096,
+              -3.1180693278089695,
+              93.65891094886969
+            ],
+            "recess": 0.81233,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.962739192921263,
+              3.472673180983227,
+              93.78099016630144
+            ],
+            "recess": 0.57525,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "orkomaman": {
+        "catalogue_id": "CA-FOLK-039",
+        "model": "models/caelum/folklore/landfigures/orkomaman.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.842453092651532,
+              -3.459802029336444,
+              94.10653474611945
+            ],
+            "recess": 0.73022,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.802738384324712,
+              3.589544682123703,
+              93.93019809871804
+            ],
+            "recess": 0.75257,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "nowet": {
+        "catalogue_id": "CA-FOLK-041",
+        "model": "models/caelum/folklore/landfigures/nowet.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.800032161466399,
+              -3.888415956736057,
+              94.29643575101329
+            ],
+            "recess": 0.81241,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.683124853294634,
+              4.10851504772115,
+              94.33712882349054
+            ],
+            "recess": 0.71132,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "curupi": {
+        "catalogue_id": "CA-FOLK-008",
+        "model": "models/caelum/folklore/bestiaryfigures/curupi.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.682525975184199,
+              -5.413732599551336,
+              95.60035783711814
+            ],
+            "recess": 0.46746,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.8712872520380355,
+              5.175161399282815,
+              95.61525505394441
+            ],
+            "recess": 0.54928,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "gualicho": {
+        "catalogue_id": "CA-FOLK-036",
+        "model": "models/caelum/folklore/bestiaryfigures/gualicho.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              2.5266846800522687,
+              -2.543047427944272,
+              87.6251950973298
+            ],
+            "recess": 0.31744,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              2.5647985149463994,
+              2.514895718847209,
+              87.4825780495913
+            ],
+            "recess": 0.38441,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "urituorko": {
+        "catalogue_id": "CA-FOLK-040",
+        "model": "models/caelum/folklore/bestiaryfigures/urituorko.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.322341167329139,
+              -3.1172073899832387,
+              88.4325118079307
+            ],
+            "recess": 0.38323,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.110303696862651,
+              3.401667408634482,
+              88.30885555649283
+            ],
+            "recess": 0.39104,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "maip": {
+        "catalogue_id": "CA-FOLK-042",
+        "model": "models/caelum/folklore/bestiaryfigures/maip.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.2391104877835533,
+              -2.9641928343329322,
+              93.93993073647125
+            ],
+            "recess": 0.40839,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.1424360642373745,
+              2.6731629396369923,
+              94.6261646616419
+            ],
+            "recess": 0.51777,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "xalpen": {
+        "catalogue_id": "CA-FOLK-021",
+        "model": "models/caelum/folklore/distinctforms/xalpen.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.7417264703111575,
+              -3.5776248840013394,
+              95.52198663238761
+            ],
+            "recess": 0.44438,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.5487235308759875,
+              3.78502351887995,
+              95.53823950386797
+            ],
+            "recess": 0.37145,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "luzmala": {
+        "catalogue_id": "CA-FOLK-027",
+        "model": "models/caelum/folklore/distinctforms/luzmala.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              12.187538432312145,
+              -9.690597634977369,
+              56.83123382361568
+            ],
+            "recess": 1.35435,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              11.953351580787183,
+              10.082929387234579,
+              56.785357985714
+            ],
+            "recess": 1.2783,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "anchimallen": {
+        "catalogue_id": "CA-FOLK-034",
+        "model": "models/caelum/folklore/distinctforms/anchimallen.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              5.70783493221028,
+              -4.709571249385593,
+              91.46159174568183
+            ],
+            "recess": 0.67972,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              5.84865939822808,
+              4.400448626408094,
+              91.4849386912601
+            ],
+            "recess": 0.76488,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "huayrapuca": {
+        "catalogue_id": "CA-FOLK-056",
+        "model": "models/caelum/folklore/distinctforms/huayrapuca.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              31.77545532725677,
+              -3.500201582909914,
+              88.76348037870994
+            ],
+            "recess": 0.58154,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              31.70795118278444,
+              3.7069059836007447,
+              88.56190367051988
+            ],
+            "recess": 0.55547,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "yasi": {
+        "catalogue_id": "CA-FOLK-007",
+        "model": "models/caelum/folklore/guardians/yasi.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.9734221208854295,
+              -3.4004105970709944,
+              92.13258011935464
+            ],
+            "recess": 1.06878,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.9740589724818878,
+              3.4168376890944323,
+              92.15105759869125
+            ],
+            "recess": 1.05876,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "yastay": {
+        "catalogue_id": "CA-FOLK-011",
+        "model": "models/caelum/folklore/guardians/yastay.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              3.4100958054605486,
+              -4.262499906136809,
+              93.24531399302914
+            ],
+            "recess": 0.78343,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              3.423445805916201,
+              4.210937684061134,
+              93.48391647271464
+            ],
+            "recess": 0.73909,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "mikilo": {
+        "catalogue_id": "CA-FOLK-009",
+        "model": "models/caelum/folklore/duendes/mikilo.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              5.303081611857762,
+              -4.7329628360606515,
+              77.21228974323185
+            ],
+            "recess": 0.97228,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              5.21814031713237,
+              4.979076780686663,
+              77.23407510922911
+            ],
+            "recess": 0.89126,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "coquena": {
+        "catalogue_id": "CA-FOLK-010",
+        "model": "models/caelum/folklore/duendes/coquena.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              4.865769321804583,
+              -3.669794836814476,
+              80.60542933446574
+            ],
+            "recess": 1.01321,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              4.921456657262996,
+              3.480792030806488,
+              80.40462367398837
+            ],
+            "recess": 1.09277,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      },
+      "pombero": {
+        "catalogue_id": "CA-FOLK-006",
+        "model": "models/caelum/folklore/pombero461/pombero.md3",
+        "eyes": [
+          {
+            "rest_md3": [
+              1.7452734598449946,
+              -1.4950822962195291,
+              25.65533200185928
+            ],
+            "recess": 1.30809,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          },
+          {
+            "rest_md3": [
+              1.7757818481559593,
+              1.4056330743173349,
+              25.698344575685912
+            ],
+            "recess": 1.35873,
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "angle": 0
+          }
+        ]
+      }
+    }
+  },
+  "engine": {
+    "version": "GZDoom 4.14.2",
+    "audio": 0,
+    "rendering": "Vulkan",
+    "native_frame_size": [
+      "1520x825"
+    ],
+    "captures": 140,
+    "fixture": "Muted private-desktop stand-ins bound to production MD3s and their internal shader paths, over the standalone baseline. Two rest-view angles and a separate attack and falling pose for every subject.",
+    "native_sha256": {
+      "witch": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "901d0722af3ccb78726a9c85badabeaf779dcce2ec1c5f40efcfb8c3a7585b9c"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "93d39b249eadf7735779acd328aed2e647eabb6827184f6770bb9aaa81e86404"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "4acfbe44cb0deb68e910a74eac34b500c7d2b337982578a356bd611c68b22ce3"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "d4c1a8b6bb6f88ed4bdece14bb9fdd94bf937a7921fc6fc9286618258bbab423"
+        }
+      ],
+      "salamanca": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "7df20873a33ceb10db54cd3d73b2b875094ad184fbc8a8b296c4e3fa47a7c304"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "0e67f94724716cf2dd5ee385bfb0cb1713d654bc2a32e9b5aa13f79b40a97059"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "b20caf32cde1088daa4199c7dc6fec4f5a2e0d102dd716c5f30120533442f32b"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "95c8b48e91449bbf86eb7ae852c6721c1270fdd501d61ce6c431b95aed3dcc9c"
+        }
+      ],
+      "pombero": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "771e70df7a1bd11caf69a31187d7889966d16328f09f7eb612176dacacfbdd38"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "71307ad70cf22b44f2d961ba19c6213051bfc7e20ed749354b09070f1e5c79ef"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "722ea7009600c9738cd9689a90de3ffc07e382d4439ce3cce772b6f873205bbd"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "4b626d2c3b624bd698549ad8039b5dc30e724cedbaf512ac6278bde9adb7146e"
+        }
+      ],
+      "yasi": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "9bd4daddc489100f8ad40d5baa31a526596de929b962cc3d8866238b2bd596b3"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "f155040c0c3026b09b45deb26fcafb6517f75a54420f32eeb2d1b7638b01b922"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "85edc7e8e3e45200d4ffe063980c9629208ee00781919aa8f7a42b9dad72fd9a"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "aa68765a885ac6834a258c862f0f69d4e91c9796245f9efbdaebe8bc3cf994eb"
+        }
+      ],
+      "curupi": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "0d1897a714db6025f2a2a908880a583a0b6fec5e38c7e8e1328939b22313c388"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "4bdbe79af8be86d90267074d43e2f53ee4ef8f0ffdcd9c387eddbc5a51fab418"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "bd2cc26e07b3b73796e5d1056f2249ac5797020a67221a679b5486ac2488096b"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "f5bcce8fb1f9259f559e0922193699c421c0e428393199244bc6711d9dc4886c"
+        }
+      ],
+      "mikilo": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "6a06ec50f3cd47da1a707da469cebd39ab111ca7db0d514182f251161dbd4079"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "262d78205b2aa94f6888a609a9fd573710bd064daac7feb121db73e0704564d9"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "20394e298cf4a2c9ca2dfb25b64f8d7107ff4d8e8f4504b9bb3a3c6eb9cc81f6"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "d628481d41f9d9b227a96deb1396defb5cf2972ae3a1f31cf30e8b5445222958"
+        }
+      ],
+      "coquena": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "5f8169ebdf5761794f1f0f92aec0adeb5e45733f7170555655a611e1aec678f4"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "670e4d3c610f8f05085185b6f6c635726ae5509764e2640e4de696a1db6ebaca"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "52864ea316aa3f87f33bd08e986a6ca02c23cc390093cbfd304ad4a3e1b48ab2"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "5faeb6796b612833d3541c59baeb5f790fb4e1c02de0ded834f5686a5a9106df"
+        }
+      ],
+      "yastay": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "52373631cc0f821c073ce09393ec1810a442a6b70c6ce7c2e991c9f6bf78d529"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "50d73b8938d22b238436f428441f26bd1ade46d6b9cdf17442304408820c2a1b"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "42452909f98477a49363ffc069e2fa275892cbbe7cece336faaf826cdf8b7df1"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "c90379c46a76ef37b23ebe09a82657664f1c21aed570083d6acdc50c44654a25"
+        }
+      ],
+      "sachayoj": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "f65d25039c6fcbc8fce99fe8b44f28cb3ce91e6a1361a58567b0837a94d3976b"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "8de4c776ef1e43cba5c9a0f8a35da23cfb2965c99e987d16ca0062933d3423d0"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "6256fcb1f99a4da46d80b63d75c9421a2c931eb3b63d07c9bd17a9f2b48e08ae"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "2452318cc173c42dcb1e3349ef9d6c3e1dcbf5a5f5593a56aba82b3222d558a9"
+        }
+      ],
+      "caapora": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "2138d20fba9107a31cacb9e0092b602b90f1ee380db660cb08b6a53f611817a8"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "ccce2ce79b57a44a64215d7a8e12dd2f93957c330065d02f2169afaf9094b6df"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "e6e6a66ed64c00c2ea3b8ae3538ebcd02ed5a22309e0358f9e7097bbf39beb9c"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "31f8a14447d13868df053fc9105a9bec3f45a24ef78c408e1170275df3d3aac4"
+        }
+      ],
+      "caayari": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "b3e0dd81e3125f209a1c2720d6a31e5051e7cb4b12fe2c15664a669a572ad066"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "4f581dd431057b08037a4a3e73f3073077ffdaffc64a4b9350c8d72e0c0601d9"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "4d0f38aac95fe57111c68c764423553fbcc0728bf7c18a8f5ebd3e5d18c684f4"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "9649ae6ea02201c57d76706db781238772834387f4a86ae82a644d08e8f1d90f"
+        }
+      ],
+      "zapamzucum": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "bc69efb3d2d21e080b4139b05c4680c1a55674371f66316606fa8dd4b4e80585"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "92bf4115025a2c8c2502b32c90d6010c6f41c5e82c3eac89ad16806bb49a1173"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "14ad9716d8fd0829132853220e269ae2c17203e48cf0d52474f12a0466fe85a9"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "31196a196b77d625868e14b2a86b89f6b1bf1db2f39eb867650c714c2ad93ac1"
+        }
+      ],
+      "pericana": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "7fcbd94356beee9d724fc6cea0a5a6106e022d8914c3926f4fd32c7d0c3dec8d"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "14f5aeafb807302474489cb7b73ea474ec3ae73e828148122a984a2cc5a1dde7"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "7be3b4202a5dc183e870bad96c54287e723d61c6fcecf7b96b7d6e6fa5517f1f"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "0bb0d50d42294e39b4e6d47fbd4128047e40e55ca501fbadbd6870917e0bb5dd"
+        }
+      ],
+      "solapa": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "0877037b7c33cca0f674c8459703eb0981f251aa53a5dfb49dea57d5ef0b5490"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "fcc5d61a678a7039a6e5fb1ba33ae65fd9eeb79497eb1bc191a126ccbd35c0d2"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "3dc71f55946857008ed831f98feb68f757537552558abcf349ee095ac7adedb2"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "63548133bde9e0cc027ed9318ad7fe30555643e1bce025472c9f23bf377ecc41"
+        }
+      ],
+      "noshtex": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "17652c0f7d20935cebf751a8085bd8d76528dc8fd29341d8c8d71933f1031a42"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "b8612e62d9f88de6221bfef65c733b34dd7f94f1af82b9b363a744af0bf0a56b"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "8ba3c8478579071e8214b5794ae1a5ac5a0c5ee8472369f9549d77b4fc62a440"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "4bba37fb8286eca08cbc09033ecd46d748504becf263b9867a7f9a880f3e2014"
+        }
+      ],
+      "xalpen": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "a0d600c5de6e6630c6ffd61c5b9a1811123e8cfa0e62019cf42798a286783b3b"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "e7a2e8bcc179817ded442a48d686d972c3680b24068bc8125a20916a93966154"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "bc816b22983b0611b6d06460294cb4721ee5475bcf2e9481d507610c63328487"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "eccf24aef41ab3028ed3a7bdff7b30a54ce784c3c818c0d5267bc15696602da0"
+        }
+      ],
+      "shoort": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "97d9f0d6e5a0023bbe864b85c2f00cde7f60c69eea20673e48ae25f827882ca6"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "2020a867944bd6936015eb2dffe5cc35cb44c8f72179d93960e51b98ef089ec0"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "f527ed82a9d6046fe470be1fc3756d16d23faf904c598d9f58f413e077adfe1d"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "346b406e099e4b613d409253a38b95007eacb87e5bf10d84a1b0d7ed5146db80"
+        }
+      ],
+      "tanu": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "786aa07b8c1fd3d2a0620451fee56f4d3ed37f8e738ac74398babb23c9719aa1"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "def5bde7f858214a9ee17c53a74053dc6adb8c2df0e30c9187f115e2df9ee74e"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "6c6e8474f4983e9b44ad989ecbfc60fd2d65024f49502265a385b8fde7d50c1f"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "f3ff02feb3e677013cbe82a046c41c6c6ed115c8eced7fcb7865e7ced7fd3601"
+        }
+      ],
+      "halahaches": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "01fadd5dec3408ea10e0b5a62d3769dc7226ccfbbc276848b38f7761a55a52ec"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "e7801b8d8d589dea4c71db6c5589580ad51da8bab4677bf99ca58ad679cdbe91"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "6a585c0e6c2ac3504a28e6fdc53b95dad65746a5e86bf0532ce88336c2c177db"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "ac7646e54cd0394e4c41147d01a9688f0193c61f55a1749aeb2cb588ce94cbac"
+        }
+      ],
+      "matan": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "cdab0db59f91b331ebefc5e2db4b47ee02b77784791e66894db2db162b32e507"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "eb2148f425adeb4036a25e54f00c45c0196e4c3541e3a023c33e67d8cd1394d4"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "f4a7424332fb5c4d400c8c00b24f5445eef1295c12a0be037134a0bad9166d36"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "e5e184e4b882f47355e1bf8222bedf076f7b9cb529998b1bc7545745eb0cba63"
+        }
+      ],
+      "ulen": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "37f3cd185520b98b7f0f85fada27acc36dd49a8bb63da772ae8caa84bf09b728"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "c3cae80405cf99cddc9b69edb8def8b084786c2bfbf8b959fe964884c742866f"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "eb1d453e5ad9ca25957673ff0d03e5fa4f74e330ec7431032cc3aa8e5cdfdc3e"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "3d3a53415691ce243d3815cc8c5a7e59c4c5873864bda70db0989561848a6a1a"
+        }
+      ],
+      "luzmala": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "a012530d197a09a14367ee7e7f291d911d6387a5d7823270a017445d3da0039f"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "6f524c8384e20ff50a1bfa9efbca6d6fd5b7e0d57a746648878e4189b425ad16"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "49d9e46160a7d6fffe17871bf85eb85a7d179118249a8c28a62ad4a7e995c33a"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "51c15954fca4cb8ad1ce981a7c5401559561b1a888eb6a52f76dceaa21e4bc88"
+        }
+      ],
+      "umita": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "3bcbed955f43065d4bcb2277ea7e4f7b039b7d8a7443c4fcb855c2b3ff85a504"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "d4ceb92f0cdb43cd92c021c37d4c54d7656aca1e1285c121ad7dbb2522595c15"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "008d5cde8cacd9fcf5389c4c960d15eb0d7d84c4ee2b6976d077691d5926f588"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "8d74f27c1f1d1618bd7ef193841416a8cb8f974a174a6bd1ed1871962835ff3f"
+        }
+      ],
+      "viuda": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "e91fcf4b3deba16f098fea7f8b8e16a1b80c3dd0abbccbd215cd109011a0253b"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "feddf2bc2c08dfefc5fb27c24a6ab31d77f06d7f8f46ef6dca811e9c7a4f12d1"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "3a1fdf0dcaa3702ce1b167cb09c0f3d11bd7a3c5afb1ee19f64cc5d2e0e6b5a3"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "eef0ae1d6cb7094fb9c890a77ff5fd2cdeb8eb9d1a2a16823b504fb380323689"
+        }
+      ],
+      "llorona": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "22c08bfaabb71ae9abdaf271dd2fd7e2db83980722c7ed9df2dde8c1d2582f40"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "69ba04a47efa87918911d58a117efe8769409b15e6ba35bc07327cf732794a47"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "fe6e1b212fea9124762eba5155bf8cb08cb02eb6b0fc02c82679e4083e7d40eb"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "a1f1dbfc93d52f2f2b8f3eb8e220358833a7bae0621b01d304d983a5bec9afd6"
+        }
+      ],
+      "anchimallen": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "b1e39efc784fddf84f6174582f900052841fe9df86b34b5134e750638462074d"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "ff90b237133dbf72ee8366c1c01512754130409f278df487bdcdf4432300d456"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "e255e3e98ff218722b196a12c1a8e947f7b679816c51e4549e13b10e096b6290"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "406c69315a75954e6b7e634c1c329a1a6e0333148c9eb60a48038dc8185f173a"
+        }
+      ],
+      "chonchon": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "ec8954771e8de3bf41c92adb846429d81029e26ade69373b170c90b69dac8b6e"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "79b60a8102d7bb91e0983b22f65f8b63d8eafbfd7becf163f0fba31c849a3f98"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "e85797afea981a13e48e999290738598ccd6176505a536417cbf34d3b99b4c5c"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "6aedc9a56584e616c3d5ac8829de633b4abefa9bb62c5daffb3e530517806381"
+        }
+      ],
+      "gualicho": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "9d58729ab8af7800c61f6b4cb04b9c17c6d177496e0e9608f5cd2c1f44b7dc75"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "6bcfcae0b5d4078cd7fbcbe17790a10d42bc22178882b12e658367cc746e32e1"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "6edc42c5d9b93c3e141f03ee2cf6f6ebe6571e8b4929d2813d376d292733c02c"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "5887d650ac7737b3290cbe0b647ecadaad726a8a1cb7c2f1586f88193f34a601"
+        }
+      ],
+      "pampayoj": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "0308d877db2c7e4346b1ca8c77eeacbe24b5bd5f7156884515d81f64faf512ba"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "12a6b7e77ed4a778ccbf91b4ff6b7458aefe0446a1296b74ad14fb417c030528"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "6ef0698aa3c47e5afb2ea4f278b62826e80b6ae4cd3e925fd3f0deefd0cc4fab"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "15a4a2c51b3ef6b447bac8cd7c6126239cf399a2c81520e6bda1ff249117f52e"
+        }
+      ],
+      "mayumaman": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "e6c08e3340306303d54683fa1f0a55aee88f604a2dc1c22d98fd9df2292d9b78"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "77e5564715a2076fdd1068ac493a92a2900701ec19df5c1f31d0fc0e94bbd259"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "2520c06bda391c48d65ab610c5db8eb6a0c8c6582efa704bd170a5c3567215d9"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "ae70c6053aa10b04399478c14efb2d804cc59bdb566eea27026883a2c2862b5f"
+        }
+      ],
+      "orkomaman": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "a90841088ef5585e5d968782b4ac04422049f6bc08d43f170c9f09c5cbcbf6d2"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "3ff0e73477d63b0522843254baa48f8593a1b02c9d2defd698a6bcc05b52f3f3"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "fc04ccc7c6aebe5654210ef3f26fc1b86b416eafe9ebdd6b9c1379b19e889b60"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "81e660bdfb4f16efefa094e14a590e3a90dfdd8b2683e29be02f20ebf900d79e"
+        }
+      ],
+      "urituorko": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "863532f3680f9edaef9347259255d081488e7c8b536db68c441712bc47bcb3dd"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "9eb28c1986b592ced5818f02cbfedddf4056407819c2cc6e66f16bef17b35dee"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "7cf7d47bc27daaf9b246acbfe27d87e69a0d2a8f137e2665735f4b9f66571b09"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "7b9dbb5e799b52089da5cb3206246e85f48e2dd3cfccd7bf26141e3a53a0497e"
+        }
+      ],
+      "nowet": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "ca6a31159bcd8ec894ac31f7e0c87b6e67414e85de4763675d84006283c61262"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "21b70e8f405361627bf422358bd9a430b395de8813371e753e22672b8b4f1589"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "76814e13188afc3bdb37c874f494ed17cd371d5ae69b238ed2ba38610048fccc"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "2f9d1bab44a89685ae6b27672efc20d39678fa50cfe25b71202467b913bb8108"
+        }
+      ],
+      "maip": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "48a873303e617481586eb0e7c83bd38bd0f85f4c7f479ed67d3b192f6fdb38e0"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "893e930b7ac1a1894dc7050603b6c2d6316dab436757ba185489c3b4fa219999"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "67450d05e17a8323f67da0d73326bfdaa3864deadd8924cb2c6cfe3c6cd63b5a"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "3aac5d30b5e86674f30d2dbd14ff88df792d8f1d9b0830af4e018a1900a70811"
+        }
+      ],
+      "huayrapuca": [
+        {
+          "stage": "rest",
+          "yaw_offset": 0,
+          "sha256": "17d0ee552d19d09d6ba149a767fb9760deaf030f2ac52273afe97d8b8c397264"
+        },
+        {
+          "stage": "rest",
+          "yaw_offset": 30,
+          "sha256": "0f984e99531d7bc2a09627d99576ef72e4ff1812db9fc08dedcee04d3430a61b"
+        },
+        {
+          "stage": "strike",
+          "yaw_offset": 0,
+          "sha256": "4c70e97fe5eb5d12e9796c74122535f926997014c262ad934cd936176bb95b34"
+        },
+        {
+          "stage": "fall",
+          "yaw_offset": 0,
+          "sha256": "26774e6198e5be6e77620eed1b2173cf8a392d15e9fbdf45ea9131617ada8cb3"
+        }
+      ]
+    }
+  },
+  "author_acceptance": "Pending visual review."
+}

@@ -30,7 +30,12 @@
     "from": "models/caelum/folklore/pombero461/materials.png",
     "to": "models/caelum/folklore/pombero461/painted.png",
     "surfaces": 2,
-    "original": "5ad5da0a1dad91e20ad5045bd9eeb435f687034bfa31cdea2bc08de601ed0bda",
-    "painted": "04da15300d9f293fe6e5de5c616afb604e70827d9a2500ad17dc422f9cfdafc2"
+    "original": "cdadb26ca5d8afedcc7a651c086614b40d317bc1e2635b3ac262a53994f12dbc",
+    "painted": "6b9e8b7c2f494f3653e5de981e07c097aaadf4e183197f9966b8a40ffb5ea13a",
+    "previous_geometry": {
+      "original": "5ad5da0a1dad91e20ad5045bd9eeb435f687034bfa31cdea2bc08de601ed0bda",
+      "painted": "04da15300d9f293fe6e5de5c616afb604e70827d9a2500ad17dc422f9cfdafc2",
+      "surfaces": 2
+    }
   }
 }

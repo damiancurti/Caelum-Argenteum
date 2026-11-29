@@ -855,7 +855,7 @@
             0.0
           ],
           "max": [
-            8.327457940422837,
+            8.32739366861797,
             20.78944536656194,
             100.0075139836108
           ]
@@ -867,7 +867,7 @@
             0.0
           ],
           "max": [
-            8.228870078146324,
+            8.228805806341457,
             20.78944536656194,
             99.99634584522673
           ]
@@ -951,7 +951,7 @@
             0.0
           ],
           "max": [
-            13.252422774675855,
+            13.25191129826562,
             20.78944536656194,
             99.50725264311131
           ]
@@ -1176,7 +1176,7 @@
             0.0
           ],
           "max": [
-            8.421188781476268,
+            8.421188230982185,
             22.763671875000004,
             100.00714708987982
           ]
@@ -1188,7 +1188,7 @@
             0.0
           ],
           "max": [
-            8.327968299193877,
+            8.327967748699797,
             22.763671875000004,
             99.99652427075277
           ]
@@ -1200,7 +1200,7 @@
             0.0
           ],
           "max": [
-            8.53678429389697,
+            8.536783743495077,
             22.763671875000004,
             100.02254162107614
           ]
@@ -1224,7 +1224,7 @@
             0.0
           ],
           "max": [
-            8.209567882139698,
+            8.209567331737805,
             22.763671875000004,
             99.98525409935996
           ]
@@ -1272,7 +1272,7 @@
             0.0
           ],
           "max": [
-            13.547309663558146,
+            13.547302608383987,
             22.763671875000004,
             99.5045640148748
           ]
@@ -1370,7 +1370,7 @@
           "max": [
             49.016571278483624,
             22.763671875000004,
-            19.29296141478195
+            19.292960869637177
           ]
         },
         {
@@ -1382,7 +1382,7 @@
           "max": [
             49.016571278483624,
             22.763671875000004,
-            19.29296141478195
+            19.292960869637177
           ]
         },
         {
@@ -1463,8 +1463,8 @@
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
-    "assets/source/art/duendes_690/mikilo.json": "ae5a5c3b54c8774d1388d825c3b2c10eddeda87398d505a39a557a6feafbc890",
-    "assets/source/art/duendes_690/ANIMATION.json": "68076a3dedc86079535bb88c312b86f8ac1a1c20dabe236866529b97ba028b1d",
+    "assets/source/art/duendes_690/mikilo.json": "06e520256e6d5a7e235fbed758c051eae6bf9ea2b2b330f0774ffb71412c7e5d",
+    "assets/source/art/duendes_690/ANIMATION.json": "90121c50cd6fcde264961d3d1d2d30aaea373e0f68a5a8e2bb214033fedd7441",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/source/art/guardians_698/materials-PROMPT.json": "62a633f54a156e486d6a5a989d9d6ef14441384188b60342bc4d8d7c5296b8e1",
@@ -1480,24 +1480,26 @@
     "assets/source/art/guardians_698/CONTACTS.json": "e810ef907a4981e54c20272b731046dcec865ddfb26f17586d3997b435333ba8",
     "assets/source/art/guardians_698/PROVENANCE.json": "602e496f1ec2008c40e25c4a89fa448397f751f8af64617bbfb5b55ba1f4ac52",
     "assets/source/art/guardians_698/embroidered/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
-    "assets/source/art/guardians_698/ANIMATION.json": "60b9f7256ac260c41eb59d768aad5f1232bd3ce850658cecad954f1408fcfc7e",
-    "assets/source/art/guardians_698/yasi.json": "5086e55d8302a83089317f08861431650409cd1c1afadff4ad1d972d4d27a0ea",
-    "assets/source/art/guardians_698/yastay.json": "11747b09280e6ed7d198502513311829449fd6c3dee23eb48f779e2abc26372c",
+    "assets/source/art/bestiary_portraits_980/materials/guardians_698/yasi-face.png": "adf67f14ad27602991b639f03c0fbbe0f294b79ace855856fda84a00030f17c8",
+    "assets/source/art/bestiary_portraits_980/materials/guardians_698/yastay-face.png": "7db1a2a511f3cfd3b4b024dcf8accfe291d30829e6a4e2a0bcec20fbf178e39f",
+    "assets/source/art/guardians_698/ANIMATION.json": "f3244fc601e3fe054699f1bc844acf4d324c6a62f4cb6cbd2bc48b624a2da4c0",
+    "assets/source/art/guardians_698/yasi.json": "1e7ffdf4f2532a9eca82bcd1ac771978f5f1da01d745964328bb920fd7d5825a",
+    "assets/source/art/guardians_698/yastay.json": "fc0bfb640364bc7827cbf88ccab7d91ed6813dde7e6d9529bda2db06e2133761",
     "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_guardian_models.py": "2f105629523a71735d388b430ac87801bd8bb687177e9fa84ca0edd451051951",
     "assets/generators/generate_duende_models.py": "243d46cee79b1723f6b7ac9bd0b8c0c4f87b37f463cf8540cd7d51be2800511f",
     "assets/generators/generate_inventory_clothing_models.py": "105e9107d4b0ec4c82a6a168127fb3968f8d19ca72bf48320cb01c90062217d3"
   },
   "sha256": {
-    "models/caelum/folklore/guardians/yasi-face.png": "2cb2c1da113029d64a932eea191bc0b34153809ac47da1373031785c436374da",
+    "models/caelum/folklore/guardians/yasi-face.png": "adf67f14ad27602991b639f03c0fbbe0f294b79ace855856fda84a00030f17c8",
     "models/caelum/folklore/guardians/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
     "models/caelum/folklore/guardians/body.png": "a9deb5b9e24c655143eaf04d759de856090b7c7bf56ae19c8bcb3cde030cac0d",
-    "models/caelum/folklore/guardians/yasi.md3": "377ff62fd4187101a373f87bcdacc4ed859f7f5c57c38ef371c15e80c7643b72",
-    "editable/yasi.obj": "65a0675b1ed20865ecc1c088c4a01eda989e8d109179d4a58b0285585daf93c4",
+    "models/caelum/folklore/guardians/yasi.md3": "2d93c7dce92fd2c1f7fffa5b93ab13de381b3aaebba328d10bc936d61f9c2538",
+    "editable/yasi.obj": "c5ae75d98f2016c6acb465e2e5fa0c240cdd6722fcd1f1e40c3c5bc31ab9cf9d",
     "editable/yasi.mtl": "fc29b49b2eae5f477cb95efd2e0cedcb64c65697fe2f7c4aee149d5d7495f7c0",
-    "models/caelum/folklore/guardians/yastay-face.png": "29079660655b56461d8ece742b5fa1eb95f380f9b1ae4343bb117fec02cb82be",
-    "models/caelum/folklore/guardians/yastay.md3": "1f4b2b7e8e03c6ad7dd702dda03ce07e2600d2178067cd35e53a02dab531ed63",
-    "editable/yastay.obj": "858391077023c809ac192f6ea9a90905dd60dffb4f70b1df847623e9cb057680",
+    "models/caelum/folklore/guardians/yastay-face.png": "7db1a2a511f3cfd3b4b024dcf8accfe291d30829e6a4e2a0bcec20fbf178e39f",
+    "models/caelum/folklore/guardians/yastay.md3": "732b77d744a8f275cb5cef0d64054706a9978ce9aec139a1232fd6fc2ad88fef",
+    "editable/yastay.obj": "1699ad5a6606b264cb1885aa5a3963e7c7aa5ee06530e05d4e60fb9d1b8afe1e",
     "editable/yastay.mtl": "9e294a65f42709700a74884e8b84a28c9e5dce8f0b14cf4857ddb3b879655c19",
     "caelum/data/guardian_combat.modeldef": "41d493a94435aa9d848577fbf982df984d917e3febd60be5d4df3ef2b25230a6"
   }

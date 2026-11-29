@@ -10,7 +10,7 @@
       "design": "assets/source/art/heads_803/umita.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/28_umita.png",
       "textures": {
-        "atlas": "assets/source/art/heads_803/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/heads_803/materials.png"
       }
     },
     "chonchon": {
@@ -19,7 +19,7 @@
       "design": "assets/source/art/heads_803/chonchon.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/35_chonchon.png",
       "textures": {
-        "atlas": "assets/source/art/heads_803/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/heads_803/materials.png"
       }
     }
   },
@@ -620,7 +620,8 @@
     "assets/source/art/heads_803/materials.png": "81fc522b7c804e56c00df8661cd3da66cdcd1bb27fa3c6de95e94355dbab5a30",
     "assets/source/art/heads_803/MATERIALS_PROMPT.json": "3b44598313f9cec040902834b8375f716a7d43b389852e24cb8d9f07d6172ca6",
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
-    "assets/source/art/heads_803/CONTACTS.json": "1a53fdd7ec48d65e489dcdd0d3e19f8ea3e30e22662ee0478886933ac1248c7d"
+    "assets/source/art/heads_803/CONTACTS.json": "1a53fdd7ec48d65e489dcdd0d3e19f8ea3e30e22662ee0478886933ac1248c7d",
+    "assets/source/art/bestiary_portraits_980/materials/heads_803/materials.png": "82a6f7716b2895bec269a1d0f88b3a096a274c4ad8bc5d38ad6a9405b47f4e6a"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

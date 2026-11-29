@@ -10,7 +10,7 @@
       "design": "assets/source/art/distinct_forms_822/xalpen.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/21_xalpen.png",
       "textures": {
-        "atlas": "assets/source/art/distinct_forms_822/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png"
       }
     },
     "luzmala": {
@@ -19,7 +19,7 @@
       "design": "assets/source/art/distinct_forms_822/luzmala.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/27_luz_mala.png",
       "textures": {
-        "atlas": "assets/source/art/distinct_forms_822/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png"
       }
     },
     "anchimallen": {
@@ -28,7 +28,7 @@
       "design": "assets/source/art/distinct_forms_822/anchimallen.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/34_anchimallen.png",
       "textures": {
-        "atlas": "assets/source/art/distinct_forms_822/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png"
       }
     },
     "huayrapuca": {
@@ -37,7 +37,7 @@
       "design": "assets/source/art/distinct_forms_822/huayrapuca.json",
       "reference": "assets/source/bestiary_453/imagenes/05_Bestias_magicas/56_huayrapuca.png",
       "textures": {
-        "atlas": "assets/source/art/distinct_forms_822/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png"
       }
     }
   },
@@ -980,7 +980,8 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/34_anchimallen.png": "1ca9bd0898e0e99086dea8f498e5da9d289d08c2f0b12bac523313e808c5e5ad",
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/56_huayrapuca.png": "444534f6c5fa56e6c6f8f639f56a39111fd1ef010fe1184eeb3753dcaf07e4ec",
     "assets/source/art/distinct_forms_822/materials.png": "3e8a12a81b250a1587a2ec4607b9249b3645ab1d8f0d5de03f5f1f72194660a2",
-    "assets/source/art/distinct_forms_822/embroidered/materials.png": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895"
+    "assets/source/art/distinct_forms_822/embroidered/materials.png": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895",
+    "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png": "3daf76c1f3402a5edb42933a12d08a04d09f9747d5ac715c4f54a5d8455135ce"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

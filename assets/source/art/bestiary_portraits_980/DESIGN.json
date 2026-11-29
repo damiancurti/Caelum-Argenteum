@@ -1,0 +1,777 @@
+{
+  "issue": 980,
+  "coordinate_system": "Eye landmarks in the retained front projection, from left/top to right/bottom. Existing skin, mask markings, eye colour and closed or empty sockets remain species-specific.",
+  "species": {
+    "witch": {
+      "catalogue_id": "CA-FOLK-001",
+      "design": "assets/source/art/witch_figures_817/witch.json",
+      "base_texture": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "crop": [
+        3,
+        3,
+        311,
+        331
+      ],
+      "eyes_uv": [
+        [
+          0.256,
+          0.24
+        ],
+        [
+          0.752,
+          0.25
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "salamanca": {
+      "catalogue_id": "CA-FOLK-002",
+      "design": "assets/source/art/witch_figures_817/salamanca.json",
+      "base_texture": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "crop": [
+        317,
+        3,
+        621,
+        331
+      ],
+      "eyes_uv": [
+        [
+          0.244,
+          0.215
+        ],
+        [
+          0.756,
+          0.229
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "pombero": {
+      "catalogue_id": "CA-FOLK-006",
+      "design": "assets/source/art/pombero_455/COMBAT_FACE_980.json",
+      "base_texture": "src/models/caelum/folklore/pombero461/face.png",
+      "crop": [
+        0,
+        0,
+        460,
+        460
+      ],
+      "eyes_uv": [
+        [
+          0.266,
+          0.371
+        ],
+        [
+          0.72,
+          0.365
+        ]
+      ],
+      "treatment": "exposed face",
+      "original_design": "assets/source/art/pombero_455/DESIGN.json"
+    },
+    "yasi": {
+      "catalogue_id": "CA-FOLK-007",
+      "design": "assets/source/art/guardians_698/yasi.json",
+      "base_texture": "assets/source/art/guardians_698/yasi-face.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "eyes_uv": [
+        [
+          0.293,
+          0.369
+        ],
+        [
+          0.708,
+          0.368
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "curupi": {
+      "catalogue_id": "CA-FOLK-008",
+      "design": "assets/source/art/bestiary_figures_821/curupi.json",
+      "base_texture": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "crop": [
+        3,
+        3,
+        278,
+        307
+      ],
+      "eyes_uv": [
+        [
+          0.205,
+          0.236
+        ],
+        [
+          0.782,
+          0.235
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "mikilo": {
+      "catalogue_id": "CA-FOLK-009",
+      "design": "assets/source/art/duendes_690/mikilo.json",
+      "base_texture": "assets/source/art/duendes_690/mikilo-face.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "eyes_uv": [
+        [
+          0.25,
+          0.315
+        ],
+        [
+          0.763,
+          0.314
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "coquena": {
+      "catalogue_id": "CA-FOLK-010",
+      "design": "assets/source/art/duendes_690/coquena.json",
+      "base_texture": "assets/source/art/duendes_690/coquena-face.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "eyes_uv": [
+        [
+          0.267,
+          0.318
+        ],
+        [
+          0.721,
+          0.327
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "yastay": {
+      "catalogue_id": "CA-FOLK-011",
+      "design": "assets/source/art/guardians_698/yastay.json",
+      "base_texture": "assets/source/art/guardians_698/yastay-face.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "eyes_uv": [
+        [
+          0.252,
+          0.335
+        ],
+        [
+          0.745,
+          0.322
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "sachayoj": {
+      "catalogue_id": "CA-FOLK-012",
+      "design": "assets/source/art/forest_guardians_813/sachayoj.json",
+      "base_texture": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "crop": [
+        8,
+        8,
+        306,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.231,
+          0.272
+        ],
+        [
+          0.749,
+          0.277
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "caapora": {
+      "catalogue_id": "CA-FOLK-013",
+      "design": "assets/source/art/forest_guardians_813/caapora.json",
+      "base_texture": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "crop": [
+        321,
+        8,
+        619,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.258,
+          0.274
+        ],
+        [
+          0.754,
+          0.283
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "caayari": {
+      "catalogue_id": "CA-FOLK-014",
+      "design": "assets/source/art/forest_guardians_813/caayari.json",
+      "base_texture": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "crop": [
+        635,
+        8,
+        933,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.291,
+          0.282
+        ],
+        [
+          0.707,
+          0.278
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "zapamzucum": {
+      "catalogue_id": "CA-FOLK-015",
+      "design": "assets/source/art/forest_guardians_813/zapamzucum.json",
+      "base_texture": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "crop": [
+        948,
+        8,
+        1246,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.285,
+          0.276
+        ],
+        [
+          0.729,
+          0.276
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "pericana": {
+      "catalogue_id": "CA-FOLK-016",
+      "design": "assets/source/art/witch_figures_817/pericana.json",
+      "base_texture": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "crop": [
+        627,
+        3,
+        932,
+        331
+      ],
+      "eyes_uv": [
+        [
+          0.242,
+          0.243
+        ],
+        [
+          0.768,
+          0.241
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "solapa": {
+      "catalogue_id": "CA-FOLK-017",
+      "design": "assets/source/art/witch_figures_817/solapa.json",
+      "base_texture": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "crop": [
+        938,
+        3,
+        1243,
+        331
+      ],
+      "eyes_uv": [
+        [
+          0.247,
+          0.239
+        ],
+        [
+          0.786,
+          0.244
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "noshtex": {
+      "catalogue_id": "CA-FOLK-020",
+      "design": "assets/source/art/land_figures_819/noshtex.json",
+      "base_texture": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "crop": [
+        3,
+        3,
+        248,
+        280
+      ],
+      "eyes_uv": [
+        [
+          0.221,
+          0.236
+        ],
+        [
+          0.78,
+          0.239
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "xalpen": {
+      "catalogue_id": "CA-FOLK-021",
+      "design": "assets/source/art/distinct_forms_822/xalpen.json",
+      "base_texture": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "crop": [
+        3,
+        3,
+        278,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.224,
+          0.27
+        ],
+        [
+          0.792,
+          0.269
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "shoort": {
+      "catalogue_id": "CA-FOLK-022",
+      "design": "assets/source/art/austral_figures_815/shoort.json",
+      "base_texture": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "crop": [
+        8,
+        8,
+        306,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.267,
+          0.299
+        ],
+        [
+          0.727,
+          0.29
+        ]
+      ],
+      "treatment": "ceremonial paint"
+    },
+    "tanu": {
+      "catalogue_id": "CA-FOLK-023",
+      "design": "assets/source/art/austral_figures_815/tanu.json",
+      "base_texture": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "crop": [
+        321,
+        8,
+        619,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.249,
+          0.308
+        ],
+        [
+          0.755,
+          0.314
+        ]
+      ],
+      "treatment": "veiled ceremonial face"
+    },
+    "halahaches": {
+      "catalogue_id": "CA-FOLK-024",
+      "design": "assets/source/art/austral_figures_815/halahaches.json",
+      "base_texture": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "crop": [
+        635,
+        8,
+        933,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.261,
+          0.299
+        ],
+        [
+          0.735,
+          0.298
+        ]
+      ],
+      "treatment": "ceremonial paint"
+    },
+    "matan": {
+      "catalogue_id": "CA-FOLK-025",
+      "design": "assets/source/art/austral_figures_815/matan.json",
+      "base_texture": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "crop": [
+        948,
+        8,
+        1246,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.245,
+          0.275
+        ],
+        [
+          0.757,
+          0.274
+        ]
+      ],
+      "treatment": "ritual mask"
+    },
+    "ulen": {
+      "catalogue_id": "CA-FOLK-026",
+      "design": "assets/source/art/austral_figures_815/ulen.json",
+      "base_texture": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "crop": [
+        8,
+        321,
+        306,
+        619
+      ],
+      "eyes_uv": [
+        [
+          0.249,
+          0.293
+        ],
+        [
+          0.735,
+          0.299
+        ]
+      ],
+      "treatment": "ritual mask"
+    },
+    "luzmala": {
+      "catalogue_id": "CA-FOLK-027",
+      "design": "assets/source/art/distinct_forms_822/luzmala.json",
+      "base_texture": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "crop": [
+        284,
+        3,
+        558,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.253,
+          0.287
+        ],
+        [
+          0.757,
+          0.288
+        ]
+      ],
+      "treatment": "glowing skull"
+    },
+    "umita": {
+      "catalogue_id": "CA-FOLK-028",
+      "design": "assets/source/art/heads_803/umita.json",
+      "base_texture": "assets/source/art/heads_803/materials.png",
+      "crop": [
+        5,
+        5,
+        413,
+        413
+      ],
+      "eyes_uv": [
+        [
+          0.286,
+          0.328
+        ],
+        [
+          0.752,
+          0.332
+        ]
+      ],
+      "treatment": "opaque white eyes"
+    },
+    "viuda": {
+      "catalogue_id": "CA-FOLK-031",
+      "design": "assets/source/art/period_apparitions_811/viuda.json",
+      "base_texture": "assets/source/art/period_apparitions_811/materials.png",
+      "crop": [
+        9,
+        9,
+        353,
+        353
+      ],
+      "eyes_uv": [
+        [
+          0.33,
+          0.387
+        ],
+        [
+          0.692,
+          0.38
+        ]
+      ],
+      "treatment": "veiled face"
+    },
+    "llorona": {
+      "catalogue_id": "CA-FOLK-032",
+      "design": "assets/source/art/period_apparitions_811/llorona.json",
+      "base_texture": "assets/source/art/period_apparitions_811/materials.png",
+      "crop": [
+        371,
+        9,
+        715,
+        353
+      ],
+      "eyes_uv": [
+        [
+          0.315,
+          0.395
+        ],
+        [
+          0.69,
+          0.399
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "anchimallen": {
+      "catalogue_id": "CA-FOLK-034",
+      "design": "assets/source/art/distinct_forms_822/anchimallen.json",
+      "base_texture": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "crop": [
+        564,
+        3,
+        838,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.241,
+          0.303
+        ],
+        [
+          0.742,
+          0.302
+        ]
+      ],
+      "treatment": "luminous dark eyes"
+    },
+    "chonchon": {
+      "catalogue_id": "CA-FOLK-035",
+      "design": "assets/source/art/heads_803/chonchon.json",
+      "base_texture": "assets/source/art/heads_803/materials.png",
+      "crop": [
+        423,
+        5,
+        831,
+        413
+      ],
+      "eyes_uv": [
+        [
+          0.238,
+          0.354
+        ],
+        [
+          0.727,
+          0.347
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "gualicho": {
+      "catalogue_id": "CA-FOLK-036",
+      "design": "assets/source/art/bestiary_figures_821/gualicho.json",
+      "base_texture": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "crop": [
+        284,
+        3,
+        559,
+        307
+      ],
+      "eyes_uv": [
+        [
+          0.229,
+          0.226
+        ],
+        [
+          0.768,
+          0.235
+        ]
+      ],
+      "treatment": "dark sockets"
+    },
+    "pampayoj": {
+      "catalogue_id": "CA-FOLK-037",
+      "design": "assets/source/art/land_figures_819/pampayoj.json",
+      "base_texture": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "crop": [
+        254,
+        3,
+        499,
+        280
+      ],
+      "eyes_uv": [
+        [
+          0.239,
+          0.235
+        ],
+        [
+          0.785,
+          0.244
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "mayumaman": {
+      "catalogue_id": "CA-FOLK-038",
+      "design": "assets/source/art/land_figures_819/mayumaman.json",
+      "base_texture": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "crop": [
+        505,
+        3,
+        750,
+        280
+      ],
+      "eyes_uv": [
+        [
+          0.245,
+          0.285
+        ],
+        [
+          0.784,
+          0.276
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "orkomaman": {
+      "catalogue_id": "CA-FOLK-039",
+      "design": "assets/source/art/land_figures_819/orkomaman.json",
+      "base_texture": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "crop": [
+        756,
+        3,
+        1001,
+        280
+      ],
+      "eyes_uv": [
+        [
+          0.26,
+          0.252
+        ],
+        [
+          0.749,
+          0.265
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "urituorko": {
+      "catalogue_id": "CA-FOLK-040",
+      "design": "assets/source/art/bestiary_figures_821/urituorko.json",
+      "base_texture": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "crop": [
+        565,
+        3,
+        840,
+        307
+      ],
+      "eyes_uv": [
+        [
+          0.237,
+          0.217
+        ],
+        [
+          0.787,
+          0.226
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "nowet": {
+      "catalogue_id": "CA-FOLK-041",
+      "design": "assets/source/art/land_figures_819/nowet.json",
+      "base_texture": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "crop": [
+        1007,
+        3,
+        1251,
+        280
+      ],
+      "eyes_uv": [
+        [
+          0.235,
+          0.238
+        ],
+        [
+          0.78,
+          0.235
+        ]
+      ],
+      "treatment": "exposed face"
+    },
+    "maip": {
+      "catalogue_id": "CA-FOLK-042",
+      "design": "assets/source/art/bestiary_figures_821/maip.json",
+      "base_texture": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "crop": [
+        846,
+        3,
+        1119,
+        307
+      ],
+      "eyes_uv": [
+        [
+          0.225,
+          0.28
+        ],
+        [
+          0.748,
+          0.24
+        ]
+      ],
+      "treatment": "avian skull"
+    },
+    "huayrapuca": {
+      "catalogue_id": "CA-FOLK-056",
+      "design": "assets/source/art/distinct_forms_822/huayrapuca.json",
+      "base_texture": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "crop": [
+        844,
+        3,
+        1119,
+        306
+      ],
+      "eyes_uv": [
+        [
+          0.246,
+          0.276
+        ],
+        [
+          0.769,
+          0.287
+        ]
+      ],
+      "treatment": "exposed face"
+    }
+  }
+}
