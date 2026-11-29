@@ -107,12 +107,27 @@ class CaelumAppearance : Object play
             ?user.AppearanceDeathGloves:CaelumAppearanceHands.HasGloves(user);
         user.sprite=SpriteFor(profile.Race,profile.Sex,profile.BeastForm,profile.SkinTone,pose,user.AppearanceHasGloves);
         user.frame=pose%26;
+        int sample=CaelumPlayerActionMotion.Sample(user);
+        bool switchBank=user.VisualActionBank!=(sample>=0);
+        user.VisualActionBank=sample>=0;
+        if(sample>=0)
+        {
+            user.sprite=CaelumPlayerActionMotion.BankSprite(sample);
+            user.frame=sample%26;
+        }
+        int cardKey=sample>=0 && sample/CaelumPlayerActionMotion.SAMPLES==CaelumPlayerActionMotion.TAROT?1:-1;
+        if(user.VisualCardKey!=cardKey)
+        {
+            user.A_ChangeModel('None',13,"models/caelum/actions",'tarot.md3',13,
+                "graphics/caelum/icons",'ca_tarot_back.png',cardKey<0?CMDL_HIDEMODEL:0);
+            user.VisualCardKey=cardKey;
+        }
         if(user.DerivedStats!=null)
             user.Scale=ScaleFor(profile.Race,profile.Sex,profile.BeastForm,user.DerivedStats.ActorHeight,user.AppearanceHasGloves);
         if(authoredCrouch)user.crouchsprite=user.sprite;
         user.bNoSkin=true;
         CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves);
-        CaelumWornEquipment.Sync(user);
+        CaelumWornEquipment.Sync(user,switchBank);
         if(user.AppearanceHead==null)
         {
             user.AppearanceHead=CaelumAppearanceHead(Actor.Spawn("CaelumAppearanceHead",user.Pos,NO_REPLACE));
@@ -122,5 +137,6 @@ class CaelumAppearance : Object play
     }
 }
 
+#include "caelum/character/CaelumPlayerActionMotion.zs"
 #include "caelum/character/CaelumFamilyModels.zs"
 #include "caelum/character/CaelumWornEquipment.zs"

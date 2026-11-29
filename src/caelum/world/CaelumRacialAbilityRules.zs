@@ -119,7 +119,14 @@ class CaelumRacialAbilityRules : Object play
         if(user.CurrentAnima<=0 || user.CurrentAnima+1e-8<cost){Deactivate(user);return;}
         user.CurrentAnima=Max(0.0,user.CurrentAnima-cost);
         if(!user.RacialAbilityActive)
-        {user.RacialAbilityActive=true;effect.Started(user);}
+        {
+            user.RacialAbilityActive=true;
+            int gesture=effect.Race==CaelumConstants.RACE_BEAST_MAN?CaelumPlayerActionMotion.INSTINCT
+                :effect.Race==CaelumConstants.RACE_CAELITH?CaelumPlayerActionMotion.REACH
+                :effect.Race==CaelumConstants.RACE_GOBLIN?CaelumPlayerActionMotion.TRICK:CaelumPlayerActionMotion.RESOLVE;
+            CaelumPlayerActionMotion.Begin(user,gesture);
+            effect.Started(user);
+        }
         if(user.RacialAbility==effect)effect.Step(user,realStep);
     }
 }

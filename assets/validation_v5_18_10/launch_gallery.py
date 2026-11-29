@@ -33,6 +33,7 @@ parser.add_argument("--game",type=Path)
 parser.add_argument("--engine",type=Path)
 parser.add_argument("--output",type=Path,default=ROOT/"build/model-gallery")
 parser.add_argument("--check",action="store_true")
+parser.add_argument("--station",type=int,default=1)
 args = parser.parse_args()
 out = args.output.resolve()
 if args.game:
@@ -81,6 +82,8 @@ if args.check:
             commands.extend(["netevent fila_anterior","wait 5","netevent fila_siguiente","wait 5","quit"])
         (run/f"walk{start}.cfg").write_bytes(("; ".join(commands)+"\n").encode())
     binds.append("wait 140; exec walk0.cfg")
+if not args.check:
+    binds.append(f"wait 90; netevent fila_puesto {max(1,min(len(roster),args.station))}")
 cfg.write_bytes(("\n".join(binds)+"\n").encode())
 print("Galería 3D de Caelum Argenteum\nWASD para caminar. Ratón para mirar. RePág y AvPág para cambiar de puesto.\n"
       "1 Jugadores   2 Mandinga, Zupay y rata   3 Toro   4 Bestiario   5 Vestuario   6 Equipo",flush=True)

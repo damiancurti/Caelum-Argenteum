@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.34** - 2026-11-29.
+Documentation version: **5.18.35** - 2026-11-29.
 
-5.18.34: Swimmable atlas rivers, lakes and coastline. See HISTORY for evidence.
+5.18.35: Modular character action animation. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.

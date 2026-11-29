@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.34** - 2026-11-29.
+Documentation version: **5.18.35** - 2026-11-29.
+
+## 5.18.35 - Modular character action animation (#960)
+
+Twelve action clips cover racial and class gestures, seal channeling, tarot, stun, evasion, weapon draw and reload. Sixty samples on 315 modular attachments and the card share the same joints. A silent GZDoom run checked the twelve clips, return to rest, all fourteen player forms, and the first-person card. The rules probe exercised payment, rejection, changing equipment and the production class and status presentation.
 
 ## 5.18.34 - Swimmable atlas rivers, lakes and coastline (#957)
 

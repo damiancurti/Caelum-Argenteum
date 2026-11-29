@@ -85,6 +85,7 @@ class CaelumTarotSequence : Object play
             else user.UpdateHealthStateEffects();
         }
         else user.CurrentAnima-=CaelumConstants.TAROT_ACTIVATION_ANIMA;
+        CaelumPlayerActionMotion.Begin(user,CaelumPlayerActionMotion.TAROT);
         record.TarotCooldownTics=CaelumConstants.TAROT_COOLDOWN_SECONDS*TICRATE;
     }
 

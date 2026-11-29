@@ -3,17 +3,17 @@ class CaelumWornEquipment : Object play
 {
     static void UpdateSlot(CaelumPlayer body, int part, int key, String mesh, String skin = "")
     {
-        if(body.WornVisualKeys[part] == key) return;
         if(skin == "") skin=mesh;
         body.WornVisualKeys[part] = key;
         int slot = 7 + part;
-        body.A_ChangeModel('None', slot, "models/caelum/players/gear", Name(mesh..".md3"),
+        body.A_ChangeModel('None', slot, body.VisualActionBank?"models/caelum/actions/gear":"models/caelum/players/gear", Name(mesh..".md3"),
             slot, "models/caelum/players/gear", Name(skin..".png"), key < 0 ? CMDL_HIDEMODEL : 0);
     }
 
-    static void Sync(CaelumPlayer body)
+    static void Sync(CaelumPlayer body,bool force=false)
     {
-        if(body.health<=0 && body.WornVisualKeys[0]!=0) return;
+        bool frozen=body.health<=0 && body.WornVisualKeys[0]!=0;
+        if(frozen && !force)return;
         let weapon = body.WeaponModel;
         let shield = body.ShieldModel;
         let armor = body.ArmorModel;
@@ -25,10 +25,12 @@ class CaelumWornEquipment : Object play
         bool meal = rest!=null && CaelumRestState.MotionLocked(body)
             && (rest.MotionPhase==CaelumRestMotionData.EAT || rest.MotionPhase==CaelumRestMotionData.DRINK);
         int key = weapon!=null && weapon.Equipped && !meal ? 1+kind*3+tier-1 : -1;
-        if(body.WornVisualKeys[0]!=key)
+        if(frozen){key=body.WornVisualKeys[0];kind=key>0?(key-1)/3:0;tier=key>0?1+(key-1)%3:1;}
+        if(force || body.WornVisualKeys[0]!=key)
             UpdateSlot(body,0,key,key<0 ? "w0_1" : String.Format("w%d_%d",kind,tier));
         key = shield!=null && shield.Equipped ? 1+shield.ShieldType : -1;
-        if(body.WornVisualKeys[1]!=key)
+        if(frozen)key=body.WornVisualKeys[1];
+        if(force || body.WornVisualKeys[1]!=key)
             UpdateSlot(body,1,key,key<0 ? "s0" : String.Format("s%d",key-1));
         for(int i=0;i<CaelumConstants.ARMOR_SLOT_COUNT;i++)
         {
@@ -37,7 +39,14 @@ class CaelumWornEquipment : Object play
             bool helmet=i==CaelumConstants.ARMOR_SLOT_HEAD && key>0;
             int quality=helmet?Clamp(armor.Tier[i],1,3):1;
             if(helmet)key+=(quality-1)*(CaelumConstants.ARMOR_TYPE_HEAVY+1);
-            if(body.WornVisualKeys[i+2]!=key)
+            if(frozen)
+            {
+                key=body.WornVisualKeys[i+2];
+                kind=key>0?(key-1)%(CaelumConstants.ARMOR_TYPE_HEAVY+1):0;
+                helmet=i==CaelumConstants.ARMOR_SLOT_HEAD && key>0;
+                quality=helmet?1+(key-1)/(CaelumConstants.ARMOR_TYPE_HEAVY+1):1;
+            }
+            if(force || body.WornVisualKeys[i+2]!=key)
             {
                 String skin=String.Format("a%d_%d",i,key<0?0:kind);
                 String mesh=skin;

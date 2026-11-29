@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.34** - 2026-11-29.
+Documentation version: **5.18.35** - 2026-11-29.
 
 ## Detached residential interiors (#952)
 

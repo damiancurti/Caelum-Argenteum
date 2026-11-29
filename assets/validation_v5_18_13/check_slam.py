@@ -39,16 +39,16 @@ class SlamInspection : StaticEventHandler {
 }"""
 
 
-def stage_wad():
+def stage_wad(floor="FLAPISO", ceiling="FLATECH", wall="FLAPARED"):
     geometry = ['namespace="ZDoom";']
     for x, y in [(-310, -310), (-310, 240), (310, 240), (310, -310)]:
         geometry.append(f"vertex {{x={x};y={y};}}")
     geometry.append(
-        'sector {heightfloor=0;heightceiling=280;texturefloor="FLAPISO";textureceiling="FLATECH";lightlevel=224;}'
+        'sector {heightfloor=0;heightceiling=280;texturefloor="%s";textureceiling="%s";lightlevel=224;}' % (floor, ceiling)
     )
     for i in range(4):
         geometry += [
-            'sidedef {sector=0;texturemiddle="FLAPARED";}',
+            'sidedef {sector=0;texturemiddle="%s";}' % wall,
             f"linedef {{v1={i};v2={(i + 1) % 4};sidefront={i};blocking=true;}}",
         ]
     geometry.append(

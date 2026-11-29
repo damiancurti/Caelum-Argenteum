@@ -84,6 +84,9 @@ class CaelumPlayer : DoomPlayer
     CaelumAppearanceHead AppearanceHead;
     int AppearancePose;
     transient int FamilyVisualKey;
+    transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;
+    transient bool VisualActionBank;
+    int VisualGesture, VisualGestureStart, VisualGestureDuration;
     transient int WornVisualKeys[6];
     bool AppearanceHasGloves,AppearanceDeathGloves;
     // #861: referencias de presentación reconstruidas tras cargar o cambiar inventario.
@@ -4407,6 +4410,8 @@ class CaelumPlayer : DoomPlayer
 
     override void PreTravelled()
     {
+        VisualGestureDuration=0;
+        VisualWeaponKey=0;
         CaelumTargetSubscriptions.Invalidate(self);
         VoluntaryJumpActive = false;
         let journey = CaelumJourneyState.Get(self);
@@ -5932,6 +5937,7 @@ class CaelumPlayer : DoomPlayer
             UpdateHealthStateEffects();
             return;
         }
+        VisualGestureDuration=0;
         CaelumUtilityStaff.EndEmission(self);
         let tarotDeathRecord=GetPersistentCharacterState(false);
         if(tarotDeathRecord!=null)tarotDeathRecord.UnifiedTarotTics=0;
@@ -6156,6 +6162,7 @@ class CaelumPlayer : DoomPlayer
             if (LastEvasionRollPercent < LastEvasionChancePercent)
             {
                 LastEvasionSucceeded = true;
+                CaelumPlayerActionMotion.Begin(self,CaelumPlayerActionMotion.EVADE);
                 AddCombatAdrenaline(
                     CaelumConstants.ADRENALINE_GAIN_ON_EVASION,
                     CaelumConstants.ADRENALINE_EVENT_EVASION
@@ -7681,6 +7688,7 @@ class CaelumPlayer : DoomPlayer
             && CaelumRangedRules.IsFirearm(WeaponModel.WeaponType),
             Vel.XY.Length()>0.01,level.time<WorldCarbineShotUntil,
             RangedReloadActive ? RangedReloadRemainingSeconds : 0,RangedReloadTotalSeconds);
+        CaelumPlayerActionMotion.ObserveWeapon(self);
         if(!ApplyCustomWorldVisual())CaelumAppearance.Apply(self);
     }
 
