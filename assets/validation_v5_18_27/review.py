@@ -62,7 +62,7 @@ def main():
     parser.add_argument('--prueba',action='store_true')
     parser.add_argument('--animal',type=int,choices=range(7),default=0)
     args=parser.parse_args()
-    version=re.search(r'Current release:\s*([\d.]+[a-z]?)',(ROOT/'README.md').read_text('utf8'))[1]
+    version=re.search(r'Current release:\s*(\d+\.\d+\.\d+[a-z]?)',(ROOT/'README.md').read_text('utf8'))[1]
     game=(args.game or ROOT/f'build/CaelumArgenteum-{version}-animales/caelum_argenteum.ipk3').resolve()
     if not game.is_file() and not args.game:
         subprocess.run([sys.executable,str(ROOT/'build_release.py'),'--output',str(game.parent)],check=True)
