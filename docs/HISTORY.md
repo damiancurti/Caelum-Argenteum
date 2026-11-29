@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.44** - 2026-11-29.
+Documentation version: **5.18.45** - 2026-11-29.
+
+## 5.18.45 - Solid atlas dwellings and framed street entrances (#981)
+
+The 377 added house interiors span 37 atlas sheets. All 26 entries on sheets 55 and 56 passed native Use in both directions. Existing hubs, 41 puzzle barriers and 608 access points for landmarks and services passed the geometry audit. The managed launcher reopened old saves made inside the former street rooms.
 
 ## 5.18.44 - Sculpted faces for the remaining modeled bestiary (#980)
 

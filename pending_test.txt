@@ -112,3 +112,8 @@ CA980-REVIEW | Origin: 5.18.44 / #980
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open sala and inspect the creatures from the front and side during rest, strike and fall. Check the Pombero, Umita and Tanu.
 Expected: Face shading follows the sculpted shapes. Exposed eyes sit beneath their rims; the ceremonial hood remains opaque.
+
+CA981-REVIEW | Origin: 5.18.45 / #981
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Type barrio 55 or barrio 56 in the atlas terminal. Inspect the framed street door, press Use to enter, then Use to return. Explore each of the three housing groups.
+Expected: There are thirteen separate houses per sheet. Each door returns to its own street location. The Nahuel Huapi dock stays open.
