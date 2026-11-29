@@ -8,11 +8,13 @@ import re
 import zipfile
 try:
     from .source_integrity import matches_source_digest
-    from .generate_cuero_model import geometry, poses, surface
+    from .generate_cuero_model import geometry as original_geometry, poses, surface
+    from .bestiary_eye_sockets import cuero
     from .generate_nahuelito_model import Mesh, md3, fixed
 except ImportError:
     from source_integrity import matches_source_digest
-    from generate_cuero_model import geometry, poses, surface
+    from generate_cuero_model import geometry as original_geometry, poses, surface
+    from bestiary_eye_sockets import cuero
     from generate_nahuelito_model import Mesh, md3, fixed
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'assets/source/art/cuero_660'
@@ -40,6 +42,9 @@ def deform(point,control,design,rig):
     x*=control['radial_scale'];y*=control['radial_scale'];z*=control['vertical_scale']
     roll=math.radians(control['roll'])
     return (x,y*math.cos(roll)-z*math.sin(roll),y*math.sin(roll)+z*math.cos(roll))
+
+def geometry(design):
+    return cuero(original_geometry,design,surface)
 
 def output_files():
     config=json.loads((SOURCE/'ANIMATION.json').read_text(encoding='utf-8'))

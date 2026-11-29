@@ -7,9 +7,11 @@ import math
 import re
 import zipfile
 try:
-    from .generate_nahuelito_model import geometry, poses, md3, fixed, rotate_x
+    from .generate_nahuelito_model import geometry as original_geometry, poses, md3, fixed, rotate_x
+    from .bestiary_eye_sockets import nahuelito
 except ImportError:
-    from generate_nahuelito_model import geometry, poses, md3, fixed, rotate_x
+    from generate_nahuelito_model import geometry as original_geometry, poses, md3, fixed, rotate_x
+    from bestiary_eye_sockets import nahuelito
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'assets/source/art/nahuelito_662'
 MODEL_PATH='models/caelum/folklore/nahuelito662'
@@ -39,6 +41,9 @@ def deform(point,part,control,design,rig):
     point=rotate(point,rig['neck_pivot'],control['neck_yaw']*neck,'z')
     point=rotate(point,rig['tail_pivot'],control['tail_yaw']*tail,'z')
     return rotate_x(point,(0,0,0),math.radians(control['body_roll']))
+
+def geometry(design):
+    return nahuelito(original_geometry,design)
 
 def output_files():
     config=json.loads((SOURCE/'ANIMATION.json').read_text(encoding='utf-8'))

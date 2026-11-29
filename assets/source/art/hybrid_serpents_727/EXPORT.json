@@ -308,8 +308,8 @@
     "mboi_tui": {
       "actor": "CaelumBestiary048",
       "catalogue_id": "CA-FOLK-048",
-      "vertices": 10444,
-      "triangles": 17064,
+      "vertices": 10332,
+      "triangles": 16324,
       "hierarchical_parts": 43,
       "surfaces": [
         {
@@ -319,23 +319,23 @@
         },
         {
           "material": "atlas",
-          "vertices": 4096,
-          "triangles": 6582
+          "vertices": 4095,
+          "triangles": 6557
         },
         {
           "material": "atlas",
-          "vertices": 1788,
-          "triangles": 2640
+          "vertices": 1911,
+          "triangles": 2717
         },
         {
           "material": "iris",
-          "vertices": 310,
-          "triangles": 576
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 186,
-          "triangles": 336
+          "vertices": 168,
+          "triangles": 72
         }
       ],
       "native_bounds": [
@@ -539,7 +539,7 @@
           ],
           "max": [
             68.78047967547084,
-            31.47616718708491,
+            30.889094143783392,
             57.02366957485859
           ]
         },
@@ -551,7 +551,7 @@
           ],
           "max": [
             75.30905742726586,
-            36.069752641421175,
+            35.468854229070764,
             59.53482736040013
           ]
         },
@@ -611,7 +611,7 @@
           ],
           "max": [
             73.75201842307172,
-            34.967370703131635,
+            34.369781406109524,
             56.960787525545086
           ]
         }
@@ -652,8 +652,8 @@
     "mboi_yagua": {
       "actor": "CaelumBestiary052",
       "catalogue_id": "CA-FOLK-052",
-      "vertices": 10574,
-      "triangles": 17472,
+      "vertices": 10462,
+      "triangles": 16752,
       "hierarchical_parts": 43,
       "surfaces": [
         {
@@ -664,22 +664,22 @@
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 6644
+          "triangles": 6634
         },
         {
           "material": "atlas",
-          "vertices": 1764,
-          "triangles": 2698
+          "vertices": 1896,
+          "triangles": 2780
         },
         {
           "material": "iris",
-          "vertices": 310,
-          "triangles": 576
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 341,
-          "triangles": 624
+          "vertices": 323,
+          "triangles": 360
         }
       ],
       "native_bounds": [
@@ -1006,22 +1006,22 @@
     "assets/source/art/hybrid_serpents_727/mboi_tui.json": "f91d4d52b9e0036e444f1a8fc76b1734174e474b24c735363cd90c08742f04a5",
     "assets/source/art/hybrid_serpents_727/mboi_yagua.json": "a05a95a294899b769ddfc8c4c2ad8e948b24d6a21be57ef18f1541380d1ae9dc",
     "assets/source/art/hybrid_serpents_727/MATERIALS_PROMPT.json": "f1b3ef0ca9e31d027e6b39095f96582b7a5a8158e24577b2844ba74b5c208a5d",
-    "assets/generators/generate_hybrid_serpent_models.py": "96b5bb979f6c314c59cacf614ed4a4ee29117bb752b86260b94ac515dd6a0ae4",
-    "assets/generators/generate_serpent_models.py": "e4f9abc0a3c372551fe555a232c4799a05d6aa57703fb865c6393f4236151cca",
+    "assets/generators/generate_hybrid_serpent_models.py": "bbc0362783822128cb7bb15a942512196344b91abc898917ece1d690f9b68dfd",
+    "assets/generators/generate_serpent_models.py": "adfb0e885c4c74a5fb48977b4da5222a94115c71988057b7a44e654ebcf38c5d",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
     "assets/generators/generate_duende_models.py": "243d46cee79b1723f6b7ac9bd0b8c0c4f87b37f463cf8540cd7d51be2800511f",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2"
   },
   "sha256": {
-    "models/caelum/folklore/hybrid_serpents/mboi_tui.md3": "35122a7e580ab06662102013c77a681daf9fd43314b663423e3bd28e2629c83d",
+    "models/caelum/folklore/hybrid_serpents/mboi_tui.md3": "62554ffdef7846c6a660fb0257c835e8f5e24ce33342e48068660e004f7ee694",
     "models/caelum/folklore/hybrid_serpents/materials.png": "a2c88dc7380f27bcec9039489cb235430eb3ba9ac6bd80314e081445f853c0e0",
     "models/caelum/folklore/hybrid_serpents/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/hybrid_serpents/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "editable/mboi_tui.obj": "2b413c8f70f1e32caf46a09a25ff935ebf7671cadb704b5bfa3a5622551f2503",
+    "editable/mboi_tui.obj": "f9d35783750145d82c237e4562eb9f06cf30cfb7476c196f367b41208a9418ce",
     "editable/mboi_tui.mtl": "0529e9b3b123f899fab9991be87807dea2eaab0b5795f8613185bf6fa1338868",
-    "models/caelum/folklore/hybrid_serpents/mboi_yagua.md3": "725447aac7746c275e261f5733851aa46447083508228609f5e0309bd8644856",
-    "editable/mboi_yagua.obj": "11f2340e596b3822de35bb973113252de644a3e9cd68fadca7c5d04841016621",
+    "models/caelum/folklore/hybrid_serpents/mboi_yagua.md3": "c5df176749b506411185a345697062b70c2bfb7300cc96d9473699e656444065",
+    "editable/mboi_yagua.obj": "34664563e09f92db16ff735b91eb3803d14db66721851c0fbc53167438b10f0b",
     "editable/mboi_yagua.mtl": "0529e9b3b123f899fab9991be87807dea2eaab0b5795f8613185bf6fa1338868",
     "caelum/data/hybrid_serpent_combat.modeldef": "6a23a3dda8d699a75a166bd92d367dddabc65174b5e6aa36bd701b84f6e356be"
   }

@@ -28,7 +28,7 @@
   "CaelumBestiary029": {
     "source": "assets/source/art/apparitions_797",
     "model": "src/models/caelum/folklore/apparitions/mulanima_fall.md3",
-    "sha256": "15e63e1d8b167eed2bdb8a83092f399e81cb6dda164ed17cb0a8b3cf79d74210",
+    "sha256": "e7e3278039ab811079c566244c8db5a381afa6ffb8d2e9e663ef11b89c8a766e",
     "heights": [
       99.698,
       94.081,
@@ -41,7 +41,7 @@
   "CaelumBestiary030": {
     "source": "assets/source/art/apparitions_797",
     "model": "src/models/caelum/folklore/apparitions/chancho_lata_fall.md3",
-    "sha256": "ba8f79f80bd007a21f8e76e5412bec5e19a9ebee6f4a0b0f4c5852756d546caa",
+    "sha256": "a442b8e3e99c937525ae912097e754ee5201987411f5381764f047cab6e96ae1",
     "heights": [
       100.317,
       104.501,
@@ -54,7 +54,7 @@
   "CaelumBestiary043": {
     "source": "assets/source/art/quadrupeds_787",
     "model": "src/models/caelum/folklore/quadrupeds/familiar_fall.md3",
-    "sha256": "cda1f922e7379e3223d75852b26c2d8c7c46114bce6a96e926475a483f514665",
+    "sha256": "c3e7dfca0ea550398c227c887988bd302609fd5dbde880c7af00b9ec4ca59d87",
     "heights": [
       99.549,
       96.494,
@@ -67,7 +67,7 @@
   "CaelumBestiary047": {
     "source": "assets/source/art/teju_791",
     "model": "src/models/caelum/folklore/teju/teju_jagua_fall.md3",
-    "sha256": "ac8d5cbb2e5da53d92623b497ec91c605c3d367f08743bfa425cd0d9f480b476",
+    "sha256": "1cfad979d28c88f3c8498184fb11bc127a153dca91aa1f6271f4a488ec37c9de",
     "heights": [
       100.037,
       103.52,
@@ -80,7 +80,7 @@
   "CaelumBestiary050": {
     "source": "assets/source/art/quadrupeds_787",
     "model": "src/models/caelum/folklore/quadrupeds/ao_ao_fall.md3",
-    "sha256": "09a403f933a2a6c3ed5c37d8c94c57d9eafbc4e88398187c3d75c25a4e891975",
+    "sha256": "03ad983f0b33d9ab729cf303c24e3b55b4d8bbe4f281952e70ea8b70f747421e",
     "heights": [
       99.923,
       100.73,
@@ -93,7 +93,7 @@
   "CaelumBestiary055": {
     "source": "assets/source/art/nahuelito_662",
     "model": "src/models/caelum/folklore/nahuelito662/nahuelito_fall.md3",
-    "sha256": "da32fb1772c4f0d909e2288da8f7e64e3457e3cc03218a51502414d0bab2c181",
+    "sha256": "59c98f5fa6f98205ce18cde3931e94537af927c9dbb627ad49a48a95e9225697",
     "heights": [
       222.705,
       193.91,
@@ -119,7 +119,7 @@
   "CaelumBestiary057": {
     "source": "assets/source/art/kasogonaga_795",
     "model": "src/models/caelum/folklore/kasogonaga/kasogonaga_fall.md3",
-    "sha256": "dc266430737c58d88e8a8f9c2c46562f9e8e3175eb4de71d88a568d70cc44d54",
+    "sha256": "4c687212c4505279b7e8bc51eea855ab56aad15e3a77cb2cf3d1dfd9e76dfed8",
     "heights": [
       100.193,
       108.02,

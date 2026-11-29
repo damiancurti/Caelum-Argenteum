@@ -1,0 +1,1540 @@
+{
+  "issue": 970,
+  "release": "5.18.40",
+  "package_sha256": "3959fe4ff4614ca8ee8da0010e8fbe2b76ca4c5881bdf670ebd80b8eae8dc083",
+  "baseline_package_sha256": "868228c6e47f0a2c5e223d0c2083eaa7c452d3815f9cc94b6886a85252543937",
+  "geometry": {
+    "species": 20,
+    "eyes": 52,
+    "minimum_recess": 0.10733,
+    "maximum_recess": 0.75816,
+    "directly_visible": 50,
+    "visible_within_12_degrees": 52
+  },
+  "native_meshes": {
+    "models": 47,
+    "distinct_shader_images": 39,
+    "triangle_frame_samples": 17209029,
+    "animation_frames": 822,
+    "previously_zero_area": 76793,
+    "final_zero_area": 57355,
+    "new_zero_area_witnesses": 0,
+    "procedure": "Each surviving zero-area triangle has the same frame ordinal, quantized XYZ vertices and multiplicity in 5.18.39. Every native index is valid. Every referenced original shader image is byte-identical in both releases."
+  },
+  "catalogue_coverage": {
+    "authored facial image projected on a continuous mesh": 30,
+    "headless figure with empty collar": 1,
+    "painted continuous face and cranium": 5,
+    "recessed socket in the original exterior facial surface": 20,
+    "shared sculpted humanoid head and eye treatment (#958)": 2
+  },
+  "assigned_treatment": {
+    "CA-FOLK-001": {
+      "name": "Brujas y brujos",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-002": {
+      "name": "Brujas y brujos de la Salamanca",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-003": {
+      "name": "Lobizón / Luisón",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-004": {
+      "name": "Runa Uturunco / Uturunco",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-005": {
+      "name": "Ucumar / Ucumarí",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-006": {
+      "name": "Pombero",
+      "treatment": "painted continuous face and cranium"
+    },
+    "CA-FOLK-007": {
+      "name": "Yasí Yateré / Jasy Jaterê",
+      "treatment": "painted continuous face and cranium"
+    },
+    "CA-FOLK-008": {
+      "name": "Curupí / Kurupí",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-009": {
+      "name": "Mikilo",
+      "treatment": "painted continuous face and cranium"
+    },
+    "CA-FOLK-010": {
+      "name": "Coquena",
+      "treatment": "painted continuous face and cranium"
+    },
+    "CA-FOLK-011": {
+      "name": "Yastay / Llastay",
+      "treatment": "painted continuous face and cranium"
+    },
+    "CA-FOLK-012": {
+      "name": "Sachayoj",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-013": {
+      "name": "Caá Porá",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-014": {
+      "name": "Caá Yarí",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-015": {
+      "name": "Zapam Zucum",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-016": {
+      "name": "Pericana",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-017": {
+      "name": "Solapa",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-018": {
+      "name": "Mandinga",
+      "treatment": "shared sculpted humanoid head and eye treatment (#958)"
+    },
+    "CA-FOLK-019": {
+      "name": "Zupay / Supay",
+      "treatment": "shared sculpted humanoid head and eye treatment (#958)"
+    },
+    "CA-FOLK-020": {
+      "name": "Nóshtex / Nosjthej",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-021": {
+      "name": "Xalpen",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-022": {
+      "name": "Shoort",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-023": {
+      "name": "Tanu",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-024": {
+      "name": "Halaháches / Kótaix",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-025": {
+      "name": "Matan",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-026": {
+      "name": "Ulen",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-027": {
+      "name": "Luz Mala",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-028": {
+      "name": "Umita",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-029": {
+      "name": "Mulánima / Almamula",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-030": {
+      "name": "Chancho de Lata",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-031": {
+      "name": "La Viuda",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-032": {
+      "name": "La Llorona",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-033": {
+      "name": "Futre",
+      "treatment": "headless figure with empty collar"
+    },
+    "CA-FOLK-034": {
+      "name": "Anchimallén",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-035": {
+      "name": "Chonchón / Tué Tué",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-036": {
+      "name": "Gualicho",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-037": {
+      "name": "Pampayoj",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-038": {
+      "name": "Mayu Maman",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-039": {
+      "name": "Orko Maman",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-040": {
+      "name": "Uritu Orko",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-041": {
+      "name": "Nowet",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-042": {
+      "name": "Máip",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-043": {
+      "name": "Familiar",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-044": {
+      "name": "Basilisco criollo",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-045": {
+      "name": "Cachirú / Cachurú",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-046": {
+      "name": "Kakuy / Cacuy",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-047": {
+      "name": "Tejú Jaguá / Teyú Yaguá",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-048": {
+      "name": "Mbói Tu’ĩ",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-049": {
+      "name": "Moñái",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-050": {
+      "name": "Ao Ao",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-051": {
+      "name": "Mbói Tatá",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-052": {
+      "name": "Mbói Yaguá",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-053": {
+      "name": "Cuero / Cuero Uñudo",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-054": {
+      "name": "Peuchén / Piuchén",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-055": {
+      "name": "Nahuelito",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-056": {
+      "name": "Huayrapuca",
+      "treatment": "authored facial image projected on a continuous mesh"
+    },
+    "CA-FOLK-057": {
+      "name": "Kasogonaga",
+      "treatment": "recessed socket in the original exterior facial surface"
+    },
+    "CA-FOLK-058": {
+      "name": "Kélenken",
+      "treatment": "recessed socket in the original exterior facial surface"
+    }
+  },
+  "exposure_by_subject": {
+    "ao_ao": {
+      "camera_anchor": [
+        43.183523,
+        -7.680884,
+        78.746425
+      ],
+      "depths_source_units": [
+        0.4212,
+        0.4212
+      ],
+      "eye_radius_md3": 1.77815,
+      "eyes": 2,
+      "model": "models/caelum/folklore/quadrupeds/ao_ao.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            43.183523,
+            -7.680884,
+            78.746425
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            43.183523,
+            7.680884,
+            78.746425
+          ]
+        }
+      ]
+    },
+    "basilisco": {
+      "camera_anchor": [
+        16.003195,
+        -5.727105,
+        78.155502
+      ],
+      "depths_source_units": [
+        0.50544,
+        0.50544
+      ],
+      "eye_radius_md3": 2.05755,
+      "eyes": 2,
+      "model": "models/caelum/folklore/basilisco/basilisco.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            16.003195,
+            -5.727105,
+            78.155502
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            16.003195,
+            5.727105,
+            78.155502
+          ]
+        }
+      ]
+    },
+    "cachiru": {
+      "camera_anchor": [
+        18.12879,
+        -6.307497,
+        84.581674
+      ],
+      "depths_source_units": [
+        0.64584,
+        0.64584
+      ],
+      "eye_radius_md3": 3.22383,
+      "eyes": 2,
+      "model": "models/caelum/folklore/avian/cachiru.md3",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "left_facial_disk",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            18.12879,
+            -6.307497,
+            84.581674
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "right_facial_disk",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            18.12879,
+            6.307497,
+            84.581674
+          ]
+        }
+      ]
+    },
+    "chancho_lata": {
+      "camera_anchor": [
+        62.083978,
+        -16.294445,
+        62.195979
+      ],
+      "depths_source_units": [
+        0.34595,
+        0.34595
+      ],
+      "eye_radius_md3": 3.51783,
+      "eyes": 2,
+      "model": "models/caelum/folklore/apparitions/chancho_lata.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium_plate_5",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            62.083978,
+            -16.294445,
+            62.195979
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium_plate_6",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            62.148286,
+            16.278855,
+            62.148286
+          ]
+        }
+      ]
+    },
+    "cuero": {
+      "camera_anchor": [
+        19.944299,
+        -9.608826,
+        8.107107
+      ],
+      "depths_source_units": [
+        0.364,
+        0.364
+      ],
+      "eye_radius_md3": 2.06634,
+      "eyes": 2,
+      "model": "models/caelum/folklore/cuero660/cuero.md3",
+      "normal": [
+        0.699999999977147,
+        0.0,
+        0.7141428428766854
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.699999999977147,
+            0.0,
+            0.7141428428766854
+          ],
+          "host": "body",
+          "iris_material": "iris",
+          "label": "-10",
+          "native_pupil": [
+            19.944299,
+            -9.608826,
+            8.107107
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.699999999977147,
+            0.0,
+            0.7141428428766854
+          ],
+          "host": "body",
+          "iris_material": "iris",
+          "label": "10",
+          "native_pupil": [
+            19.953769,
+            9.608826,
+            9.294761
+          ]
+        }
+      ]
+    },
+    "familiar": {
+      "camera_anchor": [
+        49.238095,
+        -9.136257,
+        88.571429
+      ],
+      "depths_source_units": [
+        0.4212,
+        0.4212
+      ],
+      "eye_radius_md3": 2.0,
+      "eyes": 2,
+      "model": "models/caelum/folklore/quadrupeds/familiar.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            49.238095,
+            -9.136257,
+            88.571429
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            49.238095,
+            9.136257,
+            88.571429
+          ]
+        }
+      ]
+    },
+    "kakuy": {
+      "camera_anchor": [
+        18.357317,
+        -6.44296,
+        86.398196
+      ],
+      "depths_source_units": [
+        0.75816,
+        0.75816
+      ],
+      "eye_radius_md3": 3.86578,
+      "eyes": 2,
+      "model": "models/caelum/folklore/avian/kakuy.md3",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "left_facial_disk",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            18.357317,
+            -6.44296,
+            86.398196
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "right_facial_disk",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            18.357317,
+            6.44296,
+            86.398196
+          ]
+        }
+      ]
+    },
+    "kasogonaga": {
+      "camera_anchor": [
+        56.199818,
+        -11.136107,
+        68.001779
+      ],
+      "depths_source_units": [
+        0.44928,
+        0.44928
+      ],
+      "eye_radius_md3": 2.24799,
+      "eyes": 2,
+      "model": "models/caelum/folklore/kasogonaga/kasogonaga.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            56.199818,
+            -11.136107,
+            68.001779
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            56.199818,
+            11.136107,
+            68.001779
+          ]
+        }
+      ]
+    },
+    "kelenken": {
+      "camera_anchor": [
+        18.775285,
+        -6.71916,
+        91.655143
+      ],
+      "depths_source_units": [
+        0.50544,
+        0.50544
+      ],
+      "eye_radius_md3": 2.41397,
+      "eyes": 2,
+      "model": "models/caelum/folklore/avian/kelenken.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            18.775285,
+            -6.71916,
+            91.655143
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            18.775285,
+            6.71916,
+            91.655143
+          ]
+        }
+      ]
+    },
+    "lobizon": {
+      "camera_anchor": [
+        6.668446,
+        -4.587157,
+        86.915979
+      ],
+      "depths_source_units": [
+        0.10733,
+        0.10733
+      ],
+      "eye_radius_md3": 0.58112,
+      "eyes": 2,
+      "model": "models/caelum/folklore/beastmen/lobizon.md3",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            6.668446,
+            -4.587157,
+            86.915979
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            6.668263,
+            4.587157,
+            86.91598
+          ]
+        }
+      ]
+    },
+    "mboi_tata": {
+      "camera_anchor": [
+        24.0,
+        -6.132593,
+        83.918705
+      ],
+      "depths_source_units": [
+        0.39312,
+        0.39312
+      ],
+      "eye_radius_md3": 1.5,
+      "eyes": 2,
+      "model": "models/caelum/folklore/serpents/mboi_tata.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_left",
+          "native_pupil": [
+            24.0,
+            -6.132593,
+            83.918705
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_right",
+          "native_pupil": [
+            24.0,
+            6.132593,
+            83.918705
+          ]
+        }
+      ]
+    },
+    "mboi_tui": {
+      "camera_anchor": [
+        24.0,
+        -7.35254,
+        89.9937
+      ],
+      "depths_source_units": [
+        0.44928,
+        0.44928
+      ],
+      "eye_radius_md3": 1.6,
+      "eyes": 2,
+      "model": "models/caelum/folklore/hybrid_serpents/mboi_tui.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "face_left",
+          "iris_material": "iris",
+          "label": "eye_left",
+          "native_pupil": [
+            24.0,
+            -7.35254,
+            89.9937
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "face_right",
+          "iris_material": "iris",
+          "label": "eye_right",
+          "native_pupil": [
+            24.0,
+            7.35254,
+            89.9937
+          ]
+        }
+      ]
+    },
+    "mboi_yagua": {
+      "camera_anchor": [
+        24.0,
+        -6.016795,
+        90.9937
+      ],
+      "depths_source_units": [
+        0.4212,
+        0.4212
+      ],
+      "eye_radius_md3": 1.8,
+      "eyes": 2,
+      "model": "models/caelum/folklore/hybrid_serpents/mboi_yagua.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_left",
+          "native_pupil": [
+            24.0,
+            -6.016795,
+            90.9937
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_right",
+          "native_pupil": [
+            24.0,
+            6.016795,
+            90.9937
+          ]
+        }
+      ]
+    },
+    "monai": {
+      "camera_anchor": [
+        24.0,
+        -6.132593,
+        83.918705
+      ],
+      "depths_source_units": [
+        0.39312,
+        0.39312
+      ],
+      "eye_radius_md3": 1.5,
+      "eyes": 2,
+      "model": "models/caelum/folklore/serpents/monai.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_left",
+          "native_pupil": [
+            24.0,
+            -6.132593,
+            83.918705
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "eye_right",
+          "native_pupil": [
+            24.0,
+            6.132593,
+            83.918705
+          ]
+        }
+      ]
+    },
+    "mulanima": {
+      "camera_anchor": [
+        25.50334,
+        -6.115404,
+        75.246758
+      ],
+      "depths_source_units": [
+        0.67392,
+        0.67392
+      ],
+      "eye_radius_md3": 2.02527,
+      "eyes": 2,
+      "model": "models/caelum/folklore/apparitions/mulanima.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            25.50334,
+            -6.115404,
+            75.246758
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            25.50334,
+            6.115404,
+            75.246758
+          ]
+        }
+      ]
+    },
+    "nahuelito": {
+      "camera_anchor": [
+        102.0,
+        -11.410018,
+        214.100121
+      ],
+      "depths_source_units": [
+        0.50232,
+        0.50232
+      ],
+      "eye_radius_md3": 2.73,
+      "eyes": 2,
+      "model": "models/caelum/folklore/nahuelito662/nahuelito.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "-1",
+          "native_pupil": [
+            102.0,
+            -11.410018,
+            214.100121
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "iris",
+          "label": "1",
+          "native_pupil": [
+            102.0,
+            10.295303,
+            214.100121
+          ]
+        }
+      ]
+    },
+    "peuchen": {
+      "camera_anchor": [
+        31.297974,
+        -4.141338,
+        87.007711
+      ],
+      "depths_source_units": [
+        0.23868,
+        0.23868
+      ],
+      "eye_radius_md3": 1.57658,
+      "eyes": 2,
+      "model": "models/caelum/folklore/peuchen/peuchen.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "left_eye",
+          "native_pupil": [
+            31.297974,
+            -4.141338,
+            87.007711
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "cranium",
+          "iris_material": "iris",
+          "label": "right_eye",
+          "native_pupil": [
+            31.297974,
+            4.141338,
+            87.007711
+          ]
+        }
+      ]
+    },
+    "teju_jagua": {
+      "camera_anchor": [
+        15.55645,
+        -4.013511,
+        94.781768
+      ],
+      "depths_source_units": [
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745,
+        0.22745
+      ],
+      "eye_radius_md3": 0.91319,
+      "eyes": 14,
+      "model": "models/caelum/folklore/teju/teju_jagua.md3",
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.49999999999999994,
+            -0.8660254037844387,
+            0.0
+          ],
+          "host": "h0_cranium",
+          "iris_material": "iris",
+          "label": "h0_left_eye",
+          "native_pupil": [
+            37.026542,
+            -34.204584,
+            54.517636
+          ]
+        },
+        {
+          "clearance_angle": 12,
+          "direction": [
+            0.48907380036690284,
+            0.847100670886274,
+            -0.20791169081775934
+          ],
+          "host": "h0_cranium",
+          "iris_material": "iris",
+          "label": "h0_right_eye",
+          "native_pupil": [
+            41.040053,
+            -27.252978,
+            54.517636
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.17364817766693033,
+            -0.984807753012208,
+            0.0
+          ],
+          "host": "h1_cranium",
+          "iris_material": "iris",
+          "label": "h1_left_eye",
+          "native_pupil": [
+            44.577675,
+            -14.499412,
+            60.154614
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.17364817766693033,
+            0.984807753012208,
+            0.0
+          ],
+          "host": "h1_cranium",
+          "iris_material": "iris",
+          "label": "h1_right_eye",
+          "native_pupil": [
+            45.971553,
+            -6.594338,
+            60.154614
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.17364817766693033,
+            -0.984807753012208,
+            0.0
+          ],
+          "host": "h2_cranium",
+          "iris_material": "iris",
+          "label": "h2_left_eye",
+          "native_pupil": [
+            45.971553,
+            6.594338,
+            60.154614
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.17364817766693033,
+            0.984807753012208,
+            0.0
+          ],
+          "host": "h2_cranium",
+          "iris_material": "iris",
+          "label": "h2_right_eye",
+          "native_pupil": [
+            44.577675,
+            14.499412,
+            60.154614
+          ]
+        },
+        {
+          "clearance_angle": 12,
+          "direction": [
+            0.6691306063588582,
+            -0.7431448254773944,
+            0.0
+          ],
+          "host": "h3_cranium",
+          "iris_material": "iris",
+          "label": "h3_left_eye",
+          "native_pupil": [
+            41.040053,
+            27.252978,
+            54.517636
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.49999999999999994,
+            0.8660254037844387,
+            0.0
+          ],
+          "host": "h3_cranium",
+          "iris_material": "iris",
+          "label": "h3_right_eye",
+          "native_pupil": [
+            37.026542,
+            34.204584,
+            54.517636
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.39073112848927377,
+            -0.9205048534524404,
+            0.0
+          ],
+          "host": "h4_cranium",
+          "iris_material": "iris",
+          "label": "h4_left_eye",
+          "native_pupil": [
+            20.831337,
+            -24.20391,
+            77.870833
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.39073112848927377,
+            0.9205048534524404,
+            0.0
+          ],
+          "host": "h4_cranium",
+          "iris_material": "iris",
+          "label": "h4_right_eye",
+          "native_pupil": [
+            23.967745,
+            -16.814997,
+            77.870833
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "host": "h5_cranium",
+          "iris_material": "iris",
+          "label": "h5_left_eye",
+          "native_pupil": [
+            15.55645,
+            -4.013511,
+            94.781768
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "host": "h5_cranium",
+          "iris_material": "iris",
+          "label": "h5_right_eye",
+          "native_pupil": [
+            15.55645,
+            4.013511,
+            94.781768
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            0.39073112848927377,
+            -0.9205048534524404,
+            0.0
+          ],
+          "host": "h6_cranium",
+          "iris_material": "iris",
+          "label": "h6_left_eye",
+          "native_pupil": [
+            23.967745,
+            16.814997,
+            77.870833
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            -0.39073112848927377,
+            0.9205048534524404,
+            0.0
+          ],
+          "host": "h6_cranium",
+          "iris_material": "iris",
+          "label": "h6_right_eye",
+          "native_pupil": [
+            20.831337,
+            24.20391,
+            77.870833
+          ]
+        }
+      ]
+    },
+    "ucumar": {
+      "camera_anchor": [
+        7.041707,
+        -5.715824,
+        91.78103
+      ],
+      "depths_source_units": [
+        0.10733,
+        0.10733
+      ],
+      "eye_radius_md3": 0.6136,
+      "eyes": 2,
+      "model": "models/caelum/folklore/beastmen/ucumar.md3",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            7.041707,
+            -5.715824,
+            91.78103
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            7.041514,
+            5.715824,
+            91.781031
+          ]
+        }
+      ]
+    },
+    "uturunco": {
+      "camera_anchor": [
+        7.041707,
+        -5.134554,
+        91.78103
+      ],
+      "depths_source_units": [
+        0.10733,
+        0.10733
+      ],
+      "eye_radius_md3": 0.6136,
+      "eyes": 2,
+      "model": "models/caelum/folklore/beastmen/uturunco.md3",
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sightlines": [
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            7.041707,
+            -5.134554,
+            91.78103
+          ]
+        },
+        {
+          "clearance_angle": 0,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "host": "head",
+          "iris_material": "eye",
+          "label": "head",
+          "native_pupil": [
+            7.041514,
+            5.134554,
+            91.781031
+          ]
+        }
+      ]
+    }
+  },
+  "native_gallery": {
+    "engine": "GZDoom 4.14.2",
+    "renderer": "Vulkan",
+    "audio": 0,
+    "cases": "Two settled camera angles for each of 20 subjects, plus a separate two-angle visit to each of seven Teju Jagua heads.",
+    "inspection": "All twenty species and seven individual heads show the fitted eye in the primary view. At 30 degrees, nearby horns, muzzles, or neighboring heads hide some sightlines (for example Ao Ao and Ucumar).",
+    "actor": "Isolated stand-ins bound directly to each production MD3 and original internal shaders."
+  },
+  "author_acceptance": "Pending author inspection."
+}

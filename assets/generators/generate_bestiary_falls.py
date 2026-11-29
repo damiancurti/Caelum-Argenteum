@@ -83,7 +83,8 @@ def rigged(row):
     config = json.loads((module.SOURCE / "ANIMATION.json").read_bytes())
     item = config["species"][name]
     design = json.loads((ROOT / item["design"]).read_bytes())
-    mesh = module.geometry(prepared_design(design))
+    from bestiary_eye_sockets import fit
+    mesh = fit(module.geometry,prepared_design(design))
     surface_materials(mesh, design)
     raw = np.array(mesh.vertices)
     scale = design["preview"]["height_map_units"] / np.ptp(raw[:, 2])

@@ -734,24 +734,19 @@
     "teju_jagua": {
       "actor": "CaelumBestiary047",
       "catalogue_id": "CA-FOLK-047",
-      "vertices": 36400,
-      "triangles": 54164,
+      "vertices": 34580,
+      "triangles": 47248,
       "hierarchical_parts": 237,
       "surfaces": [
         {
           "material": "iris",
-          "vertices": 1932,
-          "triangles": 3584
+          "vertices": 672,
+          "triangles": 336
         },
         {
           "material": "dark",
-          "vertices": 4096,
-          "triangles": 7504
-        },
-        {
-          "material": "dark",
-          "vertices": 447,
-          "triangles": 784
+          "vertices": 3108,
+          "triangles": 4088
         },
         {
           "material": "atlas",
@@ -765,33 +760,33 @@
         },
         {
           "material": "atlas",
-          "vertices": 4094,
-          "triangles": 5622
+          "vertices": 4095,
+          "triangles": 5621
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 5594
-        },
-        {
-          "material": "atlas",
-          "vertices": 4094,
-          "triangles": 5202
+          "triangles": 5652
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 5452
+          "triangles": 5139
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 5305
+          "triangles": 5584
         },
         {
           "material": "atlas",
-          "vertices": 1379,
-          "triangles": 2255
+          "vertices": 4096,
+          "triangles": 5243
+        },
+        {
+          "material": "atlas",
+          "vertices": 2210,
+          "triangles": 2723
         }
       ],
       "native_bounds": [
@@ -1092,11 +1087,11 @@
     "assets/source/art/teju_791/ANIMATION.json": "599f9c1d70392fd59fd9d1a1a491e8bd374e880d51e72c01b58860ad4fd1c5bf",
     "assets/source/art/teju_791/PROVENANCE.json": "3d89d734f957ff51921ac956fe2e706436edafdbb79e3ea9c8ea184aeedeae05",
     "assets/source/art/teju_791/teju_jagua.json": "13449da2efc83baa3e4f4627a7969e6d7b787ee84a06a9138a786644b30ac874",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_teju_model.py": "d7a0a52a9aa08fc46ffa1597b39da313a9c78e9723bcd420a36b64cc3571d90a",
     "assets/generators/generate_quadruped_models.py": "b4293a90aff2245b4aabde2597ae04754316b5b5515219819fb06fed88b468ce",
     "assets/generators/generate_basilisco_model.py": "bcf59c6ff5c70dc95ace4818cdf91b0dc553e2d4dddbeb9062e65d9f60f5dd22",
-    "assets/generators/generate_serpent_models.py": "e4f9abc0a3c372551fe555a232c4799a05d6aa57703fb865c6393f4236151cca",
+    "assets/generators/generate_serpent_models.py": "adfb0e885c4c74a5fb48977b4da5222a94115c71988057b7a44e654ebcf38c5d",
     "assets/generators/generate_avian_models.py": "5a450ac72d03eef12cafd06fbaefff515ae7e370bc13a46dd8036a050259e4e6",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
     "assets/generators/generate_guardian_models.py": "2f105629523a71735d388b430ac87801bd8bb687177e9fa84ca0edd451051951",
@@ -1109,8 +1104,8 @@
     "models/caelum/folklore/teju/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/teju/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "models/caelum/folklore/teju/materials.png": "52adf7521c37fa16fe5f8d88b17691edd362bc9c84a6b1ddcb990931e921ee59",
-    "models/caelum/folklore/teju/teju_jagua.md3": "3ef5f283e8ee1aa04f09f8506ee50e4fc8d11ffaabb98752fbf0be7d9be2a3dd",
-    "editable/teju_jagua.obj": "9b6617c5f796424431c95d8b8bb3881859f34be71d09a6f683eedd553b009629",
+    "models/caelum/folklore/teju/teju_jagua.md3": "8c1efb6b1e8bf0ec06f5d7462b04dd1d1c63b50fd33d28b539816de5ee9b53b2",
+    "editable/teju_jagua.obj": "8d5b81270fce301d8c236f679447b6c8db1e9212dee1e3c0c3a1a1de333ca62a",
     "editable/teju_jagua.mtl": "df93cd265c938a3a98066bc018faf0a624ebb1ad95386d2aac92afb190816cdb",
     "caelum/data/teju_combat.modeldef": "41725de81dbc8c5b9427676d55099c3216dafb733668b855415e9223785fb5a7"
   }

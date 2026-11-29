@@ -626,39 +626,39 @@
     "basilisco": {
       "actor": "CaelumBestiary044",
       "catalogue_id": "CA-FOLK-044",
-      "vertices": 15564,
-      "triangles": 27336,
+      "vertices": 14424,
+      "triangles": 24640,
       "hierarchical_parts": 167,
       "surfaces": [
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7166
+          "triangles": 7155
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7318
+          "triangles": 7320
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7266
+          "triangles": 7270
         },
         {
           "material": "atlas",
-          "vertices": 1590,
-          "triangles": 2706
+          "vertices": 1707,
+          "triangles": 2775
         },
         {
           "material": "iris",
-          "vertices": 508,
-          "triangles": 960
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 1016,
-          "triangles": 1920
+          "vertices": 168,
+          "triangles": 72
         }
       ],
       "native_bounds": [
@@ -863,7 +863,7 @@
           "max": [
             31.557863916755156,
             33.74255965772725,
-            35.02508483774665
+            34.47894285253738
           ]
         },
         {
@@ -964,8 +964,8 @@
     "assets/source/art/basilisco_738/ANIMATION.json": "bb452bc6dc58aaea4832124a6dcab28120a94d0a09e39faa0d3706f1160923a3",
     "assets/source/art/basilisco_738/PROVENANCE.json": "ba89ac7a5841bec3a0e68da91c249908167dafe1b402639ea757fcbad991ff85",
     "assets/source/art/basilisco_738/basilisco.json": "a8bb3f10f937d0acc928d7287104fefcd048ba529e537a41e49971d702f1fb22",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
-    "assets/generators/generate_serpent_models.py": "e4f9abc0a3c372551fe555a232c4799a05d6aa57703fb865c6393f4236151cca",
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
+    "assets/generators/generate_serpent_models.py": "adfb0e885c4c74a5fb48977b4da5222a94115c71988057b7a44e654ebcf38c5d",
     "assets/generators/generate_basilisco_model.py": "bcf59c6ff5c70dc95ace4818cdf91b0dc553e2d4dddbeb9062e65d9f60f5dd22",
     "assets/generators/generate_avian_models.py": "5a450ac72d03eef12cafd06fbaefff515ae7e370bc13a46dd8036a050259e4e6",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
@@ -979,8 +979,8 @@
     "models/caelum/folklore/basilisco/materials.png": "69e28309c25522d36e66387ebbbdedda4df324dc6a930399d87afc09dac4ba1b",
     "models/caelum/folklore/basilisco/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/basilisco/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "models/caelum/folklore/basilisco/basilisco.md3": "de416cd105dd11b9400053bfc4627938c297e5f438dad4742d728ff010fc6726",
-    "editable/basilisco.obj": "da63363d10d36b507ea110039bbe77bfd645fe431fa6310935d30defb384dabd",
+    "models/caelum/folklore/basilisco/basilisco.md3": "6b6921fc98aea512a0efb5c0f1aa038479529b8f79963a444983e819bf9c57a4",
+    "editable/basilisco.obj": "e6b51f38fceca6489a3a88d4b38842ad02ad16ae3de50b420cca2da15f1c401c",
     "editable/basilisco.mtl": "cb9435baac5d8ec1378d0dbbee08bcf756889e75047fc0b5d23411f08cb111f7",
     "caelum/data/basilisco_combat.modeldef": "61d27c499316cf75ac3e1d545d35aa453610bb401de43a94a5c7d57eae37ffa1"
   }

@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.39** - 2026-11-29.
+Documentation version: **5.18.40** - 2026-11-29.
+
+## 5.18.40 - Recessed eyes for the regional bestiary (#970)
+
+Twenty creatures now have sculpted orbital rims around recessed eyes in their ordinary and attack models. Seven dedicated articulated death models carry the same anatomy. The existing painted skins and woven garment atlases are preserved.
+
+All 52 integrated eyes were checked for depth and an unobstructed sightline. Two native views per species and two per head of the seven-headed Tejú Jaguá produced 54 captures using the packaged game in GZDoom 4.14.2. Enter `ojos` in the atlas to start at the Lobizón, or `ojos 68` to inspect the Tejú Jaguá. Author visual review remains open.
 
 ## 5.18.39 - Woven garment detail across the clothed bestiary (#968)
 

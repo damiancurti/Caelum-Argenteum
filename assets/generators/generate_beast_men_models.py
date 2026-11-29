@@ -73,7 +73,11 @@ def output_files(source=SOURCE, model_path=MODEL_PATH, definition=DEFINITION, is
     output={};reports={};definitions=[]
     for species,item in config['species'].items():
         design=json.loads((ROOT/item['design']).read_text(encoding='utf-8'))
-        mesh=mesh_builder(prepared_design(design))
+        try:
+            from .bestiary_eye_sockets import fit
+        except ImportError:
+            from bestiary_eye_sockets import fit
+        mesh=fit(mesh_builder,prepared_design(design))
         for index,(x,y,z) in enumerate(mesh.vertices):
             if x<=0:continue
             depth=sum(row['depth']*math.exp(-((y-row['y'])/row['width_y'])**2-((z-row['z'])/row['width_z'])**2)

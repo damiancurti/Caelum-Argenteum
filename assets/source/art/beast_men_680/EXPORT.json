@@ -812,29 +812,29 @@
     "lobizon": {
       "actor": "CaelumBestiary003",
       "catalogue_id": "CA-FOLK-003",
-      "vertices": 10289,
-      "triangles": 18414,
+      "vertices": 10025,
+      "triangles": 17506,
       "hierarchical_parts": 15,
       "surfaces": [
         {
           "material": "reference",
-          "vertices": 832,
-          "triangles": 1416
+          "vertices": 448,
+          "triangles": 440
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7620
+          "triangles": 7604
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7228
+          "triangles": 7224
         },
         {
           "material": "atlas",
-          "vertices": 1175,
-          "triangles": 2150
+          "vertices": 1311,
+          "triangles": 2238
         }
       ],
       "native_bounds": [
@@ -1128,29 +1128,29 @@
     "uturunco": {
       "actor": "CaelumBestiary004",
       "catalogue_id": "CA-FOLK-004",
-      "vertices": 11063,
-      "triangles": 19838,
+      "vertices": 10799,
+      "triangles": 18930,
       "hierarchical_parts": 16,
       "surfaces": [
         {
           "material": "reference",
-          "vertices": 832,
-          "triangles": 1416
+          "vertices": 448,
+          "triangles": 440
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7608
+          "triangles": 7596
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7219
+          "triangles": 7215
         },
         {
           "material": "atlas",
-          "vertices": 1919,
-          "triangles": 3595
+          "vertices": 2055,
+          "triangles": 3679
         }
       ],
       "native_bounds": [
@@ -1444,29 +1444,29 @@
     "ucumar": {
       "actor": "CaelumBestiary005",
       "catalogue_id": "CA-FOLK-005",
-      "vertices": 9428,
-      "triangles": 17230,
+      "vertices": 9164,
+      "triangles": 16322,
       "hierarchical_parts": 15,
       "surfaces": [
         {
           "material": "reference",
-          "vertices": 832,
-          "triangles": 1416
+          "vertices": 448,
+          "triangles": 440
+        },
+        {
+          "material": "atlas",
+          "vertices": 4095,
+          "triangles": 7728
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7742
+          "triangles": 7201
         },
         {
           "material": "atlas",
-          "vertices": 4096,
-          "triangles": 7203
-        },
-        {
-          "material": "atlas",
-          "vertices": 454,
-          "triangles": 869
+          "vertices": 590,
+          "triangles": 953
         }
       ],
       "native_bounds": [
@@ -1777,21 +1777,21 @@
     "assets/source/art/beast_men_680/lobizon.json": "0ae4c016aef2626607892c9828608c78e21feb835f5fb919cc70ad3849356ad9",
     "assets/source/art/beast_men_680/uturunco.json": "519d2c861642986b0b01e007eed0a60af3b08f262868bccc708907f76029cd15",
     "assets/source/art/beast_men_680/ucumar.json": "027ac2f4c293eec77705b68e1e1420f133b1eee35251cfcdedfc162327e3a1bb",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7"
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8"
   },
   "sha256": {
     "models/caelum/folklore/beastmen/lobizon.png": "b3800911466d406a2257ffde20695640984754299e5bd5f6814677d1b48af863",
     "models/caelum/folklore/beastmen/materials.png": "5bce17bfb7d7350d6fc4eb184af68ba0ef73bfcbb5456a754e733b4df026b665",
-    "models/caelum/folklore/beastmen/lobizon.md3": "aba8bd1341c6c7c937f6c5f60030a35e2ba1ef501d68a1e44b32a4b58bfb8247",
-    "editable/lobizon.obj": "9123a8e82e002ae916d553cb9476e84e00847af11feb42871023a8e860f9625a",
+    "models/caelum/folklore/beastmen/lobizon.md3": "a3a9a12b920255f5245ba670a9f200e73a7e18e2be4a1981055499a6b94cd7d8",
+    "editable/lobizon.obj": "9b254cc9d5b02d262297c4640064dceb2ad095747def4fb57de8833d06277c3a",
     "editable/lobizon.mtl": "c2cf688458ef45f4536c7785e1d16250bba1d471fb9941378ab44d15cd6e3ef7",
     "models/caelum/folklore/beastmen/uturunco.png": "91e144d2f2d8e59a49ef73b74d75e623caaee958ee6df6c8a43386533236b393",
-    "models/caelum/folklore/beastmen/uturunco.md3": "c28a60a1ba97c29497636b88d59b9325370fa4bc2b4bcbc0270a1dd912fc4cbf",
-    "editable/uturunco.obj": "9258551431846cdd2abcae5b8960888e0d2984bca9e59dddb9dee6a0c87043d3",
+    "models/caelum/folklore/beastmen/uturunco.md3": "ced4fdd3389d1c99c3e945e6487787e001c48ecbb1f6325e8b8b24fee439ca75",
+    "editable/uturunco.obj": "62cfb72cd2ce2374773f007013b61b761b4aeeb7d2e8fa77b0aa31d5c6af7d64",
     "editable/uturunco.mtl": "952a6e94e84cea15eae1f7bff903513f35e1d4a07ebc5c39ca003efa9ba42721",
     "models/caelum/folklore/beastmen/ucumar.png": "61b8e8eaea6206c44c7c52a42e912439b692f06fa219d8d521ea837a78ca61d0",
-    "models/caelum/folklore/beastmen/ucumar.md3": "09559d0c7565f3b727eaa5dbbc54bbbec29a7b828f0a4541fd2994689d8321da",
-    "editable/ucumar.obj": "c3268c3ee6c5615cd6121cb563aa9cfc45f02c400b5e5e11379680ebee3f3888",
+    "models/caelum/folklore/beastmen/ucumar.md3": "eb9edbae1019cb1b871d6e8a8e2446c5bdbe07321b216fe0f6ae47e3d8aa551e",
+    "editable/ucumar.obj": "e70d35a63316844a10d51e475165d81158e7ac37384f2411df11db45bd5d6a97",
     "editable/ucumar.mtl": "2d063104ae214b66be82eb65ae84a7f6c8a2b90dc05e58b01626b2dedafd41af",
     "caelum/data/beast_men_combat.modeldef": "959827f693ab0a58ee5ca615d03667b9ed8577fa063e77e20a63c0e67f217bd5"
   }

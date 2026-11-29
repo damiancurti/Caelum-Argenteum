@@ -6,9 +6,11 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.39.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.40.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 Open the [campaign atlas terminal](assets/validation_v5_18_22/Atlas.cmd) to explore the numbered maps with sound off. It prepares an independent build on first use. Enter `casas lista` to find urban homes. `casas 84 0` starts at the first domestic door in central Buenos Aires. `animales` opens the six-station 3D animal gallery. Use `flora` or `yerba` to see regional planting, and `carpincho`, `ñandú` or `guanaco` to visit a wildlife group. The `asedio` command starts the Barracas siege at the southern gate with the FPS counter visible. Add a total, such as `asedio 100`, to try a smaller force with the ordinary director, combat and movement. The total includes the player. Each diagnostic population has its own save folder. Append 720p or 1080p to compare the benchmark resolutions. Enter 3b or 4b for the Barracas and Buenos Aires extensions, 15 for Córdoba, 68–71 for the dive sites, and 78–80 for the lunar route. Enter "pieles" to inspect the five painted models. The palace audience and the Selene design proposal are available for review.
+
+The atlas also opens focused review scenes. Enter `barrio` for a street with domestic doors, or `río`, `lago` and `mar` for a swimmable shoreline. Enter `gestos` for player actions, `ataques` for enemy attacks, `ropa` for clothing or `ojos` for the Lobizón. Use `ojos 68` to see all seven heads of the Tejú Jaguá.
 
 On Windows, run [the silent model inspection room](assets/validation_v5_18_14/Revisar.cmd) from the source checkout. F6 opens the stationary gallery, F7 the death roster, and F8 Zupay's ground slam. Use Page Up and Page Down to select a figure and R to replay its fall.
 

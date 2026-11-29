@@ -4,11 +4,11 @@ import json
 try:
     from .validate_pombero_combat_model import ROOT, validate as validate_native
     from .generate_cuero_combat_model import obj_uv_lines, uv_digest
-    from .generate_cuero_model import geometry
+    from .generate_cuero_combat_model import geometry
 except ImportError:
     from validate_pombero_combat_model import ROOT, validate as validate_native
     from generate_cuero_combat_model import obj_uv_lines, uv_digest
-    from generate_cuero_model import geometry
+    from generate_cuero_combat_model import geometry
 
 def validate(root=ROOT):
     errors=validate_native(root,'cuero',660,{'materials.png':'materials.png'})

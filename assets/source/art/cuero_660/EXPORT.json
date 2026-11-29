@@ -14,7 +14,7 @@
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/source/art/cuero_660/ANIMATION.json": "63d974980acbca072e21b7210e260765188ec1d1233e002a684684c1e9bd3d26",
-    "assets/generators/generate_cuero_combat_model.py": "d62701320ef9681968da31637701c07d4db7a964ad52d62ea391b3267f1bb61c"
+    "assets/generators/generate_cuero_combat_model.py": "2e6d9c05fd965ce39cac89fd3327d8f9fb8c88b2bd0a4bcb107e4f6ed0ad897b"
   },
   "inherited_defaults": {
     "Height": 51.644444,
@@ -261,25 +261,25 @@
       }
     }
   ],
-  "source_topology_sha256": "f431083615e2ba188b06ab33c95cf62caf9e6a4d11446f1b2e60ee36618a2059",
-  "source_uv_sha256": "736f01795a96f3a3e31a51fcfa5fea778597583ffdd4015c1fabe82308991f44",
-  "vertices": 9523,
-  "triangles": 16032,
+  "source_topology_sha256": "00710b1127a73de976d3c2e3bd4db2b3613102ae17733b4f700a9e7884feb9f5",
+  "source_uv_sha256": "0de43630e7fb6ed3db630d0cc4a37c8ea66db6231bb456a460208dc576825dc4",
+  "vertices": 9907,
+  "triangles": 14692,
   "surfaces": [
     {
       "material": "atlas",
       "vertices": 4096,
-      "triangles": 7101
+      "triangles": 7075
     },
     {
       "material": "atlas",
       "vertices": 4096,
-      "triangles": 6722
+      "triangles": 6719
     },
     {
       "material": "atlas",
-      "vertices": 1344,
-      "triangles": 2209
+      "vertices": 890,
+      "triangles": 898
     }
   ],
   "bounds": [
@@ -561,10 +561,10 @@
     }
   ],
   "sha256": {
-    "models/caelum/folklore/cuero660/cuero.md3": "346fb31087bcf47e37dbe61d87abc40e619f41704c24a7a37629f8d43586ccaf",
+    "models/caelum/folklore/cuero660/cuero.md3": "788b7007f81d52dfb45dab3353d0a1af59780618b2a90e1554f9fb908fb79467",
     "models/caelum/folklore/cuero660/materials.png": "9cbf0cc1e59a6bd09e6bcae65a714b08c8f6ea45f63271fc73678913dea4afd4",
     "caelum/data/cuero_combat.modeldef": "dde24f34ece2b1777eec341428efe0560db6be70a74918d793e08b6019bd85b4",
-    "cuero.obj": "8d912632a0fcb5f987901da9ed56c10021082b7988d1ef72a445151a3cb7e56a",
+    "cuero.obj": "e298cd841dccf82df0dc8cacbc77e2c01b79f5228123c37d392c66b7a6dee200",
     "cuero.mtl": "38350654e1294cc4642e976aacad287ee0fd3adec29427b11a9b027a6490e5f2",
     "materials.png": "9cbf0cc1e59a6bd09e6bcae65a714b08c8f6ea45f63271fc73678913dea4afd4"
   }

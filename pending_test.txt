@@ -87,3 +87,8 @@ CA968-REVIEW | Origin: 5.18.39 / #968
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Use ropa 24, ropa 25, ropa 39 or ropa 40 for the witches and their garments. Inspect the front and back, then try the same figures in ataques.
 Expected: Textile borders follow the garment. Skin, fur and feathers keep their previous appearance.
+
+CA970-REVIEW | Origin: 5.18.40 / #970
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open ojos for the Lobizon. Enter ojos 68 for the seven heads of the Teju Jagua. Orbit the figures, then use ataques to watch them move.
+Expected: The eyes sit within the skull and eyelids in profile and during an attack or fall. Original colors and textiles remain visible.

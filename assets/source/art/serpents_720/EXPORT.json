@@ -308,8 +308,8 @@
     "monai": {
       "actor": "CaelumBestiary049",
       "catalogue_id": "CA-FOLK-049",
-      "vertices": 11379,
-      "triangles": 20576,
+      "vertices": 10787,
+      "triangles": 18904,
       "hierarchical_parts": 13,
       "surfaces": [
         {
@@ -319,8 +319,8 @@
         },
         {
           "material": "scales",
-          "vertices": 2345,
-          "triangles": 4262
+          "vertices": 2459,
+          "triangles": 4326
         },
         {
           "material": "atlas",
@@ -329,13 +329,13 @@
         },
         {
           "material": "iris",
-          "vertices": 816,
-          "triangles": 1568
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 976,
-          "triangles": 1856
+          "vertices": 984,
+          "triangles": 1640
         }
       ],
       "native_bounds": [
@@ -652,8 +652,8 @@
     "mboi_tata": {
       "actor": "CaelumBestiary051",
       "catalogue_id": "CA-FOLK-051",
-      "vertices": 13641,
-      "triangles": 23784,
+      "vertices": 13049,
+      "triangles": 22112,
       "hierarchical_parts": 33,
       "surfaces": [
         {
@@ -663,8 +663,8 @@
         },
         {
           "material": "scales",
-          "vertices": 2345,
-          "triangles": 4262
+          "vertices": 2459,
+          "triangles": 4326
         },
         {
           "material": "atlas",
@@ -678,13 +678,13 @@
         },
         {
           "material": "iris",
-          "vertices": 816,
-          "triangles": 1568
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 976,
-          "triangles": 1856
+          "vertices": 984,
+          "triangles": 1640
         }
       ],
       "native_bounds": [
@@ -1015,23 +1015,23 @@
     "assets/source/art/serpents_720/MONAI_SCALES_PROMPT.json": "ab287269c8c608a5b5fb26a450c0c84a8acbdb0b839753c22ad8dc0a1d5eaa1e",
     "assets/source/art/serpents_720/TATA_SCALES_PROMPT.json": "bdc4baee9f6edba525fa7075ffdeed76f542180d1c6279c6bf8d896e81b87523",
     "assets/source/art/serpents_720/MATERIALS_PROMPT.json": "de01a1fec6fb51660519fc655e6d696a51d563d8899b78e06d755e465bb1c9c9",
-    "assets/generators/generate_serpent_models.py": "e4f9abc0a3c372551fe555a232c4799a05d6aa57703fb865c6393f4236151cca",
+    "assets/generators/generate_serpent_models.py": "adfb0e885c4c74a5fb48977b4da5222a94115c71988057b7a44e654ebcf38c5d",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
     "assets/generators/generate_duende_models.py": "243d46cee79b1723f6b7ac9bd0b8c0c4f87b37f463cf8540cd7d51be2800511f",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2"
   },
   "sha256": {
-    "models/caelum/folklore/serpents/monai.md3": "e6c26b34840b82384e7f086d12524c46af33d752b81dd57379165e276f07ef0c",
+    "models/caelum/folklore/serpents/monai.md3": "6a60d1c3713602c8bdbf9c592bcca0070d4cd5ba307d7ed461b14cbb3d045ae9",
     "models/caelum/folklore/serpents/monai_scales.png": "e81050399fe4297a3dc3f541e7ae7a69b546b50a3b4280b125bf34faee30fb9e",
     "models/caelum/folklore/serpents/materials.png": "d71e0f9b909d3da45cf8fdef5f5e983d306c2e4240abbd324be54cac8762e3f9",
     "models/caelum/folklore/serpents/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/serpents/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "editable/monai.obj": "05f3deddba511c7396b5c932975ea453ba0bd1c5aaebea1abad4f47524de23b4",
+    "editable/monai.obj": "c817059f6478a439c67a6bfde4063d666bca86a6842d2c0330d9423c1ce39597",
     "editable/monai.mtl": "9001f818c74a3fca9f00971733fd6b28f6390649327c0a259ef81a64c41db3d6",
-    "models/caelum/folklore/serpents/mboi_tata.md3": "15fc59251587a69f71f302e98e924638718ad175b6b1801a7d6a718e757ad2a6",
+    "models/caelum/folklore/serpents/mboi_tata.md3": "e95aab778a5d42174a31a5560aaef8a79f1ad72215a7c89edad78fef5adc88db",
     "models/caelum/folklore/serpents/mboi_tata_scales.png": "21b1bd5ab5b3a5262696e2b900a11751250eebc008ac7377907edb7dfcee4b17",
-    "editable/mboi_tata.obj": "4e53fdb23f62a3251a342b996a8bcc81419196876da0b531567f4750243e766b",
+    "editable/mboi_tata.obj": "8dfbb1173a43e977266cef4aa9eb0a6a1ebff133f2b331658f7f0feb7ab9d29f",
     "editable/mboi_tata.mtl": "d6f194096fbddf33748543f6152fa7ed5e897527906ec35ab3472701309928f0",
     "caelum/data/serpent_combat.modeldef": "04d39dab351bc165a295df0f76f48d44b0eb346cc432df2c043db835f9b25617"
   }
