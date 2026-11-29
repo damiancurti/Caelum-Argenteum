@@ -36,5 +36,10 @@
     "GESTURE clip=7 form=13 sample=37 bank=1 sprite=4969"
   ],
   "first_person_card": "tarot.jpg",
-  "world_contact_sheet": "gestures.jpg"
+  "world_contact_sheet": "gestures.jpg",
+  "sprite_fallback": {
+    "renderer": "GZDoom 4.14.2 software, vid_rendermode 0",
+    "evidence": "software.jpg",
+    "coverage": "Twelve active clips, return to idle, fourteen modular appearances. The body proxy uses the original P/Q frame and the native model capability filter."
+  }
 }

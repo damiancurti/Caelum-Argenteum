@@ -17,6 +17,7 @@ def main():
     args.add_argument('--overlay',type=Path,action='append',default=[])
     args.add_argument('--output',type=Path,default=ROOT/'build/gestos')
     args.add_argument('--check',action='store_true')
+    args.add_argument("--software", action="store_true", help="Inspect the original eight-view body fallback.")
     opt=args.parse_args()
     folder=opt.output.resolve();folder.mkdir(exist_ok=True,parents=True)
     fixture=folder/'sala.pk3'
@@ -47,6 +48,7 @@ def main():
     cmd=[r'C:\Program Files (x86)\GZDoom\gzdoom.exe','-nosound','-noautoload','-iwad',str(opt.game.resolve()),'-file']
     cmd.extend(str(item.resolve()) for item in opt.overlay)
     cmd += [str(fixture),'-config',str(folder/'review.ini'),'-savedir',str(folder),'-window','-width','1280','-height','720','+logfile',str(folder/'motor.log'),'+map','GESTOS','+exec',str(folder/'gestos.cfg')]
+    if opt.software:cmd+=["+vid_rendermode","0"]
     print('RePág / AvPág: gesto. F2 / F3: personaje. Flechas: girar. H: mantener el gesto. V: cambiar vista. 0: reposo.',flush=True)
     with (folder/"console.log").open("wb") as console:
         result=subprocess.run(cmd,cwd=folder,stdout=console,stderr=console,timeout=110 if opt.check else None)
