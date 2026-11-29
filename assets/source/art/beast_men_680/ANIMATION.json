@@ -968,7 +968,8 @@
     "assets/source/art/beast_men_680/materials-v1.png": "419852de931e952cdc390f3be8822465b956c993558fa05bfbbcdf6e069c2abb",
     "assets/source/art/beast_men_680/ATLAS-PROMPT.txt": "371f538c8e3fde99e692161299683404e3c986aee5487fc8c5528ee8e2ceedc6",
     "assets/source/art/beast_men_680/materials-v2.png": "e12bed48a33b010f773a45af498fc77ab9e03bd242f7851e41b2d0be73a537b2",
-    "assets/source/art/beast_men_680/ATLAS-V2-PROMPT.txt": "1d332199d62e6d01f369d91b708e6a24945e648c6eefea6d42149c33d7d8d282"
+    "assets/source/art/beast_men_680/ATLAS-V2-PROMPT.txt": "1d332199d62e6d01f369d91b708e6a24945e648c6eefea6d42149c33d7d8d282",
+    "assets/source/art/beast_men_680/embroidered/materials.png": "5bce17bfb7d7350d6fc4eb184af68ba0ef73bfcbb5456a754e733b4df026b665"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

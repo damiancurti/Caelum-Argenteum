@@ -82,3 +82,8 @@ CA967-REVIEW | Origin: 5.18.38 / #967
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Use animales to inspect the capybara, rhea, guanaco and horse, looking at each from the side and three-quarter front.
 Expected: The rim of the socket and lids enclose the iris from both sides; the animals keep their original gait.
+
+CA968-REVIEW | Origin: 5.18.39 / #968
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Use ropa 24, ropa 25, ropa 39 or ropa 40 for the witches and their garments. Inspect the front and back, then try the same figures in ataques.
+Expected: Textile borders follow the garment. Skin, fur and feathers keep their previous appearance.

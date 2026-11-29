@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.38** - 2026-11-29.
+Documentation version: **5.18.39** - 2026-11-29.
+
+## Woven enemy clothing
+
+Mandinga's waistcoat and Zupay's mantle carry modeled braid, embroidery and fasteners with their original animation joints (#959). Eight additional bestiary material atlases carry woven borders for twenty clothed figures (#968). The motifs are restricted to named garment UV cells. The source illustrations, fabric beneath the stitching and corrected faces remain available in the original art folders. Run `python assets/generators/generate_enemy_textiles.py` to verify the derivatives against those sources. The gallery can open at a named exhibit with `ropa 24` for the witches or `ropa 40` for Solapa.
 
 ## Detached residential interiors (#952)
 

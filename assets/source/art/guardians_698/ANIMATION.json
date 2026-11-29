@@ -11,7 +11,7 @@
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/07_yasi_yatere.png",
       "textures": {
         "face": "assets/source/art/guardians_698/yasi-face.png",
-        "atlas": "assets/source/art/guardians_698/materials.png",
+        "atlas": "assets/source/art/guardians_698/embroidered/materials.png",
         "body": "assets/source/art/guardians_698/body.png"
       }
     },
@@ -22,7 +22,7 @@
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/11_yastay.png",
       "textures": {
         "face": "assets/source/art/guardians_698/yastay-face.png",
-        "atlas": "assets/source/art/guardians_698/materials.png",
+        "atlas": "assets/source/art/guardians_698/embroidered/materials.png",
         "body": "assets/source/art/guardians_698/body.png"
       }
     }
@@ -981,7 +981,8 @@
     "assets/source/art/guardians_698/body.png": "a9deb5b9e24c655143eaf04d759de856090b7c7bf56ae19c8bcb3cde030cac0d",
     "assets/source/art/guardians_698/body-PROMPT.json": "234e718edfb6965c9f6b6ae285e90f1a9ea17cf7b541ee550148f8a0d93594a9",
     "assets/source/art/guardians_698/CONTACTS.json": "e810ef907a4981e54c20272b731046dcec865ddfb26f17586d3997b435333ba8",
-    "assets/source/art/guardians_698/PROVENANCE.json": "602e496f1ec2008c40e25c4a89fa448397f751f8af64617bbfb5b55ba1f4ac52"
+    "assets/source/art/guardians_698/PROVENANCE.json": "602e496f1ec2008c40e25c4a89fa448397f751f8af64617bbfb5b55ba1f4ac52",
+    "assets/source/art/guardians_698/embroidered/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

@@ -12,6 +12,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--game", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--players", action="store_true")
+parser.add_argument("--stations",nargs="+",type=int,help="Use these model gallery stations.")
+parser.add_argument("--extra-file",type=Path,action="append",default=[])
 parser.add_argument(
     "--hair", action="store_true", help="Inspect four hairstyles on the widest head for each humanoid."
 )
@@ -85,6 +87,8 @@ if args.hair:
     stations = list(range(1, 7))
 if args.demon_actions:
     stations = [15, 16]
+if args.stations:
+    stations=args.stations
 controls = [
     "screenblocks 12",
     "r_drawplayersprites false",
@@ -131,6 +135,7 @@ with (out / "console.log").open("wb") as console:
             "-file",
             str(out / "galeria.pk3"),
             str(qa),
+            *[str(path.resolve()) for path in args.extra_file],
             "-config",
             str(out / "review.ini"),
             "-window",

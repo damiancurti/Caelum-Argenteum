@@ -108,7 +108,8 @@ def main():
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
         print("ataques abre el escenario del bestiario. Elegí personaje y ataque con las flechas y repetí con Espacio.")
-        print("rostros abre las siete familias; ropa te lleva a Mandinga y Zupay. gestos abre las animaciones del personaje modular.")
+        print("rostros abre las siete familias; ropa te lleva a Mandinga y Zupay. ropa 24 muestra las brujas; ropa 40, la Solapa.")
+        print("gestos abre las animaciones del personaje modular.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
         while True:
@@ -135,13 +136,15 @@ def main():
             if key=="ataques":
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_enemy_attack_motion/show.py"),"--game",str(game)],cwd=ROOT)
                 continue
-            if key in ("rostros","ropa","gestos"):
+            if key in ("rostros","gestos") or parts and parts[0]=="ropa":
+                if parts[0]=="ropa" and (len(parts)>2 or len(parts)==2 and not parts[1].isdecimal()):
+                    print("Escribí ropa y, si querés, el número del puesto.");continue
                 if key=="gestos":
                     script=ROOT/"assets/validation_player_actions/review.py"
                     options=[]
                 else:
                     script=ROOT/"assets/validation_v5_18_10/launch_gallery.py"
-                    options=["--station","15" if key=="ropa" else "1"]
+                    options=["--station",parts[1] if len(parts)==2 else "15" if key=="ropa" else "1"]
                 subprocess.run([sys.executable,"-X","utf8",str(script),"--game",str(game),*options],cwd=ROOT)
                 continue
             if len(parts)>1 and parts[0]=="asedio":

@@ -2990,7 +2990,8 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/34_anchimallen.png": "1ca9bd0898e0e99086dea8f498e5da9d289d08c2f0b12bac523313e808c5e5ad",
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/56_huayrapuca.png": "444534f6c5fa56e6c6f8f639f56a39111fd1ef010fe1184eeb3753dcaf07e4ec",
     "assets/source/art/distinct_forms_822/materials.png": "3e8a12a81b250a1587a2ec4607b9249b3645ab1d8f0d5de03f5f1f72194660a2",
-    "assets/source/art/distinct_forms_822/ANIMATION.json": "f610d71e0319e71e6025580defc5e171a3f6c396db1d0b3c73444133ed40c792",
+    "assets/source/art/distinct_forms_822/embroidered/materials.png": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895",
+    "assets/source/art/distinct_forms_822/ANIMATION.json": "be59f54713bb611a354cd8980a4811566049dd1092ba037b56d3dc7b9f5bd36e",
     "assets/source/art/distinct_forms_822/PROVENANCE.json": "28f715ce987de9fb53c3b43585862dff8b5b66d61a1cd973792a3e23cea654e7",
     "assets/source/art/distinct_forms_822/xalpen.json": "246f1b901e564f1a1b94acf51adfd2404ced0104afb91ab0dd7b524b55597846",
     "assets/source/art/distinct_forms_822/luzmala.json": "954c9c7755b3777ecfa95edc749c29743c787ee1b21f026a43a397b148cc6eca",
@@ -3011,7 +3012,7 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/distinctforms/materials.png": "3e8a12a81b250a1587a2ec4607b9249b3645ab1d8f0d5de03f5f1f72194660a2",
+    "models/caelum/folklore/distinctforms/materials.png": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895",
     "models/caelum/folklore/distinctforms/xalpen.md3": "05bc9e2223b79a7499df7d8a6e70854c08fe434a8911642eded8b7226df86b44",
     "editable/xalpen.obj": "8e9833e3f66274f31b23068ecbd79b6a0044215830f3b3a19c5746a5be7dc47b",
     "editable/xalpen.mtl": "7858932c38c409b01445f521a2ceaff1f6dca9ec0487d3c151e9c214d360d7ee",

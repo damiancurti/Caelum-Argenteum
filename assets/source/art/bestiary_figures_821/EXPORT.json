@@ -2045,7 +2045,8 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/40_uritu_orko.png": "49884fa7680e9524c09c44c07ef28bc79a23c00ca56013bfbbee2b7618fc092b",
     "assets/source/bestiary_453/imagenes/04_Apariciones/42_maip.png": "5af7918077c697dfde9974acc7182e1ab9a4a3b09a339cf04ef9cf7009e70d1f",
     "assets/source/art/bestiary_figures_821/materials.png": "0550864e23e7062e3f18d7394aebc20494e1fe1e5548dc88d47388c2f13d2c71",
-    "assets/source/art/bestiary_figures_821/ANIMATION.json": "239ce18b309e92ab53e128c362b6f5ff42d421d60a40d73cc267390b973b4920",
+    "assets/source/art/bestiary_figures_821/embroidered/materials.png": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
+    "assets/source/art/bestiary_figures_821/ANIMATION.json": "fa4c1fe69d02325c74c7bd89dfc48bb3422215ec15d4b27d5f9295d39959d83c",
     "assets/source/art/bestiary_figures_821/PROVENANCE.json": "0b249f6f1e6180698e783dc910615a5bc50a7a4ae62df85b5ab66369d9a45d9e",
     "assets/source/art/bestiary_figures_821/curupi.json": "d0a698b57eb5d50a230874f8d296de5a8250872ee68061687abca5470dce7a33",
     "assets/source/art/bestiary_figures_821/gualicho.json": "f319dee351ef77e03293eb07c6bad85f728d8410fb62bee6386bd4075969ea5e",
@@ -2066,7 +2067,7 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/bestiaryfigures/materials.png": "0550864e23e7062e3f18d7394aebc20494e1fe1e5548dc88d47388c2f13d2c71",
+    "models/caelum/folklore/bestiaryfigures/materials.png": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
     "models/caelum/folklore/bestiaryfigures/curupi.md3": "40fafb0b2af2449caae9d10eda4674314e9f44f60c83a6fa9fd5710d2bbc354a",
     "editable/curupi.obj": "c33c0dd5f781d3d772d93594a2f9205b024177309fb144f8c3852da8e93e8e6a",
     "editable/curupi.mtl": "fab7263e2ee354a6c058603871e39141fc6d8d0d8a11b186399c6247ce314ca1",

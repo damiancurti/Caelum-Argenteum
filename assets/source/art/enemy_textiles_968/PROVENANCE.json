@@ -1,0 +1,156 @@
+{
+  "issue": 968,
+  "artist": "Original Caelum palettes and embroidery; generated from the retained material sources.",
+  "collections": {
+    "witch_figures_817": {
+      "source": "assets/source/art/witch_figures_817/materials.png",
+      "source_sha256": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501",
+      "output": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "output_sha256": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
+      "motif": "vine",
+      "garment_cells": {
+        "dark": [
+          3,
+          337,
+          311,
+          641
+        ],
+        "poncho": [
+          938,
+          337,
+          1243,
+          641
+        ],
+        "rags": [
+          3,
+          647,
+          311,
+          950
+        ],
+        "apron": [
+          317,
+          647,
+          621,
+          950
+        ]
+      }
+    },
+    "beast_men_680": {
+      "source": "assets/source/art/beast_men_680/materials-v2.png",
+      "source_sha256": "e12bed48a33b010f773a45af498fc77ab9e03bd242f7851e41b2d0be73a537b2",
+      "output": "assets/source/art/beast_men_680/embroidered/materials.png",
+      "output_sha256": "5bce17bfb7d7350d6fc4eb184af68ba0ef73bfcbb5456a754e733b4df026b665",
+      "motif": "chevron",
+      "garment_cells": {
+        "cloth": [
+          1086,
+          362,
+          1448,
+          724
+        ]
+      }
+    },
+    "austral_figures_815": {
+      "source": "assets/source/art/austral_figures_815/materials.png",
+      "source_sha256": "a5f58f3de714fe906bdd2156f542bf6806146177d8f926baf775ddd443b13e4a",
+      "output": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "output_sha256": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
+      "motif": "step",
+      "garment_cells": {
+        "cloth": [
+          627,
+          627,
+          940,
+          940
+        ]
+      }
+    },
+    "bestiary_figures_821": {
+      "source": "assets/source/art/bestiary_figures_821/materials.png",
+      "source_sha256": "0550864e23e7062e3f18d7394aebc20494e1fe1e5548dc88d47388c2f13d2c71",
+      "output": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "output_sha256": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
+      "motif": "stitch",
+      "garment_cells": {
+        "rags": [
+          284,
+          843,
+          559,
+          1118
+        ],
+        "burlap": [
+          3,
+          843,
+          278,
+          1118
+        ]
+      }
+    },
+    "land_figures_819": {
+      "source": "assets/source/art/land_figures_819/materials.png",
+      "source_sha256": "dc28009fb7f2e1eed91f542152535ddddcffe3ec77315471d75a98f543240a8a",
+      "output": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "output_sha256": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8",
+      "motif": "step",
+      "garment_cells": {
+        "poncho": [
+          254,
+          779,
+          499,
+          1019
+        ]
+      }
+    },
+    "forest_guardians_813": {
+      "source": "assets/source/art/forest_guardians_813/materials.png",
+      "source_sha256": "66f109f0473beb6c6bea8c8c027d66d69a182cea6e470711f9bd89871aa27af8",
+      "output": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "output_sha256": "cfb8fc5dd4b928dee2fc57971d6fa4769aeac48ce8b6eb77eef59da2a5e62564",
+      "motif": "vine",
+      "garment_cells": {
+        "leaf_cloth": [
+          314,
+          627,
+          627,
+          940
+        ]
+      }
+    },
+    "distinct_forms_822": {
+      "source": "assets/source/art/distinct_forms_822/materials.png",
+      "source_sha256": "3e8a12a81b250a1587a2ec4607b9249b3645ab1d8f0d5de03f5f1f72194660a2",
+      "output": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "output_sha256": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895",
+      "motif": "stitch",
+      "garment_cells": {
+        "linen": [
+          564,
+          844,
+          838,
+          1119
+        ]
+      }
+    },
+    "guardians_698": {
+      "source": "assets/source/art/guardians_698/materials.png",
+      "source_sha256": "40fb9de4639f6edb2befe1458d41e64f625ec1f6a1a17ed7cb04f7da8ee027f5",
+      "output": "assets/source/art/guardians_698/embroidered/materials.png",
+      "output_sha256": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
+      "motif": "chevron",
+      "garment_cells": {
+        "sash": [
+          1086,
+          724,
+          1448,
+          1086
+        ],
+        "linen": [
+          724,
+          0,
+          1086,
+          362
+        ]
+      }
+    }
+  }
+}
