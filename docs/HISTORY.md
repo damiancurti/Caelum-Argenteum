@@ -12,7 +12,7 @@ Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows
 
 ## 5.18.23 - Barracas siege presentation survey (#940)
 
-The muted GZDoom matrix compares peace, deployment and five mature siege views at 720p and 1080p. Six native runs sampled 42 phase/view windows on NVIDIA GeForce RTX 3070 Ti and AMD Ryzen 9 5950X 16-Core Processor, Windows 11 build 26200, GZDoom 4.14.2 and Vulkan. Each table cell is the median of three run-level measurements. The 720p tests ran windowed and the 1080p tests ran fullscreen. Mean FPS comes from successful Vulkan presentation intervals. The tails are the corresponding per-run p95 and p99. Each mature window lasted 700 game tics with 1,590 living combatants. The reference package SHA-256 is \`de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b\`.
+The muted GZDoom matrix compares peace, deployment and five mature siege views at 720p and 1080p. Six native runs sampled 42 phase/view windows on NVIDIA GeForce RTX 3070 Ti and AMD Ryzen 9 5950X 16-Core Processor, Windows 11 build 26200, GZDoom 4.14.2 and Vulkan. Each table cell is the median of three run-level measurements. The 720p tests ran windowed and the 1080p tests ran fullscreen. Mean FPS comes from successful Vulkan presentation intervals. The tails are the corresponding per-run p95 and p99. Each mature window lasted 700 game tics with 1,590 living combatants. The reference package SHA-256 is `de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b`.
 
 | View | 720p FPS | 1080p FPS | 720p p95 / p99 (ms) | 1080p p95 / p99 (ms) |
 | --- | ---: | ---: | ---: | ---: |
