@@ -300,8 +300,8 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
     override void WorldLoaded(WorldEvent e)
     {
         // Un guardado anterior puede mantener al jugador quieto sobre un sector
-        // incorrecto del Paraná. Reenlazarlo conserva su posición e inventario.
-        if ((e.IsSaveGame || e.IsReopen) && level.MapName == "CAAT19")
+        // incorrecto del atlas. Reenlazarlo conserva su posición e inventario.
+        if ((e.IsSaveGame || e.IsReopen) && CaelumAtlasLayoutData.HasSpatialNodes(level.MapName))
         {
             for (int i = 0; i < MAXPLAYERS; i++)
             {
