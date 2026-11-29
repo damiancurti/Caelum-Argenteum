@@ -2,6 +2,7 @@
 from collections import defaultdict
 import urban_house_hubs as urban
 import atlas_water
+from atlas_spatial_nodes import shipped_nodes
 from atlas_houses import HOUSE,TAGS,append_native,partition
 import math
 import struct
@@ -224,7 +225,12 @@ def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
 
 
 def wad(name, text):
-    entries=[(name,b""),("TEXTMAP",text.encode("utf8")),("ENDMAP",b"")]
+    payload_text = text.encode("utf8")
+    entries = [(name, b""), ("TEXTMAP", payload_text)]
+    nodes = shipped_nodes(name, payload_text)
+    if nodes is not None:
+        entries.append(("ZNODES", nodes))
+    entries.append(("ENDMAP", b""))
     offset=12;payload=[];directory=[]
     for label,blob in entries:
         directory.append(struct.pack("<ii8s",offset,len(blob),label.encode()))

@@ -1,0 +1,13 @@
+{
+  "compiler": {
+    "version": "ZDBSP 1.19 (GCC-x86, 2016-01-07)",
+    "url": "https://raw.githubusercontent.com/UltimateDoomBuilder/UltimateDoomBuilder/b3137ed586f6002d65b43ea6470679572faa52ac/Assets/Windows/Compilers/Nodebuilders/zdbsp.exe",
+    "sha256": "9add287c7727cec88523977734861830f0d1a33960519788014a9bf7be286a4c"
+  },
+  "maps": {
+    "CAAT19": {
+      "textmap_sha256": "cb66a6f2ee6d06434a92535a52816301347cb208a0949a1f453475133cd188cb",
+      "nodes_sha256": "2f574b6ec4d20d08d8132ab0fc4b969f568b64aaf98ad7617206122677825bb4"
+    }
+  }
+}
