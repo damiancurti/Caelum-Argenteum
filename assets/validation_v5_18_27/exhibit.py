@@ -1,0 +1,118 @@
+"""Build a local silent exhibit from the current standalone release's actual animal assets."""
+from pathlib import Path
+import io
+import re
+import struct
+import zipfile
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'build/galeria-caballo-toro'
+ANIMALS = [
+    ('Carpincho', 'CaelumWildCapybara', 'ACPY', 'ABCD', 'caelum/data/atlas_wildlife.modeldef', 1),
+    ('Ñandú', 'CaelumWildRhea', 'ARHE', 'ABCD', 'caelum/data/atlas_wildlife.modeldef', 1),
+    ('Guanaco', 'CaelumWildGuanaco', 'AGUA', 'ABCD', 'caelum/data/atlas_wildlife.modeldef', 1),
+    ('Toro', 'CaelumBullModelBody', 'B300', 'ABCDEFGHIJKLMNOPQRST', 'MODELDEF', 1),
+    ('Rata gigante', 'CaelumGiantRat', 'RATG', 'A', 'caelum/data/native_creatures.modeldef', .11),
+    ('Caballo de montar', 'CaelumRidingHorse', 'CHRS', 'A', 'caelum/data/transport_vehicles.modeldef', .4),
+]
+
+def make_wad(text):
+    records = [(b'FAUNARIO', b''), (b'TEXTMAP', text.encode('ascii')), (b'ENDMAP', b'')]
+    payload = bytearray()
+    directory = bytearray()
+    for name, data in records:
+        directory.extend(struct.pack('<ii8s', 12 + len(payload), len(data), name))
+        payload.extend(data)
+    return struct.pack('<4sii', b'PWAD', len(records), 12+len(payload)) + payload + directory
+
+def room():
+    vertices = [(-480,-730),(-480,90),*((x,90) for x in range(-320,481,160)),(480,-730)]
+    entries = ['namespace="ZDoom";']
+    for x,y in vertices:
+        entries.append(f'vertex {{ x={x}; y={y}; }}')
+    entries.append('sector { heightfloor=0; heightceiling=160; texturefloor="FLAPISO"; textureceiling="FLATECH"; lightlevel=226; }')
+    for i in range(len(vertices)):
+        texture=f'FAUNW{i}' if 1 <= i <= 6 else 'FLAPARED'
+        entries.append(f'sidedef {{ sector=0; texturemiddle="{texture}"; }}')
+        entries.append(f'linedef {{ v1={i}; v2={(i+1)%len(vertices)}; sidefront={i}; blocking=true; }}')
+    for i,x in enumerate(range(-400,401,160)):
+        entries.append(f'thing {{ x={x}; y=0; angle=330; type={26101+i}; id={301+i}; skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }}')
+    entries.append('thing { x=0; y=-426; angle=90; type=1; skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }')
+    return make_wad('\n'.join(entries))
+
+def label(base, number, name):
+    wall=Image.new('RGB',(160,160))
+    for y in range(0,160,base.height):
+        for x in range(0,160,base.width):
+            wall.paste(base,(x,y))
+    d=ImageDraw.Draw(wall)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',14)
+    caption=f'{number}   {name}'
+    width=int(d.textlength(caption,font=font))
+    left=(160-width)//2
+    d.rounded_rectangle((left-7,35,left+width+7,59),3,fill=(39,38,29),outline=(195,177,128))
+    d.text((80,46),caption,fill=(255,242,205),font=font,anchor='mm')
+    out=io.BytesIO()
+    wall.save(out,format='PNG')
+    return out.getvalue()
+
+def build(game_path):
+    OUT.mkdir(exist_ok=True,parents=True)
+    script=['version "4.14.2"']
+    models=[]
+    with zipfile.ZipFile(game_path) as game, zipfile.ZipFile(OUT/'faunario.pk3','w',compression=zipfile.ZIP_DEFLATED) as dst:
+        def put(path, data):
+            member=zipfile.ZipInfo(path,(1980,1,1,0,0,0))
+            member.compress_type=zipfile.ZIP_DEFLATED
+            dst.writestr(member,data)
+        for name,color in [('FLAPISO',(100,92,76)),('FLATECH',(167,163,143)),('FLAPARED',(150,147,132))]:
+            tile=Image.new('RGB',(80,80),color)
+            brush=ImageDraw.Draw(tile)
+            brush.line([(0,79),(79,79),(79,0)],fill=tuple(c-18 for c in color),width=1)
+            encoded=io.BytesIO()
+            tile.save(encoded,format='PNG')
+            put('textures/'+name+'.png',encoded.getvalue())
+        base=tile
+        for i,(name,source,sprite,frames,binding,scale) in enumerate(ANIMALS,1):
+            kind=f'FaunaReviewAnimal{i}'
+            match=re.search(r'(?mi)^Model\s+'+source+r'\s*\{[^}]+\}',game.read(binding).decode('utf8'))
+            if not match or f'FrameIndex {sprite} A' not in match[0]:
+                raise ValueError(f'Missing model for {source} in {game_path}')
+            models.append(re.sub(r'Model\s+'+source,'Model '+kind,match[0],count=1,flags=re.I))
+            script.append(f'class {kind} : Actor {{ Default {{ Scale {scale}; +NOINTERACTION +NOGRAVITY }} States {{ Spawn: {sprite} {frames} 8; Loop; }} }}')
+            put(f'textures/FAUNW{i}.png',label(base,i,name))
+        script.append('''class FaunaReviewGuide : EventHandler {
+          int selected;
+          override void NetworkProcess(ConsoleEvent e) {
+            if(level.MapName!="FAUNARIO") return;
+            if(e.Name!="fauna_ver" && e.Name!="fauna_giro") return;
+            if(e.Name=="fauna_ver") selected=e.Args[0];
+            int i=selected; if(i<0 || i>6) return;
+            let p=players[e.Player].mo; if(p==null) return;
+            static const int distance[]={426,78,105,110,147,47,112};
+            static const int pitch[]={0,17,8,7,4,42,9};
+            int x=i==0 ? 0 : -400+(i-1)*160;
+            let itSubject=ActorIterator.Create(300+i);
+            let subject=itSubject.Next();
+            if(i>0 && subject!=null) {
+                int pose=e.Name=="fauna_giro" ? e.Args[0] : 0;
+                subject.angle=pose==1 ? 270 : pose==2 ? 0 : 330;
+            }
+            p.SetOrigin((x,-distance[i],0),false); p.angle=90; p.pitch=pitch[i]; p.vel=(0,0,0);
+            int count=0; for(int t=301;t<=306;t++) {let it=ActorIterator.Create(t);if(it.Next()!=null)count++;}
+            Console.Printf("FAUNARIO view=%d exhibits=%d", i,count);
+          }
+        }''')
+        hud_name='caelum/hud/CaelumHUDOverlay.zs'
+        hud=game.read(hud_name).decode('utf8')
+        hook=r'(override void RenderOverlay\(RenderEvent event\)\s*\{)'
+        hud,hits=re.subn(hook,r'\1\n        if(level.MapName=="FAUNARIO") return;',hud,count=1)
+        if hits!=1:
+            raise ValueError('Missing HUD overlay entry point')
+        put(hud_name,hud)
+        put('ZSCRIPT','\n'.join(script))
+        put('MODELDEF','\n'.join(models))
+        nums='\n'.join(f'{26100+i}=FaunaReviewAnimal{i}' for i in range(1,7))
+        put('MAPINFO','gameinfo { AddEventHandlers="FaunaReviewGuide" }\nDoomEdNums {\n'+nums+'\n}\nmap FAUNARIO "Galería de animales" { levelnum=211 nointermission }')
+        put('maps/FAUNARIO.wad',room())
