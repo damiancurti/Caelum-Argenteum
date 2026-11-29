@@ -59,7 +59,7 @@ def plan_additions():
                 for _ in range(1600):
                     point=site.sample(rng,WILDLIFE['road_offset_metres'])
                     if not site.free.contains(point) or any(point.distance(q)<5 for q in used+pts):continue
-                    # Adjacent horneros share their patch. Solitary animals keep their territories apart.
+                    # Reserve a wider separation at the start of each group.
                     if (len(pts)%info['group']==0 and any(point.distance(q)<30 for q in pts)):continue
                     pts.append(point)
                     if len(pts)==info['group']*WILDLIFE['groups_per_map']:break
