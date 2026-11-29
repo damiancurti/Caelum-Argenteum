@@ -104,7 +104,7 @@ def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons
     return {"wall":rim.difference(union_all([door,glass])),"room":interior,"doorway":door,"window":glass},hinges,samples
 
 
-def append_native(used, doors, plan, roof, wall, vertices, lines, sides, sectors, things, vertex):
+def append_native(used, doors, plan, roof, wall, lines, sides, sectors, vertex):
     # Control sectors stay outside the authored map. A solid wooden panel
     # retracts into its sill and returns after the native door delay.
     side_count = max(1, int((2 * len(doors) + 2) ** .5) + 1)
@@ -122,8 +122,12 @@ def append_native(used, doors, plan, roof, wall, vertices, lines, sides, sectors
         for i, (a,b) in enumerate(zip(points, points[1:]+points[:1])):
             face = len(sides)
             sides.append(f'sidedef {{ sector={sector}; texturemiddle="{material}"; }}')
+            # Give the outside of each control cell a real map sector. An
+            # isolated one-sided control can otherwise acquire a playable
+            # subsector in GZDoom's BSP on the large atlas maps.
+            sides.append('sidedef { sector=0; texturemiddle="-"; }')
             special = f'special=160; arg0={target}; arg1=1; arg3=255;' if i==0 else ""
-            lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={face}; blocking=true; {special} }}')
+            lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={face}; sideback={face+1}; twosided=true; blocking=true; {special} }}')
     for role,base in (("room",HOUSE["headroom"]),("window",HOUSE["window_head"])):
         if role in used:
             slab(TAGS[role],base,HOUSE["height"],wall)

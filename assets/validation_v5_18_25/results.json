@@ -1,0 +1,24 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "package_sha256": "de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b",
+  "plants": 2293,
+  "destinations": 44,
+  "fresh": [
+    "FLORA942 sheet=3 revision=1 errors=0",
+    "FLORA942 sheet=15 revision=1 errors=0",
+    "FLORA942 sheet=24 revision=1 errors=0",
+    "FLORA942 sheet=47 revision=1 errors=0",
+    "FLORA942 sheet=79 revision=1 errors=0"
+  ],
+  "original_save_then_hub_return": [
+    "FLORA942 sheet=24 revision=1 errors=0",
+    "FLORA942 sheet=7 revision=1 errors=0",
+    "FLORA942 sheet=24 revision=1 errors=0"
+  ],
+  "reload": [
+    "FLORA942 sheet=24 revision=1 errors=0"
+  ],
+  "author_acceptance": "pending",
+  "trees": 1056,
+  "understory": 1237
+}

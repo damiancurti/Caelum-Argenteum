@@ -18,6 +18,8 @@ a sector. Reject single-sided edges away from the actual perimeter. Walk the
 result with the normal actor radius and collision, including district crossings
 in both directions. Preserve separate checks for a gate that is intentionally closed.
 
+The #941 native walk exposed a second failure on the large maps. At apparently bare ground in CAAT47 and CAAT77, PointInSector selected an off-map roof controller with a floor at 120 map units. Moving a one-sided control island merely moved the error. Giving the outer face of every control cell a two-sided connection to the map sector eliminated these contacts in both affected routes and in 36,864 samples on each map. The bounds probe in assets/validation_v5_18_24 checks all atlas destinations.
+
 ## CA-KP-283 - Select the verifier checkpoint without suppressing narrative saves
 
 Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #468 / 5.18.2,
@@ -3145,6 +3147,8 @@ the parser expects a State expression. Renaming these to IsShielded and entry
 compiles and passes the same native fixture. Do not infer that every occurrence
 of the identifier state is invalid; the verified failure is this statement form.
 
+In the isolated Córdoba run for #942, a single generated switch contained placement loops for 44 maps. The first iteration on sheet 15 reported index 3199 for a 276-element array and GZDoom aborted. Separate placement functions per sheet and one shared spawn operation eliminated the failure. The native inspection compares every expected plant on this map against the installed class and position.
+
 ## CA-KP-160 - Do not retain live actor references into an unloaded hub
 
 **Evidence:** native isolated test, 5.8.8/#411;
@@ -3228,6 +3232,8 @@ Invisible interaction portals still need sight/reach validation. Use
 SF_IGNOREVISIBILITY when the portal itself is intentionally invisible; default
 CheckSight rejected every payment even though the visible menu opened correctly.
 Test the real session action, not only a direct call to the transaction function.
+
+In GZDoom 4.14.2, restoring a native save skips WorldLoaded on the serialized EventHandler. For atlas habitat migration, a StaticEventHandler checks the journal revision at WorldLoaded. The 5.18.26 native run loaded two previously visited 5.18.22 maps, returned through the hub and reloaded the migrated save. Each expected plant remained present once. Evidence is in assets/validation_v5_18_25/results.json.
 
 ## CA-KP-157 - Moving swimmable planes and resolving source identity are separate
 
