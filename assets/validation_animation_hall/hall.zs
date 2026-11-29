@@ -323,6 +323,11 @@ class HallGuide : EventHandler
             int first=FORMS+59,last=FORMS+66;
             Focus(viewed>=first && viewed<last?viewed+1:viewed==last?PALOMO:first,e.Player);
         }
+        else if(e.Name=='hall_troops')
+        {
+            int first=@FIRST_TROOP@, last=@LAST_TROOP@;
+            Focus(viewed>=first && viewed<last?viewed+1:first,e.Player);
+        }
         else if(e.Name=='hall_next')Focus((viewed+TOTAL+e.Args[0])%TOTAL,e.Player);
         else if(e.Name=='hall_home')Panorama(e.Player);
         else if(e.Name=='hall_action'){clockTics=((GroupStep(viewed)+e.Args[0]+StepCount(viewed))%StepCount(viewed))*BEATS;manual=true;paused=false;}
@@ -379,7 +384,7 @@ class HallGuide : EventHandler
         else if(manual)line=line.."  ·  Repetición";
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(title)/2,8,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(line)/2,21,line,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
-        String help="1 Sala  2 Jugadores  3 Mandinga  4 Zupay  5 Rata  6 Clones  7 Domingo  8 Residentes  9 Palomo";
+        String help="1 Sala  2 Jugadores  3 Mandinga  4 Zupay  5 Rata  6 Clones  7 Domingo  8 Residentes  9 Palomo  G Tropa";
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(help)/2,331,help,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         help="RePág/AvPág Figura   Izq/Der Gesto   Espacio Pausa   R Automático";
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(help)/2,344,help,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
