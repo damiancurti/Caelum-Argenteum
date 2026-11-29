@@ -1,0 +1,1045 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "renderer": "Vulkan",
+  "window_mode": {
+    "1280x720": "window",
+    "1920x1080": "fullscreen"
+  },
+  "audio": "disabled",
+  "v_sync": false,
+  "game_sha256": "de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b",
+  "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf",
+  "seed": 428,
+  "runs": {
+    "1280x720-r1": {
+      "peace_south": {
+        "frames": 1229,
+        "fps": 126.77,
+        "p50_ms": 7.54,
+        "p95_ms": 9.99,
+        "p99_ms": 11.92,
+        "max_ms": 15.63,
+        "simulation_tics_per_second": 35.0,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 9999.13
+      },
+      "front_south": {
+        "frames": 40,
+        "fps": 1.77,
+        "p50_ms": 568.74,
+        "p95_ms": 603.45,
+        "p99_ms": 618.32,
+        "max_ms": 618.32,
+        "simulation_tics_per_second": 30.1,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23256.79
+      },
+      "ground_south": {
+        "frames": 39,
+        "fps": 1.78,
+        "p50_ms": 559.76,
+        "p95_ms": 605.01,
+        "p99_ms": 606.92,
+        "max_ms": 606.92,
+        "simulation_tics_per_second": 30.41,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23021.37
+      },
+      "far_south": {
+        "frames": 40,
+        "fps": 1.74,
+        "p50_ms": 577.95,
+        "p95_ms": 614.7,
+        "p99_ms": 660.2,
+        "max_ms": 660.2,
+        "simulation_tics_per_second": 29.61,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23642.73
+      },
+      "front_east": {
+        "frames": 40,
+        "fps": 1.76,
+        "p50_ms": 567.46,
+        "p95_ms": 621.58,
+        "p99_ms": 651.07,
+        "max_ms": 651.07,
+        "simulation_tics_per_second": 29.85,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23451.14
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.84,
+        "p50_ms": 537.84,
+        "p95_ms": 580.94,
+        "p99_ms": 592.69,
+        "max_ms": 592.69,
+        "simulation_tics_per_second": 31.32,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 22350.73
+      },
+      "deployment": {
+        "frames": 681,
+        "fps": 34.65,
+        "p50_ms": 22.28,
+        "p95_ms": 71.13,
+        "p99_ms": 96.2,
+        "max_ms": 116.43,
+        "simulation_tics_per_second": 34.95,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20026.07
+      }
+    },
+    "1920x1080-r1": {
+      "peace_south": {
+        "frames": 1174,
+        "fps": 121.04,
+        "p50_ms": 8.24,
+        "p95_ms": 10.3,
+        "p99_ms": 11.2,
+        "max_ms": 13.38,
+        "simulation_tics_per_second": 34.97,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 10008.33
+      },
+      "front_south": {
+        "frames": 39,
+        "fps": 1.74,
+        "p50_ms": 572.44,
+        "p95_ms": 642.02,
+        "p99_ms": 661.12,
+        "max_ms": 661.12,
+        "simulation_tics_per_second": 29.63,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23624.38
+      },
+      "ground_south": {
+        "frames": 40,
+        "fps": 1.77,
+        "p50_ms": 571.3,
+        "p95_ms": 623.41,
+        "p99_ms": 663.53,
+        "max_ms": 663.53,
+        "simulation_tics_per_second": 30.16,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23207.67
+      },
+      "far_south": {
+        "frames": 40,
+        "fps": 1.75,
+        "p50_ms": 578.04,
+        "p95_ms": 598.79,
+        "p99_ms": 617.17,
+        "max_ms": 617.17,
+        "simulation_tics_per_second": 29.82,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23473.8
+      },
+      "front_east": {
+        "frames": 39,
+        "fps": 1.77,
+        "p50_ms": 556.71,
+        "p95_ms": 617.72,
+        "p99_ms": 626.88,
+        "max_ms": 626.88,
+        "simulation_tics_per_second": 29.99,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23339.71
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.82,
+        "p50_ms": 536.98,
+        "p95_ms": 603.44,
+        "p99_ms": 607.69,
+        "max_ms": 607.69,
+        "simulation_tics_per_second": 30.99,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 22589.38
+      },
+      "deployment": {
+        "frames": 648,
+        "fps": 32.9,
+        "p50_ms": 23.34,
+        "p95_ms": 64.73,
+        "p99_ms": 93.18,
+        "max_ms": 112.12,
+        "simulation_tics_per_second": 34.9,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20058.26
+      }
+    },
+    "1920x1080-r2": {
+      "peace_south": {
+        "frames": 1233,
+        "fps": 127.01,
+        "p50_ms": 7.99,
+        "p95_ms": 9.7,
+        "p99_ms": 10.6,
+        "max_ms": 12.86,
+        "simulation_tics_per_second": 34.98,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 10006.0
+      },
+      "front_south": {
+        "frames": 40,
+        "fps": 1.8,
+        "p50_ms": 547.06,
+        "p95_ms": 606.76,
+        "p99_ms": 621.19,
+        "max_ms": 621.19,
+        "simulation_tics_per_second": 30.63,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 22850.28
+      },
+      "ground_south": {
+        "frames": 40,
+        "fps": 1.72,
+        "p50_ms": 583.56,
+        "p95_ms": 637.67,
+        "p99_ms": 680.29,
+        "max_ms": 680.29,
+        "simulation_tics_per_second": 29.28,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23904.98
+      },
+      "far_south": {
+        "frames": 40,
+        "fps": 1.77,
+        "p50_ms": 567.38,
+        "p95_ms": 600.38,
+        "p99_ms": 639.25,
+        "max_ms": 639.25,
+        "simulation_tics_per_second": 30.13,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23230.01
+      },
+      "front_east": {
+        "frames": 39,
+        "fps": 1.75,
+        "p50_ms": 578.16,
+        "p95_ms": 601.02,
+        "p99_ms": 620.53,
+        "max_ms": 620.53,
+        "simulation_tics_per_second": 29.81,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23478.75
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.75,
+        "p50_ms": 571.92,
+        "p95_ms": 623.38,
+        "p99_ms": 639.84,
+        "max_ms": 639.84,
+        "simulation_tics_per_second": 29.7,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23568.87
+      },
+      "deployment": {
+        "frames": 682,
+        "fps": 34.67,
+        "p50_ms": 22.74,
+        "p95_ms": 61.86,
+        "p99_ms": 84.43,
+        "max_ms": 93.3,
+        "simulation_tics_per_second": 34.94,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20033.06
+      }
+    },
+    "1280x720-r2": {
+      "peace_south": {
+        "frames": 1241,
+        "fps": 127.93,
+        "p50_ms": 7.48,
+        "p95_ms": 9.68,
+        "p99_ms": 11.21,
+        "max_ms": 14.88,
+        "simulation_tics_per_second": 35.0,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 10001.19
+      },
+      "front_south": {
+        "frames": 40,
+        "fps": 1.71,
+        "p50_ms": 583.08,
+        "p95_ms": 651.86,
+        "p99_ms": 693.22,
+        "max_ms": 693.22,
+        "simulation_tics_per_second": 29.08,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24073.91
+      },
+      "ground_south": {
+        "frames": 40,
+        "fps": 1.69,
+        "p50_ms": 600.23,
+        "p95_ms": 650.04,
+        "p99_ms": 662.51,
+        "max_ms": 662.51,
+        "simulation_tics_per_second": 28.76,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24340.97
+      },
+      "far_south": {
+        "frames": 39,
+        "fps": 1.74,
+        "p50_ms": 576.63,
+        "p95_ms": 623.53,
+        "p99_ms": 628.98,
+        "max_ms": 628.98,
+        "simulation_tics_per_second": 29.52,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23709.23
+      },
+      "front_east": {
+        "frames": 40,
+        "fps": 1.68,
+        "p50_ms": 599.82,
+        "p95_ms": 626.2,
+        "p99_ms": 744.07,
+        "max_ms": 744.07,
+        "simulation_tics_per_second": 28.69,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24402.21
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.71,
+        "p50_ms": 584.45,
+        "p95_ms": 636.19,
+        "p99_ms": 663.12,
+        "max_ms": 663.12,
+        "simulation_tics_per_second": 28.99,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24147.34
+      },
+      "deployment": {
+        "frames": 669,
+        "fps": 33.99,
+        "p50_ms": 23.04,
+        "p95_ms": 64.85,
+        "p99_ms": 86.02,
+        "max_ms": 95.81,
+        "simulation_tics_per_second": 34.92,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20043.41
+      }
+    },
+    "1280x720-r3": {
+      "peace_south": {
+        "frames": 1224,
+        "fps": 126.15,
+        "p50_ms": 7.6,
+        "p95_ms": 9.84,
+        "p99_ms": 11.6,
+        "max_ms": 14.93,
+        "simulation_tics_per_second": 34.99,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 10002.39
+      },
+      "front_south": {
+        "frames": 40,
+        "fps": 1.76,
+        "p50_ms": 568.98,
+        "p95_ms": 614.9,
+        "p99_ms": 638.69,
+        "max_ms": 638.69,
+        "simulation_tics_per_second": 29.84,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23455.57
+      },
+      "ground_south": {
+        "frames": 40,
+        "fps": 1.82,
+        "p50_ms": 545.04,
+        "p95_ms": 589.66,
+        "p99_ms": 595.1,
+        "max_ms": 595.1,
+        "simulation_tics_per_second": 30.89,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 22663.58
+      },
+      "far_south": {
+        "frames": 40,
+        "fps": 1.71,
+        "p50_ms": 582.48,
+        "p95_ms": 649.37,
+        "p99_ms": 725.27,
+        "max_ms": 725.27,
+        "simulation_tics_per_second": 29.16,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24006.93
+      },
+      "front_east": {
+        "frames": 39,
+        "fps": 1.77,
+        "p50_ms": 566.38,
+        "p95_ms": 613.08,
+        "p99_ms": 616.26,
+        "max_ms": 616.26,
+        "simulation_tics_per_second": 30.12,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23239.16
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.73,
+        "p50_ms": 577.66,
+        "p95_ms": 625.4,
+        "p99_ms": 685.64,
+        "max_ms": 685.64,
+        "simulation_tics_per_second": 29.38,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23828.93
+      },
+      "deployment": {
+        "frames": 694,
+        "fps": 35.21,
+        "p50_ms": 23.35,
+        "p95_ms": 63.64,
+        "p99_ms": 87.59,
+        "max_ms": 108.46,
+        "simulation_tics_per_second": 34.9,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20056.16
+      }
+    },
+    "1920x1080-r3": {
+      "peace_south": {
+        "frames": 1186,
+        "fps": 122.51,
+        "p50_ms": 8.11,
+        "p95_ms": 9.95,
+        "p99_ms": 11.55,
+        "max_ms": 14.85,
+        "simulation_tics_per_second": 35.0,
+        "living_start_end": [
+          1,
+          1
+        ],
+        "roster_start_end": [
+          [
+            0,
+            600
+          ],
+          [
+            0,
+            600
+          ]
+        ],
+        "elapsed_ms": 10000.96
+      },
+      "front_south": {
+        "frames": 39,
+        "fps": 1.78,
+        "p50_ms": 561.4,
+        "p95_ms": 621.75,
+        "p99_ms": 627.84,
+        "max_ms": 627.84,
+        "simulation_tics_per_second": 30.08,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23269.34
+      },
+      "ground_south": {
+        "frames": 40,
+        "fps": 1.79,
+        "p50_ms": 546.86,
+        "p95_ms": 617.02,
+        "p99_ms": 639.43,
+        "max_ms": 639.43,
+        "simulation_tics_per_second": 30.5,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 22951.96
+      },
+      "far_south": {
+        "frames": 39,
+        "fps": 1.7,
+        "p50_ms": 596.31,
+        "p95_ms": 640.66,
+        "p99_ms": 663.6,
+        "max_ms": 663.6,
+        "simulation_tics_per_second": 28.91,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 24209.32
+      },
+      "front_east": {
+        "frames": 40,
+        "fps": 1.73,
+        "p50_ms": 577.96,
+        "p95_ms": 633.91,
+        "p99_ms": 644.51,
+        "max_ms": 644.51,
+        "simulation_tics_per_second": 29.47,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23752.34
+      },
+      "front_west": {
+        "frames": 40,
+        "fps": 1.76,
+        "p50_ms": 571.21,
+        "p95_ms": 605.06,
+        "p99_ms": 630.34,
+        "max_ms": 630.34,
+        "simulation_tics_per_second": 29.93,
+        "living_start_end": [
+          1590,
+          1590
+        ],
+        "roster_start_end": [
+          [
+            988,
+            601
+          ],
+          [
+            988,
+            601
+          ]
+        ],
+        "elapsed_ms": 23387.76
+      },
+      "deployment": {
+        "frames": 670,
+        "fps": 34.05,
+        "p50_ms": 22.99,
+        "p95_ms": 67.54,
+        "p99_ms": 88.96,
+        "max_ms": 102.27,
+        "simulation_tics_per_second": 34.93,
+        "living_start_end": [
+          230,
+          900
+        ],
+        "roster_start_end": [
+          [
+            101,
+            601
+          ],
+          [
+            301,
+            601
+          ]
+        ],
+        "elapsed_ms": 20041.88
+      }
+    }
+  },
+  "engine_sha256": "ec706c2ea1ef946eec13be7b1b461df8d52efcd47caa6c056ed0e0257f7f9ffa",
+  "survey_sha256": "613825b9d27e591558665fc7e4b2155fe5f51b1163b7a9ceb0cdabfef12dc31b",
+  "measurement_sha256": "88b7cfe2854006e01e022a8de8ac6e879a3a93d695c82c515b7adf135360b366",
+  "os": "Windows 11 build 26200",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "vulkan": "1.4.341 (api) 610.352.0 (driver)",
+  "frame_clock": "vkQueuePresentKHR host entry, QPC milliseconds; successful presentations only",
+  "setup": "Stand-alone release on a private Windows desktop, no other game scenes, uncapped, VSync off. Each run rotates the order of five mature views. Phase boundaries omit a 150 ms guard.",
+  "map03_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da"
+}
