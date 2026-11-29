@@ -23,13 +23,13 @@ class UnsafePartition(ValueError):
     """A divider cannot serve every point that can reach it with signed 16.16 arithmetic."""
 
 
-def shipped_nodes(name, textmap):
-    entry = INDEX_DATA["maps"].get(name)
+def shipped_nodes(name, textmap, index=None, directory=DIRECTORY):
+    entry = (INDEX_DATA["maps"] if index is None else index).get(name)
     if entry is None:
         return None
     if hashlib.sha256(textmap).hexdigest() != entry["textmap_sha256"]:
         raise ValueError(f"{name}: TEXTMAP changed. Rebuild its spatial nodes with {Path(__file__).name}.")
-    nodes = (DIRECTORY / (name + ".znodes")).read_bytes()
+    nodes = (directory / (name + ".znodes")).read_bytes()
     if hashlib.sha256(nodes).hexdigest() != entry["nodes_sha256"]:
         raise ValueError(f"{name}: spatial nodes differ from their recorded digest")
     return nodes
