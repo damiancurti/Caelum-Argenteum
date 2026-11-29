@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.31** - 2026-11-29.
+Documentation version: **5.18.32** - 2026-11-29.
+
+## 5.18.32 - Embroidered demonic garments (#959)
+
+Mandinga wears a leather waistcoat with paired leafy embroidery, brass cord closures, pocket welts and striped trousers. Zupay wears a stepped yoke and a circumferential woven lozenge border with a brass clasp. Native two-angle reviews cover six poses on each demon. See assets/validation_v5_18_32/garments.jpg.
 
 ## 5.18.31 - Recessed eyes on sculpted heads (#958)
 
