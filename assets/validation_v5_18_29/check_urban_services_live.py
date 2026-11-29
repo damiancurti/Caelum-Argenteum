@@ -9,7 +9,7 @@ import shutil
 import sys
 import zipfile
 
-from check_urban_travel import ROOT, SETUP, USE, aim, run, schedule
+from check_urban_travel import SETUP, USE, aim, run, schedule
 
 HERE=Path(__file__).resolve().parent
 JUSTICE="netevent urban952_justice"

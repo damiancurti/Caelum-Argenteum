@@ -262,6 +262,8 @@ def validate(root):
             errors.append('Stale reinforcement policy; run python assets/generators/generate_siege_reinforcements.py')
         maps = json.loads((root/'assets/map_catalogue/MAPS.json').read_text(encoding='utf-8'))['maps']
         expected = {item['lump'] for item in maps.values()} | {f'CAH{i:03}' for i in range(160)}
+        urban_declarations = (root/'src/caelum/data/urban_houses.mapinfo').read_text(encoding='utf-8')
+        expected.update(re.findall(r'^map (UH\d{5})\b', urban_declarations, re.M))
         if {path.stem for path in (root/'src/maps').glob('*.wad')} != expected:
             errors.append('Current map inventory differs from assets/map_catalogue/MAPS.json and private interiors')
     except (OSError, ValueError, KeyError) as error:
