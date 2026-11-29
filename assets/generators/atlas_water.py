@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 
-from shapely import set_precision, union_all
+from shapely import make_valid, set_precision, union_all
+from shapely.errors import GEOSException
 from shapely.geometry import MultiPoint
 
 
@@ -28,7 +29,14 @@ def shore_bands(surface, units, grid, landings=None):
         distance = index * DATA["shore_tread_mu"] / units
         inner = set_precision(surface.buffer(-distance, quad_segs=2), grid)
         if landings is not None and not landings.is_empty:
-            inner = set_precision(inner.difference(landings.buffer(distance, quad_segs=2)), grid)
+            apron = landings.buffer(distance, quad_segs=2)
+            try:
+                clipped = inner.difference(apron)
+            except GEOSException:
+                # Some new shore entrances share a snapped segment endpoint.
+                # Compute the same subtraction at full precision, then snap once.
+                clipped = make_valid(set_precision(inner,0)).difference(make_valid(set_precision(apron,0)))
+            inner = set_precision(clipped, grid)
         # The original footprint is already clipped to streets, gates and houses.
         # Snapping an offset at an acute bend must not add water outside its parent.
         inner = set_precision(previous.intersection(inner), grid)

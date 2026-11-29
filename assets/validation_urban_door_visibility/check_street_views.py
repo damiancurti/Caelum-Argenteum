@@ -74,6 +74,9 @@ def main():
     parser.add_argument("--view",action="append",default=[],help="unit,distance,angle from outward normal")
     parser.add_argument("--point",action="append",default=[],help="x,y,view angle for a street position without a portal")
     parser.add_argument("--roundtrip",type=int,action="append",default=[],help="House to enter and leave with native Use")
+    parser.add_argument("--expect-position",help="x,y of a native saved spawn; verify collision before any camera positioning")
+    parser.add_argument("--walk-old-door",help="x,y,outward angle of a historical sector door to open and cross on foot")
+    parser.add_argument("--travel-views",action="store_true",help="Capture the native interior entry and exact street return after each Use")
     parser.add_argument("--save",action="store_true",help="Keep a real checkpoint in the private output folder")
     parser.add_argument("--load-save",type=Path,help="Start with the specified native checkpoint")
     parser.add_argument("--overlay",action="append",type=Path,default=[])
@@ -86,6 +89,15 @@ def main():
     config.write_text("[GlobalSettings]\nvid_fullscreen=false\ni_pauseinbackground=false\nvid_activeinbackground=true\nvid_lowerinbackground=false\nsnd_mastervolume=0\nvid_preferbackend=1\nvid_vsync=false\nvid_maxfps=60\n")
     commands=["screenblocks 12","r_drawplayersprites false","crosshair 0","con_notifytime 0","vid_fps false","wait 150"]
     names=[]
+    if args.expect_position:
+        x,y=map(int,args.expect_position.split(","))
+        commands.extend([f"netevent door981_saved {x} {y}","wait 4"])
+    if args.walk_old_door:
+        x,y,yaw=map(int,args.walk_old_door.split(","))
+        a=math.radians(yaw)
+        commands.extend([f"netevent door956_point {round(x-62*math.cos(a))} {round(y-62*math.sin(a))} {yaw}",
+                         "wait 4","+use","wait 4","-use","wait 40","+forward","wait 105","-forward","wait 4",
+                         f"netevent door981_crossed {x} {y} {yaw}","wait 4"])
     for mode,shots in (("view",args.view),("point",args.point)):
         for shot in shots:
             xyz=[int(a) for a in shot.split(",")]
@@ -101,6 +113,10 @@ def main():
         for inside in (0,1):
             steps += [f"netevent door956_aim {unit} {inside} {atlas}","wait 5","+use","wait 4","-use","wait 145",
                       f"netevent door956_arrival {unit} {1-inside} {atlas}","wait 8"]
+            if args.travel_views:
+                image_name=f"{'return' if inside else 'inside'}-{unit}.png"
+                steps.extend([f"screenshot {image_name}","wait 4"])
+                names.append(image_name)
         (out/f"travel-{i}.cfg").write_text("; ".join(steps+[tail])+"\n")
         tail=f"exec travel-{i}.cfg"
     commands.append(tail);cfg.write_text("; ".join(commands)+"\n")
@@ -113,6 +129,9 @@ def main():
     code=run_private(command,out,log,time.monotonic()+150+50*len(args.roundtrip))
     missing=[n for n in names if not (out/n).is_file()]
     if code or missing:raise RuntimeError(f"Engine exit {code}, missing {missing}; see {log}")
+    transcript=log.read_text(errors="replace")
+    if args.expect_position and "CA981 SAVED POSITION " not in transcript:raise ValueError("Native save did not restore its recorded position")
+    if args.walk_old_door and "CA981 CROSSED " not in transcript:raise ValueError("The original native door did not open for the saved player")
     observed=re.findall(r"^CA956 ARRIVAL (\w+) (\d+) ([01]) ([-.\d]+) ([-.\d]+)$",log.read_text(errors="replace"),re.M)
     if [(int(u),int(k)) for _,u,k,_,_ in observed]!=[(u,k) for u in args.roundtrip for k in (1,0)]:
         raise ValueError(f"Incomplete native arrival sequence: {observed}")

@@ -22,19 +22,34 @@ START = DATA['return_start']
 PLAYERS = (1, 2, 3, 4, 4001, 4002, 4003, 4004)
 
 
-def residential(plan, block):
-    sheet = plan['sheet']
-    if sheet in DATA['urban_sheets']:
-        return True
-    landmark = DATA['residential_landmarks'].get(str(sheet))
-    if not landmark:
+def near_labels(plan, block, labels):
+    if not labels:
         return False
-    markers = dict(plan['markers'])
-    if landmark not in markers:
-        return False
+    distances = {label:block.distance(Point(xy)) for label,xy in dict(plan['markers']).items()}
     # Different symbols can coincide. A coincident witness still owns its neighbourhood.
-    distances = {label:block.distance(Point(xy)) for label,xy in markers.items()}
-    return distances[landmark] <= min(distances.values()) + 1e-7
+    nearest = min(distances.values())
+    return any(label in distances and distances[label] <= nearest + 1e-7 for label in labels)
+
+
+def was_numbered(plan, block):
+    """Identify the historical allocation so every published hub keeps its number."""
+    sheet=plan["sheet"]
+    if sheet in DATA["urban_sheets"]:
+        return True
+    landmark=DATA["residential_landmarks"].get(str(sheet))
+    return near_labels(plan,block,(landmark,)) if landmark else False
+
+
+def has_additional_district(sheet):
+    policy=DATA["additional_house_roofs"]
+    return sheet in policy["settled_landscapes"] or str(sheet) in policy["mixed_site_landmarks"]
+
+
+def additional_district(plan,block):
+    policy=DATA["additional_house_roofs"]
+    if plan["sheet"] in policy["settled_landscapes"]:
+        return True
+    return near_labels(plan,block,policy["mixed_site_landmarks"].get(str(plan["sheet"]),()))
 
 
 def name(sheet, unit):
@@ -124,6 +139,37 @@ def interior(sheet,unit,footprint,origin,inward,materials,services=()):
         if not free.is_empty:break
     else:raise ValueError(f'No usable interior for {name(sheet,unit)}')
     floor=orient(floor,sign=-1)
+    def use_fits(anchor,normal):
+        door=xy_at(anchor,normal,DATA["portal_offset"])
+        radius=DATA["edge_clearance"]
+        for distance in (34,28,40,48,54):
+            x,y=xy_at(door,normal,distance)
+            if floor.covers(box(x-radius,y-radius,x+radius,y+radius)):return True
+        return False
+    if not use_fits(point,inward):
+        # An inward offset can end at the tip of a concave footprint. Mount the
+        # door flush with the nearest actual wall that admits a standing player.
+        candidates=[]
+        half=32+DATA["door_casing"]["jamb_width"]
+        for ring in (floor.exterior,*floor.interiors):
+            for (x1,y1),(x2,y2) in zip(ring.coords,list(ring.coords)[1:]):
+                dx,dy=x2-x1,y2-y1
+                length=math.hypot(dx,dy)
+                if length<2*half:continue
+                tx,ty=dx/length,dy/length
+                along=min(length-half,max(half,(point[0]-x1)*tx+(point[1]-y1)*ty))
+                mount=(x1+tx*along,y1+ty*along)
+                normal=(ty,-tx)
+                if use_fits(mount,normal):
+                    candidates.append((math.dist(mount,point),mount,normal))
+        for _,mount,normal in sorted(candidates):
+            try:
+                arrivals=landings(floor,mount,normal,services)
+            except ValueError:
+                continue
+            point,inward,places=mount,normal,arrivals
+            break
+        else:raise ValueError(f"No usable wall for {name(sheet,unit)}")
     flat,wall,ceiling=materials
     sections=['namespace="ZDoom";',f'sector {{ heightfloor=0; heightceiling={DATA["headroom"]}; texturefloor="{flat}"; textureceiling="{ceiling}"; lightlevel=180; }}']
     verts={};side=0
@@ -195,6 +241,54 @@ def atlas_units(sheet, rooms, areas, materials):
         floor=affinity.scale(room,xfact=UNITS,yfact=UNITS,origin=(0,0))
         emitted.append((name(sheet,unit),interior(sheet,unit,floor,point,(-dy,dx),(stone,wall,stone))))
     return emitted,objects
+
+
+def framed_door():
+    """Reuse the approved solid leaf and hardware; add the street and interior casing."""
+    source=ROOT/'src/models/caelum/siege/ca_mansion_door.obj'
+    original=source.read_text('utf8').splitlines()
+    insert=next(i for i,line in enumerate(original) if line.startswith('usemtl '))
+    vertex=sum(line.startswith('v ') for line in original)
+    texture=sum(line.startswith('vt ') for line in original)
+    geometry=[]
+    faces=[]
+    profile=DATA["door_casing"]
+    trim,depth,bevel=(profile[key] for key in ("jamb_width","outer_depth","edge_bevel"))
+    door=json.loads((ROOT/'assets/map01_mansion/DOORS.json').read_bytes())
+    half=door["width"]/2
+    height=door["height"]
+    def timber(x0,y0,x1,y1):
+        nonlocal vertex,texture
+        corners=[(x0+bevel,y0),(x1-bevel,y0),(x1,y0+bevel),(x1,y1-bevel),
+                 (x1-bevel,y1),(x0+bevel,y1),(x0,y1-bevel),(x0,y0+bevel)]
+        for z in (-depth,depth):
+            geometry.extend(f'v {x:g} {y:g} {z:g}' for x,y in corners)
+        # Each trapezoidal face gets a complete portion of the original wood texture.
+        def face(indices):
+            nonlocal texture
+            for i in indices:
+                x,y=corners[i%8]
+                geometry.append(f'vt {(x-x0)/max(x1-x0,1):.6f} {(y-y0)/max(y1-y0,1):.6f}')
+            faces.append('f '+' '.join(f'{vertex+i+1}/{texture+j+1}' for j,i in enumerate(indices)))
+            texture+=len(indices)
+        for i in range(1,7):
+            face((0,i+1,i))
+            face((8,8+i,8+i+1))
+        for i in range(8):
+            j=(i+1)%8
+            # Side grain follows the timber along the edge and across its depth.
+            geometry.extend(('vt 0 0','vt 1 0','vt 1 1','vt 0 1'))
+            faces.append('f '+' '.join(f'{vertex+k+1}/{texture+a+1}' for a,k in enumerate((i,j,j+8,i+8))))
+            texture+=4
+        vertex+=16
+    timber(-half-trim,0,-half,height)
+    timber(half,0,half+trim,height)
+    timber(-half-trim,height,half+trim,height+trim)
+    material="usemtl models/caelum/props/stations/ca_station_wood.png"
+    at=original.index(material)
+    last=next((i for i in range(at+1,len(original)) if original[i].startswith("usemtl ")),len(original))
+    result=original[:insert]+geometry+original[insert:last]+faces+original[last:]
+    return ('\n'.join(result)+'\n').encode()
 
 
 def window_tile():

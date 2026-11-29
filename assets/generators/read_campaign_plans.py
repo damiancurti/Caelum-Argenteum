@@ -1,5 +1,6 @@
 """Read the editable vector plan and map annotations from the author's layout atlas."""
 import hashlib
+import json
 import math
 import re
 from pathlib import Path
@@ -14,6 +15,7 @@ RIVER = {(94, 153, 146), (152, 195, 189)}
 STREETS = {(242, 231, 206), (229, 222, 198), (187, 171, 143), (193, 181, 151), (237, 219, 172)}
 HOUSES = {(129, 89, 66), (157, 134, 109)}
 MARKERS = set("1234abXPEHABCD")
+HOUSE_FILL = tuple(json.loads((Path(__file__).resolve().parents[2]/"assets/campaign/URBAN_HOUSES.json").read_bytes())["additional_house_roofs"]["atlas_fill_rgb"])
 
 
 def rgb(value):
@@ -67,6 +69,8 @@ def extract_page(page):
         return ((p[0]-bounds.x0)/bounds.width*width - width/2,
                 height/2 - (p[1]-bounds.y0)/bounds.height*height)
     shapes = []
+    house_roofs = []
+    other_buildings = []
     for x in drawings[4:]:
         r=x["rect"]
         if r.y0 > 545 or r.x0 > 620 or not bounds.intersects(r + (-.1,-.1,.1,.1)):
@@ -89,6 +93,8 @@ def extract_page(page):
         else:
             continue
         for pts in outlines(x,convert):
+            if role=="building":
+                (house_roofs if fill==HOUSE_FILL else other_buildings).append(pts)
             shapes.append((role, bool(fill), (x["width"] or 0)*width/bounds.width, pts))
     markers = []
     for x0,y0,x1,y1,label,*_ in page.get_text("words"):
@@ -98,7 +104,7 @@ def extract_page(page):
     # Only the right-hand legend provides prose. A place name may span lines.
     blocks=page.get_text("blocks",clip=pymupdf.Rect(623,90,925,590))
     legend="\n".join(b[4].strip() for b in blocks if len(b)>4)
-    return dict(sheet=sheet, width=width, height=height, shapes=shapes, markers=markers,
+    return dict(sheet=sheet, width=width, height=height, shapes=shapes, house_roofs=house_roofs, other_buildings=other_buildings, markers=markers,
                 legend=legend, lines=lines, page=page.number+1, detail=detail)
 
 

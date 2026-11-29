@@ -69,6 +69,7 @@ def main():
                 sheet,unit=map(int,match.groups())
                 homes.setdefault(sheet,set()).add(unit)
     visits=json.loads((ROOT/"assets/validation_regional_doors/visits.json").read_bytes())
+    visits.update(json.loads((ROOT/"assets/validation_atlas_dwellings/visits.json").read_bytes()))
     visits={sheet:visit for sheet,visit in visits.items() if visit["unit"] in homes.get(int(sheet),())}
     overlay=folder/"habitat-review.pk3"
     with zipfile.ZipFile(overlay,"w") as z:
@@ -105,6 +106,8 @@ def main():
         if visits:
             print("barrio te deja frente a una puerta de Barracas. barrio lista muestra los otros barrios.")
             print("barrio 4 abre Buenos Aires, barrio 15 Córdoba, barrio 27 Mendoza y barrio 5 el Mercado de los patios.")
+        if "55" in visits or "56" in visits:
+            print("barrio 55 te lleva a Nahuel Huapi y barrio 56 a los mallines. Acercate a la puerta y pulsá Usar.")
         print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
@@ -184,7 +187,7 @@ def main():
                     print("Escribí barrio lista para ver las visitas disponibles en esta versión.");continue
                 visit=visits[sheet]
                 launch_cfg=folder/"barrio.cfg"
-                launch_cfg.write_text(f'wait 100; netevent urban952_seed; wait 8; netevent door956_view {visit["unit"]} {visit["distance"]} 0\n',encoding="ascii")
+                launch_cfg.write_text(f'wait 100; netevent urban952_seed; wait 8; netevent door956_view {visit["unit"]} {visit["distance"]} {visit.get("turn",0)}\n',encoding="ascii")
                 entry=["+map",visit["map"],"+exec",str(launch_cfg)]
                 print("Acercate a la puerta de madera y pulsá Usar. La puerta interior vuelve a esta calle.",flush=True)
             elif homes and parts and parts[0] in ("casa","casas"):
