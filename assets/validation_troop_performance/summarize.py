@@ -3,6 +3,8 @@ import argparse
 import csv
 import gzip
 import json
+import re
+import zipfile
 from pathlib import Path
 from statistics import median
 
@@ -13,6 +15,26 @@ CONTROLS = ("tic", "census", "attackers", "defenders", "machines", "health",
             "sum_x", "sum_y", "camera_active", "x", "y", "z", "yaw", "pitch",
             "nearby_defenders_in_view_and_los")
 METRICS = ("fps", "p95_ms", "p99_ms", "max_ms", "tics_s")
+
+
+
+def available_checkpoints():
+    folder = HERE.parents[1]/"build/city-doors-siege/perf"
+    census = []
+    for file in sorted(folder.rglob("*.zds")):
+        with zipfile.ZipFile(file) as z, z.open("map03.map.json") as stream:
+            tail = b""
+            for chunk in iter(lambda: stream.read(262144), b""):
+                text = tail+chunk
+                found = re.search(rb'"LivingCombatants"\s*:\s*([0-9]+)\b',text)
+                if found:
+                    census.append(int(found.group(1)))
+                    break
+                tail = text[-128:]
+            else:
+                raise ValueError(f"No saved census in {file}")
+    return {"saved_map03_states":len(census), "smallest_available_active_census":min(census),
+            "distinct_saved_censuses":sorted(set(census))}
 
 
 def main():
@@ -61,6 +83,7 @@ def main():
     report["total_measured_windows"] = sum(len(r["views"]) for r in runs.values())
     report["total_measured_intervals"] = sum(v["frames"] for r in runs.values() for v in r["views"].values())
     report["map03_sha256"] = map_hashes.pop()
+    report["historical_checkpoint_inventory"] = available_checkpoints()
     report["packaged_troop_mesh_files"] = {s:r["troop_meshes_in_package"] for (s,_,_),r in runs.items()}
     cases = ["peace", "100", "160", "400", "650", "800", "full", "formation"]
     if any(case == "60" for _,case,_ in runs):

@@ -1,0 +1,1446 @@
+{
+  "method": {
+    "engine": "GZDoom 4.14.2, Windows 11, Ryzen 9 5950X, RTX 3070 Ti",
+    "video": "Vulkan, 1280x720, windowed on a private Windows desktop, uncapped, VSync off",
+    "host_load": "One GZDoom at a time on the shared workstation. Each window records the median of system-wide CPU samples taken every two seconds. Background scheduling and driver variation are included in the run ranges.",
+    "capture": "Successful application vkQueuePresentKHR request intervals for the measured process. Each end trimmed by 150 ms. Nearest-rank frame-time percentiles.",
+    "state": "Matched MAP03 mature saves from #953, seed 428. Census includes the player. Full siege has 988 living attacking bodies and 12 siege machines, 600 defenders and the subcaptain.",
+    "cameras": "Southern gate facing out and down. The street camera stands beside a defender facing the largest nearby visible group. Visibility count samples line of sight and horizontal cone up to 1600 units. Scenery may occlude actual pixels.",
+    "formation": "Separate lit room, 64 real CaelumPortDefender actors in eight stepped and staggered rows. Their production wardrobe is applied before suspending their AI only in this control. Sixteen actors per face, fixed native spawn frame, no reinforcements.",
+    "tails": "Medians across matched runs. Low frame counts can put p99 at the maximum. Brackets identify the observed passing and failing populations, including any runs that crossed the cutoff.",
+    "fixtures": "assets/validation_v5_18_30/checkpoint.py and measure.py matched-160 --target 160 / matched-650 --target 650"
+  },
+  "package_sha256": {
+    "models": "566c27f4297f7e0780535e3b8b09ba419ff02796675c67adafb930dd5769e60f",
+    "sprites": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d"
+  },
+  "engine_sha256": "ec706c2ea1ef946eec13be7b1b461df8d52efcd47caa6c056ed0e0257f7f9ffa",
+  "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf",
+  "cases": {
+    "peace": {
+      "checkpoint_sha256": null,
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 123.669,
+            "p95_ms": 10.157,
+            "p99_ms": 12.053,
+            "max_ms": 15.388,
+            "tics_s": 34.995,
+            "total_intervals": 2391,
+            "run_fps_range": [
+              120.588,
+              126.75
+            ],
+            "run_p95_ms_range": [
+              10.142,
+              10.172
+            ],
+            "run_p99_ms_range": [
+              12.047,
+              12.06
+            ],
+            "observed_frames_per_run": [
+              1167,
+              1224
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 125.32,
+            "p95_ms": 10.409,
+            "p99_ms": 11.709,
+            "max_ms": 14.158,
+            "tics_s": 35.005,
+            "total_intervals": 2423,
+            "run_fps_range": [
+              120.616,
+              130.024
+            ],
+            "run_p95_ms_range": [
+              9.671,
+              11.146
+            ],
+            "run_p99_ms_range": [
+              10.853,
+              12.564
+            ],
+            "observed_frames_per_run": [
+              1165,
+              1258
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 1.34,
+          "state_controls_match": true
+        },
+        "gate_ground": {
+          "sprites": {
+            "fps": 89.114,
+            "p95_ms": 14.003,
+            "p99_ms": 16.578,
+            "max_ms": 19.681,
+            "tics_s": 35.003,
+            "total_intervals": 1720,
+            "run_fps_range": [
+              86.092,
+              92.136
+            ],
+            "run_p95_ms_range": [
+              13.247,
+              14.759
+            ],
+            "run_p99_ms_range": [
+              15.63,
+              17.526
+            ],
+            "observed_frames_per_run": [
+              830,
+              890
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 85.716,
+            "p95_ms": 15.278,
+            "p99_ms": 17.151,
+            "max_ms": 18.723,
+            "tics_s": 34.993,
+            "total_intervals": 1658,
+            "run_fps_range": [
+              80.437,
+              90.995
+            ],
+            "run_p95_ms_range": [
+              14.488,
+              16.069
+            ],
+            "run_p99_ms_range": [
+              16.632,
+              17.671
+            ],
+            "observed_frames_per_run": [
+              778,
+              880
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": -3.81,
+          "state_controls_match": true
+        }
+      }
+    },
+    "60": {
+      "checkpoint_sha256": "ca72c892afdd015fb8d6d7afa2d40f7db9affb614afaf038ae21f1bc2d0f7672",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 65.811,
+            "p95_ms": 18.517,
+            "p99_ms": 20.131,
+            "max_ms": 22.86,
+            "tics_s": 34.974,
+            "total_intervals": 1272,
+            "run_fps_range": [
+              63.249,
+              68.373
+            ],
+            "run_p95_ms_range": [
+              17.875,
+              19.158
+            ],
+            "run_p99_ms_range": [
+              19.24,
+              21.022
+            ],
+            "observed_frames_per_run": [
+              612,
+              660
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 72.477,
+            "p95_ms": 17.502,
+            "p99_ms": 19.282,
+            "max_ms": 20.814,
+            "tics_s": 35.021,
+            "total_intervals": 1399,
+            "run_fps_range": [
+              62.754,
+              82.199
+            ],
+            "run_p95_ms_range": [
+              15.71,
+              19.294
+            ],
+            "run_p99_ms_range": [
+              17.419,
+              21.144
+            ],
+            "observed_frames_per_run": [
+              605,
+              794
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 10.13,
+          "state_controls_match": true
+        }
+      }
+    },
+    "100": {
+      "checkpoint_sha256": "6a889b1e17c612465651bc1465c9deb96600ad36b5ff36a00534053dfac2836c",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 69.91,
+            "p95_ms": 18.59,
+            "p99_ms": 20.846,
+            "max_ms": 25.259,
+            "tics_s": 34.999,
+            "total_intervals": 1350,
+            "run_fps_range": [
+              65.131,
+              74.69
+            ],
+            "run_p95_ms_range": [
+              17.51,
+              19.671
+            ],
+            "run_p99_ms_range": [
+              19.737,
+              21.956
+            ],
+            "observed_frames_per_run": [
+              629,
+              721
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 73.983,
+            "p95_ms": 17.902,
+            "p99_ms": 19.92,
+            "max_ms": 22.297,
+            "tics_s": 34.995,
+            "total_intervals": 1430,
+            "run_fps_range": [
+              72.456,
+              75.509
+            ],
+            "run_p95_ms_range": [
+              17.593,
+              18.212
+            ],
+            "run_p99_ms_range": [
+              19.841,
+              19.999
+            ],
+            "observed_frames_per_run": [
+              700,
+              730
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 5.83,
+          "state_controls_match": true
+        }
+      }
+    },
+    "160": {
+      "checkpoint_sha256": "f0c224e9bfa480f8737a4358afc1d0ed1838a0ff8f1f631248fd6d39826d3aa3",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 69.993,
+            "p95_ms": 18.883,
+            "p99_ms": 22.37,
+            "max_ms": 26.869,
+            "tics_s": 35.019,
+            "total_intervals": 1352,
+            "run_fps_range": [
+              68.048,
+              71.939
+            ],
+            "run_p95_ms_range": [
+              18.338,
+              19.429
+            ],
+            "run_p99_ms_range": [
+              22.333,
+              22.408
+            ],
+            "observed_frames_per_run": [
+              695,
+              657
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 66.393,
+            "p95_ms": 19.777,
+            "p99_ms": 22.489,
+            "max_ms": 28.805,
+            "tics_s": 34.984,
+            "total_intervals": 1283,
+            "run_fps_range": [
+              65.048,
+              67.738
+            ],
+            "run_p95_ms_range": [
+              19.32,
+              20.234
+            ],
+            "run_p99_ms_range": [
+              22.261,
+              22.716
+            ],
+            "observed_frames_per_run": [
+              654,
+              629
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": -5.14,
+          "state_controls_match": true
+        },
+        "gate_ground": {
+          "sprites": {
+            "fps": 58.106,
+            "p95_ms": 21.84,
+            "p99_ms": 25.704,
+            "max_ms": 29.571,
+            "tics_s": 34.973,
+            "total_intervals": 1123,
+            "run_fps_range": [
+              56.945,
+              59.267
+            ],
+            "run_p95_ms_range": [
+              21.425,
+              22.255
+            ],
+            "run_p99_ms_range": [
+              25.531,
+              25.878
+            ],
+            "observed_frames_per_run": [
+              573,
+              550
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 56.735,
+            "p95_ms": 21.996,
+            "p99_ms": 25.411,
+            "max_ms": 34.669,
+            "tics_s": 35.005,
+            "total_intervals": 1096,
+            "run_fps_range": [
+              56.201,
+              57.269
+            ],
+            "run_p95_ms_range": [
+              21.756,
+              22.236
+            ],
+            "run_p99_ms_range": [
+              25.071,
+              25.751
+            ],
+            "observed_frames_per_run": [
+              553,
+              543
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": -2.36,
+          "state_controls_match": true
+        },
+        "defender_street": {
+          "sprites": {
+            "fps": 70.793,
+            "p95_ms": 18.511,
+            "p99_ms": 21.427,
+            "max_ms": 25.622,
+            "tics_s": 35.002,
+            "total_intervals": 1368,
+            "run_fps_range": [
+              68.754,
+              72.832
+            ],
+            "run_p95_ms_range": [
+              18.511,
+              18.512
+            ],
+            "run_p99_ms_range": [
+              20.608,
+              22.246
+            ],
+            "observed_frames_per_run": [
+              704,
+              664
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0,
+              1
+            ]
+          },
+          "models": {
+            "fps": 68.658,
+            "p95_ms": 19.471,
+            "p99_ms": 23.163,
+            "max_ms": 28.233,
+            "tics_s": 34.999,
+            "total_intervals": 1328,
+            "run_fps_range": [
+              67.105,
+              70.211
+            ],
+            "run_p95_ms_range": [
+              18.101,
+              20.842
+            ],
+            "run_p99_ms_range": [
+              22.118,
+              24.207
+            ],
+            "observed_frames_per_run": [
+              649,
+              679
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0,
+              1
+            ]
+          },
+          "median_run_mean_fps_change_percent": -3.02,
+          "state_controls_match": true
+        }
+      }
+    },
+    "400": {
+      "checkpoint_sha256": "afd8b49e200af506f8b5d66702410c56621abec3a77761ee2adb136144c8302e",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 43.425,
+            "p95_ms": 34.035,
+            "p99_ms": 50.984,
+            "max_ms": 55.517,
+            "tics_s": 35.009,
+            "total_intervals": 838,
+            "run_fps_range": [
+              36.669,
+              50.182
+            ],
+            "run_p95_ms_range": [
+              25.635,
+              42.435
+            ],
+            "run_p99_ms_range": [
+              38.977,
+              62.991
+            ],
+            "observed_frames_per_run": [
+              354,
+              484
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 45.488,
+            "p95_ms": 30.279,
+            "p99_ms": 43.484,
+            "max_ms": 50.98,
+            "tics_s": 35.043,
+            "total_intervals": 876,
+            "run_fps_range": [
+              39.405,
+              51.571
+            ],
+            "run_p95_ms_range": [
+              25.237,
+              35.322
+            ],
+            "run_p99_ms_range": [
+              37.259,
+              49.71
+            ],
+            "observed_frames_per_run": [
+              379,
+              497
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 4.75,
+          "state_controls_match": true
+        }
+      }
+    },
+    "650": {
+      "checkpoint_sha256": "2b3d6cb63d2e386567a29ec897537714c81c1323eafc52420ea60d19157f9635",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 36.14,
+            "p95_ms": 43.114,
+            "p99_ms": 59.627,
+            "max_ms": 74.614,
+            "tics_s": 35.007,
+            "total_intervals": 698,
+            "run_fps_range": [
+              35.344,
+              36.936
+            ],
+            "run_p95_ms_range": [
+              43.026,
+              43.202
+            ],
+            "run_p99_ms_range": [
+              58.286,
+              60.967
+            ],
+            "observed_frames_per_run": [
+              357,
+              341
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 37.934,
+            "p95_ms": 39.408,
+            "p99_ms": 55.483,
+            "max_ms": 58.04,
+            "tics_s": 35.004,
+            "total_intervals": 733,
+            "run_fps_range": [
+              37.307,
+              38.561
+            ],
+            "run_p95_ms_range": [
+              39.34,
+              39.476
+            ],
+            "run_p99_ms_range": [
+              54.424,
+              56.541
+            ],
+            "observed_frames_per_run": [
+              361,
+              372
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 4.96,
+          "state_controls_match": true
+        },
+        "gate_ground": {
+          "sprites": {
+            "fps": 29.986,
+            "p95_ms": 52.716,
+            "p99_ms": 60.819,
+            "max_ms": 81.526,
+            "tics_s": 35.047,
+            "total_intervals": 577,
+            "run_fps_range": [
+              28.529,
+              31.443
+            ],
+            "run_p95_ms_range": [
+              47.892,
+              57.539
+            ],
+            "run_p99_ms_range": [
+              60.499,
+              61.138
+            ],
+            "observed_frames_per_run": [
+              274,
+              303
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 28.261,
+            "p95_ms": 60.829,
+            "p99_ms": 70.386,
+            "max_ms": 78.547,
+            "tics_s": 34.987,
+            "total_intervals": 545,
+            "run_fps_range": [
+              23.782,
+              32.741
+            ],
+            "run_p95_ms_range": [
+              45.332,
+              76.326
+            ],
+            "run_p99_ms_range": [
+              57.578,
+              83.194
+            ],
+            "observed_frames_per_run": [
+              316,
+              229
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": -5.75,
+          "state_controls_match": true
+        },
+        "defender_street": {
+          "sprites": {
+            "fps": 33.594,
+            "p95_ms": 45.135,
+            "p99_ms": 57.719,
+            "max_ms": 76.623,
+            "tics_s": 34.95,
+            "total_intervals": 649,
+            "run_fps_range": [
+              32.919,
+              34.269
+            ],
+            "run_p95_ms_range": [
+              43.201,
+              47.069
+            ],
+            "run_p99_ms_range": [
+              56.572,
+              58.865
+            ],
+            "observed_frames_per_run": [
+              318,
+              331
+            ],
+            "nearby_defenders_in_view_and_los": [
+              1
+            ]
+          },
+          "models": {
+            "fps": 35.132,
+            "p95_ms": 46.77,
+            "p99_ms": 63.249,
+            "max_ms": 73.868,
+            "tics_s": 35.015,
+            "total_intervals": 677,
+            "run_fps_range": [
+              34.252,
+              36.011
+            ],
+            "run_p95_ms_range": [
+              41.667,
+              51.872
+            ],
+            "run_p99_ms_range": [
+              56.434,
+              70.064
+            ],
+            "observed_frames_per_run": [
+              330,
+              347
+            ],
+            "nearby_defenders_in_view_and_los": [
+              1
+            ]
+          },
+          "median_run_mean_fps_change_percent": 4.58,
+          "state_controls_match": true
+        }
+      }
+    },
+    "800": {
+      "checkpoint_sha256": "d8f20e588953a7b73c1aff332c75571fbef567b677e4d6d7317786535c838c34",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 23.425,
+            "p95_ms": 71.364,
+            "p99_ms": 87.081,
+            "max_ms": 94.597,
+            "tics_s": 34.948,
+            "total_intervals": 452,
+            "run_fps_range": [
+              17.967,
+              28.883
+            ],
+            "run_p95_ms_range": [
+              58.492,
+              84.236
+            ],
+            "run_p99_ms_range": [
+              74.046,
+              100.115
+            ],
+            "observed_frames_per_run": [
+              278,
+              174
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 25.721,
+            "p95_ms": 80.444,
+            "p99_ms": 193.926,
+            "max_ms": 250.912,
+            "tics_s": 35.392,
+            "total_intervals": 492,
+            "run_fps_range": [
+              21.616,
+              29.826
+            ],
+            "run_p95_ms_range": [
+              54.182,
+              106.706
+            ],
+            "run_p99_ms_range": [
+              69.059,
+              318.793
+            ],
+            "observed_frames_per_run": [
+              203,
+              289
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": 9.8,
+          "state_controls_match": true
+        }
+      }
+    },
+    "full": {
+      "checkpoint_sha256": "c7cc13ea19b8fc0b7a282ce332f837f9ec7ee18d0403fda4b7db22e30f4f5f28",
+      "paired_repeats": 2,
+      "views": {
+        "gate_front": {
+          "sprites": {
+            "fps": 1.645,
+            "p95_ms": 770.055,
+            "p99_ms": 770.055,
+            "max_ms": 770.055,
+            "tics_s": 28.202,
+            "total_intervals": 38,
+            "run_fps_range": [
+              1.641,
+              1.649
+            ],
+            "run_p95_ms_range": [
+              685.559,
+              854.552
+            ],
+            "run_p99_ms_range": [
+              685.559,
+              854.552
+            ],
+            "observed_frames_per_run": [
+              19,
+              19
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0,
+              1
+            ]
+          },
+          "models": {
+            "fps": 1.716,
+            "p95_ms": 644.343,
+            "p99_ms": 644.343,
+            "max_ms": 644.343,
+            "tics_s": 29.452,
+            "total_intervals": 38,
+            "run_fps_range": [
+              1.633,
+              1.8
+            ],
+            "run_p95_ms_range": [
+              615.568,
+              673.118
+            ],
+            "run_p99_ms_range": [
+              615.568,
+              673.118
+            ],
+            "observed_frames_per_run": [
+              19,
+              19
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0,
+              1
+            ]
+          },
+          "median_run_mean_fps_change_percent": 4.32,
+          "state_controls_match": true
+        },
+        "gate_ground": {
+          "sprites": {
+            "fps": 1.686,
+            "p95_ms": 802.404,
+            "p99_ms": 802.404,
+            "max_ms": 802.404,
+            "tics_s": 28.382,
+            "total_intervals": 38,
+            "run_fps_range": [
+              1.65,
+              1.722
+            ],
+            "run_p95_ms_range": [
+              718.73,
+              886.078
+            ],
+            "run_p99_ms_range": [
+              718.73,
+              886.078
+            ],
+            "observed_frames_per_run": [
+              19,
+              19
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "models": {
+            "fps": 1.663,
+            "p95_ms": 714.019,
+            "p99_ms": 714.019,
+            "max_ms": 714.019,
+            "tics_s": 28.209,
+            "total_intervals": 38,
+            "run_fps_range": [
+              1.638,
+              1.688
+            ],
+            "run_p95_ms_range": [
+              655.14,
+              772.899
+            ],
+            "run_p99_ms_range": [
+              655.14,
+              772.899
+            ],
+            "observed_frames_per_run": [
+              19,
+              19
+            ],
+            "nearby_defenders_in_view_and_los": [
+              0
+            ]
+          },
+          "median_run_mean_fps_change_percent": -1.36,
+          "state_controls_match": true
+        },
+        "defender_street": {
+          "sprites": {
+            "fps": 1.7,
+            "p95_ms": 729.173,
+            "p99_ms": 801.568,
+            "max_ms": 801.568,
+            "tics_s": 28.654,
+            "total_intervals": 39,
+            "run_fps_range": [
+              1.641,
+              1.759
+            ],
+            "run_p95_ms_range": [
+              666.951,
+              791.396
+            ],
+            "run_p99_ms_range": [
+              666.951,
+              936.185
+            ],
+            "observed_frames_per_run": [
+              19,
+              20
+            ],
+            "nearby_defenders_in_view_and_los": [
+              4,
+              6
+            ]
+          },
+          "models": {
+            "fps": 1.788,
+            "p95_ms": 652.222,
+            "p99_ms": 652.222,
+            "max_ms": 652.222,
+            "tics_s": 29.983,
+            "total_intervals": 38,
+            "run_fps_range": [
+              1.713,
+              1.863
+            ],
+            "run_p95_ms_range": [
+              630.031,
+              674.413
+            ],
+            "run_p99_ms_range": [
+              630.031,
+              674.413
+            ],
+            "observed_frames_per_run": [
+              19,
+              19
+            ],
+            "nearby_defenders_in_view_and_los": [
+              4,
+              6
+            ]
+          },
+          "median_run_mean_fps_change_percent": 5.18,
+          "state_controls_match": true
+        }
+      }
+    },
+    "formation": {
+      "checkpoint_sha256": null,
+      "paired_repeats": 2,
+      "views": {
+        "formation_64": {
+          "sprites": {
+            "fps": 897.293,
+            "p95_ms": 1.409,
+            "p99_ms": 1.719,
+            "max_ms": 2.658,
+            "tics_s": 34.998,
+            "total_intervals": 17353,
+            "run_fps_range": [
+              891.997,
+              902.589
+            ],
+            "run_p95_ms_range": [
+              1.354,
+              1.465
+            ],
+            "run_p99_ms_range": [
+              1.69,
+              1.747
+            ],
+            "observed_frames_per_run": [
+              8628,
+              8725
+            ],
+            "nearby_defenders_in_view_and_los": [
+              64
+            ]
+          },
+          "models": {
+            "fps": 806.461,
+            "p95_ms": 1.533,
+            "p99_ms": 1.854,
+            "max_ms": 5.327,
+            "tics_s": 35.002,
+            "total_intervals": 15601,
+            "run_fps_range": [
+              806.449,
+              806.473
+            ],
+            "run_p95_ms_range": [
+              1.479,
+              1.586
+            ],
+            "run_p99_ms_range": [
+              1.772,
+              1.936
+            ],
+            "observed_frames_per_run": [
+              7799,
+              7802
+            ],
+            "nearby_defenders_in_view_and_los": [
+              64
+            ]
+          },
+          "median_run_mean_fps_change_percent": -10.12,
+          "state_controls_match": true
+        }
+      }
+    }
+  },
+  "total_native_runs": 36,
+  "total_measured_windows": 64,
+  "total_measured_intervals": 60913,
+  "map03_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+  "historical_checkpoint_inventory": {
+    "saved_map03_states": 30,
+    "smallest_available_active_census": 60,
+    "distinct_saved_censuses": [
+      60,
+      100,
+      115,
+      130,
+      145,
+      160,
+      190,
+      205,
+      220,
+      400,
+      499,
+      500,
+      550,
+      600,
+      650,
+      669,
+      688,
+      706,
+      725,
+      762,
+      781,
+      800,
+      1590
+    ]
+  },
+  "packaged_troop_mesh_files": {
+    "models": 12,
+    "sprites": 0
+  },
+  "observed_gate_brackets_including_player": {
+    "sprites": {
+      "60_mean_fps": {
+        "highest_tested_passing": 160,
+        "next_tested_failing": 400,
+        "all_passing": [
+          60,
+          100,
+          160
+        ],
+        "all_failing": [
+          400,
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": []
+      },
+      "60_p95_budget": {
+        "highest_tested_passing": null,
+        "next_tested_failing": 60,
+        "all_passing": [],
+        "all_failing": [
+          60,
+          100,
+          160,
+          400,
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": []
+      },
+      "30_mean_fps": {
+        "highest_tested_passing": 650,
+        "next_tested_failing": 800,
+        "all_passing": [
+          60,
+          100,
+          160,
+          400,
+          650
+        ],
+        "all_failing": [
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": []
+      },
+      "30_p95_budget": {
+        "highest_tested_passing": 160,
+        "next_tested_failing": 400,
+        "all_passing": [
+          60,
+          100,
+          160
+        ],
+        "all_failing": [
+          400,
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": [
+          400
+        ]
+      }
+    },
+    "models": {
+      "60_mean_fps": {
+        "highest_tested_passing": 160,
+        "next_tested_failing": 400,
+        "all_passing": [
+          60,
+          100,
+          160
+        ],
+        "all_failing": [
+          400,
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": []
+      },
+      "60_p95_budget": {
+        "highest_tested_passing": null,
+        "next_tested_failing": 60,
+        "all_passing": [],
+        "all_failing": [
+          60,
+          100,
+          160,
+          400,
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": [
+          60
+        ]
+      },
+      "30_mean_fps": {
+        "highest_tested_passing": 650,
+        "next_tested_failing": 800,
+        "all_passing": [
+          60,
+          100,
+          160,
+          400,
+          650
+        ],
+        "all_failing": [
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": []
+      },
+      "30_p95_budget": {
+        "highest_tested_passing": 400,
+        "next_tested_failing": 650,
+        "all_passing": [
+          60,
+          100,
+          160,
+          400
+        ],
+        "all_failing": [
+          650,
+          800,
+          1590
+        ],
+        "replicates_on_both_sides": [
+          400
+        ]
+      }
+    }
+  },
+  "delivered_release": {
+    "game_sha256": "073101d236cb4464085d70a23abf967f6ee5126ae6ff09ba740af6bac2c5cbd8",
+    "measured_sha256": "566c27f4297f7e0780535e3b8b09ba419ff02796675c67adafb930dd5769e60f",
+    "entries_per_archive": 22548,
+    "different_members": [
+      "maps/CAAT12.wad",
+      "maps/CAAT20.wad",
+      "maps/CAAT25.wad",
+      "maps/CAAT30.wad",
+      "maps/CAAT62.wad",
+      "maps/CAAT63.wad"
+    ],
+    "matching_selected_members": 26,
+    "evidence": "delivery-comparison.json"
+  },
+  "first_candidate_separate_series": {
+    "scope": "Initial package and timing pass. The definitive medians above use matched runs of the final candidate.",
+    "runs": {
+      "models-160-r1": {
+        "game_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+        "views": {
+          "gate_front": {
+            "fps": 66.771,
+            "p95_ms": 19.131,
+            "p99_ms": 22.905,
+            "max_ms": 27.98,
+            "tics_s": 35.018,
+            "frames": 645
+          },
+          "gate_ground": {
+            "fps": 57.125,
+            "p95_ms": 22.427,
+            "p99_ms": 25.206,
+            "max_ms": 27.552,
+            "tics_s": 34.983,
+            "frames": 551
+          },
+          "defender_street": {
+            "fps": 63.702,
+            "p95_ms": 21.204,
+            "p99_ms": 25.241,
+            "max_ms": 28.367,
+            "tics_s": 35.005,
+            "frames": 615
+          }
+        }
+      },
+      "models-650-r1": {
+        "game_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+        "views": {
+          "gate_front": {
+            "fps": 39.635,
+            "p95_ms": 37.366,
+            "p99_ms": 54.799,
+            "max_ms": 60.349,
+            "tics_s": 35.021,
+            "frames": 382
+          },
+          "gate_ground": {
+            "fps": 26.869,
+            "p95_ms": 75.332,
+            "p99_ms": 90.717,
+            "max_ms": 108.131,
+            "tics_s": 34.976,
+            "frames": 259
+          },
+          "defender_street": {
+            "fps": 35.613,
+            "p95_ms": 45.026,
+            "p99_ms": 55.993,
+            "max_ms": 67.759,
+            "tics_s": 35.008,
+            "frames": 342
+          }
+        }
+      },
+      "models-formation-r1": {
+        "game_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+        "views": {
+          "formation_64": {
+            "fps": 792.148,
+            "p95_ms": 1.675,
+            "p99_ms": 2.198,
+            "max_ms": 3.096,
+            "tics_s": 35.002,
+            "frames": 7662
+          }
+        }
+      },
+      "models-full-r1": {
+        "game_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+        "views": {
+          "gate_front": {
+            "fps": 1.567,
+            "p95_ms": 763.468,
+            "p99_ms": 763.468,
+            "max_ms": 763.468,
+            "tics_s": 26.982,
+            "frames": 19
+          },
+          "gate_ground": {
+            "fps": 1.609,
+            "p95_ms": 756.247,
+            "p99_ms": 756.247,
+            "max_ms": 756.247,
+            "tics_s": 27.156,
+            "frames": 19
+          },
+          "defender_street": {
+            "fps": 1.573,
+            "p95_ms": 753.065,
+            "p99_ms": 805.088,
+            "max_ms": 805.088,
+            "tics_s": 26.706,
+            "frames": 20
+          }
+        }
+      },
+      "models-peace-r1": {
+        "game_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+        "views": {
+          "gate_front": {
+            "fps": 110.571,
+            "p95_ms": 12.652,
+            "p99_ms": 14.495,
+            "max_ms": 18.19,
+            "tics_s": 34.984,
+            "frames": 1070
+          },
+          "gate_ground": {
+            "fps": 80.071,
+            "p95_ms": 15.791,
+            "p99_ms": 17.651,
+            "max_ms": 20.07,
+            "tics_s": 35.013,
+            "frames": 773
+          }
+        }
+      },
+      "sprites-160-r1": {
+        "game_sha256": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+        "views": {
+          "gate_front": {
+            "fps": 52.466,
+            "p95_ms": 24.135,
+            "p99_ms": 28.808,
+            "max_ms": 33.527,
+            "tics_s": 34.955,
+            "frames": 507
+          },
+          "gate_ground": {
+            "fps": 44.773,
+            "p95_ms": 27.374,
+            "p99_ms": 33.535,
+            "max_ms": 37.324,
+            "tics_s": 35.052,
+            "frames": 432
+          },
+          "defender_street": {
+            "fps": 52.694,
+            "p95_ms": 23.425,
+            "p99_ms": 29.056,
+            "max_ms": 33.764,
+            "tics_s": 34.99,
+            "frames": 509
+          }
+        }
+      },
+      "sprites-650-r1": {
+        "game_sha256": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+        "views": {
+          "gate_front": {
+            "fps": 17.407,
+            "p95_ms": 84.7,
+            "p99_ms": 98.498,
+            "max_ms": 107.517,
+            "tics_s": 34.964,
+            "frames": 168
+          },
+          "gate_ground": {
+            "fps": 12.163,
+            "p95_ms": 123.793,
+            "p99_ms": 141.593,
+            "max_ms": 143.049,
+            "tics_s": 34.997,
+            "frames": 116
+          },
+          "defender_street": {
+            "fps": 13.155,
+            "p95_ms": 131.376,
+            "p99_ms": 148.708,
+            "max_ms": 149.075,
+            "tics_s": 34.884,
+            "frames": 126
+          }
+        }
+      },
+      "sprites-formation-r1": {
+        "game_sha256": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+        "views": {
+          "formation_64": {
+            "fps": 797.96,
+            "p95_ms": 1.716,
+            "p99_ms": 2.201,
+            "max_ms": 3.269,
+            "tics_s": 35.004,
+            "frames": 7716
+          }
+        }
+      },
+      "sprites-full-r1": {
+        "game_sha256": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+        "views": {
+          "gate_front": {
+            "fps": 1.292,
+            "p95_ms": 871.396,
+            "p99_ms": 871.396,
+            "max_ms": 871.396,
+            "tics_s": 22.167,
+            "frames": 19
+          },
+          "gate_ground": {
+            "fps": 1.283,
+            "p95_ms": 1080.409,
+            "p99_ms": 1080.409,
+            "max_ms": 1080.409,
+            "tics_s": 21.566,
+            "frames": 19
+          },
+          "defender_street": {
+            "fps": 1.356,
+            "p95_ms": 817.285,
+            "p99_ms": 823.141,
+            "max_ms": 823.141,
+            "tics_s": 23.049,
+            "frames": 20
+          }
+        }
+      },
+      "sprites-peace-r1": {
+        "game_sha256": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+        "views": {
+          "gate_front": {
+            "fps": 101.302,
+            "p95_ms": 12.952,
+            "p99_ms": 14.618,
+            "max_ms": 15.803,
+            "tics_s": 35.0,
+            "frames": 979
+          },
+          "gate_ground": {
+            "fps": 77.864,
+            "p95_ms": 16.467,
+            "p99_ms": 17.954,
+            "max_ms": 20.155,
+            "tics_s": 34.994,
+            "frames": 752
+          }
+        }
+      }
+    }
+  }
+}
