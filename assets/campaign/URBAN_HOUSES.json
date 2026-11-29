@@ -46,5 +46,16 @@
   "headroom": 160,
   "window_sill": 64,
   "window_head": 128,
-  "scope": "Atlas town plans, residential blocks nearest the named housing landmark in adjoining settlements, and the four domestic buildings in the original Buenos Aires core. Keep the original Barracas hub doors, fortified gates, marked puzzle sites and commercial service buildings."
+  "additional_house_roofs": {
+    "source": "Author atlas #937, building fill and per-sheet Habitantes y refugios / Reparo y regreso. The additional list excludes mobile camps and narrative spaces without independent houses.",
+    "atlas_fill_rgb": [173, 117, 87],
+    "settled_landscapes": [7, 9, 13, 14, 16, 17, 19, 20, 21, 24, 28, 29, 32, 43, 45, 46, 47, 54, 55, 56, 60, 61, 62, 73, 75],
+    "mixed_site_landmarks": {
+      "5": ["H", "1"], "8": ["H"], "12": ["H"], "18": ["H"], "23": ["H"], "25": ["H"], "26": ["H"],
+      "30": ["H"], "36": ["H"], "37": ["H"], "39": ["H"], "41": ["H"], "44": ["H"], "48": ["H"],
+      "49": ["H"], "63": ["H"], "64": ["H"], "66": ["H"], "71": ["H"], "72": ["H"], "78": ["H"]
+    }
+  },
+  "door_casing": {"jamb_width": 6, "outer_depth": 12, "edge_bevel": 2},
+  "scope": "Keep published numbered houses. Extend the atlas's terracotta house footprints in fixed settlements and the documented domestic areas of mixed sites. Preserve narrative rooms, galleries, diving bells, ritual enclosures, commercial services, mobile tents and siege gates in their original maps."
 }

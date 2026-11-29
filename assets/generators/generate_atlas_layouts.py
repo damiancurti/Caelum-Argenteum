@@ -200,6 +200,7 @@ def build(root,check):
     house_maps.extend(urban.name(urban.CORE,i) for i in range(urban.core_count()))
     output("src/caelum/data/CaelumUrbanHouseData.zs",f'class CaelumUrbanHouseData : Object {{ const CoreSheet={urban.CORE}; const ReturnStart={urban.START}; }}\n'.encode())
     output("src/graphics/caelum/urban_window.png",urban.window_tile())
+    output("src/models/caelum/siege/ca_framed_house_door.obj",urban.framed_door())
     output("src/caelum/data/urban_houses.mapinfo",urban.declarations(house_maps))
     catpath="assets/map_catalogue/MAPS.json"
     cat=json.loads((root/catpath).read_bytes())

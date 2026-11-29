@@ -140,12 +140,34 @@ def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
     aprons=[]
     parts=defaultdict(list)
     mouths=[]
+    has_district=urban.has_additional_district(plan["sheet"])
+    if has_district:
+        def outline_union(outlines):
+            return union_all([snapped(Polygon(points)) for points in outlines if len(set(points))>=3],grid_size=GRID)
+        protected=outline_union(plan["other_buildings"])
+        housing=snapped(outline_union(plan["house_roofs"]).difference(protected))
+        roof_cover=prep(housing.buffer(GRID))
+    def parcels():
+        for block in polygon_parts(buildings):
+            if urban.was_numbered(plan,block):
+                yield block,True,False
+            elif not has_district or not urban.additional_district(plan,block) or not housing.intersects(block):
+                yield block,False,False
+            elif roof_cover.covers(block):
+                yield block,False,True
+            else:
+                # A house may abut a dock, workshop or puzzle building. Give the
+                # original non-domestic footprint priority over shared area.
+                for part in polygon_parts(snapped(block.difference(housing))):yield part,False,False
+                for part in polygon_parts(snapped(block.intersection(housing))):yield part,False,True
     recovered_units=[]
-    for block in polygon_parts(buildings):
-        detached = urban.residential(plan,block)
-        units = joinery.setdefault("units",[]) if detached and joinery is not None else [] if detached else None
-        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units,recovered=recovered_units)
-        if detached and joinery is not None:joinery.setdefault("facade_windows",[]).extend(windows)
+    additional_units=[]
+    published_units=[] if joinery is None else joinery.setdefault("units",[])
+    for block,published,extra in parcels():
+        units=published_units if published else additional_units if extra else None
+        recovered=recovered_units if published else additional_units
+        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units,recovered=recovered)
+        if (published or extra) and joinery is not None:joinery.setdefault("facade_windows",[]).extend(windows)
         for kind,part in pieces.items():parts[kind].append(part)
         for hx,hy,dx,dy in hinges:
             x=hx+dx;y=hy+dy
@@ -153,9 +175,9 @@ def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
         if joinery is not None and hinges:
             joinery["doors"].extend(hinges)
             joinery["windows"].extend(windows)
-    if joinery is not None and recovered_units:
-        # Preserve the native hub and return IDs of published houses.
-        joinery["units"].extend(recovered_units)
+    if joinery is not None:
+        published_units.extend(recovered_units)
+        published_units.extend(additional_units)
     if aprons:combined["street"]=snapped(union_all([combined.get("street",Polygon()),*aprons]))
     for kind,parts_for_kind in parts.items():
         combined[kind]=snapped(union_all(parts_for_kind,grid_size=GRID))
@@ -213,7 +235,9 @@ def wad(name, text):
 def compile_map(name, plan, materials, things, foliage, interiors=None):
     joinery={"doors":[],"windows":[]}
     ordinary=plan["sheet"] not in FIELD_DATA["submerged_destinations"] and any(shape[0]=="water" for shape in plan["shapes"])
-    preserve_entries=ordinary and (plan["sheet"] in urban.DATA["urban_sheets"] or str(plan["sheet"]) in urban.DATA["residential_landmarks"])
+    sheet=plan["sheet"]
+    has_houses=urban.has_additional_district(sheet) or sheet in urban.DATA["urban_sheets"] or str(sheet) in urban.DATA["residential_landmarks"]
+    preserve_entries=ordinary and has_houses
     areas, trees=geometry(plan,joinery,terraced_water=ordinary and not preserve_entries)
     things=list(things)
     landings=None
