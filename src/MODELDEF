@@ -4854,3 +4854,5 @@ Model CaelumBarricadeVisual
 #include "caelum/data/atlas_apparatus.modeldef"
 
 #include "caelum/data/atlas_wildlife.modeldef"
+
+#include "caelum/data/folklore_variant_frames.modeldef"
