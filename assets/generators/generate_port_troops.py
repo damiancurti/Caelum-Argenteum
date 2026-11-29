@@ -202,6 +202,19 @@ def register(actor,role,face,frames,height,wardrobe=False):
     return blocks
 
 
+def write_software_falls():
+    # Software retains the accepted side views while hardware exposes three extra fall keys.
+    reference=(SRC/'graphics/caelum/port-wardrobe.textures').read_text('utf8')
+    aliases=[]
+    for face in range(4):
+        for dest,source in [('R','H'),('S','I'),('T','I')]:
+            for angle in range(1,9):
+                name=f'V9G{face}{source}{angle}'
+                block=re.search(r'(?ms)^Sprite "'+name+r'".*?^}',reference)[0]
+                aliases.append(block.replace(name,f'V9G{face}{dest}{angle}',1))
+    (SRC/'graphics/caelum/troop-death.textures').write_bytes(('\n'.join(aliases)+'\n').encode())
+
+
 def main():
     OUT.mkdir(exist_ok=True,parents=True);bindings=[];height={}
     for role in ('uniform','bandit','subcaptain'):
@@ -212,16 +225,7 @@ def main():
         if actor=='CaelumPortDefender':
             for face in range(4):
                 bindings.extend(register(actor,role,face,{f'V9G{face}':dict(zip('ABCDEFGHIJKLMNOPQRST',GUARD_FRAMES+[33,14,34],strict=True))},height[role,face],True))
-    # Software retains the accepted side views while hardware exposes three extra fall keys.
-    reference=(SRC/'graphics/caelum/port-wardrobe.textures').read_text('utf8')
-    aliases=[]
-    for face in range(4):
-        for dest,source in [('R','H'),('S','I'),('T','I')]:
-            for angle in range(1,9):
-                name=f'V9G{face}{source}{angle}'
-                block=re.search(r'Sprite "'+name+r'"[^}]+}',reference)[0]
-                aliases.append(block.replace(name,f'V9G{face}{dest}{angle}',1))
-    (SRC/'graphics/caelum/troop-death.textures').write_bytes(('\n'.join(aliases)+'\n').encode())
+    write_software_falls()
     (SRC/'caelum/data/port_troops.modeldef').write_bytes(('\n\n'.join(bindings)+'\n').encode())
 
 
