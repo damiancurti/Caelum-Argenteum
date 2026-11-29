@@ -1,7 +1,7 @@
 {
   "engine": "GZDoom 4.14.2",
   "audio": "disabled",
-  "package_sha256": "9a81c1064cc37cd23a2026e676f1d5350c92ecfffe7b9bebe2a3184576c9655c",
+  "package_sha256": "de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b",
   "static_geometry": {
     "rooms_with_no_directly_exterior_window": [],
     "rooms_with_no_window_edge": [],
@@ -31,14 +31,6 @@
   },
   "native": {
     "CABARRAS": [
-      "HOUSE941 SECTOR -3 (-14616 -8984) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -2 (-14639 -9007) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -1 (-14662 -9029) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 0 (-14686 -9051) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 1 (-14709 -9073) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 2 (-14732 -9095) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 3 (-14755 -9118) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 4 (-14778 -9140) floor=0 ceiling=2048 slabs=1",
       "HOUSE941 PASS closed door",
       "HOUSE941 PASS window sight line",
       "HOUSE941 PASS solid sill",
@@ -52,14 +44,6 @@
       "HOUSE941 DONE failures=0"
     ],
     "CABAPLAN": [
-      "HOUSE941 SECTOR -3 (-20411 -10556) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -2 (-20423 -10586) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -1 (-20435 -10615) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 0 (-20448 -10645) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 1 (-20460 -10675) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 2 (-20472 -10704) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 3 (-20484 -10734) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 4 (-20496 -10764) floor=0 ceiling=2048 slabs=1",
       "HOUSE941 PASS closed door",
       "HOUSE941 PASS window sight line",
       "HOUSE941 PASS solid sill",
@@ -73,14 +57,6 @@
       "HOUSE941 DONE failures=0"
     ],
     "CAAT15": [
-      "HOUSE941 SECTOR -3 (-14563 -10902) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -2 (-14540 -10879) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR -1 (-14517 -10857) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 0 (-14495 -10834) floor=0 ceiling=2048 slabs=0",
-      "HOUSE941 SECTOR 1 (-14472 -10811) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 2 (-14449 -10789) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 3 (-14426 -10766) floor=0 ceiling=2048 slabs=1",
-      "HOUSE941 SECTOR 4 (-14404 -10744) floor=0 ceiling=2048 slabs=1",
       "HOUSE941 PASS closed door",
       "HOUSE941 PASS window sight line",
       "HOUSE941 PASS solid sill",
@@ -102,5 +78,45 @@
     ],
     "loaded_original_then_returned_and_resaved": true
   },
-  "author_acceptance": "pending"
+  "author_acceptance": "pending",
+  "native_bounds": {
+    "maps": 78,
+    "samples_per_map": 36864,
+    "examined": 2875392,
+    "off_map_control_contacts": 0
+  },
+  "native_flooded_sites": {
+    "CAAT68": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT69": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT70": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    },
+    "CAAT71": {
+      "water_levels": [
+        0,
+        3,
+        0
+      ],
+      "passed": true
+    }
+  }
 }
