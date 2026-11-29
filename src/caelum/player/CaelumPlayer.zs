@@ -86,6 +86,7 @@ class CaelumPlayer : DoomPlayer
     transient int FamilyVisualKey;
     transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;
     transient bool VisualActionBank;
+    transient CaelumGestureSpriteBody GestureSpriteBody;
     int VisualGesture, VisualGestureStart, VisualGestureDuration;
     transient int WornVisualKeys[6];
     bool AppearanceHasGloves,AppearanceDeathGloves;
