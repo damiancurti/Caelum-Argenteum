@@ -1,6 +1,11 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.27** - 2026-11-28.
+Documentation version: **5.18.28** - 2026-11-28.
+
+## Bull anatomy and coat (#949)
+
+The rig-weighted head and its cheeks, brow, ears and horns are reshaped around the poll. The shoulders taper into the thorax, and the crest blends into the back above the forelegs. The geometry is sampled after sculpting at each pose, retaining the editable rig and UVs. Re-export with Blender 4.5.3 and assets/generators/export_bull_model.py. The exporter takes the painted coat from the source pack pinned by #909. In the six-animal gallery, select station 4 and press F, L or T to inspect it.
+
 
 ## Riding horse (#948)
 

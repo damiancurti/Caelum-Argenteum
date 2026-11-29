@@ -27,3 +27,8 @@ CA948-HORSE-01 | Origin: 5.18.27 / #948
 Prerequisites: animal gallery and GZDoom 4.14.2 with models enabled.
 Steps: Select 6, examine front, side and three-quarter views, then inspect the riding horse at the Barracas travel service.
 Expected: The bay horse and tack have depth from all directions and the travel service remains accessible.
+
+CA949-BULL-01 | Origin: 5.18.28 / #949
+Prerequisites: muted six-animal gallery and the MAP01 trial.
+Steps: Select 4 and check front, profile and three-quarter views. Compare the head, shoulders and standing height to the horse at 6. Watch the bull prepare and move in the trial.
+Expected: A recognizably bovine silhouette with a balanced head, a continuous shoulder-to-back line and grounded legs, including during motion.

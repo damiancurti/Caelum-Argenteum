@@ -961,44 +961,11 @@
     ]
   },
   "visual_scale_revision": {
-    "author_decision": "2026-10-19: approve a 50 percent uniform visual enlargement for inspection; retain current physical collision and combat.",
-    "factor": 1.5,
-    "gait_stride": "Scale distance-driven visual stride by the same factor; native movement and attack timing remain unchanged."
-  }
-,
+    "author_decision": "2026-11-28: rework standing height, shoulders and head after the six-animal gallery review (#949).",
+    "factor": 1.33,
+    "gait_stride": "The original distance-driven visual strides follow the model scale. Combat timing and collision retain their original values."
+  },
   "anatomy_refinement": [
-    {
-      "part": "withers",
-      "center": [
-        0.105,
-        0.055,
-        0.46
-      ],
-      "radius": [
-        0.18,
-        0.16,
-        0.105
-      ],
-      "width": 0.32,
-      "forward": 0,
-      "raise": 0.06
-    },
-    {
-      "part": "shoulder",
-      "center": [
-        0.12,
-        0.115,
-        0.32
-      ],
-      "radius": [
-        0.12,
-        0.09,
-        0.13
-      ],
-      "width": 0.27,
-      "forward": 0.01,
-      "raise": 0.012
-    },
     {
       "part": "brisket",
       "center": [
@@ -1011,9 +978,9 @@
         0.095,
         0.06
       ],
-      "width": 0.16,
-      "forward": 0.025,
-      "raise": -0.047
+      "width": 0.0768,
+      "forward": 0.012,
+      "raise": -0.02256
     },
     {
       "part": "dewlap",
@@ -1027,73 +994,9 @@
         0.047,
         0.045
       ],
-      "width": 0.025,
-      "forward": 0.017,
-      "raise": -0.045
-    },
-    {
-      "part": "forehead",
-      "center": [
-        0.31,
-        0.04,
-        0.438
-      ],
-      "radius": [
-        0.105,
-        0.105,
-        0.07
-      ],
-      "width": 0.15,
-      "forward": 0,
-      "raise": 0.019
-    },
-    {
-      "part": "muzzle",
-      "center": [
-        0.465,
-        0.054,
-        0.288
-      ],
-      "radius": [
-        0.073,
-        0.11,
-        0.04
-      ],
-      "width": 0.16,
-      "forward": 0.018,
-      "raise": -0.011
-    },
-    {
-      "part": "horn flare",
-      "center": [
-        0.26,
-        0.205,
-        0.52
-      ],
-      "radius": [
-        0.115,
-        0.075,
-        0.095
-      ],
-      "width": 0.32,
-      "forward": 0.008,
-      "raise": 0.017
-    },
-    {
-      "part": "horn tips",
-      "center": [
-        0.31,
-        0.17,
-        0.598
-      ],
-      "radius": [
-        0.07,
-        0.08,
-        0.04
-      ],
-      "width": 0.38,
-      "forward": 0.029,
-      "raise": 0.016
+      "width": 0.012,
+      "forward": 0.00816,
+      "raise": -0.0216
     },
     {
       "part": "hindquarters",
@@ -1107,9 +1010,9 @@
         0.12,
         0.11
       ],
-      "width": 0.105,
-      "forward": 0,
-      "raise": 0.012
+      "width": 0.0504,
+      "forward": 0.0,
+      "raise": 0.00576
     },
     {
       "part": "front hoof",
@@ -1123,9 +1026,9 @@
         0.06,
         0.035
       ],
-      "width": 0.1,
-      "forward": 0.009,
-      "raise": 0
+      "width": 0.048,
+      "forward": 0.00432,
+      "raise": 0.0
     },
     {
       "part": "hind hoof",
@@ -1139,9 +1042,33 @@
         0.06,
         0.035
       ],
-      "width": 0.1,
-      "forward": 0.004,
-      "raise": 0
+      "width": 0.048,
+      "forward": 0.00192,
+      "raise": 0.0
     }
-  ]
+  ],
+  "bovine_proportions": {
+    "poll_pivot": [
+      0.223,
+      0,
+      0.388
+    ],
+    "head_scale": [
+      0.8,
+      0.73,
+      0.74
+    ],
+    "head_shift": [
+      0.012,
+      -0.009,
+      -0.06
+    ],
+    "withers_x": 0.12,
+    "withers_spread": 0.185,
+    "back_start": 0.305,
+    "back_top": 0.556,
+    "withers_drop": 0.104,
+    "shoulder_midline": -0.033,
+    "shoulder_width_reduction": 0.15
+  }
 }

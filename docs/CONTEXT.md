@@ -1,6 +1,9 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.27** - 2026-11-28.
+Documentation version: **5.18.28** - 2026-11-28.
+
+5.18.28: The updated bull and riding horse are available in the six-animal gallery. Author review is pending.
+
 
 5.18.27: The riding horse has a native 3D model. Author review is pending.
 

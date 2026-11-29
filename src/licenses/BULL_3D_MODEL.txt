@@ -35,3 +35,7 @@ authoring.py, rigging.py and refine_head.py are construction transcripts. Determ
 from the frozen source: assets/generators/export_bull_model.py. Only the MD3,
 baked skin, owned transparent fallback, registrations and this notice ship.
 No Blender executable, development IWAD, savegame or test fixture ships.
+
+The 2026-11-28 proportional revision (#949) resculpts the rigged forehead,
+neck and shoulder silhouette before pose sampling. The current export uses
+the author-supplied painted #909 coat from the campaign atlas package.
