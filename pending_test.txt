@@ -72,3 +72,8 @@ CA961-REVIEW | Origin: 5.18.36 / #961
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open ataques, choose a creature, use the vertical arrows for its attacks and Space to replay. Inspect the bite, the bull charge, a spell and the Zupay slam.
 Expected: The action reads in the silhouette, hits once at the appropriate moment and flows back to the normal stance. Zupay closes both fists for the ground strike.
+
+CA964-REVIEW | Origin: 5.18.37 / #964
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Enter barrio lista, then visit with barrio, barrio 4, barrio 15, barrio 27 or barrio 5. Approach the street door and use it in both directions.
+Expected: Each entrance has a visible model and enters its own furnished room. Exiting takes you back to that doorstep.

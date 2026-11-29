@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.36** - 2026-11-29.
+Documentation version: **5.18.37** - 2026-11-29.
+
+## 5.18.37 - Restore the remaining urban house entrances (#964)
+
+Review of 23 urban and residential plans restored 261 houses across sixteen more maps. The geometry checks cover 4,176 new cooperative starts. All sixteen changed streets passed native door use and return, an old CAAT05 save returned correctly, and ten overlapping water maps retained their traversable shorelines. See assets/validation_regional_doors/results.json.
 
 ## 5.18.36 - Distinct enemy combat movements (#961)
 

@@ -140,10 +140,11 @@ def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
     aprons=[]
     parts=defaultdict(list)
     mouths=[]
+    recovered_units=[]
     for block in polygon_parts(buildings):
         detached = urban.residential(plan,block)
         units = joinery.setdefault("units",[]) if detached and joinery is not None else [] if detached else None
-        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units,recover_barracas=plan['sheet']==3)
+        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units,recovered=recovered_units)
         if detached and joinery is not None:joinery.setdefault("facade_windows",[]).extend(windows)
         for kind,part in pieces.items():parts[kind].append(part)
         for hx,hy,dx,dy in hinges:
@@ -152,6 +153,9 @@ def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
         if joinery is not None and hinges:
             joinery["doors"].extend(hinges)
             joinery["windows"].extend(windows)
+    if joinery is not None and recovered_units:
+        # Preserve the native hub and return IDs of published houses.
+        joinery["units"].extend(recovered_units)
     if aprons:combined["street"]=snapped(union_all([combined.get("street",Polygon()),*aprons]))
     for kind,parts_for_kind in parts.items():
         combined[kind]=snapped(union_all(parts_for_kind,grid_size=GRID))
