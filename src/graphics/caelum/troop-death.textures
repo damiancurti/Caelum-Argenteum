@@ -1,0 +1,576 @@
+Sprite "V9G0R1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_0_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_0.png", 98, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_1_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_2_0.png", 96, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_3_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_4_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_5_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_6_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G0R8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_7_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G0S1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G0S2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_1_70.png", 44, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G0S3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_2_80.png", 35, 148
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G0S4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G0S5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_4_120.png", 57, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G0S6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_5_-75.png", 148, 133
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G0S7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_6_-80.png", 156, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G0S8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G0T1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G0T2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_1_70.png", 44, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G0T3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_2_80.png", 35, 148
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G0T4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G0T5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_4_120.png", 57, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G0T6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_5_-75.png", 148, 133
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G0T7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_6_-80.png", 156, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G0T8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_0_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G1R1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_0_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_0.png", 98, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_1_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_2_0.png", 97, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_3_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_4_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_5_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_6_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G1R8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_7_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G1S1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G1S2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_1_70.png", 44, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G1S3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_2_80.png", 35, 148
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G1S4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G1S5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_4_120.png", 57, 140
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G1S6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_5_-75.png", 149, 133
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G1S7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_6_-80.png", 156, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G1S8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G1T1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G1T2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_1_70.png", 44, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G1T3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_2_80.png", 35, 148
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G1T4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G1T5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_4_120.png", 57, 140
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G1T6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_5_-75.png", 149, 133
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G1T7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_6_-80.png", 156, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G1T8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_1_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G2R1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_0_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_0.png", 98, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_1_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_2_0.png", 97, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_3_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_4_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_5_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_6_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G2R8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_7_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G2S1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G2S2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_1_70.png", 44, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G2S3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_2_80.png", 35, 147
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G2S4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G2S5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_4_120.png", 57, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G2S6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_5_-75.png", 149, 134
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G2S7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_6_-80.png", 156, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G2S8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G2T1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G2T2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_1_70.png", 44, 149
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G2T3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_2_80.png", 35, 147
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G2T4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G2T5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_4_120.png", 57, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G2T6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_5_-75.png", 149, 134
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G2T7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_6_-80.png", 156, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G2T8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_2_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G3R1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_0_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_0.png", 98, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_1_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_2_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_3_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_4_0.png", 98, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_5_0.png", 99, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_6_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_0.png", 96, 94 { Blend 55, 45, 41 }
+Sprite "V9G3R8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/13_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_7_0.png", 100, 95
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_0.png", 97, 94 { Blend 55, 45, 41 }
+Sprite "V9G3S1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G3S2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_1_70.png", 44, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G3S3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_2_80.png", 35, 147
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G3S4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G3S5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_4_120.png", 56, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G3S6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_5_-75.png", 149, 134
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G3S7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_6_-80.png", 155, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G3S8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }
+Sprite "V9G3T1", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_0.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_0_70.png", 47, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_0_70.png", 46, 152 { Blend 55, 45, 41 }
+Sprite "V9G3T2", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_1.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_1_70.png", 44, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_1_70.png", 43, 147 { Blend 55, 45, 41 }
+Sprite "V9G3T3", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_2.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_2_80.png", 35, 147
+    Patch "graphics/caelum/appearance/details/hair/0_0_2_80.png", 34, 145 { Blend 55, 45, 41 }
+Sprite "V9G3T4", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_3.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_3_75.png", 40, 137
+    Patch "graphics/caelum/appearance/details/hair/0_0_3_75.png", 40, 135 { Blend 55, 45, 41 }
+Sprite "V9G3T5", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_4.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_4_120.png", 56, 141
+    Patch "graphics/caelum/appearance/details/hair/0_0_4_120.png", 55, 145 { Blend 55, 45, 41 }
+Sprite "V9G3T6", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_5.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_5_-75.png", 149, 134
+    Patch "graphics/caelum/appearance/details/hair/0_0_5_-75.png", 153, 132 { Blend 55, 45, 41 }
+Sprite "V9G3T7", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_6.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_6_-80.png", 155, 150
+    Patch "graphics/caelum/appearance/details/hair/0_0_6_-80.png", 161, 147 { Blend 55, 45, 41 }
+Sprite "V9G3T8", 224, 208
+{
+    Offset 112, 200
+    Patch "graphics/caelum/port_wardrobe/body/15_7.png", 0, 0
+    Patch "graphics/caelum/appearance/details/face/0_0_3_7_-70.png", 149, 154
+    Patch "graphics/caelum/appearance/details/hair/0_0_7_-70.png", 155, 151 { Blend 55, 45, 41 }

@@ -1,6 +1,15 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.45** - 2026-11-29.
+Documentation version: **5.18.46** - 2026-11-29.
+
+## Port troops and road bandits in 3D (#985)
+
+The port guard keeps its four saved faces, blue uniform, gray trousers and cap.
+The subcaptain wears the command braid. Travel bandits retain their scarf, leather
+and encounter equipment. Each loadout uses one joined native surface and one skin.
+The authored face variants retain the sculpted eye sockets of the modular human.
+Bindings follow the native uniform, sword, carbine, pain and articulated death
+states. The software renderer keeps the original directional compositions.
 
 ## Sculpted bestiary portraits (#980)
 

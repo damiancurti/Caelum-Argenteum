@@ -1,0 +1,401 @@
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform0_blade.md3"
+    Skin 0 "uniform0.png"
+    Scale 0.809195 0.809195 0.809195
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex DOID A 0 0
+    FrameIndex DOID B 0 1
+    FrameIndex DOWK A 0 2
+    FrameIndex DOWK B 0 3
+    FrameIndex DOMI A 0 11
+    FrameIndex DOMI B 0 1
+    FrameIndex DOMI C 0 9
+    FrameIndex DOMI D 0 31
+    FrameIndex DOMI E 0 10
+    FrameIndex DOMI F 0 32
+    FrameIndex DOMI G 0 11
+    FrameIndex DOMI H 0 1
+    FrameIndex DOMI I 0 2
+    FrameIndex DOMI J 0 3
+    FrameIndex DOMI K 0 9
+    FrameIndex DOMI L 0 31
+    FrameIndex DOMI M 0 10
+    FrameIndex DOMI N 0 10
+    FrameIndex DOMI O 0 32
+    FrameIndex DOMI P 0 32
+    FrameIndex DOMI Q 0 32
+    FrameIndex DOMI R 0 12
+    FrameIndex DOMI S 0 12
+    FrameIndex DOMI T 0 13
+    FrameIndex DOMI U 0 33
+    FrameIndex DOMI V 0 14
+    FrameIndex DOMI W 0 34
+    FrameIndex DOMI X 0 15
+    FrameIndex DOMI Y 0 15
+    FrameIndex DOMI Z 0 15
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform0_rifle.md3"
+    Skin 0 "uniform0.png"
+    Scale 0.809195 0.809195 0.809195
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex CAGN A 0 18
+    FrameIndex CAGN B 0 19
+    FrameIndex CAGN C 0 20
+    FrameIndex CAGN D 0 21
+    FrameIndex CAGN E 0 22
+    FrameIndex CAGN F 0 22
+    FrameIndex CAGN G 0 18
+    FrameIndex CAGN H 0 18
+    FrameIndex CAGC A 0 26
+    FrameIndex CAGC B 0 27
+    FrameIndex CAGC C 0 28
+    FrameIndex CAGC D 0 26
+    FrameIndex CAGC E 0 26
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform0_blade.md3"
+    Skin 0 "uniform0.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G0 A 0 0
+    FrameIndex V9G0 B 0 2
+    FrameIndex V9G0 C 0 3
+    FrameIndex V9G0 D 0 9
+    FrameIndex V9G0 E 0 10
+    FrameIndex V9G0 F 0 11
+    FrameIndex V9G0 G 0 12
+    FrameIndex V9G0 H 0 13
+    FrameIndex V9G0 I 0 15
+    FrameIndex V9G0 R 0 33
+    FrameIndex V9G0 S 0 14
+    FrameIndex V9G0 T 0 34
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform0_rifle.md3"
+    Skin 0 "uniform0.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G0 J 0 18
+    FrameIndex V9G0 K 0 19
+    FrameIndex V9G0 L 0 20
+    FrameIndex V9G0 M 0 21
+    FrameIndex V9G0 N 0 22
+    FrameIndex V9G0 O 0 26
+    FrameIndex V9G0 P 0 27
+    FrameIndex V9G0 Q 0 28
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform1_blade.md3"
+    Skin 0 "uniform1.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G1 A 0 0
+    FrameIndex V9G1 B 0 2
+    FrameIndex V9G1 C 0 3
+    FrameIndex V9G1 D 0 9
+    FrameIndex V9G1 E 0 10
+    FrameIndex V9G1 F 0 11
+    FrameIndex V9G1 G 0 12
+    FrameIndex V9G1 H 0 13
+    FrameIndex V9G1 I 0 15
+    FrameIndex V9G1 R 0 33
+    FrameIndex V9G1 S 0 14
+    FrameIndex V9G1 T 0 34
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform1_rifle.md3"
+    Skin 0 "uniform1.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G1 J 0 18
+    FrameIndex V9G1 K 0 19
+    FrameIndex V9G1 L 0 20
+    FrameIndex V9G1 M 0 21
+    FrameIndex V9G1 N 0 22
+    FrameIndex V9G1 O 0 26
+    FrameIndex V9G1 P 0 27
+    FrameIndex V9G1 Q 0 28
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform2_blade.md3"
+    Skin 0 "uniform2.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G2 A 0 0
+    FrameIndex V9G2 B 0 2
+    FrameIndex V9G2 C 0 3
+    FrameIndex V9G2 D 0 9
+    FrameIndex V9G2 E 0 10
+    FrameIndex V9G2 F 0 11
+    FrameIndex V9G2 G 0 12
+    FrameIndex V9G2 H 0 13
+    FrameIndex V9G2 I 0 15
+    FrameIndex V9G2 R 0 33
+    FrameIndex V9G2 S 0 14
+    FrameIndex V9G2 T 0 34
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform2_rifle.md3"
+    Skin 0 "uniform2.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G2 J 0 18
+    FrameIndex V9G2 K 0 19
+    FrameIndex V9G2 L 0 20
+    FrameIndex V9G2 M 0 21
+    FrameIndex V9G2 N 0 22
+    FrameIndex V9G2 O 0 26
+    FrameIndex V9G2 P 0 27
+    FrameIndex V9G2 Q 0 28
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform3_blade.md3"
+    Skin 0 "uniform3.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G3 A 0 0
+    FrameIndex V9G3 B 0 2
+    FrameIndex V9G3 C 0 3
+    FrameIndex V9G3 D 0 9
+    FrameIndex V9G3 E 0 10
+    FrameIndex V9G3 F 0 11
+    FrameIndex V9G3 G 0 12
+    FrameIndex V9G3 H 0 13
+    FrameIndex V9G3 I 0 15
+    FrameIndex V9G3 R 0 33
+    FrameIndex V9G3 S 0 14
+    FrameIndex V9G3 T 0 34
+}
+
+Model CaelumPortDefender
+{
+    Path "models/caelum/troops"
+    Model 0 "uniform3_rifle.md3"
+    Skin 0 "uniform3.png"
+    Scale 0.977011 0.977011 0.977011
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex V9G3 J 0 18
+    FrameIndex V9G3 K 0 19
+    FrameIndex V9G3 L 0 20
+    FrameIndex V9G3 M 0 21
+    FrameIndex V9G3 N 0 22
+    FrameIndex V9G3 O 0 26
+    FrameIndex V9G3 P 0 27
+    FrameIndex V9G3 Q 0 28
+}
+
+Model CaelumTravelBandit
+{
+    Path "models/caelum/troops"
+    Model 0 "bandit0_blade.md3"
+    Skin 0 "bandit0.png"
+    Scale 0.812713 0.812713 0.812713
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex DOID A 0 0
+    FrameIndex DOID B 0 1
+    FrameIndex DOWK A 0 2
+    FrameIndex DOWK B 0 3
+    FrameIndex DOMI A 0 11
+    FrameIndex DOMI B 0 1
+    FrameIndex DOMI C 0 9
+    FrameIndex DOMI D 0 31
+    FrameIndex DOMI E 0 10
+    FrameIndex DOMI F 0 32
+    FrameIndex DOMI G 0 11
+    FrameIndex DOMI H 0 1
+    FrameIndex DOMI I 0 2
+    FrameIndex DOMI J 0 3
+    FrameIndex DOMI K 0 9
+    FrameIndex DOMI L 0 31
+    FrameIndex DOMI M 0 10
+    FrameIndex DOMI N 0 10
+    FrameIndex DOMI O 0 32
+    FrameIndex DOMI P 0 32
+    FrameIndex DOMI Q 0 32
+    FrameIndex DOMI R 0 12
+    FrameIndex DOMI S 0 12
+    FrameIndex DOMI T 0 13
+    FrameIndex DOMI U 0 33
+    FrameIndex DOMI V 0 14
+    FrameIndex DOMI W 0 34
+    FrameIndex DOMI X 0 15
+    FrameIndex DOMI Y 0 15
+    FrameIndex DOMI Z 0 15
+}
+
+Model CaelumTravelBandit
+{
+    Path "models/caelum/troops"
+    Model 0 "bandit0_rifle.md3"
+    Skin 0 "bandit0.png"
+    Scale 0.812713 0.812713 0.812713
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex CAGN A 0 18
+    FrameIndex CAGN B 0 19
+    FrameIndex CAGN C 0 20
+    FrameIndex CAGN D 0 21
+    FrameIndex CAGN E 0 22
+    FrameIndex CAGN F 0 22
+    FrameIndex CAGN G 0 18
+    FrameIndex CAGN H 0 18
+    FrameIndex CAGC A 0 26
+    FrameIndex CAGC B 0 27
+    FrameIndex CAGC C 0 28
+    FrameIndex CAGC D 0 26
+    FrameIndex CAGC E 0 26
+}
+
+Model CaelumTravelCarbineBandit
+{
+    Path "models/caelum/troops"
+    Model 0 "bandit0_rifle.md3"
+    Skin 0 "bandit0.png"
+    Scale 0.812713 0.812713 0.812713
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex DOID A 0 18
+    FrameIndex DOID B 0 18
+    FrameIndex DOWK A 0 19
+    FrameIndex DOWK B 0 20
+    FrameIndex CAGN A 0 18
+    FrameIndex CAGN B 0 19
+    FrameIndex CAGN C 0 20
+    FrameIndex CAGN D 0 21
+    FrameIndex CAGN E 0 22
+    FrameIndex CAGN F 0 22
+    FrameIndex CAGN G 0 18
+    FrameIndex CAGN H 0 18
+    FrameIndex CAGC A 0 26
+    FrameIndex CAGC B 0 27
+    FrameIndex CAGC C 0 28
+    FrameIndex CAGC D 0 26
+    FrameIndex CAGC E 0 26
+    FrameIndex DOMI A 0 11
+    FrameIndex DOMI B 0 1
+    FrameIndex DOMI C 0 9
+    FrameIndex DOMI D 0 31
+    FrameIndex DOMI E 0 10
+    FrameIndex DOMI F 0 32
+    FrameIndex DOMI G 0 11
+    FrameIndex DOMI H 0 1
+    FrameIndex DOMI I 0 2
+    FrameIndex DOMI J 0 3
+    FrameIndex DOMI K 0 9
+    FrameIndex DOMI L 0 31
+    FrameIndex DOMI M 0 10
+    FrameIndex DOMI N 0 10
+    FrameIndex DOMI O 0 32
+    FrameIndex DOMI P 0 32
+    FrameIndex DOMI Q 0 32
+    FrameIndex DOMI R 0 12
+    FrameIndex DOMI S 0 12
+    FrameIndex DOMI T 0 13
+    FrameIndex DOMI U 0 33
+    FrameIndex DOMI V 0 14
+    FrameIndex DOMI W 0 34
+    FrameIndex DOMI X 0 15
+    FrameIndex DOMI Y 0 15
+    FrameIndex DOMI Z 0 15
+}
+
+Model CaelumCompanionSubcaptain
+{
+    Path "models/caelum/troops"
+    Model 0 "subcaptain0_blade.md3"
+    Skin 0 "subcaptain0.png"
+    Scale 0.809195 0.809195 0.809195
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex DOID A 0 0
+    FrameIndex DOID B 0 1
+    FrameIndex DOWK A 0 2
+    FrameIndex DOWK B 0 3
+    FrameIndex DOMI A 0 11
+    FrameIndex DOMI B 0 1
+    FrameIndex DOMI C 0 9
+    FrameIndex DOMI D 0 31
+    FrameIndex DOMI E 0 10
+    FrameIndex DOMI F 0 32
+    FrameIndex DOMI G 0 11
+    FrameIndex DOMI H 0 1
+    FrameIndex DOMI I 0 2
+    FrameIndex DOMI J 0 3
+    FrameIndex DOMI K 0 9
+    FrameIndex DOMI L 0 31
+    FrameIndex DOMI M 0 10
+    FrameIndex DOMI N 0 10
+    FrameIndex DOMI O 0 32
+    FrameIndex DOMI P 0 32
+    FrameIndex DOMI Q 0 32
+    FrameIndex DOMI R 0 12
+    FrameIndex DOMI S 0 12
+    FrameIndex DOMI T 0 13
+    FrameIndex DOMI U 0 33
+    FrameIndex DOMI V 0 14
+    FrameIndex DOMI W 0 34
+    FrameIndex DOMI X 0 15
+    FrameIndex DOMI Y 0 15
+    FrameIndex DOMI Z 0 15
+}
+
+Model CaelumCompanionSubcaptain
+{
+    Path "models/caelum/troops"
+    Model 0 "subcaptain0_rifle.md3"
+    Skin 0 "subcaptain0.png"
+    Scale 0.809195 0.809195 0.809195
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex CAGN A 0 18
+    FrameIndex CAGN B 0 19
+    FrameIndex CAGN C 0 20
+    FrameIndex CAGN D 0 21
+    FrameIndex CAGN E 0 22
+    FrameIndex CAGN F 0 22
+    FrameIndex CAGN G 0 18
+    FrameIndex CAGN H 0 18
+    FrameIndex CAGC A 0 26
+    FrameIndex CAGC B 0 27
+    FrameIndex CAGC C 0 28
+    FrameIndex CAGC D 0 26
+    FrameIndex CAGC E 0 26
+}

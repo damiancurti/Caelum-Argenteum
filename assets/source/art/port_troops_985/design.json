@@ -1,0 +1,64 @@
+{
+  "sources": [
+    "assets/source/art/port_597/guard_registration.png",
+    "assets/source/art/port_597/REGISTRATION.json",
+    "src/sprites/caelum/domingo/DOIDA1.png",
+    "assets/generators/appearance_catalog.json",
+    "src/models/caelum/players/gear"
+  ],
+  "uniform": {
+    "cloth": "#394963",
+    "seam": "#243349",
+    "trim": "#657589",
+    "pants": "#807c75",
+    "leather": "#785039",
+    "sash": "#3a414a",
+    "metal": "#a59f8f",
+    "brass": "#c8a467",
+    "dark": "#242b34"
+  },
+  "subcaptain": {
+    "cloth": "#39475b",
+    "seam": "#283349",
+    "trim": "#b89863",
+    "pants": "#777774",
+    "leather": "#785039",
+    "sash": "#604337",
+    "brass": "#c7a066"
+  },
+  "bandit": {
+    "cloth": "#64504a",
+    "seam": "#413633",
+    "trim": "#887657",
+    "pants": "#554b43",
+    "leather": "#76513b",
+    "sash": "#853d39",
+    "brass": "#bfa17b",
+    "metal": "#9a9790"
+  },
+  "faces": [
+    [
+      "#bb8c69",
+      "#40322a"
+    ],
+    [
+      "#a87c61",
+      "#533c2d"
+    ],
+    [
+      "#c09471",
+      "#342b27"
+    ],
+    [
+      "#ba9479",
+      "#65513f"
+    ]
+  ],
+  "actors": {
+    "CaelumPortDefender": "uniform",
+    "CaelumTravelBandit": "bandit",
+    "CaelumTravelCarbineBandit": "bandit",
+    "CaelumCompanionSubcaptain": "subcaptain"
+  },
+  "note": "The four guard faces follow their saved #423 index. Subcaptains wear the guard cap with command braid. Travel bandits keep the scarf, plain leather and equipment of the travel encounter. Each soldier is rendered as one joined surface."
+}

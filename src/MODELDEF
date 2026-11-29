@@ -4858,3 +4858,5 @@ Model CaelumBarricadeVisual
 #include "caelum/data/resident_models.modeldef"
 #include "caelum/data/native_wildlife.modeldef"
 #include "caelum/data/folklore_variant_frames.modeldef"
+
+#include "caelum/data/port_troops.modeldef"

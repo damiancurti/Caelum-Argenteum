@@ -117,3 +117,8 @@ CA981-REVIEW | Origin: 5.18.45 / #981
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Type barrio 55 or barrio 56 in the atlas terminal. Inspect the framed street door, press Use to enter, then Use to return. Explore each of the three housing groups.
 Expected: There are thirteen separate houses per sheet. Each door returns to its own street location. The Nahuel Huapi dock stays open.
+
+CA985-REVIEW | Origin: 5.18.46 / #985
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open sala, visit the port guard, both road bandits and the subcaptain. Rotate around them and inspect their weapon, face and fall. Use asedio in the atlas to inspect the southern gate.
+Expected: The same actor stays modeled throughout movement, attack and death. The guard retains the selected uniform face.

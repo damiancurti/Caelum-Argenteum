@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.45** - 2026-11-29.
+Documentation version: **5.18.46** - 2026-11-29.
+
+## 5.18.46 - Port soldiers and road bandits in 3D (#985)
+
+The four live human combatant classes and the four saved guard appearances use single-surface native meshes. Sabres, machetes, kite shields and carbines follow their movement and attack frames. Comparison uses the same Barracas save and cameras for each population.
 
 ## 5.18.45 - Solid atlas dwellings and framed street entrances (#981)
 
