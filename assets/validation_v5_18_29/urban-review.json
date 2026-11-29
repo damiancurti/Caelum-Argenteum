@@ -1,0 +1,88 @@
+{
+  "issue": 952,
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, -nosound and private settings",
+  "release_ipk3_sha256": "f8bdd382f984edbc68247869202e127edc33bfaadb77f0cfe0a7aa52e009e291",
+  "static": {
+    "city_maps": {
+      "CABARRAS": 20,
+      "CABAPLAN": 417,
+      "CAAT05": 5,
+      "CAAT13": 7,
+      "CAAT15": 251,
+      "CAAT17": 5,
+      "CAAT18": 4,
+      "CAAT21": 6,
+      "CAAT23": 5,
+      "CAAT27": 39,
+      "CAAT33": 46,
+      "CAAT36": 3,
+      "CAAT37": 6,
+      "CAAT43": 7,
+      "CAAT48": 7,
+      "CAAT55": 7,
+      "CAAT60": 7,
+      "CAAT62": 6,
+      "CAAT70": 20,
+      "CAAT71": 9,
+      "CAAT73": 8,
+      "CAAT74": 12,
+      "CAAT75": 8,
+      "CABAIRES": 4
+    },
+    "paired_houses": 909,
+    "modeled_door_classes": [
+      "CaelumHouseDoorVisual",
+      "CaelumUrbanHousePortal"
+    ],
+    "eight_player_landings_checked": 14544,
+    "max_normal_player_radius": 21.333333333333332,
+    "obstructed_landings_or_facing_checks": 0,
+    "preserved_MAP03_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da"
+  },
+  "native_release": {
+    "street": "CABAIRES",
+    "houses": [
+      "UH84000",
+      "UH84001"
+    ],
+    "calls": "Native +use and -use. Saved inside UH84000, restarted GZDoom from the saved slot, visited UH84001, checked its separate world state and returned to UH84000.",
+    "recorded_arrivals": 5,
+    "houses_with_five_live_original_services": [
+      160,
+      161
+    ],
+    "public_services_in_two_return_autosaves": {
+      "auto01": 43,
+      "auto03": 43
+    },
+    "qualification": "The original street assertion counted the public fountain as a domestic fixture and failed on both returns. The two native autosaves contained all 43 expected public actors and their original classes, including the installed public fountain. The corrected assertion distinguishes that fountain. Both homes had their original bed, chair and three installed water fixtures with distinct household IDs."
+  },
+  "native_component_tests": {
+    "high_entry": {
+      "street": "CABAPLAN",
+      "unit": 256,
+      "native_start": 272,
+      "inside": "UH04256",
+      "separate_home": "UH04000",
+      "save_and_new_process_reload": true
+    },
+    "submerged_city": {
+      "street": "CAAT70",
+      "separate_homes": [
+        "UH70000",
+        "UH70001"
+      ],
+      "dry_interiors_verified": true,
+      "save_and_new_process_reload": true
+    },
+    "cooperative": {
+      "street": "CABARRAS",
+      "unit": 0,
+      "peers": 2,
+      "first_request_declined_at_origin": true,
+      "second_arrival_and_return_both_exact": true
+    },
+    "qualification": "These cases ran on the production portal, voting and service code and final exterior geometry before the enclosed Justice sector was appended to the interiors. All existing sector, vertex, side, line and actor records of the five tested interiors are unchanged in the release."
+  },
+  "author_acceptance": "pending"
+}

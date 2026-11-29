@@ -1,4 +1,5 @@
 """Select original atlas geometry for visited maps in a GZDoom hub save."""
+from contextlib import ExitStack
 import argparse
 import hashlib
 import json
@@ -22,33 +23,39 @@ def textmap_md5(wad):
 
 
 def overlay_for(save,game,cache):
-    selected=[]
-    with zipfile.ZipFile(save) as slot,zipfile.ZipFile(LEGACY) as prior,zipfile.ZipFile(game) as current:
-        old_hashes=json.loads(prior.read("checksums.json"))
+    selected={}
+    with ExitStack() as stack:
+        slot=stack.enter_context(zipfile.ZipFile(save))
+        current=stack.enter_context(zipfile.ZipFile(game))
+        versions={}
+        for archive in (LEGACY,LEGACY.with_name("urban_layouts_5_18_28.zip")):
+            prior=stack.enter_context(zipfile.ZipFile(archive))
+            for name,digest in json.loads(prior.read("checksums.json")).items():
+                versions.setdefault(name,{})[digest]=prior
         for entry in slot.namelist():
             if not entry.lower().endswith(".map.json"):continue
             name=entry[:-9].upper()
-            if name not in old_hashes:continue
+            if name not in versions:continue
             digest=bytes(json.loads(slot.read(entry))["checksum"]).hex()
             member=f"maps/{name}.wad"
             if textmap_md5(current.read(member))==digest:continue
-            if digest!=old_hashes[name]:
+            if digest not in versions[name]:
                 raise ValueError(f"{name}: unknown atlas geometry {digest}. Open this save with its original release.")
-            selected.append(member)
+            selected[member]=(digest,versions[name][digest])
         if not selected:return None
-        selected.sort()
-        key=hashlib.sha256("".join(old_hashes[Path(x).stem] for x in selected).encode()).hexdigest()
+        fingerprint=[(path,selected[path][0]) for path in sorted(selected)]
+        key=hashlib.sha256(json.dumps(fingerprint).encode()).hexdigest()
         directory=cache/key
         directory.mkdir(parents=True,exist_ok=True);output=directory/"atlas_legacy.pk3"
         if output.is_file():
             with zipfile.ZipFile(output) as existing:
-                if existing.namelist()==selected and all(textmap_md5(existing.read(k))==old_hashes[Path(k).stem] for k in selected):return output
+                if existing.namelist()==sorted(selected) and all(textmap_md5(existing.read(k))==v[0] for k,v in selected.items()):return output
         with tempfile.NamedTemporaryFile(dir=directory,delete=False) as temp:temporary=Path(temp.name)
         try:
             with zipfile.ZipFile(temporary,"w") as target:
-                for member in selected:
-                    data=prior.read(member)
-                    if textmap_md5(data)!=old_hashes[Path(member).stem]:raise ValueError(f"Invalid archived map {member}")
+                for member in sorted(selected):
+                    digest,prior=selected[member];data=prior.read(member)
+                    if textmap_md5(data)!=digest:raise ValueError(f"Invalid archived map {member}")
                     target.writestr(zipfile.ZipInfo(member,(1980,1,1,0,0,0)),data,compress_type=zipfile.ZIP_DEFLATED)
             os.replace(temporary,output)
         finally:

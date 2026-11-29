@@ -7,8 +7,24 @@
     {
       "file": "CABAIRES.wad",
       "legacy_sha256": "17c011b6f08938a887750b3a3249223da0a0ae3921e84b29a33bd8a97907f6d2",
-      "sha256": "cc031512b1e77f864377ddf2fb59dfd1c544f6194a1e168e64b737665c7b1916",
+      "sha256": "771d0ed5182b3419f63f38c62bf921d020da8567cb41aa1c17c0671018e8496d",
       "geometry": {
+        "sector": 47,
+        "origin": [
+          6464,
+          3776,
+          0
+        ],
+        "center": [
+          6848.0,
+          4160.0,
+          0
+        ],
+        "width_mu": 768,
+        "original_vertices": 1450,
+        "original_sectors": 47
+      },
+      "compatibility_geometry": {
         "sector": 59,
         "origin": [
           6464,
@@ -22,8 +38,11 @@
         ],
         "width_mu": 768,
         "original_vertices": 1542,
-        "original_sectors": 59
-      }
+        "original_sectors": 59,
+        "checksum": "db1864b50682b8e0f544042b16559ab8"
+      },
+      "source_override": "assets/buenos_aires/CABAIRES.wad",
+      "source_sha256": "1c5ec28bc8c4818befcc8964155badaaa5e49a814e1938c740ab053cb09813a3"
     },
     {
       "file": "CAH000.wad",
@@ -5070,6 +5089,6 @@
     }
   ],
   "settings_sha256": "885f1ddb374b3204bfef51c92224700cf75dc1bff7af0e40a7344c33bf03a3d5",
-  "index_sha256": "00b667c649ac45f3deefdabe9bbad5e55585161968726e6d2afeac762aa52065",
+  "index_sha256": "d992394ad7438866a2e18e1e9608d3748e9550d9c29da9a76b9aedfeb9dc599e",
   "examples_settings_sha256": "ad6d759a8d9a32f08c6da1eaf7f23849d38e14521e6ed1e2e74942cc8ed0d450"
 }

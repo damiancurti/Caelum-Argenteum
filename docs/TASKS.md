@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.28** - 2026-11-28.
+Documentation version: **5.18.29** - 2026-11-29.
+
+## 5.18.29 - Urban homes (#952)
+
+Use the atlas terminal to review the street facades, door models, individual returns and furnishings. The author check is CA952-HUB-01.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 

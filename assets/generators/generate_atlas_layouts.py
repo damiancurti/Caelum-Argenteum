@@ -6,6 +6,7 @@ import math
 import re
 from pathlib import Path
 
+import urban_house_hubs as urban
 from atlas_terrain import FIELD_DATA, REVISIT, compile_map
 from atlas_waymarks import signs
 from atlas_machinery import resources as machinery
@@ -161,10 +162,15 @@ def build(root,check):
             target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
     for filename,pixels in signs(root):output(filename,pixels)
     for filename,model in machinery():output(filename,model)
+    house_maps=[]
     for row in rows[2:]:
         n=row["numero"];plan=plans[n];name=lump(n)
         things,annotations,foe=features(plan,row,catalogue)
-        data,counts=compile_map(name,plan,row["materiales"],things,FOREST.get(row["region_id"],0))
+        homes=[]
+        data,counts=compile_map(name,plan,row["materiales"],things,FOREST.get(row["region_id"],0),homes)
+        for home,blob in homes:
+            output(f"src/maps/{home}.wad",blob)
+            house_maps.append(home)
         output(f"src/maps/{name}.wad",data)
         manifest[name]=dict(sheet=n,page=plan["page"],metres=[plan["width"],plan["height"]],
                             sha256=hashlib.sha256(data).hexdigest(),**counts)
@@ -191,6 +197,10 @@ def build(root,check):
     code+=f" if(sheet==15 && ({district}))return 2;\n return 0; }}\n"
     code+=' static clearscope String Note(int sheet,int idx) { switch(sheet) {\n'+'\n'.join(scripts)+'\n} return ""; }\n}\n'
     output("src/caelum/data/CaelumAtlasLayoutData.zs",code.encode())
+    house_maps.extend(urban.name(urban.CORE,i) for i in range(urban.core_count()))
+    output("src/caelum/data/CaelumUrbanHouseData.zs",f'class CaelumUrbanHouseData : Object {{ const CoreSheet={urban.CORE}; const ReturnStart={urban.START}; }}\n'.encode())
+    output("src/graphics/caelum/urban_window.png",urban.window_tile())
+    output("src/caelum/data/urban_houses.mapinfo",urban.declarations(house_maps))
     catpath="assets/map_catalogue/MAPS.json"
     cat=json.loads((root/catpath).read_bytes())
     for name,item in manifest.items():

@@ -5,7 +5,9 @@ class CaelumJusticeGeometry : Object
     const WIDTH=768;
     static clearscope int SectorIndex(String map) {
         if(map==CaelumHuntData.Map())return CaelumHuntData.JUSTICE_SECTOR;
-        if(map=="CABAIRES")return 59;
+        if(map.Left(2)=="UH")return 1;
+        if(map=="CABAIRES" && level.GetChecksum()=="db1864b50682b8e0f544042b16559ab8")return 59;
+        if(map=="CABAIRES")return 47;
         if(map=="CAH000")return 5;
         if(map=="CAH001")return 5;
         if(map=="CAH002")return 5;
@@ -248,6 +250,8 @@ class CaelumJusticeGeometry : Object
         return -1; }
     static clearscope vector3 Center(String map) {
         if(map==CaelumHuntData.Map())return CaelumHuntData.JusticeCenter();
+        if(map.Left(2)=="UH") { let arena=Get(); if(arena!=null)return (arena.CenterSpot.X,arena.CenterSpot.Y,0); }
+        if(map=="CABAIRES" && level.GetChecksum()=="db1864b50682b8e0f544042b16559ab8")return (6848,4160,0);
         if(map=="CABAIRES")return (6848,4160,0);
         if(map=="CAH000")return (-19840,-11136,0);
         if(map=="CAH001")return (-18304,-11136,0);

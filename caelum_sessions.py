@@ -23,6 +23,7 @@ import zipfile
 import ctypes
 import time
 
+from atlas_save_compat import overlay_for
 from caelum_profiles import ProfileStore, ProfileError
 from caelum_profile_graph import NativeSchema, PersonalGraph
 from caelum_campaigns import Campaigns, personal_record, require_native_sync
@@ -290,6 +291,8 @@ def command(bundle: Path,slot: int,engine: Path,iwad: Path,packages: list[Path],
     if isinstance(slot,bool) or not 0<=slot<len(roster):raise ProfileError('Unknown native player slot.')
     data=(bundle/'recovery.zds').read_bytes()
     if hashlib.sha256(data).hexdigest()!=request['head']['snapshot']:raise ProfileError('Common recovery checkpoint does not match manifest.')
+    compat = overlay_for(bundle/'recovery.zds', iwad, bundle/'atlas-compatibility') if iwad.suffix.lower()=='.ipk3' else None
+    launch_packages = [*packages, compat] if compat else packages
     peer=bundle/f'peer{slot}'
     try:
         peer.mkdir(exist_ok=False)
@@ -307,7 +310,7 @@ def command(bundle: Path,slot: int,engine: Path,iwad: Path,packages: list[Path],
     cfg=f'ca_session_profile "{identity}"\nca_session_slot {slot}\nca_session_nonce {request["nonce"]}\n'+control_preset(packages[0])
     write_new(peer/'start.cfg',cfg.encode())
     network=[] if len(roster)==1 else ['-host',str(len(roster)),'-port',str(port),'-netmode','0'] if slot==0 else ['-join',f'{host}:{port}','-port',str(port+slot)]
-    cmd=[str(engine.resolve()),'-noautoload',*resource_arguments(iwad.resolve(),packages),
+    cmd=[str(engine.resolve()),'-noautoload',*resource_arguments(iwad.resolve(),launch_packages),
          '-config',str((peer/'session.ini').resolve()),'-savedir',str(peer.resolve()),*network,
          '+logfile',str((peer/'engine.log').resolve()),'-loadgame','recovery.zds','+exec',str((peer/'start.cfg').resolve())]
     write_new(peer/'command.json',(json.dumps(cmd,indent=2)+'\n').encode())

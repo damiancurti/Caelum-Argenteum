@@ -2,6 +2,7 @@
 import argparse
 import ctypes
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -22,7 +23,8 @@ def main():
     if args.game:
         game=args.game.resolve(strict=True)
     else:
-        directory=ROOT/"build/CaelumArgenteum-5.18.26-argentina"
+        release=re.search(r"Current release: (\d+\.\d+\.\d+[a-z]?)", (ROOT/"README.md").read_text("utf8")).group(1)
+        directory=ROOT/"build"/f"CaelumArgenteum-{release}-ciudades"
         game=directory/"caelum_argenteum.ipk3"
         if not game.is_file():
             directory.parent.mkdir(exist_ok=True,parents=True)
@@ -43,10 +45,22 @@ def main():
     shortcuts={"casa":("CABARRAS","house"),"flora":("CAAT47","plant"),"yerba":("CAAT47","yerba"),"carpincho":("CAAT24","wild"),
                "ñandú":("CAAT07","wild"),"guanaco":("CAAT53","wild"),"asedio":("MAP03","siege")}
     shortcuts.update({"nandu":shortcuts["ñandú"],"fauna":shortcuts["carpincho"]})
+    with zipfile.ZipFile(game) as package:
+        homes={}
+        for filename in package.namelist():
+            match=re.fullmatch(r"maps/UH(\d{2})(\d{3})\.wad",filename,re.I)
+            if match:
+                sheet,unit=map(int,match.groups())
+                homes.setdefault(sheet,set()).add(unit)
     overlay=folder/"habitat-review.pk3"
     with zipfile.ZipFile(overlay,"w") as z:
-        z.writestr("ZSCRIPT",'version "4.14.2"\n'+(ROOT/"assets/validation_v5_18_26/review.zs").read_text("utf8"))
-        z.writestr("MAPINFO",'gameinfo { AddEventHandlers="CaelumHabitatReview" }')
+        scripts=['version "4.14.2"',(ROOT/"assets/validation_v5_18_26/review.zs").read_text("utf8")]
+        handlers=['CaelumHabitatReview']
+        if homes:
+            scripts.append((ROOT/"assets/validation_v5_18_29/urban_house_probe.zs").read_text("utf8"))
+            handlers.append("UrbanHouseReview")
+        z.writestr("ZSCRIPT","\n".join(scripts))
+        z.writestr("MAPINFO","gameinfo { AddEventHandlers="+", ".join(f'"{h}"' for h in handlers)+" }")
     config=folder/"galeria.ini"
     if not config.exists():config.write_text("[GlobalSettings]\nvid_fullscreen=false\nvid_preferbackend=1\nlanguage=es\nsnd_mastervolume=0\n",encoding="utf8")
     awake=ctypes.windll.kernel32.SetThreadExecutionState
@@ -64,6 +78,10 @@ def main():
         print("El audio está desactivado. Al salir del juego podés abrir otro mapa desde acá.")
         print("«pieles» abre los cinco modelos pintados de Buenos Aires.")
         print("Escribí casa, flora, yerba, carpincho, ñandú, guanaco o asedio para ir directo. En la casa, acercate y pulsá Usar.")
+        if homes:
+            print("casas 84 0 · primera casa del centro de Buenos Aires. casas 4 256 · barrio exterior.")
+            print("casas lista muestra las ciudades y los números de vivienda. Usá la puerta para entrar y volver.")
+        print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
         while True:
             try:key=input("\nMapa, visita, lista, pieles, cargar o salir > ").strip().lower()
@@ -78,7 +96,28 @@ def main():
                 if result.returncode:print("Revisá el registro del probador en",folder/"pieles")
                 continue
             extra=[]
-            if key in shortcuts:
+            parts=key.split()
+            if parts and parts[0]=="animales":
+                subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
+                                "--game",str(game)],cwd=ROOT)
+                continue
+            if homes and parts and parts[0] in ("casa","casas"):
+                if parts[1:]==["lista"]:
+                    for sheet,units in sorted(homes.items()):
+                        print(f"{sheet:2}  {len(units):3} viviendas · 0–{max(units)}")
+                    continue
+                if len(parts)>3 or any(not x.isdecimal() for x in parts[1:]):
+                    print("Escribí casas <ciudad> <vivienda>, o casas lista.");continue
+                sheet=int(parts[1]) if len(parts)>1 else 84
+                unit=int(parts[2]) if len(parts)>2 else 0
+                if unit not in homes.get(sheet,()):
+                    print("Esa vivienda no figura en casas lista.");continue
+                street={3:"CABARRAS",4:"CABAPLAN",84:"CABAIRES"}.get(sheet,f"CAAT{sheet:02d}")
+                launch_cfg=folder/"house.cfg"
+                launch_cfg.write_text(f"wait 100; netevent urban952_seed; wait 8; netevent urban952_aim {sheet} {unit} 0\n",encoding="ascii")
+                entry=["+map",street,"+exec",str(launch_cfg)]
+                print("Estás frente a la casa. Pulsá Usar para entrar.",flush=True)
+            elif key in shortcuts:
                 name,action=shortcuts[key]
                 launch_cfg=folder/"habitat.cfg"
                 launch_cfg.write_text("wait 70; netevent review_"+action+"\n",encoding="ascii")

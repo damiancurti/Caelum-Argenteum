@@ -3444,6 +3444,17 @@ Model CaelumHouseDoorVisual
     FrameIndex CDLS A 0 0
 }
 
+Model CaelumUrbanHousePortal
+{
+    Path "models/caelum/siege"
+    Model 0 "ca_mansion_door.obj"
+    Scale 1.0 1.0 1.0
+    AngleOffset 90
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex CDLS A 0 0
+}
+
 Model CaelumSiegeGate
 {
     Path "models/caelum/siege"

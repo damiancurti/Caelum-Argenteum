@@ -1,10 +1,15 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.28** - 2026-11-28.
+Documentation version: **5.18.29** - 2026-11-29.
+
+## Urban home doors (#952)
+
+Use the exterior door to enter that specific home. Use its interior door to return to its street entrance. Each interior belongs to the campaign hub and retains its own objects. Multiplayer uses the shared house travel vote. The original Buenos Aires domestic fixtures follow their four existing water records (160 through 163). The original Barracas property and siege gates retain their own interactions. Every new home includes the standard Justice room. To open a historical save, exit the engine and select that save in the profile manager, the atlas terminal, or the standalone launcher with `-LoadSave`. GZDoom chooses map resources at startup, so switching historical geometries requires relaunching.
+
 
 ## Atlas house entrances
 
-Use a wooden street door from either side to lower its solid panel. It returns after the native delay. A sill allows a view into the room above 64 map units. The ceiling is at 160 units and the upper roof surface is at 184. The original city cores retain their own doors.
+For rural homes with walk-through entrances, use a wooden street door from either side to lower its solid panel. It returns after the native delay. A sill allows a view into the room above 64 map units. The ceiling is at 160 units and the upper roof surface is at 184. The original city cores retain their own doors.
 
 
 ## 5.18.22 - Atlas navigation and capture review (#937)

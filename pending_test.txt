@@ -10,7 +10,7 @@ Expected: The routes and neighborhoods match their numbered sheets. Travel and r
 
 CA941-HOUSES-01 | Origin: 5.18.24 / #941
 Prerequisites: standalone atlas review, GZDoom 4.14.2.
-Steps: Open the Barracas outskirts, inspect a street window, use the wooden door and enter. Wait for it to close and use it again from inside. Look at the same roof from the street and the room.
+Steps: On 5.18.24 open the Barracas outskirts. In current builds select a rural walk-through home (for example on sheet 34). Inspect a street window, use the wooden door and enter. Wait for it to close and use it again from inside. Look at the same roof from the street and the room.
 Expected: The roof ends at one storey, the sill and wooden panel block movement, and the open door allows passage from both sides.
 
 CA942-PLANTS-01 | Origin: 5.18.25 / #942
@@ -32,3 +32,8 @@ CA949-BULL-01 | Origin: 5.18.28 / #949
 Prerequisites: muted six-animal gallery and the MAP01 trial.
 Steps: Select 4 and check front, profile and three-quarter views. Compare the head, shoulders and standing height to the horse at 6. Watch the bull prepare and move in the trial.
 Expected: A recognizably bovine silhouette with a balanced head, a continuous shoulder-to-back line and grounded legs, including during motion.
+
+CA952-HUB-01 | Origin: 5.18.29 / #952
+Prerequisites: independent game and an unvisited urban exterior.
+Steps: Use a street door in the two Buenos Aires areas and in another atlas town. Revisit the same interior, save and reload, then go back to the street. Visit a second home and check the street roof, windows and the separate siege gates in Barracas.
+Expected: Each modeled door enters its own furnished room; the exit returns to its own doorstep. Commercial services and military gates keep their original functions.

@@ -8,17 +8,30 @@ class CaelumBuenosAiresContent : Actor
     {return CaelumBuenosAiresContent(ThinkerIterator.Create('CaelumBuenosAiresContent').Next());}
     static bool Prepare()
     {
-        if(!CaelumBuenosAiresData.IsMap(level.MapName))return true;
+        int home=CaelumBuenosAiresData.InteriorHouse(level.MapName);
+        if(home<0 && !CaelumBuenosAiresData.IsMap(level.MapName))return true;
         // Un censo tipado al cargar; poblacion maxima: un controlador.
         let content=Find();
-        if(content==null)content=CaelumBuenosAiresContent(Actor.Spawn('CaelumBuenosAiresContent',CaelumBuenosAiresData.ControllerPosition(),NO_REPLACE));
+        if(content==null)
+        {
+            vector3 pos=CaelumBuenosAiresData.ControllerPosition();
+            if(home>=0)
+                for(int i=0;i<CaelumBuenosAiresData.COUNT;i++)
+                    if(CaelumBuenosAiresData.Dwelling(i)==home){pos=CaelumBuenosAiresData.Position(i);break;}
+            content=CaelumBuenosAiresContent(Actor.Spawn('CaelumBuenosAiresContent',pos,NO_REPLACE));
+        }
         return content!=null && content.Install();
     }
     bool Install()
     {
         if(Revision>=CaelumBuenosAiresData.REVISION)return true;
+        int home=CaelumBuenosAiresData.InteriorHouse(level.MapName);
+        // Al instalar solamente: los mapas anteriores conservan sus muebles de calle.
+        bool detached=home>=0 || ThinkerIterator.Create("CaelumUrbanHousePortal").Next()!=null;
         while(Cursor<CaelumBuenosAiresData.COUNT)
         {
+            if(detached && CaelumBuenosAiresData.Dwelling(Cursor)!=home)
+            {Services.Push(null);Cursor++;continue;}
             let body=Actor.Spawn(CaelumBuenosAiresData.ActorClass(Cursor),CaelumBuenosAiresData.Position(Cursor),NO_REPLACE);
             if(body==null)return false;
             body.Angle=CaelumBuenosAiresData.Facing(Cursor);

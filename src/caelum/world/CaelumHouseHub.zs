@@ -13,6 +13,7 @@ class CaelumHouseHub : Object play
 
     static bool Prepare()
     {
+        if(CaelumBuenosAiresData.InteriorHouse(level.MapName)>=0)return CaelumBuenosAiresContent.Prepare();
         if(!CaelumArrivalHousehold.Prepare())return false;
         int house=CaelumHouseHubData.HouseForMap(level.MapName);
         if(house<0)return true;
@@ -180,6 +181,10 @@ class CaelumHousePortal : Actor
     override void PostBeginPlay()
     {
         Super.PostBeginPlay();
+        PlaceDoorLeaves();
+    }
+    virtual void PlaceDoorLeaves()
+    {
         for(int side=-1;side<=1;side+=2)
         {
             vector3 offset=(cos(Angle+90),sin(Angle+90),0);
@@ -192,8 +197,8 @@ class CaelumHousePortal : Actor
         let user=CaelumPlayer(activator);
         if(user==null || user.player==null || user.health<=0 || !user.CharacterCreationComplete
             || user.FolkloreInteractionUseLatched || !CaelumUseGeometry.AimedAt(user,self))return false;
-        let roster=CaelumHouseResidents.Get(true);if(roster==null)return false;
-        if(CaelumPropertyData.Offered(args[0]))
+        if(!ReadyForUse())return false;
+        if(OffersProperty())
         {
             if(!CaelumPropertySession.Open(user,self))return false;
         }
@@ -215,10 +220,39 @@ class CaelumHousePortal : Actor
         if(CaelumJusticeTransit.Defer(user,CaelumJusticeTransit.HOUSE,self))return true;
         user.PendingTravelWipe=CaelumConstants.TRAVEL_WIPE_HOUSE_DOOR;
         CaelumDeadTraveler.ChangeMap(DestinationMap(),
-            args[1]==0?0:args[0]+1,CHANGELEVEL_NOINTERMISSION);
+            DestinationEntry(),CHANGELEVEL_NOINTERMISSION);
         return true;
     }
-    String DestinationMap(){return args[1]==0?CaelumHouseHubData.MapName(args[0]):"MAP03";}
+    virtual bool ReadyForUse(){return CaelumHouseResidents.Get(true)!=null;}
+    virtual clearscope bool OffersProperty(){return CaelumPropertyData.Offered(args[0]);}
+    virtual int DestinationEntry(){return args[1]==0?0:args[0]+1;}
+    virtual String DestinationMap(){return args[1]==0?CaelumHouseHubData.MapName(args[0]):"MAP03";}
     Default { Radius 20; Height 120; +NOGRAVITY +INVISIBLE }
     States { Spawn: TNT1 A -1; Stop; }
+}
+
+// Cada vivienda urbana pertenece a un solo mapa exterior y conserva su propio hub.
+class CaelumUrbanHousePortal : CaelumHousePortal
+{
+    override void PlaceDoorLeaves()
+    {
+        if(args[2]==CaelumUrbanHouseData.CoreSheet)
+        {
+            bInvisible=true;
+            Super.PlaceDoorLeaves();
+        }
+    }
+    override bool ReadyForUse(){return LevelInfo.MapExists(DestinationMap());}
+    override bool OffersProperty(){return false;}
+    override int DestinationEntry(){return args[1]==0?0:CaelumUrbanHouseData.ReturnStart+args[0];}
+    override String DestinationMap()
+    {
+        if(args[1]==0)return String.Format("UH%02d%03d",args[2],args[0]);
+        if(args[2]==3)return "CABARRAS";
+        if(args[2]==4)return "CABAPLAN";
+        if(args[2]==CaelumUrbanHouseData.CoreSheet)return "CABAIRES";
+        return String.Format("CAAT%02d",args[2]);
+    }
+    Default { -INVISIBLE }
+    States { Spawn: CDLS A -1; Stop; }
 }

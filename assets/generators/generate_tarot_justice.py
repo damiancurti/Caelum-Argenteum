@@ -118,14 +118,16 @@ def runtime_index(manifest, data):
             f'    const REVISION={data["revision"]};',
             f'    const WIDTH={data["width_m"]*data["units_per_metre"]};',
             '    static clearscope int SectorIndex(String map) {',
-            '        if(map==CaelumHuntData.Map())return CaelumHuntData.JUSTICE_SECTOR;']
+            '        if(map==CaelumHuntData.Map())return CaelumHuntData.JUSTICE_SECTOR;',
+            '        if(map.Left(2)=="UH")return 1;']
     for row in manifest['maps']:
         for previous in (row.get('candidate_geometry'), row.get('compatibility_geometry')):
             if previous is None: continue
             native.append(f'        if(map=="{Path(row["file"]).stem}" && level.GetChecksum()=="{previous["checksum"]}")return {previous["sector"]};')
         native.append(f'        if(map=="{Path(row["file"]).stem}")return {row["geometry"]["sector"]};')
     native+=['        return -1; }', '    static clearscope vector3 Center(String map) {',
-             '        if(map==CaelumHuntData.Map())return CaelumHuntData.JusticeCenter();']
+             '        if(map==CaelumHuntData.Map())return CaelumHuntData.JusticeCenter();',
+             '        if(map.Left(2)=="UH") { let arena=Get(); if(arena!=null)return (arena.CenterSpot.X,arena.CenterSpot.Y,0); }']
     for row in manifest['maps']:
         for previous in (row.get('candidate_geometry'), row.get('compatibility_geometry')):
             if previous is None: continue

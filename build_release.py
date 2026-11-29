@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 STAMP=(1980,1,1,0,0,0)
 SUPPORT_FILES=[
     'run_release.ps1','migrate_standalone_save.py','migrate_arena_save.py','LICENSE.md',
-    'atlas_save_compat.py','assets/campaign/atlas_layouts_5_18_22.zip',
+    'atlas_save_compat.py','assets/campaign/atlas_layouts_5_18_22.zip','assets/campaign/urban_layouts_5_18_28.zip',
     'caelum_standalone.py','caelum_sessions.py','caelum_profiles.py',
     'caelum_profile_graph.py','caelum_campaigns.py','caelum_session_menu.py',
     'caelum_new_campaign.py','caelum_transfer_verify.py',

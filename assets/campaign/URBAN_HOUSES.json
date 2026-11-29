@@ -1,0 +1,43 @@
+{
+  "issue": 952,
+  "urban_sheets": [
+    3,
+    4,
+    15,
+    27,
+    33,
+    70,
+    74
+  ],
+  "residential_landmarks": {
+    "5": "H",
+    "13": "H",
+    "17": "H",
+    "18": "H",
+    "21": "H",
+    "23": "H",
+    "36": "H",
+    "37": "H",
+    "43": "H",
+    "48": "H",
+    "55": "H",
+    "60": "H",
+    "62": "H",
+    "71": "H",
+    "73": "H",
+    "75": "H"
+  },
+  "core_sheet": 84,
+  "portal_editor": 31977,
+  "chair_editor": 31978,
+  "return_start": 16,
+  "units_per_metre": 32,
+  "portal_offset": 8,
+  "street_landing": 42,
+  "edge_clearance": 22,
+  "player_spacing": 64,
+  "headroom": 160,
+  "window_sill": 64,
+  "window_head": 128,
+  "scope": "Atlas town plans, residential blocks nearest the named housing landmark in adjoining settlements, and the four domestic buildings in the original Buenos Aires core. Keep the original Barracas hub doors, fortified gates, marked puzzle sites and commercial service buildings."
+}
