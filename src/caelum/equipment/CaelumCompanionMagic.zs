@@ -10,7 +10,7 @@ class CaelumCompanionMagic : Object play
     int Releases;
     // La presentaci?n usa el mismo reloj y s?lo extiende el gesto al soltarse el conjuro.
     double VisualDuration;
-    int VisualReleaseUntil;
+    int VisualReleaseTics;
     const RELEASE_POSE_TICS=4;
 
     int PresentationSample()
@@ -20,8 +20,8 @@ class CaelumCompanionMagic : Object play
             if(VisualDuration<=0)VisualDuration=Max(Remaining,Loadout.Tools.AttackDuration(Pending,true)/TICRATE);
             return Clamp(int(4*(1-Remaining/Max(0.001,VisualDuration))),0,3);
         }
-        if(VisualReleaseUntil<=level.time)return -1;
-        return 4+Clamp(RELEASE_POSE_TICS-(VisualReleaseUntil-level.time),0,3);
+        if(VisualReleaseTics<=0)return -1;
+        return 4+Clamp(RELEASE_POSE_TICS-VisualReleaseTics,0,3);
     }
 
     void Cancel()
@@ -72,12 +72,13 @@ class CaelumCompanionMagic : Object play
         double price=body.GetMagicAnimaCost(Weapon.GetAnimaCostFor(item.ItemType)*tierCost);
         double duration=Loadout.Tools.AttackDuration(item,true);
         if(body.CurrentCombatAnima<price || duration<=0)return false;
-        Pending=item;Recipient=receiver;Cost=price;Remaining=duration/TICRATE;VisualDuration=Remaining;VisualReleaseUntil=0;
+        Pending=item;Recipient=receiver;Cost=price;Remaining=duration/TICRATE;VisualDuration=Remaining;VisualReleaseTics=0;
         body.CombatActiveTool=item;body.Vel.X=body.Vel.Y=0;body.SetStateLabel("ResidentToolUse");return true;
     }
 
     void Tick()
     {
+        if(VisualReleaseTics>0)VisualReleaseTics--;
         if(Pending==null)return;
         let body=Loadout.Body;
         if(Pending!=Loadout.SelectedWeapon || Pending.Owner!=body || Pending.Durability<=0
@@ -87,7 +88,7 @@ class CaelumCompanionMagic : Object play
         if(Remaining>0)return;
         if(body.CurrentCombatAnima>=Cost && ValidRecipient(Recipient,Pending.ItemType) && Release())
         {
-            body.CurrentCombatAnima=Max(0,body.CurrentCombatAnima-Cost);Releases++;VisualReleaseUntil=level.time+RELEASE_POSE_TICS;
+            body.CurrentCombatAnima=Max(0,body.CurrentCombatAnima-Cost);Releases++;VisualReleaseTics=RELEASE_POSE_TICS;
             body.MarkActorCombatActivity();CaelumNoise.Emit(body,CaelumNoiseData.MAGIC);
         }
         Cancel();
