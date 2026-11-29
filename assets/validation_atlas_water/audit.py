@@ -10,7 +10,7 @@ import zipfile
 from routes import ROOT
 from check_urban_geometry import collision
 from check_urban_houses import blocks, textmap
-from shapely import get_parts, union_all
+from shapely import get_parts, line_merge, union_all
 from shapely.geometry import LineString, box
 sys.path.insert(0,str(ROOT/"assets/generators"))
 from atlas_water import DATA
@@ -67,7 +67,8 @@ def inspect(old,new,name,plan):
     swim=union_all([newshapes[i] for i in wet if int(sectors[i]["heightfloor"])<=-80]).intersection(playable).buffer(-22)
     bodies=[area for area in get_parts(present) if area.geom_type=="Polygon" and area.intersects(swim)]
     for area in bodies:
-        if area.boundary.intersection(bank).length<44:
+        shoreline=line_merge(area.boundary.intersection(bank))
+        if max((piece.length for piece in get_parts(shoreline)),default=0)<44:
             raise ValueError(f"{name}: deep component without a player-width bank at {area.bounds}")
     return {"wet_sectors":len(wet),"swimmable_components":len(bodies),"depths_mu":sorted(-v for v in heights),"walkable_bank_edges":len(banks),
             "footprint_difference_mu2":round(difference,5),"water_area_mu2":round(boundary.area,1),
