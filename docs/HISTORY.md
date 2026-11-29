@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.29** - 2026-11-29.
+Documentation version: **5.18.30** - 2026-11-29.
+
+## 5.18.30 - Measured siege populations at the Barracas southern gate (#953)
+
+Independent native presentation measurements compare progressively smaller active rosters, the simulation and rendering controls, and separate frame-time and mean-rate thresholds. The interactive atlas terminal exposes the same diagnostic admissions. Campaign balance is retained.
 
 ## 5.18.29 - Urban house portals and solid street exteriors (#952)
 

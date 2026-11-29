@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-285 - Measure both frame intervals and combat simulation in a crowded siege
+
+Status/evidence: ENGINE-VERIFIED, #953 / 5.18.30, 2026-11-29, Windows 11, GZDoom 4.14.2, Vulkan, Ryzen 9 5950X and RTX 3070 Ti. Reproduction scripts and observations are in assets/validation_v5_18_30.
+
+At the southern gate, a mature roster of 988 attacking bodies, 601 defending bodies and one player presented 1.75 FPS while the simulation advanced at 29.83 tics/s. Removing actor rendering from the same saved scene yielded 1.88 FPS. Skipping the common combat actor Tick yielded 37.46 FPS. That diagnostic suppresses actor state and physics as well as scripted behaviour. It cannot isolate the cost of an individual routine. Disabling only the siege director pulse yielded 4.12 FPS and also changed the simulated battle.
+
+Compare presentation intervals at the same resolution, actual roster, camera and battle age. A reduction in tics grouped between presentations can change the observed FPS abruptly. Record the number of intervals, the mean FPS, p95 and p99 frame times and the simulation tics/s. Test around the 500-combatant high-density switch separately. Classify disappearing geometry, frozen actors and stopped combat only as attribution experiments. Retain ordinary actor updates for player-facing trials and record both sides and machines separately.
+
 ## CA-KP-284 - Walk both sides of snapped atlas sector boundaries
 
 Status/evidence: CODE-VERIFIED / ENGINE-VERIFIED, #937 / 5.18.22,

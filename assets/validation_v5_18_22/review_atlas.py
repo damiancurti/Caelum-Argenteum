@@ -14,6 +14,18 @@ sys.path.insert(0,str(ROOT/"assets/generators"))
 from campaign_atlas import destinations
 sys.path.insert(0,str(ROOT))
 from atlas_save_compat import overlay_for
+sys.path.insert(0,str(ROOT/"assets/validation_v5_18_30"))
+from cohort import build_cohort
+
+
+def siege_setup(game, directory, total):
+    # The player and the two officers each occupy one place in the living census.
+    attackers=max(total-1-601,min(988,total-2,round((total-1)*0.625)))
+    defenders=total-1-attackers
+    directory.mkdir(exist_ok=True)
+    addon=build_cohort(game,directory/"cohorte.pk3",attackers,defenders)
+    print(f"Puerta sur · {attackers} atacantes + {defenders} defensores + tu personaje. Las máquinas se cuentan aparte.")
+    return str(addon)
 
 
 def main():
@@ -81,6 +93,8 @@ def main():
         if homes:
             print("casas 84 0 · primera casa del centro de Buenos Aires. casas 4 256 · barrio exterior.")
             print("casas lista muestra las ciudades y los números de vivienda. Usá la puerta para entrar y volver.")
+        print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
+        print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
         while True:
@@ -96,12 +110,31 @@ def main():
                 if result.returncode:print("Revisá el registro del probador en",folder/"pieles")
                 continue
             extra=[]
+            save_folder=folder
+            video=["-window"]
+            launch_config=config
             parts=key.split()
             if parts and parts[0]=="animales":
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
                                 "--game",str(game)],cwd=ROOT)
                 continue
-            if homes and parts and parts[0] in ("casa","casas"):
+            if len(parts)>1 and parts[0]=="asedio":
+                if len(parts)>3 or not parts[1].isdecimal() or not 3<=int(parts[1])<=1590 or (len(parts)==3 and parts[2] not in ("720p","1080p")):
+                    print("Escribí asedio y un total de 3 a 1590, incluido tu personaje.");continue
+                total=int(parts[1])
+                if len(parts)==3:
+                    fullscreen=parts[2]=="1080p"
+                    width,height=(1920,1080) if fullscreen else (1280,720)
+                    launch_config=folder/f"asedio-{parts[2]}.ini"
+                    if not launch_config.exists():
+                        launch_config.write_bytes(config.read_bytes())
+                    video=["-fullscreen" if fullscreen else "-window","-width",str(width),"-height",str(height)]
+                    video.extend(["+vid_vsync","0","+vid_maxfps","0","+cl_capfps","0"])
+                video.extend(["-rngseed","428"])
+                save_folder=folder/f"asedio-{total}"
+                extra.append(siege_setup(game,save_folder,total))
+                entry=["+map","MAP03","+vid_fps","1"]
+            elif homes and parts and parts[0] in ("casa","casas"):
                 if parts[1:]==["lista"]:
                     for sheet,units in sorted(homes.items()):
                         print(f"{sheet:2}  {len(units):3} viviendas · 0–{max(units)}")
@@ -126,9 +159,9 @@ def main():
                     print("La prueba empieza en la puerta sur. El despliegue completo tarda unos dos minutos.")
                     entry+=["+vid_fps","1"]
             elif key=="cargar":
-                saves=sorted(folder.glob("*.zds"),key=lambda p:-p.stat().st_mtime)
+                saves=sorted([*folder.glob("*.zds"),*folder.glob("asedio-*/*.zds")],key=lambda p:-p.stat().st_mtime)
                 if not saves:print("Todavía no hay guardados de prueba.");continue
-                for i,save in enumerate(saves,1):print(i,save.name)
+                for i,save in enumerate(saves,1):print(i,save.relative_to(folder))
                 choice=input("Guardado > ").strip()
                 if not choice.isdecimal() or not 1<=int(choice)<=len(saves):continue
                 saved=saves[int(choice)-1]
@@ -137,14 +170,20 @@ def main():
                 except ValueError as exc:
                     print("Para este guardado necesitás su versión de origen.",exc)
                     continue
+                if saved.parent!=folder:
+                    cohort=re.fullmatch(r"asedio-(\d+)",saved.parent.name)
+                    if not cohort or not 3<=int(cohort[1])<=1590:
+                        print("No se reconoce la población de esta prueba.");continue
+                    save_folder=saved.parent
+                    extra.append(siege_setup(game,save_folder,int(cohort[1])))
                 if compat:extra.append(str(compat))
                 entry=["-loadgame",saved.name]
             else:
                 if key.isdecimal():key=str(int(key))
                 if key not in keys:print("Escribí un número del 1 al 80, 3b o 4b.");continue
                 name,title=keys[key];entry=["+map",name];print("\nAbriendo",title,flush=True)
-            code=subprocess.call([str(engine),"-noautoload","-nosound","-iwad",str(game),"-file",str(overlay),*extra,"-config",str(config),"-savedir",str(folder),
-                                  "-window","+snd_mastervolume","0","+logfile",str(folder/"engine.log"),*entry],cwd=folder)
+            code=subprocess.call([str(engine),"-noautoload","-nosound","-iwad",str(game),"-file",str(overlay),*extra,"-config",str(launch_config),"-savedir",str(save_folder),
+                                  *video,"+snd_mastervolume","0","+logfile",str(folder/"engine.log"),*entry],cwd=folder)
             if code:print("GZDoom salió con código",code,"·",folder/"engine.log")
     finally:awake(0x80000000)
 
