@@ -6,15 +6,15 @@
       1920,
       1536
     ],
-    "sha256": "6c81ddf7408b20da3d193868ba6589c868e1821c6e00f70d93093a810fe82078",
+    "sha256": "99e8f59437af58bc1e95337ff2435c1c911d6351e3cf58dea2f5722c27828aaa",
     "sectors": 476,
-    "lines": 3379,
-    "vertices": 3419,
-    "things": 295,
+    "lines": 6347,
+    "vertices": 9355,
+    "things": 2950,
     "doors": 0,
     "windows": 0,
-    "urban_hubs": 20,
-    "facade_windows": 137
+    "urban_hubs": 315,
+    "facade_windows": 3105
   },
   "CABAPLAN": {
     "sheet": 4,

@@ -166,6 +166,19 @@ def interior(sheet,unit,footprint,origin,inward,materials,services=()):
 
 def atlas_units(sheet, rooms, areas, materials):
     from shapely import union_all
+    if sheet==3:
+        # Old hub saves identify these houses by map name and return number.
+        # Preserve the published slots, then number new dwellings by location.
+        at_door={}
+        for room,hinge in rooms:
+            hx,hy,dx,dy=hinge
+            point=((hx+dx)*UNITS,(hy+dy)*UNITS)
+            key=xy_at(point,(dy,-dx),DATA['portal_offset'])
+            if key in at_door:raise ValueError(f'Duplicate Barracas doorway at {key}')
+            at_door[key]=(room,hinge)
+        retained=[tuple(pos) for pos in DATA['barracas_5_18_30_door_positions']]
+        rooms=[at_door.pop(pos) for pos in retained]
+        rooms.extend(at_door[pos] for pos in sorted(at_door))
     flat,_,wall,stone=materials
     free=union_all([p for role,p in areas if role in ('ground','main','street','return','field','water','dive')])
     emitted=[];objects=[]

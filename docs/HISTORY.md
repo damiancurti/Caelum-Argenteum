@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.32** - 2026-11-29.
+Documentation version: **5.18.33** - 2026-11-29.
+
+## 5.18.33 - Barracas neighbourhood door restoration (#956)
+
+Barracas now has 315 furnished homes with individually usable street doors in its four districts. Native entry and return passed in all four quadrants. Eight MAP03 street views confirmed door leaves and handles. The normal save launcher reopened a 5.18.30 save and used its original house and return position.
 
 ## 5.18.32 - Embroidered demonic garments (#959)
 

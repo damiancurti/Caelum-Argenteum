@@ -1,0 +1,178 @@
+{
+  "issue": 956,
+  "release": "5.18.33",
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, sound disabled",
+  "base": "CaelumArgenteum-5.18.30-ciudades/caelum_argenteum.ipk3",
+  "base_sha256": "6241104e7732f77e4d2eb45819f0a1214ac984783a9de3d43ee752bd75f00dab",
+  "candidate": "Before/after the CABARRAS map and 295 new UH03 interiors, loaded as an overlay on the release. MAP03 is byte-identical. Dynamic tests use native +use on both sides, and compare the actual player's landing with the WAD's native start.",
+  "static": {
+    "previous_doors": 20,
+    "current_doors": 315,
+    "quadrants": {
+      "NE": 106,
+      "NW": 86,
+      "SE": 54,
+      "SW": 69
+    },
+    "source_building_polygons": 315,
+    "unchanged_previous_UH03_interiors": 20,
+    "unchanged_MAP03_homes": 160,
+    "unchanged_core_with_siege_gates_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+    "eight_slot_arrivals_tested": 5040,
+    "collision_facing_defects": [],
+    "historical_CABARRAS_verified_bytewise": true,
+    "rect_area_grid_inset_floating_inset_square_metres": [
+      1760.0,
+      0.0,
+      1685.2100000000019
+    ],
+    "current_CABARRAS_sha256": "99e8f59437af58bc1e95337ff2435c1c911d6351e3cf58dea2f5722c27828aaa"
+  },
+  "visual": {
+    "paired_street_cameras": [
+      24,
+      296,
+      106,
+      288
+    ],
+    "paired_quadrants": [
+      "NW",
+      "NE",
+      "SW",
+      "SE"
+    ],
+    "street_observation": "Same-position captures show walls without visible entrances in 5.18.30 and wooden door leaves, hinges and handle after recovering the residential footprints.",
+    "retained_MAP03_street_cameras": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "retained_MAP03_observation": "Visible paired doors and central handles in all eight residential districts. Each camera fitted the physical street.",
+    "capture_sheets": [
+      "barracas-street-views.jpg",
+      "map03-street-views.jpg"
+    ]
+  },
+  "native": {
+    "four_new_door_round_trips": [
+      {
+        "map": "UH03024",
+        "unit": 24,
+        "inside": true,
+        "native_arrival": [
+          -15552.0,
+          10872.0
+        ]
+      },
+      {
+        "map": "CABARRAS",
+        "unit": 24,
+        "inside": false,
+        "native_arrival": [
+          -15552.0,
+          10774.0
+        ]
+      },
+      {
+        "map": "UH03296",
+        "unit": 296,
+        "inside": true,
+        "native_arrival": [
+          11264.0,
+          13320.0
+        ]
+      },
+      {
+        "map": "CABARRAS",
+        "unit": 296,
+        "inside": false,
+        "native_arrival": [
+          11264.0,
+          13418.0
+        ]
+      },
+      {
+        "map": "UH03106",
+        "unit": 106,
+        "inside": true,
+        "native_arrival": [
+          -5280.0,
+          -9928.0
+        ]
+      },
+      {
+        "map": "CABARRAS",
+        "unit": 106,
+        "inside": false,
+        "native_arrival": [
+          -5280.0,
+          -10026.0
+        ]
+      },
+      {
+        "map": "UH03288",
+        "unit": 288,
+        "inside": true,
+        "native_arrival": [
+          10656.0,
+          -5816.0
+        ]
+      },
+      {
+        "map": "CABARRAS",
+        "unit": 288,
+        "inside": false,
+        "native_arrival": [
+          10656.0,
+          -5718.0
+        ]
+      }
+    ],
+    "retained_MAP03_round_trip": [
+      {
+        "map": "CAH001",
+        "unit": 1,
+        "inside": true,
+        "native_arrival": [
+          -19552.0,
+          -12416.0
+        ]
+      },
+      {
+        "map": "MAP03",
+        "unit": 1,
+        "inside": false,
+        "native_arrival": [
+          -23136.0,
+          -2752.0
+        ]
+      }
+    ],
+    "real_5_18_30_slot_reloaded_with_selected_historical_overlay": [
+      {
+        "map": "UH03000",
+        "unit": 0,
+        "inside": true,
+        "native_arrival": [
+          -14726.0,
+          -9090.0
+        ]
+      },
+      {
+        "map": "CABARRAS",
+        "unit": 0,
+        "inside": false,
+        "native_arrival": [
+          -14655.0,
+          -9022.0
+        ]
+      }
+    ]
+  },
+  "author_acceptance": "Pending"
+}
