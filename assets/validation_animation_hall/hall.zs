@@ -355,7 +355,7 @@ class HallGuide : EventHandler
         static const String enemyNames[]={"Ataque","Ataque alternativo","Marcha","Dolor","Caída","Reposo"};
         int stage=(clockTics/BEATS)%StepCount(viewed);
         String title=overview?"Sala de animaciones":TitleOf(viewed);
-        static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Re?r","Enojo","Alegr?a","Sorpresa","Tristeza","Reflexi?n","Dolor","Ca?da","Sentado","Acostado"};
+        static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Reír","Enojo","Alegría","Sorpresa","Tristeza","Reflexión","Dolor","Caída","Sentado","Acostado"};
         String motion=viewed==PALOMO?palomoMoves[stage]:viewed<FORMS?playerNames[stage]:enemyNames[stage];
         if(viewed<FORMS && stage==0 && !overview)
         {
