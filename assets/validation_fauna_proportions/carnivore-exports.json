@@ -1,0 +1,32 @@
+{
+  "ManedWolf": {
+    "md3_sha256": "1762d7ef72a53e82a30e40c4535b6a39e9daa6b69924ff761e29d36dbcc6243a",
+    "identical_files": 14,
+    "fallback_frames": 12,
+    "ground_anchor": [
+      48,
+      78
+    ],
+    "minimum_transparent_margin_px": 9
+  },
+  "Puma": {
+    "md3_sha256": "30503469a1f6be527e64304bda7d0b7e1b0da9c84240f512c3cba0145336727a",
+    "identical_files": 14,
+    "fallback_frames": 12,
+    "ground_anchor": [
+      67,
+      78
+    ],
+    "minimum_transparent_margin_px": 3
+  },
+  "Jaguar": {
+    "md3_sha256": "37d56eb37ebce706054442bd9e91040554aab4acb02b62eb8bf704cb39a9cdc6",
+    "identical_files": 14,
+    "fallback_frames": 12,
+    "ground_anchor": [
+      56,
+      78
+    ],
+    "minimum_transparent_margin_px": 2
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "package_sha256": "5dac5a1c5440b6da939ff4623417ec4799e7d29609e591bef5f62d8902c528d4",
+  "previous_sha256": "073101d236cb4464085d70a23abf967f6ee5126ae6ff09ba740af6bac2c5cbd8",
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, muted, inactive desktop",
+  "map": "MAP03",
+  "reproduction": "assets/validation_animal_jaws/campaign.py <5.18.46.ipk3> <5.18.48.ipk3> <scratch>",
+  "fresh_campaign": {
+    "horse": {
+      "sampled_tics": 93,
+      "frame_transitions": "ABCDABCDABCD",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 9,
+      "living_visible_at_rest_every_sample": true,
+      "sprite_bank": "CHRS",
+      "closed": "A",
+      "maximum_open": "C",
+      "model_sha256": "6425f101e7e534eab22e37883683ac693bd2c3b8dab8e4000d2a93edc902415d"
+    },
+    "bull": {
+      "sampled_tics": 177,
+      "frame_transitions": "DEFGHIJKLMNOPQRSTABCDEFGHIJKLMNOPQRSTABCDEFGH",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 4,
+      "living_visible_at_rest_every_sample": true,
+      "sprite_bank": "B300",
+      "closed": "A",
+      "maximum_open": "K",
+      "model_sha256": "c86c6386c79fdddb211fdf2820f3a5dff2c53131d4154f3cd951aac48934934a"
+    }
+  },
+  "save_sha256": "75ef37f94a37a0ca8d0f7fc247ea6fe8de87a1a604820129827d6e8f10a75413",
+  "restored_mount": {
+    "map": "MAP03",
+    "number_of_mounts": 1,
+    "collision_parts": 2,
+    "scale": 0.4,
+    "position": [
+      -256.0,
+      14848.0,
+      0.0
+    ],
+    "yaw": 90.0,
+    "boarding": true
+  },
+  "saved_mount": {
+    "map": "MAP03",
+    "number_of_mounts": 1,
+    "collision_parts": 2,
+    "scale": 0.4,
+    "position": [
+      -256.0,
+      14848.0,
+      0.0
+    ],
+    "yaw": 90.0,
+    "boarding": true
+  },
+  "restored_animation": {
+    "sampled_tics": 94,
+    "frame_transitions": "CDABCDABCDA",
+    "minimum_state_tics": 1,
+    "maximum_state_tics": 9,
+    "living_visible_at_rest_every_sample": true
+  },
+  "review_launcher_captures": 51
+}

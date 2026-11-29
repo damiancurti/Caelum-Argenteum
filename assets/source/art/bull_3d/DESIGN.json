@@ -1151,5 +1151,70 @@
       ]
     ],
     "authoring": "Rest closure and maximum opening alternate at the first and middle samples of the existing idle and rest loops."
+  },
+  "bull_conformation": {
+    "issue": 990,
+    "trunk_midline": -0.046,
+    "rib_width": {
+      "center": [
+        0.065,
+        0.343
+      ],
+      "spread": [
+        0.15,
+        0.148
+      ],
+      "gain": 0.32
+    },
+    "brisket_depth": {
+      "center": [
+        0.095,
+        0.229
+      ],
+      "spread": [
+        0.139,
+        0.101
+      ],
+      "gain": -0.041
+    },
+    "flank_tuck": {
+      "center": [
+        -0.13,
+        0.245
+      ],
+      "spread": [
+        0.107,
+        0.126
+      ],
+      "narrow": -0.143,
+      "lift": 0.04
+    },
+    "brow_width": {
+      "center": [
+        0.318,
+        0.399
+      ],
+      "spread": [
+        0.134,
+        0.129
+      ],
+      "gain": 0.325
+    },
+    "muzzle_taper": {
+      "center": [
+        0.474,
+        0.287
+      ],
+      "spread": [
+        0.067,
+        0.085
+      ],
+      "gain": -0.087
+    },
+    "horn_root_shift": 0.025,
+    "horn_blend_z": [
+      0.449,
+      0.505
+    ]
   }
 }

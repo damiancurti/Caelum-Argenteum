@@ -4,7 +4,7 @@ class CaelumBullModelFrames : Actor
     const WALK_STRIDE=34.58;
     const RUN_STRIDE=69.16;
     const VISUAL_RADIUS=57;
-    const VISUAL_HEIGHT=66;
+    const VISUAL_HEIGHT=68;
     const IDLE=0;
     const WALK=1;
     const RUN=2;

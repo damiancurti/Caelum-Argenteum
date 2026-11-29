@@ -1,0 +1,1245 @@
+{
+  "issue": 990,
+  "production": {
+    "5.18.47": {
+      "ipk3_sha256": "d0ce66e16d0e7f8a02bd9ccc3afbb8b40e4dda1dd36bdfff3ec7eb8b78af5091",
+      "gallery_sha256": "89be41224e1e9424eda443e30f77fc65a7b0454bf04e9c9c5233ed1467bc6b2b",
+      "meshes": {
+        "Bull": {
+          "class_name": "CaelumBullModelBody",
+          "closed": [
+            "B300",
+            "A"
+          ],
+          "open": [
+            "B300",
+            "K"
+          ],
+          "jaw_gap": 6.1582,
+          "md3": "models/caelum/bull/bull.md3",
+          "md3_sha256": "48c4b1535f3f061dde08bb86b3c4c6a5232994ce69175f9560c69017f47cd621",
+          "frame_count": 136,
+          "triangles": 11052,
+          "skin": "models/caelum/bull/bull_skin.png",
+          "skin_sha256": "dd608978ba4f3e1930b3cbf00c8e700f6bc7a87f5d09041550f6465759eaa61d",
+          "sections": {
+            "loin": {
+              "x": -12.0,
+              "width": 26.113,
+              "top": 49.709
+            },
+            "ribs": {
+              "x": 0.0,
+              "width": 28.548,
+              "top": 50.565
+            },
+            "chest": {
+              "x": 12.0,
+              "width": 38.226,
+              "top": 53.255
+            },
+            "forehead_cheek": {
+              "x": 41.422,
+              "width": 16.853,
+              "top": 36.811
+            },
+            "muzzle": {
+              "x": 47.222,
+              "width": 14.986,
+              "top": 31.677
+            }
+          }
+        },
+        "Horse": {
+          "class_name": "CaelumRidingHorse",
+          "closed": [
+            "CHRS",
+            "A"
+          ],
+          "open": [
+            "CHRS",
+            "C"
+          ],
+          "jaw_gap": 4.0829,
+          "md3": "models/caelum/vehicles/riding_horse.md3",
+          "md3_sha256": "37ee43b7fab3bc38970801d7f18d3990d210bcba74c37baaf33ee9f5bf6f0172",
+          "frame_count": 4,
+          "triangles": 6890,
+          "skin": "models/caelum/vehicles/riding_horse.png",
+          "skin_sha256": "b680b59c113d385b4af5af771d2345dd316d784c932618967770c32343db5ed5",
+          "leg_sections_at_height": {
+            "front_right": {
+              "1.2": {
+                "lateral_width": 3.794,
+                "front_back_depth": 4.815,
+                "section_area": 13.785
+              },
+              "6.1": {
+                "lateral_width": 2.641,
+                "front_back_depth": 1.2,
+                "section_area": 2.191
+              },
+              "12.3": {
+                "lateral_width": 2.619,
+                "front_back_depth": 2.835,
+                "section_area": 5.552
+              },
+              "21.8": {
+                "lateral_width": 3.975,
+                "front_back_depth": 1.058,
+                "section_area": 2.201
+              }
+            },
+            "hind_right": {
+              "1.2": {
+                "lateral_width": 3.79,
+                "front_back_depth": 4.812,
+                "section_area": 13.757
+              },
+              "6.1": {
+                "lateral_width": 2.479,
+                "front_back_depth": 0.995,
+                "section_area": 1.718
+              },
+              "12.3": {
+                "lateral_width": 2.505,
+                "front_back_depth": 1.735,
+                "section_area": 3.465
+              },
+              "21.8": {
+                "lateral_width": 4.309,
+                "front_back_depth": 5.829,
+                "section_area": 19.625
+              }
+            },
+            "front_left": {
+              "1.2": {
+                "lateral_width": 3.794,
+                "front_back_depth": 4.812,
+                "section_area": 13.787
+              },
+              "6.1": {
+                "lateral_width": 2.641,
+                "front_back_depth": 1.208,
+                "section_area": 2.197
+              },
+              "12.3": {
+                "lateral_width": 2.619,
+                "front_back_depth": 2.835,
+                "section_area": 5.552
+              },
+              "21.8": {
+                "lateral_width": 3.975,
+                "front_back_depth": 1.064,
+                "section_area": 2.186
+              }
+            },
+            "hind_left": {
+              "1.2": {
+                "lateral_width": 3.79,
+                "front_back_depth": 4.812,
+                "section_area": 13.759
+              },
+              "6.1": {
+                "lateral_width": 2.479,
+                "front_back_depth": 0.995,
+                "section_area": 1.711
+              },
+              "12.3": {
+                "lateral_width": 2.505,
+                "front_back_depth": 1.688,
+                "section_area": 3.416
+              },
+              "21.8": {
+                "lateral_width": 4.309,
+                "front_back_depth": 5.828,
+                "section_area": 19.632
+              }
+            }
+          },
+          "grounded_hooves": 4
+        },
+        "Maned wolf": {
+          "class_name": "CaelumWildManedWolf",
+          "closed": [
+            "AGWZ",
+            "A"
+          ],
+          "open": [
+            "AGWZ",
+            "C"
+          ],
+          "jaw_gap": 6.2771,
+          "md3": "models/caelum/fauna/manedwolf.md3",
+          "md3_sha256": "12de7931ee1a51b76ee27a225586f2a0ba0651dffb110f855c71c54458866b34",
+          "frame_count": 12,
+          "triangles": 2491,
+          "skin": "models/caelum/fauna/manedwolf.png",
+          "skin_sha256": "781809eafd75cb00db9e538c0c2ed8dcfd5aa319bbad8c4f59f9cb7b97d3205c",
+          "ears": [
+            {
+              "height": 7.062,
+              "highest_point_relative_to_crown": -1.094,
+              "endpoint_x_relative_to_root": 5.635,
+              "tip_width_x": 1.578,
+              "shell_width_x": 7.844,
+              "shell_width_y": 2.734,
+              "closest_root_to_cranium_y": 1.471
+            },
+            {
+              "height": 7.062,
+              "highest_point_relative_to_crown": -1.094,
+              "endpoint_x_relative_to_root": 5.635,
+              "tip_width_x": 1.578,
+              "shell_width_x": 7.844,
+              "shell_width_y": 2.734,
+              "closest_root_to_cranium_y": 1.471
+            }
+          ],
+          "walk_tail_y_excursion": 4.815,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.781,
+            0.531,
+            0.094,
+            0.094,
+            0.781,
+            0.531
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.156,
+              0.406,
+              0.781,
+              0.625,
+              0.125,
+              0.562,
+              1.953,
+              1.219
+            ],
+            "fore_left": [
+              0.125,
+              0.562,
+              1.953,
+              1.219,
+              0.156,
+              0.406,
+              0.781,
+              0.625
+            ],
+            "hind_right": [
+              0.094,
+              0.094,
+              1.391,
+              0.812,
+              0.156,
+              0.812,
+              1.359,
+              0.531
+            ],
+            "hind_left": [
+              0.156,
+              0.812,
+              1.359,
+              0.531,
+              0.094,
+              0.094,
+              1.391,
+              0.812
+            ]
+          }
+        },
+        "Puma": {
+          "class_name": "CaelumWildPuma",
+          "closed": [
+            "APUM",
+            "A"
+          ],
+          "open": [
+            "APUM",
+            "C"
+          ],
+          "jaw_gap": 4.6187,
+          "md3": "models/caelum/fauna/puma.md3",
+          "md3_sha256": "f256ab14ad57adffda33559386f088e3a03f492ac95d23ae3b5562ac82bc56e6",
+          "frame_count": 12,
+          "triangles": 3304,
+          "skin": "models/caelum/fauna/puma.png",
+          "skin_sha256": "23d8fa50ad51cea9fb8a23853e3ddba9d266a978a219734a02d31c8b4acafb2f",
+          "ears": [
+            {
+              "height": 5.5,
+              "highest_point_relative_to_crown": 1.203,
+              "endpoint_x_relative_to_root": 0.0,
+              "tip_width_x": 2.094,
+              "shell_width_x": 4.188,
+              "shell_width_y": 3.406,
+              "closest_root_to_cranium_y": -0.625
+            },
+            {
+              "height": 5.5,
+              "highest_point_relative_to_crown": 1.203,
+              "endpoint_x_relative_to_root": 0.0,
+              "tip_width_x": 2.094,
+              "shell_width_x": 4.188,
+              "shell_width_y": 3.406,
+              "closest_root_to_cranium_y": -0.625
+            }
+          ],
+          "walk_tail_y_excursion": 7.614,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.406,
+            0.125,
+            0.094,
+            0.094,
+            0.406,
+            0.125
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.156,
+              0.219,
+              0.406,
+              0.203,
+              0.094,
+              0.469,
+              1.578,
+              1.031
+            ],
+            "fore_left": [
+              0.094,
+              0.469,
+              1.578,
+              1.031,
+              0.156,
+              0.219,
+              0.406,
+              0.203
+            ],
+            "hind_right": [
+              0.094,
+              0.094,
+              1.016,
+              0.625,
+              0.156,
+              0.625,
+              0.984,
+              0.125
+            ],
+            "hind_left": [
+              0.156,
+              0.625,
+              0.984,
+              0.125,
+              0.094,
+              0.094,
+              1.016,
+              0.625
+            ]
+          },
+          "back": {
+            "-16": {
+              "top": 28.333,
+              "body_width": 14.329
+            },
+            "-9": {
+              "top": 30.25,
+              "body_width": 12.792
+            },
+            "-2": {
+              "top": 31.0,
+              "body_width": 13.656
+            },
+            "5": {
+              "top": 30.25,
+              "body_width": 12.792
+            },
+            "11": {
+              "top": 32.393,
+              "body_width": 14.648
+            }
+          },
+          "tail": {
+            "reach_behind_x_minus_23": 28.203,
+            "0.25": {
+              "x": -30.051,
+              "width": 5.971,
+              "depth": 6.298
+            },
+            "0.5": {
+              "x": -37.102,
+              "width": 4.788,
+              "depth": 5.396
+            },
+            "0.75": {
+              "x": -44.152,
+              "width": 3.954,
+              "depth": 3.888
+            }
+          }
+        },
+        "Jaguar": {
+          "class_name": "CaelumWildJaguar",
+          "closed": [
+            "AJAG",
+            "A"
+          ],
+          "open": [
+            "AJAG",
+            "C"
+          ],
+          "jaw_gap": 4.4832,
+          "md3": "models/caelum/fauna/jaguar.md3",
+          "md3_sha256": "edf46e21cfb35a04e446ace073566c2b7aeaa0c8fd515ab71a6eab6b1a07bb49",
+          "frame_count": 12,
+          "triangles": 4760,
+          "skin": "models/caelum/fauna/jaguar.png",
+          "skin_sha256": "3a1959f67b088979c4125283f9657ee7772ccd73008d6fca2ddaf44c8469dbbc",
+          "ears": [
+            {
+              "height": 5.5,
+              "highest_point_relative_to_crown": 0.297,
+              "endpoint_x_relative_to_root": 0.0,
+              "tip_width_x": 2.094,
+              "shell_width_x": 4.188,
+              "shell_width_y": 3.406,
+              "closest_root_to_cranium_y": -1.807
+            },
+            {
+              "height": 5.5,
+              "highest_point_relative_to_crown": 0.297,
+              "endpoint_x_relative_to_root": 0.0,
+              "tip_width_x": 2.094,
+              "shell_width_x": 4.188,
+              "shell_width_y": 3.406,
+              "closest_root_to_cranium_y": -1.807
+            }
+          ],
+          "walk_tail_y_excursion": 7.014,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.484,
+            0.219,
+            0.094,
+            0.094,
+            0.484,
+            0.219
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.156,
+              0.266,
+              0.484,
+              0.297,
+              0.094,
+              0.484,
+              1.672,
+              1.078
+            ],
+            "fore_left": [
+              0.094,
+              0.484,
+              1.672,
+              1.078,
+              0.156,
+              0.266,
+              0.484,
+              0.297
+            ],
+            "hind_right": [
+              0.094,
+              0.094,
+              1.094,
+              0.672,
+              0.156,
+              0.672,
+              1.062,
+              0.219
+            ],
+            "hind_left": [
+              0.156,
+              0.672,
+              1.062,
+              0.219,
+              0.094,
+              0.094,
+              1.094,
+              0.672
+            ]
+          },
+          "back": {
+            "-16": {
+              "top": 31.567,
+              "body_width": 18.053
+            },
+            "-9": {
+              "top": 33.23,
+              "body_width": 16.726
+            },
+            "-2": {
+              "top": 34.0,
+              "body_width": 18.24
+            },
+            "5": {
+              "top": 33.23,
+              "body_width": 16.726
+            },
+            "11": {
+              "top": 35.441,
+              "body_width": 18.354
+            }
+          },
+          "tail": {
+            "reach_behind_x_minus_23": 25.203,
+            "0.25": {
+              "x": -29.301,
+              "width": 6.318,
+              "depth": 7.085
+            },
+            "0.5": {
+              "x": -35.602,
+              "width": 4.831,
+              "depth": 5.835
+            },
+            "0.75": {
+              "x": -41.902,
+              "width": 4.084,
+              "depth": 3.861
+            }
+          }
+        }
+      }
+    },
+    "5.18.48": {
+      "ipk3_sha256": "5dac5a1c5440b6da939ff4623417ec4799e7d29609e591bef5f62d8902c528d4",
+      "gallery_sha256": "89be41224e1e9424eda443e30f77fc65a7b0454bf04e9c9c5233ed1467bc6b2b",
+      "meshes": {
+        "Bull": {
+          "class_name": "CaelumBullModelBody",
+          "closed": [
+            "B300",
+            "A"
+          ],
+          "open": [
+            "B300",
+            "K"
+          ],
+          "jaw_gap": 6.1582,
+          "md3": "models/caelum/bull/bull.md3",
+          "md3_sha256": "c86c6386c79fdddb211fdf2820f3a5dff2c53131d4154f3cd951aac48934934a",
+          "frame_count": 136,
+          "triangles": 11052,
+          "skin": "models/caelum/bull/bull_skin.png",
+          "skin_sha256": "dd608978ba4f3e1930b3cbf00c8e700f6bc7a87f5d09041550f6465759eaa61d",
+          "sections": {
+            "loin": {
+              "x": -12.0,
+              "width": 25.666,
+              "top": 49.92
+            },
+            "ribs": {
+              "x": 0.0,
+              "width": 34.769,
+              "top": 50.581
+            },
+            "chest": {
+              "x": 12.0,
+              "width": 46.09,
+              "top": 53.255
+            },
+            "forehead_cheek": {
+              "x": 41.422,
+              "width": 20.082,
+              "top": 36.811
+            },
+            "muzzle": {
+              "x": 47.222,
+              "width": 14.294,
+              "top": 31.677
+            }
+          }
+        },
+        "Horse": {
+          "class_name": "CaelumRidingHorse",
+          "closed": [
+            "CHRS",
+            "A"
+          ],
+          "open": [
+            "CHRS",
+            "C"
+          ],
+          "jaw_gap": 4.0829,
+          "md3": "models/caelum/vehicles/riding_horse.md3",
+          "md3_sha256": "6425f101e7e534eab22e37883683ac693bd2c3b8dab8e4000d2a93edc902415d",
+          "frame_count": 4,
+          "triangles": 8314,
+          "skin": "models/caelum/vehicles/riding_horse.png",
+          "skin_sha256": "b680b59c113d385b4af5af771d2345dd316d784c932618967770c32343db5ed5",
+          "leg_sections_at_height": {
+            "front_right": {
+              "1.2": {
+                "lateral_width": 5.149,
+                "front_back_depth": 5.206,
+                "section_area": 21.568
+              },
+              "6.1": {
+                "lateral_width": 3.952,
+                "front_back_depth": 4.208,
+                "section_area": 12.767
+              },
+              "12.3": {
+                "lateral_width": 3.176,
+                "front_back_depth": 3.547,
+                "section_area": 8.637
+              },
+              "21.8": {
+                "lateral_width": 5.192,
+                "front_back_depth": 6.062,
+                "section_area": 24.121
+              }
+            },
+            "hind_right": {
+              "1.2": {
+                "lateral_width": 4.774,
+                "front_back_depth": 4.72,
+                "section_area": 18.155
+              },
+              "6.1": {
+                "lateral_width": 3.7,
+                "front_back_depth": 4.168,
+                "section_area": 11.838
+              },
+              "12.3": {
+                "lateral_width": 3.019,
+                "front_back_depth": 3.389,
+                "section_area": 7.844
+              },
+              "21.8": {
+                "lateral_width": 5.308,
+                "front_back_depth": 5.881,
+                "section_area": 23.871
+              }
+            },
+            "front_left": {
+              "1.2": {
+                "lateral_width": 5.149,
+                "front_back_depth": 5.206,
+                "section_area": 21.554
+              },
+              "6.1": {
+                "lateral_width": 3.952,
+                "front_back_depth": 4.217,
+                "section_area": 12.762
+              },
+              "12.3": {
+                "lateral_width": 3.176,
+                "front_back_depth": 3.548,
+                "section_area": 8.661
+              },
+              "21.8": {
+                "lateral_width": 5.192,
+                "front_back_depth": 6.077,
+                "section_area": 24.123
+              }
+            },
+            "hind_left": {
+              "1.2": {
+                "lateral_width": 4.774,
+                "front_back_depth": 4.72,
+                "section_area": 18.128
+              },
+              "6.1": {
+                "lateral_width": 3.7,
+                "front_back_depth": 4.183,
+                "section_area": 11.851
+              },
+              "12.3": {
+                "lateral_width": 3.019,
+                "front_back_depth": 3.388,
+                "section_area": 7.844
+              },
+              "21.8": {
+                "lateral_width": 5.308,
+                "front_back_depth": 5.881,
+                "section_area": 23.854
+              }
+            }
+          },
+          "grounded_hooves": 4
+        },
+        "Maned wolf": {
+          "class_name": "CaelumWildManedWolf",
+          "closed": [
+            "AGWZ",
+            "A"
+          ],
+          "open": [
+            "AGWZ",
+            "C"
+          ],
+          "jaw_gap": 6.2771,
+          "md3": "models/caelum/fauna/manedwolf.md3",
+          "md3_sha256": "1762d7ef72a53e82a30e40c4535b6a39e9daa6b69924ff761e29d36dbcc6243a",
+          "frame_count": 12,
+          "triangles": 2509,
+          "skin": "models/caelum/fauna/manedwolf.png",
+          "skin_sha256": "781809eafd75cb00db9e538c0c2ed8dcfd5aa319bbad8c4f59f9cb7b97d3205c",
+          "ears": [
+            {
+              "height": 11.688,
+              "highest_point_relative_to_crown": 7.094,
+              "endpoint_x_relative_to_root": -3.017,
+              "tip_width_x": 1.578,
+              "shell_width_x": 6.578,
+              "shell_width_y": 6.0,
+              "closest_root_to_cranium_y": -3.544
+            },
+            {
+              "height": 11.688,
+              "highest_point_relative_to_crown": 7.094,
+              "endpoint_x_relative_to_root": -3.017,
+              "tip_width_x": 1.578,
+              "shell_width_x": 6.578,
+              "shell_width_y": 6.0,
+              "closest_root_to_cranium_y": -3.544
+            }
+          ],
+          "walk_tail_y_excursion": 4.815,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.781,
+            0.531,
+            0.094,
+            0.094,
+            0.781,
+            0.531
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.156,
+              0.406,
+              0.781,
+              0.625,
+              0.125,
+              0.562,
+              1.953,
+              1.219
+            ],
+            "fore_left": [
+              0.125,
+              0.562,
+              1.953,
+              1.219,
+              0.156,
+              0.406,
+              0.781,
+              0.625
+            ],
+            "hind_right": [
+              0.094,
+              0.094,
+              1.391,
+              0.812,
+              0.156,
+              0.812,
+              1.359,
+              0.531
+            ],
+            "hind_left": [
+              0.156,
+              0.812,
+              1.359,
+              0.531,
+              0.094,
+              0.094,
+              1.391,
+              0.812
+            ]
+          }
+        },
+        "Puma": {
+          "class_name": "CaelumWildPuma",
+          "closed": [
+            "APUM",
+            "A"
+          ],
+          "open": [
+            "APUM",
+            "C"
+          ],
+          "jaw_gap": 4.6081,
+          "md3": "models/caelum/fauna/puma.md3",
+          "md3_sha256": "30503469a1f6be527e64304bda7d0b7e1b0da9c84240f512c3cba0145336727a",
+          "frame_count": 12,
+          "triangles": 5260,
+          "skin": "models/caelum/fauna/puma.png",
+          "skin_sha256": "23d8fa50ad51cea9fb8a23853e3ddba9d266a978a219734a02d31c8b4acafb2f",
+          "ears": [
+            {
+              "height": 5.703,
+              "highest_point_relative_to_crown": 2.0,
+              "endpoint_x_relative_to_root": -1.807,
+              "tip_width_x": 1.812,
+              "shell_width_x": 5.625,
+              "shell_width_y": 4.703,
+              "closest_root_to_cranium_y": -2.907
+            },
+            {
+              "height": 5.703,
+              "highest_point_relative_to_crown": 2.0,
+              "endpoint_x_relative_to_root": -1.807,
+              "tip_width_x": 1.812,
+              "shell_width_x": 5.625,
+              "shell_width_y": 4.703,
+              "closest_root_to_cranium_y": -2.907
+            }
+          ],
+          "walk_tail_y_excursion": 10.144,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.094,
+              0.094,
+              0.094,
+              0.094,
+              0.094,
+              0.562,
+              2.125,
+              1.344
+            ],
+            "fore_left": [
+              0.094,
+              0.562,
+              2.125,
+              1.344,
+              0.094,
+              0.094,
+              0.094,
+              0.094
+            ],
+            "hind_right": [
+              0.969,
+              1.484,
+              2.062,
+              1.281,
+              0.094,
+              0.094,
+              0.156,
+              0.828
+            ],
+            "hind_left": [
+              0.094,
+              0.094,
+              0.156,
+              0.828,
+              0.969,
+              1.484,
+              2.062,
+              1.281
+            ]
+          },
+          "back": {
+            "-16": {
+              "top": 33.594,
+              "body_width": 16.124
+            },
+            "-9": {
+              "top": 31.903,
+              "body_width": 12.977
+            },
+            "-2": {
+              "top": 30.805,
+              "body_width": 11.156
+            },
+            "5": {
+              "top": 31.635,
+              "body_width": 13.208
+            },
+            "11": {
+              "top": 32.725,
+              "body_width": 15.337
+            }
+          },
+          "tail": {
+            "reach_behind_x_minus_23": 41.328,
+            "0.25": {
+              "x": -33.332,
+              "width": 4.958,
+              "depth": 6.153
+            },
+            "0.5": {
+              "x": -43.664,
+              "width": 4.121,
+              "depth": 4.768
+            },
+            "0.75": {
+              "x": -53.996,
+              "width": 3.4,
+              "depth": 3.349
+            }
+          }
+        },
+        "Jaguar": {
+          "class_name": "CaelumWildJaguar",
+          "closed": [
+            "AJAG",
+            "A"
+          ],
+          "open": [
+            "AJAG",
+            "C"
+          ],
+          "jaw_gap": 4.4822,
+          "md3": "models/caelum/fauna/jaguar.md3",
+          "md3_sha256": "37d56eb37ebce706054442bd9e91040554aab4acb02b62eb8bf704cb39a9cdc6",
+          "frame_count": 12,
+          "triangles": 7814,
+          "skin": "models/caelum/fauna/jaguar.png",
+          "skin_sha256": "3a1959f67b088979c4125283f9657ee7772ccd73008d6fca2ddaf44c8469dbbc",
+          "ears": [
+            {
+              "height": 5.062,
+              "highest_point_relative_to_crown": 1.016,
+              "endpoint_x_relative_to_root": -1.505,
+              "tip_width_x": 2.531,
+              "shell_width_x": 6.188,
+              "shell_width_y": 5.516,
+              "closest_root_to_cranium_y": -3.382
+            },
+            {
+              "height": 5.062,
+              "highest_point_relative_to_crown": 1.016,
+              "endpoint_x_relative_to_root": -1.505,
+              "tip_width_x": 2.531,
+              "shell_width_x": 6.188,
+              "shell_width_y": 5.516,
+              "closest_root_to_cranium_y": -3.382
+            }
+          ],
+          "walk_tail_y_excursion": 8.018,
+          "walk_lowest_feet_z": [
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094,
+            0.094
+          ],
+          "walk_lowest_z_by_paw": {
+            "fore_right": [
+              0.094,
+              0.094,
+              0.094,
+              0.094,
+              0.094,
+              0.578,
+              2.141,
+              1.344
+            ],
+            "fore_left": [
+              0.094,
+              0.578,
+              2.141,
+              1.344,
+              0.094,
+              0.094,
+              0.094,
+              0.094
+            ],
+            "hind_right": [
+              1.0,
+              1.5,
+              2.078,
+              1.297,
+              0.094,
+              0.094,
+              0.203,
+              0.891
+            ],
+            "hind_left": [
+              0.094,
+              0.094,
+              0.203,
+              0.891,
+              1.0,
+              1.5,
+              2.078,
+              1.297
+            ]
+          },
+          "back": {
+            "-16": {
+              "top": 35.094,
+              "body_width": 20.076
+            },
+            "-9": {
+              "top": 34.339,
+              "body_width": 17.187
+            },
+            "-2": {
+              "top": 34.333,
+              "body_width": 15.145
+            },
+            "5": {
+              "top": 35.852,
+              "body_width": 18.609
+            },
+            "11": {
+              "top": 37.181,
+              "body_width": 19.049
+            }
+          },
+          "tail": {
+            "reach_behind_x_minus_23": 31.0,
+            "0.25": {
+              "x": -30.75,
+              "width": 7.064,
+              "depth": 8.375
+            },
+            "0.5": {
+              "x": -38.5,
+              "width": 6.253,
+              "depth": 7.253
+            },
+            "0.75": {
+              "x": -46.25,
+              "width": 5.327,
+              "depth": 5.204
+            }
+          }
+        }
+      }
+    }
+  },
+  "engine": "GZDoom 4.14.2 / Vulkan",
+  "audio": "-nosound",
+  "frames_per_release": 35,
+  "stride_frames_per_release": 18,
+  "camera_frames": "Seven identical physical, closed-mouth camera positions at the five real exhibit actors per release. Both releases use the same cropped pixel window and magnification within each comparison.",
+  "raster_silhouette_changes": {
+    "Bull": {
+      "Profile": {
+        "baseline_pixels": 128118,
+        "candidate_pixels": 129010,
+        "silhouette_changed_pixels": 3494
+      },
+      "Front": {
+        "baseline_pixels": 67301,
+        "candidate_pixels": 74703,
+        "silhouette_changed_pixels": 14204
+      },
+      "Three-quarter from above": {
+        "baseline_pixels": 63324,
+        "candidate_pixels": 66735,
+        "silhouette_changed_pixels": 6445
+      },
+      "Dorsal": {
+        "baseline_pixels": 57554,
+        "candidate_pixels": 64749,
+        "silhouette_changed_pixels": 10033
+      },
+      "Head profile": {
+        "baseline_pixels": 529769,
+        "candidate_pixels": 532744,
+        "silhouette_changed_pixels": 36953
+      },
+      "Head three-quarter": {
+        "baseline_pixels": 206001,
+        "candidate_pixels": 223792,
+        "silhouette_changed_pixels": 37793
+      },
+      "Detail": {
+        "baseline_pixels": 296140,
+        "candidate_pixels": 299261,
+        "silhouette_changed_pixels": 11969
+      }
+    },
+    "Horse": {
+      "Profile": {
+        "baseline_pixels": 68227,
+        "candidate_pixels": 71628,
+        "silhouette_changed_pixels": 3605
+      },
+      "Front": {
+        "baseline_pixels": 34375,
+        "candidate_pixels": 36935,
+        "silhouette_changed_pixels": 2622
+      },
+      "Three-quarter from above": {
+        "baseline_pixels": 44050,
+        "candidate_pixels": 45651,
+        "silhouette_changed_pixels": 1649
+      },
+      "Dorsal": {
+        "baseline_pixels": 36378,
+        "candidate_pixels": 36575,
+        "silhouette_changed_pixels": 287
+      },
+      "Head profile": {
+        "baseline_pixels": 339110,
+        "candidate_pixels": 342072,
+        "silhouette_changed_pixels": 2962
+      },
+      "Head three-quarter": {
+        "baseline_pixels": 101116,
+        "candidate_pixels": 107310,
+        "silhouette_changed_pixels": 6802
+      },
+      "Detail": {
+        "baseline_pixels": 177931,
+        "candidate_pixels": 192979,
+        "silhouette_changed_pixels": 15282
+      }
+    },
+    "Maned wolf": {
+      "Profile": {
+        "baseline_pixels": 47697,
+        "candidate_pixels": 50110,
+        "silhouette_changed_pixels": 2413
+      },
+      "Front": {
+        "baseline_pixels": 21858,
+        "candidate_pixels": 25907,
+        "silhouette_changed_pixels": 4049
+      },
+      "Three-quarter from above": {
+        "baseline_pixels": 29899,
+        "candidate_pixels": 31435,
+        "silhouette_changed_pixels": 1790
+      },
+      "Dorsal": {
+        "baseline_pixels": 25926,
+        "candidate_pixels": 26541,
+        "silhouette_changed_pixels": 763
+      },
+      "Head profile": {
+        "baseline_pixels": 282683,
+        "candidate_pixels": 315846,
+        "silhouette_changed_pixels": 33167
+      },
+      "Head three-quarter": {
+        "baseline_pixels": 92518,
+        "candidate_pixels": 110295,
+        "silhouette_changed_pixels": 17777
+      },
+      "Detail": {
+        "baseline_pixels": 98824,
+        "candidate_pixels": 127003,
+        "silhouette_changed_pixels": 28759
+      }
+    },
+    "Puma": {
+      "Profile": {
+        "baseline_pixels": 58500,
+        "candidate_pixels": 63340,
+        "silhouette_changed_pixels": 24838
+      },
+      "Front": {
+        "baseline_pixels": 31122,
+        "candidate_pixels": 34328,
+        "silhouette_changed_pixels": 4326
+      },
+      "Three-quarter from above": {
+        "baseline_pixels": 35651,
+        "candidate_pixels": 41782,
+        "silhouette_changed_pixels": 14417
+      },
+      "Dorsal": {
+        "baseline_pixels": 34032,
+        "candidate_pixels": 37420,
+        "silhouette_changed_pixels": 8082
+      },
+      "Head profile": {
+        "baseline_pixels": 370685,
+        "candidate_pixels": 370517,
+        "silhouette_changed_pixels": 49120
+      },
+      "Head three-quarter": {
+        "baseline_pixels": 109231,
+        "candidate_pixels": 123357,
+        "silhouette_changed_pixels": 24450
+      },
+      "Detail": {
+        "baseline_pixels": 89987,
+        "candidate_pixels": 110752,
+        "silhouette_changed_pixels": 45033
+      }
+    },
+    "Jaguar": {
+      "Profile": {
+        "baseline_pixels": 56095,
+        "candidate_pixels": 65096,
+        "silhouette_changed_pixels": 18609
+      },
+      "Front": {
+        "baseline_pixels": 30545,
+        "candidate_pixels": 36380,
+        "silhouette_changed_pixels": 6087
+      },
+      "Three-quarter from above": {
+        "baseline_pixels": 35368,
+        "candidate_pixels": 43117,
+        "silhouette_changed_pixels": 10269
+      },
+      "Dorsal": {
+        "baseline_pixels": 34475,
+        "candidate_pixels": 40049,
+        "silhouette_changed_pixels": 7642
+      },
+      "Head profile": {
+        "baseline_pixels": 372678,
+        "candidate_pixels": 416865,
+        "silhouette_changed_pixels": 56125
+      },
+      "Head three-quarter": {
+        "baseline_pixels": 112751,
+        "candidate_pixels": 133610,
+        "silhouette_changed_pixels": 27391
+      },
+      "Detail": {
+        "baseline_pixels": 104452,
+        "candidate_pixels": 131842,
+        "silhouette_changed_pixels": 38418
+      }
+    }
+  },
+  "measurements": "All model sections are measured in scaled model units before vertical pixel-aspect conversion. The equine section uses the convex section area per foot at each labelled height. The back and tail use slices perpendicular to the long axis. Ears are measured from the quantized, connected pinna against the real cranium. The bull head excludes the horns above the cheek section. Profile, front, elevated three-quarter and dorsal views require a complete silhouette.",
+  "photos": {
+    "bull.jpg": "96359879bef6e439151c60e6782de0284ffb8106dac326e38008f10a14a5436e",
+    "horse.jpg": "0397f2093dd2167c641f773a81c07e5be9c0fc79973bf1095cc73df5b80c8bc7",
+    "maned-wolf.jpg": "c70fa31428f80335b529f90e435442e3da674ccdb4a55cf356ad03a6e5bca535",
+    "puma.jpg": "61a4b148710d9ad15ed0d8b76a76a2f07369f5fbce46f1efbdbffc22c7864559",
+    "jaguar.jpg": "af3715d61f3a84556952f2a7bf297bc5cfd501283dbf28c1b56a773749103287",
+    "gait-and-gape.jpg": "e4aebafa9cc1c7832a1b8db1910c81846f1eeab8d81d9035be3d84a135ba48c7"
+  },
+  "comparison": {
+    "cannon_area_ratio_at_z12_3": {
+      "front_right": 1.556,
+      "hind_right": 2.264,
+      "front_left": 1.56,
+      "hind_left": 2.296
+    },
+    "contact_frames_out_of_eight": {
+      "Puma": 8,
+      "Jaguar": 8
+    },
+    "visual_review": "The joined rump and upper thigh stay together in the two opposed campaign walk stills. The jaguar's proximal tail spots have curved contours and the distal rings are visible. The maned wolf's pointed ears emerge from the crown on both sides, including the three-quarter views. The horse has four grounded hooves. These are technical inspection results for author review."
+  }
+}

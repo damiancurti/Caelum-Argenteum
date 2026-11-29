@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.47** - 2026-11-29.
+Documentation version: **5.18.48** - 2026-11-29.
+
+## 5.18.48 - Horse, bull and native carnivore proportions (#990)
+
+The horse has fuller forearms, gaskins and lower legs. The bull has a broader forehead, a tapered muzzle and a distinct ribcage and flank. The puma has a high croup, a long tapered tail and tall rounded ears. The jaguar has heavier shoulders, a shorter thick tail and rounded ears with pale dorsal spots. The maned wolf's broad-based, pointed ears now stand erect on the skull.
+
+Matched GZDoom 4.14.2 Vulkan cameras on Windows 11 captured 35 portraits and 18 campaign action views on each release with audio disabled. The five models differ in silhouette, both maned wolf ears remain rooted, and the feline thighs stay attached through opposing gait phases. The puma has a longer and slimmer mid-tail than the jaguar. Both felines and the maned wolf also opened their mouths in their campaign state banks. All four equine lower limbs grew in cross-section and all four hooves retained floor contact. The bull's ribcage measured 32.77 and 41.14 model units across the same section before and after. Its forehead widened from 19.53 to 27.66 while the muzzle tapered from 16.37 to 15.41. Its 136 animation frames and idle jaw travel are preserved.
+
+The horse and bull models and all 42 carnivore model, coat and sprite files reproduced byte for byte. The campaign horse and bull cycled their idle poses through 93 and 177 observed tics in MAP03. A parked horse from 5.18.46 resumed chewing at the same coordinates with both collision parts and allowed the player to mount again. All 44 revised runtime files matched the standalone archive. The faunarium launcher passed its 51-view native smoke test, and the project validator reported zero errors. The five matched plates, gait views and measurements are in `assets/validation_fauna_proportions/`. Visual acceptance remains pending under CA990-REVIEW.
 
 ## 5.18.47 - Articulated animal mouths and caiman anatomy (#988)
 

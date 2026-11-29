@@ -45,6 +45,77 @@ def sculpture():
                     mesh.quad((rings[-1][j],ring[j],ring[j+1],rings[-1][j+1]),str(color))
             rings.append(ring)
 
+    def leg_section(rows, color, sole=False):
+        # Horizontal sections keep the inside and outside continuous across bent
+        # knees, hocks and pasterns. Each row runs from the floor towards the body.
+        rings = []
+        segments = 16
+        for row_index, (x, y, z, depth, width) in enumerate(rows):
+            ring = []
+            for j in range(segments + 1):
+                angle = math.tau * j / segments
+                front = math.cos(angle)
+                across = math.sin(angle)
+                if sole or (color == 1 and row_index == 0):
+                    # Broad rounded toe, shorter and slightly flatter at the heels.
+                    front = max(-.82, front)
+                    across *= 1 + .08 * math.cos(angle)
+                ring.append(mesh.vertex((x + depth*front, y + width*across, z),
+                                        (j/segments, z/13), "horse"))
+            if rings:
+                previous = rings[-1]
+                for j in range(segments):
+                    mesh.quad((previous[j], previous[j+1], ring[j+1], ring[j]), str(color))
+            rings.append(ring)
+        if sole:
+            center = mesh.vertex(rows[0][:3], (.5,.5), "horse")
+            for j in range(segments):
+                mesh.faces.append((str(color), (center, rings[0][j+1], rings[0][j])))
+        elif color == 0:
+            center = mesh.vertex(rows[-1][:3], (.5,.5), "horse")
+            for j in range(segments):
+                mesh.faces.append((str(color), (center, rings[-1][j], rings[-1][j+1])))
+
+    def leg(side, front):
+        # Local X and Y vary independently. A broad upper forearm narrows into
+        # a carpus; the hind thigh and gaskin slope in opposing directions.
+        if front:
+            stagger = side*1.6
+            upper = [(12.7,6.3,18.8,2.48,2.23), (12.2,6.25,20.7,2.81,2.44),
+                     (11.35,6.15,24.0,3.49,2.91), (10.8,5.9,27.4,4.05,3.20),
+                     (11.8,5.65,30.3,4.17,3.56), (13.6,5.3,33.3,4.68,4.10),
+                     (13.1,5.0,37.3,5.45,4.06), (10.8,4.65,41.7,4.50,3.68),
+                     (9.6,4.2,43.9,3.2,2.5)]
+            lower = [(12.95,6.4,3.05,2.05,1.98), (12.2,6.4,4.28,1.78,1.72),
+                     (11.65,6.45,5.65,2.12,2.02), (11.5,6.45,6.7,2.09,1.92),
+                     (11.85,6.40,8.45,1.63,1.53), (12.2,6.36,12.7,1.79,1.60),
+                     (12.52,6.34,15.8,1.91,1.76), (12.82,6.30,17.25,2.40,2.11)]
+            toe, width, depth = 13.12, 2.65, 3.03
+        else:
+            stagger = -side*2.15
+            upper = [(-21.25,6.45,17.15,2.38,2.07), (-20.7,6.36,18.7,2.43,2.28),
+                     (-18.55,6.18,21.75,2.93,2.65), (-16.1,5.85,24.55,3.55,2.97),
+                     (-14.0,5.50,27.37,4.38,3.52), (-14.33,5.28,30.2,4.83,3.81),
+                     (-16.55,5.2,33.45,5.44,4.02), (-19.4,4.85,37.1,5.77,4.53),
+                     (-19.9,4.7,41.8,4.95,3.98), (-19.9,4.25,44.2,3.7,2.60)]
+            lower = [(-19.4,6.65,3.0,1.96,1.85), (-20.1,6.67,4.27,1.78,1.63),
+                     (-20.77,6.69,5.5,2.12,1.88), (-20.83,6.69,6.62,2.06,1.83),
+                     (-20.42,6.65,8.47,1.61,1.48), (-20.48,6.55,12.15,1.69,1.50),
+                     (-20.78,6.50,14.1,1.78,1.63), (-21.37,6.47,15.47,2.35,1.90)]
+            toe, width, depth = -19.24, 2.46, 2.75
+
+        def positioned(rows):
+            return [(x+stagger, y*side, z, d, w) for x,y,z,d,w in rows]
+
+        coronet = lower[0]
+        hoof = [(toe+.67,coronet[1],0,depth*.97,width*.98),
+                (toe+.69,coronet[1],.35,depth,width),
+                (toe+.54,coronet[1],1.25,depth*.94,width*.97), coronet]
+        leg_section(positioned(hoof), 4, sole=True)
+        # The dark pastern begins on the exact same coronet ring as the hoof.
+        leg_section(positioned(lower+[upper[0]]), 1)
+        leg_section(positioned(upper), 0)
+
     # From dock to brisket: croup, flank, barrel, withers, chest.
     loft([(-29,0,36,2,4),(-26,0,37,6.8,8.3),(-20,0,38,9.2,11.7),
           (-13,0,37,9.5,11.4),(-6,0,36,8.6,10.2),(2,0,36.8,9.1,11.8),
@@ -70,24 +141,8 @@ def sculpture():
         loft([(25.8,2.5*y,60.8,1.32,1.85),(25.1,2.95*y,64.0,1.12,1.35),
               (24.65,3.15*y,66.7,.12,.18)],0,10)
         cord([(24.95,3.32*y,63),(24.82,3.3*y,65.2)],.28,2)
-        # Front elbow, knee, cannon, fetlock and sloping pastern.
-        x=side*1.6
-        loft([(12+x,5.6*y,40,3.3,4.4),(14+x,6*y,33,3.0,3.4),
-              (10.8+x,6.2*y,27,2.4,2.6),(12.7+x,6.3*y,18.2,1.7,1.75)],0,12)
-        loft([(12.7+x,6.3*y,18.9,1.66,1.7),(12.5+x,6.3*y,15.7,1.45,1.6),
-              (12.0+x,6.4*y,7.0,1.08,1.12),(11.65+x,6.4*y,5.5,1.48,1.45),
-              (13.1+x,6.4*y,2.45,1.4,1.5)],1,12)
-        # Hind stifle points forward; the hock projects behind the cannon.
-        h=-side*2.15
-        loft([(-20+h,5.1*y,41,4.0,6.2),(-18+h,5.6*y,35,4.3,5.7),
-              (-13.7+h,6.1*y,28,3.25,3.65),(-17.5+h,6.25*y,23,2.28,2.75),
-              (-21.7+h,6.45*y,17,1.65,1.8)],0,12)
-        loft([(-21.6+h,6.45*y,17.4,1.68,1.88),(-20.7+h,6.55*y,14.2,1.3,1.5),
-              (-20.5+h,6.65*y,6.5,1.12,1.16),(-20.8+h,6.7*y,5.3,1.48,1.48),
-              (-19.25+h,6.7*y,2.4,1.48,1.5)],1,12)
-        for fx,fy in [(13.1+x,6.4*y),(-19.25+h,6.7*y)]:
-            loft([(fx+.7,fy,.18,2.03,2.53),(fx+.45,fy,.85,1.99,2.48),
-                  (fx,fy,2.6,1.52,1.75)],4,12)
+        leg(side, front=True)
+        leg(side, front=False)
     # Dark mane follows the crest; falling locks overlap on one side.
     coat = [tuple(mesh.vertices[j] for j in tri) for mat,tri in mesh.faces if mat=="0"]
 
