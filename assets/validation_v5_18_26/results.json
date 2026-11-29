@@ -1,0 +1,30 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "package_sha256": "de02eb3a8090d305f89b6a6cf474e6e92daff4b406275546c8750566f016d06b",
+  "species": 3,
+  "animals": 150,
+  "destinations": 25,
+  "native": {
+    "capybara": [
+      "FAUNA943 CAAT24 count=6 moved=6 errors=0 revision=1"
+    ],
+    "rhea": [
+      "FAUNA943 CAAT07 count=6 moved=6 errors=0 revision=1"
+    ],
+    "guanaco": [
+      "FAUNA943 CAAT53 count=6 moved=6 errors=0 revision=1"
+    ],
+    "moon": [
+      "FAUNA943 CAAT79 count=0 moved=0 errors=0 revision=1"
+    ],
+    "migrate": [
+      "FAUNA943 CAAT24 count=6 moved=6 errors=0 revision=1",
+      "FAUNA943 CAAT07 count=6 moved=6 errors=0 revision=1",
+      "FAUNA943 CAAT24 count=6 moved=6 errors=0 revision=1"
+    ],
+    "reload": [
+      "FAUNA943 CAAT24 count=6 moved=6 errors=0 revision=1"
+    ]
+  },
+  "author_acceptance": "pending"
+}

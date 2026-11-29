@@ -4,7 +4,7 @@ Documentation version: **5.18.26** - 2026-11-28.
 
 ## 5.18.26 - Neutral Argentine wildlife (#943)
 
-The atlas adds original animated capybara, greater rhea and guanaco models. Six free-roaming animals occupy each of 25 suitable maps. They move locally, react to approaching players and persist in saved games.
+The atlas adds original animated capybara, greater rhea and guanaco models. Six free-roaming animals occupy each of 25 suitable maps. They move locally, react to approaching players and persist in saved games. In GZDoom all six animals moved in each sampled habitat. A 5.18.22 save migrated in the Delta, visited the Pampa, returned and reloaded with six animals per habitat. The lunar control contained zero. Visual acceptance is pending.
 
 ## 5.18.25 - Regional atlas planting (#942)
 

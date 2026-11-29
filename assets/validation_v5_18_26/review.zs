@@ -25,10 +25,27 @@ class CaelumHabitatReview : StaticEventHandler
         let u=CaelumPlayer(players[e.Player].mo);if(u==null)return;
         if(e.Name=="review_house" && level.MapName=="CABARRAS")
             View(u,(-14686,-9051,0),224,235,75);
-        if(e.Name=="review_plant")
+        if(e.Name=="review_plant" || e.Name=="review_yerba")
         {
             let it=ThinkerIterator.Create("CaelumSourceYerbaMate");
-            let plant=Actor(it.Next());if(plant!=null)View(u,plant.Pos,140,135,26);
+            let plant=Actor(it.Next());
+            if(plant!=null)
+            {
+                let trees=ThinkerIterator.Create("CaelumTreeEnvironmentProp");
+                Actor tree,nearest;double best=256;
+                while((tree=Actor(trees.Next()))!=null)
+                {
+                    if(tree is "CaelumLandSource")continue;
+                    double gap=(tree.Pos.XY-plant.Pos.XY).Length();
+                    if(gap<best){best=gap;nearest=tree;}
+                }
+                if(nearest!=null && e.Name=="review_plant")
+                {
+                    Vector2 towards=nearest.Pos.XY-plant.Pos.XY;
+                    View(u,(nearest.Pos+plant.Pos)*.5,VectorAngle(towards.X,towards.Y)+32,Max(500,nearest.Height*2.4),nearest.Height*.50);
+                }
+                else View(u,plant.Pos,140,135,26);
+            }
         }
         if(e.Name=="review_wild")
         {
