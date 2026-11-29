@@ -11,6 +11,7 @@ from shapely.geometry import Point
 from atlas_ecology import DATA, Habitat, inputs, vegetation, write_placements
 from campaign_atlas import ROOT, destinations
 from generate_nahuelito_model import Mesh, md3
+from animal_eye_socket import carve
 
 WILDLIFE = json.loads((ROOT / "assets/campaign/ATLAS_WILDLIFE.json").read_bytes())
 PALETTES = {
@@ -47,7 +48,7 @@ def build_model(kind, sprite_dir=None):
         oval((26,0,21),(7.2,6.3,4.9),2,"head")
         for side in (-1,1):
             oval((16,side*5.6,29.1),(2.7,1.2,3.0),2,"head")
-            oval((23.7,side*6.75,25.7),(1.12,.62,1.05),3,"head",4,8)
+            carve(mesh,"head",side,(23.7,25.7),(1.38,.87),.32,0,3,2,3)
             oval((31.2,side*3.2,22.7),(1,.85,.62),3,"head",4,8)
             leg(11,side*5.9,14,9,7,11,1.45,3.1)
             leg(-14,side*6.4,14,-17,7,-14,1.6,3.6)
@@ -63,7 +64,8 @@ def build_model(kind, sprite_dir=None):
         rod([(5,0,31,5,5),(9,0,39,3.5,4.4),(12,0,49,2.7,3.2),(15,0,56,2.7,3)],1,"head")
         oval((16,0,55.5),(4.6,3.2,3.7),1,"head")
         rod([(18,0,55.2,2.2,1.7),(24,0,54.5,.45,.45)],5,"head")
-        for side in (-1,1):oval((17.7,side*2.85,56.4),(.85,.55,.83),3,"head",4,8)
+        for side in (-1,1):
+            carve(mesh,"head",side,(17.7,56.4),(.93,.79),.23,1,3,5,3)
     if kind=="Guanaco":
         oval((-3,0,32),(19.2,8.7,11.5))
         oval((0,0,28),(13,7.9,6.8),1)
@@ -73,7 +75,7 @@ def build_model(kind, sprite_dir=None):
         oval((25,0,56.5),(4.5,3.3,2.65),1,"head")
         for side in (-1,1):
             rod([(17,side*2.4,60,1.35,1.6),(16.8,side*3.5,65.3,1.3,1.4),(17.1,side*4.1,69,.28,.3)],2,"head")
-            oval((22,side*3.7,58.8),(.93,.54,.95),3,"head",4,8)
+            carve(mesh,"head",side,(22,58.8),(1.22,.83),.29,2,3,5,3,elongated=True)
             oval((28,side*1.55,57.3),(.75,.58,.55),3,"head",4,8)
             leg(9,side*5.8,28,8,14,10,1.55,2.7)
             leg(-13,side*6,28,-17,14,-14,1.6,3.2)

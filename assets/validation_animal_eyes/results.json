@@ -1,0 +1,57 @@
+{
+  "issue": 967,
+  "version": "5.18.38",
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, audio disabled",
+  "geometry": {
+    "Capybara": {
+      "recess_mu": [
+        0.3328,
+        0.3328
+      ],
+      "frames": 12,
+      "md3_sha256": "fb27d9857c45c8fac2dc5126d98ec37a68b52ee0f0c879b2ff2a3ed46e0d37cb"
+    },
+    "Rhea": {
+      "recess_mu": [
+        0.2392,
+        0.2392
+      ],
+      "frames": 12,
+      "md3_sha256": "35f0a5f284200ab1a3673cc71a0cfe672240c3e464ea53c82afc061d9ef2e5ae"
+    },
+    "Guanaco": {
+      "recess_mu": [
+        0.3016,
+        0.3016
+      ],
+      "frames": 12,
+      "md3_sha256": "d2e1757c64643b5ea637b8007e9cfaa6721f5d9902f7e184285e479d5bb663ef"
+    },
+    "Horse": {
+      "recess_mu": [
+        0.3328,
+        0.3328
+      ],
+      "frames": 1,
+      "md3_sha256": "3679223348cfef4138cb4c8be33a37a31d614ad118c3c7aabd34159ec767cb3f"
+    }
+  },
+  "native": {
+    "baseline": "5.18.30 standalone IPK3",
+    "capture_count": 30,
+    "models": 5,
+    "angles": [
+      "left profile",
+      "three quarters",
+      "near frontal"
+    ],
+    "candidate_assets": "Four changed runtime MD3 files loaded over the standalone. Same map, camera, orientation and standing sample in both sessions."
+  },
+  "bull": {
+    "original_design": "assets/source/art/bull_3d/refine_head.py",
+    "pupil_and_iris_depth": 0.004,
+    "lid_depth": 0.005,
+    "geometry_change": false,
+    "checked": "The native profiles show the coloured eye inside the fitted lid."
+  }
+}

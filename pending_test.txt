@@ -77,3 +77,8 @@ CA964-REVIEW | Origin: 5.18.37 / #964
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Enter barrio lista, then visit with barrio, barrio 4, barrio 15, barrio 27 or barrio 5. Approach the street door and use it in both directions.
 Expected: Each entrance has a visible model and enters its own furnished room. Exiting takes you back to that doorstep.
+
+CA967-REVIEW | Origin: 5.18.38 / #967
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Use animales to inspect the capybara, rhea, guanaco and horse, looking at each from the side and three-quarter front.
+Expected: The rim of the socket and lids enclose the iris from both sides; the animals keep their original gait.

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 from generate_nahuelito_model import Mesh, md3
+from animal_eye_socket import carve
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "src/models/caelum/vehicles"
@@ -57,7 +58,7 @@ def sculpture():
     for side in (-1,1):
         y=side
         oval((27.9,3.49*y,56.7),(2.8,1.0,2.85),0)
-        oval((30.1,3.82*y,58.6),(.91,.35,.69),8)
+        carve(mesh,"horse",side,(30.1,58.6),(1.25,.76),.32,0,8,1,8,elongated=True)
         oval((36.7,2.55*y,51.7),(.92,.28,.53),8)
         loft([(25.8,2.5*y,60.8,1.32,1.85),(25.1,2.95*y,64.0,1.12,1.35),
               (24.65,3.15*y,66.7,.12,.18)],0,10)
