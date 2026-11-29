@@ -112,7 +112,7 @@ def controls(folder, check, visibility):
               "con_notifytime 0","freelook true","r_drawplayersprites false"]
     moves={"w":"+forward","a":"+moveleft","s":"+back","d":"+moveright","1":"netevent hall_home","2":"netevent hall_focus 1",
            "3":"netevent hall_focus 32","4":"netevent hall_focus 33","5":"netevent hall_focus 73","6":"netevent hall_focus 92","7":"netevent hall_focus 106",
-           "g":"netevent hall_troops","8":"netevent hall_residents","9":"netevent hall_focus 107",
+           "g":"netevent hall_troops","f":"netevent hall_guard_face","8":"netevent hall_residents","9":"netevent hall_focus 107",
            "pgup":"netevent hall_next -1","pgdn":"netevent hall_next 1","rightarrow":"netevent hall_action 1",
            "leftarrow":"netevent hall_action -1","space":"netevent hall_pause","r":"netevent hall_auto"}
     settings.extend(f'bind {key} "{value}"' for key,value in moves.items())
@@ -124,6 +124,9 @@ def controls(folder, check, visibility):
                          "netevent hall_focus 106","wait 8","netevent hall_sample 1 40","wait 12",
                          "screenshot domingo.png","wait 7","netevent hall_hide 1","wait 9","screenshot fondo-domingo.png",
                          "wait 7","netevent hall_hide 0","wait 8"]
+        for _ in range(4):
+            sequence.extend(("netevent hall_guard_face","wait 3"))
+        sequence.extend(("netevent hall_home","wait 3"))
         for _ in TROOPS:
             sequence.extend(("netevent hall_troops","wait 3"))
         for _ in RESIDENTS:
@@ -163,12 +166,15 @@ def verify(folder, figures):
             raise ValueError("Missing native screenshot "+name)
     stations=[int(n) for n in re.findall(r"^HALL station (\d+)",text,re.M)]
     expected=[i for kind in RESIDENTS for i,(actor,_) in enumerate(figures,1) if actor==kind]
+    faces=[int(n) for n in re.findall(r"^HALL guard face (\d+)",text,re.M)]
+    if faces!=[1,2,3,0]:
+        raise ValueError(f"Guard face shortcut visited {faces}")
     troop_stations=[i for i,(actor,_) in enumerate(figures,1) if actor in TROOPS]
     if stations[-len(expected)-len(troop_stations):-len(expected)]!=troop_stations:
         raise ValueError("Troop shortcut missed one or more roles")
     if stations[-len(expected):]!=expected:
         raise ValueError(f"Resident shortcut visited {stations[-len(expected):]}, expected {expected}")
-    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-16,"rest_pilot":1,"palomo":1,"resident_shortcut":expected,"troop_shortcut":troop_stations,
+    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-16,"rest_pilot":1,"palomo":1,"resident_shortcut":expected,"troop_shortcut":troop_stations,"guard_faces":faces,
             "minimum_frame_changes":min(row[3] for row in rows),"samples_per_modular_gesture":5}
 
 def main():

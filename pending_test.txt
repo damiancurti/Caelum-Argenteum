@@ -120,5 +120,5 @@ Expected: There are thirteen separate houses per sheet. Each door returns to its
 
 CA985-REVIEW | Origin: 5.18.46 / #985
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
-Steps: Open sala and press G to cycle through the port guard, both road bandits and the subcaptain. Rotate around them and inspect their weapon, face and fall. Use asedio in the atlas to inspect the southern gate.
+Steps: Open sala and press G to cycle through the port guard, both road bandits and the subcaptain. Press F to inspect the four uniformed guard faces. Rotate around them and inspect their weapon, face and fall. Use asedio in the atlas to inspect the southern gate.
 Expected: The same actor stays modeled throughout movement, attack and death. The guard retains the selected uniform face.

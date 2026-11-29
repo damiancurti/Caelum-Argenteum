@@ -56,15 +56,42 @@ class HallDomingo : CaelumDomingoPilotBody
     }
 }
 
+// Este maniquí usa las poses de la guardia sin participar en el combate del puerto.
+class HallGuard : CaelumPortDefender
+{
+    Default { +NOINTERACTION +NOBLOCKMAP +NOGRAVITY }
+    override void PostBeginPlay() {}
+    override void Tick() {}
+
+    void Prepare()
+    {
+        A_ChangeModel('CaelumPortDefender');
+        WardrobeCarbineSprite=GetSpriteIndex("CAGN");
+        WardrobeCrouchSprite=GetSpriteIndex("CAGC");
+        WardrobeWalkSprite=GetSpriteIndex("DOWK");
+        WardrobeMeleeSprite=GetSpriteIndex("DOMI");
+        double ratio=CaelumPortData.DEFENDER_HEIGHT/CaelumAppearanceRegistry.StandingHeight(0,true);
+        Scale=(ratio,ratio);
+    }
+
+    void ShowFace(int face)
+    {
+        frame=CaelumPortWardrobeData.FrameFor(self);
+        sprite=CaelumPortWardrobeData.SpriteFor(self,face);
+    }
+}
+
 class HallGuide : EventHandler
 {
     const TOTAL = @TOTAL@;
     const FORMS = 14;
+    const GUARD = @FIRST_TROOP@;
+    const LAST_TROOP = @LAST_TROOP@;
     const DOMINGO = 105;
     const PALOMO = 106;
     const BEATS = 70;
     Actor figures[TOTAL];
-    int viewed, clockTics;
+    int viewed, clockTics, guardFace;
     bool ready, paused, manual, overview, testing;
     int testStart;
     int seen[TOTAL], prevSprite[TOTAL], prevFrame[TOTAL], changes[TOTAL];
@@ -105,7 +132,14 @@ class HallGuide : EventHandler
         {
             let pos=Spot(i);
             let defaults=GetDefaultByType(Source(i));
-            if(i==DOMINGO)
+            if(i==GUARD)
+            {
+                let body=HallGuard(Actor.Spawn('HallGuard',(pos.x,pos.y,0),NO_REPLACE));
+                if(!body)continue;
+                body.Prepare();
+                figures[i]=body;
+            }
+            else if(i==DOMINGO)
             {
                 let body=Actor.Spawn('HallDomingo',(pos.x,pos.y,0),NO_REPLACE);
                 if(!body)continue;
@@ -273,7 +307,11 @@ class HallGuide : EventHandler
             }
             else if(i==DOMINGO)HallDomingo(fig).ShowRest(step,t,BEATS);
             else if(i==PALOMO)PalomoFrame(fig,step,t);
-            else Enemy(i,step,t);
+            else
+            {
+                Enemy(i,step,t);
+                if(i==GUARD)HallGuard(fig).ShowFace(guardFace);
+            }
             if(testing)
             {
                 seen[i]|=1<<step;
@@ -296,6 +334,7 @@ class HallGuide : EventHandler
         viewed=i;overview=false;
         let at=Spot(i);
         double h=i<FORMS || (i>=91 && i<DOMINGO)?GetDefaultByType('CaelumPlayer').Height:GetDefaultByType(Source(i)).Height;
+        if(i>=GUARD && i<=LAST_TROOP)h=CaelumPortData.DEFENDER_HEIGHT;
         double r=GetDefaultByType(Source(i)).Radius;
         double d=Clamp(Max(h*1.65,r*2.5),40,250);
         viewer.SetOrigin((at.x+d*.20,at.y-d,0),false);
@@ -325,8 +364,13 @@ class HallGuide : EventHandler
         }
         else if(e.Name=='hall_troops')
         {
-            int first=@FIRST_TROOP@, last=@LAST_TROOP@;
-            Focus(viewed>=first && viewed<last?viewed+1:first,e.Player);
+            Focus(viewed>=GUARD && viewed<LAST_TROOP?viewed+1:GUARD,e.Player);
+        }
+        else if(e.Name=='hall_guard_face')
+        {
+            if(viewed!=GUARD || overview)Focus(GUARD,e.Player);
+            guardFace=(guardFace+1)%CaelumPortWardrobeData.FACE_COUNT;
+            Console.Printf("HALL guard face %d",guardFace);
         }
         else if(e.Name=='hall_next')Focus((viewed+TOTAL+e.Args[0])%TOTAL,e.Player);
         else if(e.Name=='hall_home')Panorama(e.Player);
@@ -360,6 +404,7 @@ class HallGuide : EventHandler
         static const String enemyNames[]={"Ataque","Ataque alternativo","Marcha","Dolor","Caída","Reposo"};
         int stage=(clockTics/BEATS)%StepCount(viewed);
         String title=overview?"Sala de animaciones":TitleOf(viewed);
+        if(viewed==GUARD && !overview)title=String.Format("%s · Rostro %d/%d (F)",title,guardFace+1,CaelumPortWardrobeData.FACE_COUNT);
         static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Re?r","Enojo","Alegr?a","Sorpresa","Tristeza","Reflexi?n","Dolor","Ca?da","Sentado","Acostado"};
         String motion=viewed==PALOMO?palomoMoves[stage]:viewed<FORMS?playerNames[stage]:enemyNames[stage];
         if(viewed<FORMS && stage==0 && !overview)
