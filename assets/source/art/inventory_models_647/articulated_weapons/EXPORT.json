@@ -266,7 +266,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "07916d97321c9b09889f4f8d35f2df703f9b1f871e7e73a2116b144f558daa24",
+    "DESIGN.json": "0834f9a367f73e9ce3d9b3beb9f4c3134ada9b2dc3ce67ed6dba4ff63f6d1a75",
     "PROVENANCE.json": "3f19c1ac9f21e5354155d75abf086ba3b4c2685e6548836a317a9ac0bf41f02d",
     "LEATHER_PROMPT.json": "24b93032a1e11f92088a1fe88329fa3a4c173dacff574d4438762b6187368aa6"
   },

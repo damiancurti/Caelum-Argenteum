@@ -327,7 +327,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "46d58e59e5344732be68026c0d6cc88ebd954a772d30adc4ae8628ec2204a085",
+    "DESIGN.json": "4ae41db9929bb9e3d2b4eba169589654571907d8a15f56ee46d5e204ee2b25ac",
     "PROVENANCE.json": "fe26bd9c30abd124214c376f65245de3583958ec7563cb4c15b8f1697466f799",
     "CANVAS_PROMPT.json": "71215e684bbabdcddb1d9ae7d41ee2d3b27f3649cbaa40442b8384d43b4bc274"
   },

@@ -508,7 +508,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "ca32e15b46a2bc27610a5e5816fc86d7bec55b4da821f29973df5def6124986c",
+    "DESIGN.json": "80faf7d6063eb22028673cf43b03574078d0270167ab54b1fa5dc1c2c0d83b7a",
     "PROMPT.txt": "5235b6fdf9d877915e3522da4a3d0f44b6eaf15dd01c780d8d553bf7f45a1c74",
     "GENERATION_STATUS.json": "7919ddedc4e06608d9aecb30c4463b13b49b541a0ba4d1f1dc62940fdec7eb63"
   },
