@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.29** - 2026-11-29.
+Documentation version: **5.18.30** - 2026-11-29.
+
+## Siege population trials (#953)
+
+In the atlas terminal, enter **asedio** for the ordinary deployment or **asedio N** for a diagnostic population of 3–1,590 living combatants including the player. The smaller deployments keep the reinforcement waves, resident distribution, siege director, machine crews, targeting, collision and normal calendar trigger. The output shows attacking and defending bodies separately. Siege engines and guns have their own counts. Loading a diagnostic trial uses a separate test save directory for each population. The production high-density switch still uses the whole-map living census at 500.
 
 ## Urban home doors (#952)
 

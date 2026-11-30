@@ -37,3 +37,8 @@ CA952-HUB-01 | Origin: 5.18.29 / #952
 Prerequisites: independent game and an unvisited urban exterior.
 Steps: Use a street door in the two Buenos Aires areas and in another atlas town. Revisit the same interior, save and reload, then go back to the street. Visit a second home and check the street roof, windows and the separate siege gates in Barracas.
 Expected: Each modeled door enters its own furnished room; the exit returns to its own doorstep. Commercial services and military gates keep their original functions.
+
+CA953-SIEGE-01 | Origin: 5.18.30 / #953
+Prerequisites: Windows atlas terminal and the independent 5.18.30 game.
+Steps: Start asedio 100. Wait for the two sides to deploy, look across the southern gate, turn and move through the area. Repeat with asedio 650 and, if desired, asedio for the ordinary force. Use the same window size for each comparison.
+Expected: The terminal prints each diagnostic roster. The siege runs with ordinary combat, movement and its military gates. Compare responsiveness and frame pacing at your preferred resolution.

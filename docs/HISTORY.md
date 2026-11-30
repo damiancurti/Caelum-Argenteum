@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.29** - 2026-11-29.
+Documentation version: **5.18.30** - 2026-11-29.
+
+## 5.18.30 - Measured siege populations at the Barracas southern gate (#953)
+
+At 1280×720 on the southern gate view, three matched-age native measurements per endpoint placed the median run-level 60-FPS boundary between 205 and 220 living combatants, including the player. The corresponding 30-FPS boundary was 781–800. Using p95 frame times instead, the 16.67 ms target fell between 115 and 130 combatants and the 33.33 ms target between 650 and 669. The complete 1,590-body deployment averaged 1.75 FPS. The actual roster, resolution, seed, checkpoint and simulation rate accompany each window in assets/validation_v5_18_30. Replaying the same snapshot sometimes improved the average compared with deploying from a fresh session. In a fresh final-release run with 205 combatants the mean was 59.98 FPS. At 1920×1080, one valid pass per population placed the mean 60-FPS crossing at 190–205 and the mean 30-FPS crossing at 725–781. The p95 targets crossed at 100–115 and 600–650 respectively. The two 600-body runs without any recorded presents during the measurement window were excluded. The repeated 600-body run recorded 467 valid frame intervals.
+
+Native cost controls on the same mature scene yielded 1.88 FPS with actor rendering suppressed, 4.12 FPS with the siege director pulse skipped and 37.46 FPS when the common combat actor Tick was bypassed. These are diagnostic changes with different effects on the simulation. The campaign roster, timing, collision, military gates and automatic 500-combatant policy are retained. The atlas terminal can start smaller playable forces, choose benchmark resolutions and reopen a trial with its original admission settings. Author playability review is pending.
 
 ## 5.18.29 - Urban house portals and solid street exteriors (#952)
 

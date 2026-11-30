@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.29** - 2026-11-29.
+Documentation version: **5.18.30** - 2026-11-29.
+
+## 5.18.30 - Siege population measurements (#953)
+
+Compare the full deployment with the smaller rosters at the southern gate. Keep any future gameplay population decision separate from the measured hardware-specific frame rate. The outstanding author check is CA953-SIEGE-01.
 
 ## 5.18.29 - Urban homes (#952)
 
