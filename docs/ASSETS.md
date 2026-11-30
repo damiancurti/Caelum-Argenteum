@@ -1,6 +1,11 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.28** - 2026-11-28.
+Documentation version: **5.18.29** - 2026-11-29.
+
+## Detached residential interiors (#952)
+
+The street footprints in residential blocks have finite roof height and solid mass. Street windows use exterior surfaces. The native entrance mesh comes from Barracas. The floor outline of each atlas interior follows its detached residential footprint; narrow rooms provide clearance for co-op arrival. Interior furnishings are loaded with the room. The atlas home coverage and portal identifiers are in assets/campaign/URBAN_HOUSES.json. The original Buenos Aires service district retains its public workshops and shops.
+
 
 ## Bull anatomy and coat (#949)
 

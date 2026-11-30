@@ -1,0 +1,113 @@
+{
+  "issue": 952,
+  "engine": "GZDoom 4.14.2 / Windows",
+  "game_sha256": "f8bdd382f984edbc68247869202e127edc33bfaadb77f0cfe0a7aa52e009e291",
+  "sessions": {
+    "fresh": {
+      "observations": [
+        [
+          "justice paired",
+          "CABAIRES"
+        ],
+        [
+          "justice returned",
+          "CABAIRES"
+        ],
+        [
+          "reachable sink",
+          "UH84000"
+        ],
+        [
+          "filled from sink",
+          "UH84000"
+        ],
+        [
+          "shared saved reserve",
+          "UH84000"
+        ],
+        [
+          "justice paired",
+          "UH84000"
+        ],
+        [
+          "justice returned",
+          "UH84000"
+        ]
+      ],
+      "justice_return_distances_mu": [
+        {
+          "map": "CABAIRES",
+          "actor_1": 0.0,
+          "actor_2": 0.0
+        },
+        {
+          "map": "UH84000",
+          "actor_1": 0.0,
+          "actor_2": 0.0
+        }
+      ],
+      "checkpoint": {
+        "house": 160,
+        "remaining_liters": 199.0,
+        "filled_liters": 1,
+        "visited": [
+          "CABAIRES",
+          "UH84000"
+        ]
+      }
+    },
+    "reload": {
+      "observations": [
+        [
+          "reachable sink",
+          "UH84000"
+        ],
+        [
+          "shared saved reserve",
+          "UH84000"
+        ],
+        [
+          "reachable sink",
+          "UH84001"
+        ],
+        [
+          "separate reserve",
+          "UH84001"
+        ]
+      ],
+      "justice_return_distances_mu": []
+    },
+    "historical": {
+      "observations": [
+        [
+          "reachable sink",
+          "CABAIRES"
+        ],
+        [
+          "filled from sink",
+          "CABAIRES"
+        ],
+        [
+          "shared saved reserve",
+          "CABAIRES"
+        ],
+        [
+          "justice paired",
+          "CABAIRES"
+        ],
+        [
+          "justice returned",
+          "CABAIRES"
+        ]
+      ],
+      "justice_return_distances_mu": [
+        {
+          "map": "CABAIRES",
+          "actor_1": 0.0,
+          "actor_2": 0.0
+        }
+      ],
+      "source": "Native atlas-travel save created before the urban house change; visited CABAIRES and CABAPLAN use different original layout archives."
+    }
+  }
+}

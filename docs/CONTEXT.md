@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.28** - 2026-11-28.
+Documentation version: **5.18.29** - 2026-11-29.
 
-5.18.28: Author review covers atlas houses, planting, wildlife, siege measurements, the 3D riding horse and resculpted bull. See HISTORY.
+5.18.29: Urban house hubs, atlas foliage, fauna, siege measurements and the revised horse and bull await author review.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.

@@ -35,7 +35,7 @@ class CaelumDomesticWaterState : Object play
 class CaelumDomesticWater : Object play
 {
     static bool InCurrentMap(int house)
-    {if(CaelumBuenosAiresData.IsHouse(house))return CaelumBuenosAiresData.IsMap(level.MapName);
+    {if(CaelumBuenosAiresData.IsHouse(house))return CaelumBuenosAiresData.IsMap(level.MapName) || CaelumBuenosAiresData.InteriorHouse(level.MapName)==house;
      return house==CaelumDomesticWaterData.MANSION?level.MapName=="MAP01":house>=0 && house==CaelumHouseHubData.HouseForMap(level.MapName);}
     static CaelumDomesticWaterState Get(int house)
     {

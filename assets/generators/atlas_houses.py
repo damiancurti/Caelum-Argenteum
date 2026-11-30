@@ -10,7 +10,7 @@ HOUSE=json.loads((ROOT/"assets/map06_port/INTERIORS.json").read_bytes())
 TAGS={"room":231,"window":232,"doorway":233}
 
 
-def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons=None):
+def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons=None, detached=None):
     """Fit one usable entrance to each habitable component of the footprint."""
     def components(g):
         if g.geom_type=="Polygon":
@@ -100,6 +100,9 @@ def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons
                 if window.area<.08:continue
                 windows.append(window);samples.append((q.x,q.y,ty,-tx));fitted=True;break
             if fitted:break
+    if detached is not None:
+        detached.extend(zip(kept,hinges))
+        return {"wall":block},[],samples
     glass=union_all(windows)
     return {"wall":rim.difference(union_all([door,glass])),"room":interior,"doorway":door,"window":glass},hinges,samples
 

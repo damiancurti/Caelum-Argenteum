@@ -5,9 +5,9 @@
   "buildings": 9,
   "cells": 6448,
   "geometry_reduction": {
-    "open_boundary_merges": 546,
+    "open_boundary_merges": 542,
     "invisible_redundant_lines": 28,
-    "control_sectors_preserved": 19
+    "control_sectors_preserved": 15
   },
-  "qualification": "Geometry only; gameplay services and author visual acceptance remain pending."
+  "qualification": "Detached domestic interiors retain the five original furnishings per house; shops and public services remain in their city blocks."
 }

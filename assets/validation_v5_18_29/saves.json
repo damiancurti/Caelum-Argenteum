@@ -1,0 +1,136 @@
+{
+  "services": {
+    "UH84000": {
+      "dwelling": 160,
+      "furniture": 5,
+      "water_fixtures": 3
+    },
+    "UH84001": {
+      "dwelling": 161,
+      "furniture": 5,
+      "water_fixtures": 3
+    },
+    "UH84002": {
+      "dwelling": 162,
+      "furniture": 5,
+      "water_fixtures": 3
+    },
+    "UH84003": {
+      "dwelling": 163,
+      "furniture": 5,
+      "water_fixtures": 3
+    }
+  },
+  "justice_core": {
+    "current": {
+      "sector": 47,
+      "center": [
+        6848.0,
+        4160.0
+      ],
+      "width": 768,
+      "headroom": 160
+    },
+    "legacy": {
+      "sector": 59,
+      "center": [
+        6848.0,
+        4160.0
+      ],
+      "width": 768,
+      "headroom": 160
+    }
+  },
+  "justice_home_geometry": {
+    "marked": 909,
+    "indexed_complete_rooms": 909,
+    "houses": 909
+  },
+  "unknown_geometry_rejected": true,
+  "launchers": {
+    "windows_play_loadsave": true,
+    "profile_session_argv": true
+  },
+  "issue": 952,
+  "game_sha256": "f8bdd382f984edbc68247869202e127edc33bfaadb77f0cfe0a7aa52e009e291",
+  "evidence_scope": "Static map geometry, GZDoom serialization and captured launcher arguments. Windows load test used a versioned argument recorder. Native gameplay results are recorded separately.",
+  "saves": [
+    {
+      "native": false,
+      "visited": {
+        "CABAIRES": "db1864b50682b8e0f544042b16559ab8",
+        "CABAPLAN": "e39200b9ad9bdc8ebfe39af53f0a3580",
+        "UH84000": "c69a33b937169212ae6b84314abfb9ec"
+      },
+      "restored": [
+        "maps/CABAIRES.wad",
+        "maps/CABAPLAN.wad"
+      ],
+      "original_sha256": "d9d0625f17e98f36a04c23b328e18fcb7b075484091635d2836f9694c087e070",
+      "scenario": "Synthetic mixed original streets and current house"
+    },
+    {
+      "native": false,
+      "visited": {
+        "CABAIRES": "52f23fe3c989dd0041b1dc70a5b3b1d2",
+        "UH84000": "c69a33b937169212ae6b84314abfb9ec"
+      },
+      "restored": [],
+      "original_sha256": "4ac64ab03f94fd5ba56c6196bcb5d2503c8ea021cf697a8a1a94cd0234411b6e",
+      "scenario": "Synthetic current geometry"
+    },
+    {
+      "native": true,
+      "visited": {
+        "CABAIRES": "db1864b50682b8e0f544042b16559ab8",
+        "CABAPLAN": "e39200b9ad9bdc8ebfe39af53f0a3580"
+      },
+      "restored": [
+        "maps/CABAIRES.wad",
+        "maps/CABAPLAN.wad"
+      ],
+      "original_sha256": "6eef31cbbba64046cc1631beb7915f706212e4883b6923d1f6538b50f3c8652c",
+      "serialized_core_services": {
+        "linked_services": 63,
+        "beds": 4,
+        "chairs": 12,
+        "domestic_fixtures": {
+          "160": [
+            "CaelumDomesticBathtub",
+            "CaelumDomesticSink",
+            "CaelumDomesticToilet"
+          ],
+          "161": [
+            "CaelumDomesticBathtub",
+            "CaelumDomesticSink",
+            "CaelumDomesticToilet"
+          ],
+          "162": [
+            "CaelumDomesticBathtub",
+            "CaelumDomesticSink",
+            "CaelumDomesticToilet"
+          ],
+          "163": [
+            "CaelumDomesticBathtub",
+            "CaelumDomesticSink",
+            "CaelumDomesticToilet"
+          ]
+        }
+      },
+      "scenario": "Native Buenos Aires to atlas"
+    },
+    {
+      "native": true,
+      "visited": {
+        "CAAT05": "7de4e42133cc42e439b046fc21df9c86",
+        "CAAT06": "c396708748c8cb9e07c6b0b8bf9a24bc"
+      },
+      "restored": [
+        "maps/CAAT05.wad",
+        "maps/CAAT06.wad"
+      ],
+      "original_sha256": "410b268a28f051b0305dbd5d4face04b5b562af5a37821dc308b365dc83b9bfa",
+      "scenario": "Native atlas return"
+    }
+  ]
+}

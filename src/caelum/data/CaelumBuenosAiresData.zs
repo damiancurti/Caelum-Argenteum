@@ -8,6 +8,12 @@ class CaelumBuenosAiresData : Object
     static clearscope bool IsMap(String map){return map=="CABAIRES";}
     static clearscope bool IsHouse(int house){return house>=HOUSE_FIRST && house<HOUSE_FIRST+HOUSE_COUNT;}
     static clearscope vector3 ControllerPosition(){return (1216, 768, 0);}
+    static clearscope int InteriorHouse(String map){
+        if(map=="UH84000")return 160;
+        if(map=="UH84001")return 161;
+        if(map=="UH84002")return 162;
+        if(map=="UH84003")return 163;
+        return -1;}
     static clearscope Name ActorClass(int slot){switch(slot){
         case 0:return "CaelumCityMerchant";
         case 1:return "CaelumShopSign";
@@ -257,6 +263,28 @@ class CaelumBuenosAiresData : Object
         case 42:return 162;
         case 43:return 162;
         case 44:return 162;
+        case 47:return 163;
+        case 48:return 163;
+        case 49:return 163;
+    }return -1;}
+    static clearscope int Dwelling(int slot){switch(slot){
+        case 30:return 160;
+        case 31:return 160;
+        case 32:return 160;
+        case 33:return 160;
+        case 34:return 160;
+        case 35:return 161;
+        case 36:return 161;
+        case 37:return 161;
+        case 38:return 161;
+        case 39:return 161;
+        case 40:return 162;
+        case 41:return 162;
+        case 42:return 162;
+        case 43:return 162;
+        case 44:return 162;
+        case 45:return 163;
+        case 46:return 163;
         case 47:return 163;
         case 48:return 163;
         case 49:return 163;

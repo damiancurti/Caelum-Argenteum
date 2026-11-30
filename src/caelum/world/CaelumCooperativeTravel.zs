@@ -121,7 +121,7 @@ class CaelumCooperativeTravel : Inventory
             || !LevelInfo.MapExists(portal.DestinationMap()))return false;
         let vote=Draft(user);if(vote==null)return false;
         vote.Kind=HOUSE;vote.Portal=portal;vote.Destination=portal.DestinationMap();
-        vote.Entry=portal.args[1]==0?0:portal.args[0]+1;
+        vote.Entry=portal.DestinationEntry();
         return vote.Publish();
     }
     static bool ProposeJourney(CaelumPlayer user,int connection,int mode)

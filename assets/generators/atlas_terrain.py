@@ -1,5 +1,6 @@
 """Build connected UDMF sectors from the vectors of one campaign plan, in metres."""
 from collections import defaultdict
+import urban_house_hubs as urban
 from atlas_houses import HOUSE,TAGS,append_native,partition
 import math
 import struct
@@ -139,7 +140,10 @@ def geometry(plan,joinery=None):
     parts=defaultdict(list)
     mouths=[]
     for block in polygon_parts(buildings):
-        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons)
+        detached = urban.residential(plan,block)
+        units = joinery.setdefault("units",[]) if detached and joinery is not None else [] if detached else None
+        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units)
+        if detached and joinery is not None:joinery.setdefault("facade_windows",[]).extend(windows)
         for kind,part in pieces.items():parts[kind].append(part)
         for hx,hy,dx,dy in hinges:
             x=hx+dx;y=hy+dy
@@ -197,10 +201,15 @@ def wad(name, text):
     return struct.pack("<4sii",b"PWAD",len(entries),offset)+b"".join(payload+directory)
 
 
-def compile_map(name, plan, materials, things, foliage):
+def compile_map(name, plan, materials, things, foliage, interiors=None):
     joinery={"doors":[],"windows":[]}
     areas, trees=geometry(plan,joinery)
     things=list(things)
+    if joinery.get("units"):
+        if interiors is None:raise ValueError("An interior map output is required for urban houses")
+        homes,entrances=urban.atlas_units(plan["sheet"],joinery["units"],areas,materials)
+        interiors.extend(homes)
+        things.extend(entrances)
     submerged=plan["sheet"] in FIELD_DATA["submerged_destinations"]
     land,road,wall,stone=materials
     indoor=plan["sheet"] in (37,38,40,51,52,65,66,67,68,69,70,71,72,80)
@@ -273,6 +282,7 @@ def compile_map(name, plan, materials, things, foliage):
             side.append('sidedef { sector=0; texturemiddle="-"; }')
             special="special=160; arg0=237; arg1=2; arg3=128;" if i==0 else ""
             lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; sideback={front+1}; twosided=true; blocking=true; {special} }}')
+    urban.window_lines(joinery.get("facade_windows",[]),areas,vertex,side,lines)
     append_native({role for role,_ in areas},joinery["doors"],plan,roof,wall,lines,side,sectors,vertex)
     if foliage:
         things=things+[(foliage,x,y,0,(),0) for x,y in trees]
@@ -282,4 +292,6 @@ def compile_map(name, plan, materials, things, foliage):
         objects.append(f"thing {{ type={typ}; x={round(x*UNITS)}; y={round(y*UNITS)}; angle={angle}; id={tid}; {flags} skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }}")
     text='\n'.join(['namespace="ZDoom";',*(f"vertex {{ x={x}; y={y}; }}" for x,y in vertices),
                     *lines,*side,*sectors,*objects,''])
-    return wad(name,text),dict(sectors=len(sectors),lines=len(lines),vertices=len(vertices),things=len(objects),doors=len(joinery["doors"]),windows=len(joinery["windows"]))
+    stats=dict(sectors=len(sectors),lines=len(lines),vertices=len(vertices),things=len(objects),doors=len(joinery["doors"]),windows=len(joinery["windows"]))
+    if joinery.get("units"):stats.update(urban_hubs=len(joinery["units"]),facade_windows=len(joinery["facade_windows"]))
+    return wad(name,text),stats

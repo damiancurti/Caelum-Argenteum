@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.28** - 2026-11-28.
+Documentation version: **5.18.29** - 2026-11-29.
+
+## 5.18.29 - Urban house portals and solid street exteriors (#952)
+
+Urban homes use modeled doors and individual hub maps. The original Barracas military gates and 160 domestic hubs keep their existing roles. The 24 urban exterior maps have 909 separately loaded furnished dwellings and 14,544 verified arrival positions across both sides. In the Buenos Aires outskirts, exterior sectors fell from 13,970 to 795. Native GZDoom 4.14.2 accepted the corrected portal override, visited separate homes with Use, restored an interior checkpoint in a new process and returned to the numbered doorstep. Two native peers tested refusal and agreement at a diagonal Barracas entrance. The standalone launcher and managed profile launcher select each historical visited map by its individual checksum. Current central Buenos Aires and all 909 rooms carry a Justice arena. Author visual review is pending.
 
 ## 5.18.28 - Standing proportions of the animated bull (#949)
 
