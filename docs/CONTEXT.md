@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.30** - 2026-11-29.
+Documentation version: **5.18.31** - 2026-11-29.
 
-5.18.30: Test urban homes, vegetation, fauna, horse, bull and siege cohorts in the muted atlas terminal.
+5.18.31: Recessed eyes on sculpted heads. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.

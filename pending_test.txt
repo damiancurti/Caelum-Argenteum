@@ -42,3 +42,8 @@ CA953-SIEGE-01 | Origin: 5.18.30 / #953
 Prerequisites: Windows atlas terminal and the independent 5.18.30 game.
 Steps: Start asedio 100. Wait for the two sides to deploy, look across the southern gate, turn and move through the area. Repeat with asedio 650 and, if desired, asedio for the ordinary force. Use the same window size for each comparison.
 Expected: The terminal prints each diagnostic roster. The siege runs with ordinary combat, movement and its military gates. Compare responsiveness and frame pacing at your preferred resolution.
+
+CA958-REVIEW | Origin: 5.18.31 / #958
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Inspect the front, three-quarter and profile views in the character gallery, especially a goblin, a beast and both demons.
+Expected: Brows and lids enclose the eyes in profile. Iris and pupil follow the inset surface.

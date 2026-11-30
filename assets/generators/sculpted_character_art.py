@@ -205,6 +205,36 @@ class Sculpt:
         self.parts.append(Piece(joint, points, np.asarray(faces), np.asarray(uv)))
 
 
+def inset_eye(mesh, surface, rim, outward, lid, white="ivory", iris="iris"):
+    """Build a continuous exposed cornea and lid rim with flush coloured regions."""
+    angles=np.arange(24)*2*pi/24
+    outer=[(cos(t),sin(t)*(0.42+0.58*abs(sin(t)))+0.075*cos(t)) for t in angles]
+    def lens(coords):
+        return np.asarray([surface(u,v) for u,v in coords])
+    def ring(material, outside, inside):
+        n=len(outside)
+        vertices=np.vstack((outside,inside))
+        faces=[]
+        for k in range(n):
+            j=(k+1)%n
+            faces.extend(((k,j,n+k),(j,n+j,n+k)))
+        faces=np.array(faces)
+        a,b,c=vertices[faces].transpose(1,0,2)
+        if np.cross(b-a,c-a).sum(axis=0)@outward<0:faces=faces[:,::-1]
+        mat=MATERIALS.index(material)
+        uv=np.tile(np.array(((mat%8+0.45)/8,(mat//8+0.41)/4)),(len(vertices),1))
+        mesh.parts.append(Piece("head",vertices,faces,uv))
+    border=lens(outer)
+    ring(lid,np.array([rim(u*1.14,v*1.66) for u,v in outer]),border)
+    edge=lens([(u*0.94,v*0.85) for u,v in outer])
+    ring("dark",border,edge)
+    limbus=lens([(0.39*cos(t),0.79*sin(t)) for t in angles])
+    ring(white,edge,limbus)
+    pupil=lens([(0.188*cos(t),0.55*sin(t)) for t in angles])
+    ring(iris,limbus,pupil)
+    ring("pupil",pupil,lens([(0,0)]*len(pupil)))
+
+
 def shaded_uv(part):
     xyz = part.vertices
     tri = part.triangles

@@ -7,7 +7,7 @@ Player wrists and soles use the shared animation and equipment attachment space.
 from math import cos, sin, pi, exp, sqrt
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from sculpted_character_art import Sculpt
+from sculpted_character_art import Sculpt, inset_eye
 
 
 def hand(m, side, x, y, z, size=1.0, material="skin", closed=False):
@@ -366,90 +366,53 @@ def head(family, female, variant=0):
     )
     rows = skull_profile(width, jaw)
 
-    def feature(y, z):
-        return (1.55 if goblin else 1.15 if female else 1.0) * (
-            1.25 * exp(-(((abs(y) - 5.7) / 2.8) ** 2) - ((z - 154.9) / 2.15) ** 2)
-            - 1.05 * exp(-(((abs(y) - 4.5) / 2.5) ** 2) - ((z - 158) / 1.25) ** 2)
-            + 0.62 * exp(-(((abs(y) - 4.3) / 3.1) ** 2) - ((z - 160.2) / 1.4) ** 2)
-        )
+    eye_y = 4.52 * width / 9
+    eye_z = 157.85 + (0.3 if female else 0) + (0.35 if variant == 1 else 0)
 
-    def front(y, z):
+    def feature(y, z, carve=True):
+        orbit = (abs(y) - eye_y) / 2.85
+        height = (z - eye_z) / 1.7
+        cheek = 1.35 * exp(-(((abs(y) - 5.7) / 2.8) ** 2) - ((z - 154.7) / 1.9) ** 2)
+        brow = 0.92 * exp(-(((abs(y) - eye_y) / 3.0) ** 2) - ((z - eye_z - 2.3) / 1.0) ** 2)
+        return (1.2 if goblin else 1) * (cheek + brow - (3.65 * exp(-orbit**4 - height**4) if carve else 0))
+
+    def front(y, z, carve=True):
         zz, x, _, rx, ry = [np.interp(z, [r[0] for r in rows], [r[k] for r in rows]) for k in range(5)]
         c = sqrt(max(0.015, 1 - min(0.99, abs(y) / ry) ** (2 / 0.86)))
-        return x + rx * c**0.86 + c * c * feature(y, z)
+        return x + rx * c**0.86 + c * c * feature(y, z, carve)
 
+    # Sample the orbit closely enough that a triangle cannot bridge its recessed bed.
     fine = []
     for a, b in zip(rows, rows[1:]):
-        fine.extend([a, tuple((v + w) / 2 for v, w in zip(a, b))])
+        steps = 6 if a[0] >= 153 and a[0] < 163 else 2
+        fine.extend([tuple(v+(w-v)*t/steps for v,w in zip(a,b)) for t in range(steps)])
     m.loft(
         j,
         "skin",
         [*fine, rows[-1]],
-        40,
+        64,
         power=0.86,
         sculpt=lambda x, y, z, t: (x + max(0, cos(t)) ** 2 * feature(y, z), y, z),
     )
     for s in (-1, 1):
-        ey = 4.52 * s * (width / 9)
-        z = 157.85 + (0.3 if female else 0) + (0.35 if variant == 1 else 0)
+        ey = eye_y * s
+        z = eye_z
 
-        # Tapered eye apertures sit against the orbital plane. The lid forms the silhouette.
-        def on(d, h, depth=0.32):
+        def on(d, h, depth=0.24):
             y = ey + s * d
             return front(y, z + h) + depth, y, z + h
 
-        inner = on(-2.34, -0.06)
-        outer = on(2.30, 0.17)
-        m.patch(
-            j,
-            "dark",
-            [
-                on(-2.42, -0.04),
-                on(-0.72, 1.03),
-                on(0.85, 1.03),
-                on(2.5, 0.20),
-                on(0.55, -0.72),
-                on(-0.9, -0.60),
-            ],
-            on(0, 0.12, 0.54),
-        )
-        m.patch(
-            j,
-            "ivory",
-            [
-                inner,
-                on(-0.65, 0.77, 0.57),
-                on(0.8, 0.74, 0.57),
-                outer,
-                on(0.46, -0.50, 0.56),
-                on(-0.83, -0.43, 0.53),
-            ],
-            on(0, 0.12, 0.86),
-        )
-        for mat, ry, rz, depth in (("iris", 0.94, 0.76, 1.06), ("pupil", 0.49, 0.60, 1.16)):
-            ring = [on(ry * cos(t), 0.10 + rz * sin(t), depth) for t in np.arange(12) * pi / 6]
-            m.patch(j, mat, ring, on(0, 0.12, depth + 0.12))
-        m.sweep(
-            j,
-            "brow",
-            [
-                (*on(-2.47, 1.33, 0.58), 0.45, 0.45),
-                (*on(-0.35, 1.82, 0.54), 0.58, 0.72),
-                (*on(1.20, 1.94, 0.45), 0.49, 0.53),
-                (*on(2.67, 1.44, 0.31), 0.20, 0.24),
-            ],
-            9,
-        )
-        m.sweep(
-            j,
-            "cheek",
-            [
-                (*on(-1.2, -1.16, 0.21), 0.11, 0.17),
-                (*on(0.52, -1.42, 0.28), 0.19, 0.23),
-                (*on(2.07, -0.93, 0.21), 0.12, 0.12),
-            ],
-            7,
-        )
+        # A shallow almond sits inside the carved socket. Both lids rise back
+        # to the surrounding face, shielding the iris when seen in profile.
+        def cornea(u,v):
+            y=ey+s*u*2.28
+            height=z+v*0.88
+            return (front(y,height,False)-1.62-0.20*(u*u+v*v),y,height)
+        def lid(u,v):
+            return on(2.28*u,0.88*v,0.18)
+        inset_eye(m,cornea,lid,np.array([1,s*0.32,0]),"skin")
+        m.sweep(j,"brow",[(*on(d,h,0.18),r,r*0.75) for d,h,r in
+                [(-2.45,1.67,0.27),(-0.35,2.10,0.46),(1.20,2.18,0.40),(2.67,1.68,0.17)]],8)
         if goblin:
             # Wider nasal wings, heavy orbital ridge and terraced cheek planes.
             m.sweep(
