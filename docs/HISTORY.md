@@ -4,11 +4,15 @@ Documentation version: **5.18.54** - 2026-11-30.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 
-Argento and two-seat tables offer three complete games with private hands, legal moves, round results and persistent scores. GZDoom 4.14.2 completed twelve matches across the three rulesets, checking card conservation at every move. Two local engine clients at a portable table sent invitations, consented, took turns, conceded and released all three games. A Chinchón save restored the eight-card hand, draw pile, turn and revision after a later discard. The author review remains pending.
+Argento and two-seat tables offer three complete games with private hands, legal moves, round results and persistent scores. GZDoom 4.14.2 completed twelve matches across the three rulesets, checking card conservation at every move. Two local engine clients at a portable table sent invitations, consented, took turns, conceded and released all three games. A Chinchón save restored the eight-card hand, draw pile, turn and revision after a later discard.
+
+On 2026-11-30 the author confirmed that CA1002-01 (5.18.54, #1002) passed, covering the controls and agreed rules for Escoba de 15, Chinchón and Casita Robada.
 
 ## 5.18.53 - Spanish playing card illustrations (#1001)
 
 Traditional and extended tabletop matches now draw a licensed Spanish deck. The underlying inventory IDs, scoring and Tarot collection keep their existing identities. GZDoom 4.14.2 resolved all 56 distinct Trucazo faces, the back and the joker in the standalone build. A second export reproduced all 58 PNG hashes.
+
+On 2026-11-30 the author confirmed that CA1001-01 (5.18.53, #1001) passed, covering readability of Spanish suit symbols, pip counts, court cards and the card back in table games.
 
 ## 5.18.52 - Progressive coverage of modular torso armour, gloves and boots (#998)
 
@@ -20,11 +24,15 @@ A seated comparison uncovered thigh vertices following a nearby hand. The trouse
 
 The final muted GZDoom 4.14.2 review covered 714 individual or matching-set views, 168 mixed-set views and 126 running or gesture samples over the fourteen bodies. Each of the twelve pieces showed the silver and gold finishes on the wearer and on the ground in 72 tier views. Regular and close floor cameras frame the short shoes and magic gloves. An imported MAP01 save kept its dagger, buckler and light glove identities and tiers after loading and resaving. The comparison plates and measurements are in `assets/validation_armour_coverage/`.
 
+On 2026-11-30 the author confirmed that CA998-REVIEW (5.18.52, #998) passed, covering progressive torso, glove and boot coverage, heavy armour thickness and the matching ground models.
+
 ## 5.18.51 - Wand, utility staff and scepter proportions (#997)
 
 The wand uses the dagger as its length reference. The utility staff and scepter have slimmer shafts. The modular fitting room uses the campaign name Varita. The held models, action frames and ground pickups share the updated proportions.
 
 Measured against 5.18.50, the wand and dagger are each 33 model centimetres long. The utility staff retains 153 cm and each scepter retains 66 cm. Their pickup spans are 10.87, 50.40 and 21.74 map units respectively. The dagger's pickup render scale serves as the same reference in the world. Geometry checks covered 465 equipped poses and 18 pickup bindings. Muted GZDoom comparisons of the resting and extended hand verified that the wand points out from the fingers with the wooden grip inside the palm. The geometry report and visual comparisons are in `assets/validation_staff_proportions/`.
+
+On 2026-11-30 the author confirmed that CA997-REVIEW (5.18.51, #997) passed, covering dagger-length wand, slimmer utility staff and scepter, grip and tier finishes.
 
 ## 5.18.50 - Tier finishes for modular weapons, shields and armour (#994)
 
@@ -36,11 +44,15 @@ A MAP01 save from 5.18.48 with a tier 3 dagger, tier 2 buckler and tier 3 light 
 
 The final review contains 141 worn and 141 floor views, another 156 helmet views across the modular bodies, and 39 checks of independently selected tiers. Matched captures showed silver at tier 2 and gold at tier 3 for each of the 47 items. The initial floor camera faces the decorated side. The light chest buckles, heavy glove rivets and medium boot fittings use solid silver at tier 2 so filtering preserves their colour. Six comparison plates and the measured changes are in `assets/validation_equipment_tiers/`.
 
+On 2026-11-30 the author confirmed that CA994-REVIEW (5.18.50, #994) passed, covering tier finishes on worn and dropped equipment and independent tier selection for each slot.
+
 ## 5.18.49 - Weapon selection in the modular fitting room (#993)
 
 The room starts with a sword, shield and full light armour. A and D move backward and forward through the 27 weapon types. Browsing other slots or changing body preserves the selected loadout. A shield returns when a compatible weapon is selected again.
 
 Muted GZDoom 4.14.2 tests reproduced the previous selection loss and checked 68 loadout states, including all 27 weapons in both directions, six equipment slots, incompatible shields and character changes. Six native views and the test results are in `assets/validation_fitting_controls/`.
+
+On 2026-11-30 the author confirmed that CA993-REVIEW (5.18.49, #993) passed, covering weapon cycling, shield compatibility and loadout retention across slot and body changes.
 
 ## 5.18.48 - Horse, bull and native carnivore proportions (#990)
 
