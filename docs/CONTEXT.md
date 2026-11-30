@@ -2,10 +2,10 @@
 
 Documentation version: **5.18.48** - 2026-11-29.
 
-5.18.48: Horse, bull and native carnivore proportions. See HISTORY for evidence.
+5.18.48: 27 author checks passed on 2026-11-29. HISTORY records each result.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
-Siege fluency pending; LegacyMap02Revision5 retained.
+Full siege below FPS target. LegacyMap02Revision5 retained.
 **#403 scope:** independent MAP01-MAP03 beta; existing modes/limits,
 separate GZDoom4.14.2, current audio,19reserved tracks. Separate commits/tests/PRs;
  Later campaign needs authoring.

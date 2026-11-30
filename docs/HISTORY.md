@@ -8,7 +8,9 @@ The horse has fuller forearms, gaskins and lower legs. The bull has a broader fo
 
 Matched GZDoom 4.14.2 Vulkan cameras on Windows 11 captured 35 portraits and 18 campaign action views on each release with audio disabled. The five models differ in silhouette, both maned wolf ears remain rooted, and the feline thighs stay attached through opposing gait phases. The puma has a longer and slimmer mid-tail than the jaguar. Both felines and the maned wolf also opened their mouths in their campaign state banks. All four equine lower limbs grew in cross-section and all four hooves retained floor contact. The bull's ribcage measured 32.77 and 41.14 model units across the same section before and after. Its forehead widened from 19.53 to 27.66 while the muzzle tapered from 16.37 to 15.41. Its 136 animation frames and idle jaw travel are preserved.
 
-The horse and bull models and all 42 carnivore model, coat and sprite files reproduced byte for byte. The campaign horse and bull cycled their idle poses through 93 and 177 observed tics in MAP03. A parked horse from 5.18.46 resumed chewing at the same coordinates with both collision parts and allowed the player to mount again. All 44 revised runtime files matched the standalone archive. The faunarium launcher passed its 51-view native smoke test, and the project validator reported zero errors. The five matched plates, gait views and measurements are in `assets/validation_fauna_proportions/`. Visual acceptance remains pending under CA990-REVIEW.
+The horse and bull models and all 42 carnivore model, coat and sprite files reproduced byte for byte. The campaign horse and bull cycled their idle poses through 93 and 177 observed tics in MAP03. A parked horse from 5.18.46 resumed chewing at the same coordinates with both collision parts and allowed the player to mount again. All 44 revised runtime files matched the standalone archive. The faunarium launcher passed its 51-view native smoke test, and the project validator reported zero errors. The five matched plates, gait views and measurements are in `assets/validation_fauna_proportions/`.
+
+On 2026-11-29 the author confirmed that CA990-REVIEW (5.18.48, #990) passed, covering the revised horse, bull, maned wolf, puma and jaguar silhouettes.
 
 ## 5.18.47 - Articulated animal mouths and caiman anatomy (#988)
 
@@ -16,7 +18,9 @@ The twelve faunarium species have modeled lower jaws or beaks. The maned wolf fo
 
 GZDoom 4.14.2 on Windows 11 with Vulkan and sound disabled rendered the twelve species with their mouths closed and open. The 57 marked gallery captures verified both poses and the return to movement for every species. Six additional views in the Iberá wetland (CAAT24) showed the caiman opening its jaws at the waterline, including from below the surface. The model audit checked the folded ear tips against the maned wolf's neck and verified the caiman's toe count and limb directions on both sides.
 
-In MAP03 the campaign horse, bull and giant rat cycled their jaw frames on their own. A parked horse loaded from 5.18.46 resumed animation at its saved position and could be ridden again. All 137 changed runtime resources matched the standalone package byte for byte. The project validator reported zero errors. Review captures and the campaign save test are in `assets/validation_animal_jaws/`. Author visual review remains pending under CA988-REVIEW.
+In MAP03 the campaign horse, bull and giant rat cycled their jaw frames on their own. A parked horse loaded from 5.18.46 resumed animation at its saved position and could be ridden again. All 137 changed runtime resources matched the standalone package byte for byte. The project validator reported zero errors. Review captures and the campaign save test are in `assets/validation_animal_jaws/`.
+
+On 2026-11-29 the author confirmed that CA988-REVIEW (5.18.47, #988) passed, covering the twelve articulated jaws and bills and the caiman’s limbs. The author reviewed the final upright maned wolf ears under CA990-REVIEW.
 
 ## 5.18.46 - Port soldiers and road bandits in 3D (#985)
 
@@ -26,27 +30,39 @@ GZDoom 4.14.2 rendered the four campaign classes and all four guard faces throug
 
 On the Ryzen 9 5950X and RTX 3070 Ti at 1280 × 720 Vulkan, the modeled troops averaged 66.39 FPS at 160 combatants, 45.49 at 400, 37.93 at 650, 25.72 at 800 and 1.72 at 1,590 (plus 12 siege machines) facing outward from the southern gate. These are medians of two matched runs with reversed package order. The p95 frame time reached 30.28 ms at 400 and 39.41 ms at 650. In a separate room showing 64 real guards with AI held still, the sprites averaged 897.29 FPS and the models 806.46 FPS. Across 36 native runs and 64 windows, the paired game-state and camera checks agreed. At the smallest matched active checkpoint, 60 combatants averaged 72.48 FPS, with a median p95 of 17.50 ms. The two individual p95 values were 19.29 and 15.71 ms; this did not establish a repeatable 16.67-ms budget. The complete project validator reported zero errors. Results and interval traces are in `assets/validation_troop_performance/`.
 
+On 2026-11-29 the author confirmed that CA985-REVIEW (5.18.46, #985) passed, covering the port troops, bandits, guard faces and siege inspection.
+
 ## 5.18.45 - Solid atlas dwellings and framed street entrances (#981)
 
 The 377 added house interiors span 37 atlas sheets. All 26 entries on sheets 55 and 56 passed native Use in both directions. Existing hubs, 41 puzzle barriers and 608 access points for landmarks and services passed the geometry audit. The managed launcher reopened old saves made inside the former street rooms.
 
 A native comparison of 44,200 points across 26 shoreline maps found sector lookup regressions on 17 maps, including both reported sheets. The corrected extended nodes preserve each original TEXTMAP. On the delivery build, all 28,900 sampled floors, ceilings and sector tags, including 2,690 water samples, agreed with the authored sectors. Nine additional points on narrow platforms also resolved correctly. A stationary player saved on the old Paraná phantom floor returned to the riverbed on load. A final visit through UH55008 and UH56002 returned to their own doors on sheets 55 and 56. The release launcher also reopened a 5.18.42 Iberá save with its original six capybaras. All ten animals present after migration survived a trip to CAAT22, the return to CAAT24 and a second load, with their original home and instance phases preserved.
 
+On 2026-11-29 the author confirmed that CA981-REVIEW (5.18.45, #981) passed, covering the solid house exteriors and framed entrances, including atlas sheets 55 and 56.
+
 ## 5.18.44 - Sculpted faces for the remaining modeled bestiary (#980)
 
 The 35 remaining painted or projected faces gained sculpted orbital relief. The audit checked 73 meshes across 105 rest, attack and fall combinations and preserved the seven approved #906 painted textures. Native comparison covers 140 images, including head-on and oblique views.
+
+On 2026-11-29 the author confirmed that CA980-REVIEW (5.18.44, #980) passed, covering the sculpted bestiary faces and recessed eyes.
 
 ## 5.18.43 - Six native wildlife species in regional habitats (#979)
 
 Six original native animals have rigged motion and neutral behavior. The habitat catalogue adds 68 animals across 22 sheets and preserves the previous populations. The faunarium includes all twelve review subjects. The first Iberá build exposed a dry caiman refuge. After moving the refuges to the deep portions of the compiled basins, all eight caimans in sheets 19, 24, 42 and 44 swam with seven map units submerged. Re-export reproduced all 87 generated wildlife files byte for byte.
 
+On 2026-11-29 the author confirmed that CA979-REVIEW (5.18.43, #979) passed, covering the six native wildlife species and their gallery views.
+
 ## 5.18.42 - Named residents, prisoners and Palomo in 3D (#978)
 
 Nine production actors share the native pose bindings used in their campaign and review appearances. The four clothing variants retain their assigned material colors. Palomo has a sculpted pigeon head and six articulated dialogue reactions.
 
+On 2026-11-29 the author confirmed that CA978-REVIEW (5.18.42, #978) passed, covering the named residents, prisoners and Palomo in the animation hall.
+
 ## 5.18.41 - Combined player and enemy animation hall (#976)
 
-The silent atlas command sala opens one enclosed walkable map. All fourteen player forms demonstrate the appropriate racial and shared action clips alongside the complete enemy review roster. Independent visual actors let the visitor approach either side during an attack. Domingo demonstrates rest and meal gestures at the final station. The muted GZDoom 4.14.2 check observed all 106 figures animate on the same map and compared a visible and hidden screenshot at every station. The smallest measured difference was 1,438 pixels in the central crop. Author review remains pending.
+The silent atlas command sala opens one enclosed walkable map. All fourteen player forms demonstrate the appropriate racial and shared action clips alongside the complete enemy review roster. Independent visual actors let the visitor approach either side during an attack. Domingo demonstrates rest and meal gestures at the final station. The muted GZDoom 4.14.2 check observed all 106 figures animate on the same map and compared a visible and hidden screenshot at every station. The smallest measured difference was 1,438 pixels in the central crop.
+
+On 2026-11-29 the author confirmed that CA976-REVIEW (5.18.41, #976) passed, covering the combined animation hall, figure controls and gesture sequences.
 
 ## 5.18.40 - Recessed eyes for the regional bestiary (#970)
 
@@ -54,71 +70,105 @@ Twenty creatures now have sculpted orbital rims around recessed eyes in their or
 
 All 52 integrated eyes were checked for depth and an unobstructed sightline. Two native views per species and two per head of the seven-headed Tejú Jaguá produced 54 captures using the packaged game in GZDoom 4.14.2. Enter `ojos` in the atlas to start at the Lobizón, or `ojos 68` to inspect the Tejú Jaguá. Author visual review remains open.
 
+On 2026-11-29 the author confirmed that CA970-REVIEW (5.18.40, #970) passed, covering the sculpted eye sockets on the regional enemies.
+
 ## 5.18.39 - Woven garment detail across the clothed bestiary (#968)
 
 Twenty figures across eight art collections now wear detailed textiles. Decorated areas include shawls, ponchos, gathered skirts, waist wraps and sashes. Pixel comparisons cover all other material cells. Eight family generators reproduced the exported material atlases. Twelve exhibits were compared in four native views per build.
+
+On 2026-11-29 the author confirmed that CA968-REVIEW (5.18.39, #968) passed, covering the textile details on clothed bestiary figures.
 
 ## 5.18.38 - Recessed eyes for four animal heads (#967)
 
 The capybara, rhea, guanaco and riding horse have sockets cut into their skull geometry. Thirty native views compare five animals at three matching angles including the bull as a control. At original frame scale the iris is recessed by 0.239 to 0.333 map units, depending on the animal.
 
+On 2026-11-29 the author confirmed that CA967-REVIEW (5.18.38, #967) passed, covering the recessed animal eyes in the faunarium.
+
 ## 5.18.37 - Restore the remaining urban house entrances (#964)
 
 Review of 23 urban and residential plans restored 261 houses across sixteen more maps. The geometry checks cover 4,176 new cooperative starts. All sixteen changed streets passed native door use and return, an old CAAT05 save returned correctly, and ten overlapping water maps retained their traversable shorelines. See assets/validation_regional_doors/results.json.
+
+On 2026-11-29 the author confirmed that CA964-REVIEW (5.18.37, #964) passed, covering the remaining modeled house entrances and return destinations.
 
 ## 5.18.36 - Distinct enemy combat movements (#961)
 
 The numbered bestiary, demons, rat and human opponents show attack preparation, impact and recovery. The silent native comparison tested 72 melee and 67 ranged cycles against 5.18.30, including mid-attack saves. Contact tic, end tic, damage and projectile counts matched. The review stage contains 91 entries including all fourteen Moon clone appearances.
 
+On 2026-11-29 the author confirmed that CA961-REVIEW (5.18.36, #961) passed, covering the enemy attack cycles in the bestiary gallery.
+
 ## 5.18.35 - Modular character action animation (#960)
 
 Twelve action clips cover racial and class gestures, seal channeling, tarot, stun, evasion, weapon draw and reload. Sixty samples on 315 modular attachments and the card share the same joints. A silent GZDoom run checked the twelve clips, return to rest, all fourteen player forms, and the first-person card. The rules probe exercised payment, rejection, changing equipment and the production class and status presentation.
+
+On 2026-11-29 the author confirmed that CA960-REVIEW (5.18.35, #960) passed, covering racial and class abilities, seals, Tarot, stagger, dodge, weapon changes and reloads.
 
 ## 5.18.34 - Swimmable atlas rivers, lakes and coastline (#957)
 
 Forty-two atlas maps now have native swimmable water with graded banks. An audit of 1,220 packaged WADs found 251 deep components. Live native tests crossed the Paraná, Nahuel Huapi and the Atlantic shore, resurfaced, dived again and reloaded submerged. A historical hub save retained its visited shallow basin and opened an unvisited lake with the current geometry.
 
+On 2026-11-29 the author confirmed that CA957-REVIEW (5.18.34, #957) passed, covering entry, swimming and resurfacing in the atlas waterways.
+
 ## 5.18.33 - Barracas neighbourhood door restoration (#956)
 
 Barracas now has 315 furnished homes with individually usable street doors in its four districts. Native entry and return passed in all four quadrants. Eight MAP03 street views confirmed door leaves and handles. The normal save launcher reopened a 5.18.30 save and used its original house and return position.
+
+On 2026-11-29 the author confirmed that CA956-REVIEW (5.18.33, #956) passed, covering the doors, handles and interior returns in the Barracas districts.
 
 ## 5.18.32 - Embroidered demonic garments (#959)
 
 Mandinga wears a leather waistcoat with paired leafy embroidery, brass cord closures, pocket welts and striped trousers. Zupay wears a stepped yoke and a circumferential woven lozenge border with a brass clasp. Native two-angle reviews cover six poses on each demon. See assets/validation_v5_18_32/garments.jpg.
 
+On 2026-11-29 the author confirmed that CA959-REVIEW (5.18.32, #959) passed, covering Mandinga’s and Zupay’s clothing details.
+
 ## 5.18.31 - Recessed eyes on sculpted heads (#958)
 
 The fourteen player forms, the two clothed demons and the giant rat use concave eye sockets with continuous corneal surfaces and sculpted lids. A native four-angle player gallery recorded all fourteen forms. Selected three-quarter views are retained in assets/validation_v5_18_31/orbits.jpg.
+
+On 2026-11-29 the author confirmed that CA958-REVIEW (5.18.31, #958) passed, covering the sculpted eye sockets and facial profiles.
 
 ## 5.18.30 - Measured siege populations at the Barracas southern gate (#953)
 
 At 1280×720 on the southern gate view, three matched-age native measurements per endpoint placed the median run-level 60-FPS boundary between 205 and 220 living combatants, including the player. The corresponding 30-FPS boundary was 781–800. Using p95 frame times instead, the 16.67 ms target fell between 115 and 130 combatants and the 33.33 ms target between 650 and 669. The complete 1,590-body deployment averaged 1.75 FPS. The actual roster, resolution, seed, checkpoint and simulation rate accompany each window in assets/validation_v5_18_30. Replaying the same snapshot sometimes improved the average compared with deploying from a fresh session. In a fresh final-release run with 205 combatants the mean was 59.98 FPS. At 1920×1080, one valid pass per population placed the mean 60-FPS crossing at 190–205 and the mean 30-FPS crossing at 725–781. The p95 targets crossed at 100–115 and 600–650 respectively. The two 600-body runs without any recorded presents during the measurement window were excluded. The repeated 600-body run recorded 467 valid frame intervals.
 
-Native cost controls on the same mature scene yielded 1.88 FPS with actor rendering suppressed, 4.12 FPS with the siege director pulse skipped and 37.46 FPS when the common combat actor Tick was bypassed. These are diagnostic changes with different effects on the simulation. The campaign roster, timing, collision, military gates and automatic 500-combatant policy are retained. The atlas terminal can start smaller playable forces, choose benchmark resolutions and reopen a trial with its original admission settings. Author playability review is pending.
+Native cost controls on the same mature scene yielded 1.88 FPS with actor rendering suppressed, 4.12 FPS with the siege director pulse skipped and 37.46 FPS when the common combat actor Tick was bypassed. These are diagnostic changes with different effects on the simulation. The campaign roster, timing, collision, military gates and automatic 500-combatant policy are retained. The atlas terminal can start smaller playable forces, choose benchmark resolutions and reopen a trial with its original admission settings.
+
+On 2026-11-29 the author confirmed that CA953-SIEGE-01 (5.18.30, #953) passed, covering the southern-gate population comparisons and the diagnostic rosters. The published FPS and frame-time measurements retain their original hardware, viewpoints and population limits.
 
 ## 5.18.29 - Urban house portals and solid street exteriors (#952)
 
-Urban homes use modeled doors and individual hub maps. The original Barracas military gates and 160 domestic hubs keep their existing roles. The 24 urban exterior maps have 909 separately loaded furnished dwellings and 14,544 verified arrival positions across both sides. In the Buenos Aires outskirts, exterior sectors fell from 13,970 to 795. Native GZDoom 4.14.2 accepted the corrected portal override, visited separate homes with Use, restored an interior checkpoint in a new process and returned to the numbered doorstep. Two native peers tested refusal and agreement at a diagonal Barracas entrance. The standalone launcher and managed profile launcher select each historical visited map by its individual checksum. Current central Buenos Aires and all 909 rooms carry a Justice arena. Author visual review is pending.
+Urban homes use modeled doors and individual hub maps. The original Barracas military gates and 160 domestic hubs keep their existing roles. The 24 urban exterior maps have 909 separately loaded furnished dwellings and 14,544 verified arrival positions across both sides. In the Buenos Aires outskirts, exterior sectors fell from 13,970 to 795. Native GZDoom 4.14.2 accepted the corrected portal override, visited separate homes with Use, restored an interior checkpoint in a new process and returned to the numbered doorstep. Two native peers tested refusal and agreement at a diagonal Barracas entrance. The standalone launcher and managed profile launcher select each historical visited map by its individual checksum. Current central Buenos Aires and all 909 rooms carry a Justice arena.
+
+On 2026-11-29 the author confirmed that CA952-HUB-01 (5.18.29, #952) passed, covering the modeled doors, furnished rooms and individual street returns.
 
 ## 5.18.28 - Standing proportions of the animated bull (#949)
 
-The bull now has a shorter, narrower head and a lower shoulder line blending into the back. The existing weighted rig drives the new shape through the 136 poses. The export uses the approved painted coat and original native state timings. Standing mesh height from hoof to horn changed from 79.62 to 55.49 map units. Two Blender exports matched byte for byte. Native GZDoom 4.14.2 exercised idle, both charge preparations, charge, gore, death and settled corpse on production actor classes in MAP01. The 136 frame bounds, original UVs, painted coat and standing collision (radius 15.6, height 51.8) passed checks. The six-station gallery ran muted with three comparison angles. Author visual review is pending.
+The bull now has a shorter, narrower head and a lower shoulder line blending into the back. The existing weighted rig drives the new shape through the 136 poses. The export uses the approved painted coat and original native state timings. Standing mesh height from hoof to horn changed from 79.62 to 55.49 map units. Two Blender exports matched byte for byte. Native GZDoom 4.14.2 exercised idle, both charge preparations, charge, gore, death and settled corpse on production actor classes in MAP01. The 136 frame bounds, original UVs, painted coat and standing collision (radius 15.6, height 51.8) passed checks. The six-station gallery ran muted with three comparison angles.
+
+On 2026-11-29 the author confirmed that CA949-BULL-01 (5.18.28, #949) passed, covering the bull’s proportions and existing animation set.
 
 ## 5.18.27 - Three-dimensional riding horse (#948)
 
-The parked riding horse uses an original bay horse mesh with mane, tail, dark lower legs, saddle, blanket, bridle, reins and stirrups. Its actor, eight fallback views and transport boarding parts are retained. The author can compare its silhouette from three angles at station 6 of the animal gallery. GZDoom 4.14.2 showed the six gallery stations and three angles. A 5.18.26 MAP03 save reopened with one horse, two boarding parts and a working transport menu. The mesh and texture regenerated byte for byte. Visual acceptance is pending.
+The parked riding horse uses an original bay horse mesh with mane, tail, dark lower legs, saddle, blanket, bridle, reins and stirrups. Its actor, eight fallback views and transport boarding parts are retained. The author can compare its silhouette from three angles at station 6 of the animal gallery. GZDoom 4.14.2 showed the six gallery stations and three angles. A 5.18.26 MAP03 save reopened with one horse, two boarding parts and a working transport menu. The mesh and texture regenerated byte for byte.
+
+On 2026-11-29 the author confirmed that CA948-HORSE-01 (5.18.27, #948) passed, covering the riding horse, tack and mounted travel.
 
 ## 5.18.26 - Neutral Argentine wildlife (#943)
 
-The atlas adds original animated capybara, greater rhea and guanaco models. Six free-roaming animals occupy each of 25 suitable maps. They move locally, react to approaching players and persist in saved games. In GZDoom all six animals moved in each sampled habitat. A 5.18.22 save migrated in the Delta, visited the Pampa, returned and reloaded with six animals per habitat. The lunar control contained zero. Visual acceptance is pending.
+The atlas adds original animated capybara, greater rhea and guanaco models. Six free-roaming animals occupy each of 25 suitable maps. They move locally, react to approaching players and persist in saved games. In GZDoom all six animals moved in each sampled habitat. A 5.18.22 save migrated in the Delta, visited the Pampa, returned and reloaded with six animals per habitat. The lunar control contained zero.
+
+On 2026-11-29 the author confirmed that CA943-FAUNA-01 (5.18.26, #943) passed, covering neutral wildlife and habitat persistence.
 
 ## 5.18.25 - Regional atlas planting (#942)
 
-The route margins gain 2,293 plants on 44 atlas maps. Native trees of different ages and flowering understory follow the regional habitat palettes. Plants are installed once per saved map from deterministic floor-plan placements. Native checks verified the planned plant classes and positions in Barracas, Córdoba, the Delta and Misiones with a lunar control. Loading an original two-map hub save placed each expected plant once. Returning to the Delta and reloading preserved those positions. Native players then walked all 78 atlas routes with full collision, including eight directional crossings in each of the two district cities. Author visual review is pending.
+The route margins gain 2,293 plants on 44 atlas maps. Native trees of different ages and flowering understory follow the regional habitat palettes. Plants are installed once per saved map from deterministic floor-plan placements. Native checks verified the planned plant classes and positions in Barracas, Córdoba, the Delta and Misiones with a lunar control. Loading an original two-map hub save placed each expected plant once. Returning to the Delta and reloading preserved those positions. Native players then walked all 78 atlas routes with full collision, including eight directional crossings in each of the two district cities.
+
+On 2026-11-29 the author confirmed that CA942-PLANTS-01 (5.18.25, #942) passed, covering regional vegetation and route clearance.
 
 ## 5.18.24 - Finite roofs and street joinery (#941)
 
-Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows admit a sight line above the sill. Usable wooden panels retract into their sill, then close after the native delay. Each habitable component has a clear threshold and a finite cover. LoadSave and the atlas terminal retain the original geometry of visited 5.18.22 locations. The WAD audit found 1,745 habitable rooms with an accessible door and exterior window. GZDoom verified the closed and open panel, threshold, sill, roof and return from inside in Barracas, Buenos Aires and Córdoba. GZDoom also checked 2,875,392 in-bounds positions across all 78 atlas destinations and found zero contacts with an off-map control sector. All four underwater locations retained the dry, immersed and dry sequence. Author visual review is pending.
+Atlas house walls use the Barracas sill, lintel and roof heights. Paired windows admit a sight line above the sill. Usable wooden panels retract into their sill, then close after the native delay. Each habitable component has a clear threshold and a finite cover. LoadSave and the atlas terminal retain the original geometry of visited 5.18.22 locations. The WAD audit found 1,745 habitable rooms with an accessible door and exterior window. GZDoom verified the closed and open panel, threshold, sill, roof and return from inside in Barracas, Buenos Aires and Córdoba. GZDoom also checked 2,875,392 in-bounds positions across all 78 atlas destinations and found zero contacts with an off-map control sector. All four underwater locations retained the dry, immersed and dry sequence.
+
+On 2026-11-29 the author confirmed that CA941-HOUSES-01 (5.18.24, #941) passed, covering the street doors, windows and finite residential roofs.
 
 ## 5.18.23 - Barracas siege presentation survey (#940)
 
@@ -146,11 +196,15 @@ The original sewer extraction probe cleared its hazards and then let each of the
 
 On the RTX 3070 Ti and Ryzen 9 5950X, uncapped Vulkan queue submissions averaged 588.32 frames/s in the Córdoba street view and 791.91 in the salar at 1280 x 720. Their 99th-percentile frame intervals were 2.70 and 1.96 ms. At the Barracas siege front the capture averaged 1.92 frames/s, with 566.60 ms at p95, 609.63 ms at p99 and 32.56 simulation tics/s. The final siege registry contained 988 attacker entries and 601 defender entries. The siege remains below the project's target. RESULTS.json records the native test conditions and sampling windows.
 
+On 2026-11-29 the author confirmed that CA937-ATLAS-01 (5.18.22, #937) passed, covering the numbered routes, city crossings, puzzle sites and saved returns. The test covered the palace route and audience. Selene’s combat design remains a proposal.
+
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 
 The 80 atlas destinations bind to 78 named Tarot sources and 30 regional palettes. The independent game registers 48 materials for walls and flats. MAP01, MAP02, MAP03 and CABAIRES retain their identities. The three opening maps count toward the 78 pre-lunar destinations. The lunar crater and palace occupy slots 79 and 80.
 
 GZDoom 4.14.2 verified the 80 destination IDs and 96 wall/flat lookups on MAP01 with sound disabled. The seven supplied skin entries matched their published bytes in the independent game. A muted CABAIRES session rendered the first and fourth poses of packaged animation bindings for Domingo, the bull, Pombero, Cuero Uñudo and Nahuelito. Native frames and images are in assets/validation_v5_18_21. The interactive test selected all five models and switched between held and cycling poses. The layout patch tracks traversal.
+
+On 2026-11-29 the author confirmed that CA906-ATLAS-01 (5.18.21, #906) passed, covering the regional surfaces, five painted models and lunar travel prerequisites.
 
 ## 5.18.20 - Matching helmet pickups (#933)
 
