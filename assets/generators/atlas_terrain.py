@@ -142,7 +142,7 @@ def geometry(plan,joinery=None):
     for block in polygon_parts(buildings):
         detached = urban.residential(plan,block)
         units = joinery.setdefault("units",[]) if detached and joinery is not None else [] if detached else None
-        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units)
+        pieces,hinges,windows=partition(block,routes,outdoors,barriers,hard_out,aprons,units,recover_barracas=plan['sheet']==3)
         if detached and joinery is not None:joinery.setdefault("facade_windows",[]).extend(windows)
         for kind,part in pieces.items():parts[kind].append(part)
         for hx,hy,dx,dy in hinges:

@@ -52,3 +52,8 @@ CA959-REVIEW | Origin: 5.18.32 / #959
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Examine Mandinga and Zupay in the gallery, then inspect the back of the mantle and the arm movement during the slam.
 Expected: The embroidery follows the leather and woven mantle through motion. Both fists remain clear during the slam.
+
+CA956-REVIEW | Origin: 5.18.33 / #956
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Visit one house in each Barracas neighbourhood. Use the door to enter, then leave through the same doorway. Inspect the eight residential streets in MAP03.
+Expected: Each visible model stands on a usable threshold, and the exit returns to the correct street. Military checkpoints still use their own gates.
