@@ -6,7 +6,9 @@ Documentation version: **5.18.52** - 2026-11-30.
 
 The magic torso is a long robe. Light armour covers the forearms and thighs, medium armour protects the shoulders, elbows and knees, and heavy armour adds thickness. Gloves progress from hand to wrist to elbow, and boots from foot to ankle to knee. Heavy gauntlets and boots retain the medium extent with a thicker profile. All twelve pieces use fitted meshes for each body, with matching pickups and tier finishes.
 
-Each of the twelve armour pieces has fourteen body fits in both its normal and action animation banks. An independent skin or fur mesh fills the gap above short footwear. The ground displays use the neutral human fit, paired at the floor, with the same tier finish as the equipped piece. Geometry validation covered 93 poses, 336 worn meshes and 28 ankle meshes. Each fitted piece uses one rendering surface; the change adds approximately 69.7 MiB of compressed character geometry across the fourteen bodies. The existing sixty armour textures retain their original bytes.
+Each of the twelve armour pieces has fourteen body fits in both its normal and action animation banks. An independent skin or fur mesh fills the gap above short footwear. The ground displays use the neutral human fit, paired at the floor, with the same tier finish as the equipped piece. Geometry validation covered 93 poses, 336 worn meshes and 28 ankle meshes. Each fitted piece uses one rendering surface; the change adds approximately 69.6 MiB of compressed character geometry across the fourteen bodies. The existing sixty armour textures retain their original bytes.
+
+A seated comparison uncovered thigh vertices following a nearby hand. The trouser rig now uses leg references for those vertices. Eight bodies required corrections; all fourteen retained their neutral trouser shape. The worn armour was rebaked from the corrected limbs. In the seated samples the arm no longer pulls the lap into a spike. The regression is recorded under CA-KP-253 and in `assets/validation_fitted_armour/`.
 
 ## 5.18.51 - Wand, utility staff and scepter proportions (#997)
 

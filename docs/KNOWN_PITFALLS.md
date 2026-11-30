@@ -992,6 +992,8 @@ model scale; see CA-KP-023. Native camera logs record the actual stretch.
 Evidence: assets/validation_v5_17_93/evidence/SUMMARY.json, the native iteration
 reports, source11 component report and explicit reviewed-image hashes.
 
+On 2026-11-30, #998 reproduced the failure on the original modular trousers during the seated pose. A wedge rose from the lap to the fist. Hiding only the trousers (model slot 1) removed it in GZDoom; hiding the torso armour, base shirt or gloves did not. Check the source garment in isolation before adding clearance to an overlapping layer. The thigh must follow the pelvis and the same-side leg as the wrists move forward.
+
 ## CA-KP-252 - Closed edges do not establish a single mesh component
 
 Status/evidence: CODE-VERIFIED, #827, 2026-11-18. Scope: the retained CC0 neck

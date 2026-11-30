@@ -20,13 +20,18 @@
   ],
   "raw_and_deflate6_bytes": [
     187809776,
-    107869887
+    107702790
   ],
   "motion_min_and_max_over_files": [
     2.719,
     144.198
   ],
   "static_worn_ankle_banks": [],
+  "seated_upper_thigh_to_palm_min_gap_x_z": [
+    20.516,
+    9.828
+  ],
+  "seated_chest_or_belt_to_palm_min_gap_x": 5.219,
   "rest_bounds_fields": [
     "lowest_z",
     "highest_z",
@@ -1161,7 +1166,23 @@
   ],
   "embedded_size_increase_raw_and_deflate6": [
     111064992,
-    73096156
+    72929059
   ],
-  "diffuse_and_specular_images_identical_to_baseline": 60
+  "diffuse_and_specular_images_identical_to_baseline": 60,
+  "changed_trouser_vertices_by_identity_of_426": {
+    "0": 0,
+    "1": 12,
+    "2": 0,
+    "3": 13,
+    "4": 0,
+    "5": 19,
+    "6": 0,
+    "7": 16,
+    "8": 7,
+    "9": 22,
+    "10": 0,
+    "11": 14,
+    "12": 0,
+    "13": 14
+  }
 }

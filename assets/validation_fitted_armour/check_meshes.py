@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "assets/generators"))
 from character_mesh_frames import read_model
 from generate_fitted_armour import ACTION_SOURCE, ART, MODELS, rest_key
+from fitted_armour_rig import Body
+from fitted_armour_sculpt import Garment
 
 
 def byte_counts(data):
@@ -32,7 +34,26 @@ def check(out, baseline):
     skin_comparisons = 0
     count = 0
     dimensions = defaultdict(dict)
+    seat_clearance = []
+    torso_clearance = []
+    changed_trousers = {}
     for identity in range(14):
+        body = Body(identity)
+        palms = []
+        for side in (-1, 1):
+            palm = body.groups["hands", f"hand{side}"][0][0][16]
+            thigh = body.groups["trousers", f"thigh{side}"][0][0]
+            upper = (thigh[0, :, 2] > 79 * body.scale) & (thigh[0, :, 2] < 90 * body.scale)
+            separation = palm.min(0)[[0, 2]] - thigh[16, upper].max(0)[[0, 2]]
+            assert all(separation > 0), (identity, side, separation)
+            seat_clearance.append(separation.tolist())
+            palms.append(float(palm[:, 0].min()))
+        if baseline:
+            path = Path(f"players/b{identity}_trousers.md3")
+            prior = np.concatenate([s.positions for s in read_model((baseline/path).read_bytes())], axis=1)
+            current = np.concatenate([s.positions for s in read_model((MODELS/path).read_bytes())], axis=1)
+            assert np.array_equal(prior[0], current[0])
+            changed_trousers[str(identity)] = int(np.count_nonzero(np.any(prior != current, axis=(0, 2))))
         torso = read_model((MODELS / "players" / f"b{identity}_shirt.md3").read_bytes())
         neutral = np.concatenate([s.positions[0] for s in torso])
         assert neutral[:, 2].max() > 100
@@ -87,6 +108,21 @@ def check(out, baseline):
                 banks.append(mesh)
             assert np.array_equal(banks[0].faces, banks[1].faces)
             assert np.array_equal(banks[0].uv, banks[1].uv)
+            if key.startswith("a1_"):
+                kind = int(key[-1])
+                garment = Garment(body, kind)
+                if kind == 0:
+                    garment.robe()
+                else:
+                    garment.body_armour()
+                index = np.concatenate([np.full(len(part.points), part.driver == "torso")
+                                        for part in garment.parts])
+                # Sleeves naturally reach the wrist; the actual breastplate and
+                # belt must stay on the trunk while the hands stretch forward.
+                front = float(banks[0].positions[16, index, 0].max())
+                clearance = min(palms) - front
+                assert clearance > 0, (identity, key, clearance)
+                torso_clearance.append(clearance)
             rest = banks[0].positions[0]
             dimensions[identity][key] = np.round(
                 [rest[:, 2].min(), rest[:, 2].max(), np.ptp(rest[:, 0]), np.ptp(rest[:, 1])], 3).tolist()
@@ -108,6 +144,8 @@ def check(out, baseline):
         "raw_and_deflate6_bytes": size.tolist(),
         "motion_min_and_max_over_files": [round(min(motion), 3), round(max(motion), 3)],
         "static_worn_ankle_banks": static_frames,
+        "seated_upper_thigh_to_palm_min_gap_x_z": np.round(np.min(seat_clearance, axis=0), 3).tolist(),
+        "seated_chest_or_belt_to_palm_min_gap_x": round(min(torso_clearance), 3),
         "rest_bounds_fields": ["lowest_z", "highest_z", "front_to_back", "side_to_side"],
         "rest_bounds_by_identity": dimensions
     }
@@ -115,6 +153,7 @@ def check(out, baseline):
         report["previous_12_generic_items_in_both_banks_raw_and_deflate6"] = previous_size.tolist()
         report["embedded_size_increase_raw_and_deflate6"] = (size - previous_size).tolist()
         report["diffuse_and_specular_images_identical_to_baseline"] = skin_comparisons
+        report["changed_trouser_vertices_by_identity_of_426"] = changed_trousers
     out.parent.mkdir(exist_ok=True, parents=True)
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
     print(count, "mesh files checked;", size.tolist(), "raw and compressed bytes")

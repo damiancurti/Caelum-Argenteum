@@ -9,7 +9,7 @@ import re
 import numpy as np
 from PIL import Image
 
-from character_mesh_frames import ROOT, Surface, animate, animate_boot, encode, rigid_track
+from character_mesh_frames import ROOT, Surface, animate, animate_boot, animate_thigh, encode, rigid_track
 from sculpted_character_art import Sculpt, paint, surfaces, inset_eye
 from wearable_helmet_fit import open_face, tuck
 from sculpted_humanoid import figure, head, skull_profile
@@ -356,8 +356,9 @@ def follow(points, joint):
     return np.einsum("vi,fij->fvj", points, basis) + offset[:, None]
 
 
-def main():
+def main(trousers_only=False):
     output = {}
+    provenance = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
     (OUT/"tuck").mkdir(exist_ok=True)
     (OUT/"open").mkdir(exist_ok=True)
 
@@ -404,6 +405,8 @@ def main():
             coords = fit(part)
             if part.joint.startswith("hand"):
                 return follow(coords, "left_hand" if part.joint == "hand1" else "right_hand")
+            if slot == "trousers" and part.joint.startswith("thigh"):
+                return animate_thigh(coords)
             return animate_boot(coords) if slot == "boots" else animate(coords)
 
         def head_motion(part):
@@ -421,6 +424,11 @@ def main():
                 emit("open/"+key+".md3", encode(key, surfaces(model.parts, texture, uncovered_face)))
 
         parts = figure(family, female)
+        if trousers_only:
+            slot = "trousers"
+            shader = REL + f"b{i}.png"
+            emit(f"b{i}_trousers.md3", encode(f"{family} trousers", surfaces(parts[slot].parts, shader, body_motion)))
+            continue
         cloth = {
             "human": (165, 149, 119),
             "caelith": (165, 165, 144),
@@ -492,6 +500,11 @@ def main():
                         f"{key}_{number}.png", paint({"hair": col, "hairlight": shade(col, 1.13)}, "combed")
                     )
         print(i, family, flush=True)
+    if trousers_only:
+        data = json.loads(provenance.read_bytes())
+        data["sha256"].update(output)
+        provenance.write_bytes((json.dumps(data, indent=2) + "\n").encode())
+        return
     tones = (
         CAT["skin_tones"]
         + CAT["caelith_tones"]
@@ -518,10 +531,13 @@ def main():
         "generator": "assets/generators/generate_player_families.py",
         "sha256": output,
     }
-    (ROOT / "assets/source/art/player_families_903/PROVENANCE.json").write_bytes(
+    provenance.write_bytes(
         (json.dumps(data, indent=2) + "\n").encode()
     )
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trousers-only", action="store_true", help="Rebake only the leg surfaces and their hashes")
+    main(parser.parse_args().trousers_only)

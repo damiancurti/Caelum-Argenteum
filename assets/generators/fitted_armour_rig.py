@@ -1,12 +1,10 @@
 """Fit sculpted armour to the same animated triangles as the selected player body."""
 from functools import cached_property
-from pathlib import Path
-import math
 
 import numpy as np
 from scipy.spatial import ConvexHull, cKDTree
 
-from character_mesh_frames import ROOT, Surface, read_model
+from character_mesh_frames import ROOT, read_model
 from generate_player_families import FAMILIES
 from sculpted_humanoid import figure
 

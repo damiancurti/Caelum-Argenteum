@@ -30,6 +30,9 @@ def render(identity,kind,bank,frame,direction,tier=1,size=(200,304)):
     gear.append((shirt+"_ankles",skin))
     head=f"head{identity}_0"
     gear.append((head,head+"_0"))
+    if identity<6:
+        hair=f"hair{identity}_0"
+        gear.append((hair,hair+"_0"))
     for slot in (1,2,3):
         key=f"a{slot}_{kind}"
         gear.append(("gear/"+rest_key(key,identity),"gear/"+key+(f"_t{tier}" if tier>1 else "")))

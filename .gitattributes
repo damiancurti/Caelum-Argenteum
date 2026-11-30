@@ -1683,6 +1683,7 @@ assets/validation_v5_18_20/*.json text eol=lf
 src/caelum/data/ground_helmet_tiers.modeldef text eol=lf
 src/caelum/data/fitted_armour_drops.modeldef text eol=lf
 assets/source/art/worn_equipment_904/FITTED_ARMOUR.json text eol=lf
+assets/source/art/worn_equipment_904/GEAR_FINISHES.json text eol=lf
 assets/source/art/player_action_motion/PROVENANCE.json text eol=lf
 assets/generators/campaign_atlas.py text eol=lf
 src/caelum/data/campaign_atlas.textures text eol=lf

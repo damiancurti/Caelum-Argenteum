@@ -3,7 +3,6 @@ import argparse
 from functools import lru_cache
 from hashlib import sha256
 import json
-from math import pi
 from pathlib import Path
 
 import numpy as np
