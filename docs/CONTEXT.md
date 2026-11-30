@@ -1,8 +1,9 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.53** - 2026-11-30.
+Documentation version: **5.18.54** - 2026-11-30.
 
-5.18.53 — Spanish playing card illustrations (#1001).
+5.18.54/#1002: Argentine table games.
+5.18.53/#1001: Spanish deck.
 
 5.18.52: Progressive coverage of modular torso armour, gloves and boots. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).

@@ -205,7 +205,7 @@ class CaelumLiveMenu : ListMenu
         if(physical && Context==CTX_REST && type==InputEvent.Type_KeyDown && !restAction)
         {
             String binding=Bindings.GetBinding(scan);
-            if(binding~=="+use" && multiplayer && CaelumCardSeat.Table(Subject)!=null)
+            if(binding~=="+use" && (multiplayer || CaelumTarotService.HasPhysicalDeck(Subject)) && CaelumCardSeat.Table(Subject)!=null)
             {
                 let seatRest=CaelumRestState(Subject.FindInventory("CaelumRestState"));
                 if(seatRest!=null && seatRest.InputArmed)EventHandler.SendNetworkEvent("ca_card_open");

@@ -164,6 +164,8 @@ ListMenu "CaelumTrucazoWagerMenu" {Class "CaelumTrucazoWagerMenu"}
 ListMenu "CaelumTrucazoAccountMenu" {Class "CaelumTrucazoAccountMenu"}
 ListMenu "CaelumTrucazoTournamentMenu" {Class "CaelumTrucazoTournamentMenu"}
 
+ListMenu "CaelumClassicMenu" { Class "CaelumClassicMenu" }
+
 ListMenu "CaelumTrucoMenu"
 {
     Class "CaelumTrucoMenu"

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.53** - 2026-11-30.
+Documentation version: **5.18.54** - 2026-11-30.
+
+## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
+
+Argento and two-seat tables offer three complete games with private hands, legal moves, round results and persistent scores. GZDoom 4.14.2 completed twelve matches across the three rulesets, checking card conservation at every move. Two local engine clients at a portable table sent invitations, consented, took turns, conceded and released all three games. A Chinchón save restored the eight-card hand, draw pile, turn and revision after a later discard. The author review remains pending.
 
 ## 5.18.53 - Spanish playing card illustrations (#1001)
 

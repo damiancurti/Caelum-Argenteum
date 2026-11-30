@@ -1,0 +1,69 @@
+{
+  "engine": "GZDoom 4.14.2, Windows 11, sound disabled",
+  "package_sha256": "3a2284048ed95151f1df70fd06a6884ca9fcf60e461cd873c70cd646b04a6652",
+  "native_rule_checks": [
+    "CARDS PASS turn ownership",
+    "CARDS PASS wrong fifteen rejected without consuming hand",
+    "CARDS PASS choose between two exact fifteens",
+    "CARDS PASS steal whole house",
+    "CARDS PASS seven-card natural run",
+    "CARDS PASS joker fills internal gap",
+    "CARDS PASS ace cannot wrap after king",
+    "CARDS PASS legal five-point close",
+    "CARDS PASS lay off onto closing run",
+    "CARDS PASS cannot return lifted discard",
+    "CARDS PASS sweeps plus four scoring categories; last capture takes leftovers",
+    "CARDS PASS equal houses draw and table leftovers do not score",
+    "CARDS PASS natural run, wild run or clean close bonus",
+    "CARDS PASS natural run, wild run or clean close bonus",
+    "CARDS PASS natural run, wild run or clean close bonus",
+    "CARDS PASS complete game=0 hands=3 moves=110 score=5/15",
+    "CARDS PASS complete game=1 hands=18 moves=483 score=114/39",
+    "CARDS PASS complete game=2 hands=1 moves=36 score=28/10",
+    "CARDS PASS complete game=0 hands=4 moves=147 score=19/7",
+    "CARDS PASS complete game=1 hands=13 moves=248 score=130/87",
+    "CARDS PASS complete game=2 hands=1 moves=36 score=31/6",
+    "CARDS PASS complete game=0 hands=6 moves=221 score=18/14",
+    "CARDS PASS complete game=1 hands=11 moves=234 score=100/50",
+    "CARDS PASS complete game=2 hands=1 moves=36 score=31/6",
+    "CARDS PASS complete game=0 hands=4 moves=147 score=16/6",
+    "CARDS PASS complete game=1 hands=6 moves=77 score=105/22",
+    "CARDS PASS complete game=2 hands=1 moves=36 score=10/28"
+  ],
+  "loopback_clients": [
+    [
+      "CARDS PEER started game=0 revision=5 seats=2",
+      "CARDS PEER PASS game=0 both acted, conceded and released",
+      "CARDS PEER started game=1 revision=19 seats=2",
+      "CARDS PEER PASS game=1 both acted, conceded and released",
+      "CARDS PEER started game=2 revision=35 seats=2",
+      "CARDS PEER PASS game=2 both acted, conceded and released"
+    ],
+    [
+      "CARDS PEER started game=0 revision=5 seats=2",
+      "CARDS PEER PASS game=0 both acted, conceded and released",
+      "CARDS PEER started game=1 revision=19 seats=2",
+      "CARDS PEER PASS game=1 both acted, conceded and released",
+      "CARDS PEER started game=2 revision=35 seats=2",
+      "CARDS PEER PASS game=2 both acted, conceded and released"
+    ]
+  ],
+  "reload": {
+    "verified": "All match fields including card order, player hands, scores, selected cards and turn are equal after a later discard, reload and resave. Runtime object references were resolved before comparison.",
+    "phase": 3,
+    "hand_size": 8,
+    "stock_size": 33,
+    "revision": 5
+  },
+  "older_save": "A pre-feature MAP01 save loaded in 5.18.54, opened a new Casita Robada match against Argento, and saved again.",
+  "release_checks": {
+    "reproducible_card_images": 58,
+    "matching_changed_package_members": 82,
+    "dialogue_and_localization_index": "current",
+    "document_index": "current",
+    "validate_project": {
+      "version": "5.18.54",
+      "errors": []
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.53** - 2026-11-30.
+Documentation version: **5.18.54** - 2026-11-30.
+
+## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
+
+Argento offers these casual games with the physical deck in the mansion. A seated player can also use a dining table, and two players at one table can agree to the same game. Escoba uses 40 cards, three per hand, captures totaling fifteen, sweeps, cards, coins, seven of coins and four-suit primiera. Play to 15, continuing tied scores. Casita Robada uses 40 cards and three per hand. Match a table rank or the top of a house. Most collected cards wins and leftovers stay on the table. Chinchón deals seven from 48 cards and two jokers. Form runs (ace low) or sets with at most one joker per meld. Close with at most one loose card worth five or less. Courts count ten, an unmatched joker fifty. A clean close subtracts ten, a seven-card run with a joker subtracts fifty, and a natural seven wins. An opponent may lay off on a closer with deadwood. The lower score wins when a player reaches 100. Each menu includes bilingual rules. Casual results have no campaign stakes.
 
 ## Separate street residences on the atlas (#981)
 
