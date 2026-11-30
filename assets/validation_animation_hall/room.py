@@ -32,6 +32,9 @@ EXTRAS = (
 
 RESIDENTS = tuple(kind for kind, _ in EXTRAS[1:9]) + ("CaelumPalomo",)
 
+TROOPS = tuple(kind for kind, _ in EXTRAS[9:13])
+
+
 def roster():
     figures = [("CaelumPlayer", f"{family} · {sex}") for family in FAMILIES for sex in ("masculino", "femenino")]
     entries = json.loads((ROOT / "assets/bestiary/CATALOGUE.json").read_bytes())["entries"]
@@ -84,6 +87,8 @@ def build(folder, game):
     for key, values in (("NAMES", [title for _,title in figures]), ("TYPES",[kind for kind,_ in figures])):
         script=script.replace("@"+key+"@", ", ".join(json.dumps(v,ensure_ascii=False) for v in values))
     script=script.replace("@TOTAL@",str(len(figures)))
+    troop_stations=[i for i,(kind,_) in enumerate(figures) if kind in TROOPS]
+    script=script.replace("@FIRST_TROOP@",str(troop_stations[0])).replace("@LAST_TROOP@",str(troop_stations[-1]))
     for index, marker in enumerate(("@XS@", "@YS@")):
         script=script.replace(marker,", ".join(str(point[index]) for point in spots))
     info='gameinfo { PlayerClasses="HallVisitor" EventHandlers="HallGuide" StatusBarClass="BaseStatusBar" }\nmap SALA976 "Sala de animaciones" { nointermission noautosequences }\n'
@@ -107,7 +112,7 @@ def controls(folder, check, visibility):
               "con_notifytime 0","freelook true","r_drawplayersprites false"]
     moves={"w":"+forward","a":"+moveleft","s":"+back","d":"+moveright","1":"netevent hall_home","2":"netevent hall_focus 1",
            "3":"netevent hall_focus 32","4":"netevent hall_focus 33","5":"netevent hall_focus 73","6":"netevent hall_focus 92","7":"netevent hall_focus 106",
-           "8":"netevent hall_residents","9":"netevent hall_focus 107",
+           "g":"netevent hall_troops","f":"netevent hall_guard_face","8":"netevent hall_residents","9":"netevent hall_focus 107",
            "pgup":"netevent hall_next -1","pgdn":"netevent hall_next 1","rightarrow":"netevent hall_action 1",
            "leftarrow":"netevent hall_action -1","space":"netevent hall_pause","r":"netevent hall_auto"}
     settings.extend(f'bind {key} "{value}"' for key,value in moves.items())
@@ -119,6 +124,11 @@ def controls(folder, check, visibility):
                          "netevent hall_focus 106","wait 8","netevent hall_sample 1 40","wait 12",
                          "screenshot domingo.png","wait 7","netevent hall_hide 1","wait 9","screenshot fondo-domingo.png",
                          "wait 7","netevent hall_hide 0","wait 8"]
+        for _ in range(4):
+            sequence.extend(("netevent hall_guard_face","wait 3"))
+        sequence.extend(("netevent hall_home","wait 3"))
+        for _ in TROOPS:
+            sequence.extend(("netevent hall_troops","wait 3"))
         for _ in RESIDENTS:
             sequence.extend(("netevent hall_residents","wait 3"))
         sequence+=["netevent hall_sample 4 42","wait 12","screenshot palomo.png","wait 5","quit"]
@@ -156,9 +166,15 @@ def verify(folder, figures):
             raise ValueError("Missing native screenshot "+name)
     stations=[int(n) for n in re.findall(r"^HALL station (\d+)",text,re.M)]
     expected=[i for kind in RESIDENTS for i,(actor,_) in enumerate(figures,1) if actor==kind]
+    faces=[int(n) for n in re.findall(r"^HALL guard face (\d+)",text,re.M)]
+    if faces!=[1,2,3,0]:
+        raise ValueError(f"Guard face shortcut visited {faces}")
+    troop_stations=[i for i,(actor,_) in enumerate(figures,1) if actor in TROOPS]
+    if stations[-len(expected)-len(troop_stations):-len(expected)]!=troop_stations:
+        raise ValueError("Troop shortcut missed one or more roles")
     if stations[-len(expected):]!=expected:
         raise ValueError(f"Resident shortcut visited {stations[-len(expected):]}, expected {expected}")
-    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-16,"rest_pilot":1,"palomo":1,"resident_shortcut":expected,
+    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-16,"rest_pilot":1,"palomo":1,"resident_shortcut":expected,"troop_shortcut":troop_stations,"guard_faces":faces,
             "minimum_frame_changes":min(row[3] for row in rows),"samples_per_modular_gesture":5}
 
 def main():

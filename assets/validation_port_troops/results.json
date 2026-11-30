@@ -1,0 +1,1510 @@
+{
+  "release": "CaelumArgenteum-5.18.46-atlas",
+  "release_sha256": "566c27f4297f7e0780535e3b8b09ba419ff02796675c67adafb930dd5769e60f",
+  "overlay_sha256": null,
+  "engine": "GZDoom 4.14.2, Vulkan, RTX 3070 Ti, 1520 x 825, -nosound",
+  "method": "Spawn each production class; let PostBeginPlay initialize attributes and inventory; hold its real state in the fixture. The production carbine presentation API and saved guard wardrobe select the sprite. A binary UI stamp verifies class, pose and view in the actual framebuffer. The marked run encodes each skin and its blade / rifle / shield regions; the natural-color run uses exactly the same body geometry and poses.",
+  "rendered_views_per_pass": 130,
+  "actor_class_count": 4,
+  "total_frame_bindings": 252,
+  "software_aliases_checked": 96,
+  "meshes": {
+    "bandit0_blade.md3": {
+      "triangles": 2755,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "bandit0_rifle.md3": {
+      "triangles": 2913,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "subcaptain0_blade.md3": {
+      "triangles": 3116,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "subcaptain0_rifle.md3": {
+      "triangles": 2622,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform0_blade.md3": {
+      "triangles": 3084,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform0_rifle.md3": {
+      "triangles": 2590,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1718,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.069,
+            1.72
+          ],
+          "mean_recess": 2.395,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.046,
+          "cheek_brow_depth": [
+            3.066,
+            1.72
+          ],
+          "mean_recess": 2.393,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9783,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform1_blade.md3": {
+      "triangles": 3064,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1923,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 6.74,
+          "cheek_brow_depth": [
+            2.501,
+            2.282
+          ],
+          "mean_recess": 2.391,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 6.74,
+          "cheek_brow_depth": [
+            2.599,
+            2.139
+          ],
+          "mean_recess": 2.369,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform1_rifle.md3": {
+      "triangles": 2570,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1923,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 6.74,
+          "cheek_brow_depth": [
+            2.501,
+            2.282
+          ],
+          "mean_recess": 2.391,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.7268,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 6.74,
+          "cheek_brow_depth": [
+            2.599,
+            2.139
+          ],
+          "mean_recess": 2.369,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.9391,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform2_blade.md3": {
+      "triangles": 3116,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1873,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.112,
+          "cheek_brow_depth": [
+            3.116,
+            1.771
+          ],
+          "mean_recess": 2.443,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.112,
+          "cheek_brow_depth": [
+            3.116,
+            1.771
+          ],
+          "mean_recess": 2.443,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform2_rifle.md3": {
+      "triangles": 2622,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1873,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.112,
+          "cheek_brow_depth": [
+            3.116,
+            1.771
+          ],
+          "mean_recess": 2.443,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.544,
+              "iris": 0.7624,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.112,
+          "cheek_brow_depth": [
+            3.116,
+            1.771
+          ],
+          "mean_recess": 2.443,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform3_blade.md3": {
+      "triangles": 3095,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1832,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.055,
+          "cheek_brow_depth": [
+            3.022,
+            1.648
+          ],
+          "mean_recess": 2.335,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.993,
+              "iris": 0.9671,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.055,
+          "cheek_brow_depth": [
+            3.056,
+            1.651
+          ],
+          "mean_recess": 2.354,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.993,
+              "iris": 0.9671,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "uniform3_rifle.md3": {
+      "triangles": 2601,
+      "frames": 35,
+      "surfaces": 1,
+      "zero_area_peak": 0,
+      "max_eye_motion_residual": 0.1832,
+      "eyes": [
+        {
+          "side": -1,
+          "pupil_x": 7.055,
+          "cheek_brow_depth": [
+            3.022,
+            1.648
+          ],
+          "mean_recess": 2.335,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.993,
+              "iris": 0.9671,
+              "pupil": 1.0
+            }
+          }
+        },
+        {
+          "side": 1,
+          "pupil_x": 7.055,
+          "cheek_brow_depth": [
+            3.056,
+            1.651
+          ],
+          "mean_recess": 2.354,
+          "visible_area_fraction": {
+            "0": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "35": {
+              "ivory": 1.0,
+              "iris": 1.0,
+              "pupil": 1.0
+            },
+            "70": {
+              "ivory": 0.993,
+              "iris": 0.9671,
+              "pupil": 1.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "native": {
+    "guard0": {
+      "poses": {
+        "idle": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "uniform0_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "uniform0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 6767,
+        "blade": 2420
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "guard1": {
+      "poses": {
+        "idle": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "uniform1_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "uniform1_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 6766,
+        "blade": 2434
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "guard2": {
+      "poses": {
+        "idle": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "uniform2_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "uniform2_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 6773,
+        "blade": 2433
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "guard3": {
+      "poses": {
+        "idle": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "uniform3_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "uniform3_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 6772,
+        "blade": 2443
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "subcaptain": {
+      "poses": {
+        "idle": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "subcaptain0_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "subcaptain0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 6734,
+        "blade": 2439
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "machete": {
+      "poses": {
+        "idle": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 0,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 2,
+          "views": [
+            82
+          ]
+        },
+        "blade": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 9,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "bandit0_blade.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 0,
+        "blade": 2812
+      },
+      "wrong_weapon_pixels_peak": 0
+    },
+    "carbine": {
+      "poses": {
+        "idle": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "walk": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 20,
+          "views": [
+            82
+          ]
+        },
+        "pain": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 11,
+          "views": [
+            82
+          ]
+        },
+        "carbine-held": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 18,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "carbine-fire": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 21,
+          "views": [
+            82
+          ]
+        },
+        "reload": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 22,
+          "views": [
+            82
+          ]
+        },
+        "crouch-fire": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 27,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        },
+        "fall-start": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 12,
+          "views": [
+            82
+          ]
+        },
+        "fall-turn": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 33,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "fall-impact": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 34,
+          "views": [
+            82
+          ]
+        },
+        "fall-settle": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 15,
+          "views": [
+            0,
+            82
+          ]
+        },
+        "crouch-reload-late": {
+          "mesh": "bandit0_rifle.md3",
+          "mesh_frame": 28,
+          "views": [
+            82
+          ]
+        }
+      },
+      "marker_pixels": {
+        "rifle": 13386,
+        "blade": 0
+      },
+      "wrong_weapon_pixels_peak": 0
+    }
+  },
+  "marked_run": {
+    "release": "CaelumArgenteum-5.18.46-revision",
+    "release_sha256": "e4114a753e81405e43e3f119867837cf9523911e4f12ff61be01ee86b2984e00",
+    "overlay_sha256": "b853fff90c5a401a21991845c1e917aead814e7043a72881d3ca60720b6b0d80",
+    "matched_final_runtime_resources": 25
+  },
+  "framebuffer_retry": "The late-presented side view of the machete bandit at impact failed its encoded pose stamp and was reacquired in the final packaged game. Its actor, DOMI W, native height and visual stamp were verified in the retake.",
+  "hall": {
+    "record": "build/npc978/hall46-atlas/prueba-z996_c6w/resultados.json",
+    "fixture_sha256": "8eb9edc7572bf3b77e5cc70acb9f57f68cdc47981d0fe4bc4d7bc949f6d444eb",
+    "present": 107,
+    "G": [
+      82,
+      83,
+      84,
+      85
+    ],
+    "F": [
+      1,
+      2,
+      3,
+      0
+    ]
+  }
+}

@@ -5825,6 +5825,7 @@ Graphic "CA518_DOMIZ0_1", 142, 88 { Patch "graphics/caelum/death_repair/domingo-
 #include "caelum/data/wardrobe.textures"
 #include "caelum/data/water_furniture.textures"
 #include "graphics/caelum/port-wardrobe.textures"
+#include "graphics/caelum/troop-death.textures"
 
 #include "caelum/data/tarot_fronts.textures"
 

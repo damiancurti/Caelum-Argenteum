@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.45** - 2026-11-29.
+Documentation version: **5.18.46** - 2026-11-29.
+
+## 5.18.46 - Port soldiers and road bandits in 3D (#985)
+
+The four live human combatant classes and the four saved guard appearances use single-surface native meshes. Sabres, machetes, kite shields and carbines follow their movement and attack frames. Comparison uses the same Barracas save and cameras for each population.
+
+GZDoom 4.14.2 rendered the four campaign classes and all four guard faces through attack, reload, recoil and death. The audit compared 130 marked and 130 color views and checked 252 frame bindings. Re-export reproduced the twelve MD3 meshes and six skins byte for byte. The inspection hall cycled through all 107 figures with sound off. G visits the four troop roles and F changes the guard's face.
+
+On the Ryzen 9 5950X and RTX 3070 Ti at 1280 × 720 Vulkan, the modeled troops averaged 66.39 FPS at 160 combatants, 45.49 at 400, 37.93 at 650, 25.72 at 800 and 1.72 at 1,590 (plus 12 siege machines) facing outward from the southern gate. These are medians of two matched runs with reversed package order. The p95 frame time reached 30.28 ms at 400 and 39.41 ms at 650. In a separate room showing 64 real guards with AI held still, the sprites averaged 897.29 FPS and the models 806.46 FPS. Across 36 native runs and 64 windows, the paired game-state and camera checks agreed. At the smallest matched active checkpoint, 60 combatants averaged 72.48 FPS, with a median p95 of 17.50 ms. The two individual p95 values were 19.29 and 15.71 ms; this did not establish a repeatable 16.67-ms budget. The complete project validator reported zero errors. Results and interval traces are in `assets/validation_troop_performance/`.
 
 ## 5.18.45 - Solid atlas dwellings and framed street entrances (#981)
 

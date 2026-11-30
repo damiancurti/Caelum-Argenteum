@@ -3,7 +3,7 @@ class CaelumPortWardrobeData : Object play
 {
     const REVISION=1;
     const FACE_COUNT=4;
-    const FRAME_COUNT=17;
+    const FRAME_COUNT=20;
 
     static int SpriteFor(Actor body,int face)
     {
@@ -24,7 +24,11 @@ class CaelumPortWardrobeData : Object play
         if(body.sprite==body.WardrobeWalkSprite)return 1+f%2;
         if(body.sprite==body.WardrobeMeleeSprite)
         {
-            if(f>=18)return f==18?6:f==19?7:8;
+            if(f>=18)
+            {
+                static const int fall[]={6,7,17,18,19,8,8,8};
+                return fall[Clamp(f-18,0,7)];
+            }
             if(f>=10)return f<=13?3:4;
             return 5;
         }
@@ -42,6 +46,12 @@ class CaelumPortWardrobeRegistry : Actor
         V9G1 ABCDEFGHIJKLMNOPQ 1;
         V9G2 ABCDEFGHIJKLMNOPQ 1;
         V9G3 ABCDEFGHIJKLMNOPQ 1;
+        Stop;
+    FallExtension:
+        V9G0 RST 1;
+        V9G1 RST 1;
+        V9G2 RST 1;
+        V9G3 RST 1;
         Stop;
     }
 }
