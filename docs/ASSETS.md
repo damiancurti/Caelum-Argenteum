@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.52** - 2026-11-30.
+Documentation version: **5.18.53** - 2026-11-30.
+
+## 5.18.53 - Spanish playing card illustrations (#1001)
+
+The 48 traditional faces and patterned back come from Basquetteur's Baraja española completa under CC BY-SA 3.0. The extended Trucazo deck adds distinct ten-pip cards and queens. The two Chinchón jokers share a face. Source and modifications are credited in src/licenses/SPANISH_CARDS.txt. Rebuild the PNGs with assets/generators/build_spanish_cards.py.
 
 ## Coverage of torso armour, gloves and boots (#998)
 

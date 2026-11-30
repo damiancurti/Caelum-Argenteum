@@ -189,7 +189,7 @@ class CaelumTrucazoMenu : ListMenu
             for(int i=0;i<int(match.Sides[OwnSide()].Hand.Size());i++)
             {
                 if(match.Sides[OwnSide()].Used[i])continue;
-                let texture=TexMan.CheckForTexture(CaelumTarotArt.FrontPath(match.Sides[OwnSide()].Hand[i]),TexMan.Type_Any);
+                let texture=TexMan.CheckForTexture(CaelumPlayingCards.FrontPath(match.Sides[OwnSide()].Hand[i]),TexMan.Type_Any);
                 if(!texture.IsValid())continue;
                 let size=TexMan.GetScaledSize(texture);double scale=Min(92/size.X,120/size.Y);
                 Pointer.Add(i+1,22+i*105+(92-size.X*scale)/2,390,size.X*scale,size.Y*scale);
@@ -225,7 +225,7 @@ class CaelumTrucazoMenu : ListMenu
     }
     static void Card(int card,double x,double y,double width,double height,double alpha=1)
     {
-        let texture=TexMan.CheckForTexture(card<0?CaelumTarotArt.BackPath():CaelumTarotArt.FrontPath(card),TexMan.Type_Any);
+        let texture=TexMan.CheckForTexture(card<0?CaelumPlayingCards.BackPath():CaelumPlayingCards.FrontPath(card),TexMan.Type_Any);
         if(!texture.IsValid())return;
         let size=TexMan.GetScaledSize(texture);
         double scale=Min(width/size.X,height/size.Y);

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.52** - 2026-11-30.
+Documentation version: **5.18.53** - 2026-11-30.
+
+## 5.18.53 - Spanish playing card illustrations (#1001)
+
+Traditional and extended tabletop matches now draw a licensed Spanish deck. The underlying inventory IDs, scoring and Tarot collection keep their existing identities. GZDoom 4.14.2 resolved all 56 distinct Trucazo faces, the back and the joker in the standalone build. A second export reproduced all 58 PNG hashes.
 
 ## 5.18.52 - Progressive coverage of modular torso armour, gloves and boots (#998)
 

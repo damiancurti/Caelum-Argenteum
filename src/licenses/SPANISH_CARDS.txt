@@ -1,0 +1,10 @@
+Tabletop playing cards
+Baraja española completa by Basquetteur (Wikimedia Commons)
+https://commons.wikimedia.org/wiki/File:Baraja_espa%C3%B1ola_completa.png
+Licensed under Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The 48 traditional faces and back were cropped from the original sheet.
+Caelum Argenteum added four ten-pip cards, four queens and a joker for the
+extended games. All images in graphics/caelum/naipes are distributed under
+the same CC BY-SA 3.0 license. No endorsement by the artist is implied.

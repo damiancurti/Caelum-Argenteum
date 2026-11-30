@@ -73,9 +73,24 @@
         "LICENSE.md",
         "docs/ASSETS.md"
       ]
+    },
+    "spanish-cards": {
+      "origin": "Basquetteur's traditional Spanish playing cards, including project adaptations",
+      "permission": "CC BY-SA 3.0 Unported",
+      "references": [
+        "src/licenses/SPANISH_CARDS.txt",
+        "assets/source/spanish_cards/baraja.png",
+        "assets/generators/build_spanish_cards.py"
+      ]
     }
   },
   "rules": [
+    {
+      "decision": "spanish-cards",
+      "patterns": [
+        "graphics/caelum/naipes/*"
+      ]
+    },
     {
       "patterns": [
         "fonts/**"
