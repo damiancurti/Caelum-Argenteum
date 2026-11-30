@@ -1,0 +1,4 @@
+CA993-REVIEW | Origin: 5.18.49 / #993
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open the equipment fitting room and press A and D to switch weapons. Press E, H, V, M or B and then F3 to inspect another slot or body. Press C to compare the selected piece and the full set.
+Expected: The weapon stays selected while the other slots and the character change. A two-handed weapon hides the shield, and switching back to a compatible weapon restores the chosen shield.
