@@ -132,6 +132,13 @@ def generate(identities=range(14),check=False):
                     row["sculpt"]="assets/generators/fitted_armour_sculpt.py"
                     row["base_skin_sha256"]=sha256((MODELS/"players/gear"/(key+".png")).read_bytes()).hexdigest()
         print("Fitted 12 modules in both banks for body",identity,flush=True)
+    # Both complete entry points and selective rebakes serialize the same order.
+    order=("module","category","item","source","frames","surfaces","sha256","finish_sha256",
+           "body_fit_sha256","action_body_fit_sha256","sculpt","base_skin_sha256")
+    roster=[{**{key:row[key] for key in order if key in row},**row}
+            if "body_fit_sha256" in row else row for row in roster]
+    actions["models"]=dict(sorted(actions["models"].items()))
+    ankle_hashes=dict(sorted(ankle_hashes.items(),key=lambda pair:int(pair[0])))
     report={"issue":998,"banks":{"players":33,"actions":60},"identity_order":"CaelumAppearance.Identity 0-13",
             "method":"Each garment is built in horizontal sections of the actual body mesh. A fitted vertex follows its supporting triangle through the original animation or action bank. Smooth weighted sections follow each thigh and pelvis beneath the loose robe.",
             "gear":"gear/a{slot}_{kind}.md3 for identity 0. Append _b{identity} for identities 1-13. All identities use the base gear skin for their current tier.",

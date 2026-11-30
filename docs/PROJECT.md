@@ -1,6 +1,6 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.51** - 2026-11-30.
+Documentation version: **5.18.52** - 2026-11-30.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 

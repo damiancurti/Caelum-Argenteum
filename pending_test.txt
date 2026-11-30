@@ -12,3 +12,8 @@ CA997-REVIEW | Origin: 5.18.51 / #997
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Compare the wand and dagger using A or D and G. Inspect the utility staff and each scepter tier from the front and side.
 Expected: The wand is dagger-length, the utility staff and scepter are slimmer. The hand holds the grip during the preview poses and each tier retains its finish.
+
+CA998-REVIEW | Origin: 5.18.52 / #998
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: In the silent fitting room choose V, M or B and press C to view that part by itself. Cycle the four types, rotate the body, change body with F2 or F3, sit with S, and use G and T to compare the pickup and its finish.
+Expected: The torso, gloves and boots cover the requested anatomical landmarks and follow the body. Medium and heavy have distinct thickness. The corresponding ground model shows the same garment and finish.
