@@ -8721,3 +8721,11 @@ CA_ATLAS_WATER_HIGH = "cota alta";
 CA_ATLAS_RAIL_LEFT = "desvío izquierdo";
 CA_ATLAS_RAIL_STRAIGHT = "vía recta";
 CA_ATLAS_RAIL_RIGHT = "desvío derecho";
+[enu default]
+CA_WILD_CAPYBARA = "Capybara";
+CA_WILD_RHEA = "Greater rhea";
+CA_WILD_GUANACO = "Guanaco";
+[es]
+CA_WILD_CAPYBARA = "Carpincho";
+CA_WILD_RHEA = "Ñandú";
+CA_WILD_GUANACO = "Guanaco";

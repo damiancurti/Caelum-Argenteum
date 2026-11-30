@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `ca7b1854fc00e9e1c993f846095df24282e0fd5bfce8d31eac084822922a6b15`. Locations include every definition; the last one per language wins.
+SHA-256: `9c142979fecd8ddab982f5ee6fb7eaa0a56571818269431034d1f0582b0cdb53`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -236,6 +236,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_WEAPON | 56 | CA_WEAPON_AIR_COST | CA_WEAPON_TYPE_WAR_AXE |
 | CA_WEATHER | 19 | CA_WEATHER_CALM | CA_WEATHER_WIND_VALUE |
 | CA_WEEK | 7 | CA_WEEK_0 | CA_WEEK_6 |
+| CA_WILD | 3 | CA_WILD_CAPYBARA | CA_WILD_RHEA |
 | CA_WORLD | 21 | CA_WORLD_CLOCK_LIMBO | CA_WORLD_VISITED |
 | CA_ZUPAY | 1 | CA_ZUPAY_COLOSSUS_NAME | CA_ZUPAY_COLOSSUS_NAME |
 | CNTRLMNU_ACTION | 2 | CNTRLMNU_ACTION | CNTRLMNU_ACTION_TITLE |

@@ -1,0 +1,10 @@
+{
+  "species": {
+    "Capybara": {"spanish": "Carpincho", "english": "Capybara", "scientific": "Hydrochoerus hydrochaeris", "sheets": [19,20,21,23,24,25,26,42,44], "group": 3, "radius": 15, "height": 27, "step": 3, "range": 175},
+    "Rhea": {"spanish": "Ñandú", "english": "Greater rhea", "scientific": "Rhea americana", "sheets": [7,8,9,10,11,12,13,22], "group": 3, "radius": 13, "height": 58, "step": 5, "range": 225},
+    "Guanaco": {"spanish": "Guanaco", "english": "Guanaco", "scientific": "Lama guanicoe", "sheets": [29,31,34,53,54,56,57,58], "group": 3, "radius": 17, "height": 66, "step": 5, "range": 225}
+  },
+  "groups_per_map": 2,
+  "road_offset_metres": [12,23],
+  "flock_spacing_metres": 4
+}

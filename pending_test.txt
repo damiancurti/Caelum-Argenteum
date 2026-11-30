@@ -17,3 +17,8 @@ CA942-PLANTS-01 | Origin: 5.18.25 / #942
 Prerequisites: standalone atlas review.
 Steps: Review the vegetation beside the routes in the Delta and Misiones. Save beside a group, leave and return to it.
 Expected: The regional trees and understory remain in the same places, their paths stay open, and the group retains one plant at each position.
+
+CA943-FAUNA-01 | Origin: 5.18.26 / #943
+Prerequisites: standalone habitat review.
+Steps: Choose carpincho, ñandú and guanaco in the terminal. Watch each group at rest and walking, approach it, then save and reload in its habitat.
+Expected: Each model is recognizable, moves locally without hostility and persists without additional copies.

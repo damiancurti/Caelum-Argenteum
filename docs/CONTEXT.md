@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.25** - 2026-11-28.
+Documentation version: **5.18.26** - 2026-11-28.
 
-5.18.22: Campaign atlas layouts and regional surfaces in review. Model checks accepted. See HISTORY.
+5.18.26: Atlas houses, regional planting, wildlife and siege measurements in review. See HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.
