@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.41** - 2026-11-29.
+Documentation version: **5.18.42** - 2026-11-29.
+
+## 5.18.42 - Named residents, prisoners and Palomo in 3D (#978)
+
+Nine production actors share the native pose bindings used in their campaign and review appearances. The four clothing variants retain their assigned material colors. Palomo has a sculpted pigeon head and six articulated dialogue reactions.
 
 ## 5.18.41 - Combined player and enemy animation hall (#976)
 

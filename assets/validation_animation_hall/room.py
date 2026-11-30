@@ -30,6 +30,8 @@ EXTRAS = (
     ("CaelumHuntGuardian", "Guardián de la cacería"), ("CaelumTarotAutomaton", "Autómata del Tarot"),
 )
 
+RESIDENTS = tuple(kind for kind, _ in EXTRAS[1:9]) + ("CaelumPalomo",)
+
 def roster():
     figures = [("CaelumPlayer", f"{family} · {sex}") for family in FAMILIES for sex in ("masculino", "femenino")]
     entries = json.loads((ROOT / "assets/bestiary/CATALOGUE.json").read_bytes())["entries"]
@@ -41,6 +43,7 @@ def roster():
     if len(figures) != 105:
         raise ValueError("The attack catalogue changed. Check the placement of its special performers.")
     figures.append(("CaelumDomingoPilotBody", "Domingo · descanso y gestos"))
+    figures.append(("CaelumPalomo", "Palomo"))
     return figures
 
 def positions(figures):
@@ -52,6 +55,8 @@ def positions(figures):
     for slot, (actor, _) in enumerate(figures[14:], 14):
         if actor=="CaelumDomingoPilotBody":
             places[slot]=(445, -5)
+        elif actor in RESIDENTS:
+            places[slot]=((RESIDENTS.index(actor)-4)*132,630)
         elif actor in featured:
             places[slot] = featured[actor]
         else:
@@ -102,17 +107,21 @@ def controls(folder, check, visibility):
               "con_notifytime 0","freelook true","r_drawplayersprites false"]
     moves={"w":"+forward","a":"+moveleft","s":"+back","d":"+moveright","1":"netevent hall_home","2":"netevent hall_focus 1",
            "3":"netevent hall_focus 32","4":"netevent hall_focus 33","5":"netevent hall_focus 73","6":"netevent hall_focus 92","7":"netevent hall_focus 106",
+           "8":"netevent hall_residents","9":"netevent hall_focus 107",
            "pgup":"netevent hall_next -1","pgdn":"netevent hall_next 1","rightarrow":"netevent hall_action 1",
            "leftarrow":"netevent hall_action -1","space":"netevent hall_pause","r":"netevent hall_auto"}
     settings.extend(f'bind {key} "{value}"' for key,value in moves.items())
     if check:
         sequence=["wait 100","netevent hall_test","wait 19","screenshot conjunto.png","wait 25",
                          "netevent hall_focus 33","wait 10","screenshot zupay.png","wait 8","netevent hall_focus 1",
-                         "wait 260","screenshot tarot.png","wait 420","netevent hall_action 1","wait 8",
+                         "wait 260","screenshot tarot.png","wait 800","netevent hall_action 1","wait 8",
                          "netevent hall_pause","wait 15","netevent hall_next 1","wait 12","netevent hall_auto","wait 10",
                          "netevent hall_focus 106","wait 8","netevent hall_sample 1 40","wait 12",
                          "screenshot domingo.png","wait 7","netevent hall_hide 1","wait 9","screenshot fondo-domingo.png",
-                         "wait 7","netevent hall_hide 0","wait 8","quit"]
+                         "wait 7","netevent hall_hide 0","wait 8"]
+        for _ in RESIDENTS:
+            sequence.extend(("netevent hall_residents","wait 3"))
+        sequence+=["netevent hall_sample 4 42","wait 12","screenshot palomo.png","wait 5","quit"]
         settings.append("; ".join(sequence))
     if visibility:
         # Pause every actor and isolate the selected one in an image pair.
@@ -139,13 +148,17 @@ def verify(folder, figures):
     for slot,present,steps,changes,poses,clips in rows:
         player=slot<=14
         racial=2 if slot<=2 else 1 if slot<=4 else 3 if slot<=6 else 0
-        if (not present or steps!=(511 if player else 63) or changes<4 or
+        if (not present or steps!=(511 if player else 16383 if figures[slot-1][0]=="CaelumPalomo" else 63) or changes<4 or
                 player and (poses!=31 or clips!=(0xff0 | (1<<racial)))):
             raise ValueError(f"Incomplete exhibit: {slot} {figures[slot-1]} {steps} {changes} {poses} {clips}")
-    for name in ("conjunto","zupay","tarot"):
+    for name in ("conjunto","zupay","tarot","palomo"):
         if not (folder/(name+".png")).is_file():
             raise ValueError("Missing native screenshot "+name)
-    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-15,"rest_pilot":1,
+    stations=[int(n) for n in re.findall(r"^HALL station (\d+)",text,re.M)]
+    expected=[i for kind in RESIDENTS for i,(actor,_) in enumerate(figures,1) if actor==kind]
+    if stations[-len(expected):]!=expected:
+        raise ValueError(f"Resident shortcut visited {stations[-len(expected):]}, expected {expected}")
+    return {"performers":len(rows),"players":14,"enemy_roster":len(rows)-16,"rest_pilot":1,"palomo":1,"resident_shortcut":expected,
             "minimum_frame_changes":min(row[3] for row in rows),"samples_per_modular_gesture":5}
 
 def main():

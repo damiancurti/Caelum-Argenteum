@@ -704,9 +704,29 @@ class CaelumAnchoredResident : CaelumCombatActor abstract
         A_CaelumBudgetedChase();
     }
 
+    // La ranura sigue la selección real del compañero, incluso tras cargar una partida anterior.
+    int ResidentWeaponVisualKey;
+    void SyncResidentWeapon()
+    {
+        let loadout=Companion!=null?Companion.Loadout:null;
+        if(loadout==null || !loadout.ManualWeapon)return;
+        let item=loadout.SelectedWeapon;
+        int kind=item!=null?item.ItemType:0;
+        bool tiered=kind==CaelumConstants.WEAPON_TYPE_SCEPTER || kind==CaelumConstants.WEAPON_TYPE_ORB
+            || kind>=CaelumConstants.WEAPON_TYPE_SUPPORT_BOOK;
+        int tier=item!=null && tiered?Clamp(item.Tier,1,3):1;
+        int key=item!=null?1+kind*3+tier-1:-1;
+        if(ResidentWeaponVisualKey==key)return;
+        String mesh=String.Format("w%d_%d",kind,tier);
+        A_ChangeModel('None',1,"models/caelum/players/gear",Name(mesh..".md3"),
+            1,"models/caelum/players/gear",Name(mesh..".png"),item==null?CMDL_HIDEMODEL:0);
+        ResidentWeaponVisualKey=key;
+    }
+
     override void Tick()
     {
         AdvanceResident();
+        SyncResidentWeapon();
         if(health>0)CaelumEnemyAttackView.Resident(self);
     }
 

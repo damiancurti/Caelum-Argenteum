@@ -60,6 +60,8 @@ class HallGuide : EventHandler
 {
     const TOTAL = @TOTAL@;
     const FORMS = 14;
+    const DOMINGO = 105;
+    const PALOMO = 106;
     const BEATS = 70;
     Actor figures[TOTAL];
     int viewed, clockTics;
@@ -103,7 +105,7 @@ class HallGuide : EventHandler
         {
             let pos=Spot(i);
             let defaults=GetDefaultByType(Source(i));
-            if(i==TOTAL-1)
+            if(i==DOMINGO)
             {
                 let body=Actor.Spawn('HallDomingo',(pos.x,pos.y,0),NO_REPLACE);
                 if(!body)continue;
@@ -112,7 +114,7 @@ class HallGuide : EventHandler
                 body.bInvisible=false;
                 figures[i]=body;
             }
-            else if(i<FORMS || i>=91)
+            else if(i<FORMS || (i>=91 && i<DOMINGO))
             {
                 let body=HallPlayer(Actor.Spawn((Class<Actor>)(Name(String.Format("HallForm%d",Family(i)))),(pos.x,pos.y,0),NO_REPLACE));
                 if(!body)continue;
@@ -234,9 +236,26 @@ class HallGuide : EventHandler
         }
     }
 
+    static clearscope int StepCount(int i)
+    {return i==PALOMO?14:i<FORMS?9:6;}
+
+    void PalomoFrame(Actor body,int step,int tick)
+    {
+        static const String tracks[]={"IdleBreathing","Walk","Run","Talk","Laugh","Anger","Joy","Surprise",
+            "Sadness","Thought","Pain","Death","RestSeated","RestLying"};
+        let base=GetDefaultByType('CaelumPalomo');
+        if(step==11)
+        {
+            if(tick<10)NativeFrame(body,base.FindState("Death"),0,6);
+            else if(tick<44)NativeFrame(body,base.FindState("DeathFall"),(tick-10)*12/34,6);
+            else NativeFrame(body,base.FindState("DeathRest"),0,2);
+        }
+        else NativeFrame(body,base.FindStateByString(tracks[step]),tick,20);
+    }
+
     int GroupStep(int i)
     {
-        return (clockTics/BEATS)%(i<FORMS?9:6);
+        return (clockTics/BEATS)%StepCount(i);
     }
 
     void Paint()
@@ -252,7 +271,8 @@ class HallGuide : EventHandler
                 let body=HallPlayer(fig);
                 body.Show(PlayerClip(body,step),Min(4,t*5/BEATS));
             }
-            else if(i==TOTAL-1)HallDomingo(fig).ShowRest(step,t,BEATS);
+            else if(i==DOMINGO)HallDomingo(fig).ShowRest(step,t,BEATS);
+            else if(i==PALOMO)PalomoFrame(fig,step,t);
             else Enemy(i,step,t);
             if(testing)
             {
@@ -275,7 +295,7 @@ class HallGuide : EventHandler
         if(!viewer || !figures[i])return;
         viewed=i;overview=false;
         let at=Spot(i);
-        double h=i<FORMS || i>=91?GetDefaultByType('CaelumPlayer').Height:GetDefaultByType(Source(i)).Height;
+        double h=i<FORMS || (i>=91 && i<DOMINGO)?GetDefaultByType('CaelumPlayer').Height:GetDefaultByType(Source(i)).Height;
         double r=GetDefaultByType(Source(i)).Radius;
         double d=Clamp(Max(h*1.65,r*2.5),40,250);
         viewer.SetOrigin((at.x+d*.20,at.y-d,0),false);
@@ -298,12 +318,17 @@ class HallGuide : EventHandler
     {
         if(level.MapName!="SALA976" || !ready)return;
         if(e.Name=='hall_focus')Focus(Clamp(e.Args[0]-1,0,TOTAL-1),e.Player);
+        else if(e.Name=='hall_residents')
+        {
+            int first=FORMS+59,last=FORMS+66;
+            Focus(viewed>=first && viewed<last?viewed+1:viewed==last?PALOMO:first,e.Player);
+        }
         else if(e.Name=='hall_next')Focus((viewed+TOTAL+e.Args[0])%TOTAL,e.Player);
         else if(e.Name=='hall_home')Panorama(e.Player);
-        else if(e.Name=='hall_action'){clockTics=Max(0,clockTics/BEATS+e.Args[0]+18)*BEATS;manual=true;paused=false;}
+        else if(e.Name=='hall_action'){clockTics=((GroupStep(viewed)+e.Args[0]+StepCount(viewed))%StepCount(viewed))*BEATS;manual=true;paused=false;}
         else if(e.Name=='hall_auto'){manual=false;paused=false;clockTics=0;}
         else if(e.Name=='hall_pause')paused=!paused;
-        else if(e.Name=='hall_sample'){clockTics=Clamp(e.Args[0],0,8)*BEATS+Clamp(e.Args[1],0,BEATS-1);paused=true;}
+        else if(e.Name=='hall_sample'){clockTics=Clamp(e.Args[0],0,StepCount(viewed)-1)*BEATS+Clamp(e.Args[1],0,BEATS-1);paused=true;}
         else if(e.Name=='hall_hide')figures[viewed].bInvisible=e.Args[0]!=0;
         else if(e.Name=='hall_test'){testing=true;testStart=level.time;clockTics=0;manual=false;paused=false;}
     }
@@ -314,7 +339,7 @@ class HallGuide : EventHandler
         if(!ready){SetUp();Panorama(0);}
         Paint();
         if(!paused)clockTics=manual?(clockTics/BEATS)*BEATS+(clockTics+1)%BEATS:clockTics+1;
-        if(testing && level.time-testStart==9*BEATS)
+        if(testing && level.time-testStart==14*BEATS)
         {
             for(int i=0;i<TOTAL;i++)
                 Console.Printf("HALL audit %d %d %d %d %d %d",i+1,figures[i]!=null,seen[i],changes[i],
@@ -328,15 +353,16 @@ class HallGuide : EventHandler
         if(level.MapName!="SALA976" || !ready)return;
         static const String playerNames[]={"Habilidad de raza","Invocación de clase","Descarga de clase","Sello","Tarot","Aturdimiento","Esquiva","Cambio de arma","Recarga"};
         static const String enemyNames[]={"Ataque","Ataque alternativo","Marcha","Dolor","Caída","Reposo"};
-        int stage=(clockTics/BEATS)%(viewed<FORMS?9:6);
+        int stage=(clockTics/BEATS)%StepCount(viewed);
         String title=overview?"Sala de animaciones":TitleOf(viewed);
-        String motion=viewed<FORMS?playerNames[stage]:enemyNames[stage];
+        static const String palomoMoves[]={"Respirar","Caminar","Correr","Hablar","Reír","Enojo","Alegría","Sorpresa","Tristeza","Reflexión","Dolor","Caída","Sentado","Acostado"};
+        String motion=viewed==PALOMO?palomoMoves[stage]:viewed<FORMS?playerNames[stage]:enemyNames[stage];
         if(viewed<FORMS && stage==0 && !overview)
         {
             static const String racial[]={"Resolución humana","Alcance caelith","Ardid duende","Instinto animal"};
             motion=racial[Min(3,viewed/2)];
         }
-        if(viewed>=FORMS && viewed<TOTAL-1 && stage<2)
+        if(viewed>=FORMS && viewed<DOMINGO && stage<2)
         {
             int enemy=viewed-FORMS;
             if(Zupay(enemy))motion=stage==0?"Golpe contra el suelo":"Lanzamiento";
@@ -347,13 +373,13 @@ class HallGuide : EventHandler
             else if(enemy<58)motion=stage==0?"Cuerpo a cuerpo":"Ataque a distancia";
         }
         static const String restNames[]={"Sentarse","Comer","Beber","Levantarse","Acostarse","Incorporarse"};
-        if(viewed==TOTAL-1)motion=restNames[stage];
-        String line=overview?"Jugadores y enemigos en movimiento":String.Format("%d/%d  ·  %s",viewed+1,TOTAL,motion);
+        if(viewed==DOMINGO)motion=restNames[stage];
+        String line=overview?String.Format("%d figuras en movimiento",TOTAL):String.Format("%d/%d  ·  %s",viewed+1,TOTAL,motion);
         if(paused)line=line.."  ·  Pausa";
         else if(manual)line=line.."  ·  Repetición";
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(title)/2,8,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(line)/2,21,line,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
-        String help="1 Panorama   2 Jugadores   3 Mandinga   4 Zupay   5 Rata   6 Clones   7 Domingo";
+        String help="1 Sala  2 Jugadores  3 Mandinga  4 Zupay  5 Rata  6 Clones  7 Domingo  8 Residentes  9 Palomo";
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(help)/2,331,help,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         help="RePág/AvPág Figura   Izq/Der Gesto   Espacio Pausa   R Automático";
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(help)/2,344,help,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
