@@ -1,6 +1,15 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.43** - 2026-11-29.
+Documentation version: **5.18.44** - 2026-11-29.
+
+## Sculpted bestiary portraits (#980)
+
+Thirty-five creatures with formerly projected or painted facial detail now have
+modeled sockets and stylized material planes on their rest, attack and fall meshes.
+The original opaque hood of Tanu covers its eyes. Exposed eyes sit beneath their
+orbital rims. The painted model textures accepted in #906 retain their source pixels.
+The model census, depth and visibility checks, and four native views per creature
+are in `assets/validation_bestiary_portraits/`.
 
 ## Mansion cast and prisoners in 3D (#978)
 

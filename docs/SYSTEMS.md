@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.43** - 2026-11-29.
+Documentation version: **5.18.44** - 2026-11-29.
 
 ## Neutral wildlife of the regional atlas (#979)
 

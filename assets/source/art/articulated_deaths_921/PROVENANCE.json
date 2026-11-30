@@ -2,7 +2,7 @@
   "CaelumBestiary027": {
     "source": "assets/source/art/distinct_forms_822",
     "model": "src/models/caelum/folklore/distinctforms/luzmala_fall.md3",
-    "sha256": "73c019b8d83dd2408073f09997c0316f86b01afd0ed1cb05433d1d5bb7278c6b",
+    "sha256": "6f7f9f8a2d7135d7f0d84cb3380870d94585ec7af2e7ae04c415fa46dab6e98c",
     "heights": [
       100.551,
       88.809,
@@ -15,11 +15,11 @@
   "CaelumBestiary028": {
     "source": "assets/source/art/heads_803",
     "model": "src/models/caelum/folklore/heads/umita_fall.md3",
-    "sha256": "2ec5660757c9e20e7476830d3a82595c79582684dfde21b966fe777ce7075b75",
+    "sha256": "5842918146a8eeb46faa46a48e7ae0271e4795c3e3b8c36f8af07c497daec437",
     "heights": [
-      101.502,
-      99.14,
-      98.179,
+      101.726,
+      100.261,
+      99.326,
       81.463,
       72.889,
       74.801
@@ -106,7 +106,7 @@
   "CaelumBestiary056": {
     "source": "assets/source/art/distinct_forms_822",
     "model": "src/models/caelum/folklore/distinctforms/huayrapuca_fall.md3",
-    "sha256": "5c0533299d626ec9fe97a04e8abd1fea6bf58403344d7118e579905af622f5ae",
+    "sha256": "ad4cbd17e15c7e45626d4e654e9e18bbd4ebf795adafa6ab29ec20708b596aac",
     "heights": [
       100.375,
       104.72,

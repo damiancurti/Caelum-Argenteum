@@ -374,6 +374,54 @@
           "width_y": 7,
           "width_z": 5,
           "depth": 2
+        },
+        {
+          "depth": -5.4,
+          "y": -9.844,
+          "z": 65.288,
+          "width_y": 4.83,
+          "width_z": 3.996,
+          "source_issue": 980
+        },
+        {
+          "depth": 1.44,
+          "y": -9.844,
+          "z": 69.824,
+          "width_y": 5.75,
+          "width_z": 2.214,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.72,
+          "y": -9.844,
+          "z": 61.238,
+          "width_y": 4.6,
+          "width_z": 1.998,
+          "source_issue": 980
+        },
+        {
+          "depth": -5.4,
+          "y": 11.592,
+          "z": 65.072,
+          "width_y": 4.83,
+          "width_z": 3.996,
+          "source_issue": 980
+        },
+        {
+          "depth": 1.44,
+          "y": 11.592,
+          "z": 69.608,
+          "width_y": 5.75,
+          "width_z": 2.214,
+          "source_issue": 980
+        },
+        {
+          "depth": 0.72,
+          "y": 11.592,
+          "z": 61.022,
+          "width_y": 4.6,
+          "width_z": 1.998,
+          "source_issue": 980
         }
       ],
       "part": "cranium",
@@ -385,12 +433,12 @@
       "name": "scalp",
       "material": "hair",
       "center": [
-        -4,
+        -6.6,
         0,
         59
       ],
       "radii": [
-        19,
+        16.4,
         21,
         28
       ],

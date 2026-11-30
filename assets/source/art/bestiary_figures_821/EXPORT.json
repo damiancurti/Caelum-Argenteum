@@ -936,7 +936,7 @@
             0.0
           ],
           "max": [
-            15.8839874169484,
+            15.883987389431455,
             30.442123262532014,
             100.39316503828401
           ]
@@ -998,7 +998,7 @@
           "max": [
             29.911671485105554,
             30.442123262532014,
-            85.31611125094565
+            85.31611122724512
           ]
         },
         {
@@ -1242,7 +1242,7 @@
             0.0
           ],
           "max": [
-            9.608783565162533,
+            9.606515623789594,
             15.566298653102887,
             99.73023934999688
           ]
@@ -1548,7 +1548,7 @@
             0.0
           ],
           "max": [
-            14.7162147739214,
+            14.716214773915027,
             32.526050473339836,
             102.96157060695933
           ]
@@ -1586,7 +1586,7 @@
           "max": [
             31.94179199827158,
             32.526050473339836,
-            87.46649986220041
+            87.46650342143136
           ]
         },
         {
@@ -1598,7 +1598,7 @@
           "max": [
             41.0818114145852,
             32.526050473339836,
-            87.22538417341791
+            87.22538773264885
           ]
         },
         {
@@ -1610,7 +1610,7 @@
           "max": [
             35.277808826412155,
             32.526050473339836,
-            80.19572184546091
+            80.19572184545541
           ]
         },
         {
@@ -1646,7 +1646,7 @@
           "max": [
             49.12057936030649,
             32.526050473339836,
-            28.54099692868683
+            28.54099692868016
           ]
         },
         {
@@ -1658,7 +1658,7 @@
           "max": [
             49.29937245680812,
             32.526050473339836,
-            24.914056391111387
+            24.914056391104758
           ]
         },
         {
@@ -1668,7 +1668,7 @@
             0.0
           ],
           "max": [
-            14.384502500790655,
+            14.384502500783956,
             32.526050473339836,
             99.26082485233917
           ]
@@ -1680,7 +1680,7 @@
             0.0
           ],
           "max": [
-            15.02764450178541,
+            15.02764450177871,
             32.526050473339836,
             99.67442912141911
           ]
@@ -1692,7 +1692,7 @@
             0.0
           ],
           "max": [
-            14.384502500790655,
+            14.384502500783956,
             32.526050473339836,
             99.26082485233917
           ]
@@ -1704,7 +1704,7 @@
             0.0
           ],
           "max": [
-            13.727198030936258,
+            13.727198030929573,
             32.526050473339836,
             98.81382468033334
           ]
@@ -1718,7 +1718,7 @@
           "max": [
             47.74815974744737,
             32.526050473339836,
-            24.354649440733986
+            24.354649440727393
           ]
         }
       ],
@@ -1758,7 +1758,7 @@
             0.0
           ],
           "max": [
-            11.276893464935183,
+            11.27689346449652,
             17.880264336392866,
             100.0
           ]
@@ -1770,7 +1770,7 @@
             0.0
           ],
           "max": [
-            11.276893464935183,
+            11.27689346449652,
             17.880264336392866,
             100.0
           ]
@@ -1782,7 +1782,7 @@
             0.0
           ],
           "max": [
-            11.276893464935183,
+            11.27689346449652,
             17.880264336392866,
             100.0
           ]
@@ -1806,7 +1806,7 @@
             0.0
           ],
           "max": [
-            11.276893464935183,
+            11.27689346449652,
             17.880264336392866,
             100.0
           ]
@@ -1854,7 +1854,7 @@
             0.0
           ],
           "max": [
-            15.301906821848297,
+            15.301906821431105,
             17.880264336392866,
             99.45233728302226
           ]
@@ -1892,7 +1892,7 @@
           "max": [
             39.96001896858564,
             17.880264336392866,
-            93.96776193652289
+            93.96776191688716
           ]
         },
         {
@@ -1904,7 +1904,7 @@
           "max": [
             43.51486668528054,
             17.880264336392866,
-            92.51161737591326
+            92.5116173562775
           ]
         },
         {
@@ -1952,7 +1952,7 @@
           "max": [
             52.27622676524736,
             17.880264336392866,
-            22.001066335415118
+            22.001066334978127
           ]
         },
         {
@@ -1964,7 +1964,7 @@
           "max": [
             52.46927057757519,
             17.880264336392866,
-            23.236523098438063
+            23.236523098003666
           ]
         },
         {
@@ -2046,12 +2046,13 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/42_maip.png": "5af7918077c697dfde9974acc7182e1ab9a4a3b09a339cf04ef9cf7009e70d1f",
     "assets/source/art/bestiary_figures_821/materials.png": "0550864e23e7062e3f18d7394aebc20494e1fe1e5548dc88d47388c2f13d2c71",
     "assets/source/art/bestiary_figures_821/embroidered/materials.png": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
-    "assets/source/art/bestiary_figures_821/ANIMATION.json": "fa4c1fe69d02325c74c7bd89dfc48bb3422215ec15d4b27d5f9295d39959d83c",
+    "assets/source/art/bestiary_portraits_980/materials/bestiary_figures_821/materials.png": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d",
+    "assets/source/art/bestiary_figures_821/ANIMATION.json": "a05bb5eb7eba732ed8ad6c2477dd07e1c93f38f492b941fc3e1fb9b3d423fa75",
     "assets/source/art/bestiary_figures_821/PROVENANCE.json": "0b249f6f1e6180698e783dc910615a5bc50a7a4ae62df85b5ab66369d9a45d9e",
-    "assets/source/art/bestiary_figures_821/curupi.json": "d0a698b57eb5d50a230874f8d296de5a8250872ee68061687abca5470dce7a33",
-    "assets/source/art/bestiary_figures_821/gualicho.json": "f319dee351ef77e03293eb07c6bad85f728d8410fb62bee6386bd4075969ea5e",
-    "assets/source/art/bestiary_figures_821/urituorko.json": "688d11c63e888ca4ea2e630128cdfa1e88339aff028eba85a5c8b6bcff108235",
-    "assets/source/art/bestiary_figures_821/maip.json": "aa5d1b664a5a5cf2a4dc9fb4fa33ba3ca761669267364379b6b086992184e34e",
+    "assets/source/art/bestiary_figures_821/curupi.json": "81ae16dccfdba317ce0ebadeeebdf8024a959f53a4eb6980756524c64ef6c7ed",
+    "assets/source/art/bestiary_figures_821/gualicho.json": "d9726d6b5237a0468b1b2e7f37ab8500b383a30cdc24790a5f02592c1ea94180",
+    "assets/source/art/bestiary_figures_821/urituorko.json": "98727f43cbb9e65cd87c3dfa90145d4a465c2c1af65bc1868fc1d2b8817dc398",
+    "assets/source/art/bestiary_figures_821/maip.json": "f43cf79aecb0c61a105d08245f338f8c4ef69345aec798e9477b9cbfdd08c2ac",
     "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_bestiary_figure_models.py": "2e0949f9352250ad9c64affea072b7898cb88e1c0605aed18673379f4352625f",
     "assets/generators/generate_head_apparition_models.py": "eb2e99ee0a9b479894d886c03566c7a3597b0f818b28d0984fcc9ad09983fb1d",
@@ -2067,18 +2068,18 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/bestiaryfigures/materials.png": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
-    "models/caelum/folklore/bestiaryfigures/curupi.md3": "40fafb0b2af2449caae9d10eda4674314e9f44f60c83a6fa9fd5710d2bbc354a",
-    "editable/curupi.obj": "c33c0dd5f781d3d772d93594a2f9205b024177309fb144f8c3852da8e93e8e6a",
+    "models/caelum/folklore/bestiaryfigures/materials.png": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d",
+    "models/caelum/folklore/bestiaryfigures/curupi.md3": "50b84cddd934ee7a4a4869e0edc2e6f3a14a524e4645bf481bf6387f87528ea7",
+    "editable/curupi.obj": "6c33fe23bf8d6fb8fe3ddf580ab68af46397e9f9559e510c075d1c92dbc0dacc",
     "editable/curupi.mtl": "fab7263e2ee354a6c058603871e39141fc6d8d0d8a11b186399c6247ce314ca1",
-    "models/caelum/folklore/bestiaryfigures/gualicho.md3": "acb9cb636b8612816af5c56d7b6f651cbb561cfe22d3591cfd8fe55f440e91ce",
-    "editable/gualicho.obj": "437de76da055993281a85dc4b6d32521d3611a016789a5d680b55f1c7926ce0a",
+    "models/caelum/folklore/bestiaryfigures/gualicho.md3": "eef5e9cba293aabfee82fd0a9c79619c8ecd2486b8e326d823a6189e96185d12",
+    "editable/gualicho.obj": "dfd400fe3795f758def02aa73f7173da865001add540d6837553c252fe2b539b",
     "editable/gualicho.mtl": "fab7263e2ee354a6c058603871e39141fc6d8d0d8a11b186399c6247ce314ca1",
-    "models/caelum/folklore/bestiaryfigures/urituorko.md3": "24334e4518575c3e0a4a4ca45ce4a027439149a14afe225b8bf9191943531deb",
-    "editable/urituorko.obj": "8051d18e1f33b55a37f64892e3225093cf3dc109ede6d97b85305d652e31dff0",
+    "models/caelum/folklore/bestiaryfigures/urituorko.md3": "b9d76d99494f799799041108c8549d6273f5a5578f64fce0ef54434d3892020a",
+    "editable/urituorko.obj": "2587fcf2374d349e6415986d6f8bc1fe8d1432ae21afa0f2663b59d70e7761ca",
     "editable/urituorko.mtl": "fab7263e2ee354a6c058603871e39141fc6d8d0d8a11b186399c6247ce314ca1",
-    "models/caelum/folklore/bestiaryfigures/maip.md3": "67e8b144118758d811a845098f4eefc11daa90ede300635c9e5a40fd7470d6ed",
-    "editable/maip.obj": "df10dfc5c105e5f74623c6bf15e14325f34a96322378b804937be3656f669426",
+    "models/caelum/folklore/bestiaryfigures/maip.md3": "5208bc8958e0d4ba135262566f56bbc5f42a443721a9c22fe756f8d6fe8bfc18",
+    "editable/maip.obj": "1d407dc5aec2ec944061851c0c7f6efa5463aa0a7be0b0372658f37ba99335d4",
     "editable/maip.mtl": "fab7263e2ee354a6c058603871e39141fc6d8d0d8a11b186399c6247ce314ca1",
     "caelum/data/bestiary_figure_combat.modeldef": "f8b015717f6d1369570215d81d74596ea08a3097297f242272b7db3ce9b17979"
   }

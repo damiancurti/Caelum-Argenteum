@@ -936,7 +936,7 @@
             0.0
           ],
           "max": [
-            13.86616816441762,
+            13.866165584947657,
             29.270809949089557,
             100.13566680157892
           ]
@@ -998,7 +998,7 @@
           "max": [
             28.486999351324624,
             29.270809949089553,
-            83.12391987993054
+            83.12391765821391
           ]
         },
         {
@@ -1309,7 +1309,7 @@
           "max": [
             31.156506981557282,
             37.277044811756255,
-            84.4292517809225
+            84.41847669647733
           ]
         },
         {
@@ -1558,7 +1558,7 @@
             0.0
           ],
           "max": [
-            12.442132417919598,
+            12.442108236834745,
             22.424409355246304,
             99.99640506112478
           ]
@@ -2068,12 +2068,13 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/15_zapam_zucum.png": "9323cf2b081117cb8c1a4030e445e40f8a87f3155c520d6eb6beacd80cae0083",
     "assets/source/art/forest_guardians_813/materials.png": "66f109f0473beb6c6bea8c8c027d66d69a182cea6e470711f9bd89871aa27af8",
     "assets/source/art/forest_guardians_813/embroidered/materials.png": "cfb8fc5dd4b928dee2fc57971d6fa4769aeac48ce8b6eb77eef59da2a5e62564",
-    "assets/source/art/forest_guardians_813/ANIMATION.json": "f05ede9e76bcb57f3b8873f6991745f5419abba7eed25ab3adc8bfde8b7602d5",
+    "assets/source/art/bestiary_portraits_980/materials/forest_guardians_813/materials.png": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6",
+    "assets/source/art/forest_guardians_813/ANIMATION.json": "46141ede90f156af7eba51e1022e7219442173cfecba330b7d8f64a0afeeb9ba",
     "assets/source/art/forest_guardians_813/PROVENANCE.json": "92866dda29362d8ea2ed62f6853d5f9335df05eff7ec4ae9a98b5b3d27ede59a",
-    "assets/source/art/forest_guardians_813/sachayoj.json": "7e4029ef42f0c561459bce62a533aa27a6c61228c57b6c512a91987d1bd1ea19",
-    "assets/source/art/forest_guardians_813/caapora.json": "5c5cf36b40453a266596fe87c2c56860066c0f5abdd9b81a57032cf6e2146ced",
-    "assets/source/art/forest_guardians_813/caayari.json": "8090656bb19ca0467a9de24e9fadfc11eca78f33226bebb0e10e2eb6e29711ad",
-    "assets/source/art/forest_guardians_813/zapamzucum.json": "2a22b2111961978c9d7b61aa2ccd0b031bece63d23a0957ad897dcb8f4d5fb83",
+    "assets/source/art/forest_guardians_813/sachayoj.json": "14f73486f1ba49268e6887ebcd50e15a4e402c72587edfb7dc7de5c59adc99e7",
+    "assets/source/art/forest_guardians_813/caapora.json": "dc2ee782d21b2875424e813630c04ccf0ad190c61a8bc41501ab5440466affb3",
+    "assets/source/art/forest_guardians_813/caayari.json": "5af268c502510f5b587a9e1d2dd3914c7a3bdcd6035a92ab6d061f4c5dd644dd",
+    "assets/source/art/forest_guardians_813/zapamzucum.json": "11136d4b09ac9917c71227f4807714d04c9c019e26d8b52bd97b6bb2d0416ea0",
     "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_forest_guardian_models.py": "b785f7e56dcc6da23c14ae22a677aeccd07695ef809df13f9dfb407c57d0729e",
     "assets/generators/generate_head_apparition_models.py": "eb2e99ee0a9b479894d886c03566c7a3597b0f818b28d0984fcc9ad09983fb1d",
@@ -2089,18 +2090,18 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/forestguardians/materials.png": "cfb8fc5dd4b928dee2fc57971d6fa4769aeac48ce8b6eb77eef59da2a5e62564",
-    "models/caelum/folklore/forestguardians/sachayoj.md3": "81fb3399f39d0a5037d287f915ac789159c42cc93b8cb03f502412d76d41b2c3",
-    "editable/sachayoj.obj": "007ec7c6366aace98a1d1b58aa9d5542468cee7999eb2693ed2e695b067e4d97",
+    "models/caelum/folklore/forestguardians/materials.png": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6",
+    "models/caelum/folklore/forestguardians/sachayoj.md3": "d80dbfdc57559981be97b0bd8d034de235eefae17dfbf306eef199641caf6fe4",
+    "editable/sachayoj.obj": "9f7ca52c47f7160c1be685fb187c68132b29d135ead4f8ce536931338c67d5c6",
     "editable/sachayoj.mtl": "32e75c24f22f403e0991760d61a9bdbeef1218cf5d358e710348fa3db0d7466f",
-    "models/caelum/folklore/forestguardians/caapora.md3": "af999d65cc5d6a5e9e7070cc9a3fcfd97248fb3c393dad629f7f16ed15f68571",
-    "editable/caapora.obj": "245961d8bb2b8f84e59b8f775e64fccc22259e11629809f694728082ab3ddefa",
+    "models/caelum/folklore/forestguardians/caapora.md3": "d8d22b7b658eaac046fd5f2ff2d1dd7851ceea429e95e36c8b8bd441f11a7e49",
+    "editable/caapora.obj": "2b6d6267b4a2d62ee4acdef141c61aeef412c3d166ccd20baceeec9e9a790c81",
     "editable/caapora.mtl": "32e75c24f22f403e0991760d61a9bdbeef1218cf5d358e710348fa3db0d7466f",
-    "models/caelum/folklore/forestguardians/caayari.md3": "96ffac86a48fab48512c5dd18150c91b2e11a76ea8c24c4f7412d367a98c9535",
-    "editable/caayari.obj": "b4157b02c55f79498ed407e51fde1cf9916c2d45045e34c56c9d6dbefe7b9755",
+    "models/caelum/folklore/forestguardians/caayari.md3": "b9c4078d1180027fb84b3c5bfb6f7b06174cb1ac43d10b3a273371261f95d6b0",
+    "editable/caayari.obj": "ef3e0116dbc43e1c351d7093d14ada930b4698d0acffff97616beee02ca43a5c",
     "editable/caayari.mtl": "32e75c24f22f403e0991760d61a9bdbeef1218cf5d358e710348fa3db0d7466f",
-    "models/caelum/folklore/forestguardians/zapamzucum.md3": "b0e47006c4c99f0a31a8cb968507195cd830964c061ef67d120039c456920e33",
-    "editable/zapamzucum.obj": "d754d82b972fe210e9aac6328f5be072dce1724f88a27cbc359a988f1e159b91",
+    "models/caelum/folklore/forestguardians/zapamzucum.md3": "e6bde79934337735923f445e51ab84fedc0164afa6f8c8570e462bfc89084985",
+    "editable/zapamzucum.obj": "d7c7fa788197ba9c73d2e1664e78b526c7c656f40d51419f4a80311a8f48c82f",
     "editable/zapamzucum.mtl": "32e75c24f22f403e0991760d61a9bdbeef1218cf5d358e710348fa3db0d7466f",
     "caelum/data/forest_guardian_combat.modeldef": "c61d0e89abdcf43620bc423aa1d758ff85b2b178638a1b2c1da0491568bbfd43"
   }

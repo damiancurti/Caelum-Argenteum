@@ -4,7 +4,7 @@
   "status": "candidate_author_review_pending",
   "ownership": "Reuse existing owned regional materials and native folklore models; no image or geometry generation.",
   "reused_source_sha256": {
-    "assets/source/art/pombero_461/EXPORT.json": "137d40713ff3b57de5412f139c072691a4e7463da3da238a1db4489b2bb59a33",
+    "assets/source/art/pombero_461/EXPORT.json": "bbbcf1134a09d2f1be0a4a93f2a04edd254355fb02d478d1e5fa9843df6c6e74",
     "assets/source/art/cuero_660/EXPORT.json": "0b9facbf7408a3e1111ecdf153694588d079f52ddea387899a2b3aa3ee84840c",
     "assets/source/art/nahuelito_662/EXPORT.json": "76574afbf39c7aa37c3a0705d6d36c90692d5565218c5e29b76e47bc22394a66",
     "assets/source/art/peuchen_708/EXPORT.json": "5c28d3cdeeb4b0fc9ce161c34c758ca56f196fbab628d2d678de6bf1670f7335",
@@ -13,10 +13,10 @@
     "assets/source/art/regional_gallery_682/GALLERY.json": "65485227785466d786943a70de0e5901f5071c42d27d4958ce7a886e29195fa5",
     "assets/bestiary/REGION_PROPOSAL.json": "34218ccf0194132336c7ff04ae5c1c9d2a8c1bad488defca907fb9149a52d004",
     "assets/source/art/avian_711/EXPORT.json": "d915de3e5da94ee566a8882a96fe062be0704729a121e6d06767a2c41deb4b17",
-    "assets/source/art/regional_gallery_682/EXPORT.json": "537b7b7fe92bceb44ac14606ad82c21a2c205813bd55e9ce266d9d34a6d6a25e",
+    "assets/source/art/regional_gallery_682/EXPORT.json": "d085fcfbde54b91496896672d392274193009d713cc313f72878805216945275",
     "assets/source/art/serpents_720/EXPORT.json": "78fe40039c3bd12da4b6e60c105cd42e946fe52600b205ae948e24cda77de5aa",
     "assets/source/art/hybrid_serpents_727/EXPORT.json": "c2731fc9ea49f23a944bdd118fd0e6acfae7eb3cb86b925a22e0b2fc358872bb",
-    "assets/source/art/heads_803/EXPORT.json": "9478ccd8fa2308aea94e6dac95fc19fc14522d68b13af3f0d752359efffbc5a9"
+    "assets/source/art/heads_803/EXPORT.json": "c8dd56dbacc334d2db93acc32fb8f851c6b689a2e32fc75d767720addb3f67a1"
   },
   "scope": "Isolated diagnostic gallery; fifteen native figures, twelve species and four reused regional grounds.",
   "origin_issue": 709,

@@ -1,0 +1,308 @@
+{
+  "issue": 980,
+  "ownership": "Caelum Argenteum's previously accepted native faces, including the author's pinned #906 Pombero paint. Angular pigment fields and shaped eye openings were prepared over their respective original UV regions. The retained masks, veils and materials determine visible appearances.",
+  "inputs": {
+    "assets/source/art/witch_figures_817/embroidered/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
+    "src/models/caelum/folklore/pombero461/face.png": "ab2884245c7b49090edce306f162297a1b5a5654f745933daeb54ba077a3ca8a",
+    "assets/source/art/guardians_698/yasi-face.png": "2cb2c1da113029d64a932eea191bc0b34153809ac47da1373031785c436374da",
+    "assets/source/art/bestiary_figures_821/embroidered/materials.png": "624245f6457ec2512ad41ce2480611f323df6a3a383ff6300e4baa2bf05ee429",
+    "assets/source/art/duendes_690/mikilo-face.png": "fefdb6a3b0b9148c063cc3ab79da88808f509fe2bab9c4a4c8dcc3ac1e7f0c7f",
+    "assets/source/art/duendes_690/coquena-face.png": "57bc82b6743df393dd1d48baf66734cd1f1479ad719809c4f6e439c85c02f913",
+    "assets/source/art/guardians_698/yastay-face.png": "29079660655b56461d8ece742b5fa1eb95f380f9b1ae4343bb117fec02cb82be",
+    "assets/source/art/forest_guardians_813/embroidered/materials.png": "cfb8fc5dd4b928dee2fc57971d6fa4769aeac48ce8b6eb77eef59da2a5e62564",
+    "assets/source/art/land_figures_819/embroidered/materials.png": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8",
+    "assets/source/art/distinct_forms_822/embroidered/materials.png": "dc06764a784df7e7d16987e664b8f585a7a013bad01dc3ecd987df7481060895",
+    "assets/source/art/austral_figures_815/embroidered/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
+    "assets/source/art/heads_803/materials.png": "81fc522b7c804e56c00df8661cd3da66cdcd1bb27fa3c6de95e94355dbab5a30",
+    "assets/source/art/period_apparitions_811/materials.png": "101d1fd458732f45e887a24d8a0ea77d8864c8269b2b5dd11ba7c51fd3bf1a8e",
+    "assets/source/art/bestiary_portraits_980/DESIGN.json": "a2829c1f613caef4fcc3e2ec0d11e1eeb8d5646cb509dba10d4596bdd07f4b86",
+    "assets/generators/generate_bestiary_portraits.py": "72fa1482239e6c558e1c5a081de53cd5b8c404bbcd88f06b190b2ae6c0f487ea"
+  },
+  "portraits": {
+    "witch": {
+      "native": "src/models/caelum/folklore/witchfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/witch_figures_817/materials.png",
+      "source": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "sha256": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b"
+    },
+    "salamanca": {
+      "native": "src/models/caelum/folklore/witchfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/witch_figures_817/materials.png",
+      "source": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "sha256": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b"
+    },
+    "pombero": {
+      "native": "src/models/caelum/folklore/pombero461/portrait.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/pombero461/face.png",
+      "source": "src/models/caelum/folklore/pombero461/face.png",
+      "sha256": "a3f234b55a57e3ada22e97d2fd1a598ff4b1529267f976434d79a1a701086e25"
+    },
+    "yasi": {
+      "native": "src/models/caelum/folklore/guardians/yasi-face.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/guardians_698/yasi-face.png",
+      "source": "assets/source/art/guardians_698/yasi-face.png",
+      "sha256": "adf67f14ad27602991b639f03c0fbbe0f294b79ace855856fda84a00030f17c8"
+    },
+    "curupi": {
+      "native": "src/models/caelum/folklore/bestiaryfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/bestiary_figures_821/materials.png",
+      "source": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "sha256": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d"
+    },
+    "mikilo": {
+      "native": "src/models/caelum/folklore/duendes/mikilo-face.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/duendes_690/mikilo-face.png",
+      "source": "assets/source/art/duendes_690/mikilo-face.png",
+      "sha256": "df43382a72c62ccc6acf4d77431fa1beefc1e42951c1f5a7f5418aba4a0ba941"
+    },
+    "coquena": {
+      "native": "src/models/caelum/folklore/duendes/coquena-face.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/duendes_690/coquena-face.png",
+      "source": "assets/source/art/duendes_690/coquena-face.png",
+      "sha256": "be3283080558380164f7c3eda47ec67e608ec5ea06fd869607ae4a09a2dbb732"
+    },
+    "yastay": {
+      "native": "src/models/caelum/folklore/guardians/yastay-face.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/guardians_698/yastay-face.png",
+      "source": "assets/source/art/guardians_698/yastay-face.png",
+      "sha256": "7db1a2a511f3cfd3b4b024dcf8accfe291d30829e6a4e2a0bcec20fbf178e39f"
+    },
+    "sachayoj": {
+      "native": "src/models/caelum/folklore/forestguardians/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/forest_guardians_813/materials.png",
+      "source": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "sha256": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6"
+    },
+    "caapora": {
+      "native": "src/models/caelum/folklore/forestguardians/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/forest_guardians_813/materials.png",
+      "source": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "sha256": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6"
+    },
+    "caayari": {
+      "native": "src/models/caelum/folklore/forestguardians/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/forest_guardians_813/materials.png",
+      "source": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "sha256": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6"
+    },
+    "zapamzucum": {
+      "native": "src/models/caelum/folklore/forestguardians/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/forest_guardians_813/materials.png",
+      "source": "assets/source/art/forest_guardians_813/embroidered/materials.png",
+      "sha256": "b7d6a412cebcb1271e7e8c3e2f130e3ccbfeb0aea3713d876e99523daee82cb6"
+    },
+    "pericana": {
+      "native": "src/models/caelum/folklore/witchfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/witch_figures_817/materials.png",
+      "source": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "sha256": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b"
+    },
+    "solapa": {
+      "native": "src/models/caelum/folklore/witchfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/witch_figures_817/materials.png",
+      "source": "assets/source/art/witch_figures_817/embroidered/materials.png",
+      "sha256": "8d85e6aacc0c9528ba6701de868e95b444e09661dd657599b80e6db6e904e46b"
+    },
+    "noshtex": {
+      "native": "src/models/caelum/folklore/landfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png",
+      "source": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "sha256": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
+    },
+    "xalpen": {
+      "native": "src/models/caelum/folklore/distinctforms/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png",
+      "source": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "sha256": "3daf76c1f3402a5edb42933a12d08a04d09f9747d5ac715c4f54a5d8455135ce"
+    },
+    "shoort": {
+      "native": "src/models/caelum/folklore/australfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png",
+      "source": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "sha256": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
+    },
+    "tanu": {
+      "native": "src/models/caelum/folklore/australfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png",
+      "source": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "sha256": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
+    },
+    "halahaches": {
+      "native": "src/models/caelum/folklore/australfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png",
+      "source": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "sha256": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
+    },
+    "matan": {
+      "native": "src/models/caelum/folklore/australfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png",
+      "source": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "sha256": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
+    },
+    "ulen": {
+      "native": "src/models/caelum/folklore/australfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png",
+      "source": "assets/source/art/austral_figures_815/embroidered/materials.png",
+      "sha256": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
+    },
+    "luzmala": {
+      "native": "src/models/caelum/folklore/distinctforms/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png",
+      "source": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "sha256": "3daf76c1f3402a5edb42933a12d08a04d09f9747d5ac715c4f54a5d8455135ce"
+    },
+    "umita": {
+      "native": "src/models/caelum/folklore/heads/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/heads_803/materials.png",
+      "source": "assets/source/art/heads_803/materials.png",
+      "sha256": "82a6f7716b2895bec269a1d0f88b3a096a274c4ad8bc5d38ad6a9405b47f4e6a"
+    },
+    "viuda": {
+      "native": "src/models/caelum/folklore/periodapparitions/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/period_apparitions_811/materials.png",
+      "source": "assets/source/art/period_apparitions_811/materials.png",
+      "sha256": "cbe30b2901581548b95aa1374a89ce14ad79edfbfca5c788e2138350e32b8845"
+    },
+    "llorona": {
+      "native": "src/models/caelum/folklore/periodapparitions/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/period_apparitions_811/materials.png",
+      "source": "assets/source/art/period_apparitions_811/materials.png",
+      "sha256": "cbe30b2901581548b95aa1374a89ce14ad79edfbfca5c788e2138350e32b8845"
+    },
+    "anchimallen": {
+      "native": "src/models/caelum/folklore/distinctforms/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png",
+      "source": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "sha256": "3daf76c1f3402a5edb42933a12d08a04d09f9747d5ac715c4f54a5d8455135ce"
+    },
+    "chonchon": {
+      "native": "src/models/caelum/folklore/heads/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/heads_803/materials.png",
+      "source": "assets/source/art/heads_803/materials.png",
+      "sha256": "82a6f7716b2895bec269a1d0f88b3a096a274c4ad8bc5d38ad6a9405b47f4e6a"
+    },
+    "gualicho": {
+      "native": "src/models/caelum/folklore/bestiaryfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/bestiary_figures_821/materials.png",
+      "source": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "sha256": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d"
+    },
+    "pampayoj": {
+      "native": "src/models/caelum/folklore/landfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png",
+      "source": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "sha256": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
+    },
+    "mayumaman": {
+      "native": "src/models/caelum/folklore/landfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png",
+      "source": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "sha256": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
+    },
+    "orkomaman": {
+      "native": "src/models/caelum/folklore/landfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png",
+      "source": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "sha256": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
+    },
+    "urituorko": {
+      "native": "src/models/caelum/folklore/bestiaryfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/bestiary_figures_821/materials.png",
+      "source": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "sha256": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d"
+    },
+    "nowet": {
+      "native": "src/models/caelum/folklore/landfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png",
+      "source": "assets/source/art/land_figures_819/embroidered/materials.png",
+      "sha256": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
+    },
+    "maip": {
+      "native": "src/models/caelum/folklore/bestiaryfigures/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/bestiary_figures_821/materials.png",
+      "source": "assets/source/art/bestiary_figures_821/embroidered/materials.png",
+      "sha256": "fb433a7ad5d950936db55e550bad445dc0dcad103591ce26f24e32ae1c1fd86d"
+    },
+    "huayrapuca": {
+      "native": "src/models/caelum/folklore/distinctforms/materials.png",
+      "editable": "assets/source/art/bestiary_portraits_980/materials/distinct_forms_822/materials.png",
+      "source": "assets/source/art/distinct_forms_822/embroidered/materials.png",
+      "sha256": "3daf76c1f3402a5edb42933a12d08a04d09f9747d5ac715c4f54a5d8455135ce"
+    }
+  },
+  "meshes": {
+    "models/caelum/folklore/heads/umita.md3": "4ac95b65844b4806d182e75fc47ba8ffde54c74f815715559c580dd6dc54604d",
+    "models/caelum/folklore/heads/chonchon.md3": "cd6f78b3f25dd4c117d2fdaa59349b2042d34f2e2b09c9526c6d587f97241250",
+    "models/caelum/folklore/periodapparitions/viuda.md3": "d8296d4a722a70b8fc25237763516f8db176849a0f6751de5d6f508c9073d78d",
+    "models/caelum/folklore/periodapparitions/llorona.md3": "9d9f0d14300da6cb809da6f85efbbe3e0373b660e49b8b1e82f6b5549450ac30",
+    "models/caelum/folklore/forestguardians/sachayoj.md3": "d80dbfdc57559981be97b0bd8d034de235eefae17dfbf306eef199641caf6fe4",
+    "models/caelum/folklore/forestguardians/caapora.md3": "d8d22b7b658eaac046fd5f2ff2d1dd7851ceea429e95e36c8b8bd441f11a7e49",
+    "models/caelum/folklore/forestguardians/caayari.md3": "b9c4078d1180027fb84b3c5bfb6f7b06174cb1ac43d10b3a273371261f95d6b0",
+    "models/caelum/folklore/forestguardians/zapamzucum.md3": "e6bde79934337735923f445e51ab84fedc0164afa6f8c8570e462bfc89084985",
+    "models/caelum/folklore/australfigures/shoort.md3": "dce3ec3ad6f2bd8852b2da1811e3f56e3ebb722de3d18873b7a20b2589e71874",
+    "models/caelum/folklore/australfigures/tanu.md3": "4c24a090b2126d237a65bac87d772889125244131f8dce24d8878a8928dcd890",
+    "models/caelum/folklore/australfigures/halahaches.md3": "25033f90266864e51e8906f20a59241ba0c925092866aa80c5ff4f18799a7264",
+    "models/caelum/folklore/australfigures/matan.md3": "aea9a0fb0e77be342ee86a6321af3f722107095fb43bb0bf0513e92c6f849cd1",
+    "models/caelum/folklore/australfigures/ulen.md3": "13a6414f1ef8351adf0f3a109eafdda485d73515f25c49eb445e40a8e52c8631",
+    "models/caelum/folklore/witchfigures/witch.md3": "789c7c9e36bb98b7e4c5bbb11a95261d956177b491c642b00af90f8a26756be1",
+    "models/caelum/folklore/witchfigures/salamanca.md3": "bbe56b9310b91dab63b7c244cf909ea7366991b8895c3f7bb5404f069dd75007",
+    "models/caelum/folklore/witchfigures/pericana.md3": "71eb150fea442631f02f74b24abcdc57fae35cdf98f8c41c1829a21c202eaf30",
+    "models/caelum/folklore/witchfigures/solapa.md3": "081d959b7cda2ae21c41c31a7da6c79efb92bdd87a5acc9c178580db403d0275",
+    "models/caelum/folklore/landfigures/noshtex.md3": "b097d495a8a82c99e601b732fea931ebe3ef96fa9635d2959d94a9c53681b660",
+    "models/caelum/folklore/landfigures/pampayoj.md3": "351a025789ab612673db1fd179062c2070ed350b64f4aa1e9848d3ffcaf41966",
+    "models/caelum/folklore/landfigures/mayumaman.md3": "6398f89c2eb70125aca6eb8fbecb5580897af861edc644fca1ae435b46f22724",
+    "models/caelum/folklore/landfigures/orkomaman.md3": "ae1402efae8cf1cfbdad33c42256fd43ae0fe3758d5fe98ec257ebc041e90ef7",
+    "models/caelum/folklore/landfigures/nowet.md3": "99582a9d3ed55526bdba64d23c17545a601f41a6e0b0348b74dcc532f4d86a7f",
+    "models/caelum/folklore/bestiaryfigures/curupi.md3": "50b84cddd934ee7a4a4869e0edc2e6f3a14a524e4645bf481bf6387f87528ea7",
+    "models/caelum/folklore/bestiaryfigures/gualicho.md3": "eef5e9cba293aabfee82fd0a9c79619c8ecd2486b8e326d823a6189e96185d12",
+    "models/caelum/folklore/bestiaryfigures/urituorko.md3": "b9d76d99494f799799041108c8549d6273f5a5578f64fce0ef54434d3892020a",
+    "models/caelum/folklore/bestiaryfigures/maip.md3": "5208bc8958e0d4ba135262566f56bbc5f42a443721a9c22fe756f8d6fe8bfc18",
+    "models/caelum/folklore/distinctforms/xalpen.md3": "eb954e2314aa48bfc11d3b8c2d6d799f66b5bae4895cac834227f601161f4629",
+    "models/caelum/folklore/distinctforms/luzmala.md3": "e432fa3449a23062f0bac6bb8540f4013320d94c7352cabfcc469905c1279b0a",
+    "models/caelum/folklore/distinctforms/anchimallen.md3": "a1a5f795b3ec7d296371510b8d2a6955d163605e3e29a977421b7c1cbe049c74",
+    "models/caelum/folklore/distinctforms/huayrapuca.md3": "c60c8f99df46de29c663d3ea239b23fb09d9810c7bf5ef452b725e073add16cf",
+    "models/caelum/folklore/guardians/yasi.md3": "2d93c7dce92fd2c1f7fffa5b93ab13de381b3aaebba328d10bc936d61f9c2538",
+    "models/caelum/folklore/guardians/yastay.md3": "732b77d744a8f275cb5cef0d64054706a9978ce9aec139a1232fd6fc2ad88fef",
+    "models/caelum/folklore/duendes/mikilo.md3": "9b5ad23d9939cbf1a898a98f87f3d38232060d900c662cf462a1e49882b398b3",
+    "models/caelum/folklore/duendes/coquena.md3": "f72d62e1ec3461aac590da400ca89decad5f89498d805dfa31d2839fbe60b147",
+    "models/caelum/folklore/pombero461/pombero.md3": "6b9e8b7c2f494f3653e5de981e07c097aaadf4e183197f9966b8a40ffb5ea13a",
+    "models/caelum/enemy_attacks/umita.md3": "fc16649c20ab29216543805517f0485ec3fbd9b7cd537aa176f731294fb88f7a",
+    "models/caelum/enemy_attacks/chonchon.md3": "28743e1a993f057b08dd3512bffcc5abb52b1c98c444aef9994ba22c0f7e2f21",
+    "models/caelum/enemy_attacks/viuda.md3": "2c2b4c571a0af3cd4c1dcd8a072e31f9bf089523b523ec79f7c43e143496950d",
+    "models/caelum/enemy_attacks/llorona.md3": "fabc9d95e99046b95c3e8faa2a39fae3869503c8a01a194769c0db2a8acdbe4c",
+    "models/caelum/enemy_attacks/sachayoj.md3": "1ff93b20200d531382a4505661b6d7a428e4b692919ab258f288742b157210f9",
+    "models/caelum/enemy_attacks/caapora.md3": "c5f7e6614b6f26682c0fc9fa8183d64fd3e04900ef54a1d19ee1793e88451afa",
+    "models/caelum/enemy_attacks/caayari.md3": "a72ac304f332b1ecd845232b08aeafe5b16518a46af022dcb1701939d06b5098",
+    "models/caelum/enemy_attacks/zapamzucum.md3": "a7fb405a867301ba2f8cece89d71f022fcaa043b70403ab14ba5bca01eb68073",
+    "models/caelum/enemy_attacks/shoort.md3": "8359edbd780287dd9f0f4ebc49d4faf4a3788e49ff81a04d94ec5ae0f2505525",
+    "models/caelum/enemy_attacks/tanu.md3": "c482e13bfb65f8767f7ce1dff624f406eb1c79c6e276a3f8c4c292519110f584",
+    "models/caelum/enemy_attacks/halahaches.md3": "b01b867fa1ce1a5c5f9fd07a3f2b3fff4d7ff3e0345f3d39680262a4c7d791f3",
+    "models/caelum/enemy_attacks/matan.md3": "aee2505b7ea8a3fb47853b77345831c1172bb0f8aca485a9ec7fd31786cad17e",
+    "models/caelum/enemy_attacks/ulen.md3": "92ba8032af3bdacf95c08de51e057a3f8539b21ddd0a7e4fcfb2acb021617788",
+    "models/caelum/enemy_attacks/witch.md3": "8615dedda98b54efe6c634fa5eb8f0d0741cebe736a70b47d4fd1b85276b8031",
+    "models/caelum/enemy_attacks/salamanca.md3": "a3bcafecc0c1199352b60c058b1516c1949ce5ec8e23e2a5315dc4970caef3b6",
+    "models/caelum/enemy_attacks/pericana.md3": "05713fc69fd21ae0ad92f20cccce69bf3bf65186e37678838b42e996a1ac2b95",
+    "models/caelum/enemy_attacks/solapa.md3": "b48bfdb158d64179ce40e053094f67d816e22b0c434a3f222d22dfa3fb08b360",
+    "models/caelum/enemy_attacks/noshtex.md3": "75aae75edf4bb079df128a14dc1e3df30261d9f46b0abc126bbb6591a1b39563",
+    "models/caelum/enemy_attacks/pampayoj.md3": "b17282a2b5df391bd12460df1108020e665917fddfc076471b7e5c367d13912b",
+    "models/caelum/enemy_attacks/mayumaman.md3": "b201f856bb7f53b637f0f14277acda02f8ccaac8b01895952c21be84ed8b8e63",
+    "models/caelum/enemy_attacks/orkomaman.md3": "4440f520b17b4b820952da5619cfd1cefddc5736e040e68d23504d33a704a7d6",
+    "models/caelum/enemy_attacks/nowet.md3": "d8c4751606c7ae06018a43ab48e69273c987df0fff415af328104a43d1f0f67d",
+    "models/caelum/enemy_attacks/curupi.md3": "7b71765c7327d3da9f9dd83e287c8d3f76fa0cec77431fefd9e531d0593ad287",
+    "models/caelum/enemy_attacks/gualicho.md3": "8bc4d1b7786599547d56eecd3d89060f534b05741ece97bf766bbe15f9d2e39a",
+    "models/caelum/enemy_attacks/urituorko.md3": "31ae1d2d7668865887912310edda263f6a20f136c6f0988d978966a528acdbac",
+    "models/caelum/enemy_attacks/maip.md3": "950d4580eb0ee7fb311cf3af9760a38430aa8bcbead3bc42a33341e3b7e36464",
+    "models/caelum/enemy_attacks/xalpen.md3": "dd544c0cf7ffeb205ebcb2c18bdfbcf1bbbd1f7ba19d4428e7dee2302a98ff7f",
+    "models/caelum/enemy_attacks/luzmala.md3": "fba3ed47efe0b1597764a78a7fc54c037952a566889fa17f7a18b2f575537da1",
+    "models/caelum/enemy_attacks/anchimallen.md3": "7d8a03d12cae90b6fe1218e97bc41c6bf1e2b75edfc73b1363f33cf42f4e4e42",
+    "models/caelum/enemy_attacks/huayrapuca.md3": "11db3305134657980975753b0a4eac4c2bfa66c6c816556ac56826b1a22888a0",
+    "models/caelum/enemy_attacks/yasi.md3": "bf1873b0b8d227562c48fdb34a25703a022506c2cf1ba73a4dcf6773ed50a9c0",
+    "models/caelum/enemy_attacks/yastay.md3": "8b4faafed8c66da6b685d4d4d60d5f7ecc5505160f12425be3af01274e566cdd",
+    "models/caelum/enemy_attacks/mikilo.md3": "97de0cc4ca0b24c32db14b86e5debaf08d214f52a1eae26263fefd5e87f289a2",
+    "models/caelum/enemy_attacks/coquena.md3": "a529d35cf5ab6c8c19ce2414d339a286fb8304b830447e53db4412f26f1c05c3",
+    "models/caelum/enemy_attacks/pombero.md3": "5bfc6d1edfcede5af7f38d7338a97653078170c3ad1d62398644fe6a3834c13b",
+    "models/caelum/folklore/heads/umita_fall.md3": "5842918146a8eeb46faa46a48e7ae0271e4795c3e3b8c36f8af07c497daec437",
+    "models/caelum/folklore/distinctforms/luzmala_fall.md3": "6f7f9f8a2d7135d7f0d84cb3380870d94585ec7af2e7ae04c415fa46dab6e98c",
+    "models/caelum/folklore/distinctforms/huayrapuca_fall.md3": "ad4cbd17e15c7e45626d4e654e9e18bbd4ebf795adafa6ab29ec20708b596aac"
+  }
+}

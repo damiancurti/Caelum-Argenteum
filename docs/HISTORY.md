@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.43** - 2026-11-29.
+Documentation version: **5.18.44** - 2026-11-29.
+
+## 5.18.44 - Sculpted faces for the remaining modeled bestiary (#980)
+
+The 35 remaining painted or projected faces gained sculpted orbital relief. The audit checked 73 meshes across 105 rest, attack and fall combinations and preserved the seven approved #906 painted textures. Native comparison covers 140 images, including head-on and oblique views.
 
 ## 5.18.43 - Six native wildlife species in regional habitats (#979)
 

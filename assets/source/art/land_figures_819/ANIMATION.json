@@ -10,7 +10,7 @@
       "design": "assets/source/art/land_figures_819/noshtex.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/20_noshtex.png",
       "textures": {
-        "atlas": "assets/source/art/land_figures_819/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png"
       }
     },
     "pampayoj": {
@@ -19,7 +19,7 @@
       "design": "assets/source/art/land_figures_819/pampayoj.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/37_pampayoj.png",
       "textures": {
-        "atlas": "assets/source/art/land_figures_819/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png"
       }
     },
     "mayumaman": {
@@ -28,7 +28,7 @@
       "design": "assets/source/art/land_figures_819/mayumaman.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/38_mayu_maman.png",
       "textures": {
-        "atlas": "assets/source/art/land_figures_819/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png"
       }
     },
     "orkomaman": {
@@ -37,7 +37,7 @@
       "design": "assets/source/art/land_figures_819/orkomaman.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/39_orko_maman.png",
       "textures": {
-        "atlas": "assets/source/art/land_figures_819/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png"
       }
     },
     "nowet": {
@@ -46,7 +46,7 @@
       "design": "assets/source/art/land_figures_819/nowet.json",
       "reference": "assets/source/bestiary_453/imagenes/04_Apariciones/41_nowet.png",
       "textures": {
-        "atlas": "assets/source/art/land_figures_819/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png"
       }
     }
   },
@@ -990,7 +990,8 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/39_orko_maman.png": "40f742d696623ffa3fea6d68491b19fe66a97d7b318c6c5f81b354e82e6349a1",
     "assets/source/bestiary_453/imagenes/04_Apariciones/41_nowet.png": "a41be78385d3354008913c522fa58e245892401ec58624fb4501c5e1b909b68c",
     "assets/source/art/land_figures_819/materials.png": "dc28009fb7f2e1eed91f542152535ddddcffe3ec77315471d75a98f543240a8a",
-    "assets/source/art/land_figures_819/embroidered/materials.png": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8"
+    "assets/source/art/land_figures_819/embroidered/materials.png": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8",
+    "assets/source/art/bestiary_portraits_980/materials/land_figures_819/materials.png": "2106b99fae203875b451929188eea4a03510b3a85cd6bcef10de1f30b6a9fdab"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

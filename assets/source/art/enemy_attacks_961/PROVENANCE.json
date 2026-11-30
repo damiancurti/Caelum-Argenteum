@@ -3,14 +3,14 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/witch.md3",
     "profile": "humanoid",
-    "sha256": "dd04dc637dc4417c995ba656071d67d0d70819d04e4540449c78a48f7841b7c8",
+    "sha256": "8615dedda98b54efe6c634fa5eb8f0d0741cebe736a70b47d4fd1b85276b8031",
     "source": "src/models/caelum/folklore/witchfigures/witch.md3"
   },
   "CaelumBestiary002": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/salamanca.md3",
     "profile": "humanoid",
-    "sha256": "1cc4496922319b084d57652f45466ece8f2dc203ed8fdec6a494b0ee0765c90e",
+    "sha256": "a3bcafecc0c1199352b60c058b1516c1949ce5ec8e23e2a5315dc4970caef3b6",
     "source": "src/models/caelum/folklore/witchfigures/salamanca.md3"
   },
   "CaelumBestiary003": {
@@ -38,147 +38,147 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/pombero.md3",
     "profile": "humanoid",
-    "sha256": "82947b0a3b24ce68919b728309bf85a7169c2c241050172d1c7dbed1376e1ef7",
+    "sha256": "5bfc6d1edfcede5af7f38d7338a97653078170c3ad1d62398644fe6a3834c13b",
     "source": "src/models/caelum/folklore/pombero461/pombero.md3"
   },
   "CaelumBestiary007": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/yasi.md3",
     "profile": "humanoid",
-    "sha256": "1d823fad9efc850074db5fde63435e3dc14fa7010128107673f7ac05bca5444c",
+    "sha256": "bf1873b0b8d227562c48fdb34a25703a022506c2cf1ba73a4dcf6773ed50a9c0",
     "source": "src/models/caelum/folklore/guardians/yasi.md3"
   },
   "CaelumBestiary008": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/curupi.md3",
     "profile": "humanoid",
-    "sha256": "c1b84c0cb03dcda134aa955b4d0b876ff2f850eba90674326c2ac0266489dbbb",
+    "sha256": "7b71765c7327d3da9f9dd83e287c8d3f76fa0cec77431fefd9e531d0593ad287",
     "source": "src/models/caelum/folklore/bestiaryfigures/curupi.md3"
   },
   "CaelumBestiary009": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/mikilo.md3",
     "profile": "humanoid",
-    "sha256": "d5e469bc4682177af1201adf9c12e9e0b81355e829f63d656ac310709845faba",
+    "sha256": "97de0cc4ca0b24c32db14b86e5debaf08d214f52a1eae26263fefd5e87f289a2",
     "source": "src/models/caelum/folklore/duendes/mikilo.md3"
   },
   "CaelumBestiary010": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/coquena.md3",
     "profile": "humanoid",
-    "sha256": "3d4cf5a44ebdb093dc3461bee5312ded72af0b802dcce5f401e2d8c31889d32e",
+    "sha256": "a529d35cf5ab6c8c19ce2414d339a286fb8304b830447e53db4412f26f1c05c3",
     "source": "src/models/caelum/folklore/duendes/coquena.md3"
   },
   "CaelumBestiary011": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/yastay.md3",
     "profile": "humanoid",
-    "sha256": "b0394f8945e788739d863f80a75e8fa9ac47f17122832bb42ea4d60e176bd12b",
+    "sha256": "8b4faafed8c66da6b685d4d4d60d5f7ecc5505160f12425be3af01274e566cdd",
     "source": "src/models/caelum/folklore/guardians/yastay.md3"
   },
   "CaelumBestiary012": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/sachayoj.md3",
     "profile": "humanoid",
-    "sha256": "a0718ebe48e509bee11d246bd12c95ed206770406633eece997b88cb3dd2c460",
+    "sha256": "1ff93b20200d531382a4505661b6d7a428e4b692919ab258f288742b157210f9",
     "source": "src/models/caelum/folklore/forestguardians/sachayoj.md3"
   },
   "CaelumBestiary013": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/caapora.md3",
     "profile": "humanoid",
-    "sha256": "2e67c68c85e43a2b57707073666544f16ab067141933ddb6da7c57f94859a6e3",
+    "sha256": "c5f7e6614b6f26682c0fc9fa8183d64fd3e04900ef54a1d19ee1793e88451afa",
     "source": "src/models/caelum/folklore/forestguardians/caapora.md3"
   },
   "CaelumBestiary014": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/caayari.md3",
     "profile": "humanoid",
-    "sha256": "6f5824a14644c42eeeb329f000e5bb36cf80e3e8d9300c2e6d9f1644324a1f32",
+    "sha256": "a72ac304f332b1ecd845232b08aeafe5b16518a46af022dcb1701939d06b5098",
     "source": "src/models/caelum/folklore/forestguardians/caayari.md3"
   },
   "CaelumBestiary015": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/zapamzucum.md3",
     "profile": "humanoid",
-    "sha256": "c164c8c295a6c35930fc7069f8f279feba3a05d35b98c9391f585cd06f43e4da",
+    "sha256": "a7fb405a867301ba2f8cece89d71f022fcaa043b70403ab14ba5bca01eb68073",
     "source": "src/models/caelum/folklore/forestguardians/zapamzucum.md3"
   },
   "CaelumBestiary016": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/pericana.md3",
     "profile": "humanoid",
-    "sha256": "d78ab87ba06399adff6341f3eed35d0ab84084945b9d90db8b67a2ba5e3069d5",
+    "sha256": "05713fc69fd21ae0ad92f20cccce69bf3bf65186e37678838b42e996a1ac2b95",
     "source": "src/models/caelum/folklore/witchfigures/pericana.md3"
   },
   "CaelumBestiary017": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/solapa.md3",
     "profile": "humanoid",
-    "sha256": "67b35083d8ba6623494e20a4f411f69a360349672d5b42f65db13216277a7b55",
+    "sha256": "b48bfdb158d64179ce40e053094f67d816e22b0c434a3f222d22dfa3fb08b360",
     "source": "src/models/caelum/folklore/witchfigures/solapa.md3"
   },
   "CaelumBestiary020": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/noshtex.md3",
     "profile": "humanoid",
-    "sha256": "4e1623772aea698539707c8166e597417c713e870dba8b3718e9c9cf5aebdda0",
+    "sha256": "75aae75edf4bb079df128a14dc1e3df30261d9f46b0abc126bbb6591a1b39563",
     "source": "src/models/caelum/folklore/landfigures/noshtex.md3"
   },
   "CaelumBestiary021": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/xalpen.md3",
     "profile": "humanoid",
-    "sha256": "32341871e14bfcdd5ff860f4c3e29642602d1e5cc63e67c3e702be6d25a0d297",
+    "sha256": "dd544c0cf7ffeb205ebcb2c18bdfbcf1bbbd1f7ba19d4428e7dee2302a98ff7f",
     "source": "src/models/caelum/folklore/distinctforms/xalpen.md3"
   },
   "CaelumBestiary022": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/shoort.md3",
     "profile": "humanoid",
-    "sha256": "19770627dff1f71e57571b5ffed287cb87705beb577dfa422a9205b305d19cfd",
+    "sha256": "8359edbd780287dd9f0f4ebc49d4faf4a3788e49ff81a04d94ec5ae0f2505525",
     "source": "src/models/caelum/folklore/australfigures/shoort.md3"
   },
   "CaelumBestiary023": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/tanu.md3",
     "profile": "humanoid",
-    "sha256": "7b8eec5c26891ab406b381fbc06c0ade1547f14f20792ba005d1d3120169b938",
+    "sha256": "c482e13bfb65f8767f7ce1dff624f406eb1c79c6e276a3f8c4c292519110f584",
     "source": "src/models/caelum/folklore/australfigures/tanu.md3"
   },
   "CaelumBestiary024": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/halahaches.md3",
     "profile": "humanoid",
-    "sha256": "4c02e8914c97a6436aed5b190b0e2e478a3a5359001a19399afa0eb3e4370e08",
+    "sha256": "b01b867fa1ce1a5c5f9fd07a3f2b3fff4d7ff3e0345f3d39680262a4c7d791f3",
     "source": "src/models/caelum/folklore/australfigures/halahaches.md3"
   },
   "CaelumBestiary025": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/matan.md3",
     "profile": "humanoid",
-    "sha256": "3b9b096f76206c4549049a20df7cc74570605f698f935b474cca572468f77ae2",
+    "sha256": "aee2505b7ea8a3fb47853b77345831c1172bb0f8aca485a9ec7fd31786cad17e",
     "source": "src/models/caelum/folklore/australfigures/matan.md3"
   },
   "CaelumBestiary026": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/ulen.md3",
     "profile": "humanoid",
-    "sha256": "7f2933ef5d6f0f33d4bf0c5868d29cdd15a76481d3df33b6fee00db90864915a",
+    "sha256": "92ba8032af3bdacf95c08de51e057a3f8539b21ddd0a7e4fcfb2acb021617788",
     "source": "src/models/caelum/folklore/australfigures/ulen.md3"
   },
   "CaelumBestiary027": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/luzmala.md3",
     "profile": "humanoid",
-    "sha256": "09f89a10f1a101193f326b6d81e11f92e273cc335285bda49d3747347da391cc",
+    "sha256": "fba3ed47efe0b1597764a78a7fc54c037952a566889fa17f7a18b2f575537da1",
     "source": "src/models/caelum/folklore/distinctforms/luzmala.md3"
   },
   "CaelumBestiary028": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/umita.md3",
     "profile": "apparition",
-    "sha256": "dd9948c17192125b423f0b9488535112fc96af96e1e62a386002488a5be57ebc",
+    "sha256": "fc16649c20ab29216543805517f0485ec3fbd9b7cd537aa176f731294fb88f7a",
     "source": "src/models/caelum/folklore/heads/umita.md3"
   },
   "CaelumBestiary029": {
@@ -199,14 +199,14 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/viuda.md3",
     "profile": "humanoid",
-    "sha256": "afc9be35effde252cd5797c3a94ccf0e78e91592fb224eb2752d4f3581f29135",
+    "sha256": "2c2b4c571a0af3cd4c1dcd8a072e31f9bf089523b523ec79f7c43e143496950d",
     "source": "src/models/caelum/folklore/periodapparitions/viuda.md3"
   },
   "CaelumBestiary032": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/llorona.md3",
     "profile": "humanoid",
-    "sha256": "4e8264e4e4ee9a002bddfa51ddb20c2ff7f2d91e0a16a8a510412c8f3c08e19a",
+    "sha256": "fabc9d95e99046b95c3e8faa2a39fae3869503c8a01a194769c0db2a8acdbe4c",
     "source": "src/models/caelum/folklore/periodapparitions/llorona.md3"
   },
   "CaelumBestiary033": {
@@ -220,63 +220,63 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/anchimallen.md3",
     "profile": "humanoid",
-    "sha256": "40617413a910edba32faa8a5d6e635d394a44db6c768722b96fef2b48b13e3c1",
+    "sha256": "7d8a03d12cae90b6fe1218e97bc41c6bf1e2b75edfc73b1363f33cf42f4e4e42",
     "source": "src/models/caelum/folklore/distinctforms/anchimallen.md3"
   },
   "CaelumBestiary035": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/chonchon.md3",
     "profile": "apparition",
-    "sha256": "5f76413c1ad9fb7c47028a18b41db89669194e39d0a855e40be2a5e7c6bd4818",
+    "sha256": "28743e1a993f057b08dd3512bffcc5abb52b1c98c444aef9994ba22c0f7e2f21",
     "source": "src/models/caelum/folklore/heads/chonchon.md3"
   },
   "CaelumBestiary036": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/gualicho.md3",
     "profile": "humanoid",
-    "sha256": "118374bd1759039ad15e1e9f8fb128e220801ddb50e0cdf28b3fd84b4055f927",
+    "sha256": "8bc4d1b7786599547d56eecd3d89060f534b05741ece97bf766bbe15f9d2e39a",
     "source": "src/models/caelum/folklore/bestiaryfigures/gualicho.md3"
   },
   "CaelumBestiary037": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/pampayoj.md3",
     "profile": "humanoid",
-    "sha256": "c59f0ecc5d454598580d33e1432f91ca02339ea0aadc44347659fd2993ef7938",
+    "sha256": "b17282a2b5df391bd12460df1108020e665917fddfc076471b7e5c367d13912b",
     "source": "src/models/caelum/folklore/landfigures/pampayoj.md3"
   },
   "CaelumBestiary038": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/mayumaman.md3",
     "profile": "humanoid",
-    "sha256": "9976c72e8f4dbdba41ab669a4b09736b1507d143e15ad81b2393d8fd1722c66d",
+    "sha256": "b201f856bb7f53b637f0f14277acda02f8ccaac8b01895952c21be84ed8b8e63",
     "source": "src/models/caelum/folklore/landfigures/mayumaman.md3"
   },
   "CaelumBestiary039": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/orkomaman.md3",
     "profile": "humanoid",
-    "sha256": "1bf11f28dbec8bb4be5b88a9c6e14ccaaf7e66dfcb8f6fc045b4fb2ee63b8caf",
+    "sha256": "4440f520b17b4b820952da5619cfd1cefddc5736e040e68d23504d33a704a7d6",
     "source": "src/models/caelum/folklore/landfigures/orkomaman.md3"
   },
   "CaelumBestiary040": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/urituorko.md3",
     "profile": "humanoid",
-    "sha256": "42531892a054b009004c94bdbe476352d3a991a950254c5f529d8071df4a2eca",
+    "sha256": "31ae1d2d7668865887912310edda263f6a20f136c6f0988d978966a528acdbac",
     "source": "src/models/caelum/folklore/bestiaryfigures/urituorko.md3"
   },
   "CaelumBestiary041": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/nowet.md3",
     "profile": "humanoid",
-    "sha256": "c9259627820c07cb2b7c2d357a8f6fa145c366b7c9b5f69b8cc3e5e3cd911680",
+    "sha256": "d8c4751606c7ae06018a43ab48e69273c987df0fff415af328104a43d1f0f67d",
     "source": "src/models/caelum/folklore/landfigures/nowet.md3"
   },
   "CaelumBestiary042": {
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/maip.md3",
     "profile": "humanoid",
-    "sha256": "2b8573d4bcc2ff75e61b223a9e09da7d476412f7f79c4e870f7a16caa63951aa",
+    "sha256": "950d4580eb0ee7fb311cf3af9760a38430aa8bcbead3bc42a33341e3b7e36464",
     "source": "src/models/caelum/folklore/bestiaryfigures/maip.md3"
   },
   "CaelumBestiary043": {
@@ -374,7 +374,7 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/huayrapuca.md3",
     "profile": "humanoid",
-    "sha256": "bd944b31c874a32057a8b03b22721f738a7c678abecda9f237090f771fbfdf8f",
+    "sha256": "11db3305134657980975753b0a4eac4c2bfa66c6c816556ac56826b1a22888a0",
     "source": "src/models/caelum/folklore/distinctforms/huayrapuca.md3"
   },
   "CaelumBestiary057": {

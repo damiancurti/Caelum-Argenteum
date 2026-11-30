@@ -10,7 +10,7 @@
       "design": "assets/source/art/austral_figures_815/shoort.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/22_shoort.png",
       "textures": {
-        "atlas": "assets/source/art/austral_figures_815/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png"
       }
     },
     "tanu": {
@@ -19,7 +19,7 @@
       "design": "assets/source/art/austral_figures_815/tanu.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/23_tanu.png",
       "textures": {
-        "atlas": "assets/source/art/austral_figures_815/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png"
       }
     },
     "halahaches": {
@@ -28,7 +28,7 @@
       "design": "assets/source/art/austral_figures_815/halahaches.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/24_halahaches.png",
       "textures": {
-        "atlas": "assets/source/art/austral_figures_815/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png"
       }
     },
     "matan": {
@@ -37,7 +37,7 @@
       "design": "assets/source/art/austral_figures_815/matan.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/25_matan.png",
       "textures": {
-        "atlas": "assets/source/art/austral_figures_815/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png"
       }
     },
     "ulen": {
@@ -46,7 +46,7 @@
       "design": "assets/source/art/austral_figures_815/ulen.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/26_ulen.png",
       "textures": {
-        "atlas": "assets/source/art/austral_figures_815/embroidered/materials.png"
+        "atlas": "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png"
       }
     }
   },
@@ -990,7 +990,8 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/25_matan.png": "86477b201fc402ef1809d2de9a75a9b06f8f2edcc75571f467be53a764ca2398",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/26_ulen.png": "a4deb7e4db3ab372bdce95c23613201c2ebeb812c5f7dca735d56ddf43bd70ba",
     "assets/source/art/austral_figures_815/materials.png": "a5f58f3de714fe906bdd2156f542bf6806146177d8f926baf775ddd443b13e4a",
-    "assets/source/art/austral_figures_815/embroidered/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382"
+    "assets/source/art/austral_figures_815/embroidered/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
+    "assets/source/art/bestiary_portraits_980/materials/austral_figures_815/materials.png": "340e1a92c38cad463cdcbc91cbd3037f70456dddb96bcc2c0711a903eab6f743"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

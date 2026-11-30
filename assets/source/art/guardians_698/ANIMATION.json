@@ -10,7 +10,7 @@
       "design": "assets/source/art/guardians_698/yasi.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/07_yasi_yatere.png",
       "textures": {
-        "face": "assets/source/art/guardians_698/yasi-face.png",
+        "face": "assets/source/art/bestiary_portraits_980/materials/guardians_698/yasi-face.png",
         "atlas": "assets/source/art/guardians_698/embroidered/materials.png",
         "body": "assets/source/art/guardians_698/body.png"
       }
@@ -21,7 +21,7 @@
       "design": "assets/source/art/guardians_698/yastay.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/11_yastay.png",
       "textures": {
-        "face": "assets/source/art/guardians_698/yastay-face.png",
+        "face": "assets/source/art/bestiary_portraits_980/materials/guardians_698/yastay-face.png",
         "atlas": "assets/source/art/guardians_698/embroidered/materials.png",
         "body": "assets/source/art/guardians_698/body.png"
       }
@@ -966,8 +966,8 @@
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
-    "assets/source/art/duendes_690/mikilo.json": "ae5a5c3b54c8774d1388d825c3b2c10eddeda87398d505a39a557a6feafbc890",
-    "assets/source/art/duendes_690/ANIMATION.json": "68076a3dedc86079535bb88c312b86f8ac1a1c20dabe236866529b97ba028b1d",
+    "assets/source/art/duendes_690/mikilo.json": "06e520256e6d5a7e235fbed758c051eae6bf9ea2b2b330f0774ffb71412c7e5d",
+    "assets/source/art/duendes_690/ANIMATION.json": "90121c50cd6fcde264961d3d1d2d30aaea373e0f68a5a8e2bb214033fedd7441",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/source/art/guardians_698/materials-PROMPT.json": "62a633f54a156e486d6a5a989d9d6ef14441384188b60342bc4d8d7c5296b8e1",
@@ -982,7 +982,9 @@
     "assets/source/art/guardians_698/body-PROMPT.json": "234e718edfb6965c9f6b6ae285e90f1a9ea17cf7b541ee550148f8a0d93594a9",
     "assets/source/art/guardians_698/CONTACTS.json": "e810ef907a4981e54c20272b731046dcec865ddfb26f17586d3997b435333ba8",
     "assets/source/art/guardians_698/PROVENANCE.json": "602e496f1ec2008c40e25c4a89fa448397f751f8af64617bbfb5b55ba1f4ac52",
-    "assets/source/art/guardians_698/embroidered/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952"
+    "assets/source/art/guardians_698/embroidered/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
+    "assets/source/art/bestiary_portraits_980/materials/guardians_698/yasi-face.png": "adf67f14ad27602991b639f03c0fbbe0f294b79ace855856fda84a00030f17c8",
+    "assets/source/art/bestiary_portraits_980/materials/guardians_698/yastay-face.png": "7db1a2a511f3cfd3b4b024dcf8accfe291d30829e6a4e2a0bcec20fbf178e39f"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",
