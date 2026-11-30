@@ -13,6 +13,7 @@ from assets.generators.generate_tarot_justice import validate as justice_geometr
 from assets.generators.generate_tarot_examples import render as tarot_example_data
 from assets.generators.build_bestiary_catalogue import assemble as bestiary_catalogue
 from assets.generators.generate_bestiary_actors import render as bestiary_actor_data, render_names as bestiary_names
+from assets.generators.campaign_atlas import outputs as atlas_resources
 from assets.generators.build_essence_coverage import build as essence_coverage, encoded as essence_coverage_bytes, native_data as essence_native_data
 from assets.generators.generate_campaign_finale_data import render as campaign_finale_data
 from assets.generators.validate_character_modules import validate as character_module_problems
@@ -429,6 +430,8 @@ def validate(root):
 
     # Pending authoring is reported explicitly, never treated as completed content.
     try:
+        for name, blob in atlas_resources(root).items():
+            check((root/name).read_bytes() == blob, "Stale campaign atlas resource: " + name)
         coverage = essence_coverage(root)
         check((root/'src/caelum/data/CaelumCampaignFinaleData.zs').read_bytes() == campaign_finale_data(root),
               'Finale eligibility data is stale; run python assets/generators/generate_campaign_finale_data.py')

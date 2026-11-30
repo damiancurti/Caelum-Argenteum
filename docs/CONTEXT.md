@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.20** - 2026-11-28.
+Documentation version: **5.18.21** - 2026-11-28.
 
-5.18.20: author approved all 14 model, animation, gallery and equipment checks on 2026-11-28. HISTORY records each result. The #906 atlas is available for future maps.
+5.18.21: 80 atlas slots; 78 Tarot placements; 30 regions. Layouts: #937.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Siege fluency pending; LegacyMap02Revision5 retained.

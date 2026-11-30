@@ -10,6 +10,11 @@ import argparse
 import hashlib
 import json
 
+try:
+    from .campaign_atlas import CATALOGUE, destinations
+except ImportError:
+    from campaign_atlas import CATALOGUE, destinations
+
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = 'assets/campaign/ESSENCE_COVERAGE.json'
 NATIVE_OUTPUT = 'src/caelum/data/CaelumEssenceAcquisitionData.zs'
@@ -81,11 +86,23 @@ def build(root=ROOT):
     blobs = [(root / name).read_bytes() for name in INPUTS]
     manifest, plan, policy = [json.loads(blob.decode('utf-8-sig')) for blob in blobs]
     rows, report = assemble(manifest['cards'], plan, policy)
-    return {'schema_revision': 1, 'issue': 456, 'runtime_enabled': False,
+    atlas = {r['carta_id']: r for r in destinations(root) if r['carta_id'] is not None}
+    for row in rows:
+        site = atlas[row['card_id']]
+        row['atlas_sheet'] = site['numero']
+        row['map'] = site['lump']
+        row['chapter'] = plan['chapter_order'][site['capitulo']]
+        row['atlas_region'] = site['region_id']
+        if row['acquisition_status'] == 'exact_assignment_required':
+            row['acquisition_status'] = 'atlas_destination_assigned'
+    report['unassigned_chapter_ids'] = []
+    report['unassigned_destination_ids'] = []
+    report['unassigned_acquisition_ids'] = [r['card_id'] for r in rows if r['acquisition_status'] == 'atlas_destination_assigned']
+    return {'schema_revision': 2, 'issue': 456, 'runtime_enabled': False,
             'input_hash_format': 'SHA-256 of canonical-LF text bytes; any UTF-8 BOM is preserved.',
-            'inputs': {name: hashlib.sha256(blob.replace(b'\r\n', b'\n')).hexdigest() for name, blob in zip(INPUTS, blobs)},
+            'inputs': {name: hashlib.sha256(blob.replace(b'\r\n', b'\n')).hexdigest() for name, blob in zip((*INPUTS, CATALOGUE.as_posix()), [*blobs, (root / CATALOGUE).read_bytes()])},
             'null_fields_mean': 'Unauthored or not specified here; never an absent gameplay requirement.',
-            'scope': 'Canonical ID coverage and approved allocation only; existing source gates stay authoritative.',
+            'scope': 'Atlas destinations and canonical chapter allocations. Existing source gates stay authoritative; encounter and recovery triggers are tracked separately.',
             'entries': rows, 'audit': report}
 
 

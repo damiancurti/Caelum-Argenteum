@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.20** - 2026-11-28.
+Documentation version: **5.18.21** - 2026-11-28.
+
+## 5.18.21 - Campaign atlas destinations and materials (#906)
+
+Inspect regional surfaces on the authored routes and revisit the crater and palace.
 
 ## 5.18.20 - Matching helmet pickups (#933)
 

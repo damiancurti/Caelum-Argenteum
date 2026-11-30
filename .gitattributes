@@ -1681,3 +1681,7 @@ assets/validation_v5_18_20/*.py text eol=lf
 assets/validation_v5_18_20/*.zs text eol=lf
 assets/validation_v5_18_20/*.json text eol=lf
 src/caelum/data/ground_helmet_tiers.modeldef text eol=lf
+assets/generators/campaign_atlas.py text eol=lf
+src/caelum/data/campaign_atlas.textures text eol=lf
+src/caelum/data/CaelumAtlasData.zs text eol=lf
+assets/campaign/ATLAS_MATERIALS.json text eol=lf
