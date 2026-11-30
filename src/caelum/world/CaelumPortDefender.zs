@@ -204,7 +204,18 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
         Super.Tick();
         if(HomeRevision>0 && Carbine==null){Carbine=new("CaelumCityCarbine");Carbine.Initialize(self);}
         if(Carbine!=null)Carbine.Tick(self);
+        int attackPose=CurState!=null && Sprite==CurState.Sprite?CaelumEnemyAttackView.WeaponSample(self,MeleeState):-1;
+        if(attackPose<0 && Companion!=null && health>0 && CurState!=null && Sprite==CurState.Sprite
+            && !InStateSequence(CurState,FindState("Pain")))attackPose=CaelumEnemyAttackView.LoadoutSample(Companion.Loadout);
         ApplyWardrobe();
+        if(attackPose>=0)
+        {
+            // Las prendas del puerto y la hoja de Domingo tienen sus propias poses.
+            static const int uniform[]={0,1,3,3,4,4,3,0};
+            static const int sword[]={10,11,12,13,14,15,16,10};
+            if(!WardrobeApplied)Sprite=MeleeState.Sprite;
+            Frame=WardrobeApplied?uniform[attackPose]:sword[attackPose];
+        }
         // Reconstruir la primera/repetida charla desde el registro del hablante.
         // No alterar el nodo de una conversación que sigue abierta al cargar.
         if (!bInConversation && HasConversation())

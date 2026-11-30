@@ -67,3 +67,8 @@ CA960-REVIEW | Origin: 5.18.35 / #960
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open gestos, cycle with Page Up/Down, choose forms with F2/F3, and use V on the tarot gesture. In campaign try an ability, a seal, a dodge, drawing and reloading.
 Expected: Poses follow the relevant action and return to ordinary locomotion. Worn equipment follows the body; the tarot card is visible in both views.
+
+CA961-REVIEW | Origin: 5.18.36 / #961
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open ataques, choose a creature, use the vertical arrows for its attacks and Space to replay. Inspect the bite, the bull charge, a spell and the Zupay slam.
+Expected: The action reads in the silhouette, hits once at the appropriate moment and flows back to the normal stance. Zupay closes both fists for the ground strike.

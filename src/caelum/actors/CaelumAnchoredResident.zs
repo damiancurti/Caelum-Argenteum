@@ -706,6 +706,12 @@ class CaelumAnchoredResident : CaelumCombatActor abstract
 
     override void Tick()
     {
+        AdvanceResident();
+        if(health>0)CaelumEnemyAttackView.Resident(self);
+    }
+
+    void AdvanceResident()
+    {
         if((Companion!=null && Companion.Parked) || CaelumRedemption.Pending(self))return;
         EnsureRuloMovement();
         EnsureResidentTools();

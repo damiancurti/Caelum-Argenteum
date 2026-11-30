@@ -515,6 +515,7 @@ class CaelumMandinga : CaelumFolkloreCombatActor
         if (IsAlliedMandinga(target)) target = null;
         if (IsAlliedMandinga(lastenemy)) lastenemy = null;
         Super.Tick();
+        CaelumEnemyAttackView.Bestiary(self);
     }
 
     CaelumWeaponModel PossessedMachete;

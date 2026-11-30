@@ -1,3 +1,5 @@
+#include "caelum/actors/CaelumEnemyAttackView.zs"
+
 // Cuadrupedo pequeno de prueba. Comparte el perfil anatomico del toro, pero
 // sus doce atributos son 1 y su masa corporal es de solo 10 kg.
 class CaelumGiantRat : CaelumCombatActor
@@ -67,6 +69,7 @@ class CaelumGiantRat : CaelumCombatActor
             UpdateCombatHealthEffects();
         }
         Super.Tick();
+        CaelumEnemyAttackView.Bite(self);
     }
 
     States
