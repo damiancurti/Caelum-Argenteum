@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.27** - 2026-11-28.
+Documentation version: **5.18.28** - 2026-11-28.
+
+## 5.18.28 - Standing proportions of the animated bull (#949)
+
+The bull now has a shorter, narrower head and a lower shoulder line blending into the back. The existing weighted rig drives the new shape through the 136 poses. The export uses the approved painted coat and original native state timings. Standing mesh height from hoof to horn changed from 79.62 to 55.49 map units. Two Blender exports matched byte for byte. Native GZDoom 4.14.2 exercised idle, both charge preparations, charge, gore, death and settled corpse on production actor classes in MAP01. The 136 frame bounds, original UVs, painted coat and standing collision (radius 15.6, height 51.8) passed checks. The six-station gallery ran muted with three comparison angles. Author visual review is pending.
 
 ## 5.18.27 - Three-dimensional riding horse (#948)
 

@@ -1,10 +1,10 @@
 // Generado desde DESIGN.json y el Blender editable del #369.
 class CaelumBullModelFrames : Actor
 {
-    const WALK_STRIDE=39;
-    const RUN_STRIDE=78;
-    const VISUAL_RADIUS=67;
-    const VISUAL_HEIGHT=100;
+    const WALK_STRIDE=34.58;
+    const RUN_STRIDE=69.16;
+    const VISUAL_RADIUS=57;
+    const VISUAL_HEIGHT=66;
     const IDLE=0;
     const WALK=1;
     const RUN=2;

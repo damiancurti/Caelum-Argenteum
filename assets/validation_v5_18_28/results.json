@@ -1,0 +1,92 @@
+{
+  "previous": {
+    "vertices": 9273,
+    "triangles": 10580,
+    "uv_topology_sha256": "2fa8c5dbf23586725ccd0317ad8d569b09fbfb5214ddfb509301ef8943cb8000",
+    "skin_sha256": "dd608978ba4f3e1930b3cbf00c8e700f6bc7a87f5d09041550f6465759eaa61d",
+    "model_sha256": "6d7bb9104e5a60160daaef565ca51b1d4750de7f9152f067d5ffc11387f8ca33",
+    "frames": 136,
+    "standing_bounds": [
+      -61.23,
+      -39.102,
+      0.002,
+      65.054,
+      39.102,
+      79.617
+    ],
+    "corpse_floor": -5.473
+  },
+  "updated": {
+    "vertices": 9273,
+    "triangles": 10580,
+    "uv_topology_sha256": "2fa8c5dbf23586725ccd0317ad8d569b09fbfb5214ddfb509301ef8943cb8000",
+    "skin_sha256": "dd608978ba4f3e1930b3cbf00c8e700f6bc7a87f5d09041550f6465759eaa61d",
+    "model_sha256": "b06055fd4f64ccc0f085405fa717773eb49b8a80598f2e14f64c7c8bb29f2c0e",
+    "frames": 136,
+    "standing_bounds": [
+      -54.291,
+      -26.062,
+      0.0,
+      51.425,
+      19.009,
+      55.489
+    ],
+    "corpse_floor": -0.003
+  },
+  "native_states": [
+    [
+      "CaelumBull",
+      "0",
+      "18",
+      "15.6",
+      "51.8"
+    ],
+    [
+      "CaelumM00Bull",
+      "4",
+      "55",
+      "15.6",
+      "51.8"
+    ],
+    [
+      "CaelumBull",
+      "3",
+      "52",
+      "15.6",
+      "51.8"
+    ],
+    [
+      "CaelumBull",
+      "5",
+      "64",
+      "15.6",
+      "51.8"
+    ],
+    [
+      "CaelumBull",
+      "6",
+      "80",
+      "15.6",
+      "51.8"
+    ],
+    [
+      "CaelumBull",
+      "8",
+      "91",
+      "15.6",
+      "12.9"
+    ],
+    [
+      "CaelumBull",
+      "9",
+      "105",
+      "15.6",
+      "12.9"
+    ]
+  ],
+  "author_review": "pending",
+  "exporter": "Blender 4.5.3 LTS, two byte-identical mesh exports",
+  "engine": "GZDoom 4.14.2, Windows, muted Vulkan",
+  "gallery": "All six stations, with identical camera settings for the front, profile and three-quarter comparisons.",
+  "package_sha256": "9b80bf6b9194f403f7182210f216e549747d77cf51b81dcc3677ebe0c22c5486"
+}

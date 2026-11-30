@@ -12,6 +12,7 @@ import shutil
 import struct
 import sys
 import zlib
+import zipfile
 
 import bpy
 
@@ -34,6 +35,11 @@ def sculpt_bull(obj, design):
     from mathutils import Vector
     world = obj.matrix_world.copy()
     local = world.inverted()
+    # The facial weights keep both horns, eyes, ears and muzzle together.
+    head_group = obj.vertex_groups["Head"].index
+    shape = design["bovine_proportions"]
+    pivot = Vector(shape["poll_pivot"])
+    shift = Vector(shape["head_shift"])
     for vertex in obj.data.vertices:
         x,y,z = world @ vertex.co
         width = 1.0
@@ -46,7 +52,16 @@ def sculpt_bull(obj, design):
             width += part.get("width",0)*weight
             dx += part.get("forward",0)*weight
             dz += part.get("raise",0)*weight
-        vertex.co = local @ Vector((x+dx,y*width,z+dz))
+        point = Vector((x + dx, y * width, z + dz))
+        face = sum(g.weight for g in vertex.groups if g.group == head_group)
+        relative = point - pivot
+        face_offset = Vector(tuple(value * (scale - 1) for value, scale in zip(relative, shape["head_scale"]))) + shift
+        shoulder = exp(-((x - shape["withers_x"]) / shape["withers_spread"]) ** 2)
+        rise = max(0.0, min(1.0, (z - shape["back_start"]) / (shape["back_top"] - shape["back_start"])))
+        falloff = rise * rise * (3 - 2 * rise) * shoulder * (1 - face)
+        point.z -= shape["withers_drop"] * falloff
+        point.y -= (point.y - shape["shoulder_midline"]) * shape["shoulder_width_reduction"] * falloff
+        vertex.co = local @ (point + face * face_offset)
     obj.data.update()
 
 
@@ -153,7 +168,14 @@ def main():
                          surfaces_offset, surfaces_offset + surface_end)
     blob = header + headers + surface + tri_bytes + skin + uv_bytes + pose_bytes
     (output / 'bull.md3').write_bytes(blob)
-    (output / 'bull_skin.png').write_bytes((ART / 'bull_skin.png').read_bytes())
+    # Use the approved painted atlas registered by #909 when reinstalling.
+    paint = json.loads((ART.parent / 'painted_skins_909/SOURCE.json').read_bytes())
+    member = 'models/caelum/bull/bull_skin.png'
+    with zipfile.ZipFile(ROOT / paint['reference']) as source_pack:
+        coat = source_pack.read(member)
+    if hashlib.sha256(coat).hexdigest() != paint['source_files'][member]:
+        raise ValueError('Unexpected painted bull coat')
+    (output / 'bull_skin.png').write_bytes(coat)
     # Every MD3 frame has a unique native state/sprite pair. The sprite is only
     # a transparent owned fallback; no Doom graphics are incorporated.
     textures = []
