@@ -3,6 +3,25 @@ class CA956StreetView : EventHandler
 {
     override void NetworkProcess(ConsoleEvent e)
     {
+        if(e.Name=="door981_saved" || e.Name=="door981_crossed")
+        {
+            let saved=CaelumPlayer(players[e.Player].mo);
+            if(!saved)return;
+            vector2 delta=saved.Pos.XY-(e.Args[0],e.Args[1]);
+            if(e.Name=="door981_saved")
+            {
+                if(delta.Length()>3 || !saved.TestMobjLocation()) {Console.Printf("CA956 FAIL saved player at %.2f %.2f",saved.Pos.X,saved.Pos.Y);return;}
+                saved.CharacterCreationComplete=true;saved.CreationWizardOpen=false;
+                Console.Printf("CA981 SAVED POSITION %.2f %.2f",saved.Pos.X,saved.Pos.Y);
+            }
+            else
+            {
+                double along=delta.X*Cos(e.Args[2])+delta.Y*Sin(e.Args[2]);
+                if(along<23 || !saved.TestMobjLocation()) {Console.Printf("CA956 FAIL historical door crossing %.2f",along);return;}
+                Console.Printf("CA981 CROSSED %.2f",along);
+            }
+            return;
+        }
         if(e.Name!="door956_view" && e.Name!="door956_point" && e.Name!="door956_aim" && e.Name!="door956_arrival")return;
         let user=CaelumPlayer(players[e.Player].mo);
         if(user==null)return;

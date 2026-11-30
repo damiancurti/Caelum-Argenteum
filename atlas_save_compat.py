@@ -31,7 +31,8 @@ def overlay_for(save,game,cache):
         for archive in (LEGACY,LEGACY.with_name("urban_layouts_5_18_28.zip"),
                         LEGACY.with_name("barracas_layout_5_18_30.zip"),
                         LEGACY.with_name("atlas_water_layouts_5_18_33.zip"),
-                        LEGACY.with_name("urban_layouts_5_18_36.zip")):
+                        LEGACY.with_name("urban_layouts_5_18_36.zip"),
+                        LEGACY.with_name("atlas_dwellings_5_18_41.zip")):
             prior=stack.enter_context(zipfile.ZipFile(archive))
             for name,digest in json.loads(prior.read("checksums.json")).items():
                 versions.setdefault(name,{})[digest]=prior

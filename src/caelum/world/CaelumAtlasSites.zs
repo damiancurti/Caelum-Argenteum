@@ -299,6 +299,20 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
 {
     override void WorldLoaded(WorldEvent e)
     {
+        // Un guardado anterior puede mantener al jugador quieto sobre un sector
+        // incorrecto del atlas. Reenlazarlo conserva su posición e inventario.
+        if ((e.IsSaveGame || e.IsReopen) && CaelumAtlasLayoutData.HasSpatialNodes(level.MapName))
+        {
+            for (int i = 0; i < MAXPLAYERS; i++)
+            {
+                if (!playeringame[i]) continue;
+                let body = players[i].mo;
+                if (body == null || body.CurSector == level.PointInSector(body.Pos.XY)) continue;
+                body.SetOrigin(body.Pos, false);
+                body.FindFloorCeiling();
+                body.UpdateWaterLevel(false);
+            }
+        }
         let site=CaelumAtlasSite.Journal();
         if(site!=null && site.PlantingRevision<1)
         {

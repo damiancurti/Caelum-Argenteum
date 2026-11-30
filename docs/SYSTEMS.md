@@ -1,6 +1,16 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.44** - 2026-11-29.
+Documentation version: **5.18.45** - 2026-11-29.
+
+## Separate street residences on the atlas (#981)
+
+Residential roofs are identified by the atlas fill and the sheet legend. Each
+converted house has a solid street footprint, an operable framed model, a
+dedicated interior and a return to its own doorstep. On sheets 55 and 56 the
+seven village houses and two groups of three are accessible separately. The
+dock on sheet 55 stays in the exterior. The mine on sheet 38, the air chambers on
+sheet 68 and Selene's palace on sheet 80 retain their authored geometry.
+Managed saves retain the original street geometry when required.
 
 ## Neutral wildlife of the regional atlas (#979)
 

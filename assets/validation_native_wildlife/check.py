@@ -7,6 +7,7 @@ import json
 from math import hypot
 from pathlib import Path
 import re
+import runpy
 import shutil
 import sys
 import zipfile
@@ -153,6 +154,7 @@ def main():
     for arg in ("game", "previous", "folder"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("--summary", type=Path, help="Optional copy of the verified build summary")
+    parser.add_argument("--legacy-save", type=Path, help="Reuse an existing clean historical Iberá save")
     args = parser.parse_args()
     game, previous, out = [p.resolve() for p in (args.game, args.previous, args.folder)]
     out.mkdir(parents=True, exist_ok=True)
@@ -178,8 +180,19 @@ def main():
     by_kind = field_summary(fields)
 
     old = out / "old"
-    run(previous, old, ["+map", "CAAT24"], "wait 95; save before; wait 35; quit")
     before = old / "before.zds"
+    if args.legacy_save:
+        old.mkdir(exist_ok=True)
+        if args.legacy_save.resolve() != before.resolve():
+            shutil.copyfile(args.legacy_save, before)
+    else:
+        run(previous, old, ["+map", "CAAT24"], "wait 95; save before; wait 35; quit")
+    # Use the release launcher's selector so visited hub maps keep their saved geometry.
+    selector = game.parent / "atlas_save_compat.py"
+    if not selector.is_file():
+        selector = ROOT / "atlas_save_compat.py"
+    select_geometry = runpy.run_path(str(selector))["overlay_for"]
+    compatibility = {}
     old_rev, old_ids = saved_animals(before)
     if old_rev != 1 or Counter(k[0] for k in old_ids) != {"Capybara": 6}:
         raise ValueError(("expected revision-one capybaras", old_rev, old_ids))
@@ -196,8 +209,16 @@ def main():
                              "wait 5", "changemap CAAT24", "wait 110", "netevent wildlife979",
                              "wait 5", "save after", "wait 32"))
             nums.extend((22, MIGRATION_SHEET))
-        log = run(game, dest, ["-loadgame", slot + ".zds"], "; ".join(commands + ["quit"]),
-                  [probe], timeout=200)
+        saved = dest / (slot + ".zds")
+        overlay = select_geometry(saved, game, out / "atlas-compatibility")
+        packages = [probe]
+        compatibility[destination] = []
+        if overlay:
+            packages.append(overlay)
+            with zipfile.ZipFile(overlay) as archive:
+                compatibility[destination] = sorted(archive.namelist())
+        log = run(game, dest, ["-loadgame", saved.name], "; ".join(commands + ["quit"]),
+                  packages, timeout=200)
         stages.extend(id_set(values) for n, values in verify_animals(log, nums) if n == MIGRATION_SHEET)
     initial_rev, initial = saved_animals(out / "migrate/initial.zds")
     final_rev, final = saved_animals(out / "migrate/after.zds")
@@ -213,6 +234,7 @@ def main():
                "native_actors": sum(row["actors"] for row in by_kind.values()),
                "neutrality_or_habitat_failures": 0, "species": by_kind,
                "migration_CAAT24": {"clean_old_save_revision": old_rev, "old_capybaras": len(old_ids),
+                                    "historical_save_sha256": digest(before), "visited_geometry_overlays": compatibility,
                                     "original_home_and_instance_phase_preserved_on_load": len(old_ids),
                                     "migrated_revision": initial_rev, "migrated_population": len(initial),
                                     "after_CAAT22_and_return": len(stages[1]),

@@ -1,0 +1,374 @@
+{
+  "issue": 981,
+  "tested_against": "5.18.41 / 46131fb1b",
+  "reference": "Author atlas #937, the terracotta roof fill [173, 117, 87], the Habitant or refuge note on each sheet and the named residential neighbourhoods of mixed plans.",
+  "reported_maps": {
+    "55": "El paraje del Nahuel Huapi. Thirteen distinct terracotta home outlines match thirteen separate houses; two sections of the adjoining beige dock retain their original local doors.",
+    "56": "Los mallines de la cordillera. All thirteen house roofs match thirteen separate houses. Previously ten local door controls led to rooms inside the main street map."
+  },
+  "native_4_14_2_windows_vulkan_muted": {
+    "55": {
+      "numbered_round_trips": {
+        "00": {
+          "interior": [
+            -14494.0,
+            -8625.0
+          ],
+          "street": [
+            -14492.0,
+            -8527.0
+          ]
+        },
+        "01": {
+          "interior": [
+            -14684.0,
+            -7888.0
+          ],
+          "street": [
+            -14588.0,
+            -7864.0
+          ]
+        },
+        "02": {
+          "interior": [
+            -15409.0,
+            -6762.0
+          ],
+          "street": [
+            -15400.0,
+            -6664.0
+          ]
+        },
+        "03": {
+          "interior": [
+            -13151.0,
+            -6187.0
+          ],
+          "street": [
+            -13249.0,
+            -6173.0
+          ]
+        },
+        "04": {
+          "interior": [
+            -12634.0,
+            -8432.0
+          ],
+          "street": [
+            -12657.0,
+            -8336.0
+          ]
+        },
+        "05": {
+          "interior": [
+            -12397.0,
+            -7533.0
+          ],
+          "street": [
+            -12495.0,
+            -7528.0
+          ]
+        },
+        "06": {
+          "interior": [
+            -11674.0,
+            -6830.0
+          ],
+          "street": [
+            -11772.0,
+            -6834.0
+          ]
+        },
+        "07": {
+          "interior": [
+            -25360.0,
+            3586.0
+          ],
+          "street": [
+            -25267.0,
+            3618.0
+          ]
+        },
+        "08": {
+          "interior": [
+            -23711.0,
+            3703.0
+          ],
+          "street": [
+            -23757.0,
+            3616.0
+          ]
+        },
+        "09": {
+          "interior": [
+            -24062.0,
+            4747.0
+          ],
+          "street": [
+            -24039.0,
+            4652.0
+          ]
+        },
+        "10": {
+          "interior": [
+            23367.0,
+            -686.0
+          ],
+          "street": [
+            23337.0,
+            -592.0
+          ]
+        },
+        "11": {
+          "interior": [
+            25419.0,
+            -286.0
+          ],
+          "street": [
+            25321.0,
+            -297.0
+          ]
+        },
+        "12": {
+          "interior": [
+            24988.0,
+            696.0
+          ],
+          "street": [
+            24986.0,
+            598.0
+          ]
+        }
+      },
+      "historical_slot": [
+        "CA981 SAVED POSITION -23708.00 3708.00",
+        "CA981 CROSSED 151.32"
+      ]
+    },
+    "56": {
+      "numbered_round_trips": {
+        "00": {
+          "interior": [
+            15044.0,
+            -14147.0
+          ],
+          "street": [
+            15134.0,
+            -14107.0
+          ]
+        },
+        "01": {
+          "interior": [
+            14460.0,
+            -13186.0
+          ],
+          "street": [
+            14456.0,
+            -13088.0
+          ]
+        },
+        "02": {
+          "interior": [
+            13862.0,
+            -12202.0
+          ],
+          "street": [
+            13892.0,
+            -12108.0
+          ]
+        },
+        "03": {
+          "interior": [
+            16425.0,
+            -11699.0
+          ],
+          "street": [
+            16437.0,
+            -11797.0
+          ]
+        },
+        "04": {
+          "interior": [
+            -21052.0,
+            12543.0
+          ],
+          "street": [
+            -20955.0,
+            12560.0
+          ]
+        },
+        "05": {
+          "interior": [
+            -19031.0,
+            12873.0
+          ],
+          "street": [
+            -19052.0,
+            12777.0
+          ]
+        },
+        "06": {
+          "interior": [
+            -19867.0,
+            13888.0
+          ],
+          "street": [
+            -19957.0,
+            13848.0
+          ]
+        },
+        "07": {
+          "interior": [
+            16751.0,
+            -13939.0
+          ],
+          "street": [
+            16714.0,
+            -13848.0
+          ]
+        },
+        "08": {
+          "interior": [
+            17241.0,
+            -12886.0
+          ],
+          "street": [
+            17227.0,
+            -12788.0
+          ]
+        },
+        "09": {
+          "interior": [
+            17968.0,
+            -12063.0
+          ],
+          "street": [
+            17928.0,
+            -11974.0
+          ]
+        },
+        "10": {
+          "interior": [
+            21875.0,
+            -7524.0
+          ],
+          "street": [
+            21846.0,
+            -7429.0
+          ]
+        },
+        "11": {
+          "interior": [
+            23768.0,
+            -7210.0
+          ],
+          "street": [
+            23671.0,
+            -7224.0
+          ]
+        },
+        "12": {
+          "interior": [
+            23454.0,
+            -6114.0
+          ],
+          "street": [
+            23478.0,
+            -6209.0
+          ]
+        }
+      },
+      "historical_slot": [
+        "CA981 SAVED POSITION 13859.00 -12207.00",
+        "CA981 CROSSED 151.51"
+      ]
+    }
+  },
+  "all_relevant_maps": {
+    "published_atlas_interiors_unchanged": 1461,
+    "preserved_puzzle_gate_surfaces": 41,
+    "marker_and_service_approaches": 608,
+    "added_home_pairs": 377,
+    "protected_other_maps_unchanged": 233,
+    "atlas_sheets_inspected": 78,
+    "changed_sheets": [
+      5,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20,
+      21,
+      24,
+      25,
+      28,
+      29,
+      30,
+      32,
+      39,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      54,
+      55,
+      56,
+      60,
+      61,
+      62,
+      63,
+      64,
+      66,
+      72,
+      78
+    ],
+    "physical_new_cooperative_start_positions": 6032,
+    "largest_puzzle_boundary_shift_mu": 0,
+    "source_roofs_checked": 377,
+    "explicit_protected_narrative_maps_byte_identical": [
+      38,
+      40,
+      50,
+      51,
+      52,
+      65,
+      67,
+      68,
+      69,
+      79,
+      80
+    ],
+    "geometry_faults": [],
+    "original_buenos_aires_core_hubs_unchanged": 4,
+    "affected_atlas_exteriors": 37
+  },
+  "water": {
+    "rechecked_changed_streets": 26,
+    "swimmable_components_with_player_width_bank": 133
+  },
+  "standalone": {
+    "ipk3_sha256": "f24b0399336228c9dd59c17ff2a202aecd6bc238ed950b339a54e8185836eb75",
+    "staged_version_marker": "5.18.41 before the issue owner's version bump",
+    "native_case_maps": [
+      "CAAT24",
+      "CAAT55",
+      "CAAT56"
+    ],
+    "author_menu_visits": 19
+  },
+  "photo": "street-interior-55-56.jpg",
+  "author_acceptance": "Pending",
+  "protected_examples": {
+    "38": "Quartz mine galleries, weighing room and crew supply/refuge remain on the original map.",
+    "68": "Dive bells, crew station, air chambers and underwater lock remain on the original map.",
+    "80": "The revisitable foyer, two galleries, Selene chamber and balcony remain on the original map. The author atlas explicitly specifies no dwellings."
+  }
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import urban_house_hubs as urban
 from atlas_terrain import FIELD_DATA, REVISIT, compile_map
+from atlas_spatial_nodes import restore_selector
 from atlas_waymarks import signs
 from atlas_machinery import resources as machinery
 from campaign_atlas import ROOT, destinations
@@ -186,6 +187,7 @@ def build(root,check):
     declarations.append('DoomEdNums { 31970 = CaelumAtlasSite\n 31971 = CaelumAtlasPassage\n 31972 = CaelumAtlasWitness\n 31973 = CaelumAtlasSeal\n 31974 = CaelumAtlasEncounter\n 31975 = CaelumAtlasRevisit\n 31976 = CaelumAtlasApparatus }\n')
     output("src/caelum/data/atlas_layouts.mapinfo",("\n".join(declarations)).encode())
     code='// Generado de las leyendas y las posiciones del atlas de trazados.\nclass CaelumAtlasLayoutData : Object {\n'
+    code+=restore_selector()
     for fn,vals in [('Opponent',foes),('Title',titles),('BriefEnglish',briefs),('BriefSpanish',spanish)]:
         code+=f' static clearscope String {fn}(int sheet) {{ static const String values[] = {{{", ".join(vals)}}}; return sheet>=3 && sheet<=80?values[sheet-3]:""; }}\n'
     themes=FIELD_DATA["puzzle_indicators"]
@@ -200,6 +202,7 @@ def build(root,check):
     house_maps.extend(urban.name(urban.CORE,i) for i in range(urban.core_count()))
     output("src/caelum/data/CaelumUrbanHouseData.zs",f'class CaelumUrbanHouseData : Object {{ const CoreSheet={urban.CORE}; const ReturnStart={urban.START}; }}\n'.encode())
     output("src/graphics/caelum/urban_window.png",urban.window_tile())
+    output("src/models/caelum/siege/ca_framed_house_door.obj",urban.framed_door())
     output("src/caelum/data/urban_houses.mapinfo",urban.declarations(house_maps))
     catpath="assets/map_catalogue/MAPS.json"
     cat=json.loads((root/catpath).read_bytes())

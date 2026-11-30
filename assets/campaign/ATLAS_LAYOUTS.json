@@ -40,15 +40,15 @@
       1504,
       1023
     ],
-    "sha256": "a7be8d78eaae3a1260655bba3277dbd2cb92c251b9a2b83c953cb98e7f938942",
-    "sectors": 994,
-    "lines": 5539,
-    "vertices": 4707,
-    "things": 136,
-    "doors": 16,
-    "windows": 193,
-    "urban_hubs": 7,
-    "facade_windows": 33
+    "sha256": "9f1ef50f9f0838bd1afc449f70ab2d852c255badd8f4fedabcd450ae5fb2958c",
+    "sectors": 942,
+    "lines": 5369,
+    "vertices": 4599,
+    "things": 163,
+    "doors": 14,
+    "windows": 182,
+    "urban_hubs": 10,
+    "facade_windows": 47
   },
   "CAAT06": {
     "sheet": 6,
@@ -72,13 +72,15 @@
       1792,
       1219
     ],
-    "sha256": "6d30704dafc8f8771b85f339acde2b453f82daebd6029d8dd5c2ba544c691467",
-    "sectors": 405,
-    "lines": 2116,
-    "vertices": 1803,
-    "things": 64,
-    "doors": 11,
-    "windows": 65
+    "sha256": "8674503aef552536a8bd7d6e8a086aff721b134989a6e29e61d9ebee4a887bc2",
+    "sectors": 99,
+    "lines": 1150,
+    "vertices": 1197,
+    "things": 181,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 13,
+    "facade_windows": 78
   },
   "CAAT08": {
     "sheet": 8,
@@ -87,13 +89,15 @@
       1856,
       1262
     ],
-    "sha256": "199e0ea7816db228d18904df1115d6928ee6b2430435e735ce31c0d61b579dd2",
-    "sectors": 400,
-    "lines": 3941,
-    "vertices": 3643,
-    "things": 73,
-    "doors": 10,
-    "windows": 54
+    "sha256": "3e1db9ebd26244c7742da89581b100869ae756ad82ed5ab1fcf78f1688014fc9",
+    "sectors": 266,
+    "lines": 3519,
+    "vertices": 3387,
+    "things": 136,
+    "doors": 5,
+    "windows": 26,
+    "urban_hubs": 7,
+    "facade_windows": 42
   },
   "CAAT09": {
     "sheet": 9,
@@ -102,13 +106,15 @@
       1728,
       1175
     ],
-    "sha256": "1cb3706e34db0ca1d4838a612b0c1acb5742363e1e2754d772f3db41f894059b",
-    "sectors": 406,
-    "lines": 4031,
-    "vertices": 3731,
-    "things": 86,
-    "doors": 9,
-    "windows": 61
+    "sha256": "6b6926756491f2d26e8c2ffc0bffd33e04a327c3e3bcc111769ac35c8f6f1e70",
+    "sectors": 124,
+    "lines": 3235,
+    "vertices": 3286,
+    "things": 203,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 13,
+    "facade_windows": 89
   },
   "CAAT10": {
     "sheet": 10,
@@ -147,13 +153,15 @@
       1728,
       1175
     ],
-    "sha256": "b9efbd3e71e0e132259fd6b12253146e6596385db2c8ee68dce79a6d4bde7919",
-    "sectors": 540,
-    "lines": 4492,
-    "vertices": 4077,
-    "things": 78,
-    "doors": 14,
-    "windows": 84
+    "sha256": "1ba8e34701e84e664d6897dfd477ef9ce33460cde473404516f0141be6339da5",
+    "sectors": 380,
+    "lines": 3962,
+    "vertices": 3726,
+    "things": 141,
+    "doors": 7,
+    "windows": 51,
+    "urban_hubs": 7,
+    "facade_windows": 33
   },
   "CAAT13": {
     "sheet": 13,
@@ -162,15 +170,15 @@
       1536,
       1044
     ],
-    "sha256": "8243ef7de39f0f215a4c28c2621f7bd0332c0354da590781c3bc0a475dde5d89",
-    "sectors": 705,
-    "lines": 3178,
-    "vertices": 2570,
-    "things": 313,
-    "doors": 16,
-    "windows": 146,
-    "urban_hubs": 7,
-    "facade_windows": 43
+    "sha256": "aeb0e1ccfc819983e352beee721ca417e9a10916c4ad22e1be4644e76e2229c8",
+    "sectors": 336,
+    "lines": 1988,
+    "vertices": 1821,
+    "things": 502,
+    "doors": 4,
+    "windows": 66,
+    "urban_hubs": 28,
+    "facade_windows": 139
   },
   "CAAT14": {
     "sheet": 14,
@@ -179,13 +187,15 @@
       1728,
       1175
     ],
-    "sha256": "8b9097c59ed0f909e00763ef28197c0c745b2a599ef93921ee916275ac5b52f0",
-    "sectors": 468,
-    "lines": 3932,
-    "vertices": 3596,
-    "things": 102,
-    "doors": 13,
-    "windows": 67
+    "sha256": "8693a62c396f93b01dd7742af31da63944d883a8ee399ab3a3c2d784468fed47",
+    "sectors": 144,
+    "lines": 2876,
+    "vertices": 2911,
+    "things": 228,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 75
   },
   "CAAT15": {
     "sheet": 15,
@@ -211,13 +221,15 @@
       1664,
       1132
     ],
-    "sha256": "b08fc41b2b59d323d27466a81a4c4b26ec4065777aff3b4e664525a77d2027f6",
-    "sectors": 346,
-    "lines": 2022,
-    "vertices": 1715,
-    "things": 89,
-    "doors": 12,
-    "windows": 63
+    "sha256": "37c80192e167111dd6e556d9eddc1976148eed3b8bae295ab755c1d34abb2b0e",
+    "sectors": 44,
+    "lines": 1062,
+    "vertices": 1107,
+    "things": 215,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 76
   },
   "CAAT17": {
     "sheet": 17,
@@ -226,15 +238,15 @@
       1728,
       1175
     ],
-    "sha256": "4db995326bfa43df0f7df48cb391a1f358c295366d432f68a31d7167bbe9f25f",
-    "sectors": 311,
-    "lines": 3306,
-    "vertices": 3161,
-    "things": 177,
-    "doors": 7,
-    "windows": 33,
-    "urban_hubs": 8,
-    "facade_windows": 53
+    "sha256": "9d068ec7e240cdcf679f27c2e166aec6c1178aa38fe4d01188c0bbe93a9e30ae",
+    "sectors": 209,
+    "lines": 2976,
+    "vertices": 2948,
+    "things": 231,
+    "doors": 2,
+    "windows": 13,
+    "urban_hubs": 14,
+    "facade_windows": 78
   },
   "CAAT18": {
     "sheet": 18,
@@ -260,13 +272,15 @@
       1856,
       1262
     ],
-    "sha256": "a07f64836a88bf2ddfae63a1883cbc9ada5b256c2907c058d7e54bee03b8ecd0",
-    "sectors": 471,
-    "lines": 9285,
-    "vertices": 8907,
-    "things": 118,
-    "doors": 11,
-    "windows": 75
+    "sha256": "40fad53af28c9246686b65b3e91900004b88bd3c9e5cfd9836adffb951a661d0",
+    "sectors": 190,
+    "lines": 8498,
+    "vertices": 8452,
+    "things": 235,
+    "doors": 2,
+    "windows": 14,
+    "urban_hubs": 13,
+    "facade_windows": 69
   },
   "CAAT20": {
     "sheet": 20,
@@ -275,13 +289,15 @@
       1920,
       1306
     ],
-    "sha256": "867fed21f95acfbd647be4d144fca41152b6d0aee5d41a904ad7925cff1b7320",
-    "sectors": 630,
-    "lines": 7480,
-    "vertices": 6966,
-    "things": 113,
-    "doors": 18,
-    "windows": 105
+    "sha256": "c91e9b9db2cc60e1699174d52f90802be4e1e0d82139f0a19be979a9cbe2feaf",
+    "sectors": 250,
+    "lines": 6183,
+    "vertices": 6110,
+    "things": 248,
+    "doors": 4,
+    "windows": 25,
+    "urban_hubs": 15,
+    "facade_windows": 88
   },
   "CAAT21": {
     "sheet": 21,
@@ -290,15 +306,15 @@
       1152,
       783
     ],
-    "sha256": "b926377327b546b9ca7e294fc3db82c73c2539884c7bdf8939765a4a9148f2a5",
-    "sectors": 209,
-    "lines": 2563,
-    "vertices": 2443,
-    "things": 104,
-    "doors": 6,
-    "windows": 26,
-    "urban_hubs": 7,
-    "facade_windows": 25
+    "sha256": "5a3b1a1060109dab37a283cb45ccebb59928f1dfe2b4e45f1598726b05bad1b6",
+    "sectors": 78,
+    "lines": 2248,
+    "vertices": 2270,
+    "things": 158,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 13,
+    "facade_windows": 51
   },
   "CAAT22": {
     "sheet": 22,
@@ -339,13 +355,15 @@
       1792,
       1219
     ],
-    "sha256": "c6053d81fa0dc702f0ea57eb0ae14d4df7e99c0d1631d558101a3ba334b70e78",
-    "sectors": 522,
-    "lines": 6672,
-    "vertices": 6250,
-    "things": 99,
-    "doors": 13,
-    "windows": 84
+    "sha256": "573c5de77bcafe18f620efab05ddd07cc796cf4c58152c1735a1eb89dc657d7c",
+    "sectors": 214,
+    "lines": 5660,
+    "vertices": 5597,
+    "things": 216,
+    "doors": 3,
+    "windows": 18,
+    "urban_hubs": 13,
+    "facade_windows": 71
   },
   "CAAT25": {
     "sheet": 25,
@@ -354,13 +372,15 @@
       1856,
       1262
     ],
-    "sha256": "81a001ce3e3b67cec5458f65f4589555eabde9de946ce8aabaf0e65c5e1c45da",
-    "sectors": 1072,
-    "lines": 8236,
-    "vertices": 7281,
-    "things": 119,
-    "doors": 23,
-    "windows": 211
+    "sha256": "caf0f3f0720e3ecc112bcee35c1b220a8539d2e7e5d8ac9b9f12157a48ae1c38",
+    "sectors": 964,
+    "lines": 7911,
+    "vertices": 7103,
+    "things": 191,
+    "doors": 19,
+    "windows": 188,
+    "urban_hubs": 8,
+    "facade_windows": 47
   },
   "CAAT26": {
     "sheet": 26,
@@ -401,13 +421,15 @@
       1728,
       1175
     ],
-    "sha256": "9defbe5151436e4ea31b7f5e093d4790d667845e2f96c6d300b965b874e15a63",
-    "sectors": 571,
-    "lines": 3366,
-    "vertices": 2907,
-    "things": 86,
-    "doors": 16,
-    "windows": 95
+    "sha256": "fbb5c030839b1fa3daa433275761517e4fff45ef0020299827c282b7ebc555b2",
+    "sectors": 227,
+    "lines": 2221,
+    "vertices": 2161,
+    "things": 212,
+    "doors": 3,
+    "windows": 22,
+    "urban_hubs": 14,
+    "facade_windows": 81
   },
   "CAAT29": {
     "sheet": 29,
@@ -416,13 +438,15 @@
       1792,
       1219
     ],
-    "sha256": "c1817911aad1ec2b4b93c9a49ed5596a95d1828301d1cc445a04dc402d6a2010",
-    "sectors": 276,
-    "lines": 3240,
-    "vertices": 3022,
-    "things": 90,
-    "doors": 8,
-    "windows": 43
+    "sha256": "fcc17a57f68d412ec756e003f3f54c849642f10fc5e306b1032316e9324569f6",
+    "sectors": 70,
+    "lines": 2611,
+    "vertices": 2660,
+    "things": 207,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 13,
+    "facade_windows": 79
   },
   "CAAT30": {
     "sheet": 30,
@@ -431,13 +455,15 @@
       1664,
       1132
     ],
-    "sha256": "120921197a22b39257933d0cb273cfd14eb7ac2034af51c4a9e3c8291c4d6402",
-    "sectors": 362,
-    "lines": 3443,
-    "vertices": 3150,
-    "things": 96,
-    "doors": 10,
-    "windows": 60
+    "sha256": "a9ce50dcfbfea505f15e20216b102239bcc347f692cc75e278669c6be7400401",
+    "sectors": 214,
+    "lines": 2976,
+    "vertices": 2870,
+    "things": 168,
+    "doors": 5,
+    "windows": 28,
+    "urban_hubs": 8,
+    "facade_windows": 49
   },
   "CAAT31": {
     "sheet": 31,
@@ -461,13 +487,15 @@
       1792,
       1219
     ],
-    "sha256": "01c91c5e1578b0e9ff35bddbe604d64fb551e8bffb4501347c5815eed092dadb",
-    "sectors": 423,
-    "lines": 3904,
-    "vertices": 3542,
-    "things": 89,
-    "doors": 13,
-    "windows": 76
+    "sha256": "186a1e659eef54177700b8bfa8ed26f28919f84934dbdcaaad9c1678bc967790",
+    "sectors": 65,
+    "lines": 2760,
+    "vertices": 2809,
+    "things": 215,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 81
   },
   "CAAT33": {
     "sheet": 33,
@@ -572,13 +600,15 @@
       1536,
       1044
     ],
-    "sha256": "a03fd6cb7e360dbba771912de09c6dd2dc747aa53022b4108b20f26039a8b4fc",
-    "sectors": 350,
-    "lines": 3280,
-    "vertices": 2993,
-    "things": 253,
-    "doors": 12,
-    "windows": 56
+    "sha256": "e47a27f6746d46a74b7c6f72546057da90a9cbeccdc37dd4788eb5d1513b5e73",
+    "sectors": 238,
+    "lines": 2921,
+    "vertices": 2770,
+    "things": 316,
+    "doors": 7,
+    "windows": 33,
+    "urban_hubs": 7,
+    "facade_windows": 34
   },
   "CAAT40": {
     "sheet": 40,
@@ -602,13 +632,15 @@
       1856,
       1262
     ],
-    "sha256": "c21a1af035ee279ac570f0c1950dd13ff769d7abbf242fca9ae8708b428de9cd",
-    "sectors": 436,
-    "lines": 3979,
-    "vertices": 3613,
-    "things": 264,
-    "doors": 13,
-    "windows": 76
+    "sha256": "8bf763ee07cb248acce27d61d69e455756d4334a1aff49d8bf5beb229c68a27e",
+    "sectors": 252,
+    "lines": 3382,
+    "vertices": 3225,
+    "things": 327,
+    "doors": 6,
+    "windows": 37,
+    "urban_hubs": 7,
+    "facade_windows": 39
   },
   "CAAT42": {
     "sheet": 42,
@@ -632,15 +664,15 @@
       1792,
       1219
     ],
-    "sha256": "847e9cf85700e79141e28ee0b84b8e597191c8700e454a2aea55af84241cff61",
-    "sectors": 731,
-    "lines": 3319,
-    "vertices": 2679,
-    "things": 315,
-    "doors": 16,
-    "windows": 152,
-    "urban_hubs": 8,
-    "facade_windows": 37
+    "sha256": "c69dd7e81f3dd95038d5fb6d7d5db78db8e00569289d91376ab88bc651ba2593",
+    "sectors": 326,
+    "lines": 2022,
+    "vertices": 1865,
+    "things": 513,
+    "doors": 3,
+    "windows": 64,
+    "urban_hubs": 30,
+    "facade_windows": 141
   },
   "CAAT44": {
     "sheet": 44,
@@ -649,13 +681,15 @@
       1856,
       1262
     ],
-    "sha256": "4742142f3b290bfc2182dc52dd976cd7f3f03dd602a0e728944c8620df501379",
-    "sectors": 508,
-    "lines": 6491,
-    "vertices": 6065,
-    "things": 254,
-    "doors": 13,
-    "windows": 89
+    "sha256": "0e30c8fda0a3786836ffa3afe8b1febe68f118a76b0e993f9d7d8ce6f51a1c30",
+    "sectors": 328,
+    "lines": 5915,
+    "vertices": 5702,
+    "things": 317,
+    "doors": 7,
+    "windows": 50,
+    "urban_hubs": 7,
+    "facade_windows": 45
   },
   "CAAT45": {
     "sheet": 45,
@@ -664,13 +698,15 @@
       1664,
       1132
     ],
-    "sha256": "d1a6aa4f7ff02a775ddca4a7e442bf44e9d8b23c468ca5f6dab20824e5382837",
-    "sectors": 308,
-    "lines": 3439,
-    "vertices": 3188,
-    "things": 241,
-    "doors": 10,
-    "windows": 49
+    "sha256": "af23636b35fd4363bdc7e0a2be0662661096e59ecf2f118dad6b4acbe2ad359b",
+    "sectors": 65,
+    "lines": 2675,
+    "vertices": 2720,
+    "things": 367,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 75
   },
   "CAAT46": {
     "sheet": 46,
@@ -679,13 +715,15 @@
       1728,
       1175
     ],
-    "sha256": "c8c7e0c254cc32a7b19b939417894b501319138fc0c4e5346447b64bee730cc0",
-    "sectors": 346,
-    "lines": 2088,
-    "vertices": 1779,
-    "things": 259,
-    "doors": 11,
-    "windows": 65
+    "sha256": "78e7d03ea8f809ab53fe27b26bdcdc4bd9dc58f966178d4709e4811553c7f3b8",
+    "sectors": 106,
+    "lines": 1330,
+    "vertices": 1324,
+    "things": 376,
+    "doors": 2,
+    "windows": 14,
+    "urban_hubs": 13,
+    "facade_windows": 81
   },
   "CAAT47": {
     "sheet": 47,
@@ -694,13 +732,15 @@
       1792,
       1219
     ],
-    "sha256": "9c056abd04e6d63a601c5c9ed70e2cb20c524817776e7797204b7b901b3a1a0d",
-    "sectors": 579,
-    "lines": 4390,
-    "vertices": 3881,
-    "things": 232,
-    "doors": 18,
-    "windows": 110
+    "sha256": "79a3124ebe0ffb5472b4229202ff075c18ff608114e35330140cc680c3195330",
+    "sectors": 407,
+    "lines": 3820,
+    "vertices": 3509,
+    "things": 295,
+    "doors": 13,
+    "windows": 72,
+    "urban_hubs": 7,
+    "facade_windows": 36
   },
   "CAAT48": {
     "sheet": 48,
@@ -726,13 +766,15 @@
       1728,
       1175
     ],
-    "sha256": "a9bbf8f3abd73a64f9c1b6bf8e04cfeee73d9a4f94b4673439b585defdae7aa7",
-    "sectors": 316,
-    "lines": 1962,
-    "vertices": 1683,
-    "things": 253,
-    "doors": 12,
-    "windows": 56
+    "sha256": "19210dbf5620bf25711c33d4690b66fd488a5cd2d3dcf44d9aa03703854ed0d2",
+    "sectors": 180,
+    "lines": 1502,
+    "vertices": 1372,
+    "things": 316,
+    "doors": 5,
+    "windows": 29,
+    "urban_hubs": 7,
+    "facade_windows": 27
   },
   "CAAT50": {
     "sheet": 50,
@@ -801,13 +843,15 @@
       1856,
       1262
     ],
-    "sha256": "d3182975f49b72467ab8c3fea30f356200b4ddebb0dc860ee7464f1c0abeae22",
-    "sectors": 385,
-    "lines": 2080,
-    "vertices": 1733,
-    "things": 40,
-    "doors": 12,
-    "windows": 74
+    "sha256": "41d4f547cf0e25d89fc02f985c16f3bfb6f8f79e950f445fa7fe822156df9e34",
+    "sectors": 34,
+    "lines": 960,
+    "vertices": 1023,
+    "things": 166,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 85
   },
   "CAAT55": {
     "sheet": 55,
@@ -816,15 +860,15 @@
       1792,
       1219
     ],
-    "sha256": "bcda7915ba9a24789ee569827579a47b15b46494c6ca7868b676cf0557f836aa",
-    "sectors": 246,
-    "lines": 3832,
-    "vertices": 3665,
-    "things": 206,
-    "doors": 5,
-    "windows": 43,
-    "urban_hubs": 7,
-    "facade_windows": 46
+    "sha256": "1158977ae929d85c2e500fa225e2ebbe46b0cd468c3a296ea03e259ec17e8884",
+    "sectors": 129,
+    "lines": 3469,
+    "vertices": 3446,
+    "things": 260,
+    "doors": 2,
+    "windows": 17,
+    "urban_hubs": 13,
+    "facade_windows": 79
   },
   "CAAT56": {
     "sheet": 56,
@@ -833,13 +877,15 @@
       1856,
       1262
     ],
-    "sha256": "4da60bda50a5c87734ec0e88b0081f44806f5337eb5ae4a3ada4c39a9269b8b1",
-    "sectors": 382,
-    "lines": 6111,
-    "vertices": 5818,
-    "things": 151,
-    "doors": 10,
-    "windows": 60
+    "sha256": "0a88d19e7fa6494ca7235a5f2022720e1be9daf5af41f373fd9184c0224d5604",
+    "sectors": 101,
+    "lines": 5841,
+    "vertices": 5890,
+    "things": 268,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 13,
+    "facade_windows": 82
   },
   "CAAT57": {
     "sheet": 57,
@@ -893,15 +939,15 @@
       1728,
       1175
     ],
-    "sha256": "e53a25c96a78f63da48bec911f9ccaf6d27209656c8ce981abc854011633ec44",
-    "sectors": 197,
-    "lines": 3212,
-    "vertices": 3092,
-    "things": 112,
-    "doors": 6,
-    "windows": 33,
-    "urban_hubs": 8,
-    "facade_windows": 46
+    "sha256": "4df269af9c450b6aea83289da0cd022ea2ee9ad6330be8dc85dc40d4677bec34",
+    "sectors": 96,
+    "lines": 2875,
+    "vertices": 2874,
+    "things": 166,
+    "doors": 2,
+    "windows": 12,
+    "urban_hubs": 14,
+    "facade_windows": 72
   },
   "CAAT61": {
     "sheet": 61,
@@ -910,13 +956,15 @@
       1792,
       1219
     ],
-    "sha256": "e0ce4221cd90b7dd0bb0082c95a092af2d53404acfb873738050ba5f49034f32",
-    "sectors": 312,
-    "lines": 3752,
-    "vertices": 3484,
-    "things": 40,
-    "doors": 12,
-    "windows": 54
+    "sha256": "76d3556bd36b9df377c5f44c39e8cb7aedd00d37a713591070f70f5b38e000fb",
+    "sectors": 43,
+    "lines": 2887,
+    "vertices": 2928,
+    "things": 166,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 14,
+    "facade_windows": 66
   },
   "CAAT62": {
     "sheet": 62,
@@ -925,15 +973,15 @@
       1920,
       1306
     ],
-    "sha256": "cd1973e4945b3bb614f70eea244665ff94071d80a9e2e716d12e987b57580212",
-    "sectors": 433,
-    "lines": 6978,
-    "vertices": 6665,
-    "things": 150,
-    "doors": 10,
-    "windows": 74,
-    "urban_hubs": 7,
-    "facade_windows": 41
+    "sha256": "72ffaff43e0ac89e1518e97be1005d6747b6d960512df49101cc0295252e87d2",
+    "sectors": 277,
+    "lines": 6623,
+    "vertices": 6490,
+    "things": 204,
+    "doors": 6,
+    "windows": 39,
+    "urban_hubs": 13,
+    "facade_windows": 73
   },
   "CAAT63": {
     "sheet": 63,
@@ -942,13 +990,15 @@
       1792,
       1219
     ],
-    "sha256": "637ef9e5560890466463fb56d5c0f803975e0497e9569ec338fcfd17d7dd7d94",
-    "sectors": 792,
-    "lines": 5746,
-    "vertices": 5015,
-    "things": 78,
-    "doors": 20,
-    "windows": 163
+    "sha256": "dbbfb85d8f90624c672689b3cac62ebae8d39e3a69f5ab2669532eb541d44a1e",
+    "sectors": 604,
+    "lines": 5132,
+    "vertices": 4615,
+    "things": 141,
+    "doors": 13,
+    "windows": 123,
+    "urban_hubs": 7,
+    "facade_windows": 40
   },
   "CAAT64": {
     "sheet": 64,
@@ -957,13 +1007,15 @@
       1856,
       1262
     ],
-    "sha256": "4946eab48990e44380b0830cfb0f5c1ff8f95e74cceeed04008eb2bf4793973f",
-    "sectors": 198,
-    "lines": 1295,
-    "vertices": 1120,
-    "things": 40,
-    "doors": 7,
-    "windows": 35
+    "sha256": "ea6ac18580da643aa808aa3475acca821248a7eee8d71cfbc944a916f0fb1987",
+    "sectors": 28,
+    "lines": 747,
+    "vertices": 761,
+    "things": 103,
+    "doors": 0,
+    "windows": 0,
+    "urban_hubs": 7,
+    "facade_windows": 35
   },
   "CAAT65": {
     "sheet": 65,
@@ -987,13 +1039,15 @@
       1792,
       1219
     ],
-    "sha256": "43b91a3fbd96d32ee47ff2c7e1955911feabd82c00226450f341c51de1717ce1",
-    "sectors": 444,
-    "lines": 2260,
-    "vertices": 1843,
-    "things": 40,
-    "doors": 8,
-    "windows": 94
+    "sha256": "2e9dc4d9a8a787519a89d9cbb95a2c9aed148555626fa79a188ff193ecd29d3a",
+    "sectors": 300,
+    "lines": 1810,
+    "vertices": 1569,
+    "things": 103,
+    "doors": 3,
+    "windows": 63,
+    "urban_hubs": 7,
+    "facade_windows": 42
   },
   "CAAT67": {
     "sheet": 67,
@@ -1081,13 +1135,15 @@
       1536,
       1044
     ],
-    "sha256": "7c397526fcfbb7eda63396eff951d79b9c73e934a8eb8854378cd3010ed3805e",
-    "sectors": 581,
-    "lines": 3675,
-    "vertices": 3156,
-    "things": 40,
-    "doors": 21,
-    "windows": 110
+    "sha256": "dd7b5eee9e48c619365df58f6e5282c29d116ea54c305fbb2fc8713aa95a194f",
+    "sectors": 453,
+    "lines": 3268,
+    "vertices": 2894,
+    "things": 85,
+    "doors": 16,
+    "windows": 83,
+    "urban_hubs": 5,
+    "facade_windows": 27
   },
   "CAAT73": {
     "sheet": 73,
@@ -1177,13 +1233,15 @@
       1600,
       1088
     ],
-    "sha256": "19220c34919df16398ede4de7b5be797d2c916b723b75c9f705fa1d9692f85b2",
-    "sectors": 472,
-    "lines": 2922,
-    "vertices": 2495,
-    "things": 38,
-    "doors": 15,
-    "windows": 90
+    "sha256": "c15cf172c894838400616a15bd749668fe19567113befcea81237c2e957fc319",
+    "sectors": 368,
+    "lines": 2596,
+    "vertices": 2292,
+    "things": 92,
+    "doors": 11,
+    "windows": 68,
+    "urban_hubs": 6,
+    "facade_windows": 27
   },
   "CAAT79": {
     "sheet": 79,

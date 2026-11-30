@@ -1,0 +1,308 @@
+{
+  "issue": 981,
+  "platform": "Standalone GZDoom 4.14.2 on Windows 11, Vulkan, sound disabled. Native geometry and restored gameplay probes. Author acceptance remains pending.",
+  "packages": {
+    "5.18.43": "0ddf54817634bd3e688795c1822dc6230bc88e023443192b2a303ceebf83e5c7",
+    "5.18.45": "6c0d25f6e848b25cf12d7618e3762794652093b897facd9b97a951a4c5459d9d",
+    "5.18.46_before_subunit_correction": "566c27f4297f7e0780535e3b8b09ba419ff02796675c67adafb930dd5769e60f",
+    "5.18.46_delivery": "073101d236cb4464085d70a23abf967f6ee5126ae6ff09ba740af6bac2c5cbd8"
+  },
+  "comparison": {
+    "earlier_map_count": 26,
+    "points_each_earlier_package": 44200,
+    "new_false_dry_at_authored_water_in_both": 173,
+    "new_false_wet_at_authored_land_in_both": 73,
+    "maps_patched": 17,
+    "delivery_sample_points": 28900,
+    "delivery_semantic_mismatches": 0,
+    "delivery_authored_water_points": 2690,
+    "delivery_false_dry": 0,
+    "delivery_false_wet": 0,
+    "unchanged_maps": "Nine maps had no newly incorrect land/water sample and retain the original WAD. Historic dry sections on maps outside the measured regression remain outside this patch."
+  },
+  "maps": {
+    "CAAT05": {
+      "previous_false_dry": 7,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT08": {
+      "previous_false_dry": 5,
+      "before_fix_false_dry": 11,
+      "new_dry_over_water": 6,
+      "new_water_over_land": 12,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT09": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 1,
+      "new_dry_over_water": 1,
+      "new_water_over_land": 2,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT12": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 1,
+      "new_dry_over_water": 1,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT14": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT17": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT19": {
+      "previous_false_dry": 43,
+      "before_fix_false_dry": 62,
+      "new_dry_over_water": 41,
+      "new_water_over_land": 22,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT20": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 24,
+      "new_dry_over_water": 24,
+      "new_water_over_land": 10,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT21": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT24": {
+      "previous_false_dry": 19,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 1,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT25": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 2,
+      "new_dry_over_water": 2,
+      "new_water_over_land": 1,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT28": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT29": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 1,
+      "new_dry_over_water": 1,
+      "new_water_over_land": 1,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT30": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 3,
+      "new_dry_over_water": 3,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT32": {
+      "previous_false_dry": 3,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT39": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT41": {
+      "previous_false_dry": 1,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT44": {
+      "previous_false_dry": 10,
+      "before_fix_false_dry": 37,
+      "new_dry_over_water": 31,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT45": {
+      "previous_false_dry": 2,
+      "before_fix_false_dry": 4,
+      "new_dry_over_water": 2,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT47": {
+      "previous_false_dry": 4,
+      "before_fix_false_dry": 1,
+      "new_dry_over_water": 1,
+      "new_water_over_land": 5,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT55": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 2,
+      "new_dry_over_water": 2,
+      "new_water_over_land": 7,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT56": {
+      "previous_false_dry": 19,
+      "before_fix_false_dry": 43,
+      "new_dry_over_water": 28,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT60": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": null
+    },
+    "CAAT61": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 7,
+      "new_dry_over_water": 7,
+      "new_water_over_land": 0,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT62": {
+      "previous_false_dry": 20,
+      "before_fix_false_dry": 0,
+      "new_dry_over_water": 0,
+      "new_water_over_land": 11,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    },
+    "CAAT63": {
+      "previous_false_dry": 0,
+      "before_fix_false_dry": 23,
+      "new_dry_over_water": 23,
+      "new_water_over_land": 1,
+      "final_mismatched_floor_ceiling_or_tag": 0
+    }
+  },
+  "narrow_sectors": {
+    "points": "river_fragment_points.json",
+    "count": 9,
+    "delivery_wrong": 0,
+    "prior_native_example": "The CAAT25 point (7136,-5594) is a thin sector on a playable +184 platform. Both 5.18.43 and 5.18.45 selected +184 and the 16-unit-radius player fit there. The intermediate 5.18.46 selected +64. The player support was +184 in all three versions."
+  },
+  "parana": {
+    "xy": [
+      -27422,
+      -1589
+    ],
+    "5.18.43": {
+      "sector": 20,
+      "floor": -96,
+      "player_waterlevel": 3,
+      "wrong_floor_ceiling_or_tag": 112,
+      "false_dry": 43
+    },
+    "5.18.45": {
+      "sector": 0,
+      "floor": 0,
+      "player_waterlevel": 0,
+      "wrong_floor_ceiling_or_tag": 89,
+      "false_dry": 62
+    },
+    "5.18.46": {
+      "sector": 20,
+      "floor": -96,
+      "player_waterlevel": 3,
+      "wet_caiman_sectors": [
+        19,
+        20
+      ]
+    },
+    "restore": {
+      "checkpoint_release": "5.18.45",
+      "checkpoint_sha256": "172f897a3a90e19a0df2801636b195b8a9bc765d37ed49fd022df5e3c871a983",
+      "freshly_restored_idle_player": [
+        -27422,
+        -1589,
+        -52.9
+      ],
+      "waterlevel_before_any_movement": 3,
+      "observed_in": "5.18.46 before subunit correction; CAAT19 WAD and relink handler are byte-identical in the delivery."
+    }
+  },
+  "door_round_trips": {
+    "CAAT55": {
+      "unit": 8,
+      "inside": [
+        "UH55008",
+        -23711,
+        3703
+      ],
+      "returned": [
+        "CAAT55",
+        -23757,
+        3616
+      ]
+    },
+    "CAAT56": {
+      "unit": 2,
+      "inside": [
+        "UH56002",
+        13862,
+        -12202
+      ],
+      "returned": [
+        "CAAT56",
+        13892,
+        -12108
+      ]
+    },
+    "input": "Native +use in both directions on 5.18.46 before subunit correction. Both streets, both interior WADs and the travel handler are byte-identical in the delivery."
+  },
+  "determinism": {
+    "rebaked_nodes": 17,
+    "sha256_mismatches": 0,
+    "playable_textmaps_identical_to_5_18_45": 17,
+    "tool": "assets/generators/atlas_spatial_nodes.py",
+    "pinned_compiler": "assets/campaign/spatial_nodes/index.json"
+  },
+  "reproduce": [
+    "python assets/validation_atlas_dwellings/check_river_nodes.py <5.18.43.ipk3> <old-output> --group changed-water",
+    "python assets/validation_atlas_dwellings/check_river_nodes.py <5.18.45.ipk3> <before-output> --group changed-water --compare-grid <old-output>/grid.json",
+    "python assets/validation_atlas_dwellings/check_river_nodes.py <delivery.ipk3> <final-output> --group baked --require-correct",
+    "python assets/validation_atlas_dwellings/check_river_nodes.py <5.18.45.ipk3> <save-output> --save",
+    "python assets/validation_atlas_dwellings/check_river_nodes.py <delivery.ipk3> <load-output> --load <save-output>/oldriver.zds --require-correct",
+    "python assets/validation_urban_door_visibility/check_street_views.py <delivery.ipk3> <shots-55> CAAT55 --view 8,165,24 --roundtrip 8 --travel-views",
+    "python assets/validation_urban_door_visibility/check_street_views.py <delivery.ipk3> <shots-56> CAAT56 --view 2,135,24 --roundtrip 2 --travel-views"
+  ],
+  "inventory_validation": {
+    "checked_maps": 78,
+    "negative_controls_all_rejected": [
+      "missing",
+      "corrupt",
+      "unlisted",
+      "different_textmap",
+      "corrupt_source_and_wad"
+    ]
+  }
+}
