@@ -1,0 +1,25 @@
+{
+  "issue": 997,
+  "world_scale": {
+    "adult_height_cm": 170,
+    "adult_height_mu": 56,
+    "equipment_actor_scale": 0.25
+  },
+  "items": {
+    "staff": {
+      "length_reference": "dagger",
+      "width_factor": 0.74,
+      "grip_cm": [6.8, -27.2, 80.8],
+      "forward_degrees_from_up": 154,
+      "ground_source": "magic_bases/staff"
+    },
+    "utility_staff": {
+      "width_factor": 0.62,
+      "ground_source": "polearms/utility_staff"
+    },
+    "scepter": {
+      "width_factor": 0.65,
+      "ground_source": "magic_bases/scepter"
+    }
+  }
+}

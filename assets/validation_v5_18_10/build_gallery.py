@@ -134,7 +134,7 @@ for body, code in enumerate(body_codes):
         add("CaelumWardrobePilotBody",label,human,(body,head,hand,foot),"Vestuario")
 
 gear=json.loads((ROOT/"assets/source/art/worn_equipment_904/MODULES.json").read_text())
-translations="Espada|Bastón|Carabina|Daga|Hachuela|Machete|Jabalina|Hacha|Mangual|Lanza|Mandoble|Hacha de guerra|Alabarda|Guanteletes gigantes|Escopeta|Arco largo|Ballesta|Campana|Cetro|Orbe|Pico|Bastón utilitario|Boleadoras|Libro|Incensario|Estatuilla|Efigie".split("|")
+translations="Espada|Varita|Carabina|Daga|Hachuela|Machete|Jabalina|Hacha|Mangual|Lanza|Mandoble|Hacha de guerra|Alabarda|Guanteletes gigantes|Escopeta|Arco largo|Ballesta|Campana|Cetro|Orbe|Pico|Bastón utilitario|Boleadoras|Libro|Incensario|Estatuilla|Efigie".split("|")
 tier_exhibits=[]
 for seq,item in enumerate(gear):
     module=item["module"]

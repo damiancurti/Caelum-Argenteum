@@ -17,6 +17,7 @@ from sculpted_character_art import surfaces as sculpt_surfaces
 SRC = ROOT / "src"
 DEST = SRC / "models/caelum/players/gear"
 ART = ROOT / "assets/source/art/worn_equipment_904"
+STAFF_PROPORTIONS = json.loads((ART / "STAFF_PROPORTIONS.json").read_bytes())["items"]
 WEAPONS = ("sword staff carbine dagger hatchet machete javelin axe flail spear greatsword "
            "war_axe halberd giant_gauntlets shotgun longbow crossbow bell scepter orb pickaxe "
            "utility_staff bolas book censer statuette effigy").split()
@@ -140,13 +141,23 @@ def build(name, path, category, index, label, helmet_family=0):
                 frames = rigid_track(pose,"face") if helmet else animate(pose,("clothing","underbody"))
             else:
                 horizontal = label in ("carbine","shotgun","crossbow")
-                grip = 0.24 if horizontal else 0.49 if label in ("spear","javelin","staff","utility_staff","halberd","longbow","bolas") else 0.16
-                scale = LENGTH[index]/max(np.ptp(forward),1)
+                profile = STAFF_PROPORTIONS.get(label, {})
+                held_shape = profile.get("length_reference", label)
+                grip = 0.24 if horizontal else 0.49 if held_shape in ("spear","javelin","utility_staff","halberd","longbow","bolas") else 0.16
+                length = LENGTH[WEAPONS.index(held_shape)] if "length_reference" in profile else LENGTH[index]
+                scale = length/max(np.ptp(forward),1)
+                cross_scale = scale*profile.get("width_factor", 1)
                 span = (p[:,[0,2]]@axis-forward.min()-grip*np.ptp(forward))*scale
-                across = (p[:,[0,2]]@[axis[1],-axis[0]]-np.median(lateral))*scale
-                depth = (p[:,1]-(a[1]+b[1])/2)*scale
+                across = (p[:,[0,2]]@[axis[1],-axis[0]]-np.median(lateral))*cross_scale
+                depth = (p[:,1]-(a[1]+b[1])/2)*cross_scale
                 pose = np.column_stack((span,-depth,-across)) if horizontal else np.column_stack((across,-depth,span))
-                frames = rigid_track(pose+[7,-31,82],"right_hand")
+                if "forward_degrees_from_up" in profile:
+                    # Point from the fingers, away from the forearm. When REACH
+                    # extends the hand, the crystal travels beyond the fingertips.
+                    angle = math.radians(profile["forward_degrees_from_up"])
+                    pose[:, 0] = math.cos(angle)*across + math.sin(angle)*span
+                    pose[:, 2] = -math.sin(angle)*across + math.cos(angle)*span
+                frames = rigid_track(pose+profile.get("grip_cm",[7,-31,82]),"right_hand")
             surfaces.append(Surface(frames,ids[s.faces],uv,"models/caelum/players/gear/"+skin_name+".png"))
     blob = encode(name,surfaces)
     (DEST/(name+".md3")).write_bytes(blob)
@@ -222,7 +233,11 @@ def main():
                 path = SRC/f"models/caelum/equipment/support_implements/{name}_t{tier}.obj"
                 report.append(build(f"w{index}_{tier}",path,"weapon",index,name))
         else:
-            path, = (p for p in inventory.glob("*/"+name+".md3") if p.parent.name not in ("ammunition","documents"))
+            if name in STAFF_PROPORTIONS:
+                # The fitted item uses the original, not the floor-only derivative.
+                path = inventory/(STAFF_PROPORTIONS[name]["ground_source"]+".md3")
+            else:
+                path, = (p for p in inventory.glob("*/"+name+".md3") if p.parent.name not in ("ammunition","documents"))
             report.append(build(f"w{index}_1",path,"weapon",index,name))
     for index,name in enumerate(SHIELDS):
         report.append(shield_module(index,name))

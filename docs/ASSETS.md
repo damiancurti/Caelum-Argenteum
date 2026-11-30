@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.50** - 2026-11-30.
+Documentation version: **5.18.51** - 2026-11-30.
+
+## Wand and staff silhouettes (#997)
+
+The wand (Varita) takes its overall length from the dagger. The utility staff (Bastón) keeps its long shaft and the three scepter models (Cetro) keep their tier-specific heads. Their shaft sections are narrower. The ground pickups and the two modular animation banks use these proportions. Original crafting components retain their authored shapes.
 
 ## Weapon, shield and armour finishes (#994)
 

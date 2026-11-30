@@ -1,0 +1,126 @@
+{
+  "equipment": {
+    "w1_1": {
+      "length_cm": 33.011,
+      "width_depth_cm": [
+        9.567,
+        2.859
+      ],
+      "wood_at_hand_width_depth_cm": [
+        1.439,
+        1.437
+      ],
+      "checked_poses": 93,
+      "maximum_vertex_motion_error_cm": 0.0241,
+      "minimum_tip_to_fingertip_direction_cosine": 0.918,
+      "handle_inside_right_hand_in_all_poses": true
+    },
+    "w21_1": {
+      "length_cm": 153.0,
+      "width_depth_cm": [
+        11.969,
+        11.969
+      ],
+      "wood_at_hand_width_depth_cm": [
+        5.528,
+        5.531
+      ],
+      "checked_poses": 93,
+      "maximum_vertex_motion_error_cm": 0.023
+    },
+    "w18_1": {
+      "length_cm": 66.0,
+      "width_depth_cm": [
+        7.594,
+        7.594
+      ],
+      "wood_at_hand_width_depth_cm": [
+        2.695,
+        2.704
+      ],
+      "checked_poses": 93,
+      "maximum_vertex_motion_error_cm": 0.0232
+    },
+    "w18_2": {
+      "length_cm": 66.0,
+      "width_depth_cm": [
+        7.594,
+        7.594
+      ],
+      "wood_at_hand_width_depth_cm": [
+        2.695,
+        2.704
+      ],
+      "checked_poses": 93,
+      "maximum_vertex_motion_error_cm": 0.0239
+    },
+    "w18_3": {
+      "length_cm": 66.0,
+      "width_depth_cm": [
+        7.438,
+        7.406
+      ],
+      "wood_at_hand_width_depth_cm": [
+        2.63,
+        2.645
+      ],
+      "checked_poses": 93,
+      "maximum_vertex_motion_error_cm": 0.0233
+    }
+  },
+  "floor": {
+    "w1_1": {
+      "raw_diameter": 134.38,
+      "previous_raw_diameter": 131.422,
+      "width_factor": 0.74
+    },
+    "w21_1": {
+      "raw_diameter": 100.288,
+      "previous_raw_diameter": 100.288,
+      "width_factor": 0.62
+    },
+    "w18_1": {
+      "raw_diameter": 126.905,
+      "previous_raw_diameter": 126.905,
+      "width_factor": 0.65
+    },
+    "w18_2": {
+      "raw_diameter": 126.905,
+      "previous_raw_diameter": 126.905,
+      "width_factor": 0.65
+    },
+    "w18_3": {
+      "raw_diameter": 126.905,
+      "previous_raw_diameter": 126.905,
+      "width_factor": 0.65
+    }
+  },
+  "floor_map_units_by_binding": {
+    "CDAG": {
+      "CaelumWeaponPickup:A": 10.87059,
+      "CaelumWeaponPickup:Y": 10.87059,
+      "CaelumWeaponPickup:Z": 10.87059
+    },
+    "CSTF": {
+      "CaelumWeaponPickup:A": 10.87059,
+      "CA_LimboMagicImplement:A": 10.87059,
+      "CaelumWeaponPickup:Y": 10.87059,
+      "CaelumWeaponPickup:Z": 10.87059,
+      "CA_LimboMagicImplement:Y": 10.87059,
+      "CA_LimboMagicImplement:Z": 10.87059
+    },
+    "CUST": {
+      "CaelumWeaponPickup:A": 50.4,
+      "CaelumWeaponPickup:Y": 50.4,
+      "CaelumWeaponPickup:Z": 50.4
+    },
+    "S479": {
+      "CaelumWeaponPickup:A": 21.74118,
+      "CA_LimboMagicImplement:A": 21.74118,
+      "CaelumWeaponPickup:B": 21.74118,
+      "CA_LimboMagicImplement:B": 21.74118,
+      "CaelumWeaponPickup:C": 21.74118,
+      "CA_LimboMagicImplement:C": 21.74118
+    }
+  }
+}
