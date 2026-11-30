@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.37** - 2026-11-29.
+Documentation version: **5.18.38** - 2026-11-29.
+
+## 5.18.38 - Recessed eyes for four animal heads (#967)
+
+The capybara, rhea, guanaco and riding horse have sockets cut into their skull geometry. Thirty native views compare five animals at three matching angles including the bull as a control. At original frame scale the iris is recessed by 0.239 to 0.333 map units, depending on the animal.
 
 ## 5.18.37 - Restore the remaining urban house entrances (#964)
 
