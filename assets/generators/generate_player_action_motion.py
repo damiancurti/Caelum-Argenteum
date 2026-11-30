@@ -104,6 +104,10 @@ def main():
         windup, apex = np.array(windup), np.array(apex)
         frames.extend((windup*SAMPLES[0], windup, apex, apex*SAMPLES[2], apex*SAMPLES[3]))
     for source in sorted(MODELS.rglob("*.md3")):
+        # Fitted armour and bare ankles bind to the exported body triangles after
+        # the body bank has finished. Their recorded motion is regenerated below.
+        if re.fullmatch(r"a[1-3]_[0-3](?:_b\d+)?|b\d+_ankles",source.stem):
+            continue
         if source.name == "conceal.md3":
             continue
         identity = re.match(r"(?:b|head|hair)(\d+)_", source.stem)
@@ -159,6 +163,8 @@ def main():
     (SRC/"caelum/character/CaelumPlayerActionFrames.zs").write_text("\n".join(registry+["    }","}",""]), encoding="utf8")
     ART.mkdir(exist_ok=True,parents=True)
     (ART/"PROVENANCE.json").write_text(json.dumps({"issue":960,"source":"Original modular sculpts and gear, rest sample zero. Poses and rig in assets/generators/generate_player_action_motion.py.", "clips":list(CLIPS),"samples":5,"models":hashes},indent=2)+"\n",encoding="utf8")
+    from generate_fitted_armour import generate as fit_armour
+    fit_armour()
     print(len(hashes), "modular attachments;", len(frames), "action frames")
 if __name__ == "__main__":
     main()

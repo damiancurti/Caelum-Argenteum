@@ -223,6 +223,13 @@ class FittingRoom : StaticEventHandler
                 bool book=chosen==0 && kinds[item]==CaelumConstants.WEAPON_TYPE_SUPPORT_BOOK;
                 pitch=book || helmet?30:12;
                 double center=groundItem.Scale.Y*(helmet?18:book?8:50);
+                static const double centres[]={FLOOR_CENTRES};
+                static const double radii[]={FLOOR_RADII};
+                if(radii[item]>0)
+                {
+                    center=centres[item];
+                    radius=radii[item]*(detail?.8:1);
+                }
                 eyePos=groundItem.Pos+(cos(direction)*radius,sin(direction)*radius,center+tan(pitch)*radius);
             }
         }

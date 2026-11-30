@@ -1,0 +1,68 @@
+{
+  "issue": 998,
+  "banks": {
+    "players": 33,
+    "actions": 60
+  },
+  "identity_order": "CaelumAppearance.Identity 0-13",
+  "method": "Each garment is built in horizontal sections of the actual body mesh. A fitted vertex follows its supporting triangle through the original animation or action bank. Smooth weighted sections follow each thigh and pelvis beneath the loose robe.",
+  "gear": "gear/a{slot}_{kind}.md3 for identity 0. Append _b{identity} for identities 1-13. All identities use the base gear skin for their current tier.",
+  "ankles": {
+    "0": [
+      "fc6a5ee2b727b0a56866564440b1d67adfb60b353d26ab16175325bfb40f7cc9",
+      "fd03f2ab4a41f19ea71ce7f451c9e7501586482aea59ee11bf1b2658f584e9bb"
+    ],
+    "1": [
+      "943af0f1f56506f5e9f98fdacb07f2cf27c6675481ef5be5b2c28b2e4a8c3b83",
+      "6d8cfb0843e7545491aaef523a61ea5b10f5ce8dac96b2ba7c52ac666655692b"
+    ],
+    "2": [
+      "dc63cb888b08ef4a4b3c3411e8f36393bcb6c0100313310f2bf2ec1b0e441f97",
+      "d113d7ee03ddb8ebd30e9a7e8faf5756cf0d91c59cd51b90c0e8704ea63e44fe"
+    ],
+    "3": [
+      "b1fec2bc651cec61429b5eb7f986a48eaa39854b08ed4a87714d5d229ced735d",
+      "4d707dc6361afd16a0fa4fccc9320adc6f94c166bee13e4c9cfe11b2d0301f95"
+    ],
+    "4": [
+      "d713b301d7a906c0aa216aef7a104135e529999095cb7e993efb58b12124543f",
+      "dc8a6921521e257366c2bf00196ee75e67543e9e6a437cd95b042a913054278a"
+    ],
+    "5": [
+      "26a43fd6462cdfa8b28fdae3a22ff00fd9e026427a16fa3f5a89020d41238bd4",
+      "b9a4e820a7bbf90a47335cc8cfdbbb60fb86df89c55cffcaae615379fb9c988f"
+    ],
+    "6": [
+      "ce9d9b3a52d749e4696b50fa6b7384a30af4a37ca80a52e24dac41c87b5d202e",
+      "f34c7d8e4d2bad609b81df5a53f6576bf154690e8337aa8d63a95cf8aee1e8ed"
+    ],
+    "7": [
+      "e18d3e0a2553d816f5c9c64c7d0b79b2f25e428c20c910b6b9e1d6e9c2ca50d3",
+      "6ff35be3a30f53802573cf2c842cb061ec81ff1017c0173ceb63580e17859699"
+    ],
+    "8": [
+      "9f68c5e271723b9021c79f2d7445f00bf8c8e29aecb6c7342a62e103b17f68ff",
+      "423f772d90d773dd5d44e8ea413f304703b3a37ad266a014b23d6a45ee83c124"
+    ],
+    "9": [
+      "1ec6613b8557be8c47227d6008aa19a2e0a3af6be8244d20cca25b556d2a8f7f",
+      "2166e2246c5b1d4c03dee9b3b9d58178fc3db4ed4c860bc5e6f4f3cc22a01ba4"
+    ],
+    "10": [
+      "92710a48355ffa1a48023b9949c339a0d52a43bbafc631204f93741ea04435bd",
+      "6197edefe457ff78d96e059a9e7c9e6e3586d1af0f4a59b04f7d982acbaa49d1"
+    ],
+    "11": [
+      "549a956f1135161e76a23fda055f737ef4a792efc0bb8c2d59fbc0204da5001e",
+      "9da2c13aa8ad19ed3ea770ee67cb522c24d340bff8e9e3949ac2a9702d0086be"
+    ],
+    "12": [
+      "993f74338693cf134ea583e05c1872592399017d1b357ce46a6c83e6eb86f738",
+      "73e2eaabbadee937f6df0ef8b626b905f9a1a6c93c0f0780e3c88aaaddfd14e8"
+    ],
+    "13": [
+      "c0bfdebcc69bc83d72a81872a2d00513f574339d3b8d80a31841b0dfd9aa5ed9",
+      "a5cfbb2236cb30582035134b036169f4ed1ded6115dea2800d89a1ef60392ed7"
+    ]
+  }
+}

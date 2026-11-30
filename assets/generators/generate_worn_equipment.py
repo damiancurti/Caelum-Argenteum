@@ -186,7 +186,11 @@ def armor_module(index, material, name):
     key = f"a{index}_{material}"
     path = SRC/"models/caelum/inventory"/("armor_"+kind)/(name+".md3")
     if index != 0:
-        return build(key, path, "armor", index, kind+"_"+name)
+        # Keep the inventory palette and UV tile layout that owns the three finishes.
+        # The separate fitted sculpt supplies the mesh in both player banks.
+        atlas(key, read_model(path.read_bytes()))
+        return {"module":key, "category":"armor", "item":kind+"_"+name,
+                "source":path.relative_to(SRC).as_posix(), "frames":33}
 
     hashes = []
     shaders = []
@@ -245,8 +249,10 @@ def main():
         for material,name in enumerate(MATERIALS):
             report.append(armor_module(index, material, name))
     (ART/"MODULES.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
-    from generate_worn_equipment_finishes import generate
-    generate()
+    from generate_worn_equipment_finishes import generate as finish_skins
+    from generate_fitted_armour import generate as fit_armour
+    finish_skins()
+    fit_armour()
     print(f"{len(report)} modules fitted to the existing 33 poses")
 
 

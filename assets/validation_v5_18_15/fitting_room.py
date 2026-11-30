@@ -56,6 +56,7 @@ def fixture(out, game):
     labels = ["Sin equipo"] + [re.sub(r" \(T[123]\)$", "", row["label"]) for row in roster if row["group"] == "Equipo"]
     assert len(labels) == 1 + len(modules) and len(bodies) == 14
     sockets = [(-1, 0, 1)]
+    floor_centres, floor_radii = [0.0], [0.0]
     with zipfile.ZipFile(game) as package:
         for module in modules:
             key = module["module"]
@@ -72,11 +73,24 @@ def fixture(out, game):
             for tier,digest in module.get("finish_sha256",{}).items():
                 assert hashlib.sha256(package.read(f"{stem}_t{tier}.png")).hexdigest()==digest, (key,tier)
             assert package.read(stem + ".png").startswith(b"\x89PNG\r\n\x1a\n"), key
+            if "body_fit_sha256" in module:
+                assert len(module["body_fit_sha256"]) == len(bodies)
+                for identity, checksum in enumerate(module["body_fit_sha256"][1:], 1):
+                    assert hashlib.sha256(package.read(f"{stem}_b{identity}.md3")).hexdigest() == checksum
+                ground = package.read(f"models/caelum/players/gear/ground/{key}.md3")
+                bounds = struct.unpack_from("<6f", ground, struct.unpack_from("<I", ground, 92)[0])
+                width, depth, height = [(bounds[i+3] - bounds[i]) * 56 / 170 for i in range(3)]
+                floor_centres.append(height / 2)
+                floor_radii.append(round(1.25 * max(width, height) + depth / 2, 2))
+            else:
+                floor_centres.append(0.0)
+                floor_radii.append(0.0)
     assert set(sockets[1:]) == expected_sockets() and len(set(sockets)) == len(sockets)
     source = (HERE / "fitting_room.zs").read_text("utf8")
     slots, kinds, tiers = zip(*sockets)
     for placeholder, values in (("BODIES", bodies), ("PIECES", labels), ("SLOTS", slots),
-                                ("KINDS", kinds), ("TIERS", tiers)):
+                                ("KINDS", kinds), ("TIERS", tiers),
+                                ("FLOOR_CENTRES", floor_centres), ("FLOOR_RADII", floor_radii)):
         source = source.replace(placeholder, ",".join(json.dumps(v, ensure_ascii=False) for v in values))
     source = source.replace("ITEM_COUNT", str(len(modules)))
     overlay = out / "wardrobe.pk3"
