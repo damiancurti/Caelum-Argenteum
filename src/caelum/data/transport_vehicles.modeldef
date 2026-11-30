@@ -28,3 +28,14 @@ Model CaelumTransportAccess
     DontCullBackFaces
     FrameIndex CSSG A 0 0
 }
+
+Model CaelumRidingHorse
+{
+    Path "models/caelum/vehicles"
+    Model 0 "riding_horse.md3"
+    Skin 0 "riding_horse.png"
+    Scale 2.5 2.5 2.5
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex CHRS A 0 0
+}

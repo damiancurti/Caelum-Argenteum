@@ -1,4 +1,4 @@
-// El caballo utiliza ocho sprites pintados; las partes solo aportan colision.
+// El caballo comparte una sola malla en todas las vistas; las piezas gestionan la colisión.
 class CaelumRidingHorse : CaelumTravelVehicle
 {
     override int TravelMode(){return CaelumTransportData.MODE_HORSE;}

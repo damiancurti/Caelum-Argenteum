@@ -1,0 +1,11 @@
+{
+  "source": "CaelumArgenteum-5.18.26-argentina",
+  "destination": "CaelumArgenteum-5.18.27-caballo",
+  "new_game": "HORSE948 MAP03 count=1 parts=2 boarded=1 scale=0.40",
+  "reload": "HORSE948 MAP03 count=1 parts=2 boarded=1 scale=0.40",
+  "model_sha256": "925d0b09ce45efb654e5ba1149fc833c02c116b28bc48e1b961d9e4e74cfa0f4",
+  "skin_sha256": "b680b59c113d385b4af5af771d2345dd316d784c932618967770c32343db5ed5",
+  "reproducible": true,
+  "native_gallery": "GZDoom 4.14.2, six stations and front, side, three-quarter views",
+  "author_review": "pending"
+}

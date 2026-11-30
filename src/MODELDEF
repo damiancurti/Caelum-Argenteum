@@ -4697,7 +4697,7 @@ Model CaelumOrnamentalStatue
     DontCullBackFaces
     FrameIndex COAS A 0 0
 }
-// #416 uses owned vehicle materials; the riding horse remains a sprite.
+// Project-owned travel vehicles and riding horse.
 Model CaelumLargeLandscapePainting
 {
     Path "models/caelum/props/ornamental"

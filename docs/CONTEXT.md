@@ -1,6 +1,9 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.26** - 2026-11-28.
+Documentation version: **5.18.27** - 2026-11-28.
+
+5.18.27: The riding horse has a native 3D model. Author review is pending.
+
 
 5.18.26: Atlas houses, regional planting, wildlife and siege measurements in review. See HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
