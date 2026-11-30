@@ -60,6 +60,10 @@
     "reproducible_card_images": 58,
     "matching_changed_package_members": 82,
     "dialogue_and_localization_index": "current",
-    "document_index": "current"
+    "document_index": "current",
+    "validate_project": {
+      "version": "5.18.54",
+      "errors": []
+    }
   }
 }
