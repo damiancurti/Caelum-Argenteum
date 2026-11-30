@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.40** - 2026-11-29.
+Documentation version: **5.18.41** - 2026-11-29.
 
 ## Siege population trials (#953)
 

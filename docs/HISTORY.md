@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.40** - 2026-11-29.
+Documentation version: **5.18.41** - 2026-11-29.
+
+## 5.18.41 - Combined player and enemy animation hall (#976)
+
+The silent atlas command sala opens one enclosed walkable map. All fourteen player forms demonstrate the appropriate racial and shared action clips alongside the complete enemy review roster. Independent visual actors let the visitor approach either side during an attack. Domingo demonstrates rest and meal gestures at the final station. The muted GZDoom 4.14.2 check observed all 106 figures animate on the same map and compared a visible and hidden screenshot at every station. The smallest measured difference was 1,438 pixels in the central crop. Author review remains pending.
 
 ## 5.18.40 - Recessed eyes for the regional bestiary (#970)
 

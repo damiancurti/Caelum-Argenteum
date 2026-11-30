@@ -32,6 +32,7 @@ def siege_setup(game, directory, total):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game",type=Path,help="Use an already packaged standalone game")
+    parser.add_argument("--sala", action="store_true", help="Open the animation hall as soon as the atlas starts.")
     args=parser.parse_args()
     if args.game:
         game=args.game.resolve(strict=True)
@@ -109,14 +110,20 @@ def main():
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
         print("ataques abre el escenario del bestiario. Elegí personaje y ataque con las flechas y repetí con Espacio.")
         print("rostros abre las siete familias; ropa te lleva a Mandinga y Zupay. ropa 24 muestra las brujas; ropa 40, la Solapa.")
+        print("sala reúne a los jugadores y enemigos animados en una misma habitación.")
         print("gestos abre las animaciones del personaje modular.")
         print("ojos muestra al Lobizón. Probá ojos 68 para ver las siete cabezas del Tejú Jaguá.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
+        first_visit = args.sala
         while True:
-            try:key=input("\nMapa, visita, lista, pieles, cargar o salir > ").strip().lower()
+            try:key="sala" if first_visit else input("\nMapa, visita, lista, pieles, cargar o salir > ").strip().lower()
             except (KeyboardInterrupt,EOFError):break
+            first_visit = False
             if key in ("salir","q"):break
+            if key == "sala":
+                subprocess.run([sys.executable, "-X", "utf8", str(ROOT/"assets/validation_animation_hall/room.py"), "--game", str(game)], cwd=ROOT)
+                continue
             if key=="lista":
                 for row in rows:print(f'{row["numero"]:2}  {row["titulo"]}')
                 print("3b  Barrios de Barracas\n4b  Barrios de Buenos Aires");continue
