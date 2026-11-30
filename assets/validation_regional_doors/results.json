@@ -1,0 +1,400 @@
+{
+  "issue": 964,
+  "version": "5.18.37",
+  "geometry": {
+    "added_houses": 261,
+    "maps_reviewed": 23,
+    "unchanged_core_maps": [
+      "MAP03",
+      "CABAIRES",
+      "CABARRAS"
+    ],
+    "additional_cooperative_starts_checked": 4176,
+    "streets": {
+      "CABAPLAN": {
+        "previous": 417,
+        "current": 521,
+        "sha256": "6158f1db6a6a7649b970c67d9199936940df2317eaef321733f97c9dd1f53800"
+      },
+      "CAAT05": {
+        "previous": 5,
+        "current": 7,
+        "sha256": "a7be8d78eaae3a1260655bba3277dbd2cb92c251b9a2b83c953cb98e7f938942"
+      },
+      "CAAT15": {
+        "previous": 251,
+        "current": 349,
+        "sha256": "22ef2918ca47e794c44cb86716dcc7e2d0529fd083e9b6fec981c2a8b58195e4"
+      },
+      "CAAT17": {
+        "previous": 5,
+        "current": 8,
+        "sha256": "4db995326bfa43df0f7df48cb391a1f358c295366d432f68a31d7167bbe9f25f"
+      },
+      "CAAT18": {
+        "previous": 4,
+        "current": 7,
+        "sha256": "631f456bb065280ae3d35a264bca8a396320a9696511c72f2a7670569b2a1b8a"
+      },
+      "CAAT21": {
+        "previous": 6,
+        "current": 7,
+        "sha256": "b926377327b546b9ca7e294fc3db82c73c2539884c7bdf8939765a4a9148f2a5"
+      },
+      "CAAT23": {
+        "previous": 5,
+        "current": 7,
+        "sha256": "c1e78f2fe338c6fe7de7af1530a9f406ecbdab78cd5be8305ba3d63517a3f82a"
+      },
+      "CAAT27": {
+        "previous": 39,
+        "current": 60,
+        "sha256": "fdf6e7c622a0d94c634c71774e9c485a40d29b6870256ce119491234485097d6"
+      },
+      "CAAT33": {
+        "previous": 46,
+        "current": 61,
+        "sha256": "0029dbf9fb1cf2537ae087085e42f227140a607a81a554fa515a23ad03c3212a"
+      },
+      "CAAT36": {
+        "previous": 3,
+        "current": 7,
+        "sha256": "e4a56a8d34816654409db0bec5b2b028eeb0f6c57f8f92c6ac347d0d6f6100da"
+      },
+      "CAAT43": {
+        "previous": 7,
+        "current": 8,
+        "sha256": "847e9cf85700e79141e28ee0b84b8e597191c8700e454a2aea55af84241cff61"
+      },
+      "CAAT60": {
+        "previous": 7,
+        "current": 8,
+        "sha256": "e53a25c96a78f63da48bec911f9ccaf6d27209656c8ce981abc854011633ec44"
+      },
+      "CAAT62": {
+        "previous": 6,
+        "current": 7,
+        "sha256": "cd1973e4945b3bb614f70eea244665ff94071d80a9e2e716d12e987b57580212"
+      },
+      "CAAT73": {
+        "previous": 8,
+        "current": 9,
+        "sha256": "eed4fa6ab3b8f293202bf8cb9d620a9addcf676d69c8e06589b061675508f368"
+      },
+      "CAAT74": {
+        "previous": 12,
+        "current": 15,
+        "sha256": "058c8b0606159c0568d8e6b83341288ad2349a2c163698f84a4deea379bea8e0"
+      },
+      "CAAT75": {
+        "previous": 8,
+        "current": 9,
+        "sha256": "9a1ca5acf022c9e548e0442257bb902c13ee3a05b1d929c815d5a81a79afdb1a"
+      }
+    }
+  },
+  "engine": "GZDoom 4.14.2 on Windows 11, Vulkan, -nosound, private QA desktop",
+  "test_build": "The released 5.18.30 standalone game, with the exact #956, #957 and #964 map layers. The hash for each promoted new street is in geometry.streets.",
+  "street_comparison": "Physical street view and normal Use in both directions on one restored home in each of the sixteen affected plans. Both arrival coordinates were compared with the native map starts.",
+  "live_round_trips": {
+    "CABAPLAN": {
+      "unit": 417,
+      "view_x_y_yaw_deg": [
+        -11768,
+        -9491,
+        86
+      ],
+      "inside_native_start": [
+        -11751.0,
+        -9252.0
+      ],
+      "street_native_start": [
+        -11759.0,
+        -9350.0
+      ]
+    },
+    "CAAT05": {
+      "unit": 5,
+      "view_x_y_yaw_deg": [
+        -5840,
+        8784,
+        356
+      ],
+      "inside_native_start": [
+        -5601.0,
+        8768.0
+      ],
+      "street_native_start": [
+        -5699.0,
+        8775.0
+      ]
+    },
+    "CAAT15": {
+      "unit": 251,
+      "view_x_y_yaw_deg": [
+        -9145,
+        -12152,
+        263
+      ],
+      "inside_native_start": [
+        -9174.0,
+        -12390.0
+      ],
+      "street_native_start": [
+        -9162.0,
+        -12292.0
+      ]
+    },
+    "CAAT17": {
+      "unit": 5,
+      "view_x_y_yaw_deg": [
+        -6135,
+        -14067,
+        263
+      ],
+      "inside_native_start": [
+        -6165.0,
+        -14305.0
+      ],
+      "street_native_start": [
+        -6152.0,
+        -14207.0
+      ]
+    },
+    "CAAT18": {
+      "unit": 4,
+      "view_x_y_yaw_deg": [
+        -14058,
+        -8779,
+        262
+      ],
+      "inside_native_start": [
+        -14091.0,
+        -9015.0
+      ],
+      "street_native_start": [
+        -14077.0,
+        -8918.0
+      ]
+    },
+    "CAAT21": {
+      "unit": 6,
+      "view_x_y_yaw_deg": [
+        -10398,
+        -7225,
+        288
+      ],
+      "inside_native_start": [
+        -10323.0,
+        -7452.0
+      ],
+      "street_native_start": [
+        -10354.0,
+        -7359.0
+      ]
+    },
+    "CAAT23": {
+      "unit": 5,
+      "view_x_y_yaw_deg": [
+        -7546,
+        -13671,
+        198
+      ],
+      "inside_native_start": [
+        -7773.0,
+        -13744.0
+      ],
+      "street_native_start": [
+        -7679.0,
+        -13715.0
+      ]
+    },
+    "CAAT27": {
+      "unit": 39,
+      "view_x_y_yaw_deg": [
+        -10269,
+        -8310,
+        288
+      ],
+      "inside_native_start": [
+        -10196.0,
+        -8538.0
+      ],
+      "street_native_start": [
+        -10226.0,
+        -8444.0
+      ]
+    },
+    "CAAT33": {
+      "unit": 46,
+      "view_x_y_yaw_deg": [
+        -21030,
+        -10688,
+        161
+      ],
+      "inside_native_start": [
+        -21256.0,
+        -10610.0
+      ],
+      "street_native_start": [
+        -21163.0,
+        -10642.0
+      ]
+    },
+    "CAAT36": {
+      "unit": 3,
+      "view_x_y_yaw_deg": [
+        10423,
+        -11976,
+        261
+      ],
+      "inside_native_start": [
+        10386.0,
+        -12212.0
+      ],
+      "street_native_start": [
+        10401.0,
+        -12115.0
+      ]
+    },
+    "CAAT43": {
+      "unit": 7,
+      "view_x_y_yaw_deg": [
+        -7236,
+        -12316,
+        348
+      ],
+      "inside_native_start": [
+        -7002.0,
+        -12365.0
+      ],
+      "street_native_start": [
+        -7098.0,
+        -12345.0
+      ]
+    },
+    "CAAT60": {
+      "unit": 7,
+      "view_x_y_yaw_deg": [
+        18971,
+        8104,
+        19
+      ],
+      "inside_native_start": [
+        19197.0,
+        8182.0
+      ],
+      "street_native_start": [
+        19104.0,
+        8150.0
+      ]
+    },
+    "CAAT62": {
+      "unit": 6,
+      "view_x_y_yaw_deg": [
+        -5739,
+        -13502,
+        176
+      ],
+      "inside_native_start": [
+        -5958.0,
+        -13486.0
+      ],
+      "street_native_start": [
+        -5860.0,
+        -13493.0
+      ]
+    },
+    "CAAT73": {
+      "unit": 8,
+      "view_x_y_yaw_deg": [
+        -3851,
+        -12077,
+        90
+      ],
+      "inside_native_start": [
+        -3852.0,
+        -11838.0
+      ],
+      "street_native_start": [
+        -3851.0,
+        -11936.0
+      ]
+    },
+    "CAAT74": {
+      "unit": 12,
+      "view_x_y_yaw_deg": [
+        -13879,
+        -9896,
+        343
+      ],
+      "inside_native_start": [
+        -13651.0,
+        -9966.0
+      ],
+      "street_native_start": [
+        -13745.0,
+        -9936.0
+      ]
+    },
+    "CAAT75": {
+      "unit": 8,
+      "view_x_y_yaw_deg": [
+        -8183,
+        12126,
+        172
+      ],
+      "inside_native_start": [
+        -8419.0,
+        12160.0
+      ],
+      "street_native_start": [
+        -8322.0,
+        12145.0
+      ]
+    }
+  },
+  "real_previous_save": {
+    "exterior": "CAAT05",
+    "house": "UH05000",
+    "loaded_with": "Managed atlas geometry selector, previous native map preserved byte for byte",
+    "round_trip_arrivals": [
+      [
+        -6921.0,
+        8557.0
+      ],
+      [
+        -6823.0,
+        8554.0
+      ]
+    ]
+  },
+  "menu": {
+    "barrio": "First restored Barracas neighbourhood visit",
+    "numbered_visits_tested_including_barracas": 17
+  },
+  "water_after_regeneration": {
+    "audited_maps": [
+      "CAAT05",
+      "CAAT15",
+      "CAAT17",
+      "CAAT18",
+      "CAAT21",
+      "CAAT23",
+      "CAAT27",
+      "CAAT60",
+      "CAAT62",
+      "CABAPLAN"
+    ],
+    "deep_water_components": 66,
+    "worst_footprint_difference_mu2": 218.0,
+    "checks": [
+      "original footprint and terraced depths",
+      "native swimmable control and water quality",
+      "continuous player-width bank on every deep component",
+      "non-domestic actor placements"
+    ]
+  },
+  "contact_sheet": "regional-street-views.jpg",
+  "author_acceptance": "Pending"
+}

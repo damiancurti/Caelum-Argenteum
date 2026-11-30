@@ -9,7 +9,9 @@ class CA956StreetView : EventHandler
         if(e.Name=="door956_arrival")
         {
             bool atlas=e.Args[2]!=0, inside=e.Args[1]!=0;
-            String expected=inside ? (atlas ? String.Format("UH03%03d",e.Args[0]) : String.Format("CAH%03d",e.Args[0])) : (atlas ? "CABARRAS" : "MAP03");
+            int sheet=e.Args[2];
+            String exterior=sheet==0 ? "MAP03" : sheet==3 ? "CABARRAS" : sheet==4 ? "CABAPLAN" : sheet==84 ? "CABAIRES" : String.Format("CAAT%02d",sheet);
+            String expected=inside ? (atlas ? String.Format("UH%02d%03d",sheet,e.Args[0]) : String.Format("CAH%03d",e.Args[0])) : exterior;
             if(level.MapName!=expected){Console.Printf("CA956 FAIL arrival at %s expected %s",level.MapName,expected);return;}
             Console.Printf("CA956 ARRIVAL %s %d %d %.3f %.3f",level.MapName,e.Args[0],e.Args[1],user.Pos.X,user.Pos.Y);
             return;
@@ -21,7 +23,7 @@ class CA956StreetView : EventHandler
         else
         {
             bool testing=e.Name=="door956_aim", inside=testing && e.Args[1]!=0;
-            bool atlas=testing ? e.Args[2]!=0 : level.MapName=="CABARRAS";
+            bool atlas=testing ? e.Args[2]!=0 : level.MapName!="MAP03";
             let it=ThinkerIterator.Create("CaelumHousePortal");
             CaelumHousePortal door;bool found=false;
             while((door=CaelumHousePortal(it.Next()))!=null)

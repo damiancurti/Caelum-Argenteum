@@ -1,5 +1,6 @@
-"""Take reproducible Barracas street-level screenshots in a private Windows desktop."""
+"""Take reproducible residential street-level screenshots in a private Windows desktop."""
 import argparse
+import json
 import ctypes
 from ctypes import wintypes
 import os
@@ -69,7 +70,7 @@ def run_private(command,out,log,deadline):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game",type=Path);parser.add_argument("out",type=Path)
-    parser.add_argument("map",choices=("MAP03","CABARRAS"))
+    parser.add_argument("map",help="MAP03, CABAIRES, CABARRAS, CABAPLAN or a numbered atlas city")
     parser.add_argument("--view",action="append",default=[],help="unit,distance,angle from outward normal")
     parser.add_argument("--point",action="append",default=[],help="x,y,view angle for a street position without a portal")
     parser.add_argument("--roundtrip",type=int,action="append",default=[],help="House to enter and leave with native Use")
@@ -92,7 +93,8 @@ def main():
             stem=f"{mode}-"+"-".join(map(str,xyz));names.append(stem+".png")
             commands += [f"netevent door956_{mode} "+" ".join(map(str,xyz)), "wait 10", f"screenshot {stem}.png", "wait 5"]
     tail="save checkpoint; wait 15; quit" if args.save else "quit"
-    atlas=int(args.map=="CABARRAS")
+    maps=json.loads((ROOT/"assets/campaign/ATLAS_LAYOUTS.json").read_bytes())
+    atlas=0 if args.map=="MAP03" else 84 if args.map=="CABAIRES" else maps[args.map]["sheet"]
     for i in reversed(range(len(args.roundtrip))):
         unit=args.roundtrip[i]
         steps=[]

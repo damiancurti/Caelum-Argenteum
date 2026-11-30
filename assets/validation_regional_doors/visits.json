@@ -1,0 +1,87 @@
+{
+  "3": {
+    "map": "CABARRAS",
+    "unit": 24,
+    "distance": 222
+  },
+  "4": {
+    "map": "CABAPLAN",
+    "unit": 417,
+    "distance": 175
+  },
+  "5": {
+    "map": "CAAT05",
+    "unit": 5,
+    "distance": 175
+  },
+  "15": {
+    "map": "CAAT15",
+    "unit": 251,
+    "distance": 175
+  },
+  "17": {
+    "map": "CAAT17",
+    "unit": 5,
+    "distance": 175
+  },
+  "18": {
+    "map": "CAAT18",
+    "unit": 4,
+    "distance": 175
+  },
+  "21": {
+    "map": "CAAT21",
+    "unit": 6,
+    "distance": 175
+  },
+  "23": {
+    "map": "CAAT23",
+    "unit": 5,
+    "distance": 175
+  },
+  "27": {
+    "map": "CAAT27",
+    "unit": 39,
+    "distance": 175
+  },
+  "33": {
+    "map": "CAAT33",
+    "unit": 46,
+    "distance": 175
+  },
+  "36": {
+    "map": "CAAT36",
+    "unit": 3,
+    "distance": 175
+  },
+  "43": {
+    "map": "CAAT43",
+    "unit": 7,
+    "distance": 175
+  },
+  "60": {
+    "map": "CAAT60",
+    "unit": 7,
+    "distance": 175
+  },
+  "62": {
+    "map": "CAAT62",
+    "unit": 6,
+    "distance": 155
+  },
+  "73": {
+    "map": "CAAT73",
+    "unit": 8,
+    "distance": 175
+  },
+  "74": {
+    "map": "CAAT74",
+    "unit": 12,
+    "distance": 175
+  },
+  "75": {
+    "map": "CAAT75",
+    "unit": 8,
+    "distance": 175
+  }
+}

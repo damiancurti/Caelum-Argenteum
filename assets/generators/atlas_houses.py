@@ -10,7 +10,7 @@ HOUSE=json.loads((ROOT/"assets/map06_port/INTERIORS.json").read_bytes())
 TAGS={"room":231,"window":232,"doorway":233}
 
 
-def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons=None, detached=None, recover_barracas=False):
+def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons=None, detached=None, recovered=None):
     """Fit one usable entrance to each habitable component of the footprint."""
     def components(g):
         if g.geom_type=="Polygon":
@@ -18,10 +18,12 @@ def partition(block, routes, outdoors=None, barriers=None, hard_out=None, aprons
         elif hasattr(g,"geoms"):
             for part in g.geoms:yield from components(part)
     inner=block.buffer(-.45,join_style="mitre")
-    if recover_barracas and inner.is_empty:
+    if detached is not None and inner.is_empty:
         # GEOS can collapse a wide rectangle when this inset is computed on
         # the 1/32 m grid. Retain the authored exterior and calculate the
         # failed inset at full precision before snapping the finished map.
+        if recovered is not None:
+            detached=recovered
         block=set_precision(block,0)
         inner=block.buffer(-.45,join_style="mitre")
     if barriers is not None and not barriers.is_empty:inner=inner.difference(barriers)

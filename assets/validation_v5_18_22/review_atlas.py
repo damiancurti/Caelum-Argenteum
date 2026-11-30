@@ -1,6 +1,7 @@
 """Author's interactive atlas review. Keeps saves/config separate and starts GZDoom muted."""
 import argparse
 import ctypes
+import json
 import os
 import re
 from pathlib import Path
@@ -66,6 +67,8 @@ def main():
             if match:
                 sheet,unit=map(int,match.groups())
                 homes.setdefault(sheet,set()).add(unit)
+    visits=json.loads((ROOT/"assets/validation_regional_doors/visits.json").read_bytes())
+    visits={sheet:visit for sheet,visit in visits.items() if visit["unit"] in homes.get(int(sheet),())}
     overlay=folder/"habitat-review.pk3"
     with zipfile.ZipFile(overlay,"w") as z:
         scripts=['version "4.14.2"',(ROOT/"assets/validation_v5_18_26/review.zs").read_text("utf8")]
@@ -74,6 +77,8 @@ def main():
         if homes:
             scripts.append((ROOT/"assets/validation_v5_18_29/urban_house_probe.zs").read_text("utf8"))
             handlers.append("UrbanHouseReview")
+            scripts.append((ROOT/"assets/validation_urban_door_visibility/street_view.zs").read_text("utf8"))
+            handlers.append("CA956StreetView")
         z.writestr("ZSCRIPT","\n".join(scripts))
         z.writestr("MAPINFO","gameinfo { AddEventHandlers="+", ".join(f'"{h}"' for h in handlers)+" }")
     config=folder/"galeria.ini"
@@ -96,6 +101,9 @@ def main():
         if homes:
             print("casas 84 0 · primera casa del centro de Buenos Aires. casas 4 256 · barrio exterior.")
             print("casas lista muestra las ciudades y los números de vivienda. Usá la puerta para entrar y volver.")
+        if visits:
+            print("barrio te deja frente a una puerta de Barracas. barrio lista muestra los otros barrios.")
+            print("barrio 4 abre Buenos Aires, barrio 15 Córdoba, barrio 27 Mendoza y barrio 5 el Mercado de los patios.")
         print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
@@ -152,6 +160,19 @@ def main():
                 save_folder=folder/f"asedio-{total}"
                 extra.append(siege_setup(game,save_folder,total))
                 entry=["+map","MAP03","+vid_fps","1"]
+            elif parts and parts[0]=="barrio":
+                if parts[1:]==["lista"]:
+                    for sheet,visit in visits.items():
+                        print(f'{sheet:>2}  {rows[int(sheet)-1]["titulo"]} · vivienda {visit["unit"]}')
+                    continue
+                sheet=parts[1] if len(parts)>1 else "3"
+                if len(parts)>2 or sheet not in visits:
+                    print("Escribí barrio lista para ver las visitas disponibles en esta versión.");continue
+                visit=visits[sheet]
+                launch_cfg=folder/"barrio.cfg"
+                launch_cfg.write_text(f'wait 100; netevent urban952_seed; wait 8; netevent door956_view {visit["unit"]} {visit["distance"]} 0\n',encoding="ascii")
+                entry=["+map",visit["map"],"+exec",str(launch_cfg)]
+                print("Acercate a la puerta de madera y pulsá Usar. La puerta interior vuelve a esta calle.",flush=True)
             elif homes and parts and parts[0] in ("casa","casas"):
                 if parts[1:]==["lista"]:
                     for sheet,units in sorted(homes.items()):
