@@ -1,0 +1,58 @@
+{
+  "engine": "GZDoom 4.14.2 / Vulkan",
+  "map": "MAP01",
+  "audio": "disabled",
+  "source_ipk3_sha256": "5dac5a1c5440b6da939ff4623417ec4799e7d29609e591bef5f62d8902c528d4",
+  "target_ipk3_sha256": "78c08d0158b9ca566095ddd5a709bec3b7cee99fc9a10e4098310a9143f1bea4",
+  "slots": [
+    "dagger",
+    "buckler",
+    "light gloves"
+  ],
+  "fields": [
+    "weapon_id",
+    "shield_id",
+    "gloves_id",
+    "weapon_tier",
+    "shield_tier",
+    "gloves_tier",
+    "weapon_visual_key",
+    "shield_visual_key",
+    "gloves_visual_key"
+  ],
+  "observations": {
+    "original": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      10,
+      1,
+      2
+    ],
+    "imported": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      12,
+      5,
+      10
+    ],
+    "reloaded": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      12,
+      5,
+      10
+    ]
+  }
+}

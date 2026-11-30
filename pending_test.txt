@@ -2,3 +2,8 @@ CA993-REVIEW | Origin: 5.18.49 / #993
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open the equipment fitting room and press A and D to switch weapons. Press E, H, V, M or B and then F3 to inspect another slot or body. Press C to compare the selected piece and the full set.
 Expected: The weapon stays selected while the other slots and the character change. A two-handed weapon hides the shield, and switching back to a compatible weapon restores the chosen shield.
+
+CA994-REVIEW | Origin: 5.18.50 / #994
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Use A and D or E, H, V, M and B to choose a piece, T to compare tiers, and G to inspect the pickup on the floor. Put together a mixed-tier outfit and switch bodies.
+Expected: The selected item changes finish on the character and the floor. Other slots keep their selected tier.

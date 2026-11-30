@@ -1,0 +1,609 @@
+{
+  "issue": 994,
+  "generator": "generate_worn_equipment_finishes.py",
+  "source": "Each finish uses its fitted T1 atlas and the source model's authored material rectangles. Silver and gold use the same ramps as the twelve approved helmets.",
+  "skins": {
+    "w0_1_t2": {
+      "module": "w0_1",
+      "item": "sword",
+      "tier": 2,
+      "skin_sha256": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "specular_sha256": "9cb98ed13a5bc74aac67c262ab3475ba87a3ca32b31df88da972b3a923f4174b"
+    },
+    "w0_1_t3": {
+      "module": "w0_1",
+      "item": "sword",
+      "tier": 3,
+      "skin_sha256": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f",
+      "specular_sha256": "885831482701f7927b83c2a47549e52b4115525cfac8b4f4c9a57062be2cfe7a"
+    },
+    "w1_1_t2": {
+      "module": "w1_1",
+      "item": "staff",
+      "tier": 2,
+      "skin_sha256": "4f3909c30cda7b67de585342b95a7859e4001b999789765b4600eb0a88851301",
+      "specular_sha256": "58e8b95778d0da4ab64a5b667c7de25a3cac88be4d336bfafd24c8f31fafbc8f"
+    },
+    "w1_1_t3": {
+      "module": "w1_1",
+      "item": "staff",
+      "tier": 3,
+      "skin_sha256": "6857395c491998b2281cdaa6894d69ff4ab149f02f88587009aaae614d82b7a4",
+      "specular_sha256": "58e8b95778d0da4ab64a5b667c7de25a3cac88be4d336bfafd24c8f31fafbc8f"
+    },
+    "w2_1_t2": {
+      "module": "w2_1",
+      "item": "carbine",
+      "tier": 2,
+      "skin_sha256": "a6fc3c3926939ad09c1c5fe43cbc075f47079629b28a955434dfc4050d368e49",
+      "specular_sha256": "31796175fed9741b50aff92f7d04e355298f42932afffab47eacb7eb086ab67c"
+    },
+    "w2_1_t3": {
+      "module": "w2_1",
+      "item": "carbine",
+      "tier": 3,
+      "skin_sha256": "fbcb465ee4063bd55200068b36a7d791bdb69c791af383ae6d38a39ae032a8b2",
+      "specular_sha256": "73f0ceeff9aab24ec4ec8a4c4b4717b88197b52fdd451a28610726929c540bb2"
+    },
+    "w3_1_t2": {
+      "module": "w3_1",
+      "item": "dagger",
+      "tier": 2,
+      "skin_sha256": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "specular_sha256": "9cb98ed13a5bc74aac67c262ab3475ba87a3ca32b31df88da972b3a923f4174b"
+    },
+    "w3_1_t3": {
+      "module": "w3_1",
+      "item": "dagger",
+      "tier": 3,
+      "skin_sha256": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f",
+      "specular_sha256": "885831482701f7927b83c2a47549e52b4115525cfac8b4f4c9a57062be2cfe7a"
+    },
+    "w4_1_t2": {
+      "module": "w4_1",
+      "item": "hatchet",
+      "tier": 2,
+      "skin_sha256": "0125447dcdd9da4b9ad84257d208e4c6151d9e3522d0781aa0a1481df2041993",
+      "specular_sha256": "6b953abe5db4ee64aaf420c4ed66c668f1ba34b020190ba9baa39dabb9fe6d95"
+    },
+    "w4_1_t3": {
+      "module": "w4_1",
+      "item": "hatchet",
+      "tier": 3,
+      "skin_sha256": "0565c64d717798673776503e0406f6bde62507336ff9e01c85e1a317baa8d670",
+      "specular_sha256": "ab3a16f322b9b5868bf4661348de72b120e92e24a8347317376362082f2bd78d"
+    },
+    "w5_1_t2": {
+      "module": "w5_1",
+      "item": "machete",
+      "tier": 2,
+      "skin_sha256": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "specular_sha256": "9cb98ed13a5bc74aac67c262ab3475ba87a3ca32b31df88da972b3a923f4174b"
+    },
+    "w5_1_t3": {
+      "module": "w5_1",
+      "item": "machete",
+      "tier": 3,
+      "skin_sha256": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f",
+      "specular_sha256": "885831482701f7927b83c2a47549e52b4115525cfac8b4f4c9a57062be2cfe7a"
+    },
+    "w6_1_t2": {
+      "module": "w6_1",
+      "item": "javelin",
+      "tier": 2,
+      "skin_sha256": "1bbb978571b9cf34a5d857908285e7ef0e51f2297fde2a7d7af5298a946b6a46",
+      "specular_sha256": "fdec61b11cf3902e3c0fa3c542ec7dd7e516ac95bd1a08eca67c2eb242f8fe63"
+    },
+    "w6_1_t3": {
+      "module": "w6_1",
+      "item": "javelin",
+      "tier": 3,
+      "skin_sha256": "17b7a5a0090da4947e00a3c7752f52f1f60ec5783c012f147992112daff2e1d4",
+      "specular_sha256": "7c018c442b1ecf3549acfcb7d705470ff374b2194a40682e8012384ba64a81fe"
+    },
+    "w7_1_t2": {
+      "module": "w7_1",
+      "item": "axe",
+      "tier": 2,
+      "skin_sha256": "54b9ee71aac56e7273a0b0df45f744d2c640c950d75c982251cef44351f493fd",
+      "specular_sha256": "9cb98ed13a5bc74aac67c262ab3475ba87a3ca32b31df88da972b3a923f4174b"
+    },
+    "w7_1_t3": {
+      "module": "w7_1",
+      "item": "axe",
+      "tier": 3,
+      "skin_sha256": "9a5473a46f4363d97fcc58af9aecdf271c1d63eea3fbe0b74a04717417d5316b",
+      "specular_sha256": "885831482701f7927b83c2a47549e52b4115525cfac8b4f4c9a57062be2cfe7a"
+    },
+    "w8_1_t2": {
+      "module": "w8_1",
+      "item": "flail",
+      "tier": 2,
+      "skin_sha256": "cc6ef4652f9e34535b451af4c06bce9802e25316eb6d87e37f64b0022334646e",
+      "specular_sha256": "51814b4dd47db1f640a53fd89fdd408d00ca3c2d5e23628047636b03002f6428"
+    },
+    "w8_1_t3": {
+      "module": "w8_1",
+      "item": "flail",
+      "tier": 3,
+      "skin_sha256": "cfe237cf8c05dacb798b565d026d0813a2ee958dc118bb64e8a991d15dc66680",
+      "specular_sha256": "dbcffa1d9109d36efb034f4b06329da13401742429481d58b529764dd98c7a5f"
+    },
+    "w9_1_t2": {
+      "module": "w9_1",
+      "item": "spear",
+      "tier": 2,
+      "skin_sha256": "1bbb978571b9cf34a5d857908285e7ef0e51f2297fde2a7d7af5298a946b6a46",
+      "specular_sha256": "fdec61b11cf3902e3c0fa3c542ec7dd7e516ac95bd1a08eca67c2eb242f8fe63"
+    },
+    "w9_1_t3": {
+      "module": "w9_1",
+      "item": "spear",
+      "tier": 3,
+      "skin_sha256": "17b7a5a0090da4947e00a3c7752f52f1f60ec5783c012f147992112daff2e1d4",
+      "specular_sha256": "7c018c442b1ecf3549acfcb7d705470ff374b2194a40682e8012384ba64a81fe"
+    },
+    "w10_1_t2": {
+      "module": "w10_1",
+      "item": "greatsword",
+      "tier": 2,
+      "skin_sha256": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "specular_sha256": "9cb98ed13a5bc74aac67c262ab3475ba87a3ca32b31df88da972b3a923f4174b"
+    },
+    "w10_1_t3": {
+      "module": "w10_1",
+      "item": "greatsword",
+      "tier": 3,
+      "skin_sha256": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f",
+      "specular_sha256": "885831482701f7927b83c2a47549e52b4115525cfac8b4f4c9a57062be2cfe7a"
+    },
+    "w11_1_t2": {
+      "module": "w11_1",
+      "item": "war_axe",
+      "tier": 2,
+      "skin_sha256": "0125447dcdd9da4b9ad84257d208e4c6151d9e3522d0781aa0a1481df2041993",
+      "specular_sha256": "6b953abe5db4ee64aaf420c4ed66c668f1ba34b020190ba9baa39dabb9fe6d95"
+    },
+    "w11_1_t3": {
+      "module": "w11_1",
+      "item": "war_axe",
+      "tier": 3,
+      "skin_sha256": "0565c64d717798673776503e0406f6bde62507336ff9e01c85e1a317baa8d670",
+      "specular_sha256": "ab3a16f322b9b5868bf4661348de72b120e92e24a8347317376362082f2bd78d"
+    },
+    "w12_1_t2": {
+      "module": "w12_1",
+      "item": "halberd",
+      "tier": 2,
+      "skin_sha256": "4477672e74617447cde2a16deb26c39b0d4347d6d245f7d2dfb336e7caec5927",
+      "specular_sha256": "9677deda4cb6f914488cc4070fa8e46b0c1ed02e4df539df8c9b30e9cf3c38c9"
+    },
+    "w12_1_t3": {
+      "module": "w12_1",
+      "item": "halberd",
+      "tier": 3,
+      "skin_sha256": "fa4d39f4a1dc18eb0686a9d4be7c93c9b2155122b30e0821c5fe4fe1c428e2fb",
+      "specular_sha256": "b2a83862c885c38a3abf879d0b0c033da8e48dcd8120533a9028254790c636a3"
+    },
+    "w13_1_t2": {
+      "module": "w13_1",
+      "item": "giant_gauntlets",
+      "tier": 2,
+      "skin_sha256": "4c6cd1df9fc8e3fd4979ab78a6f4fbc4e7140e3928e8aea742389ff39e85b3a4",
+      "specular_sha256": "12aa07a1bce5dd227ad2104500c61bbad9ef04df4d9d13d439d7264086059745"
+    },
+    "w13_1_t3": {
+      "module": "w13_1",
+      "item": "giant_gauntlets",
+      "tier": 3,
+      "skin_sha256": "fbcb2e19db18185a0aae7a55a0c8c5b5fd6fe96ab6fec917612b7f01b846b9ce",
+      "specular_sha256": "cec711749e3cf8c053bf1e979ec038879ad7d537061fb236ac89af6864e52ec5"
+    },
+    "w14_1_t2": {
+      "module": "w14_1",
+      "item": "shotgun",
+      "tier": 2,
+      "skin_sha256": "58b1f8879faa607b0493794028168dfd256d7428c932191b3811496837c1c91a",
+      "specular_sha256": "667ba87d36ab516dfd71d5b0dcd37f7d2edb25013ff1680a4b0f95e9e5111a41"
+    },
+    "w14_1_t3": {
+      "module": "w14_1",
+      "item": "shotgun",
+      "tier": 3,
+      "skin_sha256": "f187656381fa59cb714e6084c501e67c086bac9d15a8d7c38340724b691f3912",
+      "specular_sha256": "468e45ceaedde1a2cfb13a2dc81df4200596a338612985aec6c4d67b03ecb7a0"
+    },
+    "w15_1_t2": {
+      "module": "w15_1",
+      "item": "longbow",
+      "tier": 2,
+      "skin_sha256": "a8d2d538c25543ed369a35254bf20a66f1e65dd69bf9dd59cb693bdfeef4140c",
+      "specular_sha256": "6119005977d191b8ee1c95b04b16f84146303eebaa17d81c496604a1649b310a"
+    },
+    "w15_1_t3": {
+      "module": "w15_1",
+      "item": "longbow",
+      "tier": 3,
+      "skin_sha256": "416946df64101261d02bea052a28f0a183fbbb4848c80c75bed8d331e06e8e39",
+      "specular_sha256": "3de39edd9313bdfbbb193805cb247d3ecaa3ee193b5fc8c61f1db1c58a435a2e"
+    },
+    "w16_1_t2": {
+      "module": "w16_1",
+      "item": "crossbow",
+      "tier": 2,
+      "skin_sha256": "0a06515b69cdbc977299f35e431e7d941a66844ca5a05774ac0160fed31db290",
+      "specular_sha256": "74d91844e6cc624f7ed1eb411e8a1a04c91143dfc7f51775dc948ba2b06d3b15"
+    },
+    "w16_1_t3": {
+      "module": "w16_1",
+      "item": "crossbow",
+      "tier": 3,
+      "skin_sha256": "4bcba14a31689aaa8c70a2a784240584c204eca3bc72d14ca08ac160ccbd66f9",
+      "specular_sha256": "59d7679c9897974dc23d5d53d9ac1ceb7b1c64a7f843de890cc6346e63620f21"
+    },
+    "w17_1_t2": {
+      "module": "w17_1",
+      "item": "bell",
+      "tier": 2,
+      "skin_sha256": "4f3909c30cda7b67de585342b95a7859e4001b999789765b4600eb0a88851301",
+      "specular_sha256": "58e8b95778d0da4ab64a5b667c7de25a3cac88be4d336bfafd24c8f31fafbc8f"
+    },
+    "w17_1_t3": {
+      "module": "w17_1",
+      "item": "bell",
+      "tier": 3,
+      "skin_sha256": "6857395c491998b2281cdaa6894d69ff4ab149f02f88587009aaae614d82b7a4",
+      "specular_sha256": "58e8b95778d0da4ab64a5b667c7de25a3cac88be4d336bfafd24c8f31fafbc8f"
+    },
+    "w18_2_t2": {
+      "module": "w18_2",
+      "item": "scepter",
+      "tier": 2,
+      "skin_sha256": "e058b36eb1bdffc64eada2fc4c0235d8a08aee1627c17c861a6a63498de49fc0",
+      "specular_sha256": "21cae340cc4ce443337774c7878b337751f339429a363053ff4ed305baae251b"
+    },
+    "w18_3_t3": {
+      "module": "w18_3",
+      "item": "scepter",
+      "tier": 3,
+      "skin_sha256": "e93c60a9a1c4e7b4e2b95770c479a55e962d1254baae0defcc324b72f6e47988",
+      "specular_sha256": "87458371ed2996095cdbb1fd314a0cdd9578d68b27e220e1bab4279695a27644"
+    },
+    "w19_2_t2": {
+      "module": "w19_2",
+      "item": "orb",
+      "tier": 2,
+      "skin_sha256": "a355a93fd28cebbda0caa2a3798c19b55455def98cd007846a871d44b42ebc5f",
+      "specular_sha256": "b7f35068a552e859eafeab8c4ee2b3cfbd9bb30018a58883f48f1c4cdb921ad6"
+    },
+    "w19_3_t3": {
+      "module": "w19_3",
+      "item": "orb",
+      "tier": 3,
+      "skin_sha256": "2cb43ac417d5c030c78d396a4b37756e12bf0ee5d0bf8456447a1dc1e7ca4539",
+      "specular_sha256": "99c8174baec099e7ae87aa18a7482538990e44e45a8e6043c5b31239a5470c60"
+    },
+    "w20_1_t2": {
+      "module": "w20_1",
+      "item": "pickaxe",
+      "tier": 2,
+      "skin_sha256": "eea41fd15ae543dd69a761a2afac5ee22919f5aa35eecd02ca27f47f4592ce79",
+      "specular_sha256": "c9749991066a986b3ddae09742af516c58594d2d2343c3727f4810ba1a719190"
+    },
+    "w20_1_t3": {
+      "module": "w20_1",
+      "item": "pickaxe",
+      "tier": 3,
+      "skin_sha256": "f848b57180f68ea70c3c7a3fbc4eff175270927f66171afaafeaf42942b42518",
+      "specular_sha256": "c1d2b103c3b1a3b05585ea607484afbfb55f1da8adff87f3a23f0b641d5a10d7"
+    },
+    "w21_1_t2": {
+      "module": "w21_1",
+      "item": "utility_staff",
+      "tier": 2,
+      "skin_sha256": "a35b6aaedf01681dd8a682b92a80df8954dbdcc67ef27f5b0e29de41aa1f7b3b",
+      "specular_sha256": "739a8f833ef86f2d583b4f6613a222cc05cb3ef57401de1cf03a0c492fe51f8a"
+    },
+    "w21_1_t3": {
+      "module": "w21_1",
+      "item": "utility_staff",
+      "tier": 3,
+      "skin_sha256": "eecd9a673006d0ed362e492bed282365f71012d1a54a54f80e6c5be53fd024d9",
+      "specular_sha256": "9f831c3bc448692263771ca1725cec3d9c01580b84725f729df8173657bd3103"
+    },
+    "w22_1_t2": {
+      "module": "w22_1",
+      "item": "bolas",
+      "tier": 2,
+      "skin_sha256": "bd629d04600f672407388b05091ec28038b191792fe96e82763253867a12f920",
+      "specular_sha256": "501dea5cea12de567c9c3201b3da19e7b01060e4a1d1b43bcf0e7cc760f464b6"
+    },
+    "w22_1_t3": {
+      "module": "w22_1",
+      "item": "bolas",
+      "tier": 3,
+      "skin_sha256": "d7ae3f1ee4e82c6a5d3d83ccbedac9da19be2154fb699fcce34e2083e6071bce",
+      "specular_sha256": "5b0941b436480485ad5d95d67be35ee906e77aad6df8c8306737c623ec0f15a6"
+    },
+    "w23_2_t2": {
+      "module": "w23_2",
+      "item": "book",
+      "tier": 2,
+      "skin_sha256": "78d42740c142b6e9c0795008855a374248d293d0b37465c3da7129302914d73c",
+      "specular_sha256": "0d9772e1512cc54f9e15ab2a039e9317e7a0b84756944a351365fb2072ed2a83"
+    },
+    "w23_3_t3": {
+      "module": "w23_3",
+      "item": "book",
+      "tier": 3,
+      "skin_sha256": "17d27ca646219b088e7c2e819f74ecbe0af358cba9f338107ba6cf64226d9147",
+      "specular_sha256": "8acd5269f309fbe1af502654e4aa342f21c54571a08f1f5604d9c6c181ca0cba"
+    },
+    "w24_2_t2": {
+      "module": "w24_2",
+      "item": "censer",
+      "tier": 2,
+      "skin_sha256": "f7fec418cda5b6a305c4ceb8e444a118fe3386ce4e69a0fcbbd3f104bfb98a6d",
+      "specular_sha256": "a5db49a01b86564408ac07b944c01688d429fe494b3381fba04d0309c22c38fe"
+    },
+    "w24_3_t3": {
+      "module": "w24_3",
+      "item": "censer",
+      "tier": 3,
+      "skin_sha256": "9ff49a5578a5e06d115aeab422291daf8cce15ea28237ec2eb4612492275190e",
+      "specular_sha256": "7d5ed9f9c8293f2946b414bc8b96ab2b9f9ede50ce497baf5a61cf8e80918f6d"
+    },
+    "w25_2_t2": {
+      "module": "w25_2",
+      "item": "statuette",
+      "tier": 2,
+      "skin_sha256": "a355a93fd28cebbda0caa2a3798c19b55455def98cd007846a871d44b42ebc5f",
+      "specular_sha256": "b7f35068a552e859eafeab8c4ee2b3cfbd9bb30018a58883f48f1c4cdb921ad6"
+    },
+    "w25_3_t3": {
+      "module": "w25_3",
+      "item": "statuette",
+      "tier": 3,
+      "skin_sha256": "2f115088fd0a678a236f24d455eb520c14a702398b47dc3b67813c32e39789d9",
+      "specular_sha256": "6dcd2603ed5421de5d812c169d40ff82c14cccf0b3a51b2f2a13f6f00e8663a7"
+    },
+    "w26_2_t2": {
+      "module": "w26_2",
+      "item": "effigy",
+      "tier": 2,
+      "skin_sha256": "e058b36eb1bdffc64eada2fc4c0235d8a08aee1627c17c861a6a63498de49fc0",
+      "specular_sha256": "21cae340cc4ce443337774c7878b337751f339429a363053ff4ed305baae251b"
+    },
+    "w26_3_t3": {
+      "module": "w26_3",
+      "item": "effigy",
+      "tier": 3,
+      "skin_sha256": "e93c60a9a1c4e7b4e2b95770c479a55e962d1254baae0defcc324b72f6e47988",
+      "specular_sha256": "87458371ed2996095cdbb1fd314a0cdd9578d68b27e220e1bab4279695a27644"
+    },
+    "s0_t2": {
+      "module": "s0",
+      "item": "buckler",
+      "tier": 2,
+      "skin_sha256": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s0_t3": {
+      "module": "s0",
+      "item": "buckler",
+      "tier": 3,
+      "skin_sha256": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s1_t2": {
+      "module": "s1",
+      "item": "kite",
+      "tier": 2,
+      "skin_sha256": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s1_t3": {
+      "module": "s1",
+      "item": "kite",
+      "tier": 3,
+      "skin_sha256": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s2_t2": {
+      "module": "s2",
+      "item": "tower",
+      "tier": 2,
+      "skin_sha256": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s2_t3": {
+      "module": "s2",
+      "item": "tower",
+      "tier": 3,
+      "skin_sha256": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s3_t2": {
+      "module": "s3",
+      "item": "magic",
+      "tier": 2,
+      "skin_sha256": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "s3_t3": {
+      "module": "s3",
+      "item": "magic",
+      "tier": 3,
+      "skin_sha256": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee",
+      "specular_sha256": "121bc1762dc862c073e05c35683f77837148c2ce6b4ba9abeb847a93799828c3"
+    },
+    "a1_0_t2": {
+      "module": "a1_0",
+      "item": "torso_magic",
+      "tier": 2,
+      "skin_sha256": "6c7ca389ed35ae270fc9a915bc9bb0c664fbe737ba8695a67971eb9a8eedb882",
+      "specular_sha256": "3c94f068ff8747d97f8e2788811f47fab2703a512c2a1e4c24458ecab00908b0"
+    },
+    "a1_0_t3": {
+      "module": "a1_0",
+      "item": "torso_magic",
+      "tier": 3,
+      "skin_sha256": "410fa0d00d44327aa35cbe00b0728d3de047c1e3b8b33c9e1a27333a3eaf1ec9",
+      "specular_sha256": "3c94f068ff8747d97f8e2788811f47fab2703a512c2a1e4c24458ecab00908b0"
+    },
+    "a1_1_t2": {
+      "module": "a1_1",
+      "item": "torso_light",
+      "tier": 2,
+      "skin_sha256": "e967b95c381e7d7f74e25124bce68d57ea7271df2fd4b7f6b4797a5ab6fb1999",
+      "specular_sha256": "d4f7cf4ef53378c9029d4b2a38c0330dad4e76f77a49b8a3fbf5768a2c2d7f78"
+    },
+    "a1_1_t3": {
+      "module": "a1_1",
+      "item": "torso_light",
+      "tier": 3,
+      "skin_sha256": "980e9fd3c0246c02843b0a73fcc0a0e96c0c5bb44243664e75c0afd404d93bf9",
+      "specular_sha256": "f1978d7129f814709da61c8943ab5e64e1e8a700dd5df8ac20b1dd8be8a5e7b0"
+    },
+    "a1_2_t2": {
+      "module": "a1_2",
+      "item": "torso_medium",
+      "tier": 2,
+      "skin_sha256": "311cc56d9198dbc709dcf797660b648410e550cbf0c44127f6aacee568057985",
+      "specular_sha256": "6f83bdd6ebd78c9eb128a14acaf3844cb039655236362b5b59586167dc2857aa"
+    },
+    "a1_2_t3": {
+      "module": "a1_2",
+      "item": "torso_medium",
+      "tier": 3,
+      "skin_sha256": "d7a056fa42609a67ed401527cd0a934cac101212e2c46b21ee2a98817cc9b1fe",
+      "specular_sha256": "66777c24e46287db2b0c64cac6a64ba132088bde53f834d24836c76c359b3ad3"
+    },
+    "a1_3_t2": {
+      "module": "a1_3",
+      "item": "torso_heavy",
+      "tier": 2,
+      "skin_sha256": "74d9e4b222b3a48e04deb77184285a39c1726bcf10419e1e81fc4bc64e3de033",
+      "specular_sha256": "71b939b440fffcd937d7399e89264eafa6cf235fb2b3279da8d84757a3fedede"
+    },
+    "a1_3_t3": {
+      "module": "a1_3",
+      "item": "torso_heavy",
+      "tier": 3,
+      "skin_sha256": "8df27432cc54e3e5b51246b69f5c153a496ba39c654f79b1e25e42e47dd0af7c",
+      "specular_sha256": "005c4aad82cf1907794ddd86891d443808e55dbbea78a6e85c0e76ed5ab779ee"
+    },
+    "a2_0_t2": {
+      "module": "a2_0",
+      "item": "hands_magic",
+      "tier": 2,
+      "skin_sha256": "6d806be5a96c6643e1cb66b6a6e678a1a0ba8b67b2dec6e7cb74dab97782f996",
+      "specular_sha256": "f3caa7984720ed446d3280a5a8cfcebb6b77a10cc6a6d4a96cc83779363c497c"
+    },
+    "a2_0_t3": {
+      "module": "a2_0",
+      "item": "hands_magic",
+      "tier": 3,
+      "skin_sha256": "5e5393b03f520fb4e1945d56fb00f04db4ebf40101656ca1983c62be2a4c3f70",
+      "specular_sha256": "f3caa7984720ed446d3280a5a8cfcebb6b77a10cc6a6d4a96cc83779363c497c"
+    },
+    "a2_1_t2": {
+      "module": "a2_1",
+      "item": "hands_light",
+      "tier": 2,
+      "skin_sha256": "231bd816f5edb12946c8c55f3217c91471335fd420d7b59e2531192066663d23",
+      "specular_sha256": "41b0d8f2d796047115431c652d9e502b84766268a784bcda480eec2d132f0c25"
+    },
+    "a2_1_t3": {
+      "module": "a2_1",
+      "item": "hands_light",
+      "tier": 3,
+      "skin_sha256": "188e837a92c5d72922036b307bdcd4b1cbaa7f3d3693d7c22509b2adc812621e",
+      "specular_sha256": "d740e7dc381e0d64663acfe277b9495113b1c30ae5a61527a8f32d308bb1e324"
+    },
+    "a2_2_t2": {
+      "module": "a2_2",
+      "item": "hands_medium",
+      "tier": 2,
+      "skin_sha256": "a6499d148a521d6985bf9be90c39ae9c4cf8695d54b86ff03d009d082f52d32b",
+      "specular_sha256": "934be6d449d133e69bb14e83a74aa031c3106aac80a10c50b1ab03c9eeb55bff"
+    },
+    "a2_2_t3": {
+      "module": "a2_2",
+      "item": "hands_medium",
+      "tier": 3,
+      "skin_sha256": "75ea6a50773d5068e86b0030f1eba7fdd22113c03b56de12034e18c6cd1ad198",
+      "specular_sha256": "e1343bec69dd2cca080566571a69cb9f972ed0d2b1ff4c98f56192a41c24b6b3"
+    },
+    "a2_3_t2": {
+      "module": "a2_3",
+      "item": "hands_heavy",
+      "tier": 2,
+      "skin_sha256": "bbbfac0a1487b2cb9f93a9d4fb337e9ed56e9514d5223e43df7a0d4369303839",
+      "specular_sha256": "7aa54477c7f65c54ed776876e1bc20dedfbff4af5de5a292f3c105b75551dda4"
+    },
+    "a2_3_t3": {
+      "module": "a2_3",
+      "item": "hands_heavy",
+      "tier": 3,
+      "skin_sha256": "ed0a2cbed130aa5d9dde7f47853f951c7c7bfde53fae3355490bccf44e4abbd8",
+      "specular_sha256": "2fee153fb8963c0c5ef92184741dc3bbabf9288ce22e62f0322160a3e935d3f9"
+    },
+    "a3_0_t2": {
+      "module": "a3_0",
+      "item": "feet_magic",
+      "tier": 2,
+      "skin_sha256": "a316b5d0631a6dad269274d7b7bde1cbf43158612e55fb9879faadad7183f52a",
+      "specular_sha256": "66f1f0c3d1d7bda859f2ee28d43e8452605ff85b1ce585cde2ae2f9a807adfaa"
+    },
+    "a3_0_t3": {
+      "module": "a3_0",
+      "item": "feet_magic",
+      "tier": 3,
+      "skin_sha256": "86ea7a2c438c4c77640077fd932d40aa4624c3ef33cb66629273a3df55225ee4",
+      "specular_sha256": "66f1f0c3d1d7bda859f2ee28d43e8452605ff85b1ce585cde2ae2f9a807adfaa"
+    },
+    "a3_1_t2": {
+      "module": "a3_1",
+      "item": "feet_light",
+      "tier": 2,
+      "skin_sha256": "1fffcf59af1f9741da5a196bad56197c9a767c66be7b894fe91453a45b0e7656",
+      "specular_sha256": "6e338b43d5c75f53d23e345eb7b2be86ed0242aa76d97710be317ba6353c2bcc"
+    },
+    "a3_1_t3": {
+      "module": "a3_1",
+      "item": "feet_light",
+      "tier": 3,
+      "skin_sha256": "31a9da7c7fdc80e6d802b90d442b420ef41e4c001a33cb6124209ceedbb9214f",
+      "specular_sha256": "ebdad980e13b24d03c184e6c86184c80f8338bec966a96e8de9ba78f9cbbf61d"
+    },
+    "a3_2_t2": {
+      "module": "a3_2",
+      "item": "feet_medium",
+      "tier": 2,
+      "skin_sha256": "bf9c767ecbd38c130a8233a1595a59218038842ae7c4a53cd682a13b8fa4ec52",
+      "specular_sha256": "8d0535900eda3a07b7b8649a14c8013cc1f735d4ca435f0c98a494bb455e43c7"
+    },
+    "a3_2_t3": {
+      "module": "a3_2",
+      "item": "feet_medium",
+      "tier": 3,
+      "skin_sha256": "d77791fd82f37617a25765170b4ad2d0d658181fbf9cd349a9459b1011885cab",
+      "specular_sha256": "cab59c3816f88189cee2f46c3fc9a618b1fd90780fecf6bd9df6fac36554acc8"
+    },
+    "a3_3_t2": {
+      "module": "a3_3",
+      "item": "feet_heavy",
+      "tier": 2,
+      "skin_sha256": "11c20ef02247b4c5d6b913afcf1db902e012a255e440a6009218a37b2d71b1c7",
+      "specular_sha256": "63f11726891b7bf3e9565529a11652a849a4b6b2e31e29cfb5e70a0330656ace"
+    },
+    "a3_3_t3": {
+      "module": "a3_3",
+      "item": "feet_heavy",
+      "tier": 3,
+      "skin_sha256": "4bfc991da179f75c41e2a4185df76c3a19883314019e484ad7d8f20748b8f31c",
+      "specular_sha256": "9ce1448ba9804c2daaeff9330979ea3386ac5833fb258e8e691a0a73f524640b"
+    }
+  }
+}

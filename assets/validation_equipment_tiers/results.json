@@ -1,0 +1,6410 @@
+{
+  "issue": 994,
+  "engine": "GZDoom 4.14.2 / Vulkan",
+  "audio": "disabled",
+  "game_sha256": "78c08d0158b9ca566095ddd5a709bec3b7cee99fc9a10e4098310a9143f1bea4",
+  "fitting_capture_count": 282,
+  "arcane_geometry": {
+    "Scepter": [
+      {
+        "model": "models/caelum/players/gear/w18_1.md3",
+        "positions": 164,
+        "geometry_sha256": "ac8ba2879cdc41dd2c5e02baf564dbb2a6fce409f50e78ed088a06ebe7104734"
+      },
+      {
+        "model": "models/caelum/players/gear/w18_2.md3",
+        "positions": 189,
+        "geometry_sha256": "7828293c10169b799aab3bb372a48fc05de49820892a73a193a8db7f1dd08da9"
+      },
+      {
+        "model": "models/caelum/players/gear/w18_3.md3",
+        "positions": 275,
+        "geometry_sha256": "35321b8e454030237a2af1e05b6d11b96e037fe6d64a606ec2e03facb560e320"
+      }
+    ],
+    "Orb": [
+      {
+        "model": "models/caelum/players/gear/w19_1.md3",
+        "positions": 137,
+        "geometry_sha256": "f29a2c1ffff42763babaa8e0bd6c37278659a4a827a4073344b1dc43aa0098c8"
+      },
+      {
+        "model": "models/caelum/players/gear/w19_2.md3",
+        "positions": 163,
+        "geometry_sha256": "f5bdb80a1a6fe1a5ccff6119ce8ffdf990bce8522759b41de72b739ba4e6d5ca"
+      },
+      {
+        "model": "models/caelum/players/gear/w19_3.md3",
+        "positions": 188,
+        "geometry_sha256": "b3a833e949e8f276c058326d17fdca6eb9c97dc09b764bdaaac354a8db13d9f0"
+      }
+    ],
+    "Book": [
+      {
+        "model": "models/caelum/players/gear/w23_1.md3",
+        "positions": 126,
+        "geometry_sha256": "17e16b6f8ed508f8bf41cf3eee124c9d943b3c4c1a45e4ab32a62125d2151ae1"
+      },
+      {
+        "model": "models/caelum/players/gear/w23_2.md3",
+        "positions": 142,
+        "geometry_sha256": "a85e43a611a2cb05cb6524bd37988e53bc2ac7619347304b294d07608cd75bc7"
+      },
+      {
+        "model": "models/caelum/players/gear/w23_3.md3",
+        "positions": 228,
+        "geometry_sha256": "d114d956fa17d178bab67da8c70086a73ed44ecdd17150cf2050d437ba321b6a"
+      }
+    ],
+    "Censer": [
+      {
+        "model": "models/caelum/players/gear/w24_1.md3",
+        "positions": 446,
+        "geometry_sha256": "62577b4c729270860c9a5ed5e87c1b956313f5913c7af88b7980bb177cde0024"
+      },
+      {
+        "model": "models/caelum/players/gear/w24_2.md3",
+        "positions": 471,
+        "geometry_sha256": "0fc88171c9d2cae08b516013b77663cf9b29498e72176584d605c5e83f6ddab2"
+      },
+      {
+        "model": "models/caelum/players/gear/w24_3.md3",
+        "positions": 557,
+        "geometry_sha256": "5615864185d2207818fe9f589ec6ab06ab6e05cc1c54952491d6fcc3a67f3c86"
+      }
+    ],
+    "Statuette": [
+      {
+        "model": "models/caelum/players/gear/w25_1.md3",
+        "positions": 214,
+        "geometry_sha256": "e97e1e306968a1fbc8671da55ba8ef95b450b05671725c3020252210830690f8"
+      },
+      {
+        "model": "models/caelum/players/gear/w25_2.md3",
+        "positions": 227,
+        "geometry_sha256": "5035c13ffcc1b7285285e1fb6391ab5330b321eb2599b0496195736e79b307c3"
+      },
+      {
+        "model": "models/caelum/players/gear/w25_3.md3",
+        "positions": 313,
+        "geometry_sha256": "747fb2b880cc7f811b44cb04c3a28a1731c0c0c2ec1d8995fffe4776b0c23a4c"
+      }
+    ],
+    "Effigy": [
+      {
+        "model": "models/caelum/players/gear/w26_1.md3",
+        "positions": 267,
+        "geometry_sha256": "bc08c4798f146000987a1d334e307751538766c7c514f03fd5b9b48402d6cd55"
+      },
+      {
+        "model": "models/caelum/players/gear/w26_2.md3",
+        "positions": 293,
+        "geometry_sha256": "842bc59eaec5eb0e10dbcfabb6ee558b6d577960d4505f4bed601da8daac89e8"
+      },
+      {
+        "model": "models/caelum/players/gear/w26_3.md3",
+        "positions": 379,
+        "geometry_sha256": "44233db51969b26181b43631ec209a4aaefa89732c410675fcc8c2ad145fc73b"
+      }
+    ]
+  },
+  "extra_family_helmet_captures": 156,
+  "baseline_captures": 21,
+  "package_comparison": {
+    "worn_sha256": "060ea16a3e02d65c70647f80130010577a8c8943a9f0d0278c075abe85da28c3",
+    "ground_sha256": "78c08d0158b9ca566095ddd5a709bec3b7cee99fc9a10e4098310a9143f1bea4",
+    "changed_resources": [
+      "caelum/data/ground_equipment_tiers.gldefs",
+      "caelum/data/ground_equipment_tiers.modeldef",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_gold.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_gold_spec.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_inlay.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_inlay_spec.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_silver.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_silver_spec.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_trim.png",
+      "models/caelum/inventory/ground_tiers/armor_helmets_gold_trim_spec.png",
+      "models/caelum/inventory/ground_tiers/articulated_weapons_leather_leather2.png",
+      "models/caelum/inventory/ground_tiers/articulated_weapons_leather_leather2_spec.png",
+      "models/caelum/inventory/ground_tiers/articulated_weapons_leather_leather3.png",
+      "models/caelum/inventory/ground_tiers/articulated_weapons_leather_leather3_spec.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_inlay.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_inlay_spec.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_silver.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_silver_spec.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_trim.png",
+      "models/caelum/inventory/ground_tiers/consumables_materials_trim_spec.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_gold.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_gold_spec.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_inlay.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_inlay_spec.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_silver.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_silver_spec.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_trim.png",
+      "models/caelum/inventory/ground_tiers/magic_bases_materials_trim_spec.png",
+      "models/caelum/inventory/ground_tiers/orbs_atlas_orb.png",
+      "models/caelum/inventory/ground_tiers/orbs_atlas_orb_spec.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_gold.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_gold_spec.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_inlay.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_inlay_spec.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_silver.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_silver_spec.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_trim.png",
+      "models/caelum/inventory/ground_tiers/weapon_components_metals_trim_spec.png"
+    ]
+  },
+  "navigation": {
+    "confirmed_steps": 39,
+    "final_tiers": [
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
+    ],
+    "weapon": 1,
+    "methods": "T advanced only the selected of six slots. The other five actual model tiers were read at each step, including after returning from floor, rotating, changing body and switching weapon."
+  },
+  "fitting_fixture_sha256": "524fa714591ed94384de33a600190d3aa4b4518d7a289704cbf2183bb5047e68",
+  "campaign_floor_checks": [
+    "FLOOR994_COMPLETE MAP03 141",
+    "FLOOR994_COMPLETE MAP02 141"
+  ],
+  "support_after_shield": {
+    "23": [
+      4457,
+      5100,
+      4454
+    ],
+    "24": [
+      15155,
+      16230,
+      13965
+    ],
+    "25": [
+      5673,
+      18526,
+      18631
+    ],
+    "26": [
+      1624,
+      1624,
+      1547
+    ]
+  },
+  "campaign_single_tiers": [
+    [
+      20,
+      1,
+      1,
+      1
+    ],
+    [
+      20,
+      2,
+      1,
+      1
+    ],
+    [
+      20,
+      3,
+      1,
+      1
+    ],
+    [
+      21,
+      1,
+      1,
+      1
+    ],
+    [
+      21,
+      2,
+      1,
+      1
+    ],
+    [
+      21,
+      3,
+      1,
+      1
+    ],
+    [
+      22,
+      1,
+      1,
+      1
+    ],
+    [
+      22,
+      2,
+      1,
+      1
+    ],
+    [
+      22,
+      3,
+      1,
+      1
+    ]
+  ],
+  "camera": {
+    "ground": "Initial camera/object rotation, regular viewing distance. Native HUD and the state stamp are outside the scored equipment area.",
+    "worn": "Relative to the default angle, +30 degrees for long and ordinary weapons, -90 for the bell and six arcane implements (21 final retakes), -30 for shields, and zero for armour. Worn checks use inspection zoom."
+  },
+  "minimum": {
+    "worn": [
+      196,
+      "0/0/17/0"
+    ],
+    "ground": [
+      81,
+      "0/0/15/1"
+    ],
+    "bodies": [
+      1179,
+      "10/2/0/0"
+    ]
+  },
+  "failures": [],
+  "method": "The real fitting room selects one piece and hides its instructions. A rendered binary stamp matches the observer snapshot to each image. Each pair uses the same form, camera, frozen player pose and item; pixels are counted when at least one RGB channel differs by more than 12/255, excluding UI margins. The tier colours are sampled in changed pixels. The catalogue plates share a single crop across the three tiers of each piece and view.",
+  "contact_sheets": {
+    "weapons-01-09.jpg": "0dbe6766264168dd04e7e52599703bb94878d7f272990e406b0a2d04e409fb18",
+    "weapons-10-18.jpg": "53af2b13fa0b3fb68fd02e984a4db62b8e18b4f0fc39be6615367f80262372e3",
+    "weapons-19-27.jpg": "7f9d9c8f995a7f703916399a6f3dfb7dc2c183f91bdb4fe03e28289c3e2a9cc7",
+    "shields-and-helmets.jpg": "92a2be72c8af30e7eab48b4f9fde83c94bd0b1a70f21193293e4503970b6e836",
+    "armour.jpg": "82ef37d5328482019a2f362820d381f002597a0f10bb7a3672682d4f3bcb14fd",
+    "helmets-on-bodies.jpg": "340459c67bc28ea9c866199d6e7bcdb51ad3035ff6edbb859e5de4caa43460f3"
+  },
+  "samples": {
+    "0/0/0/0": {
+      "switches": [
+        {
+          "changed": 3254,
+          "bright_neutral_or_cool": 3244,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1543,
+          "bright_neutral_or_cool": 14,
+          "warm_gold": 1469
+        }
+      ],
+      "crop": [
+        617,
+        211,
+        728,
+        597
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/1/0": {
+      "switches": [
+        {
+          "changed": 9902,
+          "bright_neutral_or_cool": 9886,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2059,
+          "bright_neutral_or_cool": 34,
+          "warm_gold": 1976
+        }
+      ],
+      "crop": [
+        539,
+        182,
+        782,
+        720
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/2/0": {
+      "switches": [
+        {
+          "changed": 3331,
+          "bright_neutral_or_cool": 3080,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2448,
+          "bright_neutral_or_cool": 141,
+          "warm_gold": 2164
+        }
+      ],
+      "crop": [
+        297,
+        451,
+        732,
+        623
+      ],
+      "native_keys": [
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/3/0": {
+      "switches": [
+        {
+          "changed": 607,
+          "bright_neutral_or_cool": 607,
+          "warm_gold": 0
+        },
+        {
+          "changed": 228,
+          "bright_neutral_or_cool": 1,
+          "warm_gold": 203
+        }
+      ],
+      "crop": [
+        647,
+        406,
+        687,
+        545
+      ],
+      "native_keys": [
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/4/0": {
+      "switches": [
+        {
+          "changed": 1077,
+          "bright_neutral_or_cool": 1063,
+          "warm_gold": 0
+        },
+        {
+          "changed": 533,
+          "bright_neutral_or_cool": 11,
+          "warm_gold": 497
+        }
+      ],
+      "crop": [
+        619,
+        311,
+        706,
+        571
+      ],
+      "native_keys": [
+        [
+          13,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          14,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          15,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/5/0": {
+      "switches": [
+        {
+          "changed": 2764,
+          "bright_neutral_or_cool": 2751,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1352,
+          "bright_neutral_or_cool": 18,
+          "warm_gold": 1212
+        }
+      ],
+      "crop": [
+        626,
+        281,
+        709,
+        577
+      ],
+      "native_keys": [
+        [
+          16,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          17,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          18,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/6/0": {
+      "switches": [
+        {
+          "changed": 2095,
+          "bright_neutral_or_cool": 2085,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1362,
+          "bright_neutral_or_cool": 17,
+          "warm_gold": 1305
+        }
+      ],
+      "crop": [
+        612,
+        186,
+        743,
+        792
+      ],
+      "native_keys": [
+        [
+          19,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          20,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          21,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/7/0": {
+      "switches": [
+        {
+          "changed": 4204,
+          "bright_neutral_or_cool": 4187,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2026,
+          "bright_neutral_or_cool": 27,
+          "warm_gold": 1904
+        }
+      ],
+      "crop": [
+        583,
+        192,
+        738,
+        604
+      ],
+      "native_keys": [
+        [
+          22,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          23,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          24,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/8/0": {
+      "switches": [
+        {
+          "changed": 3964,
+          "bright_neutral_or_cool": 2785,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2520,
+          "bright_neutral_or_cool": 38,
+          "warm_gold": 2157
+        }
+      ],
+      "crop": [
+        522,
+        224,
+        726,
+        588
+      ],
+      "native_keys": [
+        [
+          25,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          26,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          27,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/9/0": {
+      "switches": [
+        {
+          "changed": 3606,
+          "bright_neutral_or_cool": 3594,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2212,
+          "bright_neutral_or_cool": 13,
+          "warm_gold": 2124
+        }
+      ],
+      "crop": [
+        614,
+        142,
+        741,
+        642
+      ],
+      "native_keys": [
+        [
+          28,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          29,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          30,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/10/0": {
+      "switches": [
+        {
+          "changed": 7437,
+          "bright_neutral_or_cool": 7431,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4345,
+          "bright_neutral_or_cool": 65,
+          "warm_gold": 4068
+        }
+      ],
+      "crop": [
+        576,
+        69,
+        764,
+        636
+      ],
+      "native_keys": [
+        [
+          31,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          32,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          33,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/11/0": {
+      "switches": [
+        {
+          "changed": 8473,
+          "bright_neutral_or_cool": 8453,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4199,
+          "bright_neutral_or_cool": 62,
+          "warm_gold": 4023
+        }
+      ],
+      "crop": [
+        541,
+        98,
+        761,
+        629
+      ],
+      "native_keys": [
+        [
+          34,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          35,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          36,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/12/0": {
+      "switches": [
+        {
+          "changed": 9271,
+          "bright_neutral_or_cool": 9198,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3649,
+          "bright_neutral_or_cool": 31,
+          "warm_gold": 3463
+        }
+      ],
+      "crop": [
+        520,
+        138,
+        751,
+        655
+      ],
+      "native_keys": [
+        [
+          37,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          38,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          39,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/13/0": {
+      "switches": [
+        {
+          "changed": 6199,
+          "bright_neutral_or_cool": 5515,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3759,
+          "bright_neutral_or_cool": 82,
+          "warm_gold": 3461
+        }
+      ],
+      "crop": [
+        623,
+        444,
+        901,
+        647
+      ],
+      "native_keys": [
+        [
+          40,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          41,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          42,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/14/0": {
+      "switches": [
+        {
+          "changed": 5273,
+          "bright_neutral_or_cool": 4962,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3839,
+          "bright_neutral_or_cool": 175,
+          "warm_gold": 3499
+        }
+      ],
+      "crop": [
+        274,
+        472,
+        689,
+        616
+      ],
+      "native_keys": [
+        [
+          43,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          44,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          45,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/15/0": {
+      "switches": [
+        {
+          "changed": 6443,
+          "bright_neutral_or_cool": 5878,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3353,
+          "bright_neutral_or_cool": 10,
+          "warm_gold": 3126
+        }
+      ],
+      "crop": [
+        482,
+        260,
+        734,
+        785
+      ],
+      "native_keys": [
+        [
+          46,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          47,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          48,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/16/0": {
+      "switches": [
+        {
+          "changed": 5299,
+          "bright_neutral_or_cool": 4672,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4086,
+          "bright_neutral_or_cool": 91,
+          "warm_gold": 3745
+        }
+      ],
+      "crop": [
+        376,
+        345,
+        674,
+        724
+      ],
+      "native_keys": [
+        [
+          49,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          50,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          51,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/17/0": {
+      "switches": [
+        {
+          "changed": 4585,
+          "bright_neutral_or_cool": 4572,
+          "warm_gold": 1
+        },
+        {
+          "changed": 196,
+          "bright_neutral_or_cool": 2,
+          "warm_gold": 186
+        }
+      ],
+      "crop": [
+        679,
+        446,
+        782,
+        599
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          52,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          53,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          54,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/18/0": {
+      "switches": [
+        {
+          "changed": 924,
+          "bright_neutral_or_cool": 478,
+          "warm_gold": 17
+        },
+        {
+          "changed": 2906,
+          "bright_neutral_or_cool": 330,
+          "warm_gold": 786
+        }
+      ],
+      "crop": [
+        666,
+        234,
+        798,
+        662
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          55,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          56,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          57,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/19/0": {
+      "switches": [
+        {
+          "changed": 1103,
+          "bright_neutral_or_cool": 524,
+          "warm_gold": 64
+        },
+        {
+          "changed": 929,
+          "bright_neutral_or_cool": 51,
+          "warm_gold": 402
+        }
+      ],
+      "crop": [
+        674,
+        446,
+        790,
+        611
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          58,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          59,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          60,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/20/0": {
+      "switches": [
+        {
+          "changed": 3061,
+          "bright_neutral_or_cool": 2863,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1345,
+          "bright_neutral_or_cool": 32,
+          "warm_gold": 1227
+        }
+      ],
+      "crop": [
+        511,
+        196,
+        760,
+        605
+      ],
+      "native_keys": [
+        [
+          61,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          62,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          63,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/21/0": {
+      "switches": [
+        {
+          "changed": 5717,
+          "bright_neutral_or_cool": 5710,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4397,
+          "bright_neutral_or_cool": 35,
+          "warm_gold": 4321
+        }
+      ],
+      "crop": [
+        586,
+        179,
+        758,
+        793
+      ],
+      "native_keys": [
+        [
+          64,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          65,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          66,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/22/0": {
+      "switches": [
+        {
+          "changed": 4053,
+          "bright_neutral_or_cool": 2149,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2770,
+          "bright_neutral_or_cool": 13,
+          "warm_gold": 2297
+        }
+      ],
+      "crop": [
+        556,
+        380,
+        721,
+        649
+      ],
+      "native_keys": [
+        [
+          67,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          68,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          69,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/23/0": {
+      "switches": [
+        {
+          "changed": 7059,
+          "bright_neutral_or_cool": 4900,
+          "warm_gold": 30
+        },
+        {
+          "changed": 8077,
+          "bright_neutral_or_cool": 1327,
+          "warm_gold": 4388
+        }
+      ],
+      "crop": [
+        661,
+        424,
+        804,
+        618
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          70,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          71,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          72,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/24/0": {
+      "switches": [
+        {
+          "changed": 1571,
+          "bright_neutral_or_cool": 1343,
+          "warm_gold": 65
+        },
+        {
+          "changed": 2911,
+          "bright_neutral_or_cool": 392,
+          "warm_gold": 1765
+        }
+      ],
+      "crop": [
+        640,
+        384,
+        822,
+        637
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          73,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          74,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          75,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/25/0": {
+      "switches": [
+        {
+          "changed": 1195,
+          "bright_neutral_or_cool": 602,
+          "warm_gold": 27
+        },
+        {
+          "changed": 1012,
+          "bright_neutral_or_cool": 18,
+          "warm_gold": 557
+        }
+      ],
+      "crop": [
+        682,
+        440,
+        783,
+        614
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          76,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          77,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          78,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/26/0": {
+      "switches": [
+        {
+          "changed": 813,
+          "bright_neutral_or_cool": 300,
+          "warm_gold": 12
+        },
+        {
+          "changed": 927,
+          "bright_neutral_or_cool": 26,
+          "warm_gold": 357
+        }
+      ],
+      "crop": [
+        669,
+        410,
+        799,
+        619
+      ],
+      "alternate_side": true,
+      "native_keys": [
+        [
+          79,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          80,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          81,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/1/0/0": {
+      "switches": [
+        {
+          "changed": 9368,
+          "bright_neutral_or_cool": 9365,
+          "warm_gold": 0
+        },
+        {
+          "changed": 784,
+          "bright_neutral_or_cool": 30,
+          "warm_gold": 720
+        }
+      ],
+      "crop": [
+        832,
+        410,
+        1000,
+        657
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/1/1/0": {
+      "switches": [
+        {
+          "changed": 18683,
+          "bright_neutral_or_cool": 18682,
+          "warm_gold": 0
+        },
+        {
+          "changed": 13320,
+          "bright_neutral_or_cool": 221,
+          "warm_gold": 12629
+        }
+      ],
+      "crop": [
+        795,
+        289,
+        1017,
+        776
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/1/2/0": {
+      "switches": [
+        {
+          "changed": 26357,
+          "bright_neutral_or_cool": 26355,
+          "warm_gold": 1
+        },
+        {
+          "changed": 6004,
+          "bright_neutral_or_cool": 50,
+          "warm_gold": 5906
+        }
+      ],
+      "crop": [
+        757,
+        212,
+        1033,
+        790
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/1/3/0": {
+      "switches": [
+        {
+          "changed": 14550,
+          "bright_neutral_or_cool": 14549,
+          "warm_gold": 0
+        },
+        {
+          "changed": 9148,
+          "bright_neutral_or_cool": 244,
+          "warm_gold": 8642
+        }
+      ],
+      "crop": [
+        807,
+        356,
+        1002,
+        714
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/2/0/0": {
+      "switches": [
+        {
+          "changed": 1182,
+          "bright_neutral_or_cool": 1168,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3793,
+          "bright_neutral_or_cool": 2459,
+          "warm_gold": 1172
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/2/1/0": {
+      "switches": [
+        {
+          "changed": 2007,
+          "bright_neutral_or_cool": 1963,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3448,
+          "warm_gold": 945
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/2/2/0": {
+      "switches": [
+        {
+          "changed": 2224,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8844,
+          "bright_neutral_or_cool": 7533,
+          "warm_gold": 1268
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/2/3/0": {
+      "switches": [
+        {
+          "changed": 4647,
+          "bright_neutral_or_cool": 4636,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26105,
+          "bright_neutral_or_cool": 21460,
+          "warm_gold": 4640
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/3/0/0": {
+      "switches": [
+        {
+          "changed": 7372,
+          "bright_neutral_or_cool": 7309,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6307,
+          "bright_neutral_or_cool": 172,
+          "warm_gold": 5827
+        }
+      ],
+      "crop": [
+        604,
+        256,
+        910,
+        509
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/3/1/0": {
+      "switches": [
+        {
+          "changed": 5969,
+          "bright_neutral_or_cool": 5124,
+          "warm_gold": 1
+        },
+        {
+          "changed": 3303,
+          "bright_neutral_or_cool": 70,
+          "warm_gold": 2707
+        }
+      ],
+      "crop": [
+        610,
+        257,
+        913,
+        524
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/3/2/0": {
+      "switches": [
+        {
+          "changed": 22892,
+          "bright_neutral_or_cool": 22359,
+          "warm_gold": 0
+        },
+        {
+          "changed": 9629,
+          "bright_neutral_or_cool": 317,
+          "warm_gold": 8395
+        }
+      ],
+      "crop": [
+        603,
+        223,
+        910,
+        545
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/3/3/0": {
+      "switches": [
+        {
+          "changed": 30925,
+          "bright_neutral_or_cool": 30217,
+          "warm_gold": 3
+        },
+        {
+          "changed": 15544,
+          "bright_neutral_or_cool": 394,
+          "warm_gold": 14229
+        }
+      ],
+      "crop": [
+        606,
+        224,
+        914,
+        550
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/4/0/0": {
+      "switches": [
+        {
+          "changed": 558,
+          "bright_neutral_or_cool": 495,
+          "warm_gold": 0
+        },
+        {
+          "changed": 509,
+          "bright_neutral_or_cool": 5,
+          "warm_gold": 443
+        }
+      ],
+      "crop": [
+        593,
+        443,
+        934,
+        619
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/4/1/0": {
+      "switches": [
+        {
+          "changed": 2365,
+          "bright_neutral_or_cool": 1303,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2051,
+          "bright_neutral_or_cool": 26,
+          "warm_gold": 1424
+        }
+      ],
+      "crop": [
+        587,
+        440,
+        939,
+        628
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/4/2/0": {
+      "switches": [
+        {
+          "changed": 2866,
+          "bright_neutral_or_cool": 2858,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1967,
+          "bright_neutral_or_cool": 273,
+          "warm_gold": 839
+        }
+      ],
+      "crop": [
+        600,
+        446,
+        908,
+        620
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/4/3/0": {
+      "switches": [
+        {
+          "changed": 8173,
+          "bright_neutral_or_cool": 7554,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4744,
+          "bright_neutral_or_cool": 402,
+          "warm_gold": 3246
+        }
+      ],
+      "crop": [
+        587,
+        440,
+        939,
+        630
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/5/0/0": {
+      "switches": [
+        {
+          "changed": 1523,
+          "bright_neutral_or_cool": 1415,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1339,
+          "bright_neutral_or_cool": 25,
+          "warm_gold": 1208
+        }
+      ],
+      "crop": [
+        647,
+        469,
+        867,
+        670
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/5/1/0": {
+      "switches": [
+        {
+          "changed": 2620,
+          "bright_neutral_or_cool": 2594,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1302,
+          "bright_neutral_or_cool": 61,
+          "warm_gold": 612
+        }
+      ],
+      "crop": [
+        637,
+        469,
+        870,
+        661
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/5/2/0": {
+      "switches": [
+        {
+          "changed": 5038,
+          "bright_neutral_or_cool": 4683,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2150,
+          "bright_neutral_or_cool": 97,
+          "warm_gold": 1582
+        }
+      ],
+      "crop": [
+        637,
+        470,
+        870,
+        670
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/5/3/0": {
+      "switches": [
+        {
+          "changed": 11589,
+          "bright_neutral_or_cool": 10708,
+          "warm_gold": 2
+        },
+        {
+          "changed": 5609,
+          "bright_neutral_or_cool": 201,
+          "warm_gold": 4804
+        }
+      ],
+      "crop": [
+        637,
+        460,
+        870,
+        664
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "0/0/0/1": {
+      "switches": [
+        {
+          "changed": 577,
+          "bright_neutral_or_cool": 350,
+          "warm_gold": 135
+        },
+        {
+          "changed": 3337,
+          "bright_neutral_or_cool": 2683,
+          "warm_gold": 654
+        }
+      ],
+      "crop": [
+        714,
+        436,
+        877,
+        610
+      ],
+      "native_keys": [
+        [
+          1,
+          4288,
+          0,
+          1
+        ],
+        [
+          2,
+          4288,
+          24,
+          2
+        ],
+        [
+          3,
+          4288,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/1/1": {
+      "switches": [
+        {
+          "changed": 1845,
+          "bright_neutral_or_cool": 1341,
+          "warm_gold": 333
+        },
+        {
+          "changed": 3260,
+          "bright_neutral_or_cool": 896,
+          "warm_gold": 2364
+        }
+      ],
+      "crop": [
+        671,
+        352,
+        862,
+        621
+      ],
+      "native_keys": [
+        [
+          4,
+          4289,
+          0,
+          1
+        ],
+        [
+          5,
+          4289,
+          24,
+          2
+        ],
+        [
+          6,
+          4289,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/2/1": {
+      "switches": [
+        {
+          "changed": 587,
+          "bright_neutral_or_cool": 176,
+          "warm_gold": 168
+        },
+        {
+          "changed": 2969,
+          "bright_neutral_or_cool": 2382,
+          "warm_gold": 587
+        }
+      ],
+      "crop": [
+        718,
+        367,
+        908,
+        646
+      ],
+      "native_keys": [
+        [
+          7,
+          4290,
+          0,
+          1
+        ],
+        [
+          8,
+          4290,
+          24,
+          2
+        ],
+        [
+          9,
+          4290,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/3/1": {
+      "switches": [
+        {
+          "changed": 1595,
+          "bright_neutral_or_cool": 1169,
+          "warm_gold": 286
+        },
+        {
+          "changed": 11535,
+          "bright_neutral_or_cool": 9506,
+          "warm_gold": 2029
+        }
+      ],
+      "crop": [
+        690,
+        360,
+        903,
+        629
+      ],
+      "native_keys": [
+        [
+          10,
+          4291,
+          0,
+          1
+        ],
+        [
+          11,
+          4291,
+          24,
+          2
+        ],
+        [
+          12,
+          4291,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/4/1": {
+      "switches": [
+        {
+          "changed": 795,
+          "bright_neutral_or_cool": 583,
+          "warm_gold": 140
+        },
+        {
+          "changed": 4042,
+          "bright_neutral_or_cool": 3045,
+          "warm_gold": 997
+        }
+      ],
+      "crop": [
+        729,
+        355,
+        947,
+        637
+      ],
+      "native_keys": [
+        [
+          13,
+          4292,
+          0,
+          1
+        ],
+        [
+          14,
+          4292,
+          24,
+          2
+        ],
+        [
+          15,
+          4292,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/5/1": {
+      "switches": [
+        {
+          "changed": 969,
+          "bright_neutral_or_cool": 638,
+          "warm_gold": 217
+        },
+        {
+          "changed": 6919,
+          "bright_neutral_or_cool": 5791,
+          "warm_gold": 1128
+        }
+      ],
+      "crop": [
+        636,
+        364,
+        828,
+        611
+      ],
+      "native_keys": [
+        [
+          16,
+          4293,
+          0,
+          1
+        ],
+        [
+          17,
+          4293,
+          24,
+          2
+        ],
+        [
+          18,
+          4293,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/6/1": {
+      "switches": [
+        {
+          "changed": 712,
+          "bright_neutral_or_cool": 455,
+          "warm_gold": 152
+        },
+        {
+          "changed": 1709,
+          "bright_neutral_or_cool": 897,
+          "warm_gold": 812
+        }
+      ],
+      "crop": [
+        732,
+        377,
+        1013,
+        635
+      ],
+      "native_keys": [
+        [
+          19,
+          4294,
+          0,
+          1
+        ],
+        [
+          20,
+          4294,
+          24,
+          2
+        ],
+        [
+          21,
+          4294,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/7/1": {
+      "switches": [
+        {
+          "changed": 1028,
+          "bright_neutral_or_cool": 663,
+          "warm_gold": 167
+        },
+        {
+          "changed": 5649,
+          "bright_neutral_or_cool": 4404,
+          "warm_gold": 1245
+        }
+      ],
+      "crop": [
+        731,
+        370,
+        972,
+        635
+      ],
+      "native_keys": [
+        [
+          22,
+          4295,
+          0,
+          1
+        ],
+        [
+          23,
+          4295,
+          24,
+          2
+        ],
+        [
+          24,
+          4295,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/8/1": {
+      "switches": [
+        {
+          "changed": 479,
+          "bright_neutral_or_cool": 192,
+          "warm_gold": 149
+        },
+        {
+          "changed": 3685,
+          "bright_neutral_or_cool": 3205,
+          "warm_gold": 480
+        }
+      ],
+      "crop": [
+        739,
+        417,
+        916,
+        630
+      ],
+      "native_keys": [
+        [
+          25,
+          4296,
+          0,
+          1
+        ],
+        [
+          26,
+          4296,
+          24,
+          2
+        ],
+        [
+          27,
+          4296,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/9/1": {
+      "switches": [
+        {
+          "changed": 580,
+          "bright_neutral_or_cool": 366,
+          "warm_gold": 128
+        },
+        {
+          "changed": 2262,
+          "bright_neutral_or_cool": 1602,
+          "warm_gold": 660
+        }
+      ],
+      "crop": [
+        732,
+        377,
+        1013,
+        635
+      ],
+      "native_keys": [
+        [
+          28,
+          4297,
+          0,
+          1
+        ],
+        [
+          29,
+          4297,
+          24,
+          2
+        ],
+        [
+          30,
+          4297,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/10/1": {
+      "switches": [
+        {
+          "changed": 1118,
+          "bright_neutral_or_cool": 709,
+          "warm_gold": 243
+        },
+        {
+          "changed": 4823,
+          "bright_neutral_or_cool": 3514,
+          "warm_gold": 1309
+        }
+      ],
+      "crop": [
+        636,
+        363,
+        843,
+        605
+      ],
+      "native_keys": [
+        [
+          31,
+          4298,
+          0,
+          1
+        ],
+        [
+          32,
+          4298,
+          24,
+          2
+        ],
+        [
+          33,
+          4298,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/11/1": {
+      "switches": [
+        {
+          "changed": 615,
+          "bright_neutral_or_cool": 461,
+          "warm_gold": 104
+        },
+        {
+          "changed": 7232,
+          "bright_neutral_or_cool": 6455,
+          "warm_gold": 777
+        }
+      ],
+      "crop": [
+        729,
+        356,
+        950,
+        637
+      ],
+      "native_keys": [
+        [
+          34,
+          4299,
+          0,
+          1
+        ],
+        [
+          35,
+          4299,
+          24,
+          2
+        ],
+        [
+          36,
+          4299,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/12/1": {
+      "switches": [
+        {
+          "changed": 358,
+          "bright_neutral_or_cool": 209,
+          "warm_gold": 70
+        },
+        {
+          "changed": 4248,
+          "bright_neutral_or_cool": 3854,
+          "warm_gold": 394
+        }
+      ],
+      "crop": [
+        734,
+        379,
+        985,
+        633
+      ],
+      "native_keys": [
+        [
+          37,
+          4300,
+          0,
+          1
+        ],
+        [
+          38,
+          4300,
+          24,
+          2
+        ],
+        [
+          39,
+          4300,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/13/1": {
+      "switches": [
+        {
+          "changed": 1256,
+          "bright_neutral_or_cool": 617,
+          "warm_gold": 236
+        },
+        {
+          "changed": 9656,
+          "bright_neutral_or_cool": 8392,
+          "warm_gold": 1264
+        }
+      ],
+      "crop": [
+        636,
+        477,
+        898,
+        657
+      ],
+      "native_keys": [
+        [
+          40,
+          4301,
+          0,
+          1
+        ],
+        [
+          41,
+          4301,
+          24,
+          2
+        ],
+        [
+          42,
+          4301,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/14/1": {
+      "switches": [
+        {
+          "changed": 1518,
+          "bright_neutral_or_cool": 1275,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6206,
+          "bright_neutral_or_cool": 4538,
+          "warm_gold": 1668
+        }
+      ],
+      "crop": [
+        716,
+        352,
+        993,
+        637
+      ],
+      "native_keys": [
+        [
+          43,
+          4329,
+          0,
+          1
+        ],
+        [
+          44,
+          4329,
+          24,
+          2
+        ],
+        [
+          45,
+          4329,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/15/1": {
+      "switches": [
+        {
+          "changed": 81,
+          "bright_neutral_or_cool": 44,
+          "warm_gold": 27
+        },
+        {
+          "changed": 456,
+          "bright_neutral_or_cool": 372,
+          "warm_gold": 84
+        }
+      ],
+      "crop": [
+        779,
+        397,
+        841,
+        514
+      ],
+      "native_keys": [
+        [
+          46,
+          4302,
+          0,
+          1
+        ],
+        [
+          47,
+          4302,
+          24,
+          2
+        ],
+        [
+          48,
+          4302,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/16/1": {
+      "switches": [
+        {
+          "changed": 949,
+          "bright_neutral_or_cool": 203,
+          "warm_gold": 64
+        },
+        {
+          "changed": 5163,
+          "bright_neutral_or_cool": 4209,
+          "warm_gold": 954
+        }
+      ],
+      "crop": [
+        717,
+        379,
+        986,
+        636
+      ],
+      "native_keys": [
+        [
+          49,
+          4303,
+          0,
+          1
+        ],
+        [
+          50,
+          4303,
+          24,
+          2
+        ],
+        [
+          51,
+          4303,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/17/1": {
+      "switches": [
+        {
+          "changed": 953,
+          "bright_neutral_or_cool": 678,
+          "warm_gold": 158
+        },
+        {
+          "changed": 1836,
+          "bright_neutral_or_cool": 738,
+          "warm_gold": 1098
+        }
+      ],
+      "crop": [
+        728,
+        386,
+        793,
+        486
+      ],
+      "native_keys": [
+        [
+          52,
+          4304,
+          0,
+          1
+        ],
+        [
+          53,
+          4304,
+          24,
+          2
+        ],
+        [
+          54,
+          4304,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/18/1": {
+      "switches": [
+        {
+          "changed": 2585,
+          "bright_neutral_or_cool": 1080,
+          "warm_gold": 134
+        },
+        {
+          "changed": 3004,
+          "bright_neutral_or_cool": 235,
+          "warm_gold": 2769
+        }
+      ],
+      "crop": [
+        674,
+        362,
+        858,
+        620
+      ],
+      "native_keys": [
+        [
+          55,
+          4576,
+          0,
+          1
+        ],
+        [
+          56,
+          4576,
+          1,
+          2
+        ],
+        [
+          57,
+          4576,
+          2,
+          3
+        ]
+      ]
+    },
+    "0/0/19/1": {
+      "switches": [
+        {
+          "changed": 41466,
+          "bright_neutral_or_cool": 3441,
+          "warm_gold": 8784
+        },
+        {
+          "changed": 35962,
+          "bright_neutral_or_cool": 2883,
+          "warm_gold": 9656
+        }
+      ],
+      "crop": [
+        609,
+        354,
+        910,
+        661
+      ],
+      "native_keys": [
+        [
+          58,
+          4576,
+          3,
+          1
+        ],
+        [
+          59,
+          4576,
+          4,
+          2
+        ],
+        [
+          60,
+          4576,
+          5,
+          3
+        ]
+      ]
+    },
+    "0/0/20/1": {
+      "switches": [
+        {
+          "changed": 1375,
+          "bright_neutral_or_cool": 1371,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2298,
+          "bright_neutral_or_cool": 581,
+          "warm_gold": 1717
+        }
+      ],
+      "crop": [
+        690,
+        380,
+        851,
+        634
+      ],
+      "native_keys": [
+        [
+          61,
+          4393,
+          0,
+          1
+        ],
+        [
+          62,
+          4393,
+          24,
+          1
+        ],
+        [
+          63,
+          4393,
+          25,
+          1
+        ]
+      ]
+    },
+    "0/0/21/1": {
+      "switches": [
+        {
+          "changed": 181,
+          "bright_neutral_or_cool": 117,
+          "warm_gold": 47
+        },
+        {
+          "changed": 1094,
+          "bright_neutral_or_cool": 884,
+          "warm_gold": 210
+        }
+      ],
+      "crop": [
+        664,
+        391,
+        789,
+        633
+      ],
+      "native_keys": [
+        [
+          64,
+          4934,
+          0,
+          1
+        ],
+        [
+          65,
+          4934,
+          24,
+          1
+        ],
+        [
+          66,
+          4934,
+          25,
+          1
+        ]
+      ]
+    },
+    "0/0/22/1": {
+      "switches": [
+        {
+          "changed": 3673,
+          "bright_neutral_or_cool": 889,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6226,
+          "bright_neutral_or_cool": 1655,
+          "warm_gold": 1065
+        }
+      ],
+      "crop": [
+        675,
+        427,
+        851,
+        634
+      ],
+      "native_keys": [
+        [
+          67,
+          4331,
+          0,
+          1
+        ],
+        [
+          68,
+          4331,
+          24,
+          1
+        ],
+        [
+          69,
+          4331,
+          25,
+          1
+        ]
+      ]
+    },
+    "0/0/23/1": {
+      "switches": [
+        {
+          "changed": 1647,
+          "bright_neutral_or_cool": 508,
+          "warm_gold": 827
+        },
+        {
+          "changed": 1634,
+          "bright_neutral_or_cool": 590,
+          "warm_gold": 278
+        }
+      ],
+      "crop": [
+        629,
+        380,
+        873,
+        574
+      ],
+      "native_keys": [
+        [
+          70,
+          4305,
+          0,
+          1
+        ],
+        [
+          71,
+          4305,
+          24,
+          2
+        ],
+        [
+          72,
+          4305,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/24/1": {
+      "switches": [
+        {
+          "changed": 5853,
+          "bright_neutral_or_cool": 1644,
+          "warm_gold": 95
+        },
+        {
+          "changed": 5407,
+          "bright_neutral_or_cool": 572,
+          "warm_gold": 4835
+        }
+      ],
+      "crop": [
+        657,
+        355,
+        865,
+        669
+      ],
+      "native_keys": [
+        [
+          73,
+          4576,
+          9,
+          1
+        ],
+        [
+          74,
+          4576,
+          10,
+          2
+        ],
+        [
+          75,
+          4576,
+          11,
+          3
+        ]
+      ]
+    },
+    "0/0/25/1": {
+      "switches": [
+        {
+          "changed": 2222,
+          "bright_neutral_or_cool": 1694,
+          "warm_gold": 404
+        },
+        {
+          "changed": 7362,
+          "bright_neutral_or_cool": 4505,
+          "warm_gold": 2857
+        }
+      ],
+      "crop": [
+        680,
+        346,
+        843,
+        662
+      ],
+      "native_keys": [
+        [
+          76,
+          4306,
+          0,
+          1
+        ],
+        [
+          77,
+          4306,
+          24,
+          2
+        ],
+        [
+          78,
+          4306,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/0/26/1": {
+      "switches": [
+        {
+          "changed": 584,
+          "bright_neutral_or_cool": 537,
+          "warm_gold": 0
+        },
+        {
+          "changed": 557,
+          "bright_neutral_or_cool": 384,
+          "warm_gold": 68
+        }
+      ],
+      "crop": [
+        712,
+        464,
+        808,
+        605
+      ],
+      "native_keys": [
+        [
+          79,
+          4576,
+          15,
+          1
+        ],
+        [
+          80,
+          4576,
+          16,
+          2
+        ],
+        [
+          81,
+          4576,
+          17,
+          3
+        ]
+      ]
+    },
+    "0/1/0/1": {
+      "switches": [
+        {
+          "changed": 18267,
+          "bright_neutral_or_cool": 15014,
+          "warm_gold": 101
+        },
+        {
+          "changed": 24351,
+          "bright_neutral_or_cool": 12828,
+          "warm_gold": 9483
+        }
+      ],
+      "crop": [
+        607,
+        373,
+        941,
+        705
+      ],
+      "native_keys": [
+        [
+          1,
+          4308,
+          0,
+          1
+        ],
+        [
+          5,
+          4308,
+          24,
+          2
+        ],
+        [
+          9,
+          4308,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/1/1/1": {
+      "switches": [
+        {
+          "changed": 15699,
+          "bright_neutral_or_cool": 11245,
+          "warm_gold": 228
+        },
+        {
+          "changed": 13818,
+          "bright_neutral_or_cool": 6933,
+          "warm_gold": 4755
+        }
+      ],
+      "crop": [
+        651,
+        349,
+        885,
+        678
+      ],
+      "native_keys": [
+        [
+          2,
+          4309,
+          0,
+          1
+        ],
+        [
+          6,
+          4309,
+          24,
+          2
+        ],
+        [
+          10,
+          4309,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/1/2/1": {
+      "switches": [
+        {
+          "changed": 16124,
+          "bright_neutral_or_cool": 10975,
+          "warm_gold": 148
+        },
+        {
+          "changed": 16882,
+          "bright_neutral_or_cool": 7455,
+          "warm_gold": 7156
+        }
+      ],
+      "crop": [
+        645,
+        341,
+        887,
+        709
+      ],
+      "native_keys": [
+        [
+          3,
+          4310,
+          0,
+          1
+        ],
+        [
+          7,
+          4310,
+          24,
+          2
+        ],
+        [
+          11,
+          4310,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/1/3/1": {
+      "switches": [
+        {
+          "changed": 25290,
+          "bright_neutral_or_cool": 17874,
+          "warm_gold": 283
+        },
+        {
+          "changed": 23220,
+          "bright_neutral_or_cool": 10542,
+          "warm_gold": 7886
+        }
+      ],
+      "crop": [
+        596,
+        339,
+        946,
+        686
+      ],
+      "native_keys": [
+        [
+          4,
+          4307,
+          0,
+          1
+        ],
+        [
+          8,
+          4307,
+          24,
+          2
+        ],
+        [
+          12,
+          4307,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/2/0/1": {
+      "switches": [
+        {
+          "changed": 322,
+          "bright_neutral_or_cool": 320,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2943,
+          "bright_neutral_or_cool": 1750,
+          "warm_gold": 480
+        }
+      ],
+      "crop": [
+        657,
+        458,
+        862,
+        647
+      ],
+      "native_keys": [
+        [
+          1,
+          4315,
+          1,
+          1
+        ],
+        [
+          5,
+          4315,
+          2,
+          2
+        ],
+        [
+          9,
+          4315,
+          3,
+          3
+        ]
+      ]
+    },
+    "0/2/1/1": {
+      "switches": [
+        {
+          "changed": 478,
+          "bright_neutral_or_cool": 449,
+          "warm_gold": 0
+        },
+        {
+          "changed": 2590,
+          "bright_neutral_or_cool": 2056,
+          "warm_gold": 529
+        }
+      ],
+      "crop": [
+        696,
+        484,
+        823,
+        610
+      ],
+      "native_keys": [
+        [
+          2,
+          4318,
+          1,
+          1
+        ],
+        [
+          6,
+          4318,
+          2,
+          2
+        ],
+        [
+          10,
+          4318,
+          3,
+          3
+        ]
+      ]
+    },
+    "0/2/2/1": {
+      "switches": [
+        {
+          "changed": 644,
+          "bright_neutral_or_cool": 620,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4124,
+          "bright_neutral_or_cool": 3444,
+          "warm_gold": 671
+        }
+      ],
+      "crop": [
+        689,
+        424,
+        830,
+        589
+      ],
+      "native_keys": [
+        [
+          3,
+          4316,
+          1,
+          1
+        ],
+        [
+          7,
+          4316,
+          2,
+          2
+        ],
+        [
+          11,
+          4316,
+          3,
+          3
+        ]
+      ]
+    },
+    "0/2/3/1": {
+      "switches": [
+        {
+          "changed": 2160,
+          "bright_neutral_or_cool": 2142,
+          "warm_gold": 0
+        },
+        {
+          "changed": 12497,
+          "bright_neutral_or_cool": 10333,
+          "warm_gold": 2152
+        }
+      ],
+      "crop": [
+        690,
+        420,
+        830,
+        610
+      ],
+      "native_keys": [
+        [
+          4,
+          4317,
+          1,
+          1
+        ],
+        [
+          8,
+          4317,
+          2,
+          2
+        ],
+        [
+          12,
+          4317,
+          3,
+          3
+        ]
+      ]
+    },
+    "0/3/0/1": {
+      "switches": [
+        {
+          "changed": 5386,
+          "bright_neutral_or_cool": 1859,
+          "warm_gold": 1289
+        },
+        {
+          "changed": 4934,
+          "bright_neutral_or_cool": 2167,
+          "warm_gold": 957
+        }
+      ],
+      "crop": [
+        627,
+        397,
+        905,
+        669
+      ],
+      "native_keys": [
+        [
+          1,
+          4311,
+          0,
+          1
+        ],
+        [
+          5,
+          4311,
+          24,
+          2
+        ],
+        [
+          9,
+          4311,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/3/1/1": {
+      "switches": [
+        {
+          "changed": 411,
+          "bright_neutral_or_cool": 411,
+          "warm_gold": 0
+        },
+        {
+          "changed": 7156,
+          "bright_neutral_or_cool": 6745,
+          "warm_gold": 411
+        }
+      ],
+      "crop": [
+        629,
+        400,
+        902,
+        639
+      ],
+      "native_keys": [
+        [
+          2,
+          4312,
+          0,
+          1
+        ],
+        [
+          6,
+          4312,
+          24,
+          2
+        ],
+        [
+          10,
+          4312,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/3/2/1": {
+      "switches": [
+        {
+          "changed": 1936,
+          "bright_neutral_or_cool": 804,
+          "warm_gold": 551
+        },
+        {
+          "changed": 21779,
+          "bright_neutral_or_cool": 19663,
+          "warm_gold": 2116
+        }
+      ],
+      "crop": [
+        617,
+        341,
+        915,
+        714
+      ],
+      "native_keys": [
+        [
+          3,
+          4394,
+          0,
+          1
+        ],
+        [
+          7,
+          4394,
+          24,
+          2
+        ],
+        [
+          11,
+          4394,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/3/3/1": {
+      "switches": [
+        {
+          "changed": 4689,
+          "bright_neutral_or_cool": 1329,
+          "warm_gold": 1116
+        },
+        {
+          "changed": 39185,
+          "bright_neutral_or_cool": 34316,
+          "warm_gold": 4869
+        }
+      ],
+      "crop": [
+        618,
+        344,
+        914,
+        717
+      ],
+      "native_keys": [
+        [
+          4,
+          4314,
+          0,
+          1
+        ],
+        [
+          8,
+          4314,
+          24,
+          2
+        ],
+        [
+          12,
+          4314,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/4/0/1": {
+      "switches": [
+        {
+          "changed": 1667,
+          "bright_neutral_or_cool": 49,
+          "warm_gold": 116
+        },
+        {
+          "changed": 1597,
+          "bright_neutral_or_cool": 130,
+          "warm_gold": 11
+        }
+      ],
+      "crop": [
+        637,
+        354,
+        899,
+        549
+      ],
+      "native_keys": [
+        [
+          1,
+          4319,
+          0,
+          1
+        ],
+        [
+          5,
+          4319,
+          24,
+          2
+        ],
+        [
+          9,
+          4319,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/4/1/1": {
+      "switches": [
+        {
+          "changed": 854,
+          "bright_neutral_or_cool": 854,
+          "warm_gold": 0
+        },
+        {
+          "changed": 847,
+          "bright_neutral_or_cool": 437,
+          "warm_gold": 238
+        }
+      ],
+      "crop": [
+        663,
+        450,
+        858,
+        587
+      ],
+      "native_keys": [
+        [
+          2,
+          4322,
+          0,
+          1
+        ],
+        [
+          6,
+          4322,
+          24,
+          2
+        ],
+        [
+          10,
+          4322,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/4/2/1": {
+      "switches": [
+        {
+          "changed": 6629,
+          "bright_neutral_or_cool": 6623,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6436,
+          "bright_neutral_or_cool": 3207,
+          "warm_gold": 1621
+        }
+      ],
+      "crop": [
+        660,
+        445,
+        863,
+        670
+      ],
+      "native_keys": [
+        [
+          3,
+          4320,
+          0,
+          1
+        ],
+        [
+          7,
+          4320,
+          24,
+          2
+        ],
+        [
+          11,
+          4320,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/4/3/1": {
+      "switches": [
+        {
+          "changed": 781,
+          "bright_neutral_or_cool": 781,
+          "warm_gold": 0
+        },
+        {
+          "changed": 34453,
+          "bright_neutral_or_cool": 33672,
+          "warm_gold": 781
+        }
+      ],
+      "crop": [
+        623,
+        377,
+        917,
+        691
+      ],
+      "native_keys": [
+        [
+          4,
+          4321,
+          0,
+          1
+        ],
+        [
+          8,
+          4321,
+          24,
+          2
+        ],
+        [
+          12,
+          4321,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/5/0/1": {
+      "switches": [
+        {
+          "changed": 4450,
+          "bright_neutral_or_cool": 677,
+          "warm_gold": 889
+        },
+        {
+          "changed": 4124,
+          "bright_neutral_or_cool": 998,
+          "warm_gold": 422
+        }
+      ],
+      "crop": [
+        655,
+        342,
+        915,
+        588
+      ],
+      "native_keys": [
+        [
+          1,
+          4323,
+          0,
+          1
+        ],
+        [
+          5,
+          4323,
+          24,
+          2
+        ],
+        [
+          9,
+          4323,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/5/1/1": {
+      "switches": [
+        {
+          "changed": 6512,
+          "bright_neutral_or_cool": 6510,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6729,
+          "bright_neutral_or_cool": 3647,
+          "warm_gold": 1355
+        }
+      ],
+      "crop": [
+        535,
+        338,
+        890,
+        778
+      ],
+      "native_keys": [
+        [
+          2,
+          4326,
+          0,
+          1
+        ],
+        [
+          6,
+          4326,
+          24,
+          2
+        ],
+        [
+          10,
+          4326,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/5/2/1": {
+      "switches": [
+        {
+          "changed": 828,
+          "bright_neutral_or_cool": 828,
+          "warm_gold": 0
+        },
+        {
+          "changed": 13835,
+          "bright_neutral_or_cool": 13007,
+          "warm_gold": 828
+        }
+      ],
+      "crop": [
+        537,
+        344,
+        907,
+        778
+      ],
+      "native_keys": [
+        [
+          3,
+          4324,
+          0,
+          1
+        ],
+        [
+          7,
+          4324,
+          24,
+          2
+        ],
+        [
+          11,
+          4324,
+          25,
+          3
+        ]
+      ]
+    },
+    "0/5/3/1": {
+      "switches": [
+        {
+          "changed": 3642,
+          "bright_neutral_or_cool": 465,
+          "warm_gold": 661
+        },
+        {
+          "changed": 69337,
+          "bright_neutral_or_cool": 65695,
+          "warm_gold": 3642
+        }
+      ],
+      "crop": [
+        533,
+        315,
+        930,
+        780
+      ],
+      "native_keys": [
+        [
+          4,
+          4325,
+          0,
+          1
+        ],
+        [
+          8,
+          4325,
+          24,
+          2
+        ],
+        [
+          12,
+          4325,
+          25,
+          3
+        ]
+      ]
+    },
+    "1/2/0/0": {
+      "switches": [
+        {
+          "changed": 1182,
+          "bright_neutral_or_cool": 1168,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3793,
+          "bright_neutral_or_cool": 2459,
+          "warm_gold": 1172
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "1/2/1/0": {
+      "switches": [
+        {
+          "changed": 2007,
+          "bright_neutral_or_cool": 1963,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3448,
+          "warm_gold": 945
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "1/2/2/0": {
+      "switches": [
+        {
+          "changed": 2224,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8858,
+          "bright_neutral_or_cool": 7542,
+          "warm_gold": 1268
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "1/2/3/0": {
+      "switches": [
+        {
+          "changed": 4647,
+          "bright_neutral_or_cool": 4636,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26105,
+          "bright_neutral_or_cool": 21460,
+          "warm_gold": 4640
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "2/2/0/0": {
+      "switches": [
+        {
+          "changed": 1187,
+          "bright_neutral_or_cool": 1173,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3786,
+          "bright_neutral_or_cool": 2456,
+          "warm_gold": 1164
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "2/2/1/0": {
+      "switches": [
+        {
+          "changed": 2008,
+          "bright_neutral_or_cool": 1965,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4379,
+          "bright_neutral_or_cool": 3420,
+          "warm_gold": 929
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "2/2/2/0": {
+      "switches": [
+        {
+          "changed": 2224,
+          "bright_neutral_or_cool": 2151,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8806,
+          "bright_neutral_or_cool": 7510,
+          "warm_gold": 1251
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "2/2/3/0": {
+      "switches": [
+        {
+          "changed": 4648,
+          "bright_neutral_or_cool": 4639,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26115,
+          "bright_neutral_or_cool": 21469,
+          "warm_gold": 4642
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "3/2/0/0": {
+      "switches": [
+        {
+          "changed": 1187,
+          "bright_neutral_or_cool": 1173,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3786,
+          "bright_neutral_or_cool": 2456,
+          "warm_gold": 1164
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "3/2/1/0": {
+      "switches": [
+        {
+          "changed": 2008,
+          "bright_neutral_or_cool": 1965,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4379,
+          "bright_neutral_or_cool": 3420,
+          "warm_gold": 929
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "3/2/2/0": {
+      "switches": [
+        {
+          "changed": 2224,
+          "bright_neutral_or_cool": 2151,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8820,
+          "bright_neutral_or_cool": 7518,
+          "warm_gold": 1251
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "3/2/3/0": {
+      "switches": [
+        {
+          "changed": 4648,
+          "bright_neutral_or_cool": 4639,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26115,
+          "bright_neutral_or_cool": 21469,
+          "warm_gold": 4642
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "4/2/0/0": {
+      "switches": [
+        {
+          "changed": 1191,
+          "bright_neutral_or_cool": 1175,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3767,
+          "bright_neutral_or_cool": 2431,
+          "warm_gold": 1169
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "4/2/1/0": {
+      "switches": [
+        {
+          "changed": 2001,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4407,
+          "bright_neutral_or_cool": 3439,
+          "warm_gold": 938
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "4/2/2/0": {
+      "switches": [
+        {
+          "changed": 2201,
+          "bright_neutral_or_cool": 2146,
+          "warm_gold": 0
+        },
+        {
+          "changed": 7901,
+          "bright_neutral_or_cool": 6584,
+          "warm_gold": 1263
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "4/2/3/0": {
+      "switches": [
+        {
+          "changed": 4644,
+          "bright_neutral_or_cool": 4634,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26076,
+          "bright_neutral_or_cool": 21432,
+          "warm_gold": 4638
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "5/2/0/0": {
+      "switches": [
+        {
+          "changed": 1191,
+          "bright_neutral_or_cool": 1175,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3767,
+          "bright_neutral_or_cool": 2431,
+          "warm_gold": 1169
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "5/2/1/0": {
+      "switches": [
+        {
+          "changed": 2001,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4407,
+          "bright_neutral_or_cool": 3439,
+          "warm_gold": 938
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "5/2/2/0": {
+      "switches": [
+        {
+          "changed": 2208,
+          "bright_neutral_or_cool": 2146,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8323,
+          "bright_neutral_or_cool": 7006,
+          "warm_gold": 1263
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "5/2/3/0": {
+      "switches": [
+        {
+          "changed": 4644,
+          "bright_neutral_or_cool": 4634,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26107,
+          "bright_neutral_or_cool": 21463,
+          "warm_gold": 4638
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "6/2/0/0": {
+      "switches": [
+        {
+          "changed": 1180,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3792,
+          "bright_neutral_or_cool": 2452,
+          "warm_gold": 1174
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "6/2/1/0": {
+      "switches": [
+        {
+          "changed": 2004,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3444,
+          "warm_gold": 950
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "6/2/2/0": {
+      "switches": [
+        {
+          "changed": 2211,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8693,
+          "bright_neutral_or_cool": 7379,
+          "warm_gold": 1269
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "6/2/3/0": {
+      "switches": [
+        {
+          "changed": 4627,
+          "bright_neutral_or_cool": 4618,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26111,
+          "bright_neutral_or_cool": 21486,
+          "warm_gold": 4621
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "7/2/0/0": {
+      "switches": [
+        {
+          "changed": 1180,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3792,
+          "bright_neutral_or_cool": 2452,
+          "warm_gold": 1174
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "7/2/1/0": {
+      "switches": [
+        {
+          "changed": 2004,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3444,
+          "warm_gold": 950
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "7/2/2/0": {
+      "switches": [
+        {
+          "changed": 2211,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8707,
+          "bright_neutral_or_cool": 7387,
+          "warm_gold": 1269
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "7/2/3/0": {
+      "switches": [
+        {
+          "changed": 4627,
+          "bright_neutral_or_cool": 4618,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26111,
+          "bright_neutral_or_cool": 21486,
+          "warm_gold": 4621
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "8/2/0/0": {
+      "switches": [
+        {
+          "changed": 1180,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3792,
+          "bright_neutral_or_cool": 2452,
+          "warm_gold": 1174
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "8/2/1/0": {
+      "switches": [
+        {
+          "changed": 2004,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3444,
+          "warm_gold": 950
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "8/2/2/0": {
+      "switches": [
+        {
+          "changed": 2221,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8818,
+          "bright_neutral_or_cool": 7509,
+          "warm_gold": 1269
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        526
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "8/2/3/0": {
+      "switches": [
+        {
+          "changed": 4627,
+          "bright_neutral_or_cool": 4618,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26111,
+          "bright_neutral_or_cool": 21486,
+          "warm_gold": 4621
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "9/2/0/0": {
+      "switches": [
+        {
+          "changed": 1180,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3792,
+          "bright_neutral_or_cool": 2452,
+          "warm_gold": 1174
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        427
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "9/2/1/0": {
+      "switches": [
+        {
+          "changed": 2004,
+          "bright_neutral_or_cool": 1960,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3444,
+          "warm_gold": 950
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "9/2/2/0": {
+      "switches": [
+        {
+          "changed": 2221,
+          "bright_neutral_or_cool": 2147,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8838,
+          "bright_neutral_or_cool": 7523,
+          "warm_gold": 1269
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "9/2/3/0": {
+      "switches": [
+        {
+          "changed": 4627,
+          "bright_neutral_or_cool": 4618,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26111,
+          "bright_neutral_or_cool": 21486,
+          "warm_gold": 4621
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "10/2/0/0": {
+      "switches": [
+        {
+          "changed": 1179,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3776,
+          "bright_neutral_or_cool": 2448,
+          "warm_gold": 1161
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "10/2/1/0": {
+      "switches": [
+        {
+          "changed": 2003,
+          "bright_neutral_or_cool": 1961,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4416,
+          "bright_neutral_or_cool": 3443,
+          "warm_gold": 943
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "10/2/2/0": {
+      "switches": [
+        {
+          "changed": 2222,
+          "bright_neutral_or_cool": 2145,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8843,
+          "bright_neutral_or_cool": 7533,
+          "warm_gold": 1266
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "10/2/3/0": {
+      "switches": [
+        {
+          "changed": 4650,
+          "bright_neutral_or_cool": 4642,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26120,
+          "bright_neutral_or_cool": 21472,
+          "warm_gold": 4644
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "11/2/0/0": {
+      "switches": [
+        {
+          "changed": 1179,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3776,
+          "bright_neutral_or_cool": 2448,
+          "warm_gold": 1161
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "11/2/1/0": {
+      "switches": [
+        {
+          "changed": 2003,
+          "bright_neutral_or_cool": 1961,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4416,
+          "bright_neutral_or_cool": 3443,
+          "warm_gold": 943
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "11/2/2/0": {
+      "switches": [
+        {
+          "changed": 2222,
+          "bright_neutral_or_cool": 2145,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8856,
+          "bright_neutral_or_cool": 7541,
+          "warm_gold": 1266
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "11/2/3/0": {
+      "switches": [
+        {
+          "changed": 4650,
+          "bright_neutral_or_cool": 4642,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26120,
+          "bright_neutral_or_cool": 21472,
+          "warm_gold": 4644
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "12/2/0/0": {
+      "switches": [
+        {
+          "changed": 1179,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3776,
+          "bright_neutral_or_cool": 2448,
+          "warm_gold": 1161
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "12/2/1/0": {
+      "switches": [
+        {
+          "changed": 2003,
+          "bright_neutral_or_cool": 1961,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4416,
+          "bright_neutral_or_cool": 3443,
+          "warm_gold": 943
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "12/2/2/0": {
+      "switches": [
+        {
+          "changed": 2222,
+          "bright_neutral_or_cool": 2145,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8831,
+          "bright_neutral_or_cool": 7522,
+          "warm_gold": 1266
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "12/2/3/0": {
+      "switches": [
+        {
+          "changed": 4650,
+          "bright_neutral_or_cool": 4642,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26120,
+          "bright_neutral_or_cool": 21472,
+          "warm_gold": 4644
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "13/2/0/0": {
+      "switches": [
+        {
+          "changed": 1179,
+          "bright_neutral_or_cool": 1165,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3776,
+          "bright_neutral_or_cool": 2448,
+          "warm_gold": 1161
+        }
+      ],
+      "crop": [
+        591,
+        265,
+        921,
+        426
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          5,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          9,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "13/2/1/0": {
+      "switches": [
+        {
+          "changed": 2003,
+          "bright_neutral_or_cool": 1961,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4416,
+          "bright_neutral_or_cool": 3443,
+          "warm_gold": 943
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "13/2/2/0": {
+      "switches": [
+        {
+          "changed": 2222,
+          "bright_neutral_or_cool": 2145,
+          "warm_gold": 0
+        },
+        {
+          "changed": 8848,
+          "bright_neutral_or_cool": 7533,
+          "warm_gold": 1266
+        }
+      ],
+      "crop": [
+        652,
+        271,
+        864,
+        527
+      ],
+      "native_keys": [
+        [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          7,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          11,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "13/2/3/0": {
+      "switches": [
+        {
+          "changed": 4650,
+          "bright_neutral_or_cool": 4642,
+          "warm_gold": 0
+        },
+        {
+          "changed": 26120,
+          "bright_neutral_or_cool": 21472,
+          "warm_gold": 4644
+        }
+      ],
+      "crop": [
+        655,
+        259,
+        866,
+        537
+      ],
+      "native_keys": [
+        [
+          4,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          8,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          12,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/0/0/0": {
+      "switches": [
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        },
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        }
+      ],
+      "crop": [
+        486,
+        132,
+        1033,
+        660
+      ],
+      "native_keys": [
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/1/1/0": {
+      "switches": [
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        },
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        }
+      ],
+      "crop": [
+        486,
+        132,
+        1033,
+        660
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/2/1/0": {
+      "switches": [
+        {
+          "changed": 2007,
+          "bright_neutral_or_cool": 1963,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4422,
+          "bright_neutral_or_cool": 3448,
+          "warm_gold": 945
+        }
+      ],
+      "crop": [
+        657,
+        277,
+        859,
+        405
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          6,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          10,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/2/1/1": {
+      "switches": [
+        {
+          "changed": 1995,
+          "bright_neutral_or_cool": 1974,
+          "warm_gold": 0
+        },
+        {
+          "changed": 11069,
+          "bright_neutral_or_cool": 8962,
+          "warm_gold": 2101
+        }
+      ],
+      "crop": [
+        627,
+        335,
+        888,
+        586
+      ],
+      "native_keys": [
+        [
+          2,
+          4318,
+          1,
+          1
+        ],
+        [
+          6,
+          4318,
+          2,
+          2
+        ],
+        [
+          10,
+          4318,
+          3,
+          3
+        ]
+      ]
+    },
+    "previous/0/3/1/0": {
+      "switches": [
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        },
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        }
+      ],
+      "crop": [
+        486,
+        132,
+        1033,
+        660
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/4/1/0": {
+      "switches": [
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        },
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        }
+      ],
+      "crop": [
+        486,
+        132,
+        1033,
+        660
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    "previous/0/5/1/0": {
+      "switches": [
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        },
+        {
+          "changed": 0,
+          "bright_neutral_or_cool": 0,
+          "warm_gold": 0
+        }
+      ],
+      "crop": [
+        486,
+        132,
+        1033,
+        660
+      ],
+      "native_keys": [
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    }
+  }
+}

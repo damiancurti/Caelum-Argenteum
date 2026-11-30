@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.49** - 2026-11-30.
+Documentation version: **5.18.50** - 2026-11-30.
+
+## Weapon, shield and armour finishes (#994)
+
+All 27 modular weapon types, four shields and four armour types across head, torso, hands and feet have three finishes. Tier 1 retains its original material. Tier 2 adds polished silver at fittings, edges or seams. Tier 3 extends the silver and adds gold ornament. The worn colour textures and specular maps use the normal and action model banks. World pickups resolve the same quality against the UV layout of their own models. The original family-specific helmet shapes still fit each body.
+
+The fitting room lets each slot hold an independent tier and displays the selected piece on the floor with G. The pickaxe, utility rod and boleadoras can display all three finishes there. Campaign acquisition for those three tools still uses its original single tier.
 
 ## Equine, bovine and native carnivore anatomy (#990)
 

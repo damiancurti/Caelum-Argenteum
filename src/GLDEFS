@@ -59,3 +59,608 @@ material texture "models/caelum/players/gear/a0_3_t3.png"
     glossiness 32
     specularlevel 1.2
 }
+
+// BEGIN WORN EQUIPMENT FINISHES #994
+material texture "models/caelum/players/gear/w0_1_t2.png"
+{
+    specular "models/caelum/players/gear/w0_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w0_1_t3.png"
+{
+    specular "models/caelum/players/gear/w0_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w1_1_t2.png"
+{
+    specular "models/caelum/players/gear/w1_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w1_1_t3.png"
+{
+    specular "models/caelum/players/gear/w1_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w2_1_t2.png"
+{
+    specular "models/caelum/players/gear/w2_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w2_1_t3.png"
+{
+    specular "models/caelum/players/gear/w2_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w3_1_t2.png"
+{
+    specular "models/caelum/players/gear/w3_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w3_1_t3.png"
+{
+    specular "models/caelum/players/gear/w3_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w4_1_t2.png"
+{
+    specular "models/caelum/players/gear/w4_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w4_1_t3.png"
+{
+    specular "models/caelum/players/gear/w4_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w5_1_t2.png"
+{
+    specular "models/caelum/players/gear/w5_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w5_1_t3.png"
+{
+    specular "models/caelum/players/gear/w5_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w6_1_t2.png"
+{
+    specular "models/caelum/players/gear/w6_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w6_1_t3.png"
+{
+    specular "models/caelum/players/gear/w6_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w7_1_t2.png"
+{
+    specular "models/caelum/players/gear/w7_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w7_1_t3.png"
+{
+    specular "models/caelum/players/gear/w7_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w8_1_t2.png"
+{
+    specular "models/caelum/players/gear/w8_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w8_1_t3.png"
+{
+    specular "models/caelum/players/gear/w8_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w9_1_t2.png"
+{
+    specular "models/caelum/players/gear/w9_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w9_1_t3.png"
+{
+    specular "models/caelum/players/gear/w9_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w10_1_t2.png"
+{
+    specular "models/caelum/players/gear/w10_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w10_1_t3.png"
+{
+    specular "models/caelum/players/gear/w10_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w11_1_t2.png"
+{
+    specular "models/caelum/players/gear/w11_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w11_1_t3.png"
+{
+    specular "models/caelum/players/gear/w11_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w12_1_t2.png"
+{
+    specular "models/caelum/players/gear/w12_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w12_1_t3.png"
+{
+    specular "models/caelum/players/gear/w12_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w13_1_t2.png"
+{
+    specular "models/caelum/players/gear/w13_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w13_1_t3.png"
+{
+    specular "models/caelum/players/gear/w13_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w14_1_t2.png"
+{
+    specular "models/caelum/players/gear/w14_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w14_1_t3.png"
+{
+    specular "models/caelum/players/gear/w14_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w15_1_t2.png"
+{
+    specular "models/caelum/players/gear/w15_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w15_1_t3.png"
+{
+    specular "models/caelum/players/gear/w15_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w16_1_t2.png"
+{
+    specular "models/caelum/players/gear/w16_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w16_1_t3.png"
+{
+    specular "models/caelum/players/gear/w16_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w17_1_t2.png"
+{
+    specular "models/caelum/players/gear/w17_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w17_1_t3.png"
+{
+    specular "models/caelum/players/gear/w17_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w18_2_t2.png"
+{
+    specular "models/caelum/players/gear/w18_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w18_3_t3.png"
+{
+    specular "models/caelum/players/gear/w18_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w19_2_t2.png"
+{
+    specular "models/caelum/players/gear/w19_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w19_3_t3.png"
+{
+    specular "models/caelum/players/gear/w19_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w20_1_t2.png"
+{
+    specular "models/caelum/players/gear/w20_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w20_1_t3.png"
+{
+    specular "models/caelum/players/gear/w20_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w21_1_t2.png"
+{
+    specular "models/caelum/players/gear/w21_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w21_1_t3.png"
+{
+    specular "models/caelum/players/gear/w21_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w22_1_t2.png"
+{
+    specular "models/caelum/players/gear/w22_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w22_1_t3.png"
+{
+    specular "models/caelum/players/gear/w22_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w23_2_t2.png"
+{
+    specular "models/caelum/players/gear/w23_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w23_3_t3.png"
+{
+    specular "models/caelum/players/gear/w23_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w24_2_t2.png"
+{
+    specular "models/caelum/players/gear/w24_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w24_3_t3.png"
+{
+    specular "models/caelum/players/gear/w24_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w25_2_t2.png"
+{
+    specular "models/caelum/players/gear/w25_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w25_3_t3.png"
+{
+    specular "models/caelum/players/gear/w25_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w26_2_t2.png"
+{
+    specular "models/caelum/players/gear/w26_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/w26_3_t3.png"
+{
+    specular "models/caelum/players/gear/w26_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s0_t2.png"
+{
+    specular "models/caelum/players/gear/s0_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s0_t3.png"
+{
+    specular "models/caelum/players/gear/s0_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s1_t2.png"
+{
+    specular "models/caelum/players/gear/s1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s1_t3.png"
+{
+    specular "models/caelum/players/gear/s1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s2_t2.png"
+{
+    specular "models/caelum/players/gear/s2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s2_t3.png"
+{
+    specular "models/caelum/players/gear/s2_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s3_t2.png"
+{
+    specular "models/caelum/players/gear/s3_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/s3_t3.png"
+{
+    specular "models/caelum/players/gear/s3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_0_t2.png"
+{
+    specular "models/caelum/players/gear/a1_0_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_0_t3.png"
+{
+    specular "models/caelum/players/gear/a1_0_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_1_t2.png"
+{
+    specular "models/caelum/players/gear/a1_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_1_t3.png"
+{
+    specular "models/caelum/players/gear/a1_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_2_t2.png"
+{
+    specular "models/caelum/players/gear/a1_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_2_t3.png"
+{
+    specular "models/caelum/players/gear/a1_2_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_3_t2.png"
+{
+    specular "models/caelum/players/gear/a1_3_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a1_3_t3.png"
+{
+    specular "models/caelum/players/gear/a1_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_0_t2.png"
+{
+    specular "models/caelum/players/gear/a2_0_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_0_t3.png"
+{
+    specular "models/caelum/players/gear/a2_0_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_1_t2.png"
+{
+    specular "models/caelum/players/gear/a2_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_1_t3.png"
+{
+    specular "models/caelum/players/gear/a2_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_2_t2.png"
+{
+    specular "models/caelum/players/gear/a2_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_2_t3.png"
+{
+    specular "models/caelum/players/gear/a2_2_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_3_t2.png"
+{
+    specular "models/caelum/players/gear/a2_3_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a2_3_t3.png"
+{
+    specular "models/caelum/players/gear/a2_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_0_t2.png"
+{
+    specular "models/caelum/players/gear/a3_0_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_0_t3.png"
+{
+    specular "models/caelum/players/gear/a3_0_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_1_t2.png"
+{
+    specular "models/caelum/players/gear/a3_1_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_1_t3.png"
+{
+    specular "models/caelum/players/gear/a3_1_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_2_t2.png"
+{
+    specular "models/caelum/players/gear/a3_2_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_2_t3.png"
+{
+    specular "models/caelum/players/gear/a3_2_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_3_t2.png"
+{
+    specular "models/caelum/players/gear/a3_3_t2_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+
+material texture "models/caelum/players/gear/a3_3_t3.png"
+{
+    specular "models/caelum/players/gear/a3_3_t3_spec.png"
+    glossiness 32
+    specularlevel 1.2
+}
+// END WORN EQUIPMENT FINISHES #994
+#include "caelum/data/ground_equipment_tiers.gldefs"

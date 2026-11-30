@@ -500,14 +500,14 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "626045b28ba74885bad0188f5822666cd3e4eb31bc7487da984debb601cb91e1",
+    "DESIGN.json": "a9957ff6568d246ae2e3ddb3badf2513d947b9113924c030853feb029ceb1716",
     "PROVENANCE.json": "77b162e8521807f200df5dd918e9fb89577ec271b13383b4b4f23593461035eb",
     "FUR_BRIEF.json": "26dfda87bc214c6852a8a0bc4fb18d1f992552706a39fffc0878f543823d7abf",
     "FUR_PROMPT.json": "0f698203005b43f4732f51a840eff6260b65f3aba024a29aa55416b684325cc5"
   },
   "external_source_sha256": {
-    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841",
-    "src/caelum/equipment/CaelumEquipmentPickups.zs": "a11d23c3106bbcfa01ee93feed2c058eb06081023aeeffda60061875b2322275",
+    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7",
+    "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
     "assets/generators/generate_inventory_articulated_weapons_models.py": "2dd9f7ddc4cf1ad708ee07b1e45d2d749934a1980125383b4e221f18a0a66efd",
     "assets/generators/generate_inventory_armor_helmets_models.py": "3492b7a039b9bd8e6820795865b2b2028440e8620fc0a968c7f907c873c9a02d",
     "assets/generators/generate_inventory_clothing_models.py": "105e9107d4b0ec4c82a6a168127fb3968f8d19ca72bf48320cb01c90062217d3",

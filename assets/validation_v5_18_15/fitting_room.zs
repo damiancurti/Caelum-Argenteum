@@ -7,11 +7,11 @@ class FittingEye : Actor
 class FittingRoom : StaticEventHandler
 {
     Actor eye;
-    CaelumArmorPickup groundHelmet;
+    CaelumEquipmentItem groundItem;
     bool onFloor;
     CaelumShieldPickup testShield;
-    int form, item, rotation, face, hair, helmetTier;
-    int selectedItems[6];
+    int form, item, rotation, face, hair;
+    int selectedItems[6], selectedTiers[6];
     bool hideHUD;
     bool still;
     bool combination, report, seated, detail;
@@ -22,10 +22,12 @@ class FittingRoom : StaticEventHandler
         if(e.Name=='outfit_select')
         {
             form=Clamp(e.Args[0],0,13);SelectItem(Clamp(e.Args[1],0,ITEM_COUNT));combination=false;reference=0;
-            if(e.Args[2]>0)helmetTier=Clamp(e.Args[2],1,3);
+            static const int slots[]={SLOTS};
+            static const int tiers[]={TIERS};
+            if(item>0)selectedTiers[slots[item]]=e.Args[2]>0?Clamp(e.Args[2],1,3):tiers[item];
         }
         else if(e.Name=='outfit_reference')reference=e.Args[0];
-        else if(e.Name=='outfit_item')SelectItem((ITEM_COUNT+1+item+e.Args[0])%(ITEM_COUNT+1));
+        else if(e.Name=='outfit_item')SelectItem((ITEM_COUNT+1+item+e.Args[0])%(ITEM_COUNT+1),true);
         else if(e.Name=='outfit_weapon')CycleSlot(0,e.Args[0]<0?-1:1);
         else if(e.Name=='outfit_torso')CycleSlot(3);
         else if(e.Name=='outfit_hands')CycleSlot(4);
@@ -33,14 +35,20 @@ class FittingRoom : StaticEventHandler
         else if(e.Name=='outfit_form')form=(14+form+e.Args[0])%14;
         else if(e.Name=='outfit_turn')rotation+=e.Args[0];
         else if(e.Name=='outfit_seat')seated=!seated;
-        else if(e.Name=='outfit_empty'){item=0;combination=false;}
-        else if(e.Name=='outfit_next_tier')helmetTier=1+helmetTier%3;
-        else if(e.Name=='outfit_tier')helmetTier=Clamp(e.Args[0],1,3);
-        else if(e.Name=='outfit_ground')
+        else if(e.Name=='outfit_empty'){SelectItem(0);combination=false;}
+        else if(e.Name=='outfit_next_tier' || e.Name=='outfit_tier')
         {
             static const int slots[]={SLOTS};
-            if(slots[item]==2)onFloor=!onFloor;
-            else {cycleSlot(2);onFloor=true;}
+            if(item>0)
+            {
+                int slot=slots[item];
+                selectedTiers[slot]=e.Name=='outfit_next_tier'?1+selectedTiers[slot]%3:Clamp(e.Args[0],1,3);
+            }
+        }
+        else if(e.Name=='outfit_ground')
+        {
+            if(item==0)SelectItem(ItemFor(2,CaelumConstants.ARMOR_TYPE_MAGIC));
+            onFloor=!onFloor;
         }
         else if(e.Name=='outfit_floor')onFloor=e.Args[0]!=0;
         else if(e.Name=='outfit_helm')cycleSlot(2);
@@ -65,13 +73,20 @@ class FittingRoom : StaticEventHandler
             if(slots[n]==slot && kinds[n]==kind && tiers[n]==tier)return n;
         return 0;
     }
-    void SelectItem(int nextItem)
+    void SelectItem(int nextItem,bool catalogueTier=false)
     {
         static const int slots[]={SLOTS};
         item=nextItem;
-        if(item>0)selectedItems[slots[item]]=item;
-        else combination=false;
-        if(slots[item]!=2)onFloor=false;
+        if(item>0)
+        {
+            selectedItems[slots[item]]=item;
+            // Los implementos tienen varias entradas históricas con mallas distintas.
+            static const int kinds[]={KINDS};
+            static const int tiers[]={TIERS};
+            if(catalogueTier && slots[item]==0 && ItemFor(0,kinds[item],2)>0)
+                selectedTiers[0]=tiers[item];
+        }
+        else {combination=false;onFloor=false;}
     }
     void CycleSlot(int wanted,int direction=1)
     {
@@ -103,7 +118,8 @@ class FittingRoom : StaticEventHandler
             selectedItems[1]=ItemFor(1,CaelumConstants.SHIELD_TYPE_BUCKLER);
             for(int i=0;i<CaelumConstants.ARMOR_SLOT_COUNT;i++)
                 selectedItems[i+2]=ItemFor(i+2,CaelumConstants.ARMOR_TYPE_LIGHT);
-            SelectItem(selectedItems[0]);helmetTier=1;combination=true;report=true;
+            for(int slot=0;slot<6;slot++)selectedTiers[slot]=1;
+            SelectItem(selectedItems[0]);combination=true;report=true;
             p.SetOrigin((0,0,0),false);
             players[0].Camera=eye;
         }
@@ -116,18 +132,21 @@ class FittingRoom : StaticEventHandler
         static const int tiers[]={TIERS};
         int chosen=slots[item];
         p.WeaponModel.WeaponType=kinds[selectedItems[0]];
-        p.WeaponModel.Tier=tiers[selectedItems[0]];
+        p.WeaponModel.Tier=selectedTiers[0];
         p.WeaponModel.Equipped=chosen==0 || combination;
         p.ShieldModel.ShieldType=kinds[selectedItems[1]];
-        testShield.ItemType=p.ShieldModel.ShieldType;
-        testShield.Durability=p.ShieldModel.GetMaximumDurabilityFor(testShield.ItemType,1,testShield.EquipmentSize);
+        p.ShieldModel.Tier=selectedTiers[1];
+        testShield.ItemType=p.ShieldModel.ShieldType;testShield.Tier=selectedTiers[1];
+        testShield.Durability=p.ShieldModel.GetMaximumDurabilityFor(testShield.ItemType,testShield.Tier,testShield.EquipmentSize);
         testShield.Equipped=(chosen==1 || combination) && p.CanUseShieldWithEquippedWeapon();
         p.EquippedShieldItemId=testShield.Equipped?testShield.ItemId:0;
         p.ShieldModel.SourceItem=testShield.Equipped?testShield:null;p.ShieldModel.Durability=testShield.Durability;
         p.ShieldModel.Equipped=testShield.Equipped;
         for(int i=0;i<CaelumConstants.ARMOR_SLOT_COUNT;i++)
+        {
             p.ArmorModel.ArmorType[i]=(chosen==i+2 || combination)?kinds[selectedItems[i+2]]:CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
-        p.ArmorModel.Tier[CaelumConstants.ARMOR_SLOT_HEAD]=helmetTier;
+            p.ArmorModel.Tier[i]=selectedTiers[i+2];
+        }
         p.Angle=270;p.Vel=(0,0,0);
         if(seated)p.SetState(p.FindState('RestSeated'));
         else if(still || p.CurState==p.FindState('RestSeated'))p.SetState(p.SpawnState);
@@ -158,7 +177,7 @@ class FittingRoom : StaticEventHandler
         {
             // Referencia independiente para comparar el modelo elegido por el juego.
             int family=reference==2?0:form/2;
-            int quality=reference==6?1:helmetTier;
+            int quality=reference==6?1:selectedTiers[2];
             String base=String.Format("a0_%d",kinds[item]);
             String model=family?String.Format("%s_f%d.md3",base,family):base..".md3";
             p.A_ChangeModel('None',9,"models/caelum/players/gear",Name(model),9,
@@ -170,23 +189,41 @@ class FittingRoom : StaticEventHandler
         double eyeHeight=height*(detail && chosen==2?.62:detail && chosen==5?.10:.40);
         Vector3 eyePos=(cos(direction)*dist,sin(direction)*dist,eyeHeight);
         double pitch=0;
-        if(groundHelmet)groundHelmet.bInvisible=!(onFloor && chosen==2);
-        if(onFloor && chosen==2)
+        if(groundItem)groundItem.bInvisible=!onFloor || chosen<0;
+        if(onFloor && chosen>=0)
         {
-            if(!groundHelmet)
-                groundHelmet=CaelumArmorPickup(Actor.Spawn('CaelumArmorPickup',(100,0,p.FloorZ),NO_REPLACE));
-            if(groundHelmet)
+            Class<CaelumEquipmentItem> pickup=chosen==0?'CaelumWeaponPickup':chosen==1?'CaelumShieldPickup':'CaelumArmorPickup';
+            if(groundItem && groundItem.GetClass()!=pickup)
             {
-                groundHelmet.args[0]=CaelumConstants.ARMOR_SLOT_HEAD;
-                groundHelmet.args[1]=kinds[item];groundHelmet.args[2]=helmetTier;
-                groundHelmet.Angle=p.Angle;
-                groundHelmet.UpdateWorldSprite();
-                double radius=detail?18:33;
-                eyePos=groundHelmet.Pos+(cos(direction)*radius,sin(direction)*radius,radius*.28+1);
-                // El penacho del pesado debe quedar por debajo de los controles.
-                pitch=kinds[item]==CaelumConstants.ARMOR_TYPE_HEAVY?24:32;
-                if(report)Console.Printf("FLOOR kind=%d tier=%d frame=%d",groundHelmet.PreviewItemType(),
-                    groundHelmet.PreviewTier(),groundHelmet.frame);
+                groundItem.Destroy();groundItem=null;
+            }
+            if(!groundItem)
+            {
+                groundItem=CaelumEquipmentItem(Actor.Spawn(pickup,(100,0,p.FloorZ),NO_REPLACE));
+                if(groundItem)groundItem.bSpecial=false;
+            }
+            if(groundItem)
+            {
+                if(report)
+                {
+                    int quality=selectedTiers[chosen];
+                    groundItem.args[0]=chosen>=2?chosen-2:kinds[item];
+                    groundItem.args[1]=chosen>=2?kinds[item]:quality;
+                    groundItem.args[2]=chosen>=2?quality:0;
+                    groundItem.args[4]=chosen==0 && CaelumSupportImplementData.IsSupport(kinds[item])
+                        ? CaelumConstants.ESSENCE_QUINTESSENCE+1 : 0;
+                    groundItem.Angle=p.Angle;
+                    groundItem.SetGroundDisplayTier(quality);
+                    Console.Printf("FLOOR kind=%d tier=%d frame=%d",groundItem.PreviewItemType(),quality,groundItem.frame);
+                }
+                double radius=chosen==2?(detail?18:33):chosen==0?(detail?35:58):(detail?28:46);
+                // Mostramos el frente del objeto y apuntamos a media altura al acercar la cámara.
+                bool helmet=chosen==2;
+                if(!helmet)direction-=90;
+                bool book=chosen==0 && kinds[item]==CaelumConstants.WEAPON_TYPE_SUPPORT_BOOK;
+                pitch=book || helmet?30:12;
+                double center=groundItem.Scale.Y*(helmet?18:book?8:50);
+                eyePos=groundItem.Pos+(cos(direction)*radius,sin(direction)*radius,center+tan(pitch)*radius);
             }
         }
         eye.SetOrigin(eyePos,false);
@@ -194,6 +231,7 @@ class FittingRoom : StaticEventHandler
         if(report)
         {
             Console.Printf("FITTING form=%d resolved=%d item=%d slots=%d,%d,%d,%d,%d,%d",form,CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm),item,p.WornVisualKeys[0],p.WornVisualKeys[1],p.WornVisualKeys[2],p.WornVisualKeys[3],p.WornVisualKeys[4],p.WornVisualKeys[5]);
+            if(chosen>=0)Console.Printf("EQUIPMENT slot=%d kind=%d tier=%d floor=%d",chosen,kinds[item],selectedTiers[chosen],onFloor);
             if(chosen==2)Console.Printf("HELMET kind=%d tier=%d key=%d",kinds[item],p.ArmorModel.Tier[0],p.WornVisualKeys[2]);
             Console.Printf("FITPOSE pose=%d seated=%d",p.AppearancePose,seated);
             if(reference)Console.Printf("REFERENCE form=%d item=%d mode=%d",form,item,reference);
@@ -207,10 +245,10 @@ class FittingRoom : StaticEventHandler
         static const String pieces[]={PIECES};
         String title=String.Format("%s   |   %s",bodies[form],pieces[item]);
         static const int slots[]={SLOTS};
-        if(slots[item]==2 || combination)title=title..String.Format("   |   Tier %d",helmetTier);
+        if(item>0)title=title..String.Format("   |   Tier %d",selectedTiers[slots[item]]);
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(title)/2,7,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         String mode=combination?"Conjunto equipado":"Pieza sola";
-        if(onFloor && slots[item]==2)mode="En el suelo";
+        if(onFloor && item>0)mode="En el suelo";
         else if(seated)mode=mode.."  |  Sentado";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(mode)/2,19,mode,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         String keys="A/D Arma   E Escudo   H Casco   V Torso   M Manos   B Botas   C Conjunto   T Tier";

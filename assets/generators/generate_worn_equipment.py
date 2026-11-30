@@ -230,6 +230,8 @@ def main():
         for material,name in enumerate(MATERIALS):
             report.append(armor_module(index, material, name))
     (ART/"MODULES.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    from generate_worn_equipment_finishes import generate
+    generate()
     print(f"{len(report)} modules fitted to the existing 33 poses")
 
 

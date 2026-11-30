@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.49** - 2026-11-30.
+Documentation version: **5.18.50** - 2026-11-30.
 
 ## Separate street residences on the atlas (#981)
 

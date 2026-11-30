@@ -10701,8 +10701,8 @@
     }
   ],
   "source_sha256": {
-    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841",
-    "src/caelum/equipment/CaelumEquipmentPickups.zs": "9208b475941230f72c0e4a7ae89a8524b060a6bb6ce09439aa3bddb8c2b950a9",
+    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7",
+    "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
     "assets/generators/generate_inventory_articulated_weapons_models.py": "2dd9f7ddc4cf1ad708ee07b1e45d2d749934a1980125383b4e221f18a0a66efd",
     "src/graphics/caelum/icons/ca_helmet_magic.png": "23e058005e90a57c5a1059a0f95a519ee1bb7cbcbf72d9b416cb78b0df800273",
     "src/graphics/caelum/icons/ca_helmet_light.png": "a4b994a93bca51a86a303c6b2fb8e4fd93d3aadb158d97ad732952d144ac4b13",
