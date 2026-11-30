@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.47** - 2026-11-29.
+Documentation version: **5.18.48** - 2026-11-29.
+
+## Equine, bovine and native carnivore anatomy (#990)
+
+The maned wolf’s ear roots sit inside the temporal region of the skull. The broad pinnae rise to narrow tips and have a recessed, forward-facing bowl. This is the current ear pose after the author reviewed #988. Jaguar ears have a low, round rim and a pale spot on the dark rear face. The puma’s ears are slightly taller. The jaguar carries its width over the shoulders and ribs and has a short, thick tail. The puma’s higher hindquarters, tucked flank and longer, tapering tail give it a different profile. The fallback paintings preserve the tails to their tips across every pose.
+
+The riding horse has stronger upper and lower limbs, defined joints and distinct hooves. The bull’s forehead, muzzle, chest and flanks have separate contours across its existing actions.
 
 ## Lower jaws, beaks and caiman limbs (#988)
 

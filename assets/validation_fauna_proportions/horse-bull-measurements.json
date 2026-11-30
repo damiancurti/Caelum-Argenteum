@@ -1,0 +1,270 @@
+{
+  "units": "MD3 model units. The horse MODELDEF scale 2.5 compensates the actor scale 0.4.",
+  "baseline": "CaelumArgenteum-5.18.47-fauna-final",
+  "bull": {
+    "before_sha256": "48c4b1535f3f061dde08bb86b3c4c6a5232994ce69175f9560c69017f47cd621",
+    "after_sha256": "c86c6386c79fdddb211fdf2820f3a5dff2c53131d4154f3cd951aac48934934a",
+    "unchanged_skin_sha256": "dd608978ba4f3e1930b3cbf00c8e700f6bc7a87f5d09041550f6465759eaa61d",
+    "before": {
+      "rib_cage_width_x5_z28_to43": 32.772,
+      "flank_width_xminus14_z24_to39": 26.796,
+      "forehead_width_x36_z33_to41": 19.526,
+      "nose_width_x48_z24_to32": 16.367,
+      "brisket_lower_surface_center_x9": 11.762,
+      "flank_lower_surface_center_xminus13": 22.257
+    },
+    "after": {
+      "rib_cage_width_x5_z28_to43": 41.141,
+      "flank_width_xminus14_z24_to39": 25.724,
+      "forehead_width_x36_z33_to41": 27.658,
+      "nose_width_x48_z24_to32": 15.41,
+      "brisket_lower_surface_center_x9": 10.947,
+      "flank_lower_surface_center_xminus13": 24.802
+    },
+    "unchanged_topology_uvs_and_frame_count": true,
+    "unchanged_jaw_vertex_displacements_A_to_K": 379,
+    "sole_points_within_one_unit_of_floor_identical": 81,
+    "max_vertical_difference_below_three_units": 0.015625
+  },
+  "horse": {
+    "before_sha256": "37ee43b7fab3bc38970801d7f18d3990d210bcba74c37baaf33ee9f5bf6f0172",
+    "after_sha256": "6425f101e7e534eab22e37883683ac693bd2c3b8dab8e4000d2a93edc902415d",
+    "unchanged_skin_sha256": "b680b59c113d385b4af5af771d2345dd316d784c932618967770c32343db5ed5",
+    "before": {
+      "hoof": {
+        "height": 1.15,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            4.847,
+            3.82
+          ],
+          "right_fore": [
+            4.842,
+            3.82
+          ],
+          "left_hind": [
+            4.842,
+            3.818
+          ],
+          "right_hind": [
+            4.842,
+            3.818
+          ]
+        }
+      },
+      "fetlock": {
+        "height": 5.75,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            2.009,
+            2.823
+          ],
+          "right_fore": [
+            2.009,
+            2.823
+          ],
+          "left_hind": [
+            1.603,
+            2.692
+          ],
+          "right_hind": [
+            1.61,
+            2.692
+          ]
+        }
+      },
+      "cannon": {
+        "height": 11.5,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            2.746,
+            2.552
+          ],
+          "right_fore": [
+            2.746,
+            2.552
+          ],
+          "left_hind": [
+            1.28,
+            2.468
+          ],
+          "right_hind": [
+            1.27,
+            2.468
+          ]
+        }
+      },
+      "carpus_or_hock": {
+        "height": 17.13,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            3.299,
+            3.087
+          ],
+          "right_fore": [
+            3.299,
+            3.087
+          ],
+          "left_hind": [
+            3.41,
+            3.324
+          ],
+          "right_hind": [
+            13.006,
+            6.435
+          ]
+        }
+      },
+      "forearm_or_gaskin": {
+        "height": 23.75,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            2.148,
+            4.283
+          ],
+          "right_fore": [
+            2.132,
+            4.283
+          ],
+          "left_hind": [
+            19.888,
+            8.503
+          ],
+          "right_hind": [
+            16.966,
+            8.52
+          ]
+        }
+      }
+    },
+    "after": {
+      "hoof": {
+        "height": 1.15,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            5.224,
+            5.158
+          ],
+          "right_fore": [
+            5.224,
+            5.158
+          ],
+          "left_hind": [
+            4.736,
+            4.783
+          ],
+          "right_hind": [
+            4.736,
+            4.783
+          ]
+        }
+      },
+      "fetlock": {
+        "height": 5.75,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            4.229,
+            4.014
+          ],
+          "right_fore": [
+            4.243,
+            4.014
+          ],
+          "left_hind": [
+            4.207,
+            3.729
+          ],
+          "right_hind": [
+            4.222,
+            3.729
+          ]
+        }
+      },
+      "cannon": {
+        "height": 11.5,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            3.485,
+            3.152
+          ],
+          "right_fore": [
+            3.49,
+            3.152
+          ],
+          "left_hind": [
+            3.347,
+            2.992
+          ],
+          "right_hind": [
+            3.35,
+            2.992
+          ]
+        }
+      },
+      "carpus_or_hock": {
+        "height": 17.13,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            4.73,
+            4.161
+          ],
+          "right_fore": [
+            4.717,
+            4.161
+          ],
+          "left_hind": [
+            4.764,
+            4.136
+          ],
+          "right_hind": [
+            13.299,
+            6.845
+          ]
+        }
+      },
+      "forearm_or_gaskin": {
+        "height": 23.75,
+        "fore_aft_depth_and_lateral_width": {
+          "left_fore": [
+            6.866,
+            5.756
+          ],
+          "right_fore": [
+            6.881,
+            5.756
+          ],
+          "left_hind": [
+            22.015,
+            8.667
+          ],
+          "right_hind": [
+            19.093,
+            8.684
+          ]
+        }
+      }
+    },
+    "unchanged_all_four_frames_and_uvs_unique_points": {
+      "head_and_articulated_jaw": 1643,
+      "tack_saddle_pad_reins_and_brass": 870
+    }
+  },
+  "reproducibility": {
+    "blender": "4.5.3 LTS",
+    "identical_regenerated_md3": {
+      "bull": "c86c6386c79fdddb211fdf2820f3a5dff2c53131d4154f3cd951aac48934934a",
+      "horse": "6425f101e7e534eab22e37883683ac693bd2c3b8dab8e4000d2a93edc902415d"
+    },
+    "bull_regenerated_frame_table_matches": true,
+    "bull_lip_center_distance_mu": {
+      "Idle": [
+        0.6742,
+        6.8676
+      ],
+      "Rest": [
+        0.6742,
+        5.5564
+      ]
+    }
+  }
+}

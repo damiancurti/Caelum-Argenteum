@@ -40,6 +40,20 @@ def sculpt_bull(obj, design):
     shape = design["bovine_proportions"]
     pivot = Vector(shape["poll_pivot"])
     shift = Vector(shape["head_shift"])
+    conformation = design["bull_conformation"]
+    trunk_groups = {obj.vertex_groups[name].index for name in ("Chest", "Pelvis")}
+    rib = conformation["rib_width"]
+    brisket = conformation["brisket_depth"]
+    flank = conformation["flank_tuck"]
+    brow = conformation["brow_width"]
+    muzzle = conformation["muzzle_taper"]
+    start, end = conformation["horn_blend_z"]
+
+    def bell(x, z, region):
+        center_x, center_z = region["center"]
+        spread_x, spread_z = region["spread"]
+        return exp(-((x-center_x)/spread_x)**2 - ((z-center_z)/spread_z)**2)
+
     for vertex in obj.data.vertices:
         x,y,z = world @ vertex.co
         width = 1.0
@@ -61,7 +75,26 @@ def sculpt_bull(obj, design):
         falloff = rise * rise * (3 - 2 * rise) * shoulder * (1 - face)
         point.z -= shape["withers_drop"] * falloff
         point.y -= (point.y - shape["shoulder_midline"]) * shape["shoulder_width_reduction"] * falloff
-        vertex.co = local @ (point + face * face_offset)
+        point += face * face_offset
+
+        # Widen across the ribs and lower the brisket between the forearms.
+        # Lift the ventral flank in front of the hind legs. Axial bone weights
+        # leave the feet and tail anchored.
+        trunk = sum(g.weight for g in vertex.groups if g.group in trunk_groups)
+        tuck = bell(x, z, flank)
+        point.y += trunk * (point.y - conformation["trunk_midline"]) * (
+            rib["gain"] * bell(x,z,rib) + flank["narrow"] * tuck)
+        point.z += trunk * (brisket["gain"] * bell(x,z,brisket) + flank["lift"] * tuck)
+
+        # Spread the orbital region; the bridge converges toward the narrower
+        # muzzle. Translate the ends of the horns laterally with their bases
+        # to retain their curved taper and section.
+        horn = min(1.0, max(0.0, (z - start)/(end - start)))
+        horn *= horn * (3 - 2*horn)
+        forehead = y * (brow["gain"] * bell(x,z,brow) + muzzle["gain"] * bell(x,z,muzzle))
+        horn_shift = conformation["horn_root_shift"] * max(-1.0, min(1.0, y/.10))
+        point.y += face * ((1-horn)*forehead + horn*horn_shift)
+        vertex.co = local @ point
     obj.data.update()
 
 

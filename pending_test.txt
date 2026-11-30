@@ -127,3 +127,8 @@ CA988-REVIEW | Origin: 5.18.47 / #988
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Open the faunarium, use 7 for the maned wolf or 8 for the caiman, and press V to inspect the neck and feet from above. Press M for the mouth in profile, J to close, K to open and R to resume. Compare the other ten species. L returns to the full profile.
 Expected: All twelve lower jaws or beaks move. The ears follow the maned wolf head, and the caiman shows a visible gape, low limbs, separate toes and hindfoot webbing.
+
+CA990-REVIEW | Origin: 5.18.48 / #990
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: In the muted faunarium, use 6 for the horse, 4 for the bull, 7 for the maned wolf, F10 for the puma and F11 for the jaguar. Compare F (front), L (profile), T (three-quarter) and V (above); K opens the mouth and R resumes movement.
+Expected: The five species show their revised silhouettes from each angle. Both maned wolf ears stay rooted and point upward. The puma and jaguar differ in their backs, ears and tails. The bull has a distinct forehead and muzzle, and the horse has stronger lower limbs.

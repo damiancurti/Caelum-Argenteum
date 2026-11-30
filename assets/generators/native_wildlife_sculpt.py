@@ -1,6 +1,7 @@
 """Authored silhouettes, articulated wings and fur markings for six Argentine species."""
 from math import cos, sin, pi, sqrt
 
+import felid_anatomy as felid
 from animal_eye_socket import carve
 from caiman_limbs import move_limb, sculpt_limbs
 from native_wildlife_mouth import MOUTH_COLORS, bird_beak, caiman_mouth, mammal_mouth, pose_mouth
@@ -9,7 +10,13 @@ from native_wildlife_mouth import MOUTH_COLORS, bird_beak, caiman_mouth, mammal_
 def pose_native_anatomy(kind, part, x, y, z, phase, walking):
     if part.startswith('caiman_limb'):
         return move_limb(part,x,y,z,phase,walking)
-    return pose_mouth(kind,part,x,y,z,phase,walking)
+    x,y,z=pose_mouth(kind,part,x,y,z,phase,walking)
+    # Lift the entire posed skull clear of the shoulder, preserving the jaw hinge.
+    if kind=='Jaguar' and part in ('head','jaw'):
+        return x+.85,y,z+1.8
+    if kind=='Puma' and part in ('head','jaw'):
+        return x+.45,y,z+1.0
+    return x,y,z
 
 
 def sculpt(kind, mesh, joints):
@@ -38,9 +45,12 @@ def sculpt(kind, mesh, joints):
         jag=kind=='Jaguar'
         cx,cz=(-2,32) if wolf else ((-2,25) if jag else (-2,23))
         rx,ry,rz=(17,6,7) if wolf else ((22,9,9) if jag else (20,7,8))
-        oval((cx,0,cz),(rx,ry,rz))
-        oval((4,0,cz-3),(rx*.66,ry*.93,rz*.77),1)
-        oval((12,0,cz+1),(9.2,ry*.98,rz*1.08))
+        if wolf:
+            oval((cx,0,cz),(rx,ry,rz))
+            oval((4,0,cz-3),(rx*.66,ry*.93,rz*.77),1)
+            oval((12,0,cz+1),(9.2,ry*.98,rz*1.08))
+        else:
+            felid.torso(mesh,kind)
         hx,hz=(22,39) if wolf else (22,30 if jag else 28)
         skull_start=len(mesh.vertices)
         oval((hx,0,hz),(7.8,6.55 if jag else 5.15,6.9 if jag else 6.0),0,'head')
@@ -59,51 +69,25 @@ def sculpt(kind, mesh, joints):
         else:
             for side in (-1,1):oval((hx+4.9,side*2.2,hz-1.15),(3.1,2.32,1.67),4,'head')
         oval((33.4 if wolf else 29.5,0,hz-1.1),(1.65,2.0,1.4),3,'head',4,10)
-        length=15 if wolf else 26 if not jag else 21
-        bone([(-rx,0,cz+1,3,3),(-rx-6,1,cz-1,3.4,3.1),(-rx-length*.68,2,cz-7,2.4,2.5),
-              (-rx-length,3,cz-9,1.9,1.8)],0,'tail')
-        bone([(-rx-length+1,3,cz-8.7,2.2,2),(-rx-length-3,3.8,cz-8,1.4,1.4),
-              (-rx-length-5,4,cz-7,.42,.45)],4 if wolf else 3,'tail')
+        if wolf:
+            bone([(-rx,0,cz+1,3,3),(-rx-6,1,cz-1,3.4,3.1),(-rx-10.2,2,cz-7,2.4,2.5),
+                  (-rx-15,3,cz-9,1.9,1.8)],0,'tail')
+            bone([(-rx-14,3,cz-8.7,2.2,2),(-rx-18,3.8,cz-8,1.4,1.4),
+                  (-rx-20,4,cz-7,.42,.45)],4,'tail')
+        else:
+            felid.tail(mesh,kind)
         for side in (-1,1):
+            felid.pinna(mesh,kind,side,hz)
             if wolf:
-                # A broad pinna folds back from the temporal root onto the
-                # nape. Its dark outer edge sits proud of the continuous cheek.
-                rim=[(22.0,4.15,hz+3.25),(20.7,3.45,hz+4.9),
-                     (17.55,3.72,hz+4.3),(14.15,3.25,hz-.55),
-                     (14.25,4.10,hz-1.65),(17.5,5.07,hz+1.1),(20.3,5.24,hz+1.48)]
-                top=[(x,side*y,z) for x,y,z in rim]
-                inset=[(18.8+(x-18.8)*.69,side*(4.92+(y-4.5)*.55),hz+2.7+(z-hz-2.7)*.67)
-                       for x,y,z in rim]
-                for i,v in enumerate(top):
-                    j=(i+1)%len(top)
-                    plate([v,top[j],inset[j],inset[i]],2,'head')
-                plate(inset,1,'head')
-                for i in range(len(top)):
-                    j=(i+1)%len(top)
-                    plate([top[i],top[j],(top[j][0],top[j][1]-side*.65,top[j][2]-.5),
-                           (top[i][0],top[i][1]-side*.65,top[i][2]-.5)],2,'head')
                 plate([(18,side*5.2,hz-1),(22,side*4.6,hz-3),(17,side*5.4,hz-7),(13,side*4.0,hz-7)],4,'head')
-            else:
-                oval((hx-3.5,side*4.25,hz+4.45),(2.1,1.75,2.75),2,'head')
-                oval((hx-2.25,side*4.25,hz+4.65),(1.15,1.34,1.9),1,'head',5,10)
-                oval((hx-4.8,side*4.15,hz+4.9),(1,1.05,1.6),3,'head',5,10)
             carve(mesh,'head',side,(hx+3.1,hz+1.35),(1.2,.83),.36,0,3,2,3)
-            y=ry*.69;width=2.25 if wolf else 3.3 if jag else 2.8
-            leg(side,10,cz,10,cz*.54,11,y,width,0,3 if wolf else 0)
-            leg(side,-13,cz,-18,cz*.52,-14,y,width*1.12,0,3 if wolf else 0)
+            if wolf:
+                y=ry*.69
+                leg(side,10,cz,10,cz*.54,11,y,2.25,0,3)
+                leg(side,-13,cz,-18,cz*.52,-14,y,2.25*1.12,0,3)
+            else:
+                felid.legs(mesh,kind,side,joints)
             if jag:
-                # Broken dark rosettes follow the ellipsoid, with a warm center visible in each.
-                for i in range(7):
-                    for j in range(3):
-                        xx=-17+i*4.5+(j%2)*1.4; zz=cz-4+j*3.8+.85*sin(i*3.2+j*1.7)
-                        if ((xx-cx)/rx)**2+((zz-cz)/rz)**2>=.88:continue
-                        def spot(a,rad):
-                            x=xx+rad*(1.4+.24*sin(i+j))*cos(a+.47*j);z=zz+rad*(1.03+.22*cos(i*2.6))*sin(a+.47*j)
-                            y=ry*sqrt(max(.025,1-((x-cx)/rx)**2-((z-cz)/rz)**2))
-                            return (x,side*(y+.12),z)
-                        for k in (0,1,2,4,5,6):
-                            a=2*pi*k/8;b=a+2*pi/8
-                            plate([spot(a,.64),spot(a,1.15),spot(b,1.15),spot(b,.64)],3,'body')
                 for i in range(4):
                     x=hx-2.3+i*1.55;zz=hz+2.8+.55*cos(i*2)
                     yy=6.8*sqrt(max(.03,1-((x-hx)/7.9)**2-((zz-hz)/6.9)**2))

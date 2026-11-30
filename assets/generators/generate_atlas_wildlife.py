@@ -220,7 +220,11 @@ def build_model(kind, sprite_dir=None, species=None):
                 (hx,_,hz),(kx,_,kz),sign=joints[part.rstrip("L")]
                 wave=math.sin(phase)*sign
                 if part.endswith("L"):
-                    x,z=rotate(x,z,kx,kz,-max(0,math.cos(phase)*sign)*.23)
+                    bend=-max(0,math.cos(phase)*sign)*.23
+                    if kind in ("Puma","Jaguar"):
+                        # Ease in below the stifle or elbow so both joint rings stay welded.
+                        bend*=max(0,min(1,(kz-z)/5))
+                    x,z=rotate(x,z,kx,kz,bend)
                 x,z=rotate(x,z,hx,hz,wave*(.29 if kind!="Capybara" else .36))
             elif part in ("head","jaw"):
                 ox,oz=species["pivot"] if species else {"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
@@ -233,17 +237,21 @@ def build_model(kind, sprite_dir=None, species=None):
         frames.append(points)
     if sprite_dir is not None:
         sprite_dir.mkdir(parents=True,exist_ok=True)
+        left=48
+        if kind in ("Puma","Jaguar"):
+            # Keep the full trailing tail and preserve the same ground anchor in every frame.
+            left=max(left,2-math.floor(min(x*.95-y*.32 for pose in frames for x,y,z in pose)))
         for i,pose in enumerate(frames):
-            canvas=Image.new("RGBA",(96,88))
+            canvas=Image.new("RGBA",(left+48,88))
             draw=ImageDraw.Draw(canvas)
             def depth(face):
                 return sum(pose[v][0]*.32+pose[v][1]*.95+pose[v][2]*.07 for v in face[1])
             for color,tri in sorted(colored_faces,key=depth):
                 points=[pose[v] for v in tri]
-                screen=[(round(48+x*.95-y*.32),round(78-z+(x*.32+y*.95)*.08)) for x,y,z in points]
+                screen=[(round(left+x*.95-y*.32),round(78-z+(x*.32+y*.95)*.08)) for x,y,z in points]
                 light=.82+.18*sum(q[2] for q in points)/(3*(species or WILDLIFE["species"][kind])["height"])
                 draw.polygon(screen,fill=tuple(round(c*light) for c in palette[int(color)])+(255,))
-            meta=PngImagePlugin.PngInfo();meta.add(b"grAb",struct.pack(">ii",48,78))
+            meta=PngImagePlugin.PngInfo();meta.add(b"grAb",struct.pack(">ii",left,78))
             canvas.save(sprite_dir/((species["sprite"] if species else SPRITES[kind])+chr(65+i)+"0.png"),pnginfo=meta)
     name=kind.lower()
     binary,_,_=md3(mesh,frames,{"fur":f"models/caelum/fauna/{name}.png"})
