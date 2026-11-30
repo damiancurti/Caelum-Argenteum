@@ -4,19 +4,19 @@ Documentation version: **5.18.48** - 2026-11-29.
 
 ## 5.18.30 - Siege population measurements (#953)
 
-Compare the full deployment with the smaller rosters at the southern gate. Keep any future gameplay population decision separate from the measured hardware-specific frame rate. The outstanding author check is CA953-SIEGE-01.
+The author accepted CA953-SIEGE-01 on 2026-11-29. The measured southern-gate frame rates remain hardware-specific. A production population limit is a separate design decision.
 
 ## 5.18.29 - Urban homes (#952)
 
-Use the atlas terminal to review the street facades, door models, individual returns and furnishings. The author check is CA952-HUB-01.
+The author accepted the residential facades, door models, furnished rooms and individual returns in CA952-HUB-01 on 2026-11-29.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 
-Walk the main and side routes, use the city crossings in both directions and revisit an unlocked path after loading a save. Review the field puzzles against the authored sheets, including the presentation of evidence at workshops, rural posts and underwater sites. Review the proposed silhouette, attack cues and first tuning values for Selene in PROJECT. The review build uses source markers for encounters whose creature or bespoke behavior is still unspecified. The late Caelith patrols, sentinel behavior and staged lunar encounters remain design work. The regional screenshots show the current route geometry, surface materials and building outlines. They provide a starting point for architectural and terrain detail.
+The author accepted the routes, city crossings, field puzzle sites and saved returns in CA937-ATLAS-01 on 2026-11-29. Review the proposed silhouette, attack cues and first tuning values for Selene in PROJECT. The review build uses source markers for encounters whose creature or bespoke behavior is still unspecified. The late Caelith patrols, sentinel behavior and staged lunar encounters remain design work. The regional screenshots show the current route geometry, surface materials and building outlines. They provide a starting point for architectural and terrain detail.
 
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 
-Inspect regional surfaces on the authored routes and revisit the crater and palace.
+The author accepted the regional surfaces and lunar route in CA906-ATLAS-01 on 2026-11-29.
 
 ## 5.18.20 - Matching helmet pickups (#933)
 

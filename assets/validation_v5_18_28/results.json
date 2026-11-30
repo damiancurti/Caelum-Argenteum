@@ -84,7 +84,7 @@
       "12.9"
     ]
   ],
-  "author_review": "pending",
+  "author_review": "Passed. Confirmed by the author on 2026-11-29.",
   "exporter": "Blender 4.5.3 LTS, two byte-identical mesh exports",
   "engine": "GZDoom 4.14.2, Windows, muted Vulkan",
   "gallery": "All six stations, with identical camera settings for the front, profile and three-quarter comparisons.",

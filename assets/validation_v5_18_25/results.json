@@ -18,7 +18,7 @@
   "reload": [
     "FLORA942 sheet=24 revision=1 errors=0"
   ],
-  "author_acceptance": "pending",
+  "author_acceptance": "Passed. Confirmed by the author on 2026-11-29.",
   "trees": 1056,
   "understory": 1237,
   "movement_regression": {
