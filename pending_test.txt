@@ -2,3 +2,8 @@ CA906-ATLAS-01 | Origin: 5.18.21 / #906
 Prerequisites: independent atlas build in GZDoom 4.14.2.
 Steps: Inspect regional surfaces on the authored routes and revisit the crater and palace. In the painted-skin review, cycle through the five models with 1–5, hold the first pose with P and resume with R.
 Expected: The correct regional materials load and the protected opening and lunar prerequisites remain intact.
+
+CA937-ATLAS-01 | Origin: 5.18.22 / #937
+Prerequisites: independent atlas build in GZDoom 4.14.2.
+Steps: Enter 3b and 4b in the atlas terminal for the original cities’ extensions. Cross A–D in both directions in Buenos Aires (4b) and Córdoba (15). Compare the weights at the market (5), the mill water marks (15), the railway alignment (36) and full immersion and recovery (68–71). Use a saved slot to revisit an unlocked path. Follow the dock, crater and palace return route on sheets 78–80.
+Expected: The routes and neighborhoods match their numbered sheets. Travel and revisits preserve the player and services.

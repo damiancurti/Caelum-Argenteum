@@ -27,6 +27,8 @@ def assemble(root=ROOT):
     behavior_path = root / 'assets/bestiary/BEHAVIOR.json'
     behavior = json.loads(behavior_path.read_text(encoding='utf-8')) if behavior_path.is_file() else {}
     combat_ids = set(behavior.get('new_creature_reference_ids', [])) if behavior.get('runtime_enabled') else set()
+    field_data=json.loads((root/'assets/campaign/ATLAS_FIELD_DATA.json').read_bytes())
+    encounters=field_data['folklore_encounters']
     source = root / decisions['source_catalogue']
     original = json.loads(source.read_text(encoding='utf-8-sig'))
     source_root = source.parent.resolve()
@@ -108,6 +110,12 @@ def assemble(root=ROOT):
                             actor_class=behavior['class_prefix']+entry['id'].rsplit('-',1)[1],
                             combat_template=behavior['template']['class'],
                             combat_art='inherited_Mandinga_placeholder',campaign_spawning=False)
+            sheets=[int(n) for n,actor in encounters.items() if int(entry['id'].rsplit('-',1)[1])==actor]
+            if sheets:
+                rows[-1].update(production_status='atlas_encounter_in_review',campaign_spawning=True,atlas_sheets=sheets)
+                if entry['id'] in ('CA-FOLK-006','CA-FOLK-055'):
+                    rows[-1]['combat_art']='painted_native_model'
+
     result = {'schema_revision': 1, 'issue': 453, 'source_status': original['catalog_status'],
               'source_catalogue': decisions['source_catalogue'], 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
               'missing_original_material': original['missing_original_material'],

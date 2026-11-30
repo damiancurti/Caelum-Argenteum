@@ -4837,3 +4837,5 @@ Model CaelumBarricadeVisual
 #include "caelum/data/zupay_slam.modeldef"
 
 #include "caelum/data/bestiary_deaths.modeldef"
+
+#include "caelum/data/atlas_apparatus.modeldef"

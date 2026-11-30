@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.21.** The 80 atlas destinations bind to 78 named Tarot sources and 30 regional palettes. The independent game registers 48 materials for walls and flats. MAP01, MAP02, MAP03 and CABAIRES retain their identities. The three opening maps count toward the 78 pre-lunar destinations. The lunar crater and palace occupy slots 79 and 80.
+**Current release: 5.18.22.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+Open the [campaign atlas terminal](assets/validation_v5_18_22/Atlas.cmd) to explore the numbered maps with sound off. It prepares an independent build on first use. Enter 3b or 4b for the Barracas and Buenos Aires extensions, 15 for Córdoba, 68–71 for the dive sites, and 78–80 for the lunar route. Enter "pieles" to inspect the five painted models. The palace audience and the Selene design proposal are available for review.
 
 On Windows, run [the silent model inspection room](assets/validation_v5_18_14/Revisar.cmd) from the source checkout. F6 opens the stationary gallery, F7 the death roster, and F8 Zupay's ground slam. Use Page Up and Page Down to select a figure and R to replay its fall.
 
@@ -4535,7 +4537,7 @@ Long-term encounter/provision balance and unfinished 4.36 systems are developmen
 work in PROJECT/TASKS, not additional author checks for this patch.
 
 <!-- independent-player-guide:start -->
-## Caelum Argenteum 5.18.21 - independent review beta
+## Caelum Argenteum 5.18.22 - independent review beta
 
 This author-review beta contains the current MAP01-MAP03 prologue and existing
 campaign, cooperative, competitive and Trucazo systems. Later campaign locations,

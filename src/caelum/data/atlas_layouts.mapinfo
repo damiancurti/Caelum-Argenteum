@@ -1,0 +1,631 @@
+map CABARRAS "Barracas al Sud"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CABAPLAN "La ciudad al otro lado del puente"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT05 "Mercado de los patios"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT06 "Los varaderos de la vuelta"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT07 "Posta de las dos huellas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT08 "El corral de las mangas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT09 "Tambo de la cañada"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT10 "La pulpería del ombú"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT11 "Los caminos de la sal"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT12 "El molino de Ronnie"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT13 "Guardia del espinal"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT14 "El camino de las sierras"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT15 "Córdoba de los patios"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT16 "La quebrada del arroyo"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT17 "La cantera de Argento"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT18 "La capilla de la cuesta"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT19 "Las islas del Paraná"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT20 "El terraplén anegado"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT21 "Los ojos de agua de Caella"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT22 "Las cuchillas de los malezales"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT23 "El taller de las compuertas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT24 "Los juncales del Iberá"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT25 "La capilla del albardón"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT26 "El cruce de las tres banderas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT27 "Mendoza de las acequias"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT28 "El viñedo de los turnos"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT29 "El monte de las jarillas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT30 "Las galerías del deshielo"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT31 "Las dos postas de arrieros"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT32 "El paso del cordón blanco"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT33 "El pueblo de la quebrada"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT34 "Los abanicos del desierto"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT35 "El espejo del salar"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT36 "El Tren del Cielo"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT37 "Las minas de la Pachamama"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT38 "El nivel de las vetas ciegas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT39 "El anfiteatro de las Yungas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT40 "La Salamanca de las dos bocas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT41 "El quebrachal de las marcas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT42 "La laguna de la media luna"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT43 "Los hornos del obraje"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT44 "Las pasarelas del bañado"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT45 "La picada de tierra colorada"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT46 "Los saltos de la bruma"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT47 "El yerbal de la sombra"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT48 "Los patios de piedra roja"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT49 "La barranca de la triple raíz"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT50 "El umbral de las costras"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT51 "La caldera de Zupay"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT52 "El tribunal de las brasas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT53 "El cañadón del viento"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT54 "El telégrafo de la meseta"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT55 "El paraje del Nahuel Huapi"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT56 "Los mallines de la cordillera"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT57 "El llano de la turba"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT58 "Los canales de Tierra del Fuego"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT59 "El bosque de los castillos de viento"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT60 "Malvinas, la bahía de dos puntas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT61 "Los ríos de piedra"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT62 "Los acantilados de la costa"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT63 "La travesía del Mar Argentino"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT64 "La bahía de los témpanos"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT65 "La grieta de las sombras azules"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT66 "El observatorio bajo la escarcha"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT67 "La boca bajo el hielo"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT68 "El talud de las sondas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT69 "La fosa de las campanas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT70 "La ciudad Caelith sumergida"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT71 "El jardín de las mareas cautivas"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT72 "Los astilleros de profundidad"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT73 "La escala de los dirigibles"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT74 "La ciudad Caelith en el aire"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT75 "Los huertos suspendidos"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT76 "El archivo de la Dispersión"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT77 "La dársena de la última nave"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+map CAAT78 "El embarcadero del cielo nocturno"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CAATNITE", 0
+}
+
+map CAAT79 "La Luna, el cráter de El Mundo"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CAATLUNA", 0
+}
+
+map CAAT80 "La Luna, el palacio de Selene"
+{
+ cluster = 434
+ nointermission
+ UnFreezeSinglePlayerConversations
+ sky1 = "CABASKY", 0
+}
+
+DoomEdNums { 31970 = CaelumAtlasSite
+ 31971 = CaelumAtlasPassage
+ 31972 = CaelumAtlasWitness
+ 31973 = CaelumAtlasSeal
+ 31974 = CaelumAtlasEncounter
+ 31975 = CaelumAtlasRevisit
+ 31976 = CaelumAtlasApparatus }

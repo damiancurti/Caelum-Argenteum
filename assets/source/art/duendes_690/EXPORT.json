@@ -1467,7 +1467,7 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/10_coquena.png": "800fb9b2c93846341e84fa72c370c46382781a8201e5c5e269c86d906b062029",
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "8d6db46e2c5162512fc00d66d1a7e7eae08004d87c826d4b5841a1f160759375",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
-    "assets/bestiary/CATALOGUE.json": "120c48b6d21fbcd2c9cb9e6395d16006ec4de7026908256e83e2dc47ea0f1677",
+    "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
     "assets/source/art/pombero_455/DESIGN.json": "f66b4b190744155748aca7e92afaf8183c1acf6db8b64b295f3cf77b44eea025",
     "assets/source/art/pombero_461/ANIMATION.json": "0973c07e2dfa931fa59069f812d8e435a20fa49e4caf12e0164a72ceedd418d7",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",

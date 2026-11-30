@@ -58,7 +58,10 @@ def outputs(root=ROOT):
                 if len(re.findall(fr'(?m)^{namespace} "{alias}"'.encode(), definitions)) != 1:
                     raise ValueError(f"Missing {namespace} binding for {alias}")
             outputs["src/" + path] = source.read(path)
-        outputs["src/caelum/data/campaign_atlas.textures"] = definitions
+        skies=json.loads((root/"assets/campaign/ATLAS_FIELD_DATA.json").read_bytes())["night_skies"]
+        sky_blocks=[f'Texture "{name}", 1024, 256 {{ Patch "graphics/ca_atlas/{name}.png", 0, 0 }}'
+                    for name in dict.fromkeys(skies.values())]
+        outputs["src/caelum/data/campaign_atlas.textures"] = definitions+b"\n"+("\n".join(sky_blocks)+"\n").encode()
     names = ", ".join(json.dumps(r["lump"]) for r in rows)
     cards = ", ".join(str(r["carta_id"] if r["carta_id"] is not None else -1) for r in rows)
     outputs["src/caelum/data/CaelumAtlasData.zs"] = f'''// Generado a partir de las fichas regionales del autor.

@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.21** - 2026-11-28.
+Documentation version: **5.18.22** - 2026-11-28.
+
+## 5.18.22 - Playable atlas layouts (#937)
+
+The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+The author supplied the 90-page vector atlas in issue #937. The preserved PDF is `assets/references/campaign_layouts_937/Atlas_bocetos_Caelum_80.pdf`. PyMuPDF reads the printed dimensions, landmarks and urban enlargements. Shapely 2.1.2 nodes the polygons before writing UDMF. Run `python assets/generators/generate_atlas_layouts.py --check` to compare the maps and signs byte for byte. The roadside signs use the project's existing display glyphs and hand-drawn geometric workshop marks. The production game reads the packaged WADs directly. The market scale, mill wheels, flood gauges and lunar ferry use original project models and existing painted surfaces. The railway turntable reuses the existing passenger locomotive.
+
+The lunar embarkation and crater use wraparound night skies. The market weights, water-level readings and rail settings have distinct silhouettes. The uncompiled geometry, raster sources and tests live with the atlas generators.
 
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 

@@ -549,3 +549,6 @@ DoomEdNums
     18624 = CaelumCaveSceneryOpal
 // END GENERATED DECORATIVE CAVE
 }
+
+include "caelum/data/atlas_layouts.mapinfo"
+gameinfo { AddEventHandlers = "CaelumAtlasHubEvents" }

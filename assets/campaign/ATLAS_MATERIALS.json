@@ -52,7 +52,7 @@
     "src/graphics/ca_atlas/CXANORTO.png": "222f1ce7dcaa366797c023ce4676e2482b7a2f3af9f6c12d5c0b9dda5b680a8d",
     "src/graphics/ca_atlas/CXMALLUN.png": "3e6023473430c1061533bdcf9fc1b63c7400f201650f8c86aa19e01159c1fce0",
     "src/graphics/ca_atlas/CXLAMSEL.png": "3538f28d195c16259a3a0671ef2c3843c3a2a1c57d364d575492f46c743e0b4b",
-    "src/caelum/data/campaign_atlas.textures": "d504df4ece3619f0113142289fb1281f27aa015c3dab4971fb9e6a353707310e",
+    "src/caelum/data/campaign_atlas.textures": "5ccbf4b1633d9fe878012f632339d6e8ad959d21b1f84bede3de81b009704f38",
     "src/caelum/data/CaelumAtlasData.zs": "201e2f26c0168687c08f5139aa0774f605c86fb29ef60a52f308e02ec1d35847"
   }
 }

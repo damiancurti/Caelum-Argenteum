@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.21** - 2026-11-28.
+Documentation version: **5.18.22** - 2026-11-28.
+
+## 5.18.22 - Playable atlas layouts (#937)
+
+Walk the main and side routes, use the city crossings in both directions and revisit an unlocked path after loading a save. Review the field puzzles against the authored sheets, including the presentation of evidence at workshops, rural posts and underwater sites. Review the proposed silhouette, attack cues and first tuning values for Selene in PROJECT. The review build uses source markers for encounters whose creature or bespoke behavior is still unspecified. The late Caelith patrols, sentinel behavior and staged lunar encounters remain design work. The regional screenshots show the current route geometry, surface materials and building outlines. They provide a starting point for architectural and terrain detail.
 
 ## 5.18.21 - Campaign atlas destinations and materials (#906)
 

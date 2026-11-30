@@ -671,3 +671,6 @@ Flat "CXLAMSEL", 256, 256
     WorldPanning
     Patch "graphics/ca_atlas/CXLAMSEL.png", 0, 0
 }
+
+Texture "CAATNITE", 1024, 256 { Patch "graphics/ca_atlas/CAATNITE.png", 0, 0 }
+Texture "CAATLUNA", 1024, 256 { Patch "graphics/ca_atlas/CAATLUNA.png", 0, 0 }

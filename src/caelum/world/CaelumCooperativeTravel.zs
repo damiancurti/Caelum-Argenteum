@@ -1,11 +1,12 @@
 // Una salida pertenece a la sesión. Ningún consentimiento cobra ni cambia mapa.
 class CaelumCooperativeTravel : Inventory
 {
-    enum TravelKind { JOURNEY, HOUSE, BOARD, DISEMBARK, RESUME, ABANDON, TUTORIAL, LIMBO, LIMBO_RETURN, ARENA, ARENA_RETURN }
+    enum TravelKind { JOURNEY, HOUSE, BOARD, DISEMBARK, RESUME, ABANDON, TUTORIAL, LIMBO, LIMBO_RETURN, ARENA, ARENA_RETURN, ATLAS }
     enum Operation { ACCEPT, CANCEL }
     CaelumPlayer Members[MAXPLAYERS];
     CaelumJourneyPlan Plans[MAXPLAYERS];
     CaelumHousePortal Portal;
+    CaelumAtlasPassage AtlasPortal;
     CaelumM00ReturnDoor TutorialDoor;
     CaelumTravelVehicle Vehicle;
     CaelumTransportTicket Ride;
@@ -71,6 +72,8 @@ class CaelumCooperativeTravel : Inventory
         if(Kind==TUTORIAL)return TutorialDoor!=null && !TutorialDoor.bDestroyed
             && CaelumMainM00Return.CanApproach(proposer,TutorialDoor);
         if(IsTransport())return CaelumCooperativeTransport.SourceValid(self);
+        if(Kind==ATLAS)return AtlasPortal!=null && !AtlasPortal.bDestroyed && AtlasPortal.Available(proposer)
+            && AtlasPortal.MapFor(AtlasPortal.args[1])==Destination;
         if(Kind==HOUSE)return Portal!=null && !Portal.bDestroyed
             && Portal.DestinationMap()==Destination && CaelumUseGeometry.AimedAt(proposer,Portal);
         return (proposer.Pos-OriginPosition).Length()<=64;
@@ -91,7 +94,7 @@ class CaelumCooperativeTravel : Inventory
         if(vote==null)vote=CaelumCooperativeTravel(user.GiveInventoryType('CaelumCooperativeTravel'));
         if(vote==null)return null;
         vote.ReleasePlans();vote.Mask=vote.AliveMask=vote.Accepted=0;
-        vote.Opened=vote.Committed=vote.Interrupted=vote.JusticeWaiting=false;vote.Portal=null;vote.TutorialDoor=null;vote.Vehicle=null;vote.Ride=null;
+        vote.Opened=vote.Committed=vote.Interrupted=vote.JusticeWaiting=false;vote.AtlasPortal=null;vote.Portal=null;vote.TutorialDoor=null;vote.Vehicle=null;vote.Ride=null;
         vote.Elapsed=0;vote.Pace=0;vote.Fare=0;
         vote.FoolSequenceRevision=0;vote.FoolDevilPayment=false;vote.TarotTarget=null;vote.TarotGround=null;
         vote.OriginMap=level.MapName;vote.OriginPosition=user.Pos;
@@ -245,6 +248,14 @@ class CaelumCooperativeTravel : Inventory
                     CaelumNotifications.Notify(Members[i],StringTable.Localize("CA_JOURNEY_REVISED",false));
                 return;
             }
+        }
+        if(Kind==ATLAS)
+        {
+            for(int i=0;i<MAXPLAYERS;i++)if(Members[i]!=null && !CaelumBattleConsequences.AllowDeparture(Members[i]))
+            {Finish("CA_COOP_TRAVEL_CANCELLED");return;}
+            for(int i=0;i<MAXPLAYERS;i++)if(Members[i]!=null)CaelumTransportTrip.CloseActivities(Members[i]);
+            Committed=true;Finish("");AtlasPortal=null;
+            CaelumDeadTraveler.ChangeMap(Destination,Entry,CHANGELEVEL_NOINTERMISSION);return;
         }
         if(Kind==ARENA || Kind==ARENA_RETURN)
         {

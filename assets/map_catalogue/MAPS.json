@@ -395,6 +395,396 @@
       "previous": null,
       "kind": "standalone",
       "issue": 601
+    },
+    "atlas_cabarras": {
+      "lump": "CABARRAS",
+      "previous": "CABARRAS",
+      "kind": "area"
+    },
+    "atlas_cabaplan": {
+      "lump": "CABAPLAN",
+      "previous": "CABAPLAN",
+      "kind": "area"
+    },
+    "atlas_caat05": {
+      "lump": "CAAT05",
+      "previous": "CAAT05",
+      "kind": "campaign"
+    },
+    "atlas_caat06": {
+      "lump": "CAAT06",
+      "previous": "CAAT06",
+      "kind": "campaign"
+    },
+    "atlas_caat07": {
+      "lump": "CAAT07",
+      "previous": "CAAT07",
+      "kind": "campaign"
+    },
+    "atlas_caat08": {
+      "lump": "CAAT08",
+      "previous": "CAAT08",
+      "kind": "campaign"
+    },
+    "atlas_caat09": {
+      "lump": "CAAT09",
+      "previous": "CAAT09",
+      "kind": "campaign"
+    },
+    "atlas_caat10": {
+      "lump": "CAAT10",
+      "previous": "CAAT10",
+      "kind": "campaign"
+    },
+    "atlas_caat11": {
+      "lump": "CAAT11",
+      "previous": "CAAT11",
+      "kind": "campaign"
+    },
+    "atlas_caat12": {
+      "lump": "CAAT12",
+      "previous": "CAAT12",
+      "kind": "campaign"
+    },
+    "atlas_caat13": {
+      "lump": "CAAT13",
+      "previous": "CAAT13",
+      "kind": "campaign"
+    },
+    "atlas_caat14": {
+      "lump": "CAAT14",
+      "previous": "CAAT14",
+      "kind": "campaign"
+    },
+    "atlas_caat15": {
+      "lump": "CAAT15",
+      "previous": "CAAT15",
+      "kind": "campaign"
+    },
+    "atlas_caat16": {
+      "lump": "CAAT16",
+      "previous": "CAAT16",
+      "kind": "campaign"
+    },
+    "atlas_caat17": {
+      "lump": "CAAT17",
+      "previous": "CAAT17",
+      "kind": "campaign"
+    },
+    "atlas_caat18": {
+      "lump": "CAAT18",
+      "previous": "CAAT18",
+      "kind": "campaign"
+    },
+    "atlas_caat19": {
+      "lump": "CAAT19",
+      "previous": "CAAT19",
+      "kind": "campaign"
+    },
+    "atlas_caat20": {
+      "lump": "CAAT20",
+      "previous": "CAAT20",
+      "kind": "campaign"
+    },
+    "atlas_caat21": {
+      "lump": "CAAT21",
+      "previous": "CAAT21",
+      "kind": "campaign"
+    },
+    "atlas_caat22": {
+      "lump": "CAAT22",
+      "previous": "CAAT22",
+      "kind": "campaign"
+    },
+    "atlas_caat23": {
+      "lump": "CAAT23",
+      "previous": "CAAT23",
+      "kind": "campaign"
+    },
+    "atlas_caat24": {
+      "lump": "CAAT24",
+      "previous": "CAAT24",
+      "kind": "campaign"
+    },
+    "atlas_caat25": {
+      "lump": "CAAT25",
+      "previous": "CAAT25",
+      "kind": "campaign"
+    },
+    "atlas_caat26": {
+      "lump": "CAAT26",
+      "previous": "CAAT26",
+      "kind": "campaign"
+    },
+    "atlas_caat27": {
+      "lump": "CAAT27",
+      "previous": "CAAT27",
+      "kind": "campaign"
+    },
+    "atlas_caat28": {
+      "lump": "CAAT28",
+      "previous": "CAAT28",
+      "kind": "campaign"
+    },
+    "atlas_caat29": {
+      "lump": "CAAT29",
+      "previous": "CAAT29",
+      "kind": "campaign"
+    },
+    "atlas_caat30": {
+      "lump": "CAAT30",
+      "previous": "CAAT30",
+      "kind": "campaign"
+    },
+    "atlas_caat31": {
+      "lump": "CAAT31",
+      "previous": "CAAT31",
+      "kind": "campaign"
+    },
+    "atlas_caat32": {
+      "lump": "CAAT32",
+      "previous": "CAAT32",
+      "kind": "campaign"
+    },
+    "atlas_caat33": {
+      "lump": "CAAT33",
+      "previous": "CAAT33",
+      "kind": "campaign"
+    },
+    "atlas_caat34": {
+      "lump": "CAAT34",
+      "previous": "CAAT34",
+      "kind": "campaign"
+    },
+    "atlas_caat35": {
+      "lump": "CAAT35",
+      "previous": "CAAT35",
+      "kind": "campaign"
+    },
+    "atlas_caat36": {
+      "lump": "CAAT36",
+      "previous": "CAAT36",
+      "kind": "campaign"
+    },
+    "atlas_caat37": {
+      "lump": "CAAT37",
+      "previous": "CAAT37",
+      "kind": "campaign"
+    },
+    "atlas_caat38": {
+      "lump": "CAAT38",
+      "previous": "CAAT38",
+      "kind": "campaign"
+    },
+    "atlas_caat39": {
+      "lump": "CAAT39",
+      "previous": "CAAT39",
+      "kind": "campaign"
+    },
+    "atlas_caat40": {
+      "lump": "CAAT40",
+      "previous": "CAAT40",
+      "kind": "campaign"
+    },
+    "atlas_caat41": {
+      "lump": "CAAT41",
+      "previous": "CAAT41",
+      "kind": "campaign"
+    },
+    "atlas_caat42": {
+      "lump": "CAAT42",
+      "previous": "CAAT42",
+      "kind": "campaign"
+    },
+    "atlas_caat43": {
+      "lump": "CAAT43",
+      "previous": "CAAT43",
+      "kind": "campaign"
+    },
+    "atlas_caat44": {
+      "lump": "CAAT44",
+      "previous": "CAAT44",
+      "kind": "campaign"
+    },
+    "atlas_caat45": {
+      "lump": "CAAT45",
+      "previous": "CAAT45",
+      "kind": "campaign"
+    },
+    "atlas_caat46": {
+      "lump": "CAAT46",
+      "previous": "CAAT46",
+      "kind": "campaign"
+    },
+    "atlas_caat47": {
+      "lump": "CAAT47",
+      "previous": "CAAT47",
+      "kind": "campaign"
+    },
+    "atlas_caat48": {
+      "lump": "CAAT48",
+      "previous": "CAAT48",
+      "kind": "campaign"
+    },
+    "atlas_caat49": {
+      "lump": "CAAT49",
+      "previous": "CAAT49",
+      "kind": "campaign"
+    },
+    "atlas_caat50": {
+      "lump": "CAAT50",
+      "previous": "CAAT50",
+      "kind": "campaign"
+    },
+    "atlas_caat51": {
+      "lump": "CAAT51",
+      "previous": "CAAT51",
+      "kind": "campaign"
+    },
+    "atlas_caat52": {
+      "lump": "CAAT52",
+      "previous": "CAAT52",
+      "kind": "campaign"
+    },
+    "atlas_caat53": {
+      "lump": "CAAT53",
+      "previous": "CAAT53",
+      "kind": "campaign"
+    },
+    "atlas_caat54": {
+      "lump": "CAAT54",
+      "previous": "CAAT54",
+      "kind": "campaign"
+    },
+    "atlas_caat55": {
+      "lump": "CAAT55",
+      "previous": "CAAT55",
+      "kind": "campaign"
+    },
+    "atlas_caat56": {
+      "lump": "CAAT56",
+      "previous": "CAAT56",
+      "kind": "campaign"
+    },
+    "atlas_caat57": {
+      "lump": "CAAT57",
+      "previous": "CAAT57",
+      "kind": "campaign"
+    },
+    "atlas_caat58": {
+      "lump": "CAAT58",
+      "previous": "CAAT58",
+      "kind": "campaign"
+    },
+    "atlas_caat59": {
+      "lump": "CAAT59",
+      "previous": "CAAT59",
+      "kind": "campaign"
+    },
+    "atlas_caat60": {
+      "lump": "CAAT60",
+      "previous": "CAAT60",
+      "kind": "campaign"
+    },
+    "atlas_caat61": {
+      "lump": "CAAT61",
+      "previous": "CAAT61",
+      "kind": "campaign"
+    },
+    "atlas_caat62": {
+      "lump": "CAAT62",
+      "previous": "CAAT62",
+      "kind": "campaign"
+    },
+    "atlas_caat63": {
+      "lump": "CAAT63",
+      "previous": "CAAT63",
+      "kind": "campaign"
+    },
+    "atlas_caat64": {
+      "lump": "CAAT64",
+      "previous": "CAAT64",
+      "kind": "campaign"
+    },
+    "atlas_caat65": {
+      "lump": "CAAT65",
+      "previous": "CAAT65",
+      "kind": "campaign"
+    },
+    "atlas_caat66": {
+      "lump": "CAAT66",
+      "previous": "CAAT66",
+      "kind": "campaign"
+    },
+    "atlas_caat67": {
+      "lump": "CAAT67",
+      "previous": "CAAT67",
+      "kind": "campaign"
+    },
+    "atlas_caat68": {
+      "lump": "CAAT68",
+      "previous": "CAAT68",
+      "kind": "campaign"
+    },
+    "atlas_caat69": {
+      "lump": "CAAT69",
+      "previous": "CAAT69",
+      "kind": "campaign"
+    },
+    "atlas_caat70": {
+      "lump": "CAAT70",
+      "previous": "CAAT70",
+      "kind": "campaign"
+    },
+    "atlas_caat71": {
+      "lump": "CAAT71",
+      "previous": "CAAT71",
+      "kind": "campaign"
+    },
+    "atlas_caat72": {
+      "lump": "CAAT72",
+      "previous": "CAAT72",
+      "kind": "campaign"
+    },
+    "atlas_caat73": {
+      "lump": "CAAT73",
+      "previous": "CAAT73",
+      "kind": "campaign"
+    },
+    "atlas_caat74": {
+      "lump": "CAAT74",
+      "previous": "CAAT74",
+      "kind": "campaign"
+    },
+    "atlas_caat75": {
+      "lump": "CAAT75",
+      "previous": "CAAT75",
+      "kind": "campaign"
+    },
+    "atlas_caat76": {
+      "lump": "CAAT76",
+      "previous": "CAAT76",
+      "kind": "campaign"
+    },
+    "atlas_caat77": {
+      "lump": "CAAT77",
+      "previous": "CAAT77",
+      "kind": "campaign"
+    },
+    "atlas_caat78": {
+      "lump": "CAAT78",
+      "previous": "CAAT78",
+      "kind": "campaign"
+    },
+    "atlas_caat79": {
+      "lump": "CAAT79",
+      "previous": "CAAT79",
+      "kind": "campaign"
+    },
+    "atlas_caat80": {
+      "lump": "CAAT80",
+      "previous": "CAAT80",
+      "kind": "campaign"
     }
   },
   "private_interiors": "CAH000 through CAH159 retain their identities and link to port",

@@ -1,6 +1,15 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.21** - 2026-11-28.
+Documentation version: **5.18.22** - 2026-11-28.
+
+## 5.18.22 - Atlas navigation and capture review (#937)
+
+Use the arrows to travel. Walking between the four sectors of either large city keeps the player in the same level. The core streets and services of MAP03 and CABAIRES retain their saved geometry. The outer neighborhoods share the campaign hub. Travel uses the existing consent and justice machinery. On the outskirts of Barracas the occupation check still applies to departure.
+
+Each numbered sign identifies a landmark. Use it to read the local evidence and a bearing to the next landmark. At an evidence puzzle, compare the marks at sites 2 and 3 and apply the common setting at P. The market uses labeled weights, flood mechanisms use water levels and the railway uses siding positions. A wrong emblem leaves the source and crossing untouched. Some sites require a third record, both witnesses or an encounter first. The personal capture and the unified Tarot use the existing services. Returns and saves preserve the shared resolution. The ten optional Tarot passages check the corresponding active power. Each marked urban district has its own clue and mechanism. The market scale balances, the mill wheels turn and the train aligns with the siding when the local evidence agrees. Flood gauges put the water marks beside the route. The flooded landing on each of sheets 68 through 71 uses native GZDoom immersion and oxygen rules. Locks, bells and adjoining passages provide breathable points.
+
+The ship at sheet 78 requires a navigation pass. The lunar journey and the atrium are open before the final Tarot is complete. At the crater, the World requires the other 77 personal acquisitions. At the palace, the existing same-participant eligibility predicate governs the audience. The encounter proposal is in PROJECT.
+
 
 ## Worn helmet appearance (#932)
 

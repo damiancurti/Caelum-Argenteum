@@ -94,10 +94,13 @@ def build(root=ROOT):
         row['chapter'] = plan['chapter_order'][site['capitulo']]
         row['atlas_region'] = site['region_id']
         if row['acquisition_status'] == 'exact_assignment_required':
-            row['acquisition_status'] = 'atlas_destination_assigned'
+            row['acquisition_status'] = 'atlas_source_in_review'
+            row['source_map'] = 'CABAPLAN' if site['numero']==4 else site['lump']
     report['unassigned_chapter_ids'] = []
     report['unassigned_destination_ids'] = []
-    report['unassigned_acquisition_ids'] = [r['card_id'] for r in rows if r['acquisition_status'] == 'atlas_destination_assigned']
+    report['unassigned_acquisition_ids'] = []
+    report['source_ids_in_review'] = [r['card_id'] for r in rows if r['acquisition_status'] == 'atlas_source_in_review']
+    report['complete'] = False
     return {'schema_revision': 2, 'issue': 456, 'runtime_enabled': False,
             'input_hash_format': 'SHA-256 of canonical-LF text bytes; any UTF-8 BOM is preserved.',
             'inputs': {name: hashlib.sha256(blob.replace(b'\r\n', b'\n')).hexdigest() for name, blob in zip((*INPUTS, CATALOGUE.as_posix()), [*blobs, (root / CATALOGUE).read_bytes()])},

@@ -62,6 +62,7 @@ class CaelumCooperativeTravelMenu : ListMenu
             :vote.Kind==CaelumCooperativeTravel.LIMBO?L("CA_FOOL_JOURNEY_DESTINATION")
             :vote.Kind==CaelumCooperativeTravel.LIMBO_RETURN?L("CA_FOOL_JOURNEY_RETURN")
             :vote.Kind==CaelumCooperativeTravel.TUTORIAL?L("CA_COOP_RETURN_DESTINATION")
+            :vote.Kind==CaelumCooperativeTravel.ATLAS && vote.AtlasPortal!=null?vote.AtlasPortal.TargetName()
             :vote.Kind==CaelumCooperativeTravel.HOUSE?L("CA_COOP_TRAVEL_HOUSE")
             :L(CaelumWorldCatalogue.ConnectionNameKey(vote.Connection));
         if(vote.Kind==CaelumCooperativeTravel.DISEMBARK)
