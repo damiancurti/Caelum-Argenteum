@@ -10,6 +10,8 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"assets/generators"))
 from campaign_atlas import destinations
+sys.path.insert(0,str(ROOT))
+from atlas_save_compat import overlay_for
 
 
 def main():
@@ -19,7 +21,7 @@ def main():
     if args.game:
         game=args.game.resolve(strict=True)
     else:
-        directory=ROOT/"build/CaelumArgenteum-5.18.22-prueba"
+        directory=ROOT/"build/CaelumArgenteum-5.18.24-review"
         game=directory/"caelum_argenteum.ipk3"
         if not game.is_file():
             directory.parent.mkdir(exist_ok=True,parents=True)
@@ -72,7 +74,9 @@ def main():
                 for i,save in enumerate(saves,1):print(i,save.name)
                 choice=input("Guardado > ").strip()
                 if not choice.isdecimal() or not 1<=int(choice)<=len(saves):continue
-                entry=["-loadgame",saves[int(choice)-1].name]
+                saved=saves[int(choice)-1]
+                compat=overlay_for(saved,game,folder/"atlas-compatibility")
+                entry=(["-file",str(compat)] if compat else [])+["-loadgame",saved.name]
             else:
                 if key.isdecimal():key=str(int(key))
                 if key not in keys:print("Escribí un número del 1 al 80, 3b o 4b.");continue

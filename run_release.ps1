@@ -76,6 +76,10 @@ if ($LoadSave) {
     if (-not (Test-Path -LiteralPath (Join-Path $ProfilePath $LoadSave) -PathType Leaf)) {
         throw "Save not found in the selected profile: $LoadSave"
     }
+    $AtlasSupport = Join-Path $PSScriptRoot 'atlas_save_compat.py'
+    $AtlasOverlay = & $Python $AtlasSupport (Join-Path $ProfilePath $LoadSave) $PackagePath (Join-Path $ProfilePath 'atlas-compatibility')
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to verify the saved atlas geometry.' }
+    if ($AtlasOverlay) { $EngineArguments += @('-file', $AtlasOverlay) }
     $EngineArguments += @('-loadgame', $LoadSave)
 }
 Write-Host 'Caelum Argenteum - independent review beta'

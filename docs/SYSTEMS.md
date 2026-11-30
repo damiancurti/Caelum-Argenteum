@@ -1,6 +1,11 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.23** - 2026-11-28.
+Documentation version: **5.18.24** - 2026-11-28.
+
+## Atlas house entrances
+
+Use a wooden street door from either side to lower its solid panel. It returns after the native delay. A sill allows a view into the room above 64 map units. The ceiling is at 160 units and the upper roof surface is at 184. The original city cores retain their own doors.
+
 
 ## 5.18.22 - Atlas navigation and capture review (#937)
 
