@@ -10,6 +10,8 @@ Each of the twelve armour pieces has fourteen body fits in both its normal and a
 
 A seated comparison uncovered thigh vertices following a nearby hand. The trouser rig now uses leg references for those vertices. Eight bodies required corrections; all fourteen retained their neutral trouser shape. The worn armour was rebaked from the corrected limbs. In the seated samples the arm no longer pulls the lap into a spike. The regression is recorded under CA-KP-253 and in `assets/validation_fitted_armour/`.
 
+The final muted GZDoom 4.14.2 review covered 714 individual or matching-set views, 168 mixed-set views and 126 running or gesture samples over the fourteen bodies. Each of the twelve pieces showed the silver and gold finishes on the wearer and on the ground in 72 tier views. Regular and close floor cameras frame the short shoes and magic gloves. An imported MAP01 save kept its dagger, buckler and light glove identities and tiers after loading and resaving. The comparison plates and measurements are in `assets/validation_armour_coverage/`.
+
 ## 5.18.51 - Wand, utility staff and scepter proportions (#997)
 
 The wand uses the dagger as its length reference. The utility staff and scepter have slimmer shafts. The modular fitting room uses the campaign name Varita. The held models, action frames and ground pickups share the updated proportions.

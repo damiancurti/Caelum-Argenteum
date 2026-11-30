@@ -1,0 +1,1038 @@
+{
+  "baseline_sha256": "78c08d0158b9ca566095ddd5a709bec3b7cee99fc9a10e4098310a9143f1bea4",
+  "shipping_equivalence": null,
+  "game_sha256": "61e049d82d0aba4f17bb91cea6a3458ecc360b9fe801386692f50d5b090f5e19",
+  "floor_fixture_sha256": "ffd04e28dbaa076ad83d3a9f45e4ed85ee3a91bd40953016fab5030d7cc089cf",
+  "all_body_session_fixture_sha256": [
+    "5fa7f8f0ce2b38efc37446362a8787aeeb19bbb0768412af66433dbd3728c814"
+  ],
+  "motion_session_fixture_sha256": [
+    "ffd04e28dbaa076ad83d3a9f45e4ed85ee3a91bd40953016fab5030d7cc089cf"
+  ],
+  "floor_framing": {
+    "native_viewpoint_above_actor": [
+      8.0
+    ],
+    "image_size": [
+      1520,
+      825
+    ],
+    "bounds_xyxy": {
+      "3/0": [
+        649,
+        265,
+        880,
+        620
+      ],
+      "3/1": [
+        625,
+        229,
+        912,
+        658
+      ],
+      "4/0": [
+        685,
+        332,
+        845,
+        489
+      ],
+      "4/1": [
+        679,
+        325,
+        852,
+        491
+      ],
+      "5/0": [
+        623,
+        321,
+        885,
+        549
+      ],
+      "5/1": [
+        601,
+        301,
+        907,
+        578
+      ]
+    }
+  },
+  "motion": {
+    "frames": 126,
+    "minimum_adjacent_change": 11940,
+    "per_form": {
+      "0": [
+        37799,
+        37685,
+        45696,
+        14426,
+        22098,
+        19072,
+        18682
+      ],
+      "1": [
+        33260,
+        30607,
+        36576,
+        11940,
+        20786,
+        16649,
+        14028
+      ],
+      "2": [
+        35088,
+        35119,
+        39744,
+        16310,
+        23829,
+        20384,
+        19035
+      ],
+      "3": [
+        33188,
+        31484,
+        36702,
+        13311,
+        23399,
+        18852,
+        16109
+      ],
+      "4": [
+        39716,
+        39114,
+        47688,
+        15144,
+        23223,
+        19894,
+        19387
+      ],
+      "5": [
+        35289,
+        32369,
+        39081,
+        13160,
+        21898,
+        17493,
+        15194
+      ],
+      "6": [
+        33566,
+        33518,
+        37750,
+        16302,
+        23768,
+        20638,
+        19178
+      ],
+      "7": [
+        32783,
+        30610,
+        35842,
+        13182,
+        23037,
+        18843,
+        16114
+      ],
+      "8": [
+        36737,
+        35931,
+        45354,
+        14639,
+        22489,
+        19734,
+        19150
+      ],
+      "9": [
+        32005,
+        29228,
+        34988,
+        11980,
+        20808,
+        16736,
+        14066
+      ],
+      "10": [
+        34273,
+        34251,
+        38569,
+        16200,
+        23547,
+        20539,
+        19045
+      ],
+      "11": [
+        32677,
+        30843,
+        36318,
+        13055,
+        22881,
+        18821,
+        15851
+      ],
+      "12": [
+        37402,
+        37018,
+        45243,
+        14836,
+        22016,
+        19749,
+        19248
+      ],
+      "13": [
+        33092,
+        30483,
+        35856,
+        12249,
+        20475,
+        17103,
+        14487
+      ]
+    }
+  },
+  "engine": "GZDoom 4.14.2 Vulkan, -nosound",
+  "previous_views": 714,
+  "release_views": 714,
+  "mixed_views": 168,
+  "tier_views": 72,
+  "poses": [
+    "standing frame 0",
+    "seated frame 16",
+    "native Reach action bank, sample 7"
+  ],
+  "families": [
+    "Human",
+    "Caelith",
+    "Goblin",
+    "Wolf",
+    "Bear",
+    "Puma",
+    "Jaguar"
+  ],
+  "sexes": [
+    "male",
+    "female"
+  ],
+  "native_footprint_to_previous_min_median_max": {
+    "Torso Magic": [
+      2.044,
+      2.363,
+      2.984
+    ],
+    "Torso Light": [
+      1.578,
+      1.899,
+      2.854
+    ],
+    "Torso Medium": [
+      1.684,
+      1.953,
+      2.73
+    ],
+    "Torso Heavy": [
+      2.197,
+      2.472,
+      3.896
+    ],
+    "Hands Magic": [
+      0.16,
+      0.262,
+      0.321
+    ],
+    "Hands Light": [
+      0.277,
+      0.355,
+      0.485
+    ],
+    "Hands Medium": [
+      0.723,
+      0.934,
+      1.39
+    ],
+    "Hands Heavy": [
+      0.824,
+      1.022,
+      1.503
+    ],
+    "Feet Magic": [
+      0.834,
+      0.907,
+      0.955
+    ],
+    "Feet Light": [
+      0.9,
+      0.946,
+      0.995
+    ],
+    "Feet Medium": [
+      1.375,
+      1.407,
+      1.617
+    ],
+    "Feet Heavy": [
+      1.426,
+      1.46,
+      1.552
+    ]
+  },
+  "method": "Differences from the same bare body use a 14/255 channel threshold. The intersection over union checks whether the visual footprint of one outfit matches the union of its three isolated parts. All captures assert the compiled player profile, actual worn slot keys and animation bank; a render stamp identifies every frame. Projected areas include occlusion and material coverage and complement the separate rig/mesh measurements.",
+  "joint_samples": {
+    "subject": "Unarmoured human female reference",
+    "radius_pixels": 7,
+    "values_by_pose_and_armour_type": {
+      "Torso / shoulder": [
+        [
+          0.929,
+          0.871,
+          0.978,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.796,
+          0.564,
+          0.658,
+          0.911
+        ]
+      ],
+      "Torso / elbow": [
+        [
+          1.0,
+          1.0,
+          0.987,
+          0.991
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.698,
+          0.622,
+          0.742,
+          0.889
+        ]
+      ],
+      "Torso / forearm": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.996
+        ],
+        [
+          1.0,
+          0.924,
+          0.924,
+          0.924
+        ],
+        [
+          1.0,
+          0.991,
+          1.0,
+          1.0
+        ]
+      ],
+      "Torso / thigh": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.991,
+          0.876,
+          0.947
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Torso / knee": [
+        [
+          1.0,
+          0.0,
+          0.6,
+          0.662
+        ],
+        [
+          1.0,
+          0.0,
+          0.973,
+          0.996
+        ],
+        [
+          1.0,
+          0.0,
+          0.938,
+          0.88
+        ]
+      ],
+      "Hands / hand": [
+        [
+          0.52,
+          0.533,
+          0.582,
+          0.956
+        ],
+        [
+          0.902,
+          0.916,
+          0.924,
+          0.956
+        ],
+        [
+          0.796,
+          0.818,
+          0.822,
+          0.893
+        ]
+      ],
+      "Hands / wrist": [
+        [
+          0.089,
+          0.867,
+          0.964,
+          0.96
+        ],
+        [
+          0.653,
+          0.809,
+          0.818,
+          0.804
+        ],
+        [
+          0.52,
+          0.756,
+          0.729,
+          0.778
+        ]
+      ],
+      "Hands / forearm": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.058,
+          0.978,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Hands / elbow": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.911,
+          0.982
+        ],
+        [
+          0.062,
+          0.049,
+          0.178,
+          0.378
+        ]
+      ],
+      "Feet / foot": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.902,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Feet / ankle": [
+        [
+          1.0,
+          0.942,
+          0.96,
+          0.898
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.996
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Feet / knee": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.053,
+          0.071
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "method": "Fraction of a fixed 15 by 15 native-render window differing from the bare body at the same joint and pose. Camera occlusion, shading and coverage all affect these fractions. The corresponding piece and pose plates show the geometry around each area."
+  },
+  "viewport_and_composition": {
+    "minimum": 0.9917,
+    "at": [
+      7,
+      0,
+      3,
+      false
+    ],
+    "weak": [],
+    "viewport_edges": []
+  },
+  "previous_composition": {
+    "minimum": 0.997,
+    "at": [
+      8,
+      1,
+      3,
+      false
+    ],
+    "weak": [],
+    "viewport_edges": []
+  },
+  "finishes": {
+    "0/3/0/0": {
+      "switches": [
+        {
+          "changed": 8798,
+          "bright_neutral_or_cool": 8797,
+          "warm_gold": 0
+        },
+        {
+          "changed": 7041,
+          "bright_neutral_or_cool": 157,
+          "warm_gold": 6615
+        }
+      ],
+      "crop": [
+        580,
+        237,
+        946,
+        787
+      ]
+    },
+    "0/3/0/1": {
+      "switches": [
+        {
+          "changed": 6024,
+          "bright_neutral_or_cool": 6020,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4648,
+          "bright_neutral_or_cool": 77,
+          "warm_gold": 4355
+        }
+      ],
+      "crop": [
+        615,
+        235,
+        906,
+        652
+      ]
+    },
+    "0/3/1/0": {
+      "switches": [
+        {
+          "changed": 5655,
+          "bright_neutral_or_cool": 5168,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3497,
+          "bright_neutral_or_cool": 149,
+          "warm_gold": 2451
+        }
+      ],
+      "crop": [
+        600,
+        276,
+        926,
+        666
+      ]
+    },
+    "0/3/1/1": {
+      "switches": [
+        {
+          "changed": 5049,
+          "bright_neutral_or_cool": 4547,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3053,
+          "bright_neutral_or_cool": 134,
+          "warm_gold": 2178
+        }
+      ],
+      "crop": [
+        603,
+        272,
+        922,
+        638
+      ]
+    },
+    "0/3/2/0": {
+      "switches": [
+        {
+          "changed": 69817,
+          "bright_neutral_or_cool": 69591,
+          "warm_gold": 0
+        },
+        {
+          "changed": 20901,
+          "bright_neutral_or_cool": 673,
+          "warm_gold": 18462
+        }
+      ],
+      "crop": [
+        581,
+        260,
+        956,
+        745
+      ]
+    },
+    "0/3/2/1": {
+      "switches": [
+        {
+          "changed": 48908,
+          "bright_neutral_or_cool": 48705,
+          "warm_gold": 0
+        },
+        {
+          "changed": 15244,
+          "bright_neutral_or_cool": 547,
+          "warm_gold": 13266
+        }
+      ],
+      "crop": [
+        602,
+        250,
+        935,
+        638
+      ]
+    },
+    "0/3/3/0": {
+      "switches": [
+        {
+          "changed": 92479,
+          "bright_neutral_or_cool": 91946,
+          "warm_gold": 0
+        },
+        {
+          "changed": 29741,
+          "bright_neutral_or_cool": 1027,
+          "warm_gold": 26293
+        }
+      ],
+      "crop": [
+        571,
+        240,
+        968,
+        752
+      ]
+    },
+    "0/3/3/1": {
+      "switches": [
+        {
+          "changed": 64255,
+          "bright_neutral_or_cool": 63731,
+          "warm_gold": 0
+        },
+        {
+          "changed": 21205,
+          "bright_neutral_or_cool": 818,
+          "warm_gold": 18455
+        }
+      ],
+      "crop": [
+        595,
+        242,
+        942,
+        642
+      ]
+    },
+    "0/4/0/0": {
+      "switches": [
+        {
+          "changed": 178,
+          "bright_neutral_or_cool": 175,
+          "warm_gold": 0
+        },
+        {
+          "changed": 149,
+          "bright_neutral_or_cool": 2,
+          "warm_gold": 141
+        }
+      ],
+      "crop": [
+        613,
+        487,
+        908,
+        579
+      ]
+    },
+    "0/4/0/1": {
+      "switches": [
+        {
+          "changed": 1235,
+          "bright_neutral_or_cool": 1216,
+          "warm_gold": 0
+        },
+        {
+          "changed": 609,
+          "bright_neutral_or_cool": 9,
+          "warm_gold": 580
+        }
+      ],
+      "crop": [
+        670,
+        318,
+        860,
+        478
+      ]
+    },
+    "0/4/1/0": {
+      "switches": [
+        {
+          "changed": 1520,
+          "bright_neutral_or_cool": 1150,
+          "warm_gold": 0
+        },
+        {
+          "changed": 996,
+          "bright_neutral_or_cool": 36,
+          "warm_gold": 664
+        }
+      ],
+      "crop": [
+        605,
+        457,
+        921,
+        602
+      ]
+    },
+    "0/4/1/1": {
+      "switches": [
+        {
+          "changed": 7908,
+          "bright_neutral_or_cool": 6652,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4261,
+          "bright_neutral_or_cool": 131,
+          "warm_gold": 3324
+        }
+      ],
+      "crop": [
+        618,
+        280,
+        913,
+        539
+      ]
+    },
+    "0/4/2/0": {
+      "switches": [
+        {
+          "changed": 4421,
+          "bright_neutral_or_cool": 4416,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1763,
+          "bright_neutral_or_cool": 112,
+          "warm_gold": 1273
+        }
+      ],
+      "crop": [
+        597,
+        397,
+        936,
+        583
+      ]
+    },
+    "0/4/2/1": {
+      "switches": [
+        {
+          "changed": 16619,
+          "bright_neutral_or_cool": 16618,
+          "warm_gold": 0
+        },
+        {
+          "changed": 4670,
+          "bright_neutral_or_cool": 277,
+          "warm_gold": 3592
+        }
+      ],
+      "crop": [
+        585,
+        258,
+        947,
+        580
+      ]
+    },
+    "0/4/3/0": {
+      "switches": [
+        {
+          "changed": 11060,
+          "bright_neutral_or_cool": 10507,
+          "warm_gold": 1
+        },
+        {
+          "changed": 4731,
+          "bright_neutral_or_cool": 148,
+          "warm_gold": 4247
+        }
+      ],
+      "crop": [
+        595,
+        393,
+        938,
+        607
+      ]
+    },
+    "0/4/3/1": {
+      "switches": [
+        {
+          "changed": 37643,
+          "bright_neutral_or_cool": 36239,
+          "warm_gold": 0
+        },
+        {
+          "changed": 17075,
+          "bright_neutral_or_cool": 412,
+          "warm_gold": 15648
+        }
+      ],
+      "crop": [
+        583,
+        253,
+        949,
+        599
+      ]
+    },
+    "0/5/0/0": {
+      "switches": [
+        {
+          "changed": 4062,
+          "bright_neutral_or_cool": 4056,
+          "warm_gold": 0
+        },
+        {
+          "changed": 3177,
+          "bright_neutral_or_cool": 41,
+          "warm_gold": 3043
+        }
+      ],
+      "crop": [
+        646,
+        564,
+        852,
+        661
+      ]
+    },
+    "0/5/0/1": {
+      "switches": [
+        {
+          "changed": 16042,
+          "bright_neutral_or_cool": 16014,
+          "warm_gold": 2
+        },
+        {
+          "changed": 11078,
+          "bright_neutral_or_cool": 70,
+          "warm_gold": 10863
+        }
+      ],
+      "crop": [
+        598,
+        351,
+        900,
+        570
+      ]
+    },
+    "0/5/1/0": {
+      "switches": [
+        {
+          "changed": 5018,
+          "bright_neutral_or_cool": 5016,
+          "warm_gold": 0
+        },
+        {
+          "changed": 1885,
+          "bright_neutral_or_cool": 94,
+          "warm_gold": 1489
+        }
+      ],
+      "crop": [
+        645,
+        522,
+        855,
+        662
+      ]
+    },
+    "0/5/1/1": {
+      "switches": [
+        {
+          "changed": 17844,
+          "bright_neutral_or_cool": 17841,
+          "warm_gold": 0
+        },
+        {
+          "changed": 5641,
+          "bright_neutral_or_cool": 246,
+          "warm_gold": 4597
+        }
+      ],
+      "crop": [
+        601,
+        280,
+        926,
+        584
+      ]
+    },
+    "0/5/2/0": {
+      "switches": [
+        {
+          "changed": 23300,
+          "bright_neutral_or_cool": 23285,
+          "warm_gold": 0
+        },
+        {
+          "changed": 6970,
+          "bright_neutral_or_cool": 234,
+          "warm_gold": 6130
+        }
+      ],
+      "crop": [
+        638,
+        399,
+        873,
+        667
+      ]
+    },
+    "0/5/2/1": {
+      "switches": [
+        {
+          "changed": 42461,
+          "bright_neutral_or_cool": 42433,
+          "warm_gold": 0
+        },
+        {
+          "changed": 12096,
+          "bright_neutral_or_cool": 367,
+          "warm_gold": 10704
+        }
+      ],
+      "crop": [
+        612,
+        247,
+        940,
+        657
+      ]
+    },
+    "0/5/3/0": {
+      "switches": [
+        {
+          "changed": 30496,
+          "bright_neutral_or_cool": 30169,
+          "warm_gold": 0
+        },
+        {
+          "changed": 10691,
+          "bright_neutral_or_cool": 372,
+          "warm_gold": 9273
+        }
+      ],
+      "crop": [
+        635,
+        396,
+        877,
+        674
+      ]
+    },
+    "0/5/3/1": {
+      "switches": [
+        {
+          "changed": 57975,
+          "bright_neutral_or_cool": 57076,
+          "warm_gold": 0
+        },
+        {
+          "changed": 20211,
+          "bright_neutral_or_cool": 675,
+          "warm_gold": 17657
+        }
+      ],
+      "crop": [
+        602,
+        245,
+        952,
+        656
+      ]
+    }
+  },
+  "finish_failures": [],
+  "plates": {
+    "native-pieces.jpg": "7410ff7248f845fda771e77cb76c0e4e1ce7b80cac1cf627e8614190814c9d0a",
+    "native-families.jpg": "6b863f1d39b57ef8d2743eeaa5c395f6302c136de4a1af0aef01bd276d49472c",
+    "native-mixed.jpg": "6f8be875be63b7122beee183f1a9ae84a6da30c9e77d3ba0cb7b2e073555abe0",
+    "native-joints.jpg": "95e1afae71bd62616b3a7e8c914f46c751b622c9dd503d00abf64134f30ec7e6",
+    "native-motion.jpg": "c42259e2a4663fc98336209963a3b7159f02eb1c31cd4a8e43601b4d96b304fe",
+    "native-seat.jpg": "251a95b57a8aea9dec3111c75f85bcdeeeeb09a77bd0e8af040648eb50b4bbd3",
+    "native-tiers.jpg": "a20060f0779985e97e260f597a17a8d915fda7423ec5a47ad654b57f8182411d"
+  }
+}
