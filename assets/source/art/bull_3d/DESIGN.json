@@ -1070,5 +1070,86 @@
     "withers_drop": 0.104,
     "shoulder_midline": -0.033,
     "shoulder_width_reduction": 0.15
+  },
+  "jaw_motion": {
+    "idle_max_degrees": 24,
+    "rest_max_degrees": 19,
+    "mandible_sections": [
+      [
+        0.281,
+        0.285,
+        0.06,
+        0.025
+      ],
+      [
+        0.307,
+        0.263,
+        0.083,
+        0.027
+      ],
+      [
+        0.356,
+        0.245,
+        0.087,
+        0.022
+      ],
+      [
+        0.399,
+        0.237,
+        0.087,
+        0.017
+      ],
+      [
+        0.441,
+        0.236,
+        0.081,
+        0.013
+      ],
+      [
+        0.463,
+        0.239,
+        0.076,
+        0.012
+      ],
+      [
+        0.48,
+        0.242,
+        0.047,
+        0.007
+      ]
+    ],
+    "palate_sections": [
+      [
+        0.329,
+        0.253,
+        0.035,
+        0.005
+      ],
+      [
+        0.368,
+        0.249,
+        0.071,
+        0.006
+      ],
+      [
+        0.41,
+        0.246,
+        0.083,
+        0.006
+      ],
+      [
+        0.451,
+        0.246,
+        0.079,
+        0.006
+      ],
+      [
+        0.472,
+        0.248,
+        0.06,
+        0.004
+      ]
+    ],
+    "authoring": "Rest closure and maximum opening alternate at the first and middle samples of the existing idle and rest loops."
   }
 }

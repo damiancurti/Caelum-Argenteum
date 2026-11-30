@@ -1,0 +1,106 @@
+{
+  "engine": "GZDoom 4.14.2, Windows 11, Vulkan, muted, inactive desktop",
+  "source": "CaelumArgenteum-5.18.46-entrega",
+  "source_sha256": "073101d236cb4464085d70a23abf967f6ee5126ae6ff09ba740af6bac2c5cbd8",
+  "candidate": "CaelumArgenteum-5.18.47-fauna-final",
+  "candidate_sha256": "d0ce66e16d0e7f8a02bd9ccc3afbb8b40e4dda1dd36bdfff3ec7eb8b78af5091",
+  "map": "MAP03",
+  "method": "The city supplies the horse. The observer spawns one production bull, then one production rat in its place. No actor state is assigned. The observer checks the rendered bank and game state at each simulation tic.",
+  "fresh_campaign": {
+    "horse": {
+      "sampled_tics": 93,
+      "frame_transitions": "ABCDABCDABCD",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 9,
+      "living_visible_at_rest_every_sample": true,
+      "sprite_bank": "CHRS",
+      "closed": "A",
+      "maximum_open": "C",
+      "model_sha256": "37ee43b7fab3bc38970801d7f18d3990d210bcba74c37baaf33ee9f5bf6f0172"
+    },
+    "bull": {
+      "sampled_tics": 177,
+      "frame_transitions": "DEFGHIJKLMNOPQRSTABCDEFGHIJKLMNOPQRSTABCDEFGH",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 4,
+      "living_visible_at_rest_every_sample": true,
+      "sprite_bank": "B300",
+      "closed": "A",
+      "maximum_open": "K",
+      "model_sha256": "48c4b1535f3f061dde08bb86b3c4c6a5232994ce69175f9560c69017f47cd621"
+    },
+    "rat": {
+      "sampled_tics": 112,
+      "frame_transitions": "ABCDABCDABCD",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 10,
+      "living_visible_at_rest_every_sample": true,
+      "sprite_bank": "RJAW",
+      "closed": "A",
+      "maximum_open": "C",
+      "model_sha256": "f3655b6785e5a13aaaa2c831396960d0b626cd1997b06d88d5603922cb1f14b2"
+    }
+  },
+  "historical_mount": {
+    "saved_on_previous": {
+      "sampled_tics": 43,
+      "frame_transitions": "A",
+      "minimum_state_tics": -1,
+      "maximum_state_tics": -1,
+      "living_visible_at_rest_every_sample": true
+    },
+    "original_mount": {
+      "map": "MAP03",
+      "number_of_mounts": 1,
+      "collision_parts": 2,
+      "scale": 0.4,
+      "position": [
+        -256.0,
+        14848.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "boarding": true
+    },
+    "loaded_on_candidate": {
+      "sampled_tics": 94,
+      "frame_transitions": "CDABCDABCDA",
+      "minimum_state_tics": 1,
+      "maximum_state_tics": 9,
+      "living_visible_at_rest_every_sample": true
+    },
+    "restored_mount": {
+      "map": "MAP03",
+      "number_of_mounts": 1,
+      "collision_parts": 2,
+      "scale": 0.4,
+      "position": [
+        -256.0,
+        14848.0,
+        0.0
+      ],
+      "yaw": 90.0,
+      "boarding": true
+    },
+    "save_sha256": "f172717980623a4751d221b421dd9a25dc2a083a604e8e6964a0217b9a762131",
+    "native_view": {
+      "view": "Fixed profile of the untouched horse after loading the .46 save",
+      "camera_xyz": [
+        -221.0,
+        14879.0,
+        44.17
+      ],
+      "image": "restored-mount.jpg",
+      "target_state_stamped_on_native_frame": {
+        "A": {
+          "elapsed_tics_in_state": 0,
+          "screenshot_sha256": "d07fa9d1d542b0b962873a156cc017cf9c97b1d890d0d858cbff9ca9cfaba7a6"
+        },
+        "C": {
+          "elapsed_tics_in_state": 0,
+          "screenshot_sha256": "e74a8d1fe9fe3334e7683b9d17cf83ea2bc6f028d9a906f93f42747922f54205"
+        }
+      }
+    }
+  }
+}

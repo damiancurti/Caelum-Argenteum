@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.46** - 2026-11-29.
+Documentation version: **5.18.47** - 2026-11-29.
+
+## 5.18.47 - Articulated animal mouths and caiman anatomy (#988)
+
+The twelve faunarium species have modeled lower jaws or beaks. The maned wolf folds both ears back against its head and nape. The broad-snouted caiman lifts its upper jaw as the lower jaw opens and has separate forelimb and hindlimb chains, five front digits and four hind digits with partial webbing.
+
+GZDoom 4.14.2 on Windows 11 with Vulkan and sound disabled rendered the twelve species with their mouths closed and open. The 57 marked gallery captures verified both poses and the return to movement for every species. Six additional views in the Iberá wetland (CAAT24) showed the caiman opening its jaws at the waterline, including from below the surface. The model audit checked the folded ear tips against the maned wolf's neck and verified the caiman's toe count and limb directions on both sides.
+
+In MAP03 the campaign horse, bull and giant rat cycled their jaw frames on their own. A parked horse loaded from 5.18.46 resumed animation at its saved position and could be ridden again. All 137 changed runtime resources matched the standalone package byte for byte. The project validator reported zero errors. Review captures and the campaign save test are in `assets/validation_animal_jaws/`. Author visual review remains pending under CA988-REVIEW.
 
 ## 5.18.46 - Port soldiers and road bandits in 3D (#985)
 

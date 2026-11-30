@@ -8,7 +8,13 @@ class CaelumRidingHorse : CaelumTravelVehicle
         BoardingPoint=LocalPoint(0,-40,0);Ready=ok;return ok;
     }
     Default {Scale 0.4;Height 64;Tag "$CA_TRANSPORT_HORSE";}
-    States {Spawn:CHRS A -1;Stop;}
+    override void Tick()
+    {
+        // Las monturas grabadas con la antigua pose indefinida retoman el mismo ciclo.
+        if (CurState == SpawnState && tics < 0) tics = SpawnState.Tics;
+        Super.Tick();
+    }
+    States {Spawn: CHRS ABCD 9; Loop;}
 }
 
 class CaelumSteamTrain : CaelumTravelVehicle

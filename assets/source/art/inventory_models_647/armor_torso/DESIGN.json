@@ -12529,7 +12529,7 @@
     }
   ],
   "source_sha256": {
-    "src/TEXTURES": "47176435b1e578aff29eba80f209a084578abb3b1cf572eede29d1b7182b55cd",
+    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "9208b475941230f72c0e4a7ae89a8524b060a6bb6ce09439aa3bddb8c2b950a9",
     "assets/generators/generate_inventory_articulated_weapons_models.py": "2dd9f7ddc4cf1ad708ee07b1e45d2d749934a1980125383b4e221f18a0a66efd",
     "assets/generators/generate_inventory_armor_helmets_models.py": "3492b7a039b9bd8e6820795865b2b2028440e8620fc0a968c7f907c873c9a02d",

@@ -38,4 +38,7 @@ Model CaelumRidingHorse
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex CHRS A 0 0
+    FrameIndex CHRS B 0 1
+    FrameIndex CHRS C 0 2
+    FrameIndex CHRS D 0 3
 }

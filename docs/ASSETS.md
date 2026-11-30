@@ -1,6 +1,17 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.46** - 2026-11-29.
+Documentation version: **5.18.47** - 2026-11-29.
+
+## Lower jaws, beaks and caiman limbs (#988)
+
+All twelve faunarium subjects use their campaign models. The lower bill moves
+beneath the fixed upper bill in the rhea, hornero and Andean condor. The caiman
+raises its skull during the gape and retains a broad upper snout, staggered
+teeth and a separate lower jaw. Its front elbows fold back, the rear knees
+fold forward and hindfoot webbing ends short of the toe tips. The maned wolf's
+ear roots overlap the head and the tips follow the nape. The faunarium can
+hold either end of the mouth movement for a side or three-quarter inspection.
+M frames the mouth in profile, and V frames the body from above.
 
 ## Port troops and road bandits in 3D (#985)
 

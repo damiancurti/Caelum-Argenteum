@@ -304,7 +304,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "2b81933d597b65c27632581892cf9bbf1cdaa22fdbe0047380c44e0e74889330",
+    "DESIGN.json": "07b880a46b54419ff7545e886b9218341c121b28cb40a7c58e42aeba318cf8e2",
     "PROVENANCE.json": "9ead4f477b6f451ddc96e1de065b80d4fd0a76baccf7c0a0949190ee88ce57b3"
   },
   "external_source_sha256": {
@@ -326,7 +326,7 @@
     "src/graphics/caelum/icons/ca_javelin.png": "a23d7bb4b2009ed4f50c53ff8134024f4b23ef521d4510d6664b88758acf64ee",
     "src/graphics/caelum/icons/ca_spear.png": "08eeb5a3e771be59e12bd3523358bf97ee18d2817daf091305d6527d3512b93b",
     "src/graphics/caelum/icons/ca_halberd.png": "c0481b3025dd4602f8ddca445c588d15421618f4cdefafa83f822814408fa41e",
-    "src/TEXTURES": "47176435b1e578aff29eba80f209a084578abb3b1cf572eede29d1b7182b55cd"
+    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841"
   },
   "generator_sha256": {
     "generate_inventory_ammunition_models.py": "aa7ffdc02cc126b116b87782ae962bdbb54e9bf060301344058aa4475f946b86",

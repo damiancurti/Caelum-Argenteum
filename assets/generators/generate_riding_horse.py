@@ -22,8 +22,8 @@ COLORS = [(130,70,42),(83,46,34),(36,29,26),(75,60,54),(65,57,50),
 def sculpture():
     mesh = Mesh()
 
-    def loft(rows, color=0, segments=16):
-        mesh.tube(rows, "horse", segments, 18, material=str(color))
+    def loft(rows, color=0, segments=16, part="horse"):
+        mesh.tube(rows, part, segments, 18, material=str(color))
 
     def oval(center, radii, color, rings=5, segments=12):
         mesh.ellipsoid(center, radii, "horse", str(color), rings, segments)
@@ -53,8 +53,15 @@ def sculpture():
     loft([(10,0,39,7.9,9.7),(15,0,46,7.1,9.1),(19,0,51.6,6.0,7.6),
           (22.6,0,56.3,4.9,6.2),(26.5,0,59.2,4.2,4.3),(28.6,0,59,3.4,3.3)],0)
     loft([(24.7,0,59.1,2.8,3.2),(27.9,0,58.2,4.3,5.1),(30.1,0,55.6,4,4.5),
-          (32.8,0,53.7,3.3,3.5),(36.1,0,51.5,2.8,2.6)],0)
-    loft([(34.2,0,52.5,2.7,2.55),(36.6,0,51.2,2.95,2.55),(38,0,50.5,2.5,1.75)],3)
+          (32.8,0,54.0,3.3,3.2),(36.1,0,52.0,2.8,2.1)],0)
+    loft([(34.2,0,52.85,2.7,2.2),(36.6,0,51.75,2.95,2.0),(38.33,0,51.05,2.5,1.2)],3)
+    # The cheeks carry the condyles. A tapered, closed lower jaw meets
+    # the upper muzzle at rest and exposes a narrow dark mouth as it drops.
+    loft([(26.7,0,56.3,1.8,1.55),(28.7,0,54.3,3.1,1.8),
+          (31.3,0,52.0,2.75,1.25),(34.4,0,50.2,2.4,.9),
+          (36.8,0,49.45,2.4,.76),(37.9,0,49.4,1.75,.42)],3,16,"jaw")
+    loft([(30.2,0,53.65,1.05,.13),(33.0,0,51.9,1.75,.22),
+          (36.2,0,50.22,2.12,.21),(37.68,0,49.84,1.36,.13)],2,12,"jaw")
     for side in (-1,1):
         y=side
         oval((27.9,3.49*y,56.7),(2.8,1.0,2.85),0)
@@ -158,7 +165,18 @@ def main():
             mesh.uv[i]=[(band*int(material)+2+(band-4)*(u%1))/tex.width,tone]
     mesh.faces=[("horse",triangle) for _,triangle in mesh.faces]
     pose=[(x,y,max(0,z)) for x,y,z in mesh.vertices]
-    model,_,_=md3(mesh,[pose],{"horse":"models/caelum/vehicles/riding_horse.png"})
+    frames = []
+    for degrees in (0, 11, 23, 11):
+        angle = math.radians(degrees)
+        c, s = math.cos(angle), math.sin(angle)
+        sample = []
+        for (x,y,z),part in zip(pose,mesh.parts):
+            if part == "jaw":
+                dx,dz = x-27.25,z-56.2
+                x,z = 27.25+c*dx+s*dz,56.2-s*dx+c*dz
+            sample.append((x,y,z))
+        frames.append(sample)
+    model,_,_=md3(mesh,frames,{"horse":"models/caelum/vehicles/riding_horse.png"})
     model=model[:8]+b"Caelum riding horse".ljust(64,b"\0")+model[72:]
     DEST.mkdir(exist_ok=True,parents=True)
     (DEST/"riding_horse.md3").write_bytes(model)

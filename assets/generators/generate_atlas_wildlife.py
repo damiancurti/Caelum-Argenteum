@@ -1,4 +1,5 @@
 """Build original animated low-poly Argentine wildlife and place small groups in native habitats."""
+import argparse
 import io
 import json
 import math
@@ -6,13 +7,15 @@ import random
 import struct
 from pathlib import Path
 from PIL import Image, ImageDraw, PngImagePlugin
-from shapely.geometry import Point
+from shapely import constrained_delaunay_triangles, get_parts
+from shapely.geometry import LineString, Point, box
+from shapely.ops import polygonize, unary_union
 
 from atlas_ecology import DATA, Habitat, inputs, vegetation, write_placements
 from campaign_atlas import ROOT, destinations
 from generate_nahuelito_model import Mesh, md3
 from animal_eye_socket import carve
-from native_wildlife_sculpt import sculpt, move_attachment
+from native_wildlife_sculpt import MOUTH_COLORS, move_attachment, pose_native_anatomy, sculpt
 
 WILDLIFE = json.loads((ROOT / "assets/campaign/ATLAS_WILDLIFE.json").read_bytes())
 PALETTES = {
@@ -23,6 +26,73 @@ PALETTES = {
 
 
 SPRITES={"Capybara":"ACPY","Rhea":"ARHE","Guanaco":"AGUA"}
+
+# Jaw condyle (X,Z), fall of the lip towards the nose, cheek blend length,
+# maximum gape in degrees. The last eight samples belong to the walk cycle.
+JAWS = {
+    "Capybara": ((20.5,20.6),-.085,2.5,22,(.06,.43,.87,1,.56,.12,0,0)),
+    "Rhea": ((17.3,54.95),-.075,1.2,29,(0,0,.2,.65,1,.62,.16,0)),
+    "Guanaco": ((19.2,55.9),-.095,2.1,24,(.12,.53,1,.70,.28,0,0,0)),
+}
+
+
+def split_mouth(mesh, kind):
+    """Separate the real muzzle surface at the lips; close both halves inside."""
+    (hx,hz),slope,_,_,_=JAWS[kind]
+    seam=lambda x:hz+slope*(x-hx)
+    edges=[]
+    faces=[]
+    cache={}
+
+    def vertex(sample,part,material):
+        key=(part,material,tuple(round(k,8) for k in sample))
+        if key not in cache:
+            cache[key]=mesh.vertex(sample[:3],sample[3:],part)
+        return cache[key]
+
+    def polygon(samples,part,material):
+        ids=[vertex(s,part,material) for s in samples]
+        for i in range(1,len(ids)-1):
+            tri=(ids[0],ids[i],ids[i+1])
+            if len(set(tri))==3:faces.append((str(material),tri))
+
+    for material,tri in mesh.faces:
+        if mesh.parts[tri[0]]!="muzzle":
+            faces.append((material,tri))
+            continue
+        samples=[(*mesh.vertices[i],*mesh.uv[i]) for i in tri]
+        upper=[];lower=[];crossings=[]
+        a=samples[-1]
+        for b in samples:
+            da=a[2]-seam(a[0]);db=b[2]-seam(b[0])
+            if (da<0<db) or (db<0<da):
+                fraction=da/(da-db)
+                meet=tuple(v+(w-v)*fraction for v,w in zip(a,b))
+                upper.append(meet);lower.append(meet);crossings.append(meet[:2])
+            if db>=0:upper.append(b)
+            if db<=0:lower.append(b)
+            if db==0:crossings.append(b[:2])
+            a=b
+        polygon(upper,"head",material)
+        polygon(lower,"jaw",material)
+        if len(crossings)==2:
+            edge=[tuple(round(v,7) for v in p) for p in crossings]
+            if edge[0]!=edge[1]:edges.append(LineString(edge))
+
+    # The skull and muzzle overlap. Union their actual cross-sections so the
+    # opening has one palate and one mouth floor, without internal face seams.
+    section=unary_union(list(polygonize(unary_union(edges))))
+    if section.is_empty:
+        raise ValueError(f"{kind}: the lip cut has no enclosed section")
+    _,bottom,right,top=section.bounds
+    opening=section.intersection(box(hx,bottom,right,top))
+    for patch in get_parts(constrained_delaunay_triangles(opening)):
+        xy=list(patch.exterior.coords)[:3]
+        if not patch.exterior.is_ccw:xy.reverse()
+        samples=[(x,y,seam(x),.48,.53) for x,y in xy]
+        polygon(samples,"jaw",6)
+        polygon(samples[::-1],"head",6)
+    mesh.faces=faces
 
 
 def build_model(kind, sprite_dir=None, species=None):
@@ -45,8 +115,13 @@ def build_model(kind, sprite_dir=None, species=None):
     if kind=="Capybara":
         oval((-2,0,15),(21,10.5,12))
         oval((11,0,19),(13,8.8,9))
-        oval((20,0,23),(10.5,7.4,7.2),0,"head")
-        oval((26,0,21),(7.2,6.3,4.9),2,"head")
+        oval((20,0,23),(10.5,7.4,7.2),0,"muzzle")
+        oval((26,0,21),(7.2,6.3,4.9),2,"muzzle")
+        split_mouth(mesh,kind)
+        oval((26.0,0,20.13),(4.75,2.85,.46),7,"jaw",5,12)
+        for side in (-1,1):
+            oval((31.25,side*.72,19.12),(.7,.56,1.27),8,"head",5,8)
+            oval((30.56,side*.68,19.79),(.57,.54,.79),8,"jaw",5,8)
         for side in (-1,1):
             oval((16,side*5.6,29.1),(2.7,1.2,3.0),2,"head")
             carve(mesh,"head",side,(23.7,25.7),(1.38,.87),.32,0,3,2,3)
@@ -63,8 +138,10 @@ def build_model(kind, sprite_dir=None, species=None):
                      (-15-j*1.7,side*(7.8+j*.23),28-j*.65,.6,.7)],j%2,"body")
             leg(0,side*4.9,24,-3,12,0,1,2.1,True)
         rod([(5,0,31,5,5),(9,0,39,3.5,4.4),(12,0,49,2.7,3.2),(15,0,56,2.7,3)],1,"head")
-        oval((16,0,55.5),(4.6,3.2,3.7),1,"head")
-        rod([(18,0,55.2,2.2,1.7),(24,0,54.5,.45,.45)],5,"head")
+        oval((16,0,55.5),(4.6,3.2,3.7),1,"muzzle")
+        rod([(18,0,55.2,2.2,1.7),(21.8,0,54.84,1.35,.90),(24.8,0,54.39,.18,.25)],5,"muzzle")
+        split_mouth(mesh,kind)
+        oval((20.25,0,54.73),(2.10,.73,.21),7,"jaw",4,10)
         for side in (-1,1):
             carve(mesh,"head",side,(17.7,56.4),(.93,.79),.23,1,3,5,3)
     if kind=="Guanaco":
@@ -72,8 +149,12 @@ def build_model(kind, sprite_dir=None, species=None):
         oval((0,0,28),(13,7.9,6.8),1)
         rod([(-19,0,36,3,3),(-22,0,33,2.9,3),(-24,0,30,1.2,1.5)],1,"body")
         rod([(9,0,34,6.2,6.2),(13,0,43,4.9,5.4),(17,0,53,3.8,4.4),(18,0,58,3.1,3.8)],0,"head")
-        oval((20,0,57.8),(6.9,4.1,4.7),2,"head")
-        oval((25,0,56.5),(4.5,3.3,2.65),1,"head")
+        oval((20,0,57.8),(6.9,4.1,4.7),2,"muzzle")
+        oval((25,0,56.5),(4.5,3.3,2.65),1,"muzzle")
+        split_mouth(mesh,kind)
+        oval((24.43,0,55.40),(3.30,1.68,.34),7,"jaw",5,12)
+        for side in (-1,1):
+            oval((27.73,side*.56,55.23),(.50,.49,.33),8,"jaw",4,8)
         for side in (-1,1):
             rod([(17,side*2.4,60,1.35,1.6),(16.8,side*3.5,65.3,1.3,1.4),(17.1,side*4.1,69,.28,.3)],2,"head")
             carve(mesh,"head",side,(22,58.8),(1.22,.83),.29,2,3,5,3,elongated=True)
@@ -82,25 +163,28 @@ def build_model(kind, sprite_dir=None, species=None):
             leg(-13,side*6,28,-17,14,-14,1.6,3.2)
     if species is not None:
         sculpt(kind,mesh,joints)
-    # Six hand-picked material ramps share one atlas. UVs remain inside
+    # The six original swatches and the oral tissues share one atlas. UVs remain inside
     # their swatch so texture filtering never mixes fur with eyes or hooves.
-    palette=species["palette"] if species else PALETTES[kind]
-    tex=Image.new("RGB",(96,32))
+    palette=[*(species["palette"] if species else PALETTES[kind]),*MOUTH_COLORS]
+    if kind=="Capybara":palette[8]=(186,134,72)
+    tex=Image.new("RGB",(16*len(palette),32))
     rng=random.Random(943)
-    for y in range(32):
-        for x in range(96):
-            color=palette[x//16]
-            grain=rng.randrange(-7,8)+int(4*math.cos(y*.45+(x%16)*.3))
-            if species:
-                # A broad material ramp reveals carved forms in evenly lit atlas sectors.
-                color=[round(channel*(1.16-.57*y/31)) for channel in color]
-            tex.putpixel((x,y),tuple(max(0,min(255,c+grain)) for c in color))
+    # Draw legacy columns first to preserve the exact accepted fur noise.
+    for bank in (range(96),range(96,tex.width)):
+        for y in range(32):
+            for x in bank:
+                color=palette[x//16]
+                grain=rng.randrange(-7,8)+int(4*math.cos(y*.45+(x%16)*.3))
+                if species:
+                    # A broad material ramp reveals carved forms in evenly lit atlas sectors.
+                    color=[round(channel*(1.16-.57*y/31)) for channel in color]
+                tex.putpixel((x,y),tuple(max(0,min(255,c+grain)) for c in color))
     png=io.BytesIO();tex.save(png,format="PNG")
     for material,tri in mesh.faces:
         for i in tri:
             if isinstance(mesh.uv[i],list):continue
             u,v=mesh.uv[i]
-            mesh.uv[i]=[(int(material)*16+2+12*(u%1))/96,(2+28*(v%1))/32]
+            mesh.uv[i]=[(int(material)*16+2+12*(u%1))/tex.width,(2+28*(v%1))/32]
     if species:
         import numpy as np
         xyz=np.asarray(mesh.vertices);triangles=np.asarray([t for _,t in mesh.faces])
@@ -122,20 +206,28 @@ def build_model(kind, sprite_dir=None, species=None):
     frames=[]
     for frame in range(12):
         walking=frame>=4;phase=2*math.pi*((frame-4)/8 if walking else frame/4)
+        if kind in JAWS:
+            (jaw_x,jaw_z),_,blend,max_gape,stride=JAWS[kind]
+            gape=math.radians(max_gape)*(stride[frame-4] if walking else (0,.45,1,.3)[frame])
         points=[]
         for (x,y,z),part in zip(mesh.vertices,mesh.parts):
+            if species and (part in ("head","jaw") or part.startswith("caiman_limb")):
+                x,y,z=pose_native_anatomy(kind,part,x,y,z,phase,walking)
+            if kind in JAWS and part=="jaw":
+                weight=max(0,min(1,(x-jaw_x)/blend))
+                x,z=rotate(x,z,jaw_x,jaw_z,-gape*weight*weight*(3-2*weight))
             if walking and part.startswith("leg"):
                 (hx,_,hz),(kx,_,kz),sign=joints[part.rstrip("L")]
                 wave=math.sin(phase)*sign
                 if part.endswith("L"):
                     x,z=rotate(x,z,kx,kz,-max(0,math.cos(phase)*sign)*.23)
                 x,z=rotate(x,z,hx,hz,wave*(.29 if kind!="Capybara" else .36))
-            elif part=="head":
+            elif part in ("head","jaw"):
                 ox,oz=species["pivot"] if species else {"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
                 x,z=rotate(x,z,ox,oz,math.sin(phase)*(.038 if walking else .065))
             if species:
                 x,y,z=move_attachment(kind,part,x,y,z,phase,walking)
-            if not part.startswith("leg"):
+            if not part.startswith(("leg","caiman_limb")):
                 z+=.4*math.sin(phase*(2 if walking else 1))
             points.append((x,y,max(.1,z)))
         frames.append(points)
@@ -183,12 +275,15 @@ def spots_for(habitat,row,plants,kind,info):
     return result
 
 
-def main():
+def main(models_only=False):
     models=ROOT/"src/models/caelum/fauna";models.mkdir(parents=True,exist_ok=True)
-    bindings=[];actors=[];plans,catalogue=inputs();placements={}
-    for kind,info in WILDLIFE["species"].items():
+    for kind in WILDLIFE["species"]:
         model,skin=build_model(kind,ROOT/"src/sprites/caelum/fauna");name=kind.lower()
         (models/(name+".md3")).write_bytes(model);(models/(name+".png")).write_bytes(skin)
+    if models_only:return
+    bindings=[];actors=[];plans,catalogue=inputs();placements={}
+    for kind,info in WILDLIFE["species"].items():
+        name=kind.lower()
         bindings += [f"Model CaelumWild{kind}", "{", '    Path "models/caelum/fauna"',
                      f'    Model 0 "{name}.md3"',f'    Skin 0 "{name}.png"',"    CorrectPixelStretch","    DontCullBackFaces"]
         bindings += [f"    FrameIndex {SPRITES[kind]} {chr(65+i)} 0 {i}" for i in range(12)]
@@ -211,4 +306,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--models-only",action="store_true",help="Rebuild the three original models, skins and fallback sprites")
+    main(parser.parse_args().models_only)
