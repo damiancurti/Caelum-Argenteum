@@ -2081,7 +2081,8 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/16_pericana.png": "f859b4c8bb3f0da9f6f39e55f8a097d4c8fc5d5bf0c240f257e90eb4b3908982",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/17_solapa.png": "ee6b02e50e58b6bc31752f5c107ef24417d6b28cdd39d3b78f8e1751624d97ea",
     "assets/source/art/witch_figures_817/materials.png": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501",
-    "assets/source/art/witch_figures_817/ANIMATION.json": "ecedeb666cc529197245b232e2209a797a1c7122f215f85d0ba75abb5056e55b",
+    "assets/source/art/witch_figures_817/embroidered/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
+    "assets/source/art/witch_figures_817/ANIMATION.json": "b5908bb2b827b3c68eb7a2d278d64e87bfb93457c2be3b8835c619912eeb800c",
     "assets/source/art/witch_figures_817/PROVENANCE.json": "5bf7a635a358016b14075fdbbb46f034fa8f42c33316b21b22bc0e7b0e2e4c65",
     "assets/source/art/witch_figures_817/witch.json": "bbd0f33724f907e3ae1d5f9aa8d795b542d4ff3cd721e6cd2822d32516c8bcce",
     "assets/source/art/witch_figures_817/salamanca.json": "c404618bb5c9ebf9c96f8447ec4783a628e44d1f10647f1c797bd62a10782d41",
@@ -2102,7 +2103,7 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/witchfigures/materials.png": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501",
+    "models/caelum/folklore/witchfigures/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227",
     "models/caelum/folklore/witchfigures/witch.md3": "0182fa148e7baf3b7d7eaa03f64ca7b5fa0c83c73b54e809a628285a5c69c3c9",
     "editable/witch.obj": "4c39de4b01a8836d63208aef6f6278f2e05c7acafa2e2a5ee4eef3f6b9d02906",
     "editable/witch.mtl": "0165b80cdcd40391d8213bcac4a6e3ea30860e6ee85a22a54d3c2afee33278d9",

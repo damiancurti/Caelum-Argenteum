@@ -6,7 +6,7 @@
   "reference": {
     "path": "assets/source/bestiary_453/imagenes/02_Hombres_bestia/04_uturunco.png",
     "sha256": "91e144d2f2d8e59a49ef73b74d75e623caaee958ee6df6c8a43386533236b393",
-    "original_filename": "Hombre jaguar de fantas\u00eda argentina.png",
+    "original_filename": "Hombre jaguar de fantasía argentina.png",
     "source_date": "2026-10-20",
     "association_status": "reconstructed_from_names_anatomy_and_sequence",
     "width": 1024,
@@ -21,7 +21,7 @@
     "columns": 4,
     "rows": 3,
     "inset": 0.04,
-    "source_file": "materials-v2.png",
+    "source_file": "embroidered/materials.png",
     "image_size": [
       1448,
       1086

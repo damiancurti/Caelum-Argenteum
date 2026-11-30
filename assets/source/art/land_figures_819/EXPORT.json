@@ -2372,7 +2372,8 @@
     "assets/source/bestiary_453/imagenes/04_Apariciones/39_orko_maman.png": "40f742d696623ffa3fea6d68491b19fe66a97d7b318c6c5f81b354e82e6349a1",
     "assets/source/bestiary_453/imagenes/04_Apariciones/41_nowet.png": "a41be78385d3354008913c522fa58e245892401ec58624fb4501c5e1b909b68c",
     "assets/source/art/land_figures_819/materials.png": "dc28009fb7f2e1eed91f542152535ddddcffe3ec77315471d75a98f543240a8a",
-    "assets/source/art/land_figures_819/ANIMATION.json": "13d2db2d0df710360f86be9ce0a4f9d3aeaae287ed9dd4ee28d2ec0866230347",
+    "assets/source/art/land_figures_819/embroidered/materials.png": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8",
+    "assets/source/art/land_figures_819/ANIMATION.json": "17de8b1531214fa8d79f45d6bef7ceb9c6ca6c19561bd35a7b7d6d45edafd874",
     "assets/source/art/land_figures_819/PROVENANCE.json": "4b19e3457b90784f30b6df0923676f46de68c55c81f96c2e069b04696743e5fb",
     "assets/source/art/land_figures_819/noshtex.json": "ab2a379f55a670432d93cf140824429187840400f3129520dc0ce8f130338c2c",
     "assets/source/art/land_figures_819/pampayoj.json": "c44f5325cb7fbe8b415f80b0309dc60cf58e37d4ed23a8a2bbba4b56eadcaa54",
@@ -2394,7 +2395,7 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/landfigures/materials.png": "dc28009fb7f2e1eed91f542152535ddddcffe3ec77315471d75a98f543240a8a",
+    "models/caelum/folklore/landfigures/materials.png": "c91d89253560236ffd79947bde24164ef373b0e3bb2c38a300a6527b385298d8",
     "models/caelum/folklore/landfigures/noshtex.md3": "6b4bd2c6ad89c3fd68cf17f472b6d1e77c332a278c890822033b06b799770d60",
     "editable/noshtex.obj": "ffaaf9ca17f31e2242f43febcffd6a63592fed3e2b5a3221008be57ca8c73a5f",
     "editable/noshtex.mtl": "7a759d4ac798ea73f1538e9ba5a7c553e5d8e770559b9c9bd7eef308b7b4708b",

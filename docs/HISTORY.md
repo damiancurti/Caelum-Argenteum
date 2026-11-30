@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.38** - 2026-11-29.
+Documentation version: **5.18.39** - 2026-11-29.
+
+## 5.18.39 - Woven garment detail across the clothed bestiary (#968)
+
+Twenty figures across eight art collections now wear detailed textiles. Decorated areas include shawls, ponchos, gathered skirts, waist wraps and sashes. Pixel comparisons cover all other material cells. Eight family generators reproduced the exported material atlases. Twelve exhibits were compared in four native views per build.
 
 ## 5.18.38 - Recessed eyes for four animal heads (#967)
 

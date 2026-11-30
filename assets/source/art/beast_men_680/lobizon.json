@@ -6,7 +6,7 @@
   "reference": {
     "path": "assets/source/bestiary_453/imagenes/02_Hombres_bestia/03_lobizon.png",
     "sha256": "b3800911466d406a2257ffde20695640984754299e5bd5f6814677d1b48af863",
-    "original_filename": "Hombre lobo argentino de fantas\u00eda oscura.png",
+    "original_filename": "Hombre lobo argentino de fantasía oscura.png",
     "source_date": "2026-10-20",
     "association_status": "reconstructed_from_names_anatomy_and_sequence",
     "width": 1145,
@@ -21,7 +21,7 @@
     "columns": 4,
     "rows": 3,
     "inset": 0.04,
-    "source_file": "materials-v2.png",
+    "source_file": "embroidered/materials.png",
     "image_size": [
       1448,
       1086

@@ -2372,7 +2372,8 @@
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/25_matan.png": "86477b201fc402ef1809d2de9a75a9b06f8f2edcc75571f467be53a764ca2398",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/26_ulen.png": "a4deb7e4db3ab372bdce95c23613201c2ebeb812c5f7dca735d56ddf43bd70ba",
     "assets/source/art/austral_figures_815/materials.png": "a5f58f3de714fe906bdd2156f542bf6806146177d8f926baf775ddd443b13e4a",
-    "assets/source/art/austral_figures_815/ANIMATION.json": "f105eed5f60714ec593522e9f2ef0f5e3bbae210776bb24c52e2cb9ef1885103",
+    "assets/source/art/austral_figures_815/embroidered/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
+    "assets/source/art/austral_figures_815/ANIMATION.json": "0d741fb041153ba8f08406b610ab29692ce862b414e719b47be284637d0ff312",
     "assets/source/art/austral_figures_815/PROVENANCE.json": "6ec52181f6b2f82b027f78e1a68e371a4b2c951c86ff937f36d9c7a262cd1a9f",
     "assets/source/art/austral_figures_815/shoort.json": "ab96f4045e875ce760cb12d0ab62a2a2fe42bc41037f1f4acf3e3981fb9e432c",
     "assets/source/art/austral_figures_815/tanu.json": "a40fba84da5c2ec89245e7be8bf7df4eab3b93e2b9e64d4fd0e816ee7cca2f9b",
@@ -2394,7 +2395,7 @@
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281"
   },
   "sha256": {
-    "models/caelum/folklore/australfigures/materials.png": "a5f58f3de714fe906bdd2156f542bf6806146177d8f926baf775ddd443b13e4a",
+    "models/caelum/folklore/australfigures/materials.png": "30e6679538b51d02e3cde48bbdd58e02af28e2bcc34f67da05f63aa396702382",
     "models/caelum/folklore/australfigures/shoort.md3": "da29f953d240ab327bb52e50a1d4202c1a95f2ac341a2da7404d87b22c2de0eb",
     "editable/shoort.obj": "ff33e04bb5af5bee07e8a0decc47be5f86d9f5798a9242308397e50f987efdd8",
     "editable/shoort.mtl": "37792c64f530825a9edc374c4d4f829f8ec94150b6814d35f0b17a219a7e9357",

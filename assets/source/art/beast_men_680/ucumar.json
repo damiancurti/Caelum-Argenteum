@@ -6,7 +6,7 @@
   "reference": {
     "path": "assets/source/bestiary_453/imagenes/02_Hombres_bestia/05_ucumar.png",
     "sha256": "61b8e8eaea6206c44c7c52a42e912439b692f06fa219d8d521ea837a78ca61d0",
-    "original_filename": "Hombre oso de fantas\u00eda argentina.png",
+    "original_filename": "Hombre oso de fantasía argentina.png",
     "source_date": "2026-10-20",
     "association_status": "reconstructed_from_names_anatomy_and_sequence",
     "width": 1024,
@@ -21,7 +21,7 @@
     "columns": 4,
     "rows": 3,
     "inset": 0.04,
-    "source_file": "materials-v2.png",
+    "source_file": "embroidered/materials.png",
     "image_size": [
       1448,
       1086

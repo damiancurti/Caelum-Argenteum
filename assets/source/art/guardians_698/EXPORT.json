@@ -1479,7 +1479,8 @@
     "assets/source/art/guardians_698/body-PROMPT.json": "234e718edfb6965c9f6b6ae285e90f1a9ea17cf7b541ee550148f8a0d93594a9",
     "assets/source/art/guardians_698/CONTACTS.json": "e810ef907a4981e54c20272b731046dcec865ddfb26f17586d3997b435333ba8",
     "assets/source/art/guardians_698/PROVENANCE.json": "602e496f1ec2008c40e25c4a89fa448397f751f8af64617bbfb5b55ba1f4ac52",
-    "assets/source/art/guardians_698/ANIMATION.json": "48a3f064fdab7a3b635342039e71d5325eb14ecf9da77a692c1b17a53fc2936b",
+    "assets/source/art/guardians_698/embroidered/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
+    "assets/source/art/guardians_698/ANIMATION.json": "60b9f7256ac260c41eb59d768aad5f1232bd3ce850658cecad954f1408fcfc7e",
     "assets/source/art/guardians_698/yasi.json": "5086e55d8302a83089317f08861431650409cd1c1afadff4ad1d972d4d27a0ea",
     "assets/source/art/guardians_698/yastay.json": "11747b09280e6ed7d198502513311829449fd6c3dee23eb48f779e2abc26372c",
     "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
@@ -1489,7 +1490,7 @@
   },
   "sha256": {
     "models/caelum/folklore/guardians/yasi-face.png": "2cb2c1da113029d64a932eea191bc0b34153809ac47da1373031785c436374da",
-    "models/caelum/folklore/guardians/materials.png": "40fb9de4639f6edb2befe1458d41e64f625ec1f6a1a17ed7cb04f7da8ee027f5",
+    "models/caelum/folklore/guardians/materials.png": "a274b93c6f20f03080c627a4ec882899ca4ee7a59297fd734c4e3652a4f75952",
     "models/caelum/folklore/guardians/body.png": "a9deb5b9e24c655143eaf04d759de856090b7c7bf56ae19c8bcb3cde030cac0d",
     "models/caelum/folklore/guardians/yasi.md3": "377ff62fd4187101a373f87bcdacc4ed859f7f5c57c38ef371c15e80c7643b72",
     "editable/yasi.obj": "65a0675b1ed20865ecc1c088c4a01eda989e8d109179d4a58b0285585daf93c4",

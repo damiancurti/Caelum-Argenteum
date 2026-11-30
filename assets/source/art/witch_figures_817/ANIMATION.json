@@ -10,7 +10,7 @@
       "design": "assets/source/art/witch_figures_817/witch.json",
       "reference": "assets/source/bestiary_453/imagenes/01_Humanos/01_brujas_brujos.png",
       "textures": {
-        "atlas": "assets/source/art/witch_figures_817/materials.png"
+        "atlas": "assets/source/art/witch_figures_817/embroidered/materials.png"
       }
     },
     "salamanca": {
@@ -19,7 +19,7 @@
       "design": "assets/source/art/witch_figures_817/salamanca.json",
       "reference": "assets/source/bestiary_453/imagenes/01_Humanos/02_salamanca.png",
       "textures": {
-        "atlas": "assets/source/art/witch_figures_817/materials.png"
+        "atlas": "assets/source/art/witch_figures_817/embroidered/materials.png"
       }
     },
     "pericana": {
@@ -28,7 +28,7 @@
       "design": "assets/source/art/witch_figures_817/pericana.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/16_pericana.png",
       "textures": {
-        "atlas": "assets/source/art/witch_figures_817/materials.png"
+        "atlas": "assets/source/art/witch_figures_817/embroidered/materials.png"
       }
     },
     "solapa": {
@@ -37,7 +37,7 @@
       "design": "assets/source/art/witch_figures_817/solapa.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/17_solapa.png",
       "textures": {
-        "atlas": "assets/source/art/witch_figures_817/materials.png"
+        "atlas": "assets/source/art/witch_figures_817/embroidered/materials.png"
       }
     }
   },
@@ -979,7 +979,8 @@
     "assets/source/bestiary_453/imagenes/01_Humanos/02_salamanca.png": "72bbb072494873b55220e3c11c903897711afcdb964c4fb26a5899eb6e76296c",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/16_pericana.png": "f859b4c8bb3f0da9f6f39e55f8a097d4c8fc5d5bf0c240f257e90eb4b3908982",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/17_solapa.png": "ee6b02e50e58b6bc31752f5c107ef24417d6b28cdd39d3b78f8e1751624d97ea",
-    "assets/source/art/witch_figures_817/materials.png": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501"
+    "assets/source/art/witch_figures_817/materials.png": "5fdaa95ec35ea6db0aaea15c116749a4561b97a17d4a45a1b34975fa78969501",
+    "assets/source/art/witch_figures_817/embroidered/materials.png": "c595ef8c7714063b1149a8720943374a754e8902804d8ebdf3a32acc372cb227"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

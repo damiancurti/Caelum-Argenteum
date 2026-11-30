@@ -1,0 +1,259 @@
+{
+  "issue": 968,
+  "engine": "GZDoom 4.14.2, standalone 5.18.30, identical camera, graphics and animation with the final woven atlases as an isolated override, audio off",
+  "measurement": "Player-facing center of the same native screenshot, RGB absolute channel difference greater than eight. Four angles per model. Station 29 is a visual control.",
+  "changed_pixels": {
+    "24": {
+      "000-0": 9533,
+      "022-1": 9331,
+      "065-0": 6942,
+      "165-0": 9222
+    },
+    "25": {
+      "000-0": 5464,
+      "022-1": 1358,
+      "065-0": 5336,
+      "165-0": 5950
+    },
+    "26": {
+      "000-0": 2171,
+      "022-1": 0,
+      "065-0": 1863,
+      "165-0": 2167
+    },
+    "29": {
+      "000-0": 0,
+      "022-1": 0,
+      "065-0": 0,
+      "165-0": 0
+    },
+    "31": {
+      "000-0": 3638,
+      "022-1": 4660,
+      "065-0": 2376,
+      "165-0": 1667
+    },
+    "37": {
+      "000-0": 4886,
+      "022-1": 3986,
+      "065-0": 5361,
+      "165-0": 6754
+    },
+    "39": {
+      "000-0": 10207,
+      "022-1": 9212,
+      "065-0": 8626,
+      "165-0": 11080
+    },
+    "40": {
+      "000-0": 7214,
+      "022-1": 2263,
+      "065-0": 7033,
+      "165-0": 7986
+    },
+    "43": {
+      "000-0": 515,
+      "022-1": 0,
+      "065-0": 726,
+      "165-0": 1143
+    },
+    "55": {
+      "000-0": 2639,
+      "022-1": 223,
+      "065-0": 1929,
+      "165-0": 2751
+    },
+    "57": {
+      "000-0": 577,
+      "022-1": 0,
+      "065-0": 263,
+      "165-0": 0
+    },
+    "58": {
+      "000-0": 3836,
+      "022-1": 184,
+      "065-0": 2880,
+      "165-0": 2748
+    }
+  },
+  "texture_changes": {
+    "witch_figures_817": {
+      "changed_pixels": 39257,
+      "outside_garment_cells": 0
+    },
+    "beast_men_680": {
+      "changed_pixels": 12513,
+      "outside_garment_cells": 0
+    },
+    "austral_figures_815": {
+      "changed_pixels": 8513,
+      "outside_garment_cells": 0
+    },
+    "bestiary_figures_821": {
+      "changed_pixels": 12463,
+      "outside_garment_cells": 0
+    },
+    "land_figures_819": {
+      "changed_pixels": 5100,
+      "outside_garment_cells": 0
+    },
+    "forest_guardians_813": {
+      "changed_pixels": 10022,
+      "outside_garment_cells": 0
+    },
+    "distinct_forms_822": {
+      "changed_pixels": 6213,
+      "outside_garment_cells": 0
+    },
+    "guardians_698": {
+      "changed_pixels": 25028,
+      "outside_garment_cells": 0
+    }
+  },
+  "garment_users": [
+    {
+      "actor": "CaelumBestiary001",
+      "model": "witch",
+      "textiles": [
+        "dark"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary002",
+      "model": "salamanca",
+      "textiles": [
+        "poncho",
+        "rags"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary016",
+      "model": "pericana",
+      "textiles": [
+        "apron",
+        "rags"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary017",
+      "model": "solapa",
+      "textiles": [
+        "apron",
+        "rags"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary003",
+      "model": "lobizon",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary004",
+      "model": "uturunco",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary005",
+      "model": "ucumar",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary022",
+      "model": "shoort",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary023",
+      "model": "tanu",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary024",
+      "model": "halahaches",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary025",
+      "model": "matan",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary026",
+      "model": "ulen",
+      "textiles": [
+        "cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary008",
+      "model": "curupi",
+      "textiles": [
+        "burlap"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary036",
+      "model": "gualicho",
+      "textiles": [
+        "rags"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary042",
+      "model": "maip",
+      "textiles": [
+        "rags"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary037",
+      "model": "pampayoj",
+      "textiles": [
+        "poncho"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary014",
+      "model": "caayari",
+      "textiles": [
+        "leaf_cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary015",
+      "model": "zapamzucum",
+      "textiles": [
+        "leaf_cloth"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary034",
+      "model": "anchimallen",
+      "textiles": [
+        "linen"
+      ]
+    },
+    {
+      "actor": "CaelumBestiary007",
+      "model": "yasi",
+      "textiles": [
+        "linen",
+        "sash"
+      ]
+    }
+  ]
+}
