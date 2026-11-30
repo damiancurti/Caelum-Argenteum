@@ -18,7 +18,7 @@ defs, exhibits, models, actors, resources = {}, [], [], [], {}
 pattern = re.compile(r"(?im)^model\s+(\w+)\s*\{([^}]+)\}")
 for path in [SRC/"MODELDEF", *sorted((SRC/"caelum/data").glob("*.modeldef"))]:
     for name, block in pattern.findall(path.read_text(encoding="utf8")):
-        if path.name != "bestiary_deaths.modeldef":
+        if path.name not in ("bestiary_deaths.modeldef", "enemy_attacks.modeldef", "player_actions.modeldef"):
             defs.setdefault(name, block)
 iqm = ROOT/"assets/source/art/iqm_assessment_834/export"
 defs.update(pattern.findall((iqm/"MODELDEF").read_text()))

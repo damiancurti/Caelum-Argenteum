@@ -47,3 +47,8 @@ CA958-REVIEW | Origin: 5.18.31 / #958
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Inspect the front, three-quarter and profile views in the character gallery, especially a goblin, a beast and both demons.
 Expected: Brows and lids enclose the eyes in profile. Iris and pupil follow the inset surface.
+
+CA959-REVIEW | Origin: 5.18.32 / #959
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Examine Mandinga and Zupay in the gallery, then inspect the back of the mantle and the arm movement during the slam.
+Expected: The embroidery follows the leather and woven mantle through motion. Both fists remain clear during the slam.

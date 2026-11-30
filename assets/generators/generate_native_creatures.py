@@ -168,6 +168,28 @@ def demon_clothing(kind):
             for sign in (-1, 1):
                 x, y, zz = vest_point(z, sign * 0.245, 1.95)
                 m.oval("torso", "brass", (x, y, zz), (0.65, 0.89, 0.89), 10, 6)
+        # Paired leaf-and-cord embroidery follows each curved leather panel.
+        for side in (-1, 1):
+            def braid(coords, material, radius):
+                line = [(*vest_point(z, side * angle, 2.38), radius, radius) for angle, z in coords]
+                m.sweep("torso", material, line, 6)
+
+            braid([(0.30, 105), (0.47, 114), (0.67, 122), (0.96, 129), (1.18, 130)], "trim", 0.70)
+            for angle, z in [(0.39, 110), (0.54, 117), (0.72, 123)]:
+                for direction in (-1, 1):
+                    a = angle + direction * 0.10
+                    outline = [vest_point(h, side * t, 2.47) for t, h in
+                               [(angle, z), (a, z + 2.8), (angle + direction * 0.26, z + 4.6), (a, z + 0.45)]]
+                    m.patch("torso", "brass", outline, vest_point(z + 2, side * a, 2.78))
+            braid([(0.55, 105), (0.78, 106.3), (1.14, 108)], "sash", 1.02)
+            braid([(0.55, 105.9), (0.80, 107.1), (1.14, 108.9)], "brass", 0.41)
+            for z in (109, 116):
+                braid([(0.10, z), (0.24, z + 1.45), (0.37, z + 0.35), (0.23, z - 1.1), (0.10, z)], "trim", 0.47)
+            for direction in (-1, 1):
+                stripe = [(*((x + 1.4, y + side * (ry + 0.14), z)), 0.70, 0.70)
+                          for z, x, y, rx, ry in lower + upper]
+                stripe = [(x + direction * 1.13, y, z, a, b) for x, y, z, a, b in stripe]
+                m.sweep("leg" + str(side), "trim" if direction < 0 else "sash", stripe, 6)
         coat([(140, -0.4, 8.4, 8.2), (142, -0.5, 7.8, 7.8), (144, -0.5, 7.8, 7.5)], "sash")
     else:
         # Layered knee-length tunic with a flared hem and embroidered borders.
@@ -212,6 +234,26 @@ def demon_clothing(kind):
         mantle_band("seam", [0, 0.14, 0.28, 0.40, 0.58, 0.80, 1], 0)
         mantle_band("trim", [0.885, 0.911], 0.32)
         mantle_band("brass", [0.940, 0.956], 0.34)
+        # Nested lozenges and contrasting stepped bands are woven around the
+        # entire mantle. The front clasp and breast panel remain visible in a slam.
+        def weave(t, q, lift):
+            x, y, z = mantle(t, q)
+            return x + lift * cos(t), y + lift * sin(t), z
+
+        mantle_band("sash", [0.55, 0.65, 0.80, 0.855], 0.44)
+        for k in range(16):
+            t = 2 * pi * k / 16
+            for material, spread, depth, lift in (("trim", 0.169, 0.131, 0.78), ("seam", 0.086, 0.072, 1.12)):
+                q = 0.705
+                outline = [weave(t + dt, q + dq, lift) for dt, dq in
+                           ((-spread, 0), (0, -depth), (spread, 0), (0, depth))]
+                m.patch("torso", material, outline, weave(t, q, lift + 0.12))
+        for side in (-1, 1):
+            for offset, material in ((0.0, "brass"), (0.09, "sash")):
+                braid = [(*weave(side * (t + offset), q, 0.86), 0.83, 0.83) for t, q in
+                         ((1.50, 0.25), (1.03, 0.28), (0.91, 0.38), (0.69, 0.38), (0.58, 0.46), (0.22, 0.47), (0.0, 0.51))]
+                m.sweep("torso", material, braid, 6)
+        m.patch("torso", "brass", [weave(dt, q, 1.0) for dt, q in ((-0.16, 0.34), (0, 0.18), (0.16, 0.34), (0, 0.51))], weave(0, 0.34, 2.1))
         coat([(139, -1, 9.3, 8.3), (141, -1, 9.1, 8.2), (145, -1, 8.7, 8.0)], "trim")
         m.oval("torso", "brass", (14.5, 0, 140), (1.6, 2.45, 2.8), 12, 8)
     coat([(95.8, -0.45, 15.8, 20.4), (98, -0.4, 16, 20.5), (103, -0.3, 15.2, 19.4)], "sash", "pelvis", 0.30)
@@ -669,8 +711,8 @@ def main():
         "anatomy_reference": "assets/source/art/witch_figures_817",
         "demon_design_references": ["CA-FOLK-018", "CA-FOLK-019"],
         "clothing": {
-            "mandinga": "Long-sleeved shirt, open leather waistcoat, sash and gathered trousers.",
-            "zupay": "Knee-length tunic, bordered mantle, sash and trousers.",
+            "mandinga": "Long-sleeved shirt, embroidered leather waistcoat, braided closures and pocket welts, striped gathered trousers.",
+            "zupay": "Knee-length tunic, woven lozenge mantle, stepped yoke, brass clasp and sash.",
         },
         "rat_anatomy": "Arched axial body, articulated jaw, concave pinnae, incisors, whiskers, four sets of toes and a tapering tail.",
         "death_motion": "assets/source/art/articulated_deaths_921/MOTION.json",
