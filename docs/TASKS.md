@@ -1,6 +1,6 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.48** - 2026-11-29.
+Documentation version: **5.18.49** - 2026-11-30.
 
 ## 5.18.30 - Siege population measurements (#953)
 

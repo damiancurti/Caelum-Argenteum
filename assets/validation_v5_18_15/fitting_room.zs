@@ -11,6 +11,8 @@ class FittingRoom : StaticEventHandler
     bool onFloor;
     CaelumShieldPickup testShield;
     int form, item, rotation, face, hair, helmetTier;
+    int selectedItems[6];
+    bool hideHUD;
     bool still;
     bool combination, report, seated, detail;
     int reference, previousReference;
@@ -19,11 +21,15 @@ class FittingRoom : StaticEventHandler
         if(level.MapName!="VESTIDOR")return;
         if(e.Name=='outfit_select')
         {
-            form=Clamp(e.Args[0],0,13);item=Clamp(e.Args[1],0,ITEM_COUNT);combination=false;reference=0;
+            form=Clamp(e.Args[0],0,13);SelectItem(Clamp(e.Args[1],0,ITEM_COUNT));combination=false;reference=0;
             if(e.Args[2]>0)helmetTier=Clamp(e.Args[2],1,3);
         }
         else if(e.Name=='outfit_reference')reference=e.Args[0];
-        else if(e.Name=='outfit_item')item=(ITEM_COUNT+1+item+e.Args[0])%(ITEM_COUNT+1);
+        else if(e.Name=='outfit_item')SelectItem((ITEM_COUNT+1+item+e.Args[0])%(ITEM_COUNT+1));
+        else if(e.Name=='outfit_weapon')CycleSlot(0,e.Args[0]<0?-1:1);
+        else if(e.Name=='outfit_torso')CycleSlot(3);
+        else if(e.Name=='outfit_hands')CycleSlot(4);
+        else if(e.Name=='outfit_hud')hideHUD=e.Args[0]==0;
         else if(e.Name=='outfit_form')form=(14+form+e.Args[0])%14;
         else if(e.Name=='outfit_turn')rotation+=e.Args[0];
         else if(e.Name=='outfit_seat')seated=!seated;
@@ -50,11 +56,34 @@ class FittingRoom : StaticEventHandler
         else return;
         report=true;
     }
-    void cycleSlot(int wanted)
+    static int ItemFor(int slot,int kind,int tier=1)
     {
         static const int slots[]={SLOTS};
-        do {item=(item+1)%(ITEM_COUNT+1);} while(slots[item]!=wanted);
-        combination=false;
+        static const int kinds[]={KINDS};
+        static const int tiers[]={TIERS};
+        for(int n=1;n<=ITEM_COUNT;n++)
+            if(slots[n]==slot && kinds[n]==kind && tiers[n]==tier)return n;
+        return 0;
+    }
+    void SelectItem(int nextItem)
+    {
+        static const int slots[]={SLOTS};
+        item=nextItem;
+        if(item>0)selectedItems[slots[item]]=item;
+        else combination=false;
+        if(slots[item]!=2)onFloor=false;
+    }
+    void CycleSlot(int wanted,int direction=1)
+    {
+        static const int slots[]={SLOTS};
+        static const int kinds[]={KINDS};
+        int current=selectedItems[wanted];
+        int nextItem=current;
+        do
+        {
+            nextItem=(nextItem+direction+ITEM_COUNT+1)%(ITEM_COUNT+1);
+        } while(slots[nextItem]!=wanted || (wanted==0 && kinds[nextItem]==kinds[current]));
+        SelectItem(wanted==0?ItemFor(0,kinds[nextItem]):nextItem);
     }
     override void WorldTick()
     {
@@ -70,7 +99,11 @@ class FittingRoom : StaticEventHandler
             testShield.EquipmentSize=p.ShieldModel.Size;testShield.Tier=1;testShield.ArmorSlot=-1;
             testShield.PickupDataInitialized=true;testShield.AcquisitionResolved=true;testShield.ItemId=904001;
             testShield.AttachToOwner(p);testShield.InMagicBox=false;
-            item=0;cycleSlot(2);helmetTier=1;detail=true;report=true;
+            selectedItems[0]=ItemFor(0,CaelumConstants.WEAPON_TYPE_SWORD);
+            selectedItems[1]=ItemFor(1,CaelumConstants.SHIELD_TYPE_BUCKLER);
+            for(int i=0;i<CaelumConstants.ARMOR_SLOT_COUNT;i++)
+                selectedItems[i+2]=ItemFor(i+2,CaelumConstants.ARMOR_TYPE_LIGHT);
+            SelectItem(selectedItems[0]);helmetTier=1;combination=true;report=true;
             p.SetOrigin((0,0,0),false);
             players[0].Camera=eye;
         }
@@ -82,19 +115,18 @@ class FittingRoom : StaticEventHandler
         static const int kinds[]={KINDS};
         static const int tiers[]={TIERS};
         int chosen=slots[item];
-        int material=(form+1)%4;
-        p.WeaponModel.WeaponType=chosen==0?kinds[item]:CaelumConstants.WEAPON_TYPE_SWORD;
-        p.WeaponModel.Tier=chosen==0?tiers[item]:1;
+        p.WeaponModel.WeaponType=kinds[selectedItems[0]];
+        p.WeaponModel.Tier=tiers[selectedItems[0]];
         p.WeaponModel.Equipped=chosen==0 || combination;
-        p.ShieldModel.ShieldType=chosen==1?kinds[item]:CaelumConstants.SHIELD_TYPE_BUCKLER;
+        p.ShieldModel.ShieldType=kinds[selectedItems[1]];
         testShield.ItemType=p.ShieldModel.ShieldType;
         testShield.Durability=p.ShieldModel.GetMaximumDurabilityFor(testShield.ItemType,1,testShield.EquipmentSize);
-        testShield.Equipped=chosen==1 || (combination && p.CanUseShieldWithEquippedWeapon());
+        testShield.Equipped=(chosen==1 || combination) && p.CanUseShieldWithEquippedWeapon();
         p.EquippedShieldItemId=testShield.Equipped?testShield.ItemId:0;
         p.ShieldModel.SourceItem=testShield.Equipped?testShield:null;p.ShieldModel.Durability=testShield.Durability;
         p.ShieldModel.Equipped=testShield.Equipped;
         for(int i=0;i<CaelumConstants.ARMOR_SLOT_COUNT;i++)
-            p.ArmorModel.ArmorType[i]=chosen==i+2?kinds[item]:combination?material:CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
+            p.ArmorModel.ArmorType[i]=(chosen==i+2 || combination)?kinds[selectedItems[i+2]]:CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
         p.ArmorModel.Tier[CaelumConstants.ARMOR_SLOT_HEAD]=helmetTier;
         p.Angle=270;p.Vel=(0,0,0);
         if(seated)p.SetState(p.FindState('RestSeated'));
@@ -170,7 +202,7 @@ class FittingRoom : StaticEventHandler
     }
     override void RenderOverlay(RenderEvent e)
     {
-        if(level.MapName!="VESTIDOR")return;
+        if(level.MapName!="VESTIDOR" || hideHUD)return;
         static const String bodies[]={BODIES};
         static const String pieces[]={PIECES};
         String title=String.Format("%s   |   %s",bodies[form],pieces[item]);
@@ -181,7 +213,7 @@ class FittingRoom : StaticEventHandler
         if(onFloor && slots[item]==2)mode="En el suelo";
         else if(seated)mode=mode.."  |  Sentado";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(mode)/2,19,mode,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
-        String keys="B Botas   S Postura   E Escudos   H Cascos   T Tier   G Suelo   0 Quitar   Z Zoom";
+        String keys="A/D Arma   E Escudo   H Casco   V Torso   M Manos   B Botas   C Conjunto   T Tier";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(keys)/2,31,keys,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
     }
 }

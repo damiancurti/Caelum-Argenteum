@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.48** - 2026-11-29.
+Documentation version: **5.18.49** - 2026-11-30.
 
-5.18.48: 27 author checks passed on 2026-11-29. HISTORY records each result.
+5.18.49: Weapon selection in the modular fitting room. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Full siege below FPS target. LegacyMap02Revision5 retained.

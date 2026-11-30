@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.48** - 2026-11-29.
+Documentation version: **5.18.49** - 2026-11-30.
+
+## 5.18.49 - Weapon selection in the modular fitting room (#993)
+
+The room starts with a sword, shield and full light armour. A and D move backward and forward through the 27 weapon types. Browsing other slots or changing body preserves the selected loadout. A shield returns when a compatible weapon is selected again.
+
+Muted GZDoom 4.14.2 tests reproduced the previous selection loss and checked 68 loadout states, including all 27 weapons in both directions, six equipment slots, incompatible shields and character changes. Six native views and the test results are in `assets/validation_fitting_controls/`.
 
 ## 5.18.48 - Horse, bull and native carnivore proportions (#990)
 

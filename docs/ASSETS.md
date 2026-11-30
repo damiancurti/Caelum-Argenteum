@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.48** - 2026-11-29.
+Documentation version: **5.18.49** - 2026-11-30.
 
 ## Equine, bovine and native carnivore anatomy (#990)
 
