@@ -1,0 +1,50 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "map": "MAP01",
+  "audio": "disabled",
+  "source_release": "5.18.48",
+  "source_sha256": "5dac5a1c5440b6da939ff4623417ec4799e7d29609e591bef5f62d8902c528d4",
+  "target_release": "5.18.52",
+  "target_sha256": "61e049d82d0aba4f17bb91cea6a3458ecc360b9fe801386692f50d5b090f5e19",
+  "probe": "assets/validation_equipment_tiers/save.py",
+  "slots": [
+    "dagger",
+    "buckler",
+    "light gloves"
+  ],
+  "observations": {
+    "original": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      10,
+      1,
+      2
+    ],
+    "imported": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      12,
+      5,
+      10
+    ],
+    "reloaded": [
+      5,
+      6,
+      7,
+      3,
+      2,
+      3,
+      12,
+      5,
+      10
+    ]
+  }
+}

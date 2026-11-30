@@ -60,14 +60,17 @@ class CaelumWornEquipment : Object play
             {
                 kind=key>0?(key-1)%kinds:0;
                 int quality=key>0?1+(key-1)/kinds:1;
-                bool helmet=i==CaelumConstants.ARMOR_SLOT_HEAD && key>0;
                 String skin=String.Format("a%d_%d",i,kind);
                 String mesh=skin;
-                if(helmet)
+                if(key>0)
                 {
                     let look=body.health<=0 && body.AppearanceDeathProfile!=null?body.AppearanceDeathProfile:body.CharacterProfile;
-                    int family=CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm)/2;
-                    if(family>0)mesh=mesh..String.Format("_f%d",family);
+                    int id=CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm);
+                    if(i==CaelumConstants.ARMOR_SLOT_HEAD)
+                    {
+                        if(id/2>0)mesh=mesh..String.Format("_f%d",id/2);
+                    }
+                    else if(id>0)mesh=mesh..String.Format("_b%d",id);
                 }
                 UpdateSlot(body,i+2,key,mesh,TierSkin(skin,quality));
             }

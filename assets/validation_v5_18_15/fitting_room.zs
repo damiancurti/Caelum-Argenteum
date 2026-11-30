@@ -1,7 +1,7 @@
 version "4.14.2"
 class FittingEye : Actor
 {
-    Default { +NOGRAVITY +NOINTERACTION }
+    Default { +NOGRAVITY +NOINTERACTION CameraHeight 8; }
     States { Spawn: TNT1 A -1; Stop; }
 }
 class FittingRoom : StaticEventHandler
@@ -223,7 +223,16 @@ class FittingRoom : StaticEventHandler
                 bool book=chosen==0 && kinds[item]==CaelumConstants.WEAPON_TYPE_SUPPORT_BOOK;
                 pitch=book || helmet?30:12;
                 double center=groundItem.Scale.Y*(helmet?18:book?8:50);
+                static const double centres[]={FLOOR_CENTRES};
+                static const double radii[]={FLOOR_RADII};
+                if(radii[item]>0)
+                {
+                    center=centres[item];
+                    radius=radii[item]*(detail?.8:1);
+                }
                 eyePos=groundItem.Pos+(cos(direction)*radius,sin(direction)*radius,center+tan(pitch)*radius);
+                // GZDoom suma la altura del ojo a su posición antes de dibujar.
+                if(radii[item]>0)pitch=atan((eye.CameraHeight+tan(pitch)*radius)/radius);
             }
         }
         eye.SetOrigin(eyePos,false);

@@ -111,6 +111,26 @@ def animate(vertices, modules=("clothing","underbody","left_hand","right_hand"))
     return vertices[None]+np.einsum('fvkc,vk->fvc',delta,weights)
 
 
+@lru_cache(maxsize=1)
+def trouser_reference():
+    # Domingo's left/right hand surfaces overlap the upper thighs in neutral.
+    # The lower-body skin and clothing stop at |y|=21.2 here; separate forearms
+    # enter the same height range beyond |y|=24. Restrict transfer to the legs.
+    samples,_=reference(("clothing","underbody"))
+    rest=samples[0]
+    use=(np.abs(rest[:,1])<22)&(rest[:,2]<110)
+    legs=samples[:,use]
+    return legs,cKDTree(legs[0])
+
+
+def animate_thigh(points):
+    legs,tree=trouser_reference()
+    dist,ids=tree.query(points,k=8)
+    weights=1/np.maximum(dist,.15)**2.5
+    weights/=weights.sum(axis=1,keepdims=True)
+    return points[None]+np.einsum("fvkc,vk->fvc",legs[:,ids,:]-legs[0,ids,:],weights)
+
+
 def rigid_track(points,module):
     """Use a least-squares rigid socket so a held item, skull or helmet keeps its shape."""
     samples,_=reference((module,))

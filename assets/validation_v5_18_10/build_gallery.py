@@ -149,13 +149,22 @@ for seq,item in enumerate(gear):
     else:
         part,kind=map(int,module[1:].split("_"))
         label=("Casco","Coraza","Guantes","Botas")[part]+" / "+("magia","ligera","media","pesada")[kind]
+    if module=="a1_0":label="Túnica mágica"
     name=f"GalleryGear{seq}"
     if module.startswith("a0_"):
         cut="tuck" if kind==3 else "open"
         block=block.replace('Model 5 "head',f'Model 5 "{cut}/head').replace('Model 6 "hair','Model 6 "tuck/hair')
+    if module.startswith("a1_"):
+        block=block.replace(f'Model 2 "b{family}_belt.md3"', 'Model 2 "conceal.md3"')
+    if module.startswith("a2_"):
+        block=block.replace(f'Model 4 "b{family}_gloves.md3"', 'Model 4 "conceal.md3"')
     if module.startswith("a3_"):
-        block=block.replace(f'Model 3 "b{family}_boots.md3"', 'Model 3 "conceal.md3"')
+        skin=6+((family-6)//2)*3 if family>=6 else 3 if family in (2,3) else 0
+        block=block.replace(f'Model 3 "b{family}_boots.md3"', f'Model 3 "b{family}_ankles.md3"')
+        block=block.replace(f'Skin 3 "b{family}.png"', f'Skin 3 "hskin{skin}.png"')
     mesh=f"{module}_f{family//2}" if item.get("family_sha256") and family//2 else module
+    if family and item.get("body_fit_sha256"):
+        mesh=f"{module}_b{family}"
     defs[name]=block+f'\nModel {slot} "gear/{mesh}.md3"\nSkin {slot} "gear/{module}.png"\nFrameIndex D300 A {slot} 0'
     add(name,label,human,category="Equipo",identity=family)
     if item.get("tier_skin_sha256"):

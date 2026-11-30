@@ -23,6 +23,8 @@ class CaelumFamilyModels : Object play
         int color=id<6?Clamp(profile.HairColor,0,5):0;
         int key=(((((id*3+tone)*4+face)*4+hair)*6+color)*2+int(gloves))+1;
         bool boots=WearsArmor(body,CaelumConstants.ARMOR_SLOT_FEET);
+        bool armouredTorso=WearsArmor(body,CaelumConstants.ARMOR_SLOT_BODY);
+        bool armouredHands=WearsArmor(body,CaelumConstants.ARMOR_SLOT_HANDS);
         int headType=body.ArmorModel!=null?body.ArmorModel.ArmorType[CaelumConstants.ARMOR_SLOT_HEAD]:CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
         int savedHead=body.WornVisualKeys[2+CaelumConstants.ARMOR_SLOT_HEAD];
         if(body.health<=0 && savedHead!=0)
@@ -30,20 +32,22 @@ class CaelumFamilyModels : Object play
         bool helmet=headType!=CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
         bool enclosed=headType==CaelumConstants.ARMOR_TYPE_HEAVY;
         key=key*8+int(boots)*4+int(helmet)*2+int(enclosed);
+        key=key*4+int(armouredTorso)*2+int(armouredHands);
         key=key*2+int(body.VisualActionBank);
         if(body.FamilyVisualKey==key)return;
         body.FamilyVisualKey=key;
-        // El mismo casco necesita otro ajuste cuando se vuelve a enlazar el cuerpo vivo.
-        if(body.health>0)body.WornVisualKeys[2+CaelumConstants.ARMOR_SLOT_HEAD]=0;
+        // Al cambiar de cuerpo se vuelve a ajustar cada pieza, incluso si conserva tipo y tier.
+        if(body.health>0)
+            for(int slot=0;slot<CaelumConstants.ARMOR_SLOT_COUNT;slot++)body.WornVisualKeys[2+slot]=0;
         String base=String.Format("b%d",id);
         String cloth=base..".png";
         BindSlot(body,0,base.."_shirt.md3",cloth);
         BindSlot(body,1,base.."_trousers.md3",cloth);
-        BindSlot(body,2,base.."_belt.md3",cloth);
-        BindSlot(body,3,base.."_boots.md3",cloth,!boots);
+        BindSlot(body,2,base.."_belt.md3",cloth,!armouredTorso);
         int skin=id>=6?6+((id-6)/2)*3+tone:id>=2 && id<=3?3+tone:tone;
+        BindSlot(body,3,base..(boots?"_ankles.md3":"_boots.md3"),boots?String.Format("hskin%d.png",skin):cloth);
         BindSlot(body,4,base..(gloves?"_gloves.md3":"_hands.md3"),
-            gloves?cloth:String.Format("hskin%d.png",skin));
+            gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands);
         String head=String.Format("head%d_%d",id,face);
         String cut=enclosed?"tuck/":helmet?"open/":"";
         BindSlot(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone));

@@ -1,6 +1,17 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.51** - 2026-11-30.
+Documentation version: **5.18.52** - 2026-11-30.
+
+## Coverage of torso armour, gloves and boots (#998)
+
+| Type | Torso | Hands | Feet |
+| --- | --- | --- | --- |
+| Magic | Long, split-panel robe with sleeves | Fitted glove over the hand | Low shoe over the foot |
+| Light | Forearm guards and thigh protection | Glove with a wrist cuff | Ankle boot |
+| Medium | Shoulder, elbow and knee protection | Gauntlet to the elbow | Boot to the knee |
+| Heavy | Thicker plates at the same joints | Thicker elbow-length gauntlet | Thicker knee-high boot |
+
+The twelve pieces fit both sexes of every modular family. Gloved hands have separate fingers. A short shoe leaves the character's ankle visible. The body shows its own belt and underlying hands again when the player removes the corresponding armour. Neutral floor pickups use the fitted geometry and the same three tier materials. The floor display places the two gloves or boots side by side.
 
 ## Wand and staff silhouettes (#997)
 
