@@ -1,6 +1,6 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.24** - 2026-11-28.
+Documentation version: **5.18.25** - 2026-11-28.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 

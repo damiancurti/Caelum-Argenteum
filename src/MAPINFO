@@ -551,4 +551,4 @@ DoomEdNums
 }
 
 include "caelum/data/atlas_layouts.mapinfo"
-gameinfo { AddEventHandlers = "CaelumAtlasHubEvents" }
+gameinfo { AddEventHandlers = "CaelumAtlasHubEvents", "CaelumAtlasHabitatEvents" }

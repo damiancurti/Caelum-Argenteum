@@ -5,6 +5,7 @@ class CaelumAtlasSite : Actor
     enum SiteKind { FIRST, SECOND, THIRD, FOURTH, SIDE_A, SIDE_B, DISCOVERY, PUZZLE, ENCOUNTER, INHABITANT }
     int Seen, DistrictClues, DistrictSolved;
     bool Resolved, EncounterStarted, RevisitOpened;
+    int PlantingRevision;
     Actor Opponent;
 
     static CaelumAtlasSite Journal()
@@ -290,5 +291,19 @@ class CaelumAtlasHubEvents : EventHandler
         marker.args[0]=core;marker.args[1]=core-80;marker.args[2]=1;
         marker.SetOrigin((marker.Pos.X,marker.Pos.Y,marker.FloorZ),false);
         marker.SetTag(marker.TargetName());marker.ChangeTID(32510);
+    }
+}
+
+// También se activa al restaurar una partida de una versión anterior.
+class CaelumAtlasHabitatEvents : StaticEventHandler
+{
+    override void WorldLoaded(WorldEvent e)
+    {
+        let site=CaelumAtlasSite.Journal();
+        if(site!=null && site.PlantingRevision<1)
+        {
+            CaelumAtlasPlantings.Install(site.args[0]);
+            site.PlantingRevision=1;
+        }
     }
 }

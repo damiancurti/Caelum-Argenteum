@@ -1,0 +1,21 @@
+{
+  "units_per_metre": 32,
+  "planting": { "stations": 24, "road_offset_metres": [9, 22], "group_separation_metres": 9, "tree_clearance_metres": 4, "understory_per_station": 2 },
+  "palettes": {
+    "BA": ["PlainsTala", "CoastCoronillo", "PlainsOmbu", ":MarcelaDecoration"],
+    "PA": ["PlainsOmbu", "PlainsEspinillo", "PlainsTala", ":MarcelaDecoration", ":CypellaFlowerDecoration"],
+    "EP": ["PlainsEspinillo", "PlainsTala", "DesertChanar", ":MarcelaDecoration"],
+    "CO": ["PlainsEspinillo", "DesertChanar", "PlainsTala", ":MarcelaDecoration"],
+    "DE": ["CoastCeibo", "CoastWillow", "CoastCoronillo", ":CypellaFlowerDecoration"],
+    "TE": ["CoastCeibo", "PlainsEspinillo", ":CypellaFlowerDecoration"],
+    "CM": ["CoastCeibo", "PlainsEspinillo", ":CypellaFlowerDecoration"],
+    "CU": ["DesertChanar", "DesertChurqui"],
+    "NO": ["DesertCardon", "DesertChurqui", "DesertChanar"],
+    "CH": ["DesertChanar", "PlainsEspinillo", "DesertChurqui"],
+    "YU": ["JungleLapacho", "JungleTimbo"],
+    "SE": ["JunglePaloRosa", "JungleLapacho", "JungleTimbo", ":YerbaMate"],
+    "AN": ["MountainCoihue", "TundraNire", "TundraLenga"],
+    "TF": ["TundraGuindo", "TundraNire", "TundraLenga"]
+  },
+  "excluded_sheets": [30, 32, 40]
+}

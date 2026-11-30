@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.24** - 2026-11-28.
+Documentation version: **5.18.25** - 2026-11-28.
 
 ## Atlas house entrances
 

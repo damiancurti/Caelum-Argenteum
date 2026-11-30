@@ -1,6 +1,11 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.24** - 2026-11-28.
+Documentation version: **5.18.25** - 2026-11-28.
+
+## Regional planting along the atlas
+
+The campaign habitat palettes select existing young and mature trees plus flowering understory. The 44 destinations gain 1,056 trees and 1,237 understory plants. The Buenos Aires plantings include tala, coronillo and ombú. The Delta includes ceibo and native willow. Misiones uses timbó, palo rosa, lapacho and gatherable yerba mate. Marcela and cypella flowers are decorative. Coordinates follow the plan’s land polygons with clearance for travel, sites and doorways. Run assets/generators/atlas_ecology.py to regenerate them.
+
 
 ## 5.18.22 - Playable atlas layouts (#937)
 
