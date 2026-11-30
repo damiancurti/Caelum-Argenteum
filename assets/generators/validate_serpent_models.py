@@ -2,11 +2,13 @@
 import json,struct
 from collections import Counter,defaultdict
 try:
+    from .validate_bestiary_eye_groups import folded_components
     from .generate_serpent_models import ROOT,geometry
     from .validate_beast_men_models import validate as shared_validate
     from .validate_inventory_chainmail_models import sub,dot,cross
     from .validate_inventory_gloves_models import inside
 except ImportError:
+    from validate_bestiary_eye_groups import folded_components
     from generate_serpent_models import ROOT,geometry
     from validate_beast_men_models import validate as shared_validate
     from validate_inventory_chainmail_models import sub,dot,cross
@@ -25,7 +27,9 @@ def inspect(root=ROOT,kind='monai',source_relative='assets/source/art/serpents_7
             tri=tuple(points[int(v.split('/')[0])-1] for v in row[1:]);groups[group].append(tri)
             native=tuple(tuple(round(v*64) for v in p) for p in tri)
             expected[native]+=1;owners[native].append(group)
-    if set(groups)!={s['part'] for s in design['shapes']}:errors.append('Unexpected serialized component groups')
+    folded = folded_components(design)
+    contacts = [c for c in design['contacts'] if c['part'] not in folded]
+    if set(groups)!=({s['part'] for s in design['shapes']}-folded):errors.append('Unexpected serialized component groups')
     for name,faces in groups.items():
         edges=defaultdict(int);winding=defaultdict(int);volume=0;vertices=set()
         for a,b,c in faces:
@@ -35,16 +39,16 @@ def inspect(root=ROOT,kind='monai',source_relative='assets/source/art/serpents_7
         if volume<=0 or any(n!=2 for n in edges.values()) or any(winding.values()):errors.append('Open/inward component '+name)
         if len(vertices)-len(edges)+len(faces)!=2:errors.append('Unexpected solid topology '+name)
     floor=record['pose_floors'][0]
-    for c in design['contacts']:
+    for c in contacts:
         x,y,z=c['witness'];p=(x,y,z-floor)
         for name in [c['part'],c['target']]:
             if not inside(p,groups[name]):errors.append('Detached attachment '+c['part']+' -> '+name)
     reached={'body'}
     while True:
-        more={c['part'] for c in design['contacts'] if c['target'] in reached}
+        more={c['part'] for c in contacts if c['target'] in reached}
         if more<=reached:break
         reached|=more
-    if len(design['contacts'])!=len(groups)-1 or reached!=set(groups):errors.append('Incomplete anatomical attachment tree')
+    if len(contacts)!=len(groups)-1 or reached!=set(groups):errors.append('Incomplete anatomical attachment tree')
     path=root/'src'/model_relative/(kind+'.md3');blob=path.read_bytes();header=struct.unpack_from('<4sI64s9I',blob);offset=header[10]
     collapsed=defaultdict(int);actual=Counter();floor_values=[float('inf')]*header[4];pose_points=[[] for _ in floor_values]
     critical={i:defaultdict(list) for i in [0,10,17,22]}
@@ -72,7 +76,7 @@ def inspect(root=ROOT,kind='monai',source_relative='assets/source/art/serpents_7
     # verifies the actual native joints independently of the deformation code.
     posed_checks=0
     if actual==expected:
-        for contact in design['contacts']:
+        for contact in contacts:
             child=contact['part'];target=contact['target'];x,y,z=contact['witness'];p=(x,y,z-floor)
             vertices=[p for tri in critical[0][child] for p in tri]
             first=min(range(len(vertices)),key=lambda i:dot(sub(vertices[i],p),sub(vertices[i],p)))
@@ -90,7 +94,7 @@ def inspect(root=ROOT,kind='monai',source_relative='assets/source/art/serpents_7
                 for part in [child,target]:
                     posed_checks+=1
                     if not inside(witness,components[part]):errors.append(f'Native pose{frame} detached {child} -> {part}')
-    return errors,dict(closed_components=len(groups),attachment_witnesses=len(design['contacts']),rooted_components=len(reached),combat_frames=header[4],collapsed_native_triangles=sum(collapsed.values()),native_pose_floor_values=floor_values,independent_posed_attachment_checks=posed_checks,attachment_frames=list(critical))
+    return errors,dict(closed_components=len(groups),attachment_witnesses=len(contacts),rooted_components=len(reached),combat_frames=header[4],collapsed_native_triangles=sum(collapsed.values()),native_pose_floor_values=floor_values,independent_posed_attachment_checks=posed_checks,attachment_frames=list(critical))
 
 
 def validate(root=ROOT):

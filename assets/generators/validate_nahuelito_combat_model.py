@@ -5,10 +5,10 @@ import math
 import struct
 try:
     from .validate_pombero_combat_model import ROOT, validate as validate_native
-    from .generate_nahuelito_model import geometry
+    from .generate_nahuelito_combat_model import geometry
 except ImportError:
     from validate_pombero_combat_model import ROOT, validate as validate_native
-    from generate_nahuelito_model import geometry
+    from generate_nahuelito_combat_model import geometry
 
 def validate(root=ROOT):
     textures={name:name for name in ['skin.png','iris.png','dark.png']}

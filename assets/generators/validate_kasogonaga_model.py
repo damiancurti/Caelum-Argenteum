@@ -4,12 +4,14 @@ import math
 import struct
 from collections import Counter,defaultdict
 try:
+    from .validate_bestiary_eye_groups import folded_components
     from .validate_beast_men_models import ROOT,validate as shared_validate,identity_policy_errors
     from .generate_beast_men_models import prepared_design
     from .generate_kasogonaga_model import geometry
     from .validate_inventory_chainmail_models import dot,cross,sub
     from .validate_inventory_gloves_models import inside
 except ImportError:
+    from validate_bestiary_eye_groups import folded_components
     from validate_beast_men_models import ROOT,validate as shared_validate,identity_policy_errors
     from generate_beast_men_models import prepared_design
     from generate_kasogonaga_model import geometry
@@ -28,7 +30,8 @@ def inspect(root=ROOT,species="kasogonaga"):
             group=next((s['name'] for s in design['shapes'] for mat in design['materials'] if words[1]==s['name']+'_'+mat),None)
             if group is None:raise ValueError('Unexpected serialized group '+words[1])
         elif words[0]=='f':groups[group].append(tuple(points[int(v.split('/')[0])-1] for v in words[1:]))
-    if set(groups)!={s['name'] for s in design['shapes']}:errors.append('Serialized anatomical groups differ from authored shapes')
+    folded = folded_components(design)
+    if set(groups)!=({s['name'] for s in design['shapes']}-folded):errors.append('Serialized anatomical groups differ from authored shapes')
     for name,faces in groups.items():
         edges=defaultdict(int);winding=defaultdict(int);volume=0
         for a,b,c in faces:
@@ -42,6 +45,7 @@ def inspect(root=ROOT,species="kasogonaga"):
         for t in transforms:
             if abs(t.get('offset',0)+t['amplitude']*math.sin(t.get('phase',0)))>1e-9:errors.append('Neutral attachment frame changed')
     contacts=json.loads((source/'CONTACTS.json').read_text())['species'][species]
+    contacts = [c for c in contacts if c['part'] not in folded]
     for contact in contacts:
         p=contact['witness'];p=(p[0]*factor,p[1]*factor,(p[2]-low)*factor)
         for name in (contact['part'],contact['target']):

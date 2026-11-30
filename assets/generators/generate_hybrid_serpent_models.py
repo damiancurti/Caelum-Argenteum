@@ -17,7 +17,11 @@ def output_files():
     profile=(ROOT/config['profile_source']).read_text(encoding='utf-8').split('class '+config['profile_class']+' :',1)[1].split('class ',1)[0]
     defaults={k:float(re.search(r'\b'+k+r'\s+([\d.]+)\s*;',profile)[1]) for k in ['Height','Radius','Scale']}
     for kind,item in config['species'].items():
-        design=json.loads((ROOT/item['design']).read_text());mesh,weights,rows,basis=geometry(design)
+        try:
+            from .bestiary_eye_sockets import fit
+        except ImportError:
+            from bestiary_eye_sockets import fit
+        design=json.loads((ROOT/item['design']).read_text());mesh,weights,rows,basis=fit(geometry,design)
         frames=[];floors=[]
         for frame in config['frames']:
             p,floor=pose(design,mesh,weights,rows,basis,frame['control']);frames.append(p);floors.append(floor)

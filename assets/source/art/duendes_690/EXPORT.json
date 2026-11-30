@@ -1482,7 +1482,7 @@
     "assets/source/art/duendes_690/PROVENANCE.json": "62ccb5ca66c5c5bc31ca5ff398ed065722f2c65ada904b877e89e1e8d95a265c",
     "assets/source/art/duendes_690/mikilo.json": "ae5a5c3b54c8774d1388d825c3b2c10eddeda87398d505a39a557a6feafbc890",
     "assets/source/art/duendes_690/coquena.json": "658e545d49fc2cf44dbe4ef36bf65c6481c0bc73f40faf956da926d813638336",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_duende_models.py": "243d46cee79b1723f6b7ac9bd0b8c0c4f87b37f463cf8540cd7d51be2800511f"
   },
   "sha256": {

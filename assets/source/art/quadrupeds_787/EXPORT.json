@@ -518,24 +518,24 @@
     "familiar": {
       "actor": "CaelumBestiary043",
       "catalogue_id": "CA-FOLK-043",
-      "vertices": 13034,
-      "triangles": 23136,
+      "vertices": 12146,
+      "triangles": 20932,
       "hierarchical_parts": 78,
       "surfaces": [
         {
           "material": "iris",
-          "vertices": 424,
-          "triangles": 800
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 1272,
-          "triangles": 2400
+          "vertices": 592,
+          "triangles": 872
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 7356
+          "triangles": 7348
         },
         {
           "material": "atlas",
@@ -544,8 +544,8 @@
         },
         {
           "material": "atlas",
-          "vertices": 3232,
-          "triangles": 5434
+          "vertices": 3364,
+          "triangles": 5518
         }
       ],
       "native_bounds": [
@@ -839,24 +839,24 @@
     "ao_ao": {
       "actor": "CaelumBestiary050",
       "catalogue_id": "CA-FOLK-050",
-      "vertices": 23847,
-      "triangles": 24392,
+      "vertices": 22959,
+      "triangles": 22188,
       "hierarchical_parts": 61,
       "surfaces": [
         {
           "material": "iris",
-          "vertices": 424,
-          "triangles": 800
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 1272,
-          "triangles": 2400
+          "vertices": 592,
+          "triangles": 872
         },
         {
           "material": "atlas",
           "vertices": 4096,
-          "triangles": 4550
+          "triangles": 4541
         },
         {
           "material": "atlas",
@@ -880,8 +880,8 @@
         },
         {
           "material": "atlas",
-          "vertices": 1712,
-          "triangles": 808
+          "vertices": 1845,
+          "triangles": 893
         }
       ],
       "native_bounds": [
@@ -1186,10 +1186,10 @@
     "assets/source/art/quadrupeds_787/PROVENANCE.json": "714188e9a1c2bf7d4fa9b43bf39f4107ff497180671a3c88dfb0ee8f65178dd1",
     "assets/source/art/quadrupeds_787/familiar.json": "461db1cddb707866dafbd22ea54f865e4059f384a0450572f656e83872ee7435",
     "assets/source/art/quadrupeds_787/ao_ao.json": "db88aaecee482cf6548cfb4bc232d6ff2f528b87de9a856ecce604133ecda6f9",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_quadruped_models.py": "b4293a90aff2245b4aabde2597ae04754316b5b5515219819fb06fed88b468ce",
     "assets/generators/generate_basilisco_model.py": "bcf59c6ff5c70dc95ace4818cdf91b0dc553e2d4dddbeb9062e65d9f60f5dd22",
-    "assets/generators/generate_serpent_models.py": "e4f9abc0a3c372551fe555a232c4799a05d6aa57703fb865c6393f4236151cca",
+    "assets/generators/generate_serpent_models.py": "adfb0e885c4c74a5fb48977b4da5222a94115c71988057b7a44e654ebcf38c5d",
     "assets/generators/generate_avian_models.py": "5a450ac72d03eef12cafd06fbaefff515ae7e370bc13a46dd8036a050259e4e6",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
     "assets/generators/generate_guardian_models.py": "2f105629523a71735d388b430ac87801bd8bb687177e9fa84ca0edd451051951",
@@ -1202,11 +1202,11 @@
     "models/caelum/folklore/quadrupeds/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/quadrupeds/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "models/caelum/folklore/quadrupeds/materials.png": "b63c9fa16efda5e0ffb4f30dde62eb3dc1ff4d76be178c30c3c024a578c3bb5c",
-    "models/caelum/folklore/quadrupeds/familiar.md3": "a6a02ce9ed27bee7c4a8a35c6fe28cc41187d6932604d555de486d019e37b6aa",
-    "editable/familiar.obj": "7cde6182a48b4d6eb1abd749d06c5819985bae60ed6185fa2584783cd6c78f30",
+    "models/caelum/folklore/quadrupeds/familiar.md3": "349363a804d92ca083928fdd7eb6221a86427359c0446182a70a25c16a6877ee",
+    "editable/familiar.obj": "ef579c063a9d3270fe5235bcc7345943e5cfaf301f11c2041018aa0d4284f792",
     "editable/familiar.mtl": "304e75885b824cce51e263a7b9a2606e5a9f1bc7bbd4f872bfbd79d8292d26cd",
-    "models/caelum/folklore/quadrupeds/ao_ao.md3": "81b4ea57a1d0f7eda744216dfb055a179df67b44de380ad8c882a17c918e68c9",
-    "editable/ao_ao.obj": "9371e8b74aacb86d89311c797fcaff2719d1a0a792a1558538fec3377b5cf508",
+    "models/caelum/folklore/quadrupeds/ao_ao.md3": "165732699a9809cf9ff0fd7c9a7fb4811d9c2d7ad7003a31bbe141c40ac358bc",
+    "editable/ao_ao.obj": "f4f73cfb0d38691ae0d18c85f098afb8253473dc103d68911d32e73a62c2743e",
     "editable/ao_ao.mtl": "304e75885b824cce51e263a7b9a2606e5a9f1bc7bbd4f872bfbd79d8292d26cd",
     "caelum/data/quadruped_combat.modeldef": "16ea502cb3c644b0f7689ef489956acace7b25b83a16de0682d52f8644251923"
   }

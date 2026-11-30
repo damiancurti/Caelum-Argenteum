@@ -14,7 +14,7 @@
     "src/caelum/actors/CaelumFolkloreCharacters.zs": "88858c8df04aaac60f29d2c5b0fc48e10a2895e3c3e5c2f4842ab5a16b4e0d21",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/source/art/nahuelito_662/ANIMATION.json": "5f2c3a57f9fb0049e000a99af4cc472ab9f5445b5277e094d866f2a36d766b94",
-    "assets/generators/generate_nahuelito_combat_model.py": "182736554246af1d938614c28f6f98b3f7e1b81d47b12c1b36d6e27cf1f554fc"
+    "assets/generators/generate_nahuelito_combat_model.py": "7362f74cb0d30dcc332936f1dbf510656ed8f6309ea9d8545fca3c8449e3883a"
   },
   "inherited_defaults": {
     "Height": 51.644444,
@@ -279,25 +279,25 @@
       }
     }
   ],
-  "source_topology_sha256": "ab6780969843f02c4a4a04cdc61d57c4d9ac04612841fc47e43f58ed601a6d65",
-  "source_uv_sha256": "38b76c2827916e84c8a27743e7708dbeee733b508ebd500f3505201701d0d4ba",
-  "vertices": 5174,
-  "triangles": 9272,
+  "source_topology_sha256": "b598dda008a0e3e424736768235efc8f1f619ed04e7280a42e6413c241306a7a",
+  "source_uv_sha256": "981f066005dce2c3bb556441300b1c380f59f9848ff922657997b51967d4402f",
+  "vertices": 5562,
+  "triangles": 7919,
   "surfaces": [
     {
       "material": "hide",
-      "vertices": 4018,
-      "triangles": 7320
+      "vertices": 3828,
+      "triangles": 6871
     },
     {
       "material": "iris",
-      "vertices": 306,
-      "triangles": 512
+      "vertices": 96,
+      "triangles": 48
     },
     {
       "material": "dark",
-      "vertices": 850,
-      "triangles": 1440
+      "vertices": 712,
+      "triangles": 1000
     }
   ],
   "bounds": [
@@ -579,7 +579,7 @@
     }
   ],
   "sha256": {
-    "models/caelum/folklore/nahuelito662/nahuelito.md3": "23fd321f686f6d2557cf3c9ef1309545a564109a88de3c6f8aa0ff104dc74be4",
+    "models/caelum/folklore/nahuelito662/nahuelito.md3": "1a0bce7daed4a7388e89f413f71ff94d8d30e430fb8835f1e2959cbc293e9d7a",
     "caelum/data/nahuelito_combat.modeldef": "0d0aae0652fd4a80b1e05ebf55e59869cb104c7c6f354cd3de862da28a761177",
     "models/caelum/folklore/nahuelito662/skin.png": "602ef95f83053451576bf9b976ee45bdd3376763c990f06f27f905d89e7776e5",
     "skin.png": "602ef95f83053451576bf9b976ee45bdd3376763c990f06f27f905d89e7776e5",
@@ -587,7 +587,7 @@
     "iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/nahuelito662/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "nahuelito.obj": "3978b6745c66d764d29088c0eaf810cd9f6895b2620a44b571c3a077f5460695",
+    "nahuelito.obj": "0ebf94bc53acc902c401948f034ed0d522fcc2eebeaf7355cc2fb36a1508232b",
     "nahuelito.mtl": "b00822855d911093fc11087b514d3064af4c03878b07d86238de43ba213175b1"
   }
 }

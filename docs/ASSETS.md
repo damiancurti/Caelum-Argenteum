@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.39** - 2026-11-29.
+Documentation version: **5.18.40** - 2026-11-29.
+
+## Recessed eyes on the regional bestiary
+
+Twenty creatures use sculpted sockets in their ordinary movement, attack and death poses (#970). Each eye sits in an opening in the head or hide mesh and uses the creature's existing palette. The seven heads of the Tejú Jaguá each carry a pair. For the aquatic models, the active Cuero and Nahuelito paintings take precedence over the preview colors supplied with the earlier exporters. The construction data are in `assets/source/art/bestiary_eyes_970`. Use `ojos` or `ojos 68` in the atlas terminal to inspect the result.
 
 ## Woven enemy clothing
 

@@ -1,0 +1,48 @@
+{
+  "issue": 970,
+  "source": "The original authored eye centres, animal skulls, facial bones, iris colours and palettes are reused. Socket depths are visual geometry, in the original sculpture's local units.",
+  "species": {
+    "CA-FOLK-003": "forward",
+    "CA-FOLK-004": "forward",
+    "CA-FOLK-005": "forward",
+    "CA-FOLK-029": "lateral",
+    "CA-FOLK-030": "lateral",
+    "CA-FOLK-044": "lateral",
+    "CA-FOLK-045": "lateral",
+    "CA-FOLK-046": "lateral",
+    "CA-FOLK-058": "lateral",
+    "CA-FOLK-048": "lateral",
+    "CA-FOLK-052": "lateral",
+    "CA-FOLK-051": "lateral",
+    "CA-FOLK-049": "lateral",
+    "CA-FOLK-054": "lateral",
+    "CA-FOLK-057": "lateral",
+    "CA-FOLK-050": "lateral",
+    "CA-FOLK-043": "lateral",
+    "CA-FOLK-047": "lateral"
+  },
+  "surface_fit": {
+    "CA-FOLK-045": {
+      "left": "left_facial_disk",
+      "right": "right_facial_disk",
+      "axis": "forward"
+    },
+    "CA-FOLK-046": {
+      "left": "left_facial_disk",
+      "right": "right_facial_disk",
+      "axis": "forward"
+    },
+    "CA-FOLK-048": {
+      "left": "face_left",
+      "right": "face_right"
+    },
+    "CA-FOLK-030": {
+      "left": "cranium_plate_5",
+      "right": "cranium_plate_6",
+      "depth_scale": 0.44
+    },
+    "CA-FOLK-029": {
+      "x_offset": -5
+    }
+  }
+}

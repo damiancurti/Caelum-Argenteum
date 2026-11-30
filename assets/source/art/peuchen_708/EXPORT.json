@@ -710,8 +710,8 @@
     "peuchen": {
       "actor": "CaelumBestiary054",
       "catalogue_id": "CA-FOLK-054",
-      "vertices": 14130,
-      "triangles": 26064,
+      "vertices": 13498,
+      "triangles": 24328,
       "hierarchical_parts": 105,
       "surfaces": [
         {
@@ -726,23 +726,23 @@
         },
         {
           "material": "iris",
-          "vertices": 804,
-          "triangles": 1536
+          "vertices": 96,
+          "triangles": 48
         },
         {
           "material": "dark",
-          "vertices": 1016,
-          "triangles": 1920
+          "vertices": 972,
+          "triangles": 1608
         },
         {
           "material": "scales",
-          "vertices": 4096,
+          "vertices": 4094,
           "triangles": 7590
         },
         {
           "material": "scales",
-          "vertices": 3221,
-          "triangles": 5988
+          "vertices": 3330,
+          "triangles": 6052
         }
       ],
       "native_bounds": [
@@ -1051,7 +1051,7 @@
     "assets/source/art/peuchen_708/ANIMATION.json": "3ccf9c85e240039cc7b05741a36edafc1f11abe3d200d83d4719bc64da75763e",
     "assets/source/art/peuchen_708/PROVENANCE.json": "3e29f601f3299b27a4f07b4181b5425e5b4d0cfcde6bce2552e1bb4286280321",
     "assets/source/art/peuchen_708/peuchen.json": "921f3e3695b4ead286ad3ef82974c6c11a684631cdeb3f3e057a97e7596c66a6",
-    "assets/generators/generate_beast_men_models.py": "326327fa90dd2bca5648a6725aa064400d2eae6f71a35ade88ea2a2ba1f13eb7",
+    "assets/generators/generate_beast_men_models.py": "8c2de91f86abe8a9b696d65bd92ab881502f599a99cb8eb2878b9bba63dd29c8",
     "assets/generators/generate_peuchen_model.py": "0f1873c9fd1da0be0f965ea73ff2cc5c35dc25a35ac9da2df4692b50cef30812",
     "assets/generators/generate_guardian_models.py": "2f105629523a71735d388b430ac87801bd8bb687177e9fa84ca0edd451051951",
     "assets/generators/generate_duende_models.py": "243d46cee79b1723f6b7ac9bd0b8c0c4f87b37f463cf8540cd7d51be2800511f",
@@ -1062,8 +1062,8 @@
     "models/caelum/folklore/peuchen/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "models/caelum/folklore/peuchen/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "models/caelum/folklore/peuchen/scales.png": "45f493ce1dd4ad2ebc4dea596c6352570de6631ed18e007079363b291635a3a4",
-    "models/caelum/folklore/peuchen/peuchen.md3": "a1fb5fee9e279a9ba0acd363e11afd8271b3265dd34f6b252249c00501b4953f",
-    "editable/peuchen.obj": "732a20a9202927bf7639c6b37f8c3d06c50311dbca46c1249115cd518fbcb53e",
+    "models/caelum/folklore/peuchen/peuchen.md3": "0d9b9ea7d581ae6869befd2ebf243bf56ba25498be6b1e364bfa9b67dd8be712",
+    "editable/peuchen.obj": "60a8a843a43892c9e41ebe9b0374eeceb82ee9a6905f752dfabcf239ea80b031",
     "editable/peuchen.mtl": "99828d20d14aab601889c31faf59e3df29ca10eb2c8a08bb77f9b3137b4ad59d",
     "caelum/data/peuchen_combat.modeldef": "4c62e44b3267b778563405eb5ae499836411a42d640552a25c41db96534fd7e0"
   }
