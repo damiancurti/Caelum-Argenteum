@@ -19,7 +19,7 @@
     "source": "models/caelum/inventory/magic_bases/staff.md3",
     "frames": 33,
     "surfaces": 5,
-    "sha256": "33d9d75a0779951a7c0b456b7ebdee16569efcd84624757c98414217010da12b",
+    "sha256": "eca8a483d8f12821da03d4c9ac02e584897a65fea131bed22d69e857e67e8c99",
     "finish_sha256": {
       "2": "4f3909c30cda7b67de585342b95a7859e4001b999789765b4600eb0a88851301",
       "3": "6857395c491998b2281cdaa6894d69ff4ab149f02f88587009aaae614d82b7a4"
@@ -240,7 +240,7 @@
     "source": "models/caelum/equipment/support_implements/scepter_t1.obj",
     "frames": 33,
     "surfaces": 9,
-    "sha256": "a02c314b17a8a28e0b161e23a13156357c44d12583dd50875513c8b8f1a993bd"
+    "sha256": "aa28f3d65b877863e853911f6d449f3d42a1c2bb04848ace11ef544ce8452d77"
   },
   {
     "module": "w18_2",
@@ -249,7 +249,7 @@
     "source": "models/caelum/equipment/support_implements/scepter_t2.obj",
     "frames": 33,
     "surfaces": 13,
-    "sha256": "50400479214b549b8ec2f0f3dd2eedf734033c6c5a288cf3f7c7fe8ad6f8f05d",
+    "sha256": "575baafcf1e57e21cb3118178fce1b2cd53d64828bb517417bc8744992a0c541",
     "finish_sha256": {
       "2": "e058b36eb1bdffc64eada2fc4c0235d8a08aee1627c17c861a6a63498de49fc0"
     }
@@ -261,7 +261,7 @@
     "source": "models/caelum/equipment/support_implements/scepter_t3.obj",
     "frames": 33,
     "surfaces": 18,
-    "sha256": "12f6d932ffb70d1d3bac70a911d3f2ea9b6ec3f828252df0c06272e02900adca",
+    "sha256": "8188a2a659df4ac6fa21986c97062d0e1ad0204ceb598c7dda834e6b63db36d8",
     "finish_sha256": {
       "3": "e93c60a9a1c4e7b4e2b95770c479a55e962d1254baae0defcc324b72f6e47988"
     }
@@ -319,7 +319,7 @@
     "source": "models/caelum/inventory/polearms/utility_staff.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "3f8da2dedde6e3b133b58eb289502bbe8a8ca4f4c1e8f0a1f33790081ce72f88",
+    "sha256": "b423c63dcc7cea02faed57e2a102566574b3d77de77faabacb436ecf0cefbd76",
     "finish_sha256": {
       "2": "a35b6aaedf01681dd8a682b92a80df8954dbdcc67ef27f5b0e29de41aa1f7b3b",
       "3": "eecd9a673006d0ed362e492bed282365f71012d1a54a54f80e6c5be53fd024d9"

@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.50** - 2026-11-30.
+Documentation version: **5.18.51** - 2026-11-30.
+
+## 5.18.51 - Wand, utility staff and scepter proportions (#997)
+
+The wand uses the dagger as its length reference. The utility staff and scepter have slimmer shafts. The modular fitting room uses the campaign name Varita. The held models, action frames and ground pickups share the updated proportions.
+
+Measured against 5.18.50, the wand and dagger are each 33 model centimetres long. The utility staff retains 153 cm and each scepter retains 66 cm. Their pickup spans are 10.87, 50.40 and 21.74 map units respectively. The dagger's pickup render scale serves as the same reference in the world. Geometry checks covered 465 equipped poses and 18 pickup bindings. Muted GZDoom comparisons of the resting and extended hand verified that the wand points out from the fingers with the wooden grip inside the palm. The geometry report and visual comparisons are in `assets/validation_staff_proportions/`.
 
 ## 5.18.50 - Tier finishes for modular weapons, shields and armour (#994)
 

@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.50** - 2026-11-30.
+Documentation version: **5.18.51** - 2026-11-30.
 
-5.18.50: Tier finishes for modular weapons, shields and armour. See HISTORY for evidence.
+5.18.51: Wand, utility staff and scepter proportions. See HISTORY for evidence.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Full siege below FPS target. LegacyMap02Revision5 retained.

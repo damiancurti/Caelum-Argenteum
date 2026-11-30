@@ -7,3 +7,8 @@ CA994-REVIEW | Origin: 5.18.50 / #994
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Use A and D or E, H, V, M and B to choose a piece, T to compare tiers, and G to inspect the pickup on the floor. Put together a mixed-tier outfit and switch bodies.
 Expected: The selected item changes finish on the character and the floor. Other slots keep their selected tier.
+
+CA997-REVIEW | Origin: 5.18.51 / #997
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Compare the wand and dagger using A or D and G. Inspect the utility staff and each scepter tier from the front and side.
+Expected: The wand is dagger-length, the utility staff and scepter are slimmer. The hand holds the grip during the preview poses and each tier retains its finish.
