@@ -350,7 +350,7 @@ class CaelumTarotService : Object play
     { return record != null && card >= 0 && card < CaelumConstants.TAROT_CARD_COUNT && record.TarotSelected[card]; }
 
     // La propiedad física sigue perteneciendo al contrato de inventario.
-    static bool HasPhysicalDeck(CaelumPlayer user)
+    static clearscope bool HasPhysicalDeck(CaelumPlayer user)
     { return CaelumInventoryService.FindOwnedTarotDeck(user) != null; }
 
     // Se conserva el punto de entrada de saves y del perfil anterior.

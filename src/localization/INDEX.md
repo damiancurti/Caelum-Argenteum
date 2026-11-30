@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `1d19e5045502595674e59161fec70bdfbf23fb6698de71775c474d2f10018cc0`. Locations include every definition; the last one per language wins.
+SHA-256: `cf308f16a5e63fd526c18792e6883cbe8d764953d4ebafd9226977d2eeeaf98c`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -50,6 +50,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_CHEST | 11 | CA_CHEST_MATERIAL_ADAPTIVE | CA_CHEST_TUTORIAL_PLAN |
 | CA_CISTERN | 1 | CA_CISTERN_HINT | CA_CISTERN_HINT |
 | CA_CITY | 15 | CA_CITY_OCCUPIED | CA_CITY_VICTORY |
+| CA_CL | 53 | CA_CL_AWARDS | CA_CL_YOUR_TURN |
 | CA_CLASS | 4 | CA_CLASS_EXPLORER | CA_CLASS_WARRIOR |
 | CA_CLEAN | 13 | CA_CLEAN_AREA | CA_CLEAN_TITLE |
 | CA_CLIMATE | 12 | CA_CLIMATE_CANOPY | CA_CLIMATE_REGION_9 |

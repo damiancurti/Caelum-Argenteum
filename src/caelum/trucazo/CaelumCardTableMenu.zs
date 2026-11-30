@@ -1,11 +1,17 @@
 // La interfaz sólo emite solicitudes; la simulación valida emisor, plaza y revisión.
 class CaelumCardTableEvents : StaticEventHandler
 {
+    ui int InvalidMove;
+    override void InterfaceProcess(ConsoleEvent e)
+    {
+        if(e.Name=="ca_classic_invalid") InvalidMove++;
+    }
     override void UiTick()
     {
         if(consoleplayer<0 || gamestate!=GS_LEVEL || menuactive!=0)return;
         let user=CaelumPlayer(players[consoleplayer].mo);
         let link=CaelumCardSeat.Read(user);
+        if(CaelumClassicAccess.View(user)!=null){Menu.SetMenu("CaelumClassicMenu");return;}
         if(link!=null && link.Open && link.Duel==null && link.Tournament!=null)
         {Menu.SetMenu("CaelumTrucazoTournamentMenu");return;}
         if(link!=null && link.Open && link.Duel!=null && link.Duel.Started && link.Duel.Advanced!=null)
@@ -15,6 +21,13 @@ class CaelumCardTableEvents : StaticEventHandler
     }
     override void NetworkProcess(ConsoleEvent e)
     {
+        if(e.Name=="ca_classic")
+        {
+            let user=CaelumPlayerAuthority.FromNetworkPlayer(e.Player);
+            if(user!=null && !CaelumClassicAccess.Request(user,e.Args[0],e.Args[1],e.Args[2]))
+                EventHandler.SendInterfaceEvent(e.Player,"ca_classic_invalid");
+            return;
+        }
         if(e.Name=="ca_tc4_tournament")
         {let user=CaelumPlayerAuthority.FromNetworkPlayer(e.Player);let link=CaelumCardSeat.Read(user);if(link!=null && link.Tournament!=null)link.Tournament.Request(user,e.Args[0],e.Args[2]);return;}
         if(e.Name=="ca_tc_claim")
@@ -93,9 +106,9 @@ class CaelumCardTableMenu : ListMenu
         {
             if(duel.Side(user)==0)
             {
-                if(duel.Count()==2 && duel.Tournament==null)Add(CaelumCardDuel.SELECT_GAME,L(duel.Game==CaelumCardDuel.GAME_TRUCO?"CA_CARD_SELECT_TRUCO":"CA_CARD_SELECT_TRUCAZO"));
+                if(duel.Count()==2 && duel.Tournament==null)Add(CaelumCardDuel.SELECT_GAME,(duel.Game>=CaelumCardDuel.GAME_ESCOBA ? String.Format(L("CA_CL_CHANGE"),CaelumClassicMenu.Title(duel.Game-CaelumCardDuel.GAME_ESCOBA)) : L(duel.Game==CaelumCardDuel.GAME_TRUCO?"CA_CARD_SELECT_TRUCO":"CA_CARD_SELECT_TRUCAZO")));
                 if(duel.Game==CaelumCardDuel.GAME_TRUCO)Add(CaelumCardDuel.SELECT_FLOR,L(duel.Flor?"CA_TT_FLOR_ON":"CA_TT_FLOR_OFF"));
-                else
+                else if(duel.Game==CaelumCardDuel.GAME_TRUCAZO)
                 {
                     Add(CaelumCardDuel.SELECT_MAJORS,L(duel.Majors?"CA_TC2_MAJORS_ON":"CA_TC2_MAJORS_OFF"));Add(CaelumCardDuel.SELECT_SENSES,L(duel.Senses?"CA_TC2_SENSES_ON":"CA_TC2_SENSES_OFF"));
                     if(!duel.Ranked)Add(CaelumCardDuel.SELECT_CONSEQUENCES,L(duel.Consequences?"CA_TC4_CASUAL":"CA_TC4_PRACTICE"));
@@ -171,7 +184,7 @@ class CaelumCardTableMenu : ListMenu
         CaelumTrucoMenu.Wrap(22,60,730,L(duel!=null && duel.Game==CaelumCardDuel.GAME_TRUCAZO?"CA_TC4_TABLE_HELP":"CA_CARD_TABLE_HELP"));
         if(duel!=null)
         {
-            CaelumTrucoMenu.Text(22,130,L(duel.Game==CaelumCardDuel.GAME_TRUCO?"CA_CARD_TRUCO":"CA_CARD_TRUCAZO"),Font.CR_GOLD);
+            CaelumTrucoMenu.Text(22,130,duel.Game>=CaelumCardDuel.GAME_ESCOBA ? CaelumClassicMenu.Title(duel.Game-CaelumCardDuel.GAME_ESCOBA) : L(duel.Game==CaelumCardDuel.GAME_TRUCO?"CA_CARD_TRUCO":"CA_CARD_TRUCAZO"),Font.CR_GOLD);
             if(duel.Game==CaelumCardDuel.GAME_TRUCO)CaelumTrucoMenu.Text(22,154,L(duel.Flor?"CA_CARD_WITH_FLOR":"CA_CARD_WITHOUT_FLOR"));
             int accepted=0;for(int i=0;i<duel.Count();i++)if((duel.Accepted&(1<<i))!=0)accepted++;
             CaelumTrucoMenu.Text(22,180,String.Format(L("CA_TC2_CONSENTS"),accepted,duel.Count()));

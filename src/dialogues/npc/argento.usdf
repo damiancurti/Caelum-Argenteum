@@ -22,6 +22,7 @@ conversation
         link = "argento_offer";
         choice { text = "$CA_TC_CHALLENGE"; giveitem = "CaelumTrucazoChallengeAction"; closedialog = true; }
         choice { text = "$CA_TT_CHALLENGE"; giveitem = "CaelumTrucoChallengeAction"; closedialog = true; }
+        choice { text = "$CA_CL_CHALLENGE"; giveitem = "CaelumClassicChallengeAction"; closedialog = true; }
     }
     page
     {
@@ -46,6 +47,7 @@ conversation
         }
         choice { text = "$CA_TC_CHALLENGE"; giveitem = "CaelumTrucazoChallengeAction"; closedialog = true; }
         choice { text = "$CA_TT_CHALLENGE"; giveitem = "CaelumTrucoChallengeAction"; closedialog = true; }
+        choice { text = "$CA_CL_CHALLENGE"; giveitem = "CaelumClassicChallengeAction"; closedialog = true; }
     }
     page
     {
@@ -133,6 +135,7 @@ conversation
         }
         choice { text = "$CA_TC_CHALLENGE"; giveitem = "CaelumTrucazoChallengeAction"; closedialog = true; }
         choice { text = "$CA_TT_CHALLENGE"; giveitem = "CaelumTrucoChallengeAction"; closedialog = true; }
+        choice { text = "$CA_CL_CHALLENGE"; giveitem = "CaelumClassicChallengeAction"; closedialog = true; }
     }
     page
     {
@@ -224,6 +227,7 @@ conversation
         choice { text = "$CA_M01_KEY_ASK"; nextpage = "argento_key_gate"; closedialog = false; }
         choice { text = "$CA_TC_CHALLENGE"; giveitem = "CaelumTrucazoChallengeAction"; closedialog = true; }
         choice { text = "$CA_TT_CHALLENGE"; giveitem = "CaelumTrucoChallengeAction"; closedialog = true; }
+        choice { text = "$CA_CL_CHALLENGE"; giveitem = "CaelumClassicChallengeAction"; closedialog = true; }
     }
     page
     {

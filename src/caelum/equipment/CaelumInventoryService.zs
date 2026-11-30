@@ -7003,7 +7003,7 @@ class CaelumInventoryService : Object play
         return box;
     }
 
-    static CaelumTarotDeck FindOwnedTarotDeck(CaelumPlayer user)
+    static clearscope CaelumTarotDeck FindOwnedTarotDeck(CaelumPlayer user)
     {
         if (!CaelumPlayerAuthority.CanRead(user)) return null;
         if (user == null) return null;

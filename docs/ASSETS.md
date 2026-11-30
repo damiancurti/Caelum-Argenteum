@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.53** - 2026-11-30.
+Documentation version: **5.18.54** - 2026-11-30.
 
 ## 5.18.53 - Spanish playing card illustrations (#1001)
 

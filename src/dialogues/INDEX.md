@@ -47,7 +47,7 @@ Source SHA-256 fingerprints:
 
 - `dialogues/npc/unknown_voice.usdf`: `d42e187f60d26c424dbf0b654bf2099958d9a1fa7a9e53ce47b4fe66ffe83957`
 - `dialogues/npc/palomo.usdf`: `1373406f0a915db9142edb7992653488d8c37d44adfc5997653b5515dbb2a54a`
-- `dialogues/npc/argento.usdf`: `ae624b03ca33e5bce1938b595a749614228ba838aa13c9baa79357733989e69e`
+- `dialogues/npc/argento.usdf`: `fc13799374520a4177a2ba038a85270505617ee295f68550719adb2de936341d`
 - `dialogues/npc/rulo.usdf`: `5ef93ded5c9e16157a4882fdfa8da14f36f1a3657281ac169034aacf42c0fc62`
 - `dialogues/npc/ronnie.usdf`: `a0eeaa7b52ad9327909a45a3afe56f719b29ec67323d344f6d60e3b998063828`
 - `dialogues/npc/caella.usdf`: `c776c33d13467a8fa03f03afad9c07d73856fe72ee2309d6130d6f0900d167eb`

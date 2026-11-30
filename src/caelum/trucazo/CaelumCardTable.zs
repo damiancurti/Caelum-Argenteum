@@ -3,6 +3,8 @@ class CaelumCardSeat : Inventory
 {
     CaelumCardDuel Duel;
     CaelumTrucazoTournament Tournament;
+    CaelumClassicGame Solo;
+    bool SoloOpen;
     bool Open;
     int LastSerial;
 
@@ -41,7 +43,8 @@ class CaelumCardSeat : Inventory
     // Usar sentado abre la interacción con las otras plazas de esa mesa.
     static bool Interact(CaelumPlayer user)
     {
-        if(!multiplayer || !CaelumPlayerAuthority.CanMutate(user) || Table(user)==null)return false;
+        if(!CaelumPlayerAuthority.CanMutate(user) || Table(user)==null)return false;
+        if(!multiplayer)return CaelumClassicAccess.OpenSolo(user,false);
         let link=Get(user);
         if(link==null)return false;
         link.Open=true;
@@ -59,7 +62,7 @@ class CaelumCardSeat : Inventory
 class CaelumCardDuel : Inventory
 {
     enum LobbyAction { SELECT_GAME, SELECT_FLOR, CONSENT, CANCEL, SELECT_MAJORS, SELECT_SENSES, SELECT_MAJOR, SELECT_TEAM_SIZE, SELECT_CONSEQUENCES, SELECT_RANKED, CREATE_TOURNAMENT };
-    enum GameKind { GAME_TRUCO, GAME_TRUCAZO };
+    enum GameKind { GAME_TRUCO, GAME_TRUCAZO, GAME_ESCOBA, GAME_CHINCHON, GAME_CASITA, GAME_COUNT };
     CaelumPlayer Participants[2];
     // Las referencias originales se conservan para guardados y partidas previas.
     Array<CaelumPlayer> Roster;
@@ -73,6 +76,7 @@ class CaelumCardDuel : Inventory
     CaelumTrucazoCompetitive Competitive;
     CaelumTrucazoTournament Tournament;
     CaelumDiningTable Table;
+    CaelumClassicGame Classic;
     CaelumTrucoMatch Truco;
     CaelumTrucazoMatch Trucazo;
     int Game;
@@ -105,7 +109,7 @@ class CaelumCardDuel : Inventory
     clearscope int Side(CaelumPlayer user) const
     {if(user!=null)for(int i=0;i<Count();i++)if(user==Member(i))return i;return -1;}
     clearscope bool Finished() const
-    { return Started && (Advanced!=null?Advanced.Finished():Game==GAME_TRUCO?Truco!=null && !Truco.Active():Trucazo!=null && !Trucazo.Active()); }
+    { return Started && (Classic!=null?Classic.Phase==CaelumClassicGame.ST_COMPLETE:Advanced!=null?Advanced.Finished():Game==GAME_TRUCO?Truco!=null && !Truco.Active():Trucazo!=null && !Trucazo.Active()); }
     clearscope bool Connected() const
     {
         for(int i=0;i<Count();i++)
@@ -190,6 +194,7 @@ class CaelumCardDuel : Inventory
         if(Truco!=null)Truco.Serial=Serial;
         if(Trucazo!=null)Trucazo.Serial=Serial;
         if(Advanced!=null)Advanced.Serial=Serial;
+        if(Classic!=null)Classic.Revision=Serial;
     }
     void Release()
     {
@@ -211,7 +216,7 @@ class CaelumCardDuel : Inventory
         if(operation==CANCEL){Release();return true;}
         if(!AllSeated()){Release();return false;}
         if(operation==SELECT_TEAM_SIZE && side==0){if(!SetTeamSize(argument))return false;}
-        else if(operation==SELECT_GAME && side==0 && Count()==2 && Tournament==null){Game=1-Game;TeamMode=false;Ranked=false;Consequences=false;Wagers=null;Accepted=0;}
+        else if(operation==SELECT_GAME && side==0 && Count()==2 && Tournament==null){Game=(Game+1)%GAME_COUNT;TeamMode=false;Ranked=false;Consequences=false;Wagers=null;Accepted=0;}
         else if(operation==SELECT_RANKED && side==0 && Game==GAME_TRUCAZO && Tournament==null)
         {Ranked=!Ranked;if(Ranked){Consequences=true;if(Wagers==null)Wagers=CaelumTrucazoWagers.Create(self);}Accepted=0;}
         else if(operation==SELECT_CONSEQUENCES && side==0 && Game==GAME_TRUCAZO && !Ranked)
@@ -249,6 +254,10 @@ class CaelumCardDuel : Inventory
             Truco=CaelumTrucoMatch.Get(Participants[0],true);
             Truco.Duel=self;Truco.Opponent=null;Truco.WithFlor=Flor;Truco.Visible=true;Truco.Start();
         }
+        else if(Game>=GAME_ESCOBA)
+        {
+            Classic=CaelumClassicGame.Create(); Classic.Begin(Game-GAME_ESCOBA);
+        }
         else if(Consequences || TeamMode || Majors || Senses){EnsureRoster();Advanced=CaelumTrucazoGame.Create(self);}
         else
         {
@@ -271,7 +280,7 @@ class CaelumCardDuel : Inventory
     bool Dispatch(CaelumPlayer user,int requestedGame,int operation,int index,int expectedSerial)
     {
         int side=Side(user);
-        if(side<0 || !Started || Advanced!=null || requestedGame!=Game || expectedSerial!=Serial)return false;
+        if(side<0 || !Started || Advanced!=null || Classic!=null || requestedGame!=Game || expectedSerial!=Serial)return false;
         if(!Connected())Suspended=true;
         let link=CaelumCardSeat.Read(user);
         if(link==null || !link.Open || link.Duel!=self)return false;
@@ -325,6 +334,7 @@ class CaelumCardDuel : Inventory
         {
             if(!Started){Release();return;}
             if(Advanced!=null){Suspended=true;ResumeVotes=0;}
+            else if(Classic!=null){Classic.Winner=1-side;Classic.Phase=CaelumClassicGame.ST_COMPLETE;}
             else if(Game==GAME_TRUCO)Truco.Act(side,CaelumTrucoRules.FORFEIT);
             else Trucazo.Act(side,CaelumTrucazoRules.FORFEIT);
             AdvanceSerial();return;

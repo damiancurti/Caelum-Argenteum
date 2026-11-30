@@ -20,3 +20,6 @@ Expected: The torso, gloves and boots cover the requested anatomical landmarks a
 
 CA1001-01 | 5.18.53 | #1001
 Open a traditional or extended card match and compare pip counts, figures, suits and the hidden-hand back. Confirm readability at your usual resolution.
+
+CA1002-01 | 5.18.54 | #1002
+Talk to Argento with the physical deck, or open the card review terminal. Play all three games, choose a capture, steal a house, and draw and discard in Chinchón. Confirm that the cards, controls and house rules feel right.
