@@ -65,7 +65,9 @@ class CaelumClassCastView : Object play
 
     static void Apply(CaelumPlayer user)
     {
-        if(!Active(user) || user.player==null || user.health<=0
+        if(user==null)return;
+        if(!Active(user)){CaelumPlayerActionMotion.Hands(user);return;}
+        if(user.player==null || user.health<=0
             || user.player.playerstate!=PST_LIVE || !user.CharacterCreationComplete
             || user.CreationWizardOpen || user.EquipmentMenuOpen || user.CraftingMenuOpen
             || CaelumRestState.IsActive(user) || user.ForcedSleepTics>0)return;

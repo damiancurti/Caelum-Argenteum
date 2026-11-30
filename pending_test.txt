@@ -62,3 +62,8 @@ CA957-REVIEW | Origin: 5.18.34 / #957
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Enter río, lago and mar at the atlas prompt. Wade in, look down and move forward to dive. Surface, cross to shore and try a save underwater.
 Expected: The player can swim, breathe at the surface and walk back out. The sea keeps its saltwater classification.
+
+CA960-REVIEW | Origin: 5.18.35 / #960
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open gestos, cycle with Page Up/Down, choose forms with F2/F3, and use V on the tarot gesture. In campaign try an ability, a seal, a dodge, drawing and reloading.
+Expected: Poses follow the relevant action and return to ordinary locomotion. Worn equipment follows the body; the tarot card is visible in both views.

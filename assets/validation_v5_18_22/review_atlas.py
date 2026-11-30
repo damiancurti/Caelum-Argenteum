@@ -99,6 +99,7 @@ def main():
         print("asedio 100 · prueba con 100 combatientes contando al jugador. Podés elegir entre 3 y 1590.")
         print("Para comparar resoluciones, escribí asedio 100 720p o asedio 100 1080p.")
         print("río: Paraná   ·   lago: Nahuel Huapi   ·   mar: costa atlántica. Mirá abajo al avanzar para sumergirte.")
+        print("rostros abre las siete familias; ropa te lleva a Mandinga y Zupay. gestos abre las animaciones del personaje modular.")
         print("animales abre la galería 3D del caballo, el toro y la fauna.")
         print("Los guardados de esta prueba están en",folder)
         while True:
@@ -121,6 +122,15 @@ def main():
             if parts and parts[0]=="animales":
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
                                 "--game",str(game)],cwd=ROOT)
+                continue
+            if key in ("rostros","ropa","gestos"):
+                if key=="gestos":
+                    script=ROOT/"assets/validation_player_actions/review.py"
+                    options=[]
+                else:
+                    script=ROOT/"assets/validation_v5_18_10/launch_gallery.py"
+                    options=["--station","15" if key=="ropa" else "1"]
+                subprocess.run([sys.executable,"-X","utf8",str(script),"--game",str(game),*options],cwd=ROOT)
                 continue
             if len(parts)>1 and parts[0]=="asedio":
                 if len(parts)>3 or not parts[1].isdecimal() or not 3<=int(parts[1])<=1590 or (len(parts)==3 and parts[2] not in ("720p","1080p")):

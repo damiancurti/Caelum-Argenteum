@@ -1,9 +1,9 @@
 // Presentación modular. Los índices proceden del perfil ya validado por el juego.
 class CaelumFamilyModels : Object play
 {
-    static void BindSlot(Actor body,int slot,String mesh,String skin,bool visible=true)
+    static void BindSlot(CaelumPlayer body,int slot,String mesh,String skin,bool visible=true)
     {
-        body.A_ChangeModel('None',slot,"models/caelum/players",Name(mesh),slot,
+        body.A_ChangeModel('None',slot,body.VisualActionBank?"models/caelum/actions":"models/caelum/players",Name(mesh),slot,
             "models/caelum/players",Name(skin),visible?0:CMDL_HIDEMODEL);
     }
 
@@ -30,6 +30,7 @@ class CaelumFamilyModels : Object play
         bool helmet=headType!=CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
         bool enclosed=headType==CaelumConstants.ARMOR_TYPE_HEAVY;
         key=key*8+int(boots)*4+int(helmet)*2+int(enclosed);
+        key=key*2+int(body.VisualActionBank);
         if(body.FamilyVisualKey==key)return;
         body.FamilyVisualKey=key;
         // El mismo casco necesita otro ajuste cuando se vuelve a enlazar el cuerpo vivo.
