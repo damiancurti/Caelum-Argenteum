@@ -18,35 +18,55 @@ def cell(sheet, row, column):
 def pip_ten(sheet, row, blank):
     card = blank.copy()
     pair = cell(sheet, row, 1)
-    # Clubs and swords in the two are vertical. Cups and coins are stacked.
-    box = (17, 32, 100, 282) if row >= 2 else (34, 15, 175, 151)
-    motif = ImageOps.contain(pair.crop(box), (65, 48), Image.Resampling.LANCZOS)
+    boxes = ((49, 32, 157, 137), (59, 30, 149, 133),
+             (27, 26, 87, 293), (30, 26, 87, 292))
+    motif = pair.crop(boxes[row])
+    # Drop the paper around each pip so the extended pattern has no seams.
+    for y in range(motif.height):
+        for x in range(motif.width):
+            r, g, b, alpha = motif.getpixel((x, y))
+            if min(r, g, b) > 198 and max(r, g, b) - min(r, g, b) < 12:
+                motif.putpixel((x, y), (r, g, b, 0))
+    motif = ImageOps.contain(motif, (66, 51), Image.Resampling.LANCZOS)
     for line in range(5):
-        for x in (66, 142):
-            card.paste(motif, (x - motif.width // 2, 18 + line * 57))
+        for x in (65, 143):
+            card.alpha_composite(motif, (x - motif.width // 2, 17 + line * 57))
+    label(card, "10")
     return card
 
 
-def queen(sheet, row, blank):
-    card = blank.copy()
-    draw = ImageDraw.Draw(card)
-    ink, gold = "#3c3129", "#ffcc23"
-    cloth = ("#e8ae28", "#bd2830", "#3d7daf", "#639543")[row]
-    # The heraldic dress, hair and diadem distinguish this extra Trucazo court.
-    draw.polygon([(88, 77), (74, 121), (80, 163), (43, 285), (165, 285),
-                  (124, 161), (132, 118), (118, 77)], fill=cloth, outline=ink, width=3)
-    draw.polygon([(97, 99), (112, 99), (119, 271), (89, 271)], fill=gold, outline=ink)
-    draw.ellipse((77, 47, 128, 112), fill="#55382b", outline=ink, width=3)
-    draw.ellipse((85, 51, 119, 91), fill="#e8b988", outline=ink, width=2)
-    draw.line([(91, 67), (97, 66), (102, 76), (107, 76)], fill=ink, width=2)
-    draw.line([(108, 66), (114, 67)], fill=ink, width=2)
-    draw.line([(99, 82), (108, 82)], fill="#ae3937", width=2)
-    draw.polygon([(82, 55), (78, 30), (92, 42), (101, 23), (111, 42),
-                  (126, 29), (121, 55)], fill=gold, outline=ink, width=2)
-    emblem = cell(sheet, row, 9).crop((132, 19, 187, 84))
-    card.paste(emblem, (140, 18))
-    draw.line([(76, 116), (65, 145), (97, 165), (110, 154)], fill=ink, width=9)
-    draw.line([(76, 116), (65, 145), (97, 165), (109, 155)], fill=gold, width=5)
+def label(card, title):
+    tag = Image.new("RGBA", (43, 20), (249, 249, 249, 255))
+    ImageDraw.Draw(tag).text((2, 1), title, fill="#232121", font_size=14)
+    card.alpha_composite(tag, (18, 17))
+    card.alpha_composite(tag.rotate(180), (WIDTH - 61, HEIGHT - 37))
+
+
+def queen(sheet, row):
+    # Keep the source court's printed robes, crown, hands and suit device.
+    card = cell(sheet, row, 11)
+    x = (84, 89, 101, 102)[row]
+    pen = ImageDraw.Draw(card)
+    skin, shadow, hair = "#edc29c", "#c28c68", "#725140"
+    pen.polygon([(x-16,42),(x-17,58),(x-11,70),(x-2,74),
+                 (x+9,69),(x+15,55),(x+12,40)], fill=hair)
+    pen.polygon([(x-11,43),(x-2,40),(x+9,43),(x+11,54),
+                 (x+6,65),(x,68),(x-7,64),(x-12,54)], fill=skin)
+    pen.line([(x-10,49),(x-6,48),(x-3,49)], fill=hair)
+    pen.line([(x+2,49),(x+6,48),(x+9,49)], fill=hair)
+    pen.line([(x-8,51),(x-4,51)], fill="#302627")
+    pen.line([(x+3,51),(x+7,51)], fill="#302627")
+    pen.line([(x,51),(x-1,57),(x+2,57)], fill=shadow)
+    pen.line([(x-3,61),(x+1,62),(x+5,60)], fill="#a1403c")
+    for dx in (-14, 14):
+        pen.ellipse((x+dx-2,59,x+dx+2,64), fill="#edc645", outline="#775b34")
+    # A pearl collar and embroidered gown distinguish the two royals at table scale.
+    for dx in range(-21, 22, 6):
+        y = 76 + (21-abs(dx))//3
+        pen.ellipse((x+dx-2,y-2,x+dx+2,y+2), fill="#f6e4b1", outline="#a57b35")
+    for px in range(57, 132, 12):
+        pen.polygon([(px,248),(px+3,255),(px,262),(px-3,255)],fill="#ddbd63",outline="#8e7037")
+    label(card, "REINA")
     return card
 
 
@@ -74,7 +94,7 @@ def main():
         for rank in range(1, 13):
             cell(sheet, row, rank - 1).save(OUTPUT / f"{suit}_{rank:02}.png")
         pip_ten(sheet, row, blank).save(OUTPUT / f"{suit}_pips10.png")
-        queen(sheet, row, blank).save(OUTPUT / f"{suit}_queen.png")
+        queen(sheet, row).save(OUTPUT / f"{suit}_queen.png")
     joker(blank).save(OUTPUT / "joker.png")
     cell(sheet, 4, 1).save(OUTPUT / "back.png")
 
