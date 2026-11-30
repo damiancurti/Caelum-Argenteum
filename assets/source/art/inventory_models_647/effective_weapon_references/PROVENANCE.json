@@ -85,7 +85,7 @@
     }
   },
   "source_sha256": {
-    "src/TEXTURES": "5e4a16a78d4118b93b2183ec08125f82daba33b69157078c39a8281b351ea841"
+    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7"
   },
   "greatsword": "CGRSA0 -> CA_GSICON1_M -> CA_GSICON1_M_D -> original tier1 source; Desaturate20 and Blend205,198,188 alter RGB only, X/YScale9.796875 determines extent. The model uses owned muted material pixels rather than editing that reference.",
   "method": "No raster generation/editing or gameplay modification; correct reference data, fittings/handle colors and static tassels. Keep original exports/evidence in history. Pickaxe remains byte-identical."

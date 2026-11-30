@@ -100,15 +100,15 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "2580d9db46dfc1bc86c72e90e1120b337c7a60d3c61bf8097a90eaa9958a1f1e",
+    "DESIGN.json": "af81b8cfaeb3af989930b8cebf5ff2c20f619907b5235451dc06ada5d3ffa96b",
     "PROVENANCE.json": "51e3a53805af6a0f436f2b9d6e7016387bcdd8f33d475d0a25f5073ca335b06e"
   },
   "external_source_sha256": {
     "assets/generators/generate_inventory_document_models.py": "f62ccbf2f7812fc91efda5a0cf8fffb89e7fb239aaef72b659a564b80bea8541",
-    "assets/source/art/inventory_models_647/documents/DESIGN.json": "3c388aadf5807aa63bebbe15d5f04aefdf9aae6136d17dc5cc4b3ea80897239d",
-    "assets/source/art/inventory_models_647/documents/EXPORT.json": "d80fff584691beea2cc836b9b3950e778a5d06ad2447a218c373db7ce4c1f6ff",
+    "assets/source/art/inventory_models_647/documents/DESIGN.json": "4d8c82575d43f5df44d2d3c756a763f7b13829a94444a7f2ed2f25462742a907",
+    "assets/source/art/inventory_models_647/documents/EXPORT.json": "b651e4e20a108c4eeb6fa401d20d30c3a78aa8efa3db2702e5980a14e5787a3f",
     "assets/source/art/inventory_models_647/documents/PROVENANCE.json": "a394355d8dc359d1d82cf281b2d008a0ca3df7de64090c3c1e864c0deac7d071",
-    "src/caelum/equipment/CaelumEquipmentPickups.zs": "a11d23c3106bbcfa01ee93feed2c058eb06081023aeeffda60061875b2322275",
+    "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
     "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04",
     "src/caelum/equipment/CaelumSupportArt.zs": "5933f0ea55b94e5d30894501d7e1ac590a03ef35844a3677370328d79d474762",
     "src/graphics/caelum/icons/ca_book.png": "02457fa302004e61899e38293c0fe3148deac32b2f541f1506f9a6b4fea42acd",

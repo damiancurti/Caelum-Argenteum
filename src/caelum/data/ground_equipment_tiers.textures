@@ -1,0 +1,90 @@
+Sprite "CAHVY0", 128, 128 { Offset 64, 119 Patch "graphics/caelum/icons/ca_armor_heavy.png", 0, 0 }
+Sprite "CAHVZ0", 128, 128 { Offset 64, 119 Patch "graphics/caelum/icons/ca_armor_heavy.png", 0, 0 }
+Sprite "CALIY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_light.png", 0, 0 }
+Sprite "CALIZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_light.png", 0, 0 }
+Sprite "CAMAY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_magic.png", 0, 0 }
+Sprite "CAMAZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_magic.png", 0, 0 }
+Sprite "CAXEY0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_axe.png", 0, 0 }
+Sprite "CAXEZ0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_axe.png", 0, 0 }
+Sprite "CBELY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_bell.png", 0, 0 }
+Sprite "CBELZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_bell.png", 0, 0 }
+Sprite "CBHVY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_heavy.png", 0, 0 }
+Sprite "CBHVZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_heavy.png", 0, 0 }
+Sprite "CBLTY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_light.png", 0, 0 }
+Sprite "CBLTZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_light.png", 0, 0 }
+Sprite "CBMDY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_medium.png", 0, 0 }
+Sprite "CBMDZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots_medium.png", 0, 0 }
+Sprite "CBOLY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_bolt_ammo.png", 0, 0 }
+Sprite "CBOLZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_bolt_ammo.png", 0, 0 }
+Sprite "CBOMY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots.png", 0, 0 }
+Sprite "CBOMZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_boots.png", 0, 0 }
+Sprite "CBOOY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_book.png", 0, 0 }
+Sprite "CBOOZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_book.png", 0, 0 }
+Sprite "CBUCY0", 128, 128 { Offset 64, 115 Patch "graphics/caelum/icons/ca_shield_buckler.png", 0, 0 }
+Sprite "CBUCZ0", 128, 128 { Offset 64, 115 Patch "graphics/caelum/icons/ca_shield_buckler.png", 0, 0 }
+Sprite "CCARY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_carbine.png", 0, 0 }
+Sprite "CCARZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_carbine.png", 0, 0 }
+Sprite "CCBWY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_crossbow.png", 0, 0 }
+Sprite "CCBWZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_crossbow.png", 0, 0 }
+Sprite "CDAGY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_dagger.png", 0, 0 }
+Sprite "CDAGZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_dagger.png", 0, 0 }
+Sprite "CFLAY0", 128, 128 { Offset 64, 109 Patch "graphics/caelum/icons/ca_flail.png", 0, 0 }
+Sprite "CFLAZ0", 128, 128 { Offset 64, 109 Patch "graphics/caelum/icons/ca_flail.png", 0, 0 }
+Sprite "CGAUY0", 1280, 1280 { XScale 10 YScale 10 Offset 640, 1200 Graphic "CA_GAUNTLET_ICON_1_MUTED", 0, 0 }
+Sprite "CGAUZ0", 1280, 1280 { XScale 10 YScale 10 Offset 640, 1200 Graphic "CA_GAUNTLET_ICON_1_MUTED", 0, 0 }
+Sprite "CGHVY0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_gloves_heavy.png", 0, 0 }
+Sprite "CGHVZ0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_gloves_heavy.png", 0, 0 }
+Sprite "CGLTY0", 128, 128 { Offset 64, 112 Patch "graphics/caelum/icons/ca_gloves_light.png", 0, 0 }
+Sprite "CGLTZ0", 128, 128 { Offset 64, 112 Patch "graphics/caelum/icons/ca_gloves_light.png", 0, 0 }
+Sprite "CGMDY0", 128, 128 { Offset 64, 108 Patch "graphics/caelum/icons/ca_gloves_medium.png", 0, 0 }
+Sprite "CGMDZ0", 128, 128 { Offset 64, 108 Patch "graphics/caelum/icons/ca_gloves_medium.png", 0, 0 }
+Sprite "CGMMY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_gloves.png", 0, 0 }
+Sprite "CGMMZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_gloves.png", 0, 0 }
+Sprite "CGRSY0", 1254, 1254 { XScale 9.796875 YScale 9.796875 Offset 627, 1176 Graphic "CA_GSICON1_M", 0, 0 }
+Sprite "CGRSZ0", 1254, 1254 { XScale 9.796875 YScale 9.796875 Offset 627, 1176 Graphic "CA_GSICON1_M", 0, 0 }
+Sprite "CHALY0", 128, 128 { Offset 64, 111 Patch "graphics/caelum/icons/ca_halberd.png", 0, 0 }
+Sprite "CHALZ0", 128, 128 { Offset 64, 111 Patch "graphics/caelum/icons/ca_halberd.png", 0, 0 }
+Sprite "CHATY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_hatchet.png", 0, 0 }
+Sprite "CHATZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_hatchet.png", 0, 0 }
+Sprite "CJAVY0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_javelin.png", 0, 0 }
+Sprite "CJAVZ0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_javelin.png", 0, 0 }
+Sprite "CLBWY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_longbow.png", 0, 0 }
+Sprite "CLBWZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_longbow.png", 0, 0 }
+Sprite "CMACY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_machete.png", 0, 0 }
+Sprite "CMACZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_machete.png", 0, 0 }
+Sprite "CMARY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_medium.png", 0, 0 }
+Sprite "CMARZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_armor_medium.png", 0, 0 }
+Sprite "CPIKY0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_pickaxe.png", 0, 0 }
+Sprite "CPIKZ0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_pickaxe.png", 0, 0 }
+Sprite "CSGNY0", 503, 588
+{
+    XScale 4.900000000
+    YScale 4.900000000
+    Offset 251, 588
+    Patch "graphics/caelum/shotgun/icons.png", -64, -47
+}
+Sprite "CSGNZ0", 503, 588
+{
+    XScale 4.900000000
+    YScale 4.900000000
+    Offset 251, 588
+    Patch "graphics/caelum/shotgun/icons.png", -64, -47
+}
+Sprite "CSHKY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_shield_kite.png", 0, 0 }
+Sprite "CSHKZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_shield_kite.png", 0, 0 }
+Sprite "CSHMY0", 128, 128 { Offset 64, 108 Patch "graphics/caelum/icons/ca_shield_magic.png", 0, 0 }
+Sprite "CSHMZ0", 128, 128 { Offset 64, 108 Patch "graphics/caelum/icons/ca_shield_magic.png", 0, 0 }
+Sprite "CSHTY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_shield_tower.png", 0, 0 }
+Sprite "CSHTZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_shield_tower.png", 0, 0 }
+Sprite "CSPRY0", 128, 128 { Offset 64, 113 Patch "graphics/caelum/icons/ca_spear.png", 0, 0 }
+Sprite "CSPRZ0", 128, 128 { Offset 64, 113 Patch "graphics/caelum/icons/ca_spear.png", 0, 0 }
+Sprite "CSTAY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_statuette.png", 0, 0 }
+Sprite "CSTAZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_statuette.png", 0, 0 }
+Sprite "CSTFY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_staff.png", 0, 0 }
+Sprite "CSTFZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_staff.png", 0, 0 }
+Sprite "CSWDY0", 128, 128 { Offset 64, 113 Patch "graphics/caelum/icons/ca_sword.png", 0, 0 }
+Sprite "CSWDZ0", 128, 128 { Offset 64, 113 Patch "graphics/caelum/icons/ca_sword.png", 0, 0 }
+Sprite "CUSTY0", 627, 627 { XScale 4.8984375 YScale 4.8984375 Offset 313, 556 Graphic "CAUST_CELL_0", 0, 0 }
+Sprite "CUSTZ0", 627, 627 { XScale 4.8984375 YScale 4.8984375 Offset 313, 556 Graphic "CAUST_CELL_0", 0, 0 }
+Sprite "CWAXY0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_war_axe.png", 0, 0 }
+Sprite "CWAXZ0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_war_axe.png", 0, 0 }

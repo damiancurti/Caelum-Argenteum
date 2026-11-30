@@ -6,7 +6,11 @@
     "source": "models/caelum/inventory/bladed_weapons/sword.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "cefa56bfdd38984a04edd5d76386c703b4915cea4222f2cb115baa9216f6012a"
+    "sha256": "cefa56bfdd38984a04edd5d76386c703b4915cea4222f2cb115baa9216f6012a",
+    "finish_sha256": {
+      "2": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "3": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f"
+    }
   },
   {
     "module": "w1_1",
@@ -15,7 +19,11 @@
     "source": "models/caelum/inventory/magic_bases/staff.md3",
     "frames": 33,
     "surfaces": 5,
-    "sha256": "33d9d75a0779951a7c0b456b7ebdee16569efcd84624757c98414217010da12b"
+    "sha256": "33d9d75a0779951a7c0b456b7ebdee16569efcd84624757c98414217010da12b",
+    "finish_sha256": {
+      "2": "4f3909c30cda7b67de585342b95a7859e4001b999789765b4600eb0a88851301",
+      "3": "6857395c491998b2281cdaa6894d69ff4ab149f02f88587009aaae614d82b7a4"
+    }
   },
   {
     "module": "w2_1",
@@ -24,7 +32,11 @@
     "source": "models/caelum/inventory/ranged_weapons/carbine.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "c2691f0501e7c1c65e6613d33c2bd755054af6683209fcd5d9e2aefb13cda9fe"
+    "sha256": "c2691f0501e7c1c65e6613d33c2bd755054af6683209fcd5d9e2aefb13cda9fe",
+    "finish_sha256": {
+      "2": "a6fc3c3926939ad09c1c5fe43cbc075f47079629b28a955434dfc4050d368e49",
+      "3": "fbcb465ee4063bd55200068b36a7d791bdb69c791af383ae6d38a39ae032a8b2"
+    }
   },
   {
     "module": "w3_1",
@@ -33,7 +45,11 @@
     "source": "models/caelum/inventory/bladed_weapons/dagger.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "8805da73dc22ff55af370bfec65c53df9c8645c5ccec7a4aa9018e9774028579"
+    "sha256": "8805da73dc22ff55af370bfec65c53df9c8645c5ccec7a4aa9018e9774028579",
+    "finish_sha256": {
+      "2": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "3": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f"
+    }
   },
   {
     "module": "w4_1",
@@ -42,7 +58,11 @@
     "source": "models/caelum/inventory/axes/hatchet.md3",
     "frames": 33,
     "surfaces": 5,
-    "sha256": "519fef207c3665e40ba061d068463831b198e9608182b0b501fa236ed6c97025"
+    "sha256": "519fef207c3665e40ba061d068463831b198e9608182b0b501fa236ed6c97025",
+    "finish_sha256": {
+      "2": "0125447dcdd9da4b9ad84257d208e4c6151d9e3522d0781aa0a1481df2041993",
+      "3": "0565c64d717798673776503e0406f6bde62507336ff9e01c85e1a317baa8d670"
+    }
   },
   {
     "module": "w5_1",
@@ -51,7 +71,11 @@
     "source": "models/caelum/inventory/bladed_weapons/machete.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "78f06a788a2f650e33b822e0563133e5ce25ce44ee9d4a8bc1420a3c8854f605"
+    "sha256": "78f06a788a2f650e33b822e0563133e5ce25ce44ee9d4a8bc1420a3c8854f605",
+    "finish_sha256": {
+      "2": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "3": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f"
+    }
   },
   {
     "module": "w6_1",
@@ -60,7 +84,11 @@
     "source": "models/caelum/inventory/polearms/javelin.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "67a4096424c0916e30fd10acd2430751526b9f2db498861d853268d439cdc24a"
+    "sha256": "67a4096424c0916e30fd10acd2430751526b9f2db498861d853268d439cdc24a",
+    "finish_sha256": {
+      "2": "1bbb978571b9cf34a5d857908285e7ef0e51f2297fde2a7d7af5298a946b6a46",
+      "3": "17b7a5a0090da4947e00a3c7752f52f1f60ec5783c012f147992112daff2e1d4"
+    }
   },
   {
     "module": "w7_1",
@@ -69,7 +97,11 @@
     "source": "models/caelum/inventory/axes/axe.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "49629e0f77296d7a2afc444b8e6f0a61ff5208707357ea0d2c68d65b614af7ad"
+    "sha256": "49629e0f77296d7a2afc444b8e6f0a61ff5208707357ea0d2c68d65b614af7ad",
+    "finish_sha256": {
+      "2": "54b9ee71aac56e7273a0b0df45f744d2c640c950d75c982251cef44351f493fd",
+      "3": "9a5473a46f4363d97fcc58af9aecdf271c1d63eea3fbe0b74a04717417d5316b"
+    }
   },
   {
     "module": "w8_1",
@@ -78,7 +110,11 @@
     "source": "models/caelum/inventory/articulated_weapons/flail.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "5f223d8795b184a5fd619c5a6405272ff0878b7c8416d23da28452b364188f4e"
+    "sha256": "5f223d8795b184a5fd619c5a6405272ff0878b7c8416d23da28452b364188f4e",
+    "finish_sha256": {
+      "2": "cc6ef4652f9e34535b451af4c06bce9802e25316eb6d87e37f64b0022334646e",
+      "3": "cfe237cf8c05dacb798b565d026d0813a2ee958dc118bb64e8a991d15dc66680"
+    }
   },
   {
     "module": "w9_1",
@@ -87,7 +123,11 @@
     "source": "models/caelum/inventory/polearms/spear.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "d057ce3edbd62f22cda9bcddf94dadf3c6dacd7d66e50bc3aae5850359dac586"
+    "sha256": "d057ce3edbd62f22cda9bcddf94dadf3c6dacd7d66e50bc3aae5850359dac586",
+    "finish_sha256": {
+      "2": "1bbb978571b9cf34a5d857908285e7ef0e51f2297fde2a7d7af5298a946b6a46",
+      "3": "17b7a5a0090da4947e00a3c7752f52f1f60ec5783c012f147992112daff2e1d4"
+    }
   },
   {
     "module": "w10_1",
@@ -96,7 +136,11 @@
     "source": "models/caelum/inventory/bladed_weapons/greatsword.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "e8e23c073f9c7989ad3842098bfce43a3bb9062364f3f7924172c14068cc90fd"
+    "sha256": "e8e23c073f9c7989ad3842098bfce43a3bb9062364f3f7924172c14068cc90fd",
+    "finish_sha256": {
+      "2": "9aa2a5cda309f84b1aa8e228c8d90c28c0449f4cda990dde5f70c530649f463d",
+      "3": "7d7a08eae1a79397320fa21fd3c4889d61e51f42d11faf41d77b06f88b30e00f"
+    }
   },
   {
     "module": "w11_1",
@@ -105,7 +149,11 @@
     "source": "models/caelum/inventory/axes/war_axe.md3",
     "frames": 33,
     "surfaces": 5,
-    "sha256": "63d64e810a4fa1c9643187e4e7170daa6119d409b708f83105480c089cfebfd0"
+    "sha256": "63d64e810a4fa1c9643187e4e7170daa6119d409b708f83105480c089cfebfd0",
+    "finish_sha256": {
+      "2": "0125447dcdd9da4b9ad84257d208e4c6151d9e3522d0781aa0a1481df2041993",
+      "3": "0565c64d717798673776503e0406f6bde62507336ff9e01c85e1a317baa8d670"
+    }
   },
   {
     "module": "w12_1",
@@ -114,7 +162,11 @@
     "source": "models/caelum/inventory/polearms/halberd.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "cf8600c921cc6e3dcf754345fd71a1cf2a36065a3111a5bedb07e89ff9235f19"
+    "sha256": "cf8600c921cc6e3dcf754345fd71a1cf2a36065a3111a5bedb07e89ff9235f19",
+    "finish_sha256": {
+      "2": "4477672e74617447cde2a16deb26c39b0d4347d6d245f7d2dfb336e7caec5927",
+      "3": "fa4d39f4a1dc18eb0686a9d4be7c93c9b2155122b30e0821c5fe4fe1c428e2fb"
+    }
   },
   {
     "module": "w13_1",
@@ -123,7 +175,11 @@
     "source": "models/caelum/inventory/articulated_weapons/giant_gauntlets.md3",
     "frames": 33,
     "surfaces": 8,
-    "sha256": "879dbe1eb905d3274df1bf546d68b15b7d8b0209b132db58a32b54e6c1ad9c0e"
+    "sha256": "879dbe1eb905d3274df1bf546d68b15b7d8b0209b132db58a32b54e6c1ad9c0e",
+    "finish_sha256": {
+      "2": "4c6cd1df9fc8e3fd4979ab78a6f4fbc4e7140e3928e8aea742389ff39e85b3a4",
+      "3": "fbcb2e19db18185a0aae7a55a0c8c5b5fd6fe96ab6fec917612b7f01b846b9ce"
+    }
   },
   {
     "module": "w14_1",
@@ -132,7 +188,11 @@
     "source": "models/caelum/inventory/ranged_weapons/shotgun.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "c7606d9a78e68bbed0e93c51d4b7839ca47fdeb3463f68ce927bcb807ff59cc5"
+    "sha256": "c7606d9a78e68bbed0e93c51d4b7839ca47fdeb3463f68ce927bcb807ff59cc5",
+    "finish_sha256": {
+      "2": "58b1f8879faa607b0493794028168dfd256d7428c932191b3811496837c1c91a",
+      "3": "f187656381fa59cb714e6084c501e67c086bac9d15a8d7c38340724b691f3912"
+    }
   },
   {
     "module": "w15_1",
@@ -141,7 +201,11 @@
     "source": "models/caelum/inventory/ranged_weapons/longbow.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "98bcc27520d1bf1118d11cc161b8501f94aaca27f01fb43b4e2b986938d3954f"
+    "sha256": "98bcc27520d1bf1118d11cc161b8501f94aaca27f01fb43b4e2b986938d3954f",
+    "finish_sha256": {
+      "2": "a8d2d538c25543ed369a35254bf20a66f1e65dd69bf9dd59cb693bdfeef4140c",
+      "3": "416946df64101261d02bea052a28f0a183fbbb4848c80c75bed8d331e06e8e39"
+    }
   },
   {
     "module": "w16_1",
@@ -150,7 +214,11 @@
     "source": "models/caelum/inventory/ranged_weapons/crossbow.md3",
     "frames": 33,
     "surfaces": 5,
-    "sha256": "ff99379eb398e26221e515dcabba6088e4968a94a7fd421cb69e4de181a41333"
+    "sha256": "ff99379eb398e26221e515dcabba6088e4968a94a7fd421cb69e4de181a41333",
+    "finish_sha256": {
+      "2": "0a06515b69cdbc977299f35e431e7d941a66844ca5a05774ac0160fed31db290",
+      "3": "4bcba14a31689aaa8c70a2a784240584c204eca3bc72d14ca08ac160ccbd66f9"
+    }
   },
   {
     "module": "w17_1",
@@ -159,7 +227,11 @@
     "source": "models/caelum/inventory/magic_bases/bell.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "0f0408d66529f711f14ee742bffffb187416a6b8634294fc6af588631bd3f850"
+    "sha256": "0f0408d66529f711f14ee742bffffb187416a6b8634294fc6af588631bd3f850",
+    "finish_sha256": {
+      "2": "4f3909c30cda7b67de585342b95a7859e4001b999789765b4600eb0a88851301",
+      "3": "6857395c491998b2281cdaa6894d69ff4ab149f02f88587009aaae614d82b7a4"
+    }
   },
   {
     "module": "w18_1",
@@ -177,7 +249,10 @@
     "source": "models/caelum/equipment/support_implements/scepter_t2.obj",
     "frames": 33,
     "surfaces": 13,
-    "sha256": "50400479214b549b8ec2f0f3dd2eedf734033c6c5a288cf3f7c7fe8ad6f8f05d"
+    "sha256": "50400479214b549b8ec2f0f3dd2eedf734033c6c5a288cf3f7c7fe8ad6f8f05d",
+    "finish_sha256": {
+      "2": "e058b36eb1bdffc64eada2fc4c0235d8a08aee1627c17c861a6a63498de49fc0"
+    }
   },
   {
     "module": "w18_3",
@@ -186,7 +261,10 @@
     "source": "models/caelum/equipment/support_implements/scepter_t3.obj",
     "frames": 33,
     "surfaces": 18,
-    "sha256": "12f6d932ffb70d1d3bac70a911d3f2ea9b6ec3f828252df0c06272e02900adca"
+    "sha256": "12f6d932ffb70d1d3bac70a911d3f2ea9b6ec3f828252df0c06272e02900adca",
+    "finish_sha256": {
+      "3": "e93c60a9a1c4e7b4e2b95770c479a55e962d1254baae0defcc324b72f6e47988"
+    }
   },
   {
     "module": "w19_1",
@@ -204,7 +282,10 @@
     "source": "models/caelum/equipment/support_implements/orb_t2.obj",
     "frames": 33,
     "surfaces": 9,
-    "sha256": "96eed77a95904a9218a6defcf1af86f1e54cac46e266845053cfb74dbc0165ef"
+    "sha256": "96eed77a95904a9218a6defcf1af86f1e54cac46e266845053cfb74dbc0165ef",
+    "finish_sha256": {
+      "2": "a355a93fd28cebbda0caa2a3798c19b55455def98cd007846a871d44b42ebc5f"
+    }
   },
   {
     "module": "w19_3",
@@ -213,7 +294,10 @@
     "source": "models/caelum/equipment/support_implements/orb_t3.obj",
     "frames": 33,
     "surfaces": 13,
-    "sha256": "09a72666512a2b032a2733cf32840711bd0ca44ab7b31985044acb063b3b02d7"
+    "sha256": "09a72666512a2b032a2733cf32840711bd0ca44ab7b31985044acb063b3b02d7",
+    "finish_sha256": {
+      "3": "2cb43ac417d5c030c78d396a4b37756e12bf0ee5d0bf8456447a1dc1e7ca4539"
+    }
   },
   {
     "module": "w20_1",
@@ -222,7 +306,11 @@
     "source": "models/caelum/inventory/axes/pickaxe.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "65781bec59996a35ae01e9115d80019b4409e4525e5a353978e122bd5e7d6352"
+    "sha256": "65781bec59996a35ae01e9115d80019b4409e4525e5a353978e122bd5e7d6352",
+    "finish_sha256": {
+      "2": "eea41fd15ae543dd69a761a2afac5ee22919f5aa35eecd02ca27f47f4592ce79",
+      "3": "f848b57180f68ea70c3c7a3fbc4eff175270927f66171afaafeaf42942b42518"
+    }
   },
   {
     "module": "w21_1",
@@ -231,7 +319,11 @@
     "source": "models/caelum/inventory/polearms/utility_staff.md3",
     "frames": 33,
     "surfaces": 4,
-    "sha256": "3f8da2dedde6e3b133b58eb289502bbe8a8ca4f4c1e8f0a1f33790081ce72f88"
+    "sha256": "3f8da2dedde6e3b133b58eb289502bbe8a8ca4f4c1e8f0a1f33790081ce72f88",
+    "finish_sha256": {
+      "2": "a35b6aaedf01681dd8a682b92a80df8954dbdcc67ef27f5b0e29de41aa1f7b3b",
+      "3": "eecd9a673006d0ed362e492bed282365f71012d1a54a54f80e6c5be53fd024d9"
+    }
   },
   {
     "module": "w22_1",
@@ -240,7 +332,11 @@
     "source": "models/caelum/inventory/articulated_weapons/bolas.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "19116af103880d8024ef9ab911c6854c3a3eb1e95271e8e8afd1747f874193ef"
+    "sha256": "19116af103880d8024ef9ab911c6854c3a3eb1e95271e8e8afd1747f874193ef",
+    "finish_sha256": {
+      "2": "bd629d04600f672407388b05091ec28038b191792fe96e82763253867a12f920",
+      "3": "d7ae3f1ee4e82c6a5d3d83ccbedac9da19be2154fb699fcce34e2083e6071bce"
+    }
   },
   {
     "module": "w23_1",
@@ -258,7 +354,10 @@
     "source": "models/caelum/equipment/support_implements/book_t2.obj",
     "frames": 33,
     "surfaces": 14,
-    "sha256": "607ca73824e146480634b0382cb1edae3d1aae1bf76e7bab0dfff5c9e173c98f"
+    "sha256": "607ca73824e146480634b0382cb1edae3d1aae1bf76e7bab0dfff5c9e173c98f",
+    "finish_sha256": {
+      "2": "78d42740c142b6e9c0795008855a374248d293d0b37465c3da7129302914d73c"
+    }
   },
   {
     "module": "w23_3",
@@ -267,7 +366,10 @@
     "source": "models/caelum/equipment/support_implements/book_t3.obj",
     "frames": 33,
     "surfaces": 19,
-    "sha256": "e4ac51c8784347183c17cd7085f52e02c4ba9542b5ce4737b191fe9ec3509822"
+    "sha256": "e4ac51c8784347183c17cd7085f52e02c4ba9542b5ce4737b191fe9ec3509822",
+    "finish_sha256": {
+      "3": "17d27ca646219b088e7c2e819f74ecbe0af358cba9f338107ba6cf64226d9147"
+    }
   },
   {
     "module": "w24_1",
@@ -285,7 +387,10 @@
     "source": "models/caelum/equipment/support_implements/censer_t2.obj",
     "frames": 33,
     "surfaces": 14,
-    "sha256": "a947a667fc7bae5ea34e9b58d73ef82627d71b03a3d51dcd35a5c96a76aece95"
+    "sha256": "a947a667fc7bae5ea34e9b58d73ef82627d71b03a3d51dcd35a5c96a76aece95",
+    "finish_sha256": {
+      "2": "f7fec418cda5b6a305c4ceb8e444a118fe3386ce4e69a0fcbbd3f104bfb98a6d"
+    }
   },
   {
     "module": "w24_3",
@@ -294,7 +399,10 @@
     "source": "models/caelum/equipment/support_implements/censer_t3.obj",
     "frames": 33,
     "surfaces": 19,
-    "sha256": "d3c01107111afef3d712329348d16fab65950a497e3f514bf614f5e1ce741e52"
+    "sha256": "d3c01107111afef3d712329348d16fab65950a497e3f514bf614f5e1ce741e52",
+    "finish_sha256": {
+      "3": "9ff49a5578a5e06d115aeab422291daf8cce15ea28237ec2eb4612492275190e"
+    }
   },
   {
     "module": "w25_1",
@@ -312,7 +420,10 @@
     "source": "models/caelum/equipment/support_implements/statuette_t2.obj",
     "frames": 33,
     "surfaces": 9,
-    "sha256": "c810155d28352f501dc48e655f23580ea8355e97ebf5fbdc6cc78374c930c59c"
+    "sha256": "c810155d28352f501dc48e655f23580ea8355e97ebf5fbdc6cc78374c930c59c",
+    "finish_sha256": {
+      "2": "a355a93fd28cebbda0caa2a3798c19b55455def98cd007846a871d44b42ebc5f"
+    }
   },
   {
     "module": "w25_3",
@@ -321,7 +432,10 @@
     "source": "models/caelum/equipment/support_implements/statuette_t3.obj",
     "frames": 33,
     "surfaces": 14,
-    "sha256": "b98c7d65fd5cfdeeeb808390f1252bbb7ff6d3c1b6e7419011de050ef25a7b56"
+    "sha256": "b98c7d65fd5cfdeeeb808390f1252bbb7ff6d3c1b6e7419011de050ef25a7b56",
+    "finish_sha256": {
+      "3": "2f115088fd0a678a236f24d455eb520c14a702398b47dc3b67813c32e39789d9"
+    }
   },
   {
     "module": "w26_1",
@@ -339,7 +453,10 @@
     "source": "models/caelum/equipment/support_implements/effigy_t2.obj",
     "frames": 33,
     "surfaces": 13,
-    "sha256": "3522dbd1c3001024d0c4fe73b396b8663b1fdd6ffddf86a8993248b15e464ac6"
+    "sha256": "3522dbd1c3001024d0c4fe73b396b8663b1fdd6ffddf86a8993248b15e464ac6",
+    "finish_sha256": {
+      "2": "e058b36eb1bdffc64eada2fc4c0235d8a08aee1627c17c861a6a63498de49fc0"
+    }
   },
   {
     "module": "w26_3",
@@ -348,7 +465,10 @@
     "source": "models/caelum/equipment/support_implements/effigy_t3.obj",
     "frames": 33,
     "surfaces": 18,
-    "sha256": "818701eb7dba946475e1114f8f03cd414bca5c6995f0c0154379a0ac6cf116d5"
+    "sha256": "818701eb7dba946475e1114f8f03cd414bca5c6995f0c0154379a0ac6cf116d5",
+    "finish_sha256": {
+      "3": "e93c60a9a1c4e7b4e2b95770c479a55e962d1254baae0defcc324b72f6e47988"
+    }
   },
   {
     "module": "s0",
@@ -358,7 +478,11 @@
     "sculpt": "assets/generators/carried_shields.py",
     "frames": 33,
     "surfaces": 2,
-    "sha256": "d64cba5ca500d2806a7d5184f00efc45385098ea782af7ba51c14159e6aebdd6"
+    "sha256": "d64cba5ca500d2806a7d5184f00efc45385098ea782af7ba51c14159e6aebdd6",
+    "finish_sha256": {
+      "2": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "3": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee"
+    }
   },
   {
     "module": "s1",
@@ -368,7 +492,11 @@
     "sculpt": "assets/generators/carried_shields.py",
     "frames": 33,
     "surfaces": 1,
-    "sha256": "b14a9a49ca40b7fc0a064edb7215a94095448455ad30fabd2cb685d4c44117bd"
+    "sha256": "b14a9a49ca40b7fc0a064edb7215a94095448455ad30fabd2cb685d4c44117bd",
+    "finish_sha256": {
+      "2": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "3": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee"
+    }
   },
   {
     "module": "s2",
@@ -378,7 +506,11 @@
     "sculpt": "assets/generators/carried_shields.py",
     "frames": 33,
     "surfaces": 1,
-    "sha256": "eaf800f68e4976a62babf0f71d7c68ed3061da3ce7bad89f093c8e057d7e6f26"
+    "sha256": "eaf800f68e4976a62babf0f71d7c68ed3061da3ce7bad89f093c8e057d7e6f26",
+    "finish_sha256": {
+      "2": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "3": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee"
+    }
   },
   {
     "module": "s3",
@@ -388,7 +520,11 @@
     "sculpt": "assets/generators/carried_shields.py",
     "frames": 33,
     "surfaces": 2,
-    "sha256": "b5a85779190fc15733ed6a4f0b40836eceb583f87a304eaff2d97b3269324252"
+    "sha256": "b5a85779190fc15733ed6a4f0b40836eceb583f87a304eaff2d97b3269324252",
+    "finish_sha256": {
+      "2": "e60c586dfd6561d1a2901254b5a629b27456c767dc4c031c2e2b29b33fbdfe23",
+      "3": "f979021e2e4c6a70a2506925f56ec811dd2db4fe1a96d497fe76c60599ead8ee"
+    }
   },
   {
     "module": "a0_0",
@@ -489,7 +625,11 @@
     "source": "models/caelum/inventory/armor_torso/magic.md3",
     "frames": 33,
     "surfaces": 10,
-    "sha256": "8990ac3e22f8a699ab5aaebbfdb44c5a4051103bc13463ca0d85bcdf82e0ac3b"
+    "sha256": "8990ac3e22f8a699ab5aaebbfdb44c5a4051103bc13463ca0d85bcdf82e0ac3b",
+    "finish_sha256": {
+      "2": "6c7ca389ed35ae270fc9a915bc9bb0c664fbe737ba8695a67971eb9a8eedb882",
+      "3": "410fa0d00d44327aa35cbe00b0728d3de047c1e3b8b33c9e1a27333a3eaf1ec9"
+    }
   },
   {
     "module": "a1_1",
@@ -498,7 +638,11 @@
     "source": "models/caelum/inventory/armor_torso/light.md3",
     "frames": 33,
     "surfaces": 10,
-    "sha256": "54cc3a826e562832f309df4c98c260309f743c4870f97e546996fec44b7251f6"
+    "sha256": "54cc3a826e562832f309df4c98c260309f743c4870f97e546996fec44b7251f6",
+    "finish_sha256": {
+      "2": "e967b95c381e7d7f74e25124bce68d57ea7271df2fd4b7f6b4797a5ab6fb1999",
+      "3": "980e9fd3c0246c02843b0a73fcc0a0e96c0c5bb44243664e75c0afd404d93bf9"
+    }
   },
   {
     "module": "a1_2",
@@ -507,7 +651,11 @@
     "source": "models/caelum/inventory/armor_torso/medium.md3",
     "frames": 33,
     "surfaces": 11,
-    "sha256": "7a31e6077c3ff8eefd6b92384526b9f5b35982212770b3d9080b5b4fb3dea8af"
+    "sha256": "7a31e6077c3ff8eefd6b92384526b9f5b35982212770b3d9080b5b4fb3dea8af",
+    "finish_sha256": {
+      "2": "311cc56d9198dbc709dcf797660b648410e550cbf0c44127f6aacee568057985",
+      "3": "d7a056fa42609a67ed401527cd0a934cac101212e2c46b21ee2a98817cc9b1fe"
+    }
   },
   {
     "module": "a1_3",
@@ -516,7 +664,11 @@
     "source": "models/caelum/inventory/armor_torso/heavy.md3",
     "frames": 33,
     "surfaces": 12,
-    "sha256": "ef478eccafbda3e3f832bccd764e95596865b64af1d1cc8e671142e75fa86cd5"
+    "sha256": "ef478eccafbda3e3f832bccd764e95596865b64af1d1cc8e671142e75fa86cd5",
+    "finish_sha256": {
+      "2": "74d9e4b222b3a48e04deb77184285a39c1726bcf10419e1e81fc4bc64e3de033",
+      "3": "8df27432cc54e3e5b51246b69f5c153a496ba39c654f79b1e25e42e47dd0af7c"
+    }
   },
   {
     "module": "a2_0",
@@ -525,7 +677,11 @@
     "source": "models/caelum/inventory/armor_hands/magic.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "a49c33e86404a3f408d68947c28780e03c671ee5287186cc43c91a055136c36d"
+    "sha256": "a49c33e86404a3f408d68947c28780e03c671ee5287186cc43c91a055136c36d",
+    "finish_sha256": {
+      "2": "6d806be5a96c6643e1cb66b6a6e678a1a0ba8b67b2dec6e7cb74dab97782f996",
+      "3": "5e5393b03f520fb4e1945d56fb00f04db4ebf40101656ca1983c62be2a4c3f70"
+    }
   },
   {
     "module": "a2_1",
@@ -534,7 +690,11 @@
     "source": "models/caelum/inventory/armor_hands/light.md3",
     "frames": 33,
     "surfaces": 6,
-    "sha256": "65639b8a7f2edc6ea9019d5bdccd51bae5f6c11e49e791017a137de733f2dc64"
+    "sha256": "65639b8a7f2edc6ea9019d5bdccd51bae5f6c11e49e791017a137de733f2dc64",
+    "finish_sha256": {
+      "2": "231bd816f5edb12946c8c55f3217c91471335fd420d7b59e2531192066663d23",
+      "3": "188e837a92c5d72922036b307bdcd4b1cbaa7f3d3693d7c22509b2adc812621e"
+    }
   },
   {
     "module": "a2_2",
@@ -543,7 +703,11 @@
     "source": "models/caelum/inventory/armor_hands/medium.md3",
     "frames": 33,
     "surfaces": 8,
-    "sha256": "72a04e163f1d7c85fabce8e6ca0c7048c0d0c2703117fe340ef920f8047bbe3d"
+    "sha256": "72a04e163f1d7c85fabce8e6ca0c7048c0d0c2703117fe340ef920f8047bbe3d",
+    "finish_sha256": {
+      "2": "a6499d148a521d6985bf9be90c39ae9c4cf8695d54b86ff03d009d082f52d32b",
+      "3": "75ea6a50773d5068e86b0030f1eba7fdd22113c03b56de12034e18c6cd1ad198"
+    }
   },
   {
     "module": "a2_3",
@@ -552,7 +716,11 @@
     "source": "models/caelum/inventory/armor_hands/heavy.md3",
     "frames": 33,
     "surfaces": 10,
-    "sha256": "8716adea8a5c1dfda2dd4cdf1d86962898f55af33166aa740541eba2b3ff1abf"
+    "sha256": "8716adea8a5c1dfda2dd4cdf1d86962898f55af33166aa740541eba2b3ff1abf",
+    "finish_sha256": {
+      "2": "bbbfac0a1487b2cb9f93a9d4fb337e9ed56e9514d5223e43df7a0d4369303839",
+      "3": "ed0a2cbed130aa5d9dde7f47853f951c7c7bfde53fae3355490bccf44e4abbd8"
+    }
   },
   {
     "module": "a3_0",
@@ -561,7 +729,11 @@
     "source": "models/caelum/inventory/armor_feet/magic.md3",
     "frames": 33,
     "surfaces": 13,
-    "sha256": "9f8bda9a05dfb0a3d7f641c38d764dddc9ca57ded12d4369abbc40b6da3b09f4"
+    "sha256": "9f8bda9a05dfb0a3d7f641c38d764dddc9ca57ded12d4369abbc40b6da3b09f4",
+    "finish_sha256": {
+      "2": "a316b5d0631a6dad269274d7b7bde1cbf43158612e55fb9879faadad7183f52a",
+      "3": "86ea7a2c438c4c77640077fd932d40aa4624c3ef33cb66629273a3df55225ee4"
+    }
   },
   {
     "module": "a3_1",
@@ -570,7 +742,11 @@
     "source": "models/caelum/inventory/armor_feet/light.md3",
     "frames": 33,
     "surfaces": 14,
-    "sha256": "8697b05300c52dbaae5123247d38a3f71480ad8fae59ca04dda4ec764e5bd5d3"
+    "sha256": "8697b05300c52dbaae5123247d38a3f71480ad8fae59ca04dda4ec764e5bd5d3",
+    "finish_sha256": {
+      "2": "1fffcf59af1f9741da5a196bad56197c9a767c66be7b894fe91453a45b0e7656",
+      "3": "31a9da7c7fdc80e6d802b90d442b420ef41e4c001a33cb6124209ceedbb9214f"
+    }
   },
   {
     "module": "a3_2",
@@ -579,7 +755,11 @@
     "source": "models/caelum/inventory/armor_feet/medium.md3",
     "frames": 33,
     "surfaces": 14,
-    "sha256": "733fdfba7dc50724f17827f2f4f2450c6a4be9f39d8e5fc7faae872d62b34b6d"
+    "sha256": "733fdfba7dc50724f17827f2f4f2450c6a4be9f39d8e5fc7faae872d62b34b6d",
+    "finish_sha256": {
+      "2": "bf9c767ecbd38c130a8233a1595a59218038842ae7c4a53cd682a13b8fa4ec52",
+      "3": "d77791fd82f37617a25765170b4ad2d0d658181fbf9cd349a9459b1011885cab"
+    }
   },
   {
     "module": "a3_3",
@@ -588,6 +768,10 @@
     "source": "models/caelum/inventory/armor_feet/heavy.md3",
     "frames": 33,
     "surfaces": 15,
-    "sha256": "4d046857c36d9d90b6fcc892c18497cf37c2065fd34030b712be11d537c67413"
+    "sha256": "4d046857c36d9d90b6fcc892c18497cf37c2065fd34030b712be11d537c67413",
+    "finish_sha256": {
+      "2": "11c20ef02247b4c5d6b913afcf1db902e012a255e440a6009218a37b2d71b1c7",
+      "3": "4bfc991da179f75c41e2a4185df76c3a19883314019e484ad7d8f20748b8f31c"
+    }
   }
 ]

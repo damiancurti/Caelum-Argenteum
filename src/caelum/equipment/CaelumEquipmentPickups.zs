@@ -1,3 +1,4 @@
+#include "caelum/data/CaelumGroundFinishSpriteRegistry.zs"
 // Registro de sprites propios usados dinámicamente por pickups y proyectiles.
 // GZDoom sólo genera SpriteID para gráficos declarados en algún bloque States.
 class CaelumWorldSpriteRegistry : Actor
@@ -529,6 +530,24 @@ class CaelumEquipmentItem : Inventory
     // El inventario conserva Inventory.Icon por separado.
     virtual void UpdateWorldSprite() {}
 
+    // La maqueta del probador puede mostrar acabados que el objeto de campaña
+    // no admite. El dato es transitorio y no interviene al recoger o equipar.
+    transient int GroundDisplayTier;
+    void SetGroundDisplayTier(int tier)
+    {
+        GroundDisplayTier = Clamp(tier,0,3);
+        UpdateWorldSprite();
+    }
+    int WorldFinishTier()
+    {
+        return GroundDisplayTier > 0 ? GroundDisplayTier : Clamp(PreviewTier(),1,3);
+    }
+    int WorldFinishFrame()
+    {
+        int tier = WorldFinishTier();
+        return tier==1 ? 0 : 22+tier; // A, Y, Z. Las armas de mano conservan sus estados originales.
+    }
+
     bool MigrateSupportImplement()
     {
         if(SupportMigrationRevision>=CaelumSupportImplementData.MIGRATION_REVISION)return true;
@@ -660,8 +679,8 @@ class CaelumArmorPickup : CaelumEquipmentItem
         sprite = GetSpriteIndex(visual);
         // B/C/D eligen el acabado del casco en el suelo; PreviewTier respeta
         // los args del mapa y la identidad de una pieza que vuelve del inventario.
-        frame = slot==CaelumConstants.ARMOR_SLOT_HEAD && armorType<=CaelumConstants.ARMOR_TYPE_HEAVY
-            ? Clamp(PreviewTier(),1,3) : 0;
+        if (armorType>=CaelumConstants.ARMOR_EQUIPPABLE_TYPE_COUNT) frame=0;
+        else frame=slot==CaelumConstants.ARMOR_SLOT_HEAD ? WorldFinishTier() : WorldFinishFrame();
     }
 
     States
@@ -689,7 +708,7 @@ class CaelumShieldPickup : CaelumEquipmentItem
         else if (shieldType == CaelumConstants.SHIELD_TYPE_KITE) visual = "CSHK";
         else if (shieldType == CaelumConstants.SHIELD_TYPE_TOWER) visual = "CSHT";
         sprite = GetSpriteIndex(visual);
-        frame = 0;
+        frame = WorldFinishFrame();
     }
 
     States
@@ -714,8 +733,8 @@ class CaelumWeaponPickup : CaelumEquipmentItem
             ? ItemType : Clamp(args[0], 0, CaelumConstants.WEAPON_TYPE_COUNT - 1);
         int supportIndex=CaelumSupportArt.Index(weaponType);
         int legacy=CaelumSupportArt.Legacy(weaponType);
-        if(legacy>=0){sprite=GetSpriteIndex(legacy==18?"CBOO":"CSTA");frame=0;return;}
-        if(supportIndex>=0){sprite=GetSpriteIndex("S479");frame=supportIndex*3+Clamp(PreviewTier(),1,3)-1;return;}
+        if(legacy>=0){sprite=GetSpriteIndex(legacy==18?"CBOO":"CSTA");frame=WorldFinishFrame();return;}
+        if(supportIndex>=0){sprite=GetSpriteIndex("S479");frame=supportIndex*3+WorldFinishTier()-1;return;}
         String visual = "CSWD";
         switch (weaponType)
         {
@@ -744,7 +763,7 @@ class CaelumWeaponPickup : CaelumEquipmentItem
             default: visual = "CSTA"; break;
         }
         sprite = GetSpriteIndex(visual);
-        frame = 0;
+        frame = WorldFinishFrame();
     }
 
     Default

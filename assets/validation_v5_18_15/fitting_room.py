@@ -53,7 +53,7 @@ def fixture(out, game):
     modules = json.loads((ROOT / "assets/source/art/worn_equipment_904/MODULES.json").read_bytes())
     roster = json.loads((out / "roster.json").read_bytes())
     bodies = [row["label"] for row in roster if row["group"] == "Jugadores"]
-    labels = ["Sin equipo"] + [row["label"] for row in roster if row["group"] == "Equipo"]
+    labels = ["Sin equipo"] + [re.sub(r" \(T[123]\)$", "", row["label"]) for row in roster if row["group"] == "Equipo"]
     assert len(labels) == 1 + len(modules) and len(bodies) == 14
     sockets = [(-1, 0, 1)]
     with zipfile.ZipFile(game) as package:
@@ -69,6 +69,8 @@ def fixture(out, game):
             for tier,digest in enumerate(module.get("tier_skin_sha256",[]),1):
                 skin=stem+(f"_t{tier}" if tier>1 else "")+".png"
                 assert hashlib.sha256(package.read(skin)).hexdigest()==digest, skin
+            for tier,digest in module.get("finish_sha256",{}).items():
+                assert hashlib.sha256(package.read(f"{stem}_t{tier}.png")).hexdigest()==digest, (key,tier)
             assert package.read(stem + ".png").startswith(b"\x89PNG\r\n\x1a\n"), key
     assert set(sockets[1:]) == expected_sockets() and len(set(sockets)) == len(sockets)
     source = (HERE / "fitting_room.zs").read_text("utf8")
@@ -181,7 +183,7 @@ def main():
     items = list(dict.fromkeys([0, *args.items])) if args.items else range(len(sockets))
     pairs = [(f, i) for f in (args.forms or []) for i in items]
     print("A/D: arma anterior o siguiente. V: torso. M: manos.\nAvPág/RePág cambia de pieza. F2/F3 cambia de personaje. Las flechas giran la figura.\n"
-          "H: tipo de casco. T: tier. G: puesto o en el suelo. F4/F5: cara y peinado. Z: acercar. E: escudos. B: botas. S: sentarse o levantarse. 0: quitar equipo. C: conjunto. Sonido desactivado.", flush=True)
+          "H: casco. T: tier de la pieza seleccionada. G: comparar esa pieza puesta o en el suelo. F4/F5: cara y peinado. Z: acercar. E: escudos. B: botas. S: sentarse o levantarse. 0: quitar equipo. C: conjunto. Sonido desactivado.", flush=True)
     awake = ctypes.windll.kernel32.SetThreadExecutionState
     awake.argtypes = [ctypes.c_uint]
     awake.restype = ctypes.c_uint
