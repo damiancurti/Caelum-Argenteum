@@ -1,0 +1,153 @@
+{
+  "engine": "GZDoom 4.14.2",
+  "game_sha256": "0ddf54817634bd3e688795c1822dc6230bc88e023443192b2a303ceebf83e5c7",
+  "previous_sha256": "03ba170fbcbcb91f7e70aad78a01e713d79702b200eb7cd051dae8c6c6fb954f",
+  "atlas_sheets_tested": 22,
+  "moon": {
+    "sheet": 79,
+    "ambient_animals": 0
+  },
+  "native_actors": 68,
+  "neutrality_or_habitat_failures": 0,
+  "species": {
+    "ManedWolf": {
+      "sheets": [
+        20,
+        22,
+        24,
+        41,
+        44
+      ],
+      "actors": 10,
+      "moved_between_samples": 10,
+      "distance_from_home_units": [
+        60.0,
+        145.0
+      ],
+      "clearance_above_floor_units": [
+        0.0,
+        0.0
+      ]
+    },
+    "Caiman": {
+      "sheets": [
+        19,
+        24,
+        42,
+        44
+      ],
+      "actors": 8,
+      "moved_between_samples": 8,
+      "distance_from_home_units": [
+        57.0,
+        108.0
+      ],
+      "clearance_above_floor_units": [
+        81.0,
+        81.0
+      ],
+      "water_depth_units": [
+        88.0,
+        88.0
+      ],
+      "body_below_waterline_units": [
+        7.0,
+        7.0
+      ],
+      "engine_water_levels": [
+        1
+      ]
+    },
+    "Hornero": {
+      "sheets": [
+        7,
+        9,
+        10,
+        13,
+        22
+      ],
+      "actors": 20,
+      "moved_between_samples": 20,
+      "distance_from_home_units": [
+        42.0,
+        99.0
+      ],
+      "clearance_above_floor_units": [
+        0.0,
+        0.0
+      ]
+    },
+    "Puma": {
+      "sheets": [
+        16,
+        29,
+        53,
+        55,
+        56
+      ],
+      "actors": 10,
+      "moved_between_samples": 10,
+      "distance_from_home_units": [
+        65.0,
+        145.0
+      ],
+      "clearance_above_floor_units": [
+        0.0,
+        0.0
+      ]
+    },
+    "Jaguar": {
+      "sheets": [
+        39,
+        41,
+        45,
+        46,
+        49
+      ],
+      "actors": 10,
+      "moved_between_samples": 10,
+      "distance_from_home_units": [
+        65.0,
+        170.0
+      ],
+      "clearance_above_floor_units": [
+        0.0,
+        0.0
+      ]
+    },
+    "Condor": {
+      "sheets": [
+        29,
+        31,
+        34,
+        55,
+        56
+      ],
+      "actors": 10,
+      "moved_between_samples": 10,
+      "distance_from_home_units": [
+        80.0,
+        175.01
+      ],
+      "clearance_above_floor_units": [
+        112.5,
+        112.5
+      ],
+      "clearance_above_body_units": [
+        1910.5,
+        1910.5
+      ]
+    }
+  },
+  "migration_CAAT24": {
+    "clean_old_save_revision": 1,
+    "old_capybaras": 6,
+    "original_home_and_instance_phase_preserved_on_load": 6,
+    "migrated_revision": 2,
+    "migrated_population": 10,
+    "after_CAAT22_and_return": 10,
+    "per_instance_phase_preserved_on_hub_return": 10,
+    "after_reload": 10,
+    "duplicate_or_missing_homes": 0
+  }
+}

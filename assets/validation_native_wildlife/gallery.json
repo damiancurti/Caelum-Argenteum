@@ -1,0 +1,19 @@
+{
+  "engine": "GZDoom 4.14.2 Vulkan",
+  "audio": "disabled",
+  "gallery_package_sha256": "13c6ab8d0eb4295d694f7bbb09c7ea69cba89640575652c6f6318605f7065efe",
+  "exhibits": 12,
+  "screenshots": 37,
+  "rotated": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "identically_rebuilt_assets_and_bindings": 87,
+  "original_fauna_meshes_and_skins_identical": true
+}

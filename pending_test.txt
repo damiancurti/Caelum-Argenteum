@@ -102,3 +102,8 @@ CA978-REVIEW | Origin: 5.18.42 / #978
 Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
 Steps: Inspect the four mansion residents, the four prisoners and Palomo in the animation hall. Cycle their actions and check their silhouettes from the side.
 Expected: Every named figure has a distinct three-dimensional appearance during movement, gesture and rest.
+
+CA979-REVIEW | Origin: 5.18.43 / #979
+Prerequisites: Independent game, GZDoom 4.14.2 and the review terminal.
+Steps: Open animales, inspect positions 7 through 12 and rotate the models. Visit the wetlands, forest and cordillera to observe the wild actors.
+Expected: The new species have distinct silhouettes and idle or locomotion cycles. They stay neutral. The caiman swims at the surface and the condor glides above the terrain.

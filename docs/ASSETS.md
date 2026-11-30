@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.42** - 2026-11-29.
+Documentation version: **5.18.43** - 2026-11-29.
 
 ## Mansion cast and prisoners in 3D (#978)
 

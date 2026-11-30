@@ -4856,3 +4856,5 @@ Model CaelumBarricadeVisual
 #include "caelum/data/atlas_wildlife.modeldef"
 
 #include "caelum/data/resident_models.modeldef"
+
+#include "caelum/data/native_wildlife.modeldef"

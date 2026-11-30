@@ -1,6 +1,15 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.42** - 2026-11-29.
+Documentation version: **5.18.43** - 2026-11-29.
+
+## Neutral wildlife of the regional atlas (#979)
+
+The maned wolf, broad-snouted caiman, rufous hornero, puma, jaguar and Andean
+condor use the same neutral wildlife rules as the existing fauna. Caimans
+follow the native water surface; condors glide over their home territory.
+The species catalogue records the scientific names, habitat sheets and
+original mesh profiles. The atlas places the six additions once per visited
+sheet through wildlife revision 2, including when loading a revision 1 save.
 
 ## Siege population trials (#953)
 
