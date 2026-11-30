@@ -1,0 +1,824 @@
+{
+  "additional_pre_water_district_interiors": 295,
+  "audit": {
+    "affected_maps": {
+      "CAAT05": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 209,
+        "water_area_mu2": 24433129.0,
+        "wet_sectors": 30
+      },
+      "CAAT06": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 7,
+        "walkable_bank_edges": 230,
+        "water_area_mu2": 19260826.0,
+        "wet_sectors": 49
+      },
+      "CAAT08": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 4,
+        "walkable_bank_edges": 238,
+        "water_area_mu2": 56094522.5,
+        "wet_sectors": 25
+      },
+      "CAAT09": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 3,
+        "walkable_bank_edges": 207,
+        "water_area_mu2": 48376582.0,
+        "wet_sectors": 21
+      },
+      "CAAT11": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 213,
+        "water_area_mu2": 56320326.0,
+        "wet_sectors": 30
+      },
+      "CAAT12": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 280,
+        "water_area_mu2": 47775078.5,
+        "wet_sectors": 32
+      },
+      "CAAT14": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 6,
+        "walkable_bank_edges": 225,
+        "water_area_mu2": 31991170.0,
+        "wet_sectors": 39
+      },
+      "CAAT15": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 1190,
+        "water_area_mu2": 117079056.0,
+        "wet_sectors": 127
+      },
+      "CAAT17": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 212,
+        "water_area_mu2": 31251363.5,
+        "wet_sectors": 33
+      },
+      "CAAT18": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 218.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 209,
+        "water_area_mu2": 27645744.0,
+        "wet_sectors": 33
+      },
+      "CAAT19": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 8.5,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 922,
+        "water_area_mu2": 300195528.5,
+        "wet_sectors": 74
+      },
+      "CAAT20": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 13,
+        "walkable_bank_edges": 622,
+        "water_area_mu2": 189854030.5,
+        "wet_sectors": 81
+      },
+      "CAAT21": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 6,
+        "walkable_bank_edges": 184,
+        "water_area_mu2": 14459315.5,
+        "wet_sectors": 39
+      },
+      "CAAT22": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 543,
+        "water_area_mu2": 150681262.5,
+        "wet_sectors": 70
+      },
+      "CAAT23": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 13,
+        "walkable_bank_edges": 691,
+        "water_area_mu2": 188038306.5,
+        "wet_sectors": 84
+      },
+      "CAAT24": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 602,
+        "water_area_mu2": 159661555.5,
+        "wet_sectors": 72
+      },
+      "CAAT25": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 10,
+        "walkable_bank_edges": 543,
+        "water_area_mu2": 174049250.5,
+        "wet_sectors": 60
+      },
+      "CAAT26": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 599,
+        "water_area_mu2": 184708042.5,
+        "wet_sectors": 77
+      },
+      "CAAT27": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 9,
+        "walkable_bank_edges": 269,
+        "water_area_mu2": 32765316.0,
+        "wet_sectors": 54
+      },
+      "CAAT28": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 59,
+        "water_area_mu2": 3158813.0,
+        "wet_sectors": 12
+      },
+      "CAAT29": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 221,
+        "water_area_mu2": 34199841.5,
+        "wet_sectors": 31
+      },
+      "CAAT30": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 6,
+        "walkable_bank_edges": 227,
+        "water_area_mu2": 25731190.0,
+        "wet_sectors": 39
+      },
+      "CAAT32": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 4,
+        "walkable_bank_edges": 214,
+        "water_area_mu2": 34362263.5,
+        "wet_sectors": 25
+      },
+      "CAAT39": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 5,
+        "walkable_bank_edges": 182,
+        "water_area_mu2": 25359717.5,
+        "wet_sectors": 30
+      },
+      "CAAT41": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 6,
+        "walkable_bank_edges": 233,
+        "water_area_mu2": 36495522.5,
+        "wet_sectors": 36
+      },
+      "CAAT42": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 11,
+        "walkable_bank_edges": 491,
+        "water_area_mu2": 149165624.0,
+        "wet_sectors": 69
+      },
+      "CAAT44": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 7,
+        "walkable_bank_edges": 551,
+        "water_area_mu2": 174201764.5,
+        "wet_sectors": 53
+      },
+      "CAAT45": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 4,
+        "walkable_bank_edges": 204,
+        "water_area_mu2": 29707696.5,
+        "wet_sectors": 27
+      },
+      "CAAT47": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 4,
+        "walkable_bank_edges": 213,
+        "water_area_mu2": 34169598.5,
+        "wet_sectors": 24
+      },
+      "CAAT48": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 7,
+        "walkable_bank_edges": 207,
+        "water_area_mu2": 28913558.0,
+        "wet_sectors": 43
+      },
+      "CAAT55": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 303,
+        "water_area_mu2": 472126562.5,
+        "wet_sectors": 12
+      },
+      "CAAT56": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 3,
+        "walkable_bank_edges": 450,
+        "water_area_mu2": 494501895.5,
+        "wet_sectors": 59
+      },
+      "CAAT57": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 7,
+        "walkable_bank_edges": 255,
+        "water_area_mu2": 32840918.0,
+        "wet_sectors": 45
+      },
+      "CAAT58": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "salt",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 386,
+        "water_area_mu2": 493262686.5,
+        "wet_sectors": 12
+      },
+      "CAAT59": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "salt",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 383,
+        "water_area_mu2": 528172392.0,
+        "wet_sectors": 36
+      },
+      "CAAT60": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "salt",
+        "swimmable_components": 1,
+        "walkable_bank_edges": 261,
+        "water_area_mu2": 428440775.0,
+        "wet_sectors": 6
+      },
+      "CAAT61": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 1,
+        "walkable_bank_edges": 301,
+        "water_area_mu2": 476719895.0,
+        "wet_sectors": 6
+      },
+      "CAAT62": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "salt",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 390,
+        "water_area_mu2": 523372242.5,
+        "wet_sectors": 49
+      },
+      "CAAT63": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "salt",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 374,
+        "water_area_mu2": 443326191.0,
+        "wet_sectors": 12
+      },
+      "CAAT67": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 6,
+        "walkable_bank_edges": 207,
+        "water_area_mu2": 26302667.0,
+        "wet_sectors": 43
+      },
+      "CABAPLAN": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 9,
+        "walkable_bank_edges": 1548,
+        "water_area_mu2": 666645678.0,
+        "wet_sectors": 110
+      },
+      "CABARRAS": {
+        "depths_mu": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96
+        ],
+        "footprint_difference_mu2": 0.0,
+        "quality": "unidentified",
+        "swimmable_components": 2,
+        "walkable_bank_edges": 302,
+        "water_area_mu2": 235180480.0,
+        "wet_sectors": 13
+      }
+    },
+    "existing_native_water_by_map_and_tag": {
+      "CAAT68": {
+        "237": 1
+      },
+      "CAAT69": {
+        "237": 1
+      },
+      "CAAT70": {
+        "237": 1
+      },
+      "CAAT71": {
+        "237": 1
+      },
+      "CAAT72": {
+        "237": 1
+      },
+      "CABAIRES": {
+        "100": 1
+      },
+      "CAHUNT": {
+        "61605": 1,
+        "61610": 1,
+        "61612": 1
+      },
+      "MAP01": {
+        "49040": 1,
+        "54140": 1,
+        "54141": 1,
+        "940": 1
+      },
+      "MAP02": {
+        "45000": 1,
+        "45001": 1,
+        "45002": 1,
+        "45003": 1,
+        "45004": 1,
+        "45005": 1,
+        "45006": 1,
+        "45007": 1,
+        "45015": 1,
+        "45018": 1,
+        "45019": 1,
+        "45020": 1,
+        "45021": 1,
+        "45022": 1,
+        "45023": 1,
+        "45024": 1
+      },
+      "MAP03": {
+        "100": 1
+      },
+      "TCOAST": {
+        "100": 1
+      }
+    },
+    "release_maps_inspected": 1220
+  },
+  "candidate_maps_pk3_sha256": "9ce6c957fe495aae30c5c37bf44a747b6252d9f5d0616dc047a41982ebc2c71d",
+  "engine": "GZDoom 4.14.2, Windows 11; muted, independent native sessions",
+  "identical_private_regenerations": true,
+  "issue": 957,
+  "legacy_5_18_33_archive_sha256": "624805217e412d52ce6e0e431e52bf2486c7a0ab5b9dd5672e639e0f0277ad0f",
+  "legacy_native_hub": {
+    "restored_and_unvisited": [
+      "OLD957 CAAT19 b53078926742c709bd1472e2802b7942 x=-10462.0 y=9344.0 z=-16.0 floor=-16.0 water=0",
+      "OLD957 CABARRAS b508a55e4e6ef66e2947736e6641cb83 x=-2372.0 y=-3536.0 z=0.0 floor=0.0 water=0",
+      "OLD957 CAAT55 bf594301731c45e1ebf5f06529eb8271 x=14573.0 y=-10112.0 z=-96.0 floor=-96.0 water=3"
+    ],
+    "saved": [
+      "OLD957 CAAT19 b53078926742c709bd1472e2802b7942 x=-10462.0 y=9344.0 z=-16.0 floor=-16.0 water=0"
+    ],
+    "selected": {
+      "CAAT19": "b53078926742c709bd1472e2802b7942",
+      "CABARRAS": "b508a55e4e6ef66e2947736e6641cb83"
+    }
+  },
+  "mixed_geometry_selection": {
+    "all_pre_water_visited": 42,
+    "current": {},
+    "post_door_street": {
+      "CABARRAS": "6fcbd8baeb75738dc37d4bab8f0a71b7"
+    },
+    "published_mixed": {
+      "CAAT55": "cc79939297124d35e0274575e0299a4e",
+      "CABARRAS": "b508a55e4e6ef66e2947736e6641cb83"
+    }
+  },
+  "native_traversals": {
+    "CAAT19": {
+      "lane": {
+        "finish": -9985,
+        "mid": -10462,
+        "start": -10838,
+        "y": 9344
+      },
+      "reload": [
+        "WATER957 CAAT19 stage=2 pos=-10440.7/9344.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=0 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=-1",
+        "WATER957 CAAT19 stage=3 pos=-10012.3/9344.0/-0.0 floor=-0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=-1"
+      ],
+      "traversal": [
+        "WATER957 CAAT19 stage=0 pos=-10477.7/9344.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=0 down=0 exit=0 quality=-1",
+        "WATER957 CAAT19 stage=1 pos=-10459.0/9344.0/-17.0 floor=-96.0 vz=0.0 height=56.0 upcmd=256 level=1 dry=1 wade=1 deep=1 up=1 down=0 exit=0 quality=-1",
+        "WATER957 CAAT19 stage=2 pos=-10442.2/9344.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=-1",
+        "WATER957 CAAT19 stage=3 pos=-10006.1/9344.0/-0.0 floor=-0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=-1"
+      ]
+    },
+    "CAAT55": {
+      "lane": {
+        "finish": 15399,
+        "mid": 14573,
+        "start": 13681,
+        "y": -10112
+      },
+      "reload": [
+        "WATER957 CAAT55 stage=2 pos=14571.2/-10112.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=0 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=-1",
+        "WATER957 CAAT55 stage=3 pos=15384.0/-10112.0/-0.0 floor=-0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=-1"
+      ],
+      "traversal": [
+        "WATER957 CAAT55 stage=0 pos=14524.5/-10112.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=0 down=0 exit=0 quality=-1",
+        "WATER957 CAAT55 stage=1 pos=14592.5/-10112.0/-17.0 floor=-96.0 vz=0.0 height=56.0 upcmd=256 level=1 dry=1 wade=1 deep=1 up=1 down=0 exit=0 quality=-1",
+        "WATER957 CAAT55 stage=2 pos=14565.2/-10112.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=-1",
+        "WATER957 CAAT55 stage=3 pos=15384.0/-10112.0/-0.0 floor=-0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=-1"
+      ]
+    },
+    "CAAT62": {
+      "lane": {
+        "finish": -23230,
+        "mid": -23676,
+        "return": true,
+        "start": -23230,
+        "y": -12032
+      },
+      "reload": [
+        "WATER957 CAAT62 stage=2 pos=-23684.5/-12032.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=0 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=2",
+        "WATER957 CAAT62 stage=3 pos=-23212.2/-12032.0/0.0 floor=0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=2"
+      ],
+      "traversal": [
+        "WATER957 CAAT62 stage=0 pos=-23662.6/-12032.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=0 down=0 exit=0 quality=2",
+        "WATER957 CAAT62 stage=1 pos=-23694.4/-12032.0/-17.0 floor=-96.0 vz=0.0 height=56.0 upcmd=256 level=1 dry=1 wade=1 deep=1 up=1 down=0 exit=0 quality=2",
+        "WATER957 CAAT62 stage=2 pos=-23677.7/-12032.0/-96.0 floor=-96.0 vz=0.0 height=56.0 upcmd=-256 level=3 dry=1 wade=1 deep=1 up=1 down=1 exit=0 quality=2",
+        "WATER957 CAAT62 stage=3 pos=-23214.6/-12032.0/0.0 floor=0.0 vz=0.0 height=56.0 upcmd=0 level=0 dry=1 wade=1 deep=1 up=1 down=1 exit=1 quality=2"
+      ]
+    }
+  },
+  "release_ipk3_sha256": "6241104e7732f77e4d2eb45819f0a1214ac984783a9de3d43ee752bd75f00dab",
+  "version": "5.18.34"
+}

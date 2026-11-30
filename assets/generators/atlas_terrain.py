@@ -1,6 +1,7 @@
 """Build connected UDMF sectors from the vectors of one campaign plan, in metres."""
 from collections import defaultdict
 import urban_house_hubs as urban
+import atlas_water
 from atlas_houses import HOUSE,TAGS,append_native,partition
 import math
 import struct
@@ -34,7 +35,7 @@ def snapped(geometry):
     return set_precision(geometry, GRID)
 
 
-def geometry(plan,joinery=None):
+def geometry(plan,joinery=None,*,terraced_water=False,landings=None):
     width, height = plan["width"], plan["height"]
     bounds = box(-width/2, -height/2, width/2, height/2)
     layers = defaultdict(list)
@@ -164,7 +165,11 @@ def geometry(plan,joinery=None):
         area=combined.get(role)
         if area is None or area.is_empty:continue
         area=snapped(area.difference(covered).intersection(bounds))
-        visible.extend((role,p) for p in polygon_parts(area))
+        if role=="water" and terraced_water and plan["sheet"] not in FIELD_DATA["submerged_destinations"]:
+            for depth,band in atlas_water.shore_bands(area,UNITS,GRID,landings):
+                visible.extend((f"shore{depth}",p) for p in polygon_parts(band))
+        else:
+            visible.extend((role,p) for p in polygon_parts(area))
         covered=snapped(covered.union(area))
     visible.extend(("ground",p) for p in polygon_parts(snapped(bounds.difference(covered))))
     roles=[kind for kind,_ in visible];polys=[p for _,p in visible]
@@ -203,13 +208,20 @@ def wad(name, text):
 
 def compile_map(name, plan, materials, things, foliage, interiors=None):
     joinery={"doors":[],"windows":[]}
-    areas, trees=geometry(plan,joinery)
+    ordinary=plan["sheet"] not in FIELD_DATA["submerged_destinations"] and any(shape[0]=="water" for shape in plan["shapes"])
+    preserve_entries=ordinary and (plan["sheet"] in urban.DATA["urban_sheets"] or str(plan["sheet"]) in urban.DATA["residential_landmarks"])
+    areas, trees=geometry(plan,joinery,terraced_water=ordinary and not preserve_entries)
     things=list(things)
+    landings=None
     if joinery.get("units"):
         if interiors is None:raise ValueError("An interior map output is required for urban houses")
         homes,entrances=urban.atlas_units(plan["sheet"],joinery["units"],areas,materials)
         interiors.extend(homes)
         things.extend(entrances)
+        if preserve_entries:
+            landings=atlas_water.entrance_aprons(entrances,len(urban.PLAYERS),urban.DATA["edge_clearance"],UNITS)
+    if preserve_entries:
+        areas,trees=geometry(plan,terraced_water=True,landings=landings)
     submerged=plan["sheet"] in FIELD_DATA["submerged_destinations"]
     land,road,wall,stone=materials
     indoor=plan["sheet"] in (37,38,40,51,52,65,66,67,68,69,70,71,72,80)
@@ -221,6 +233,7 @@ def compile_map(name, plan, materials, things, foliage, interiors=None):
         "field":(4,land),"rock":(96,stone),"water":(-16,"CVPL06"),
         "room":(0,stone),"doorway":(0,stone),"window":(HOUSE["window_sill"],"CMWD01"),"wall":(HOUSE["height"],roof),"dive":(0,road),
     }
+    surface.update({f"shore{depth}":(-depth,atlas_water.DATA["bed_flat"]) for depth in atlas_water.DATA["bed_depths_mu"]})
     vertices={};edges={};side=[];sectors=[];lines=[]
     def vertex(p):
         key=(round(p[0]*UNITS),round(p[1]*UNITS))
@@ -231,12 +244,14 @@ def compile_map(name, plan, materials, things, foliage, interiors=None):
     door_sectors={}
     for role,polygon in areas:
         gate=role.startswith("gate")
+        shore=role.startswith("shore")
         floor,flat=(96,wall) if gate else (512,stone) if role=="chamber" else surface[role]
         ceiling=512 if indoor else 2048
         upper=stone if indoor else "F_SKY1"
         sector=len(sectors)
         wet=submerged and role in ("dive","water")
         tag=f"id={role[4:]}; " if gate else f"id={TAGS[role]}; " if role in TAGS else "id=237; " if wet else ""
+        if shore:tag=f'id={atlas_water.DATA["host_tag"]}; '
         if role=="doorway" and hinges:
             door_sectors[sector]=int(door_index.nearest(polygon.representative_point()))
             tag=f"id={13000+door_sectors[sector]}; "
@@ -282,6 +297,8 @@ def compile_map(name, plan, materials, things, foliage, interiors=None):
             side.append('sidedef { sector=0; texturemiddle="-"; }')
             special="special=160; arg0=237; arg1=2; arg3=128;" if i==0 else ""
             lines.append(f'linedef {{ v1={vertex(a)}; v2={vertex(b)}; sidefront={front}; sideback={front+1}; twosided=true; blocking=true; {special} }}')
+    if any(role.startswith("shore") for role,_ in areas):
+        atlas_water.add_control(plan,sectors,side,lines,vertex)
     urban.window_lines(joinery.get("facade_windows",[]),areas,vertex,side,lines)
     append_native({role for role,_ in areas},joinery["doors"],plan,roof,wall,lines,side,sectors,vertex)
     if foliage:
