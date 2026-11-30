@@ -2,10 +2,7 @@
 
 Documentation version: **5.18.54** - 2026-11-30.
 
-5.18.54/#1002: Argentine table games.
-5.18.53/#1001: Spanish deck.
-
-5.18.52: Progressive coverage of modular torso armour, gloves and boots. See HISTORY for evidence.
+5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks recorded in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
 Full siege below FPS target. LegacyMap02Revision5 retained.
