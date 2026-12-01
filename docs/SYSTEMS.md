@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.60** - 2026-12-01.
+
+## 5.18.60 - Appearance of placed scenery and materials (#1014)
+
+The world chooses a visual form from the map and original position when a recognized prop appears. The choice changes its render mesh. Its actor class, collider, harvested material, capacity, weight, services and use points retain their established definitions. A storage container keeps its form on the owning body and applies it again when it replaces the visual for an open, closed or locked state. A loose mineral keeps its variant stamp across inventory copies, split drops and saves. Combining stacks retains the receiving stack's identity and original quantity rules.
+
+A historic map receives a single visual revision marker. The first restoration of that map traverses the loaded actors once to apply the forms to objects that predate their registration. Fresh spawns use a single class-name lookup. Subsequent restores keep native per-instance model data. The migration introduces no periodic actor census.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 

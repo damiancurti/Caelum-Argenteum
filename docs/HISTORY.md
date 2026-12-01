@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.60** - 2026-12-01.
+
+## 5.18.60 - Placed scenery and mineral forms (#1014)
+
+The world gained additional growth habits, outcrops, mineral surfaces and furniture construction across 77 designs. Seven natural understory designs include a rebuilt fiber bush. Seventeen loose minerals gained two alternate models. GZDoom 4.14.2 constructed all 94 three-form displays. Native screenshots of nine representative entries yielded distinct visible shapes or finishes in all 54 mask and pair comparisons. The focused generator and geometry checks cover every design. GZDoom 4.14.2 migrated a 5.18.56 MAP01 save and kept the same wardrobe design when opened, saved, reloaded and closed. All 17 physical minerals retained their material, quantity, icon and form through pickup and splitting. CA1014-01 awaits the author's visual assessment.
 
 ## 5.18.56 - Sprites from native models (#1007)
 

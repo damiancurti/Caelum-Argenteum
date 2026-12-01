@@ -1,0 +1,1015 @@
+{
+  "loose_minerals": 17,
+  "loose_model_variants": 34,
+  "refined_originals": 1,
+  "issue": 1014,
+  "categories": {
+    "furniture": {
+      "designs": 33,
+      "minimum_visible_outline_change_percent": 0.68
+    },
+    "mineral": {
+      "designs": 11,
+      "minimum_visible_outline_change_percent": 20.68
+    },
+    "rock": {
+      "designs": 5,
+      "minimum_visible_outline_change_percent": 22.25
+    },
+    "shrub": {
+      "designs": 7,
+      "minimum_visible_outline_change_percent": 16.37
+    },
+    "tree": {
+      "designs": 21,
+      "minimum_visible_outline_change_percent": 23.13
+    }
+  },
+  "registered_classes": 358,
+  "new_meshes": 189,
+  "new_materials": 51,
+  "scenery_finishes": 37,
+  "loose_facet_atlases": 14,
+  "mesh_and_texture_bytes": 12628661,
+  "triangles_original_one_each": 55158,
+  "additional_triangles_using_costlier_form_per_design": 54852,
+  "map_placed_without_runtime_spawners": {
+    "maps": 1752,
+    "placed": 6173,
+    "map_groups": {
+      "CAAT": {
+        "maps": 65,
+        "placed": 4209
+      },
+      "CABAPLAN": {
+        "maps": 1,
+        "placed": 130
+      },
+      "CABARRAS": {
+        "maps": 1,
+        "placed": 81
+      },
+      "MAP": {
+        "maps": 3,
+        "placed": 68
+      },
+      "TCOAST": {
+        "maps": 1,
+        "placed": 3
+      },
+      "THAZARD": {
+        "maps": 1,
+        "placed": 2
+      },
+      "UH": {
+        "maps": 1680,
+        "placed": 1680
+      }
+    },
+    "examples": {
+      "MAP01": {
+        "placed": 50,
+        "distinct_classes": 14
+      },
+      "MAP02": {
+        "placed": 16,
+        "distinct_classes": 2
+      },
+      "MAP03": {
+        "placed": 2,
+        "distinct_classes": 2
+      },
+      "CAAT05": {
+        "placed": 33,
+        "distinct_classes": 2
+      }
+    }
+  },
+  "designs": {
+    "bathrooms_bathtub": {
+      "triangles": [
+        600,
+        664,
+        664
+      ],
+      "silhouette_change_percent": [
+        13.25,
+        14.5,
+        18.08
+      ]
+    },
+    "bathrooms_sink": {
+      "triangles": [
+        444,
+        508,
+        508
+      ],
+      "silhouette_change_percent": [
+        10.19,
+        9.38,
+        15.18
+      ]
+    },
+    "bathrooms_toilet": {
+      "triangles": [
+        684,
+        748,
+        748
+      ],
+      "silhouette_change_percent": [
+        15.41,
+        16.93,
+        25.81
+      ]
+    },
+    "dining_sets_ca_dining_large": {
+      "triangles": [
+        492,
+        784,
+        848
+      ],
+      "silhouette_change_percent": [
+        28.36,
+        18.77,
+        34.41
+      ]
+    },
+    "dining_sets_ca_dining_normal": {
+      "triangles": [
+        492,
+        784,
+        848
+      ],
+      "silhouette_change_percent": [
+        27.8,
+        19.53,
+        34.82
+      ]
+    },
+    "dining_sets_ca_dining_small": {
+      "triangles": [
+        164,
+        456,
+        520
+      ],
+      "silhouette_change_percent": [
+        37.48,
+        36.4,
+        43.24
+      ]
+    },
+    "environment_ca_rock_basalt": {
+      "triangles": [
+        96,
+        168,
+        216
+      ],
+      "silhouette_change_percent": [
+        24.03,
+        23.54,
+        24.94
+      ]
+    },
+    "environment_ca_rock_coastal": {
+      "triangles": [
+        168,
+        240,
+        288
+      ],
+      "silhouette_change_percent": [
+        28.29,
+        22.25,
+        24.63
+      ]
+    },
+    "environment_ca_rock_granite": {
+      "triangles": [
+        60,
+        132,
+        180
+      ],
+      "silhouette_change_percent": [
+        23.47,
+        23.48,
+        23.65
+      ]
+    },
+    "environment_ca_rock_quartz": {
+      "triangles": [
+        174,
+        246,
+        294
+      ],
+      "silhouette_change_percent": [
+        40.68,
+        33.73,
+        32.04
+      ]
+    },
+    "environment_ca_rock_sandstone": {
+      "triangles": [
+        114,
+        186,
+        234
+      ],
+      "silhouette_change_percent": [
+        30.41,
+        25.77,
+        28.24
+      ]
+    },
+    "environment_ca_tree_city_jacaranda": {
+      "triangles": [
+        1008,
+        2144,
+        2712
+      ],
+      "silhouette_change_percent": [
+        62.74,
+        49.03,
+        51.58
+      ]
+    },
+    "environment_ca_tree_city_plane": {
+      "triangles": [
+        792,
+        1928,
+        2496
+      ],
+      "silhouette_change_percent": [
+        63.58,
+        53.79,
+        54.82
+      ]
+    },
+    "environment_ca_tree_city_tipa": {
+      "triangles": [
+        1176,
+        2312,
+        2880
+      ],
+      "silhouette_change_percent": [
+        59.83,
+        48.87,
+        49.43
+      ]
+    },
+    "environment_ca_tree_coast_ceibo": {
+      "triangles": [
+        1032,
+        2168,
+        2736
+      ],
+      "silhouette_change_percent": [
+        61.51,
+        43.52,
+        51.79
+      ]
+    },
+    "environment_ca_tree_coast_coronillo": {
+      "triangles": [
+        876,
+        2012,
+        2580
+      ],
+      "silhouette_change_percent": [
+        53.53,
+        47.76,
+        54.78
+      ]
+    },
+    "environment_ca_tree_coast_willow": {
+      "triangles": [
+        1440,
+        2576,
+        3144
+      ],
+      "silhouette_change_percent": [
+        53.35,
+        36.68,
+        49.52
+      ]
+    },
+    "environment_ca_tree_desert_cardon": {
+      "triangles": [
+        288,
+        560,
+        600
+      ],
+      "silhouette_change_percent": [
+        43.18,
+        23.13,
+        44.2
+      ]
+    },
+    "environment_ca_tree_desert_chanar": {
+      "triangles": [
+        774,
+        1910,
+        2478
+      ],
+      "silhouette_change_percent": [
+        62.93,
+        55.47,
+        56.08
+      ]
+    },
+    "environment_ca_tree_desert_churqui": {
+      "triangles": [
+        624,
+        1760,
+        2328
+      ],
+      "silhouette_change_percent": [
+        70.34,
+        60.58,
+        59.63
+      ]
+    },
+    "environment_ca_tree_jungle_lapacho": {
+      "triangles": [
+        1008,
+        2144,
+        2712
+      ],
+      "silhouette_change_percent": [
+        63.4,
+        53.48,
+        50.62
+      ]
+    },
+    "environment_ca_tree_jungle_palo_rosa": {
+      "triangles": [
+        792,
+        1928,
+        2496
+      ],
+      "silhouette_change_percent": [
+        67.68,
+        60.19,
+        51.78
+      ]
+    },
+    "environment_ca_tree_jungle_timbo": {
+      "triangles": [
+        1176,
+        2312,
+        2880
+      ],
+      "silhouette_change_percent": [
+        57.29,
+        43.5,
+        46.56
+      ]
+    },
+    "environment_ca_tree_mountain_coihue": {
+      "triangles": [
+        876,
+        2012,
+        2580
+      ],
+      "silhouette_change_percent": [
+        52.13,
+        41.09,
+        48.83
+      ]
+    },
+    "environment_ca_tree_mountain_cypress": {
+      "triangles": [
+        454,
+        1590,
+        2158
+      ],
+      "silhouette_change_percent": [
+        38.21,
+        32.41,
+        38.73
+      ]
+    },
+    "environment_ca_tree_mountain_pehuen": {
+      "triangles": [
+        3372,
+        4508,
+        5076
+      ],
+      "silhouette_change_percent": [
+        57.36,
+        44.99,
+        56.72
+      ]
+    },
+    "environment_ca_tree_plains_espinillo": {
+      "triangles": [
+        1176,
+        2312,
+        2880
+      ],
+      "silhouette_change_percent": [
+        61.37,
+        46.5,
+        52.27
+      ]
+    },
+    "environment_ca_tree_plains_ombu": {
+      "triangles": [
+        1536,
+        2672,
+        3240
+      ],
+      "silhouette_change_percent": [
+        54.47,
+        40.46,
+        49.79
+      ]
+    },
+    "environment_ca_tree_plains_tala": {
+      "triangles": [
+        792,
+        1928,
+        2496
+      ],
+      "silhouette_change_percent": [
+        62.74,
+        56.78,
+        59.23
+      ]
+    },
+    "environment_ca_tree_tundra_guindo": {
+      "triangles": [
+        374,
+        1510,
+        2078
+      ],
+      "silhouette_change_percent": [
+        40.59,
+        32.97,
+        38.03
+      ]
+    },
+    "environment_ca_tree_tundra_lenga": {
+      "triangles": [
+        876,
+        2012,
+        2580
+      ],
+      "silhouette_change_percent": [
+        55.18,
+        51.97,
+        54.22
+      ]
+    },
+    "environment_ca_tree_tundra_nire": {
+      "triangles": [
+        1032,
+        2168,
+        2736
+      ],
+      "silhouette_change_percent": [
+        59.5,
+        39.47,
+        55.72
+      ]
+    },
+    "kitchen_counter": {
+      "triangles": [
+        228,
+        292,
+        292
+      ],
+      "silhouette_change_percent": [
+        17.15,
+        15.37,
+        24.3
+      ]
+    },
+    "kitchen_fixtures_closed": {
+      "triangles": [
+        300,
+        1108,
+        988
+      ],
+      "silhouette_change_percent": [
+        21.56,
+        15.72,
+        7.71
+      ]
+    },
+    "kitchen_fixtures_locked": {
+      "triangles": [
+        312,
+        1120,
+        1000
+      ],
+      "silhouette_change_percent": [
+        21.05,
+        15.16,
+        7.72
+      ]
+    },
+    "kitchen_fixtures_open": {
+      "triangles": [
+        300,
+        1108,
+        988
+      ],
+      "silhouette_change_percent": [
+        34.29,
+        31.87,
+        10.78
+      ]
+    },
+    "kitchen_oven": {
+      "triangles": [
+        304,
+        368,
+        368
+      ],
+      "silhouette_change_percent": [
+        13.16,
+        13.71,
+        16.52
+      ]
+    },
+    "kitchen_stove": {
+      "triangles": [
+        568,
+        632,
+        632
+      ],
+      "silhouette_change_percent": [
+        13.45,
+        13.69,
+        16.89
+      ]
+    },
+    "land_resources_cotton": {
+      "triangles": [
+        820,
+        940,
+        1000
+      ],
+      "silhouette_change_percent": [
+        59.14,
+        49.17,
+        53.5
+      ]
+    },
+    "land_resources_cypella_flower": {
+      "triangles": [
+        940,
+        1060,
+        1120
+      ],
+      "silhouette_change_percent": [
+        68.9,
+        58.13,
+        61.08
+      ]
+    },
+    "land_resources_fiber_bush": {
+      "triangles": [
+        2688,
+        2304,
+        3456
+      ],
+      "silhouette_change_percent": [
+        52.47,
+        41.71,
+        60.01
+      ]
+    },
+    "land_resources_irupe_flower": {
+      "triangles": [
+        348,
+        460,
+        516
+      ],
+      "silhouette_change_percent": [
+        29.12,
+        16.37,
+        27.61
+      ]
+    },
+    "land_resources_marcela": {
+      "triangles": [
+        820,
+        940,
+        1000
+      ],
+      "silhouette_change_percent": [
+        68.17,
+        58.76,
+        62.6
+      ]
+    },
+    "land_resources_sugarcane": {
+      "triangles": [
+        860,
+        932,
+        968
+      ],
+      "silhouette_change_percent": [
+        67.17,
+        64.93,
+        57.27
+      ]
+    },
+    "land_resources_yerba_mate": {
+      "triangles": [
+        580,
+        652,
+        688
+      ],
+      "silhouette_change_percent": [
+        66.27,
+        55.62,
+        62.91
+      ]
+    },
+    "luxury_ca_luxury_bed": {
+      "triangles": [
+        2364,
+        2668,
+        3182
+      ],
+      "silhouette_change_percent": [
+        0.8,
+        10.38,
+        9.66
+      ]
+    },
+    "luxury_ca_luxury_chair": {
+      "triangles": [
+        1764,
+        2326,
+        2102
+      ],
+      "silhouette_change_percent": [
+        14.25,
+        11.17,
+        19.54
+      ]
+    },
+    "luxury_ca_luxury_table": {
+      "triangles": [
+        2520,
+        2812,
+        2876
+      ],
+      "silhouette_change_percent": [
+        34.24,
+        22.33,
+        32.96
+      ]
+    },
+    "reading_ca_reading_shelf": {
+      "triangles": [
+        1524,
+        1708,
+        1724
+      ],
+      "silhouette_change_percent": [
+        3.0,
+        5.77,
+        6.66
+      ]
+    },
+    "resources_ca_vein_coal": {
+      "triangles": [
+        384,
+        580,
+        668
+      ],
+      "silhouette_change_percent": [
+        26.52,
+        24.68,
+        25.56
+      ]
+    },
+    "resources_ca_vein_copper": {
+      "triangles": [
+        384,
+        580,
+        668
+      ],
+      "silhouette_change_percent": [
+        26.4,
+        25.96,
+        24.94
+      ]
+    },
+    "resources_ca_vein_emerald": {
+      "triangles": [
+        228,
+        392,
+        480
+      ],
+      "silhouette_change_percent": [
+        26.39,
+        29.76,
+        25.8
+      ]
+    },
+    "resources_ca_vein_gold": {
+      "triangles": [
+        384,
+        580,
+        668
+      ],
+      "silhouette_change_percent": [
+        25.11,
+        20.68,
+        25.11
+      ]
+    },
+    "resources_ca_vein_iron": {
+      "triangles": [
+        384,
+        580,
+        668
+      ],
+      "silhouette_change_percent": [
+        31.53,
+        25.9,
+        24.57
+      ]
+    },
+    "resources_ca_vein_opal": {
+      "triangles": [
+        228,
+        392,
+        480
+      ],
+      "silhouette_change_percent": [
+        24.37,
+        26.33,
+        23.23
+      ]
+    },
+    "resources_ca_vein_ruby": {
+      "triangles": [
+        228,
+        392,
+        480
+      ],
+      "silhouette_change_percent": [
+        28.95,
+        26.23,
+        25.73
+      ]
+    },
+    "resources_ca_vein_sapphire": {
+      "triangles": [
+        228,
+        392,
+        480
+      ],
+      "silhouette_change_percent": [
+        27.61,
+        32.32,
+        27.71
+      ]
+    },
+    "resources_ca_vein_silver": {
+      "triangles": [
+        312,
+        508,
+        596
+      ],
+      "silhouette_change_percent": [
+        27.44,
+        24.89,
+        29.77
+      ]
+    },
+    "resources_ca_vein_tin": {
+      "triangles": [
+        384,
+        580,
+        668
+      ],
+      "silhouette_change_percent": [
+        24.63,
+        22.02,
+        27.3
+      ]
+    },
+    "resources_ca_vein_topaz": {
+      "triangles": [
+        228,
+        392,
+        480
+      ],
+      "silhouette_change_percent": [
+        28.69,
+        29.17,
+        27.2
+      ]
+    },
+    "rest_ca_rest_bed": {
+      "triangles": [
+        412,
+        716,
+        1230
+      ],
+      "silhouette_change_percent": [
+        23.95,
+        19.4,
+        22.88
+      ]
+    },
+    "rest_ca_rest_chair": {
+      "triangles": [
+        156,
+        718,
+        494
+      ],
+      "silhouette_change_percent": [
+        8.23,
+        14.36,
+        16.79
+      ]
+    },
+    "rest_ca_table_large": {
+      "triangles": [
+        288,
+        580,
+        644
+      ],
+      "silhouette_change_percent": [
+        33.67,
+        22.09,
+        20.17
+      ]
+    },
+    "rest_ca_table_normal": {
+      "triangles": [
+        216,
+        508,
+        572
+      ],
+      "silhouette_change_percent": [
+        32.46,
+        22.82,
+        26.62
+      ]
+    },
+    "rest_ca_table_small": {
+      "triangles": [
+        164,
+        456,
+        520
+      ],
+      "silhouette_change_percent": [
+        24.64,
+        25.4,
+        32.8
+      ]
+    },
+    "sofas_ca_sofa_2": {
+      "triangles": [
+        408,
+        970,
+        746
+      ],
+      "silhouette_change_percent": [
+        11.96,
+        14.33,
+        18.78
+      ]
+    },
+    "sofas_ca_sofa_3": {
+      "triangles": [
+        456,
+        1018,
+        794
+      ],
+      "silhouette_change_percent": [
+        12.09,
+        9.14,
+        14.74
+      ]
+    },
+    "stash_ca_stash_closed": {
+      "triangles": [
+        384,
+        1216,
+        1288
+      ],
+      "silhouette_change_percent": [
+        0.9,
+        2.51,
+        2.51
+      ]
+    },
+    "stash_ca_stash_locked": {
+      "triangles": [
+        432,
+        1264,
+        1336
+      ],
+      "silhouette_change_percent": [
+        0.68,
+        2.51,
+        2.51
+      ]
+    },
+    "stash_ca_stash_open": {
+      "triangles": [
+        408,
+        1240,
+        1312
+      ],
+      "silhouette_change_percent": [
+        5.93,
+        7.52,
+        2.48
+      ]
+    },
+    "study_ca_study_bookcase": {
+      "triangles": [
+        276,
+        460,
+        476
+      ],
+      "silhouette_change_percent": [
+        3.04,
+        6.04,
+        7.13
+      ]
+    },
+    "study_ca_study_desk": {
+      "triangles": [
+        156,
+        448,
+        512
+      ],
+      "silhouette_change_percent": [
+        22.98,
+        26.97,
+        30.9
+      ]
+    },
+    "wardrobe_closed": {
+      "triangles": [
+        432,
+        1240,
+        1120
+      ],
+      "silhouette_change_percent": [
+        7.53,
+        6.33,
+        3.34
+      ]
+    },
+    "wardrobe_locked": {
+      "triangles": [
+        444,
+        1252,
+        1132
+      ],
+      "silhouette_change_percent": [
+        7.34,
+        6.13,
+        3.33
+      ]
+    },
+    "wardrobe_open": {
+      "triangles": [
+        432,
+        1240,
+        1120
+      ],
+      "silhouette_change_percent": [
+        3.42,
+        3.9,
+        3.21
+      ]
+    },
+    "water_furniture_cistern": {
+      "triangles": [
+        1492,
+        1556,
+        1556
+      ],
+      "silhouette_change_percent": [
+        4.81,
+        4.21,
+        7.57
+      ]
+    },
+    "water_furniture_fountain": {
+      "triangles": [
+        3028,
+        3092,
+        3092
+      ],
+      "silhouette_change_percent": [
+        11.54,
+        14.61,
+        22.58
+      ]
+    }
+  },
+  "ipk3_sha256": "28393d5a11e4841df1719377e6c2bd0e7183cea9373a06bed73892afde428ea2"
+}
