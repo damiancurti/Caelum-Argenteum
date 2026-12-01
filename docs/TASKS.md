@@ -4,21 +4,23 @@ Documentation version: **5.18.61** - 2026-12-01.
 
 ## 5.18.61 - Domestic animals and livestock (#1015)
 
-The author can review breeds and coats at stations 13–32 in the muted animal gallery and inspect the populated streets and farms listed in the domestic catalogue. Track this visual review under CA1015-01.
+The author accepted the breeds and coats at gallery stations 13–32 and the populated streets and farms in CA1015-01 on 2026-12-01.
 
 ## 5.18.60 - World models (#1014)
 
-The placed-world and loose-mineral registries, deterministic generators and native three-form gallery are implemented. The author can compare regional growth, mineral inclusions and furniture joinery in CA1014-01.
+The placed-world and loose-mineral registries, deterministic generators and native three-form gallery are implemented. The author accepted the regional growth, mineral inclusions and furniture joinery in CA1014-01 on 2026-12-01.
 
-#1013 extends model-based artwork beyond the equipment covered by #1007. Manual review of the inventory is tracked in `pending_test.txt`.
+## 5.18.59 - Inventory illustrations (#1013)
+
+This patch extends model-based artwork beyond the equipment covered by #1007. The author accepted the inventory artwork in CA1013-01 on 2026-12-01.
 
 ## 5.18.58 - Siege troop, sight and contact comparisons (#1012)
 
-Review the ordinary Barracas deployment with the muted terminal. The troop-family profiles, rejected strategies and release measurements are recorded in HISTORY and in the follow-up validation assets.
+The author accepted the Barracas walkthrough in CA1012-SIEGE-01 on 2026-12-01. The troop-family profiles, rejected strategies and release measurements are recorded in HISTORY and in the follow-up validation assets.
 
 ## 5.18.57 - Siege query cost (#1010)
 
-Review the full-strength Barracas checkpoint on the Windows reference PC and compare it with the smaller deployments. The performance measurements and native equivalence checks are recorded in HISTORY. Author review uses CA1010-SIEGE-01.
+The author accepted the comparison between the full-strength Barracas checkpoint and the smaller deployments on the Windows reference PC on 2026-12-01. The performance measurements and native equivalence checks are recorded in HISTORY. CA1010-SIEGE-01 passed. The full army remains below 60 FPS on this PC.
 
 ## 5.18.30 - Siege population measurements (#953)
 

@@ -8,6 +8,8 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.61.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
+The author approved all seven checks for 5.18.55–5.18.61 on 2026-12-01. The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
+
 Trees, undergrowth, rocks, ore veins and household furniture vary by location. See the three native forms together in the world gallery with `python assets/validation_world_prop_forms/review.py --game "<release directory>/caelum_argenteum.ipk3"`. Page Up and Page Down switch designs. R turns them.
 
 The Journal and equipment preview show the registered model artwork for carried objects, including ammunition, currency, supplies, materials and furniture.
