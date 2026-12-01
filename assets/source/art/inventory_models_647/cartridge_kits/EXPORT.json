@@ -139,8 +139,8 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "779b20ecbd6910f7822401c4718fe7a80cbbbb20b4785f661de74aa9dfb06aee",
-    "PROVENANCE.json": "c720dd3c4a835691ae2d2760fcae286fabfd1e0236db83cac1183a548d4e6dd0"
+    "DESIGN.json": "fa16304b7ef811ca0ca3aad170d01113db48807d4935cd28f458c6f659110cc4",
+    "PROVENANCE.json": "6a0bb6856500a4498f1b68bf77cf3ce97158eb7efd1ceec5fcf0b2dbaabd864c"
   },
   "external_source_sha256": {
     "assets/art_source/cartridge_kits/carbine-kit-v1.png": "3eb8041ffd888ec066281dab564fbb97e0bea15a00fa0abf0c8d64394214b4fa",
@@ -148,7 +148,7 @@
     "assets/art_source/cartridge_kits/manifest.json": "bb90d48d07c9a37647186d549b97a50283559d33d97fcb74633f3a2f76b6de41",
     "assets/art_source/cartridge_kits/exports.json": "9daf0443cd6c6ad68de9bf60fbb270b5b89f8bbec926f59e9bf2b5b2d86d5e7d",
     "src/caelum/data/cartridge_kits.textures": "392dde666b7c61eb158c0479f468dd7b1520acc805a120da21bb7bb07280b1dd",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/graphics/caelum/icons/materials/ca_material_carbine_kit.png": "c5e64dbd0438bc9b045f59481474be710b03c9f237ab8a542f7e801c8fd1e438",
     "src/graphics/caelum/icons/materials/ca_material_shotgun_kit.png": "6415614d13d84ceb61209271ab2b44eed508ecda132c0d2871791cc80292a923",
     "src/models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637",

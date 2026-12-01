@@ -1,0 +1,428 @@
+{
+  "checkpoint_sha256": "c7cc13ea19b8fc0b7a282ce332f837f9ec7ee18d0403fda4b7db22e30f4f5f28",
+  "serialized_objects_by_class": {
+    "CaelumContaminationTile": 47304,
+    "CaelumContaminationState": 14811,
+    "CaelumContaminationCarrier": 3299,
+    "CaelumVisualEvidence": 3168,
+    "CaelumPerceptionMemory": 3163,
+    "CaelumStackExposure": 2963,
+    "CaelumFoodLots": 2963,
+    "CaelumFoodLot": 2963,
+    "CaelumSewerEscapeTarget": 2489,
+    "CaelumWeaponModel": 2189,
+    "CaelumContaminationContact": 1756,
+    "CaelumContaminationObject": 1706,
+    "CaelumAnatomyProfile": 1590,
+    "CaelumElementalStatus": 1590,
+    "CaelumArmorModel": 1590,
+    "CaelumAltitudeState": 1590,
+    "CaelumThermalState": 1590,
+    "CaelumFormationMember": 1589,
+    "CaelumCommunicationState": 1589,
+    "CaelumPerceptionRecord": 1130,
+    "CaelumCharacterProfile": 989,
+    "CaelumSiegeCombatant": 988,
+    "CaelumLifePotion": 987,
+    "CaelumEnergyDrink": 987,
+    "CaelumMandinga": 987,
+    "CaelumAnimaPotion": 986,
+    "CaelumSearchPoint": 972,
+    "CaelumContaminationContacts": 861,
+    "CaelumCannonBlock": 756,
+    "CaelumCityNavigation": 626,
+    "CaelumShieldModel": 602,
+    "CaelumBattleDefender": 601,
+    "CaelumPortDefender": 600,
+    "CaelumHouseResident": 600,
+    "CaelumCityCarbine": 600,
+    "CaelumHouseDoorVisual": 320,
+    "CaelumGateBlocker": 300,
+    "CaelumRamBlock": 288,
+    "CaelumRamPoint": 258,
+    "CA454Facade31800": 160,
+    "CaelumHousePortal": 160,
+    "CaelumVehiclePart": 121,
+    "CaelumMachineOperator": 75,
+    "CaelumSiegeCrewSlot": 74,
+    "CaelumShopSign": 64,
+    "CaelumCityMerchant": 64,
+    "CaelumMachineStructure": 48,
+    "CaelumCannon": 42,
+    "CaelumCannonFrame": 42,
+    "CaelumCannonBarrel": 42,
+    "CaelumWorkbenchStation": 25,
+    "CaelumFormation": 25,
+    "CaelumRamSuspension": 24,
+    "CaelumCommandCandidates": 18,
+    "CaelumForgeStation": 16,
+    "CaelumFineToolsBenchStation": 12,
+    "CaelumDomesticVendor": 11,
+    "CaelumSawmillStation": 8,
+    "CaelumSewingMachineStation": 8,
+    "CaelumEssenceAltarStation": 8,
+    "CaelumJewelerBenchStation": 8,
+    "CaelumMilitaryGroup": 7,
+    "CaelumSiegeRouteNode": 6,
+    "CaelumBatteringRam": 6,
+    "CaelumRamFrameVisual": 6,
+    "CaelumRamHead": 6,
+    "CaelumClothingPickup": 4,
+    "CaelumAnvilStation": 4,
+    "CaelumRangedWorkshopStation": 4,
+    "CaelumArmorWorkshopStation": 4,
+    "CaelumSourceMarcela": 4,
+    "CaelumBreakableGate": 4,
+    "CaelumArrivalHouseholdEntry": 4,
+    "PSprite": 3,
+    "CaelumSourceCypellaFlower": 2,
+    "CaelumSiegeGateReinforced": 2,
+    "CaelumWeatherSample": 2,
+    "Automap": 1,
+    "CaelumPolyDoorEvents": 1,
+    "CaelumJournalOverlay": 1,
+    "CaelumAlchemyStation": 1,
+    "CaelumFermentationStation": 1,
+    "CaelumRestBed": 1,
+    "CaelumCorpseArchiveStore": 1,
+    "CaelumPlayer": 1,
+    "HexenArmor": 1,
+    "BasicArmor": 1,
+    "CaelumUnarmedWeapon": 1,
+    "CaelumHouseResidents": 1,
+    "CaelumDomesticMarket": 1,
+    "CaelumArrivalHousehold": 1,
+    "CaelumPersistentCharacterState": 1,
+    "CaelumRestState": 1,
+    "CaelumStarCargo": 1,
+    "CaelumNotificationInbox": 1,
+    "CaelumWorldClock": 1,
+    "CaelumCalendarState": 1,
+    "CaelumWeatherState": 1,
+    "CaelumContaminationSurfaces": 1,
+    "CaelumScheduleState": 1,
+    "CaelumM00AmuletChosenToken": 1,
+    "CaelumLifePotionLarge": 1,
+    "CaelumAnimaPotionLarge": 1,
+    "CaelumEnergyDrinkLarge": 1,
+    "CaelumAnimaRegeneration": 1,
+    "CaelumTreePlainsTalaYoung": 1,
+    "CaelumClimateRegion": 1,
+    "CaelumPortSiege": 1,
+    "CaelumPortCompletion": 1,
+    "CaelumPhysicsMapState": 1,
+    "CaelumAtlasPassage": 1,
+    "CaelumRidingHorse": 1,
+    "CaelumSteamTrain": 1,
+    "CaelumVehicleRanch": 1,
+    "CaelumCoveredCart": 1,
+    "CaelumMerchantShip": 1,
+    "CaelumLandSourceRoster": 1,
+    "CaelumSourceHoney": 1,
+    "CaelumAlchemyRoster": 1,
+    "CaelumFermentationRoster": 1,
+    "CaelumAppearanceHead": 1,
+    "CaelumSiegeGateArmored": 1,
+    "CaelumSiegeGate": 1,
+    "CaelumRentalAgent": 1,
+    "CaelumPortCommander": 1,
+    "CaelumTimeAdvanceZone": 1,
+    "CaelumCompanionSubcaptain": 1,
+    "CaelumMassAIScheduler": 1,
+    "CaelumSiege953Bootstrap": 1,
+    "CaelumFermentationBatch": 1,
+    "CaelumCorpseArchive": 1,
+    "CaelumCharacterAllocation": 1,
+    "CaelumDerivedStats": 1,
+    "CaelumAttributes": 1,
+    "ViewPosition": 1,
+    "ActorModelData": 1,
+    "CaelumFoodIllness": 1,
+    "CaelumNarrativeCheckpoint": 1,
+    "CaelumFermentationRecord": 1,
+    "CaelumLawfulIdentity": 1,
+    "CaelumCooperativeQuests": 1,
+    "CaelumContaminationMap": 1,
+    "CaelumScheduledEvent": 1,
+    "CaelumMilitaryCommand": 1,
+    "CaelumBattleDirector": 1,
+    "CaelumSiegeReinforcements": 1,
+    "ImpactBody": 1,
+    "CaelumPopulationState": 1,
+    "CaelumMainM00QuestController": 1,
+    "CaelumAtlasHubEvents": 1,
+    "CaelumBattleConsequences": 1,
+    "CaelumHUDOverlay": 1,
+    "CaelumHouseHubEvents": 1,
+    "CaelumDebugOverlay": 1,
+    "CaelumSiegeEvents": 1
+  },
+  "custom_tick_type_or_derived_population": {
+    "CaelumContaminationObject": 4669,
+    "CaelumStackExposure": 2963,
+    "CaelumContaminationContact": 1756,
+    "CaelumCombatActor": 1589,
+    "CaelumGateBlocker": 1350,
+    "CaelumMandinga": 987,
+    "CaelumSearchPoint": 972,
+    "CaelumPortDefender": 601,
+    "CaelumVehiclePart": 121,
+    "CaelumMovableProp": 107,
+    "CaelumMachineOperator": 75,
+    "CaelumBreakableGate": 52,
+    "CaelumHostileMachine": 48,
+    "CaelumMachineStructure": 48,
+    "CaelumCannon": 42,
+    "CaelumEnvironmentProp": 8,
+    "CaelumBatteringRam": 6,
+    "CaelumRamHead": 6,
+    "CaelumClothingPickup": 4,
+    "CaelumEquipmentItem": 4,
+    "CaelumRestBed": 1,
+    "CaelumRestFurniture": 1,
+    "CaelumPlayer": 1,
+    "CaelumHouseResidents": 1,
+    "CaelumArrivalHousehold": 1,
+    "CaelumStarCargo": 1,
+    "CaelumNotificationInbox": 1,
+    "CaelumPortSiege": 1,
+    "CaelumSiegeEncounter": 1,
+    "CaelumRidingHorse": 1,
+    "CaelumAppearanceHead": 1,
+    "CaelumRentalAgent": 1,
+    "CaelumPortCommander": 1,
+    "CaelumZupayColossus": 1
+  },
+  "contact_pairs_by_endpoint_class": {
+    "CaelumRamBlock / CaelumRamBlock": 864,
+    "CaelumGateBlocker / CaelumGateBlocker": 588,
+    "CaelumVehiclePart / CaelumVehiclePart": 285,
+    "CaelumRamBlock / CaelumRamHead": 18,
+    "CaelumMandinga / CaelumMandinga": 1
+  },
+  "native_structure_contact_pairs": 1755,
+  "distinct_contact_endpoints": 708,
+  "recurring_events": {
+    "CaelumAbsentArrivalEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumAlchemyEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumArenaEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumAutosaveEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "PostUiTick",
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumCardTableEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumCharacterSettings": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumConversationResume": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumCooperativeTimeEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumCooperativeTravelEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumDebugOverlay": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "RenderOverlay",
+        "UiTick"
+      ]
+    },
+    "CaelumFermentationEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumHUDOverlay": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "RenderOverlay",
+        "UiTick"
+      ]
+    },
+    "CaelumHouseHubEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumHuntArcanaEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumJournalInput": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumJournalOverlay": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "RenderOverlay"
+      ]
+    },
+    "CaelumLandSourceEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumMainM00QuestController": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumMapLegendEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumMapNoteEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumMassAIScheduler": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumMenuAudio": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "RenderOverlay",
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumProfileEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumProfileVacancyEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumSessionIdentity": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick",
+        "WorldTick"
+      ]
+    },
+    "CaelumSessionLifecycleEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumSiegeEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumStandaloneMatchEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumTarotRaceEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumThermalWorld": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumTrucazoEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumTrucoEvents": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "UiTick"
+      ]
+    },
+    "CaelumVehicleWorld": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    },
+    "CaelumWorldClockTicker": {
+      "registered_in_mapinfo": true,
+      "callbacks": [
+        "WorldTick"
+      ]
+    }
+  },
+  "empty_tick_definitions_in_checkpoint": [
+    "CaelumMachineStructure",
+    "CaelumRamHead"
+  ],
+  "custom_ticks_without_switch": [],
+  "recurring_events_without_switch": [],
+  "note": "An object can appear in several parent counts. Saved objects include data records, inventory and dormant actors. Event registration describes eligibility for dispatch. Some callbacks only do work during a different map or game mode."
+}

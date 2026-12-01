@@ -539,3 +539,27 @@ command-line hint alone did not prevent native Vulkan save failures in all runs.
 F5 in the author fixture writes a named private common checkpoint; close both
 clients and choose option 9 to reopen it. In the rest fixture, F2 seats each
 participant, then T in the rest panel opens the real consent menu.
+
+
+### Repeating the Barracas subsystem comparison (#1010)
+
+Use the independent release directory containing both archives, the local #953 mature cohort saves, and the Vulkan timing layer from `assets/validation_v5_17_98/build_api_layer.py`. Run an original package and a candidate at the same seed, checkpoint and camera. Use separate output directories or distinct release labels. A native run uses the private Windows desktop and a muted configuration.
+
+```powershell
+$before = 'build/CaelumArgenteum-5.18.56/caelum_argenteum.ipk3'
+$after = 'build/CaelumArgenteum-5.18.57/caelum_argenteum.ipk3'
+$cohorts = 'build/city-doors-siege/perf'
+$layer = 'build/issue840-rebuild-layer06'
+$qa = 'assets/validation_siege_queries'
+python "$qa/run.py" $before $cohorts $layer build/siege-qa/screens all
+foreach ($release in @(@('v56',$before),@('v57',$after))) {
+    python "$qa/run.py" $release[1] $cohorts $layer build/siege-qa/pairs control --case full --views 0 1 2 --label $release[0]
+    python "$qa/run.py" $release[1] $cohorts $layer build/siege-qa/pairs control --counters --label $release[0]
+    python "$qa/run.py" $release[1] $cohorts $layer build/siege-qa/pairs control --case full --views 0 1 2 --label $release[0] --state --save
+}
+python "$qa/regress.py" $after build/siege-qa/pairs build/siege-qa/functional
+python "$qa/report.py" build/siege-qa/screens build/siege-qa/pairs build/siege-qa/report
+python "$qa/review.py" $after "$cohorts/full/mature.zds" build/siege-qa/review
+```
+
+The all-systems control interleaves with the individual switches. Frame comparisons use successful Vulkan presentations inside the two game markers. Query probes run separately. The state probe emits individual units, resources, orders, paths and contact pairs on a fixed game tic. The native autosave request passes through the engine command queue and can serialize later. Read the actual stored tic for save/load verification. [Subsystems, probes and report builder](../assets/validation_siege_queries)

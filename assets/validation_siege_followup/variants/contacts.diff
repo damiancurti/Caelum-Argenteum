@@ -1,0 +1,46 @@
+--- a/caelum/survival/CaelumContaminationContact.zs
++++ b/caelum/survival/CaelumContaminationContact.zs
+@@ -153 +153 @@
+-    void Exchange(double seconds)
++    void Exchange(double seconds,double worldStamp=-1)
+@@ -164 +164 @@
+-            CaelumContaminationStorage.TransferNativeParts(First,Second,area,seconds);
++            CaelumContaminationStorage.TransferNativeParts(First,Second,area,seconds,worldStamp);
+@@ -183 +183 @@
+-        if(seconds>0)Exchange(seconds);
++        if(seconds>0)Exchange(seconds,now);
+--- a/caelum/survival/CaelumContaminationObject.zs
++++ b/caelum/survival/CaelumContaminationObject.zs
+@@ -165 +165,4 @@
+-        double now=CaelumThermalRuntime.Stamp(world.ReferenceClock);
++        SettleReadyAt(CaelumThermalRuntime.Stamp(world.ReferenceClock),nativePart);
++    }
++    void SettleReadyAt(double now,bool checkEligibility)
++    {
+@@ -169 +172 @@
+-        if(!nativePart || Eligible(Body))Settle(now);
++        if(!checkEligibility || Eligible(Body))Settle(now);
+--- a/caelum/survival/CaelumContaminationState.zs
++++ b/caelum/survival/CaelumContaminationState.zs
+@@ -132 +132 @@
+-    static double Value(Actor body)
++    static double Value(Actor body,double nativeContactStamp=-1)
+@@ -148 +148,10 @@
+-        if(entry!=null && entry.Exposure!=null)entry.Exposure.SettleNow();
++        if(entry!=null && entry.Exposure!=null)
++        {
++            let exposure=entry.Exposure;
++            // La pareja ya leyó el reloj en este mismo Tick. Cada extremo lee
++            // su concentración actual, incluso cuando otro enlace la acaba de cambiar.
++            if(nativeContactStamp>=0 && exposure.Ready && exposure.Body==body
++                && exposure.GetClassName()=='CaelumContaminationObject')
++                exposure.SettleReadyAt(nativeContactStamp,true);
++            else exposure.SettleNow();
++        }
+@@ -200,3 +209,3 @@
+-    static void TransferNativeParts(Actor first,Actor second,double area,double seconds)
+-    {
+-        double a=Value(first),b=Value(second);
++    static void TransferNativeParts(Actor first,Actor second,double area,double seconds,double stamp=-1)
++    {
++        double a=Value(first,stamp),b=Value(second,stamp);

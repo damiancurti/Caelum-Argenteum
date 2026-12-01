@@ -1,0 +1,172 @@
+{
+  "49": {
+    "source": "models/caelum/inventory/gems/ruby_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_ruby_gem.png",
+    "facet_sha256": "1b3a0bf7107006abae2859e1a0f0c73929a4070ecfd72a2aac632cd5a57b203c",
+    "forms_sha256": [
+      "e5e2f1d9745618dc3b4ceb9335fbe593fff68085a791d73b00b6a416a59da725",
+      "305a574b394ac4577fa38f0076a82f273481ff360fae4115bda2cc9d2bbb172d"
+    ]
+  },
+  "50": {
+    "source": "models/caelum/inventory/gems/sapphire_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_sapphire_gem.png",
+    "facet_sha256": "407f05280ffe05609a5b13be94349eb5c44f6dc6ad4b7f0f421c0e0dca285079",
+    "forms_sha256": [
+      "7f2f8a2527c210eabd848edff5398b673dbbff33a17006b04badc3f2da82bf5c",
+      "689709d99288bd42869f70d1563950c54a4c31cad6275a7e7db5dc89cf1e60c1"
+    ]
+  },
+  "51": {
+    "source": "models/caelum/inventory/gems/emerald_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_emerald_gem.png",
+    "facet_sha256": "8557d9fb1b3881a374392d30cb33c0013294d8a686bad5cedcd78658871533a0",
+    "forms_sha256": [
+      "38f0f065daef986dab14146385936c21fe79424d645b4798c3d9b788847b4638",
+      "72371850bde4a92613f8b152163d7ad7859857ffd87fd99337d8cdbeb2d7b173"
+    ]
+  },
+  "52": {
+    "source": "models/caelum/inventory/gems/topaz_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_topaz_gem.png",
+    "facet_sha256": "d3104c7d34275fade1388cf5a5095939af2a30f9469ecdba28fc4e373432eb5f",
+    "forms_sha256": [
+      "79b90ba1941c16d11f1a74cf006528e371740f0b5647cc477cec2403da811e90",
+      "f25fbce695f4dc86d28b5e05b6fc697a0008e54ea00e739baf89715824b7e9d1"
+    ]
+  },
+  "54": {
+    "source": "models/caelum/inventory/gems/raw_ruby.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_ruby.png",
+    "facet_sha256": "1b3a0bf7107006abae2859e1a0f0c73929a4070ecfd72a2aac632cd5a57b203c",
+    "forms_sha256": [
+      "dd6cc467663a456b895a6ab6407d633d1d660648ca7f0432a7ac4eab0237c3c2",
+      "ff1cbb1c72283bfa4561e2f81d1239bab83ea8064d7b201fa6519c2948fa7e85"
+    ]
+  },
+  "55": {
+    "source": "models/caelum/inventory/gems/raw_sapphire.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_sapphire.png",
+    "facet_sha256": "407f05280ffe05609a5b13be94349eb5c44f6dc6ad4b7f0f421c0e0dca285079",
+    "forms_sha256": [
+      "bfa5b65dc00542010dbab623bce712356fadca0ad89ea00896822b234d547b0f",
+      "c2069eb4789bfcd26740129ed6095dc6b8238b5c2c43d7f71b8755608ffa313a"
+    ]
+  },
+  "56": {
+    "source": "models/caelum/inventory/gems/raw_emerald.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_emerald.png",
+    "facet_sha256": "8557d9fb1b3881a374392d30cb33c0013294d8a686bad5cedcd78658871533a0",
+    "forms_sha256": [
+      "c2d5b4279ec72e5f5209e1b8758f863709c0a854fbdf37f0e219ab3bed29f74e",
+      "98d20310dda9b01690e397a558486810005f8aef3e290cd57ba5b1fc8e171a54"
+    ]
+  },
+  "57": {
+    "source": "models/caelum/inventory/gems/raw_topaz.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_topaz.png",
+    "facet_sha256": "d3104c7d34275fade1388cf5a5095939af2a30f9469ecdba28fc4e373432eb5f",
+    "forms_sha256": [
+      "9eb44d46d150645675809faa70fce470a77d8d1a921594cb136a57ed371f9e48",
+      "175f956b1d53655f4c1c018cb61bf61d1104f45844736b75c04e7b230857167a"
+    ]
+  },
+  "58": {
+    "source": "models/caelum/inventory/gems/raw_opal.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_opal.png",
+    "facet_sha256": "a03ae73ff47ab8f61aa5670f01d6753fb9330d8c54e84f0c80ffd1a7d6b5e1aa",
+    "forms_sha256": [
+      "a9e60a557c3ac8ddfb2293274655568b9e2c21a437b7f27e33bf75ae457f35c6",
+      "6be510e9f5ba65d2838d2ac30cccb37ec4ee86ba98e93bb7c346d46031fd62b5"
+    ]
+  },
+  "61": {
+    "source": "models/caelum/inventory/ores/coal.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_coal.png",
+    "facet_sha256": "ac8049d0512ba40dfc34259320c7ab4569b0117f1e7e644b7ce09299e847a24a",
+    "forms_sha256": [
+      "a30ee4efbbcbcf462f7d9c721cb772bbb7019b868f794dd37b729eaa9ff65c4d",
+      "0ee0a279bf68785c341efc98eb77c013f076438042e8289aad2b06d3e63a04ca"
+    ]
+  },
+  "62": {
+    "source": "models/caelum/inventory/ores/raw_copper.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_copper.png",
+    "facet_sha256": "5a08c5720b784fbb1d2981add2133f60006644174db745b18b9f8fea52ce7d8e",
+    "forms_sha256": [
+      "8a15999ae438fc1315d631de904c7f736d6bfd2a490f56a3211b5d0f04a48af8",
+      "957cc78f8bb27c260df739ff1e3a790960f888a4dd6e91a872ef413d45ad6e4d"
+    ]
+  },
+  "63": {
+    "source": "models/caelum/inventory/ores/raw_tin.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_tin.png",
+    "facet_sha256": "d3359ec189f327444596e48f8d8b4cded4c62e08835617073e79cdd81616a244",
+    "forms_sha256": [
+      "ffa8493ad7ea47b741af97d95bbd9a4c7978881145511c929e48868cb38c8b20",
+      "81ae7984a5dd9c7f09080df0134552271422e74f2661e1b9d03dc22fc80fdeaa"
+    ]
+  },
+  "64": {
+    "source": "models/caelum/inventory/ores/raw_iron.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_iron.png",
+    "facet_sha256": "a19e1a0bf774b7124358b232cb656d6a25a421975a1e45b691414fd5074b9ff3",
+    "forms_sha256": [
+      "3b5d3c3eae9596fcf26f18cb2d11f003175037bfa0f245ce059d2c9e3ee4919f",
+      "0821723dac1d77446e572bfce3953948ce5ed32f05fc19d781f36b8624181ac0"
+    ]
+  },
+  "65": {
+    "source": "models/caelum/inventory/ores/raw_silver.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_silver.png",
+    "facet_sha256": "3c1020765a2494007fa0a967070cd012a2f8747b7d86bb0e61cdd3cbba4ace35",
+    "forms_sha256": [
+      "3905a03c492c2d152d23ffe5b0507f661002cdfa4c56e432a08672dab52cb088",
+      "3018e58499ede059d9bda6e2e2b0d25083148fafd9c4e4954289f349cde640cc"
+    ]
+  },
+  "66": {
+    "source": "models/caelum/inventory/ores/raw_gold.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_gold.png",
+    "facet_sha256": "55fd80b192aebac163e054d80fd7c37f2f1530ef059d4fe4f947f41840ccbc0b",
+    "forms_sha256": [
+      "009bb74714c30c664251795adbad8d68f461e765bdccdc7b235adc2f45e2c2e5",
+      "d95682698a0d5f4218924d861767618b8c51d7d909e91131f402208c5035b66a"
+    ]
+  },
+  "92": {
+    "source": "models/caelum/world/alchemy_ingredients/saltpeter.obj",
+    "original_model_scale": 4.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_saltpeter.png",
+    "facet_sha256": "c8a6ec45d7620f9f7a450d70f3eca5076312ba90134a980642394b9f00692b06",
+    "forms_sha256": [
+      "fcc17c89f1f6badd92256b122e3ffb2dcae801c6093fe5a799c4c9cf98318bd5",
+      "045d168af93b6e277bad92faf1318a87edb869220f889ddf12b1a700033348c5"
+    ]
+  },
+  "93": {
+    "source": "models/caelum/world/alchemy_ingredients/sulfur.obj",
+    "original_model_scale": 4.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_sulfur.png",
+    "facet_sha256": "e31fcb4486e81f74208b95eb61415542b71ac043b1ed5e3ee637596ee474162c",
+    "forms_sha256": [
+      "c53e85a5f74e895ff86c285732ed966b84ea924179f38e5d99d27d61623f9c17",
+      "0f06d2f02217874f03a883b6656f546b0a2dec54a6a4392a117fe6b21b6b4562"
+    ]
+  }
+}

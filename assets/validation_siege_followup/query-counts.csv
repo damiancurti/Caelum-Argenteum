@@ -1,0 +1,62 @@
+owner,query,combined,distance,scope,v57
+CaelumVisualPerception,Candidate,54,63980,54,63980
+CaelumVisualPerception,Acquire,76857,76857,76857,76857
+CaelumVisualPerception,CanSee,124978,340383,161174,383094
+CaelumVisualPerception,Touching,845137,874940,887848,917651
+CaelumVisualPerception,Opponent,1710655,1710655,1808581,1808581
+CaelumVisualPerception,QueryRadius,148,148,148,148
+CaelumVisualPerception,OutsideGroupReach,7385250,7385250,7385250,7385250
+CaelumVisualEvidence,Observe,642899,642899,642899,642899
+CaelumVisualEvidence,GetMemory,885482,885482,885482,885482
+CaelumPerceptionMemory,Prune,1394757,1394757,1394757,1394757
+CaelumPerceptionMemory,Find,509275,509275,509275,509275
+CaelumPerceptionMemory,Remember,3970,3970,3970,3970
+CaelumPerceptionMemory,ChooseFocus,109600,109600,109600,109600
+CaelumPerceptionMemory,HasFocus,155596,155596,155596,155596
+CaelumCommunication,Pulse,473522,473522,473522,473522
+CaelumCommunication,Pending,422303,422303,422303,422303
+CaelumCommunication,Leader,710108,710108,710108,710108
+CaelumCommunication,NeedsOrder,174197,174197,174197,174197
+CaelumCommunication,Eligible,712667,712667,770427,770427
+CaelumCommunication,ChooseOrderedFocus,63604,63604,63604,63604
+CaelumCommunication,MayEngage,23,23,23,23
+CaelumThermalMotion,Support,25199,25199,25199,25199
+CaelumThermalMotion,SupportHeight,75001,75001,75001,75001
+CaelumThermalMotion,Physics,473820,473820,473820,473820
+CaelumTelekinesisRules,Held,1604629,1604629,1604629,1604629
+CaelumTelekinesisRules,Physics,31290,31290,31290,31290
+CaelumBolas,Restrained,1099160,1099160,1099160,1099160
+CaelumPortSiege,RefreshTargets,0,0,0,0
+CaelumPortSiege,ProcessNavigationQueue,298,298,298,298
+CaelumPortSiege,WalkTo,48184,48184,48184,48184
+CaelumPortSiege,Pulse,76576,76576,76576,76576
+CaelumCityNavigation,BuildFor,143,143,143,143
+CaelumEnemyAttackView,WeaponSample,588550,588550,588550,588550
+CaelumAltitudeService,Update,473820,473820,473820,473820
+CaelumAltitudeService,HeightMeters,473820,473820,473820,473820
+CaelumAltitudeService,Clock,473820,473820,473820,473820
+CaelumBreathing,UpdateSound,473820,473820,473820,473820
+CaelumPopulationState,Get,593174,593174,593174,593174
+CaelumDemonService,UpdateBreath,473522,473522,473522,473522
+CaelumContaminationContact,Touching,524429,524429,524429,524429
+CaelumContaminationContact,Exchange,523859,523859,523859,523859
+CaelumThermalRuntime,NPCStep,473522,473522,473522,473522
+CaelumCommandCandidates,Refresh,30518,30518,30518,30518
+CaelumContaminationContacts,Eligible,1208115,1208115,1208115,1208115
+CaelumContaminationContacts,Collision,19834,19834,19834,19834
+CaelumContaminationContacts,Observe,29120,29120,29120,29120
+CaelumContaminationStack,TouchPoints,7,7,7,7
+CaelumDiningContamination,Owner,208691,208691,208691,208691
+CaelumContaminationObject,Eligible,829682,829682,829682,829682
+CaelumAltitudeState,RefreshFactors,473820,473820,473820,473820
+CaelumVisualPerception,Range,551586,581389,573283,603086
+CaelumContaminationCombat,Exterior,16039,16039,16039,16039
+CaelumContaminationStorage,Dose,7,7,7,7
+CaelumAltitudeState,Recovery evaluation,298,298,298,298
+CaelumVisualPerception,Native contact CheckSight,0,0,0,0
+CaelumVisualPerception,Native vision CheckSight,487866,517669,487866,517669
+CaelumVisualPerception,Local blockmap iterator,31849,31849,31849,31849
+CaelumPortSiege,March CheckPosition,45954,45954,45954,45954
+CaelumPortSiege,March TryMove,46639,46639,46639,46639
+CaelumContaminationStorage,Carrier FindInventory,0,0,0,0
+CaelumCityNavigation,Route CheckPosition,95821,95821,95821,95821

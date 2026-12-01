@@ -49,9 +49,11 @@ class CaelumQuickUseHUD : Object ui
 
     static void Icon(CaelumPlayer user,Inventory item,double center,double size)
     {
-        if(item==null || !item.Icon.IsValid())return;
+        if(item==null)return;
+        let texture=CaelumIconResolver.QuickItemTexture(item);
+        if(!texture.IsValid())return;
         bool available=CaelumQuickUse.Available(user,item);
-        Screen.DrawTexture(item.Icon,false,center-size/2,32+(ICON_SIZE-size)/2,
+        Screen.DrawTexture(texture,false,center-size/2,32+(ICON_SIZE-size)/2,
             DTA_DESTWIDTHF,size,DTA_DESTHEIGHTF,size,DTA_LEFTOFFSETF,0.0,DTA_TOPOFFSETF,0.0,
             DTA_ALPHA,available?1.0:0.45,DTA_DESATURATE,available?0:255,
             DTA_VIRTUALWIDTHF,640.0,DTA_VIRTUALHEIGHTF,360.0,DTA_KEEPRATIO,true);

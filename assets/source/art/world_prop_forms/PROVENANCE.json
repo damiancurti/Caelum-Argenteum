@@ -1,0 +1,1134 @@
+{
+  "issue": 1014,
+  "generator": "generate_world_prop_forms.py",
+  "source": "Shipped Caelum models, existing textures, original procedural geometry and finishes.",
+  "sources": {
+    "bathrooms_bathtub": {
+      "category": "furniture",
+      "source": "models/caelum/props/bathrooms/bathtub.obj",
+      "forms_sha256": [
+        "5d17724b026dce831b3de3d9b7cd36c18cd99b7ea02710238b291542d6c1a437",
+        "d755d85129b9488fb690e3a5c260d7c6022f4d6d118175dbaa6641ee07aed635"
+      ]
+    },
+    "bathrooms_sink": {
+      "category": "furniture",
+      "source": "models/caelum/props/bathrooms/sink.obj",
+      "forms_sha256": [
+        "cd0493d8ee0f7edde6ed8b32464a194f8bfeffb77e445f3ce6c73e62b12d9c33",
+        "e0a603a5581c5c1a45e551637bb89a8cabc4d5dcd0b063d3e128f3aad102e6fa"
+      ]
+    },
+    "bathrooms_toilet": {
+      "category": "furniture",
+      "source": "models/caelum/props/bathrooms/toilet.obj",
+      "forms_sha256": [
+        "fa9199ad3d1a2f8aa62eaeedd8cb694e707b19c19b14e568f6fd69bc3983d6f6",
+        "f494be344d40bb3d5e4725cff57c4b3103fe1b826026b5efb729bc233432ad2f"
+      ]
+    },
+    "dining_sets_ca_dining_large": {
+      "category": "furniture",
+      "source": "models/caelum/props/dining_sets/ca_dining_large.obj",
+      "forms_sha256": [
+        "32582c5c028a79ea241f0e7a86d065a7728136fc0190571a7231bd0746832475",
+        "701959f1b9aace33d6dde172e8e062cf37a9795f4ea022a8d94d00aa3dc86645"
+      ]
+    },
+    "dining_sets_ca_dining_normal": {
+      "category": "furniture",
+      "source": "models/caelum/props/dining_sets/ca_dining_normal.obj",
+      "forms_sha256": [
+        "e67cedc6dabb46f47f912c514021b75cbc9ca1c18fd8304f3a2ac5d2ecee4800",
+        "62fe7f6e7aab6e859bd8d7338ac3a883b31e25642053f9e657bee7f9317389a5"
+      ]
+    },
+    "dining_sets_ca_dining_small": {
+      "category": "furniture",
+      "source": "models/caelum/props/dining_sets/ca_dining_small.obj",
+      "forms_sha256": [
+        "dd11a096c127c989cc210118198f847601b6b93a544b476f491ec476544206bb",
+        "f9e2d0d0cbbf9d331a54bb66fc496ab5d34dd70a0618e64a3c8500f4e6abbe18"
+      ]
+    },
+    "environment_ca_rock_basalt": {
+      "category": "rock",
+      "source": "models/caelum/world/environment/ca_rock_basalt.obj",
+      "forms_sha256": [
+        "73a0494d5bc6789b79e942e9f2505b10fdb9323789f100137345f82965ac895d",
+        "3bd544465ce88a5b8b7934efa759346c66de81a5a5ca5f9448cc445d75c7b827"
+      ]
+    },
+    "environment_ca_rock_coastal": {
+      "category": "rock",
+      "source": "models/caelum/world/environment/ca_rock_coastal.obj",
+      "forms_sha256": [
+        "95100636c7127586485b8db54dbc028a59936dc1a16ff8890136b138fe76ec4f",
+        "1d2b5925a97380be7a498185216d0fd9868ba2bdc8fe312db7c766e6334d9a6d"
+      ]
+    },
+    "environment_ca_rock_granite": {
+      "category": "rock",
+      "source": "models/caelum/world/environment/ca_rock_granite.obj",
+      "forms_sha256": [
+        "c7ff5165ac4aaed8fb8172625944d5f04e18b48aef7d4df04f6fbebf80585896",
+        "ca2a86fa4793e0ccdf14d9194435a86477fbea090bf653b296ec7bc84deacd8c"
+      ]
+    },
+    "environment_ca_rock_quartz": {
+      "category": "rock",
+      "source": "models/caelum/world/environment/ca_rock_quartz.obj",
+      "forms_sha256": [
+        "cad89eedc4c90ac615c74a0c573bb04a3144a54be93663d8b858b02d8bab1129",
+        "5e1e4506bd25cd0574a13417ac47867048bfd3d2316c81e5ebe387485cd27f4e"
+      ]
+    },
+    "environment_ca_rock_sandstone": {
+      "category": "rock",
+      "source": "models/caelum/world/environment/ca_rock_sandstone.obj",
+      "forms_sha256": [
+        "ea4675777c33393e533e9b1fcc00fc404b0db9f14a54f99ccc14d68b3bc20184",
+        "3c2e73f7d1d45110070a05b399abaf6cefb3c7e5020a7d38f95829ded5428451"
+      ]
+    },
+    "environment_ca_tree_city_jacaranda": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_city_jacaranda.obj",
+      "forms_sha256": [
+        "51a9e15ae1b57533de7b59de4d45911c21137181d4e4c5f772bbe577bdbc2f10",
+        "ae856c22b01066ec7fb1842df633f514fcedfbb770083681cbc8dcb96ad5eabe"
+      ]
+    },
+    "environment_ca_tree_city_plane": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_city_plane.obj",
+      "forms_sha256": [
+        "b21d25cb6599582d0d448279bec3320efa136a3f236a4302b9623c88b0f6d240",
+        "018706e4841e7aec56ffa7a13571c973eee3d2c49bd84816f45e4b539046ea7c"
+      ]
+    },
+    "environment_ca_tree_city_tipa": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_city_tipa.obj",
+      "forms_sha256": [
+        "7f8d50edf6f2e941982876fcbe1fab2c8be23b42983e4e14b10d3be1409a421b",
+        "6baf4f70833745744fb679f3c19e11d64e88cc9cd9d8ab1bc834f4e3d4848cd2"
+      ]
+    },
+    "environment_ca_tree_coast_ceibo": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_coast_ceibo.obj",
+      "forms_sha256": [
+        "59246cc05a14ac01c18e902b0636451756e08f2d3eaa651d11d664d7d9e4c09a",
+        "b544954c3b52f814041479d4779dc6700aa09927c6592b5c22be454755d84555"
+      ]
+    },
+    "environment_ca_tree_coast_coronillo": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_coast_coronillo.obj",
+      "forms_sha256": [
+        "2dcb91a04afed28acce5cbbb59c54df5f74059182fe3afc312ca71023dbdca6d",
+        "944f2d95442ba674ca5e065b4a7d750dbc334df750b049c964c7d52380bf4910"
+      ]
+    },
+    "environment_ca_tree_coast_willow": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_coast_willow.obj",
+      "forms_sha256": [
+        "12b48c85df51d85ff93b439f05c6341c610592a4683a49f39c613cc5a78788db",
+        "509b19ec1b277f2ad028bedae2254209d15d0b176b3a0daf3ab2de2554017e08"
+      ]
+    },
+    "environment_ca_tree_desert_cardon": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_desert_cardon.obj",
+      "forms_sha256": [
+        "8c6331b5276b0c497ea9d6b08c02759ff95621d6877de5755c2212943892b806",
+        "c676f0c8bf7cf75fddcf8fedbd967376030b70ee370f234f930eb5a7229a15c5"
+      ]
+    },
+    "environment_ca_tree_desert_chanar": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_desert_chanar.obj",
+      "forms_sha256": [
+        "6d74336fd27fed2c83fb8137a96b50a0704d23ddba336e41782ce5fd87bcef16",
+        "77d9c70e14ff8e0965e18e643f8801e0cde5e19f12f622617a4d4b1976920017"
+      ]
+    },
+    "environment_ca_tree_desert_churqui": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_desert_churqui.obj",
+      "forms_sha256": [
+        "48540554d7ff15e2d6190021cfb0bb74bff48b589dfbde1c426eeadd9febc90e",
+        "438462bc0bc829d0bdeab6d6aec30f7c607202f195e5797f1df4083e1c135e76"
+      ]
+    },
+    "environment_ca_tree_jungle_lapacho": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_jungle_lapacho.obj",
+      "forms_sha256": [
+        "7a8233643ab523ba1dbc965015dd394a2927228e74c7b12231523f7e7eabed6e",
+        "67d919b568f72c44280dc05ee5c7aabaeee97493bac97d9191b684db45bb2136"
+      ]
+    },
+    "environment_ca_tree_jungle_palo_rosa": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_jungle_palo_rosa.obj",
+      "forms_sha256": [
+        "010377cdbac112e07ef8a31a4acd2fa6b8944a402ac3292e166a69ce80457432",
+        "a4608a71fcafe5fa8bb51911f29f7d667ae0346dd9157dd2aa03027226770298"
+      ]
+    },
+    "environment_ca_tree_jungle_timbo": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_jungle_timbo.obj",
+      "forms_sha256": [
+        "d4884bee974bfd70519ff7ac3c2c09e9a3c3632aac6e4faa3ee16439a3e33449",
+        "235454b66101d4d83c822606be9e898004194813facb32e0aa2b027375a651b6"
+      ]
+    },
+    "environment_ca_tree_mountain_coihue": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_mountain_coihue.obj",
+      "forms_sha256": [
+        "251b6d746ca9b74f8eb22ab2a43e909495e09de9863554411bf0500ec41a7c32",
+        "d5085839d2dfcf2221d5ed160249db2574453e7189f0b6f7115283097a609493"
+      ]
+    },
+    "environment_ca_tree_mountain_cypress": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_mountain_cypress.obj",
+      "forms_sha256": [
+        "23e58b2875dc910e53c0868105cc133bf9da8595fd010df7f9ae8a9dd75fd6c6",
+        "2f90bd088cda234b8ccbbd72b7db368dc48a22151c8237a79008248ba412bf63"
+      ]
+    },
+    "environment_ca_tree_mountain_pehuen": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_mountain_pehuen.obj",
+      "forms_sha256": [
+        "14534c06060b467bbc28fb672700a3ea51d5e6d02d019024c55a71ff771b85aa",
+        "a09197a0b639bc4f3b985fa38cd194dbbd519e5bd66eecdbb734e799721fc21d"
+      ]
+    },
+    "environment_ca_tree_plains_espinillo": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_plains_espinillo.obj",
+      "forms_sha256": [
+        "9084fde1af4a2f6b569a92f735e2896048f1d3b5110bdc4a657b268687b6a32c",
+        "2d1a2388d7ca125e6bee6252bf564a474626877c88181643b22b05cbde42e0d6"
+      ]
+    },
+    "environment_ca_tree_plains_ombu": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_plains_ombu.obj",
+      "forms_sha256": [
+        "bfcdc032c810d0b5a9be0e6100733fc031a15dc2aa04b71f8e9c3729f97b741f",
+        "9e4ff44d60de6dd0136308b185713f68b19cd39f55972a634403af53c69e1f41"
+      ]
+    },
+    "environment_ca_tree_plains_tala": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_plains_tala.obj",
+      "forms_sha256": [
+        "6c1a8281ca515c2e2cc4a2ae37be5be1bd803efd1d9ef17acfba9a2136e35d2b",
+        "4600998c1acfaaddfe89d0a7a22d5ec37325cad5ff639b7f3dccdd0090c8c900"
+      ]
+    },
+    "environment_ca_tree_tundra_guindo": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_tundra_guindo.obj",
+      "forms_sha256": [
+        "ffbb5f34e5f73964bea12b09363e8d959e70e6a68223d5fd8d2a790a0535d283",
+        "d30cd3db15f36ec39245eb14af7c6c674311c529ed9bdeb39d3b9488feab0379"
+      ]
+    },
+    "environment_ca_tree_tundra_lenga": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_tundra_lenga.obj",
+      "forms_sha256": [
+        "3a65e410a35c1e1215e86ce20016e1ba4e3b32663dd0bafbce16b203c045e316",
+        "57770dcbe52873b45b3c17e4401190267976cfd8e1324f866c00b521d7b45573"
+      ]
+    },
+    "environment_ca_tree_tundra_nire": {
+      "category": "tree",
+      "source": "models/caelum/world/environment/ca_tree_tundra_nire.obj",
+      "forms_sha256": [
+        "c14717598519b347aeeb8c4b43deea6b8ffa82745c591d839b800e0d3b7d1830",
+        "63fd3b86ad7bc2a04b5666d6df39e2304dd42c4ce7b85943de71b2751f98df01"
+      ]
+    },
+    "kitchen_counter": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen/counter.obj",
+      "forms_sha256": [
+        "b63386b52d89a0d0fbf3e457492b9d91b6a5b652831126ee1382a514633f377e",
+        "89398c6063834ed7dca180d89c30176996d6c25aeb8b47e70d4be52bf13080e5"
+      ]
+    },
+    "kitchen_fixtures_closed": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen_fixtures/closed.obj",
+      "forms_sha256": [
+        "97f1e20146919150b0e0132c94a3b2810604d77810ac8b2b3fbda1da943990a9",
+        "a7bfa3a93c1f9f20c522c8e9b69a70e3d07d7c5665fee2d931933e05d4262f42"
+      ]
+    },
+    "kitchen_fixtures_locked": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen_fixtures/locked.obj",
+      "forms_sha256": [
+        "7830d128cd5e5da31f7801862a7749043f0c5209aa9f2be4f5d4fa2cbab675d7",
+        "94aa35b0d93c60621b990f167a07f6713ef7eb309e80005306c1caa56fa06179"
+      ]
+    },
+    "kitchen_fixtures_open": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen_fixtures/open.obj",
+      "forms_sha256": [
+        "8a8574545d5e080bf7d059ae10cfaccfe72ce74c8ff2346ca13908dc0612cdec",
+        "29acd144853d1fb6ef6f0318f7e53fa7c574da914f13b6e97fb5b036a2be7102"
+      ]
+    },
+    "kitchen_oven": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen/oven.obj",
+      "forms_sha256": [
+        "28917f572ab03a63a7c263ab38ae89f21b16176212331bbc71ed6d95126d577d",
+        "3468194154e86ad2b38e26b1a8a9a61f73e4844ab100cd407c8e57f841bc07ab"
+      ]
+    },
+    "kitchen_stove": {
+      "category": "furniture",
+      "source": "models/caelum/props/kitchen/stove.obj",
+      "forms_sha256": [
+        "31257c7e37bcafbb489c9bfafd6afa474d1be296aa0e10e05904e0238fe6932f",
+        "78f61f3d32f0085a2328e291d35b49e8b09b7ca1b1c6da177bc54e13969c8034"
+      ]
+    },
+    "land_resources_cotton": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/cotton.obj",
+      "forms_sha256": [
+        "05cf95066f869f819f424f2d2a592844dbe4ef21d2cd021ef4ef9251b9b2f1ca",
+        "7c72f0daec3c16ac06b0dac584b90e77a5d8e83bb011b51b63dea88bce0ebb46"
+      ]
+    },
+    "land_resources_cypella_flower": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/cypella_flower.obj",
+      "forms_sha256": [
+        "411667800ca2daa762fc7f6790cbacf2a1198640a3174206411481bd898273e6",
+        "d80c52b454d867c456c90115fcb29a6a12beed5067c2883961a44b648fc94617"
+      ]
+    },
+    "land_resources_fiber_bush": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/fiber_bush.obj",
+      "forms_sha256": [
+        "8aa4f8d59cc9fe996b4e8fbb47ad244312cce0d6cc217d6a26f47ca967b493b1",
+        "7403ea3f28dbb65dafd165aa4527f064c67daa82e9e601644084f61ac75e3560"
+      ],
+      "refined_original_sha256": "36ef3dab4f521e11a1be9011c5e0e9e90ce2c0883ca7dfe4d5d90e0c81e1e0a4"
+    },
+    "land_resources_irupe_flower": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/irupe_flower.obj",
+      "forms_sha256": [
+        "d573e95dfe43225d3eec96732f587fa3e5b44895c3c81c2b98028a28a322ba54",
+        "bae9cc2c3b211eaff3f6b2b87043dbb8a308c3553b5aa402557d5887395fe16b"
+      ]
+    },
+    "land_resources_marcela": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/marcela.obj",
+      "forms_sha256": [
+        "75af281ad0e68bb5e4216ef633114fc46280ea9f364d7734d9cab1b5c5cb456c",
+        "cb93d9cc786161d45c5ece5a8fcf4308a729ac6e9f210f0a6a0999f0b060ca4e"
+      ]
+    },
+    "land_resources_sugarcane": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/sugarcane.obj",
+      "forms_sha256": [
+        "08c35d228e6b2cf52722eb5b8de582b9d92da05ed76164d3593925deb49126f3",
+        "90e904b334d65277a013e0d8c5893cd943def7b35d2a66110eca78dba6ab9cac"
+      ]
+    },
+    "land_resources_yerba_mate": {
+      "category": "shrub",
+      "source": "models/caelum/world/land_resources/yerba_mate.obj",
+      "forms_sha256": [
+        "2ea1dcde78f33bde0df2d06539c03e0a1c5998b31f9b6525065df27787677b33",
+        "0890aa84e901e58eb6e142629a96ed53590a6d70276157d4b2d0b41d06519324"
+      ]
+    },
+    "luxury_ca_luxury_bed": {
+      "category": "furniture",
+      "source": "models/caelum/props/luxury/ca_luxury_bed.obj",
+      "forms_sha256": [
+        "323dfb6dac1644d595a241d8f8bc04949108801241a20d6c69d7169cca61b8d2",
+        "d74d66b6545190da905c99d441fa53467065dc91c9cb48d82dec8abe0ddae121"
+      ]
+    },
+    "luxury_ca_luxury_chair": {
+      "category": "furniture",
+      "source": "models/caelum/props/luxury/ca_luxury_chair.obj",
+      "forms_sha256": [
+        "3480b611261341809575eba9df7fd77d6ee7156025aaf1c1b8877d387f736f5d",
+        "804428828bf4f3782fe30325dd8154f02c7b240b81f4193ad7d9e9a0a23f250b"
+      ]
+    },
+    "luxury_ca_luxury_table": {
+      "category": "furniture",
+      "source": "models/caelum/props/luxury/ca_luxury_table.obj",
+      "forms_sha256": [
+        "0520c253e352a5a2fba1b5d252ceef8c24ce61062f297f0ef4acd3fa687fb4ea",
+        "3a7fc6abfefa82bb087c6a95848b33aac0dd59ca1cf100e086810d0956b81408"
+      ]
+    },
+    "reading_ca_reading_shelf": {
+      "category": "furniture",
+      "source": "models/caelum/props/reading/ca_reading_shelf.obj",
+      "forms_sha256": [
+        "7857d5869c2db0567de673ccc3264661b3a715512fb1453bc8776bb62f54191a",
+        "0237252293e3be88b38ff57b6c4733a1580b7e893e99c8db5826f85a84645aac"
+      ]
+    },
+    "resources_ca_vein_coal": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_coal.obj",
+      "forms_sha256": [
+        "712c9ee1bae9e55118ee7df6bae526b323f2549035dfea08f8b813037531279a",
+        "6fd7af6f6a2de63b38e85194c0ee7ea2610eadf29cb178ea051b5a0678859ba0"
+      ]
+    },
+    "resources_ca_vein_copper": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_copper.obj",
+      "forms_sha256": [
+        "fadee9b34a59f635e9aafb857ef7af1ef3a2c95394b93b6d6abedcf36a173652",
+        "32cfed67e119991628b55aca0644f4cb7d16e0e812ed1fee5fb5ba0c2036f121"
+      ]
+    },
+    "resources_ca_vein_emerald": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_emerald.obj",
+      "forms_sha256": [
+        "62ea6dcbecf00f46ff7b8792283aaf2e1033758fde7f981f29ef1256892f2ca2",
+        "26d37e9579326a498d791019daab28a1dfb9518d42e420e860ac83476a35a4f1"
+      ]
+    },
+    "resources_ca_vein_gold": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_gold.obj",
+      "forms_sha256": [
+        "eae15265fb0170c6c0b756009323c3f0017edbb3c1a34971fa555750de09ddfa",
+        "5be3f6cc5337854ad7a98d95bfaf7e02e1961e7e4826f2994bc89d24a39f3808"
+      ]
+    },
+    "resources_ca_vein_iron": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_iron.obj",
+      "forms_sha256": [
+        "1738a263e63fec5a429468a624e90c3b35e1a7df4fb41775d71fcb11dd882c39",
+        "c43893ccce8dfb9408a9aa0b797b473a1b78889018c48d45cbc6f6faff3ce60b"
+      ]
+    },
+    "resources_ca_vein_opal": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_opal.obj",
+      "forms_sha256": [
+        "75bad97a832e5a8ff4da7299a686be66efccac9b19b55dc57ee88f810de74d18",
+        "a9f54dc5f4b0991426861b12fc875bda23f35323388cf3421885d41356e99451"
+      ]
+    },
+    "resources_ca_vein_ruby": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_ruby.obj",
+      "forms_sha256": [
+        "bbd91c06e67ef1df0047cd96143f0a63323ac2b31defde713c3914ba6fe9c23d",
+        "5a7b88f7667299492e61add80e8519b4a2ec93a1f2e0247b74232cc43bd41936"
+      ]
+    },
+    "resources_ca_vein_sapphire": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_sapphire.obj",
+      "forms_sha256": [
+        "23745b46700951d81a20ddf1e8a8a24aa453ebe53b59244235c850821a9cf4bf",
+        "7b0be6f8b1148c530832868c67db01372c842632de879a7af222e350c626dce4"
+      ]
+    },
+    "resources_ca_vein_silver": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_silver.obj",
+      "forms_sha256": [
+        "da5bfd4baa2917568d1a45fa27ce3ffac2db5e915e36900ed6f2b6dd37e3e401",
+        "a724cbdee30f39dbc53260e567c3003a7e9c2ebd09d18807c6998b8597dd31fd"
+      ]
+    },
+    "resources_ca_vein_tin": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_tin.obj",
+      "forms_sha256": [
+        "eb116c0eeec2b288aee67921da0041e48403b5167169e21764600750ed6b3fca",
+        "5165da6cad970339752ffd828303d0916b24853e8b34bcc95cf217fdbb333fd1"
+      ]
+    },
+    "resources_ca_vein_topaz": {
+      "category": "mineral",
+      "source": "models/caelum/world/resources/ca_vein_topaz.obj",
+      "forms_sha256": [
+        "da8d3b00deefa26164a15be0cccbcb0c7f1aff02cad3da00e5fe9f3ba3153639",
+        "4060e2c1c2f9b5b92c38d7c697da052309b525251b6b834d661be41fbe75f70e"
+      ]
+    },
+    "rest_ca_rest_bed": {
+      "category": "furniture",
+      "source": "models/caelum/props/rest/ca_rest_bed.obj",
+      "forms_sha256": [
+        "487a3f0f268b31cae367f9751258f366087055823dfa1e5137910ee3302c5ec7",
+        "7db3abe437d3d793b2b7b8195b1f6cf651d5885968c2ba92cdce43242511c9a3"
+      ]
+    },
+    "rest_ca_rest_chair": {
+      "category": "furniture",
+      "source": "models/caelum/props/rest/ca_rest_chair.obj",
+      "forms_sha256": [
+        "e7c94c7f7a8db44780d710efc3df429356e36a4b66a83ff83b1c8e4dbc893602",
+        "a24c9fc14c055fd38c925c1578803fea1f5f47cf01fd53814650dd4da09e5f11"
+      ]
+    },
+    "rest_ca_table_large": {
+      "category": "furniture",
+      "source": "models/caelum/props/rest/ca_table_large.obj",
+      "forms_sha256": [
+        "eadc3f403d60fd58108077a2486439f38850ee0c40bcc2aa727cf76b47e08fd7",
+        "27b346611e947e756cc1aff28f4e45d2960ffa2b970445d4f86e2505515d14d7"
+      ]
+    },
+    "rest_ca_table_normal": {
+      "category": "furniture",
+      "source": "models/caelum/props/rest/ca_table_normal.obj",
+      "forms_sha256": [
+        "0e9e2d96dbf6d53b42eb536fe1da6625bb413b9f17964f32d18a9e576a18439f",
+        "c6282b6b11e012c783756aed6a0615c1587c3beea3bbf0ba8bd9e210ed5dd600"
+      ]
+    },
+    "rest_ca_table_small": {
+      "category": "furniture",
+      "source": "models/caelum/props/rest/ca_table_small.obj",
+      "forms_sha256": [
+        "225923a26b212776a29592bf5552ae869365efd69d058da1fbe44a75aca5ce9c",
+        "6feb9b227bcb6cbc83ced0a8f2f728bfe309a3e3fb4c1903ad03352c33fcbef6"
+      ]
+    },
+    "sofas_ca_sofa_2": {
+      "category": "furniture",
+      "source": "models/caelum/props/sofas/ca_sofa_2.obj",
+      "forms_sha256": [
+        "4465e0713f3003a20efe033559f70b2ae92955cfae9386fddc1cd1bd43f62bd8",
+        "67671cbacd7b8948861a5011fba0f09ee03dca3df87e4a2623e37803eae8c2cc"
+      ]
+    },
+    "sofas_ca_sofa_3": {
+      "category": "furniture",
+      "source": "models/caelum/props/sofas/ca_sofa_3.obj",
+      "forms_sha256": [
+        "2ebdc12dfe4bdc8eee55128260e08ff3d6fbc2dc104c42c655526170fa174dfa",
+        "4eb5aea1cd091b3e3377e756113b7fb7ad797ec6b326575779030f93f9e6c805"
+      ]
+    },
+    "stash_ca_stash_closed": {
+      "category": "furniture",
+      "source": "models/caelum/props/stash/ca_stash_closed.obj",
+      "forms_sha256": [
+        "091240711448166d06321166c32292422a911ab00d1053e24cabac3ed4227c81",
+        "1b3ef7e26dcd457f0c73c39d57b553589886caf7a1bacdb5dbaf8e4ea0f2ad66"
+      ]
+    },
+    "stash_ca_stash_locked": {
+      "category": "furniture",
+      "source": "models/caelum/props/stash/ca_stash_locked.obj",
+      "forms_sha256": [
+        "6c477cd442a824d06d37240acf79f0429c1740bdefc361d9f94052024dd5faf7",
+        "a87f894aa6952813cf94e68fc52d8b3d75771e68f6c0a6d8a832f3ee1c3a6f96"
+      ]
+    },
+    "stash_ca_stash_open": {
+      "category": "furniture",
+      "source": "models/caelum/props/stash/ca_stash_open.obj",
+      "forms_sha256": [
+        "937b834c6caade0030bb26f07b93473d0d670a9f3661d919f9f05b0c398f42ea",
+        "4666a8b3bf267a56514b38e317f8ff1d4750e9cbd53629bb2c1802837cf3efbe"
+      ]
+    },
+    "study_ca_study_bookcase": {
+      "category": "furniture",
+      "source": "models/caelum/props/study/ca_study_bookcase.obj",
+      "forms_sha256": [
+        "f035584bb8cfd6af125cee42cc34cab0eda85fbab467c144abd8dc6a0b985a49",
+        "774dbcbc2826b3a5331b89b59367802f9bc1f25e3c3f54ffa9b702132d639649"
+      ]
+    },
+    "study_ca_study_desk": {
+      "category": "furniture",
+      "source": "models/caelum/props/study/ca_study_desk.obj",
+      "forms_sha256": [
+        "3e2fd4104c5dd86e383feb7dff75317417132e239b8ab1545d72a43d4a92d5f1",
+        "fbaa24d955518bb1ef1563197b2f913bb453b5b85ad049b36edc3dc112f3f7f3"
+      ]
+    },
+    "wardrobe_closed": {
+      "category": "furniture",
+      "source": "models/caelum/props/wardrobe/closed.obj",
+      "forms_sha256": [
+        "53d97513d523b97e15c156f7dbd450253999d2e4770fbf26a506c77218216348",
+        "b4a723cabb0be460bac0aba11da5b2cfdb0400f5f4cd008598b2ad7712e1dae1"
+      ]
+    },
+    "wardrobe_locked": {
+      "category": "furniture",
+      "source": "models/caelum/props/wardrobe/locked.obj",
+      "forms_sha256": [
+        "6488bc5d45723e12664885ae31f6b99cfa7b4aec2eb226db54c4c055a586e711",
+        "92f7e910e54b1ad63828bcb504d7e54554c11fbad0298898bea998163d7c24b0"
+      ]
+    },
+    "wardrobe_open": {
+      "category": "furniture",
+      "source": "models/caelum/props/wardrobe/open.obj",
+      "forms_sha256": [
+        "1c6c6e4263de0be146f103820534b4d9b835ee5aac025f681e45c5132e0b45c6",
+        "b6ee077a950be1fe44f24535790a5bebc454f0213892ed4953a74d5cf0f02d71"
+      ]
+    },
+    "water_furniture_cistern": {
+      "category": "furniture",
+      "source": "models/caelum/props/water_furniture/cistern.obj",
+      "forms_sha256": [
+        "c2bb483b626287b64997e1d6c1f0124b829a201657bd472191f068fa22923a1b",
+        "bd23134199cd2823ab046e822808492a6c5cf685ddb930f6fb707a3489588978"
+      ]
+    },
+    "water_furniture_fountain": {
+      "category": "furniture",
+      "source": "models/caelum/props/water_furniture/fountain.obj",
+      "forms_sha256": [
+        "86c81a946aaf590f3c938eee8779d68e5aa4bb9e545d7bd2c268c5eae4dbad36",
+        "2750095c8790be1b49af978dc9f719356e2e0719d22708270d2e4eee0c0d19ca"
+      ]
+    }
+  },
+  "finishes": {
+    "models/caelum/world/forms/ca_stash_wood_1.png": {
+      "source": "models/caelum/props/stash/ca_stash_wood.png",
+      "sha256": "9c553704551e84e1a8f69a7d6e5dc84a4763c84727e37b3d88888234fd928a32"
+    },
+    "models/caelum/world/forms/ca_stash_wood_2.png": {
+      "source": "models/caelum/props/stash/ca_stash_wood.png",
+      "sha256": "00eb40be946078ceaaf5ab7ebef0ba78d5a6e2bcbacc9377891f830edb0f55c6"
+    },
+    "models/caelum/world/forms/rock_basalt_1.png": {
+      "source": "models/caelum/world/environment/rock_basalt.png",
+      "sha256": "45141b4570d9b6aaa422de8e1456fa30f716a5c0acdc4930560e154efc603c07"
+    },
+    "models/caelum/world/forms/rock_basalt_2.png": {
+      "source": "models/caelum/world/environment/rock_basalt.png",
+      "sha256": "dae186791ac759e58028ae11b4a19cd0c5365b0fba82d0404f1ced856fbb44a3"
+    },
+    "models/caelum/world/forms/rock_coastal_1.png": {
+      "source": "models/caelum/world/environment/rock_coastal.png",
+      "sha256": "c8414197a61452b0955606a22af1d223a4b135cec167b8c19c7483e0fe96459f"
+    },
+    "models/caelum/world/forms/rock_coastal_2.png": {
+      "source": "models/caelum/world/environment/rock_coastal.png",
+      "sha256": "dbbb408bc71ed65919c1555a343913b8cd2d9c23f70074a83212ab78aba8845c"
+    },
+    "models/caelum/world/forms/rock_granite_1.png": {
+      "source": "models/caelum/world/environment/rock_granite.png",
+      "sha256": "3127557e9d13226f449d45cfea202ae30719585af5fa821d00bfba5e3aad9011"
+    },
+    "models/caelum/world/forms/rock_granite_2.png": {
+      "source": "models/caelum/world/environment/rock_granite.png",
+      "sha256": "5b2f4a93579e1a2650be2bbfa8e0bac1e5c62607cfa83d73272e28a19c9ebf4d"
+    },
+    "models/caelum/world/forms/rock_quartz_1.png": {
+      "source": "models/caelum/world/environment/rock_quartz.png",
+      "sha256": "ffdf86eba6bb2d62e70c2a2ec296116514ae1ad120c702a437fcc965078af11b"
+    },
+    "models/caelum/world/forms/rock_quartz_2.png": {
+      "source": "models/caelum/world/environment/rock_quartz.png",
+      "sha256": "3d90d9831858c6e8f7b5139e719223f1563580a17fc2f6f2444d679c927a6335"
+    },
+    "models/caelum/world/forms/rock_sandstone_1.png": {
+      "source": "models/caelum/world/environment/rock_sandstone.png",
+      "sha256": "bd907d29d67a54f53b95fc4e146879814de2d55aadf482125290b70bbe7b90dc"
+    },
+    "models/caelum/world/forms/rock_sandstone_2.png": {
+      "source": "models/caelum/world/environment/rock_sandstone.png",
+      "sha256": "76938a4ce2f8e93d6c6ab51ea48c9341ecc06563de19d7376224fa84f56be4c3"
+    },
+    "models/caelum/world/forms/foliage_city_jacaranda_1.png": {
+      "source": "models/caelum/world/environment/foliage_city_jacaranda.png",
+      "sha256": "a10059d36b4734a638ec27dc5b2be0a33b25b96715af934d3a515741642bef23"
+    },
+    "models/caelum/world/forms/foliage_city_jacaranda_2.png": {
+      "source": "models/caelum/world/environment/foliage_city_jacaranda.png",
+      "sha256": "ea3013615ab2287b63970dcc543e060b5efbb883456282b36f19e4338c5c6b3a"
+    },
+    "models/caelum/world/forms/foliage_city_green_1.png": {
+      "source": "models/caelum/world/environment/foliage_city_green.png",
+      "sha256": "16547cfe7328c6e3d07749345fc18254b7de85af8ff73453b398073f6cdd6849"
+    },
+    "models/caelum/world/forms/foliage_city_green_2.png": {
+      "source": "models/caelum/world/environment/foliage_city_green.png",
+      "sha256": "11a683525827db98967e55c9680c43915df8c34538b46e367c904a1c16eab7cc"
+    },
+    "models/caelum/world/forms/foliage_city_tipa_1.png": {
+      "source": "models/caelum/world/environment/foliage_city_tipa.png",
+      "sha256": "e7e4348af246e4df271fbc8ccc1370c88f9f6aef39998060171234df9e0c27ee"
+    },
+    "models/caelum/world/forms/foliage_city_tipa_2.png": {
+      "source": "models/caelum/world/environment/foliage_city_tipa.png",
+      "sha256": "65cff5181583def0672b0d31b5b08b7dd17cc3d0791975256b4ec941fa73643e"
+    },
+    "models/caelum/world/forms/foliage_coast_ceibo_1.png": {
+      "source": "models/caelum/world/environment/foliage_coast_ceibo.png",
+      "sha256": "8d46a57472288bfcd62f1d40e4d5307e3df65235b04d06e9d31ac6ff9f271c1b"
+    },
+    "models/caelum/world/forms/foliage_coast_ceibo_2.png": {
+      "source": "models/caelum/world/environment/foliage_coast_ceibo.png",
+      "sha256": "cd875e24e7866a3e7429ca2664bb4a2a6d635aaa95fad1b91f0559e0c8b77b3d"
+    },
+    "models/caelum/world/forms/foliage_coast_1.png": {
+      "source": "models/caelum/world/environment/foliage_coast.png",
+      "sha256": "30fe883715e35f52f6e4ee1f384d27c3dad88dbf623855769f65dbfe21def90c"
+    },
+    "models/caelum/world/forms/foliage_coast_2.png": {
+      "source": "models/caelum/world/environment/foliage_coast.png",
+      "sha256": "c9672558e9f9901f58bead6e25768afcd2fdbd6b40e00c374d15abf00b3f9c84"
+    },
+    "models/caelum/world/forms/foliage_desert_1.png": {
+      "source": "models/caelum/world/environment/foliage_desert.png",
+      "sha256": "86ff781a0563f4fbb5bfcb80d76ee547ad4c5e7b5ce354cd37411c6192788eb5"
+    },
+    "models/caelum/world/forms/foliage_desert_2.png": {
+      "source": "models/caelum/world/environment/foliage_desert.png",
+      "sha256": "48458b4ee5b75639b4807b1acc640e565e7db7520590d0e6e8dbe6aca4c316a0"
+    },
+    "models/caelum/world/forms/foliage_jungle_lapacho_1.png": {
+      "source": "models/caelum/world/environment/foliage_jungle_lapacho.png",
+      "sha256": "483823e025dbb70d2721da5952d246ebd8d372fb5b94413709bf5567b87f4368"
+    },
+    "models/caelum/world/forms/foliage_jungle_lapacho_2.png": {
+      "source": "models/caelum/world/environment/foliage_jungle_lapacho.png",
+      "sha256": "b5efcc783e806a73e3ea2684383a24a13a100fc700bce228893a887089154c88"
+    },
+    "models/caelum/world/forms/foliage_jungle_1.png": {
+      "source": "models/caelum/world/environment/foliage_jungle.png",
+      "sha256": "91d30827831ef530e53b440a98081bc5937d1d33147d4c6d4234d0a70d638f5d"
+    },
+    "models/caelum/world/forms/foliage_jungle_2.png": {
+      "source": "models/caelum/world/environment/foliage_jungle.png",
+      "sha256": "0376738c62edeb8509d44376f04b1f16711e8d821b04890208e4e80e2662309c"
+    },
+    "models/caelum/world/forms/foliage_mountain_1.png": {
+      "source": "models/caelum/world/environment/foliage_mountain.png",
+      "sha256": "2ee58b9d5a49cd55d8d46796a8ed827ce3949c1c0fde3029867c7dfd81c77b4e"
+    },
+    "models/caelum/world/forms/foliage_mountain_2.png": {
+      "source": "models/caelum/world/environment/foliage_mountain.png",
+      "sha256": "676a90f6b5d73a62cf847cac572e053b1bd20d7ef8e206be0efe6de345bf2ab8"
+    },
+    "models/caelum/world/forms/foliage_plains_espinillo_1.png": {
+      "source": "models/caelum/world/environment/foliage_plains_espinillo.png",
+      "sha256": "395f7817235b4d0d8d01ff4f8e73a8368f1c653261eda4f418564fa2baf3e981"
+    },
+    "models/caelum/world/forms/foliage_plains_espinillo_2.png": {
+      "source": "models/caelum/world/environment/foliage_plains_espinillo.png",
+      "sha256": "239e7f861e40d1d32e2dc120ba5aa63802ba9a9a8189bb93429e8bb5b6f1ce54"
+    },
+    "models/caelum/world/forms/foliage_plains_1.png": {
+      "source": "models/caelum/world/environment/foliage_plains.png",
+      "sha256": "9a6fe410dfcc58b84a18988cbe25368e99df3c13bb43a3d055c20b8686b46071"
+    },
+    "models/caelum/world/forms/foliage_plains_2.png": {
+      "source": "models/caelum/world/environment/foliage_plains.png",
+      "sha256": "1f88952b45448bbc209903e9318d97ae0f0505040a4dc137f939d3fa1d8e7648"
+    },
+    "models/caelum/world/forms/foliage_tundra_1.png": {
+      "source": "models/caelum/world/environment/foliage_tundra.png",
+      "sha256": "38f2571eae238b8b40437f1301fdd51e34ea757dedc4dc6fb354df4dc0f888f3"
+    },
+    "models/caelum/world/forms/foliage_tundra_2.png": {
+      "source": "models/caelum/world/environment/foliage_tundra.png",
+      "sha256": "4dd9c8815433d822903c47e410c3cf2ed2b4d2df63f5563892100cf973b702f4"
+    },
+    "models/caelum/world/forms/foliage_plains_0.png": {
+      "source": "models/caelum/world/environment/foliage_plains.png",
+      "sha256": "1f88952b45448bbc209903e9318d97ae0f0505040a4dc137f939d3fa1d8e7648"
+    }
+  },
+  "actors": {
+    "CaelumCaveSceneryEmerald": "resources_ca_vein_emerald",
+    "CaelumCaveSceneryOpal": "resources_ca_vein_opal",
+    "CaelumCaveSceneryRuby": "resources_ca_vein_ruby",
+    "CaelumCaveScenerySapphire": "resources_ca_vein_sapphire",
+    "CaelumCaveSceneryTopaz": "resources_ca_vein_topaz",
+    "CaelumCistern": "water_furniture_cistern",
+    "CaelumDiningTable": "rest_ca_table_normal",
+    "CaelumDiningTableLarge": "rest_ca_table_large",
+    "CaelumDiningTableSmall": "rest_ca_table_small",
+    "CaelumDomesticBathtub": "bathrooms_bathtub",
+    "CaelumDomesticSink": "bathrooms_sink",
+    "CaelumDomesticToilet": "bathrooms_toilet",
+    "CaelumFiberBush": "land_resources_fiber_bush",
+    "CaelumFountain": "water_furniture_fountain",
+    "CaelumHazardRock": "environment_ca_rock_granite",
+    "CaelumHuntFragileRock": "environment_ca_rock_granite",
+    "CaelumHuntGiantBed": "luxury_ca_luxury_bed",
+    "CaelumKitchenCounterStation": "kitchen_counter",
+    "CaelumKitchenCupboardClosedVisual": "kitchen_fixtures_closed",
+    "CaelumKitchenCupboardLockedVisual": "kitchen_fixtures_locked",
+    "CaelumKitchenCupboardOpenVisual": "kitchen_fixtures_open",
+    "CaelumKitchenOvenStation": "kitchen_oven",
+    "CaelumKitchenSink": "bathrooms_sink",
+    "CaelumKitchenStoveStation": "kitchen_stove",
+    "CaelumLuxuryBed": "luxury_ca_luxury_bed",
+    "CaelumLuxuryChair": "luxury_ca_luxury_chair",
+    "CaelumLuxuryTable": "luxury_ca_luxury_table",
+    "CaelumMansionSceneryShrub": "land_resources_fiber_bush",
+    "CaelumMansionSceneryTree": "environment_ca_tree_coast_ceibo",
+    "CaelumMansionSceneryTree2": "environment_ca_tree_coast_ceibo",
+    "CaelumMansionSceneryTree3": "environment_ca_tree_coast_ceibo",
+    "CaelumPortableDiningTable": "rest_ca_table_normal",
+    "CaelumPortableLargeTable": "dining_sets_ca_dining_large",
+    "CaelumPortableLuxuryTable": "luxury_ca_luxury_table",
+    "CaelumPortableNormalTable": "dining_sets_ca_dining_normal",
+    "CaelumPortableReadingDesk": "study_ca_study_desk",
+    "CaelumPortableReadingShelf": "study_ca_study_bookcase",
+    "CaelumPortableSmallTable": "dining_sets_ca_dining_small",
+    "CaelumReadingDesk": "rest_ca_table_small",
+    "CaelumReadingShelf": "reading_ca_reading_shelf",
+    "CaelumRestBed": "rest_ca_rest_bed",
+    "CaelumRestChair": "rest_ca_rest_chair",
+    "CaelumRockBasalt": "environment_ca_rock_basalt",
+    "CaelumRockBasalt2": "environment_ca_rock_basalt",
+    "CaelumRockBasalt3": "environment_ca_rock_basalt",
+    "CaelumRockBasaltColossal": "environment_ca_rock_basalt",
+    "CaelumRockBasaltColossal2": "environment_ca_rock_basalt",
+    "CaelumRockBasaltColossal3": "environment_ca_rock_basalt",
+    "CaelumRockBasaltDouble": "environment_ca_rock_basalt",
+    "CaelumRockBasaltDouble2": "environment_ca_rock_basalt",
+    "CaelumRockBasaltDouble3": "environment_ca_rock_basalt",
+    "CaelumRockBasaltGiant": "environment_ca_rock_basalt",
+    "CaelumRockBasaltGiant2": "environment_ca_rock_basalt",
+    "CaelumRockBasaltGiant3": "environment_ca_rock_basalt",
+    "CaelumRockBasaltHalf": "environment_ca_rock_basalt",
+    "CaelumRockBasaltHalf2": "environment_ca_rock_basalt",
+    "CaelumRockBasaltHalf3": "environment_ca_rock_basalt",
+    "CaelumRockCoastal": "environment_ca_rock_coastal",
+    "CaelumRockCoastal2": "environment_ca_rock_coastal",
+    "CaelumRockCoastal3": "environment_ca_rock_coastal",
+    "CaelumRockCoastalColossal": "environment_ca_rock_coastal",
+    "CaelumRockCoastalColossal2": "environment_ca_rock_coastal",
+    "CaelumRockCoastalColossal3": "environment_ca_rock_coastal",
+    "CaelumRockCoastalDouble": "environment_ca_rock_coastal",
+    "CaelumRockCoastalDouble2": "environment_ca_rock_coastal",
+    "CaelumRockCoastalDouble3": "environment_ca_rock_coastal",
+    "CaelumRockCoastalGiant": "environment_ca_rock_coastal",
+    "CaelumRockCoastalGiant2": "environment_ca_rock_coastal",
+    "CaelumRockCoastalGiant3": "environment_ca_rock_coastal",
+    "CaelumRockCoastalHalf": "environment_ca_rock_coastal",
+    "CaelumRockCoastalHalf2": "environment_ca_rock_coastal",
+    "CaelumRockCoastalHalf3": "environment_ca_rock_coastal",
+    "CaelumRockGranite": "environment_ca_rock_granite",
+    "CaelumRockGranite2": "environment_ca_rock_granite",
+    "CaelumRockGranite3": "environment_ca_rock_granite",
+    "CaelumRockGraniteColossal": "environment_ca_rock_granite",
+    "CaelumRockGraniteColossal2": "environment_ca_rock_granite",
+    "CaelumRockGraniteColossal3": "environment_ca_rock_granite",
+    "CaelumRockGraniteDouble": "environment_ca_rock_granite",
+    "CaelumRockGraniteDouble2": "environment_ca_rock_granite",
+    "CaelumRockGraniteDouble3": "environment_ca_rock_granite",
+    "CaelumRockGraniteGiant": "environment_ca_rock_granite",
+    "CaelumRockGraniteGiant2": "environment_ca_rock_granite",
+    "CaelumRockGraniteGiant3": "environment_ca_rock_granite",
+    "CaelumRockGraniteHalf": "environment_ca_rock_granite",
+    "CaelumRockGraniteHalf2": "environment_ca_rock_granite",
+    "CaelumRockGraniteHalf3": "environment_ca_rock_granite",
+    "CaelumRockQuartz": "environment_ca_rock_quartz",
+    "CaelumRockQuartz2": "environment_ca_rock_quartz",
+    "CaelumRockQuartz3": "environment_ca_rock_quartz",
+    "CaelumRockQuartzColossal": "environment_ca_rock_quartz",
+    "CaelumRockQuartzColossal2": "environment_ca_rock_quartz",
+    "CaelumRockQuartzColossal3": "environment_ca_rock_quartz",
+    "CaelumRockQuartzDouble": "environment_ca_rock_quartz",
+    "CaelumRockQuartzDouble2": "environment_ca_rock_quartz",
+    "CaelumRockQuartzDouble3": "environment_ca_rock_quartz",
+    "CaelumRockQuartzGiant": "environment_ca_rock_quartz",
+    "CaelumRockQuartzGiant2": "environment_ca_rock_quartz",
+    "CaelumRockQuartzGiant3": "environment_ca_rock_quartz",
+    "CaelumRockQuartzHalf": "environment_ca_rock_quartz",
+    "CaelumRockQuartzHalf2": "environment_ca_rock_quartz",
+    "CaelumRockQuartzHalf3": "environment_ca_rock_quartz",
+    "CaelumRockSandstone": "environment_ca_rock_sandstone",
+    "CaelumRockSandstone2": "environment_ca_rock_sandstone",
+    "CaelumRockSandstone3": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneColossal": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneColossal2": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneColossal3": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneDouble": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneDouble2": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneDouble3": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneGiant": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneGiant2": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneGiant3": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneHalf": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneHalf2": "environment_ca_rock_sandstone",
+    "CaelumRockSandstoneHalf3": "environment_ca_rock_sandstone",
+    "CaelumSofaSeat": "rest_ca_rest_chair",
+    "CaelumSourceCotton": "land_resources_cotton",
+    "CaelumSourceCypellaFlower": "land_resources_cypella_flower",
+    "CaelumSourceCypellaFlowerDecoration": "land_resources_cypella_flower",
+    "CaelumSourceIrupeFlower": "land_resources_irupe_flower",
+    "CaelumSourceMarcela": "land_resources_marcela",
+    "CaelumSourceMarcelaDecoration": "land_resources_marcela",
+    "CaelumSourceSugarcane": "land_resources_sugarcane",
+    "CaelumSourceYerbaMate": "land_resources_yerba_mate",
+    "CaelumStashChestClosedVisual": "stash_ca_stash_closed",
+    "CaelumStashChestLockedVisual": "stash_ca_stash_locked",
+    "CaelumStashChestOpenVisual": "stash_ca_stash_open",
+    "CaelumTarotLivingObstacle": "environment_ca_tree_plains_espinillo",
+    "CaelumThreeSeatSofa": "sofas_ca_sofa_3",
+    "CaelumTreeCityJacaranda": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacaranda2": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacaranda3": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaAdult": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaAdult2": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaAdult3": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaYoung": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaYoung2": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityJacarandaYoung3": "environment_ca_tree_city_jacaranda",
+    "CaelumTreeCityPlane": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlane2": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlane3": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneAdult": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneAdult2": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneAdult3": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneYoung": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneYoung2": "environment_ca_tree_city_plane",
+    "CaelumTreeCityPlaneYoung3": "environment_ca_tree_city_plane",
+    "CaelumTreeCityTipa": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipa2": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipa3": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaAdult": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaAdult2": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaAdult3": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaYoung": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaYoung2": "environment_ca_tree_city_tipa",
+    "CaelumTreeCityTipaYoung3": "environment_ca_tree_city_tipa",
+    "CaelumTreeCoastCeibo": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeibo2": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeibo3": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboAdult": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboAdult2": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboAdult3": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboYoung": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboYoung2": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCeiboYoung3": "environment_ca_tree_coast_ceibo",
+    "CaelumTreeCoastCoronillo": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronillo2": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronillo3": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloAdult": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloAdult2": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloAdult3": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloYoung": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloYoung2": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastCoronilloYoung3": "environment_ca_tree_coast_coronillo",
+    "CaelumTreeCoastWillow": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillow2": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillow3": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowAdult": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowAdult2": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowAdult3": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowYoung": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowYoung2": "environment_ca_tree_coast_willow",
+    "CaelumTreeCoastWillowYoung3": "environment_ca_tree_coast_willow",
+    "CaelumTreeDesertCardon": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardon2": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardon3": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonAdult": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonAdult2": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonAdult3": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonYoung": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonYoung2": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertCardonYoung3": "environment_ca_tree_desert_cardon",
+    "CaelumTreeDesertChanar": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanar2": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanar3": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarAdult": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarAdult2": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarAdult3": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarYoung": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarYoung2": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChanarYoung3": "environment_ca_tree_desert_chanar",
+    "CaelumTreeDesertChurqui": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurqui2": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurqui3": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiAdult": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiAdult2": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiAdult3": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiYoung": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiYoung2": "environment_ca_tree_desert_churqui",
+    "CaelumTreeDesertChurquiYoung3": "environment_ca_tree_desert_churqui",
+    "CaelumTreeJungleLapacho": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapacho2": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapacho3": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoAdult": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoAdult2": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoAdult3": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoYoung": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoYoung2": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJungleLapachoYoung3": "environment_ca_tree_jungle_lapacho",
+    "CaelumTreeJunglePaloRosa": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosa2": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosa3": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaAdult": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaAdult2": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaAdult3": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaYoung": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaYoung2": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJunglePaloRosaYoung3": "environment_ca_tree_jungle_palo_rosa",
+    "CaelumTreeJungleTimbo": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimbo2": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimbo3": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboAdult": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboAdult2": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboAdult3": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboYoung": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboYoung2": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeJungleTimboYoung3": "environment_ca_tree_jungle_timbo",
+    "CaelumTreeMountainCoihue": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihue2": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihue3": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueAdult": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueAdult2": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueAdult3": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueYoung": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueYoung2": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCoihueYoung3": "environment_ca_tree_mountain_coihue",
+    "CaelumTreeMountainCypress": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypress2": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypress3": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressAdult": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressAdult2": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressAdult3": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressYoung": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressYoung2": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainCypressYoung3": "environment_ca_tree_mountain_cypress",
+    "CaelumTreeMountainPehuen": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuen2": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuen3": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenAdult": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenAdult2": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenAdult3": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenYoung": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenYoung2": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreeMountainPehuenYoung3": "environment_ca_tree_mountain_pehuen",
+    "CaelumTreePlainsEspinillo": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinillo2": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinillo3": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloAdult": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloAdult2": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloAdult3": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloYoung": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloYoung2": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsEspinilloYoung3": "environment_ca_tree_plains_espinillo",
+    "CaelumTreePlainsOmbu": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbu2": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbu3": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuAdult": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuAdult2": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuAdult3": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuYoung": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuYoung2": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsOmbuYoung3": "environment_ca_tree_plains_ombu",
+    "CaelumTreePlainsTala": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTala2": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTala3": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaAdult": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaAdult2": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaAdult3": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaYoung": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaYoung2": "environment_ca_tree_plains_tala",
+    "CaelumTreePlainsTalaYoung3": "environment_ca_tree_plains_tala",
+    "CaelumTreeTundraGuindo": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindo2": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindo3": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoAdult": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoAdult2": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoAdult3": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoYoung": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoYoung2": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraGuindoYoung3": "environment_ca_tree_tundra_guindo",
+    "CaelumTreeTundraLenga": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLenga2": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLenga3": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaAdult": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaAdult2": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaAdult3": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaYoung": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaYoung2": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraLengaYoung3": "environment_ca_tree_tundra_lenga",
+    "CaelumTreeTundraNire": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNire2": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNire3": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireAdult": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireAdult2": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireAdult3": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireYoung": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireYoung2": "environment_ca_tree_tundra_nire",
+    "CaelumTreeTundraNireYoung3": "environment_ca_tree_tundra_nire",
+    "CaelumTutorialGoldVein": "resources_ca_vein_gold",
+    "CaelumTwoSeatSofa": "sofas_ca_sofa_2",
+    "CaelumVeinCoal": "resources_ca_vein_coal",
+    "CaelumVeinCoal2": "resources_ca_vein_coal",
+    "CaelumVeinCoal3": "resources_ca_vein_coal",
+    "CaelumVeinCopper": "resources_ca_vein_copper",
+    "CaelumVeinCopper2": "resources_ca_vein_copper",
+    "CaelumVeinCopper3": "resources_ca_vein_copper",
+    "CaelumVeinEmerald": "resources_ca_vein_emerald",
+    "CaelumVeinEmerald2": "resources_ca_vein_emerald",
+    "CaelumVeinEmerald3": "resources_ca_vein_emerald",
+    "CaelumVeinGold": "resources_ca_vein_gold",
+    "CaelumVeinGold2": "resources_ca_vein_gold",
+    "CaelumVeinGold3": "resources_ca_vein_gold",
+    "CaelumVeinIron": "resources_ca_vein_iron",
+    "CaelumVeinIron2": "resources_ca_vein_iron",
+    "CaelumVeinIron3": "resources_ca_vein_iron",
+    "CaelumVeinOpal": "resources_ca_vein_opal",
+    "CaelumVeinOpal2": "resources_ca_vein_opal",
+    "CaelumVeinOpal3": "resources_ca_vein_opal",
+    "CaelumVeinRuby": "resources_ca_vein_ruby",
+    "CaelumVeinRuby2": "resources_ca_vein_ruby",
+    "CaelumVeinRuby3": "resources_ca_vein_ruby",
+    "CaelumVeinSapphire": "resources_ca_vein_sapphire",
+    "CaelumVeinSapphire2": "resources_ca_vein_sapphire",
+    "CaelumVeinSapphire3": "resources_ca_vein_sapphire",
+    "CaelumVeinSilver": "resources_ca_vein_silver",
+    "CaelumVeinSilver2": "resources_ca_vein_silver",
+    "CaelumVeinSilver3": "resources_ca_vein_silver",
+    "CaelumVeinTin": "resources_ca_vein_tin",
+    "CaelumVeinTin2": "resources_ca_vein_tin",
+    "CaelumVeinTin3": "resources_ca_vein_tin",
+    "CaelumVeinTopaz": "resources_ca_vein_topaz",
+    "CaelumVeinTopaz2": "resources_ca_vein_topaz",
+    "CaelumVeinTopaz3": "resources_ca_vein_topaz",
+    "CaelumWardrobeClosedVisual": "wardrobe_closed",
+    "CaelumWardrobeLockedVisual": "wardrobe_locked",
+    "CaelumWardrobeOpenVisual": "wardrobe_open"
+  }
+}

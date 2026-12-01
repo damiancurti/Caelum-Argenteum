@@ -448,7 +448,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "5802c3563f1afc965e8100777bb452d0d35104b41dbd5275bef65ce76ac0a757",
+    "DESIGN.json": "d77b6af8ff4e23ec93e2e5149c660d745671303e5ea256619f7937a89ac88f59",
     "PROVENANCE.json": "8f7978aa6fcd0af91b2fcde121c23ae6a36a49c0bbaf0b491f5bd7967210e34d",
     "MATERIALS_PROMPT.json": "cb3112d05fb905e44147a7947254ca701281c0460f6cf96b3a19dae899506139"
   },
@@ -463,7 +463,7 @@
     "assets/art_source/support_sprites/censer-source.png": "e26b48a467c241faf7fdc97e5588a15799c1f1dfb169c4678abf9d5b2b59fe74",
     "assets/art_source/support_sprites/REGISTRATION.json": "f3acb57ca1b76a064dde32d3a939e4d020ee704cdfe1a92067ccb7feefb07a5a",
     "src/caelum/data/support_sprites.textures": "40854287c9d22184a896d952227e3f19ff195f2f9b95ebf88cf264228d169c1f",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "assets/generators/generate_inventory_hygiene_models.py": "b85d6bac14b35faf4cc2f232c6c0e2fa8d9e2f6d5633400adc929f452a2c0a8e",
     "assets/generators/generate_inventory_weapon_components_models.py": "49db0176aef05d21f21f7a356e58c4623c285eac15d2d1537bc8ddc8ec227958",
     "assets/generators/generate_inventory_chains_models.py": "cd9296836666c78bd555c76e3de56d0ccc345c40ecb94a15d5e78f159719f94f",

@@ -11,17 +11,17 @@ class CaelumCommandCandidates : Object play
     {
         if(Ready && SampleTic==level.time)return;
         Ready=true;SampleTic=level.time;Candidates.Clear();
-        double radius=CaelumVisualPerception.QueryRadius(leader);
+        let population=CaelumPopulationState.Get();
+        double radius=CaelumVisualPerception.RadiusForPopulation(leader,population);
         for(int i=0;i<Members.Size();i++)
         {
             let member=Members[i];let body=member!=null ? member.Body : null;
             if(!CaelumVisualPerception.Living(body))continue;
-            radius=Max(radius,leader.Distance3D(body)+CaelumVisualPerception.QueryRadius(body)+Max(body.Speed,body.Vel.Length()));
+            radius=Max(radius,leader.Distance3D(body)+CaelumVisualPerception.RadiusForPopulation(body,population)+Max(body.Speed,body.Vel.Length()));
         }
         let local=BlockThingsIterator.Create(leader,radius);
         while(local.Next())
             if(CaelumVisualPerception.Opponent(leader,local.thing))Candidates.Push(local.thing);
-        let population=CaelumPopulationState.Get();
         if(population!=null)for(int i=0;i<population.UnlinkedGuards.Size();i++)
         {
             let entry=population.UnlinkedGuards[i];let body=entry!=null ? entry.Body : null;
@@ -116,10 +116,10 @@ class CaelumCommunication : Object play
     {
         if(sender==receiver || !CaelumVisualPerception.Living(sender)
             || !CaelumVisualPerception.Living(receiver))return false;
-        let first=Leader(sender);let second=Leader(receiver);
-        if(first!=null && first==second)return true;
         let guard=CaelumPortDefender(sender);let other=CaelumPortDefender(receiver);
         if(guard!=null && other!=null && guard.Port!=null && guard.Port==other.Port)return true;
+        let first=Leader(sender);
+        if(first!=null && first==Leader(receiver))return true;
         let principal=Principal(sender);
         if(principal!=null && principal==Principal(receiver))return true;
         return CaelumCommunicationData.AlliedFactions(Faction(sender),Faction(receiver));
@@ -154,25 +154,29 @@ class CaelumCommunication : Object play
     static void ChooseOrderedFocus(CaelumCombatActor body,CaelumPerceptionMemory memory)
     {
         if(!NeedsOrder(body))return;
-        memory.Focus=null;double best=1e30;
+        memory.Focus=null;
+        if(memory.Records.Size()==0)return;
+        let leader=Leader(body);
+        double best=1e30;
         for(int i=0;i<memory.Records.Size();i++)
         {
             let record=memory.Records[i];
             if(!CaelumVisualPerception.Opponent(body,record.Subject)
                 || !CaelumPerceptionMemoryData.Fresh(record.ObservedTic)
-                || !MayEngage(body,record.Subject))continue;
+                || (leader!=body && (leader==null || record.OrderLeader!=leader
+                    || !CaelumPerceptionMemoryData.Fresh(record.OrderObservedTic))))continue;
             double distance=(record.Position-body.Pos).Length();
             if(distance<best){best=distance;memory.Focus=record.Subject;}
         }
     }
 
     // Esta muestra procede de la consulta visual ya existente, no de otro censo.
-    static void ObserveAlly(CaelumCombatActor observer,CaelumCombatActor candidate)
+    static void ObserveAlly(CaelumCombatActor observer,CaelumCombatActor candidate,bool sampled=false,bool contact=false)
     {
         if(!Eligible(observer,candidate))return;
         let communication=StateFor(observer);
         if(communication.AllyEvidence==null){communication.AllyEvidence=new("CaelumVisualEvidence");communication.AllyEvidence.Initialize();}
-        if(!communication.AllyEvidence.Observe(observer,candidate))return;
+        if(!communication.AllyEvidence.Observe(observer,candidate,sampled,contact))return;
         communication.RememberedAlly=candidate;communication.AllyPosition=candidate.Pos;communication.AllyObservedTic=level.time;
     }
 
@@ -183,8 +187,7 @@ class CaelumCommunication : Object play
             || !CaelumVisualPerception.Living(packet.Subject) || !Eligible(sender,receiver)
             || CaelumNoise.Intensity(receiver,sender,ShoutRange())<=0)return false;
         let memory=CaelumVisualPerception.Evidence(receiver).GetMemory();
-        memory.Remember(packet.Subject,packet.Position,packet.ObservedTic,packet.OriginalWitness,sender);
-        let received=memory.Find(packet.Subject);
+        let received=memory.Remember(packet.Subject,packet.Position,packet.ObservedTic,packet.OriginalWitness,sender);
         if(order && Leader(receiver)==sender && received!=null
             && (received.OrderLeader!=sender || received.OrderObservedTic<packet.ObservedTic))
         {received.OrderLeader=sender;received.OrderObservedTic=packet.ObservedTic;}
@@ -196,6 +199,7 @@ class CaelumCommunication : Object play
     static CaelumPerceptionRecord Pending(CaelumCombatActor body)
     {
         let memory=CaelumVisualPerception.Evidence(body).GetMemory();
+        if(memory.Records.Size()==0)return null;
         let leader=Leader(body);CaelumPerceptionRecord chosen;int oldest=0;
         for(int i=0;i<memory.Records.Size();i++)
         {

@@ -80,7 +80,8 @@ class CaelumMateUI : Object ui
         let session=CaelumMateSession.Find(user);if(session==null || session.Mate==null)return;
         let mate=session.Mate;CaelumPresentation.MenuBackground(0x05070A,0.92);
         view.DrawPanel(16,12,608,336);view.DrawCenteredText(view.TitleFont,Font.CR_GOLD,320,28,mate.GetTag());
-        if(mate.Icon.IsValid())Screen.DrawTexture(mate.Icon,false,48,62,DTA_DESTWIDTH,96,DTA_DESTHEIGHT,96,
+        let texture=CaelumIconResolver.QuickItemTexture(mate);
+        if(texture.IsValid())Screen.DrawTexture(texture,false,48,62,DTA_DESTWIDTH,96,DTA_DESTHEIGHT,96,
             DTA_VIRTUALWIDTH,640,DTA_VIRTUALHEIGHT,360,DTA_KEEPRATIO,true,DTA_LEFTOFFSET,0,DTA_TOPOFFSET,0);
         CaelumCraftingUI.Paragraph(view,Contents(mate),160,74,422,3,"ca_journal_craft_scroll");
         if(!mate.YerbaLoaded || mate.UsesRemaining==0)view.DrawTextLine(view.TextFont,Font.CR_GOLD,160,119,

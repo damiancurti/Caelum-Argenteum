@@ -52,6 +52,14 @@ use_mouse=false
 MARKER = re.compile(r"^T985 (\d) ([01]) (.+)$", re.MULTILINE)
 
 
+class FixtureArchive(zipfile.ZipFile):
+    """Keep generated diagnostics identical across independent runs."""
+    def writestr(self, member, data, *args, **kwargs):
+        if isinstance(member, str):
+            member = zipfile.ZipInfo(member, (2000, 1, 1, 0, 0, 0))
+        super().writestr(member, data, *args, **kwargs)
+
+
 def active_engines():
     return {p.info["pid"] for p in psutil.process_iter(["pid", "name"])
             if (p.info["name"] or "").lower() == "gzdoom.exe"}
@@ -61,7 +69,7 @@ def quantile(sorted_values, fraction):
     return sorted_values[math.ceil(fraction * len(sorted_values)) - 1]
 
 
-def run_case(game, stage, case, repeat, output, window):
+def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_order=None, render_commands="", after_commands="", allow_drift=False, observer=None, sound=False, map_name="MAP03"):
     folder = output / f"{stage}-{case}-r{repeat}"
     if (folder / "summary.json").exists():
         data = json.loads((folder / "summary.json").read_bytes())
@@ -76,7 +84,7 @@ def run_case(game, stage, case, repeat, output, window):
         raise ValueError(f"Choose a fresh output directory for a retry: {folder}")
     source = FIXTURES / CASES[case] / "mature.zds" if CASES[case] else None
     begin = 104
-    entry = ["+map", "TRPFORM" if case == "formation" else "MAP03"]
+    entry = ["+map", "TRPFORM" if case == "formation" else map_name]
     save_hash = None
     if source:
         with zipfile.ZipFile(source) as z:
@@ -91,19 +99,23 @@ def run_case(game, stage, case, repeat, output, window):
     order = [3] if case == "formation" else ([0, 1] if case == "peace" else [0, 1, 2])
     if case in ("60", "100", "400", "800"):
         order = [0]
+    if camera_order is not None:
+        order = list(camera_order)
     probe = folder / "diagnostic.pk3"
-    with zipfile.ZipFile(game) as base, zipfile.ZipFile(probe, "w") as z:
+    with zipfile.ZipFile(game) as base, FixtureArchive(probe, "w") as z:
         names = {n.lower(): n for n in base.namelist()}
         map_sha = hashlib.sha256(base.read(names["maps/map03.wad"])).hexdigest()
         meshes = sorted(n for n in names if n.startswith("models/caelum/") and "troop" in n and n.endswith(".md3"))
         def read(name):
             return base.read(names[name.lower()]).decode("utf8").replace("\r\n", "\n")
-        if case in ("60", "100", "160", "400", "650", "800"):
+        if case.isdecimal():
             attackers = round((int(case) - 1) * 0.625)
             write_admissions(read, z, attackers, int(case) - 1 - attackers)
         script = (HERE / ("formation.zs" if case == "formation" else "views.zs")).read_text().replace("BEGIN_TIC", str(begin))
         script = script.replace("SAMPLE_TICS", str(window)).replace("VIEW_COUNT", str(len(order)))
         script = script.replace("VIEW_ORDER", ",".join(map(str, order)))
+        if observer is not None:
+            script = observer(script)
         z.writestr("ZSCRIPT", 'version "4.14.2"\n' + script)
         mapping = 'gameinfo { AddEventHandlers="Troop985Probe" }'
         if case == "formation":
@@ -115,6 +127,8 @@ def run_case(game, stage, case, repeat, output, window):
             z.writestr(body_name, body.replace(anchor, anchor+'\n        if(level.MapName=="TRPFORM")return;'))
             z.writestr("maps/TRPFORM.wad", arena())
             mapping += '\nmap TRPFORM "Troop formation" { nointermission }'
+        if patches is not None:
+            patches(read, z)
         z.writestr("MAPINFO", mapping)
     bootstrap = folder / "bootstrap.pk3"
     original = (REFERENCE / "bootstrap.zs").read_text()
@@ -123,18 +137,21 @@ def run_case(game, stage, case, repeat, output, window):
         original = original.replace("if(Age==520)", "if(false && Age==520)")
     if case == "formation":
         original = original.replace("Age++;let user=", "return; Age++;let user=")
-    with zipfile.ZipFile(bootstrap, "w") as z:
+    with FixtureArchive(bootstrap, "w") as z:
         z.writestr("ZSCRIPT", 'version "4.14.2"\n' + original)
         z.writestr("MAPINFO", 'gameinfo { AddEventHandlers="CaelumSiege953Bootstrap" }')
     config = folder / "native.ini"
     config.write_text(CONFIG)
     commands = folder / "run.cfg"
     finish = 'screenshot formation.png; wait 6; netevent hide985; wait 8; screenshot empty.png; wait 6; quit' if case == 'formation' else 'quit'
-    commands.write_text(f'wait {begin + len(order) * (window + 35) + 25}; {finish}\n')
+    if after_commands:
+        finish = after_commands + '; ' + finish
+    prefix = render_commands + '; ' if render_commands else ''
+    commands.write_text(f'{prefix}wait {begin + len(order) * (window + 35) + 25}; {finish}\n')
     os.environ.update(VK_LAYER_PATH=str(DEFAULT_LAYER), VK_INSTANCE_LAYERS="VK_LAYER_CA_presentation",
                       CA_PRESENT_TRACE=str(trace))
     cmd = [str(ENGINE), "-iwad", str(game), "-file", str(bootstrap), str(probe),
-           "-noautoload", "-nosound", "-nomouse", "-rngseed", "428", "-window",
+           "-noautoload", *([] if sound else ["-nosound"]), "-nomouse", "-rngseed", "428", "-window",
            "-width", "1280", "-height", "720", "-config", str(config), "-savedir", str(folder),
            "-shotdir", str(folder), "+logfile", str(logfile), *entry, "+exec", str(commands)]
     markers = {}
@@ -189,7 +206,7 @@ def run_case(game, stage, case, repeat, output, window):
     if len(pids) != 1:
         raise ValueError(f"Expected one measured renderer: {pids}")
     times = [float(r["EntryQPCms"]) for r in rows]
-    if "r_models=true" not in config.read_text(errors="replace").lower():
+    if "r_models false" not in render_commands and "r_models=true" not in config.read_text(errors="replace").lower():
         raise ValueError("Model rendering was not enabled")
     observations = {}
     for view in order:
@@ -199,8 +216,8 @@ def run_case(game, stage, case, repeat, output, window):
         intervals = [v-u for u,v in zip(points, points[1:]) if v > u]
         if len(intervals) < 10 or not a["camera_active"] or not b["camera_active"]:
             raise ValueError((case, view, len(intervals), a, b))
-        required = {"full": 1590, "60": 60, "100": 100, "160": 160, "400": 400, "650": 650, "800": 800}.get(case)
-        if required and (a["census"] != required or b["census"] != required):
+        required = int(case) if case.isdecimal() else 1590 if case == "full" else None
+        if required and (a["census"] != required or (b["census"] != required and not allow_drift)):
             raise ValueError(("unstable cohort", case, a, b))
         if case == "peace" and any(a[k] or b[k] for k in ("attackers", "defenders", "machines")):
             raise ValueError(("siege started in peaceful control", a, b))

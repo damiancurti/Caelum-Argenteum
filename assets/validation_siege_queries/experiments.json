@@ -1,0 +1,1305 @@
+{
+  "control": {},
+  "things": {
+    "commands": "gl_render_things false"
+  },
+  "walls": {
+    "commands": "gl_render_walls false"
+  },
+  "flats": {
+    "commands": "gl_render_flats false"
+  },
+  "models": {
+    "commands": "r_models false"
+  },
+  "body_tick": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "siege_ai": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "Pulse",
+        "true"
+      ]
+    ]
+  },
+  "perception": {
+    "methods": [
+      [
+        "caelum/actors/CaelumVisualPerception.zs",
+        "CaelumVisualPerception",
+        "Acquire",
+        "null"
+      ],
+      [
+        "caelum/actors/CaelumVisualPerception.zs",
+        "CaelumVisualPerception",
+        "Candidate",
+        "null"
+      ]
+    ]
+  },
+  "communication": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCommunication.zs",
+        "CaelumCommunication",
+        "Pulse",
+        ""
+      ]
+    ]
+  },
+  "thermal": {
+    "methods": [
+      [
+        "caelum/survival/CaelumThermalRuntime.zs",
+        "CaelumThermalRuntime",
+        "NPCStep",
+        ""
+      ]
+    ]
+  },
+  "thermal_motion": {
+    "methods": [
+      [
+        "caelum/survival/CaelumThermalMotion.zs",
+        "CaelumThermalMotion",
+        "Physics",
+        ""
+      ]
+    ]
+  },
+  "wardrobe": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortDefender.zs",
+        "CaelumPortDefender",
+        "ApplyWardrobe",
+        ""
+      ]
+    ]
+  },
+  "painted_alias": {
+    "methods": [
+      [
+        "caelum/character/CaelumPaintedSprite.zs",
+        "CaelumPaintedSprite",
+        "ApplyPaintedSprite",
+        ""
+      ],
+      [
+        "caelum/character/CaelumPaintedSprite.zs",
+        "CaelumPaintedSprite",
+        "RestorePaintedSprite",
+        ""
+      ]
+    ]
+  },
+  "contamination_objects": {
+    "methods": [
+      [
+        "caelum/survival/CaelumContaminationObject.zs",
+        "CaelumContaminationObject",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "contamination_contacts": {
+    "methods": [
+      [
+        "caelum/survival/CaelumContaminationContact.zs",
+        "CaelumContaminationContact",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "contact_latch": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "UpdateImpactContactLatch",
+        ""
+      ]
+    ]
+  },
+  "orders": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "ElectCommands",
+        ""
+      ]
+    ]
+  },
+  "lane_queries": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "RefreshTargets",
+        ""
+      ]
+    ]
+  },
+  "crew_assignment": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "RefillCrews",
+        ""
+      ]
+    ]
+  },
+  "cannon_orders": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "OrderGuns",
+        ""
+      ]
+    ]
+  },
+  "navigation_queue": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "ProcessNavigationQueue",
+        ""
+      ]
+    ]
+  },
+  "reinforcements": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeReinforcements.zs",
+        "CaelumSiegeReinforcements",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "reserves": {
+    "methods": [
+      [
+        "caelum/world/CaelumBarracasAssault.zs",
+        "CaelumBarracasAssault",
+        "UpdateReserves",
+        ""
+      ]
+    ]
+  },
+  "altitude": {
+    "methods": [
+      [
+        "caelum/survival/CaelumAltitudeService.zs",
+        "CaelumAltitudeService",
+        "Update",
+        "null"
+      ]
+    ]
+  },
+  "breathing_audio": {
+    "methods": [
+      [
+        "caelum/survival/CaelumBreathing.zs",
+        "CaelumBreathing",
+        "UpdateSound",
+        ""
+      ]
+    ]
+  },
+  "siege_focus": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeFocus.zs",
+        "CaelumSiegeFocus",
+        "ApplyToActor",
+        "false"
+      ]
+    ]
+  },
+  "illness": {
+    "methods": [
+      [
+        "caelum/survival/CaelumContaminationNPC.zs",
+        "CaelumContaminationNPC",
+        "IllnessStep",
+        ""
+      ]
+    ]
+  },
+  "recovery": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "UpdateCombatResourceRecovery",
+        ""
+      ]
+    ]
+  },
+  "offensive_stats": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "UpdateActorOffensiveStatistics",
+        ""
+      ]
+    ]
+  },
+  "health_effects": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "UpdateCombatHealthEffects",
+        ""
+      ]
+    ]
+  },
+  "carbine": {
+    "methods": [
+      [
+        "caelum/equipment/CaelumRangedRules.zs",
+        "CaelumCityCarbine",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "march": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "WalkTo",
+        ""
+      ]
+    ]
+  },
+  "battle_reports": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "ObserveBattle",
+        ""
+      ]
+    ]
+  },
+  "demon": {
+    "methods": [
+      [
+        "caelum/actors/CaelumDemonService.zs",
+        "CaelumDemonService",
+        "Initialize",
+        ""
+      ],
+      [
+        "caelum/actors/CaelumDemonService.zs",
+        "CaelumDemonService",
+        "UpdateBreath",
+        ""
+      ],
+      [
+        "caelum/actors/CaelumDemonService.zs",
+        "CaelumDemonService",
+        "UpdatePotions",
+        ""
+      ]
+    ]
+  },
+  "companion_motion": {
+    "methods": [
+      [
+        "caelum/world/CaelumCompanions.zs",
+        "CaelumCompanionMotion",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "telekinesis": {
+    "methods": [
+      [
+        "caelum/world/CaelumTelekinesis.zs",
+        "CaelumTelekinesisRules",
+        "Physics",
+        ""
+      ]
+    ]
+  },
+  "recognition_audio": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "UpdateCaelumRecognitionSound",
+        ""
+      ]
+    ]
+  },
+  "elemental_status": {
+    "methods": [
+      [
+        "caelum/actors/CaelumElementalStatus.zs",
+        "CaelumElementalStatus",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "tick_appearancehead": {
+    "methods": [
+      [
+        "caelum/character/CaelumAppearanceHead.zs",
+        "CaelumAppearanceHead",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_arrivalhousehold": {
+    "methods": [
+      [
+        "caelum/world/CaelumArrivalHousehold.zs",
+        "CaelumArrivalHousehold",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_batteringram": {
+    "methods": [
+      [
+        "caelum/world/CaelumBatteringRam.zs",
+        "CaelumBatteringRam",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_breakablegate": {
+    "methods": [
+      [
+        "caelum/world/CaelumBreakableGate.zs",
+        "CaelumBreakableGate",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_cannon": {
+    "methods": [
+      [
+        "caelum/world/CaelumCannon.zs",
+        "CaelumCannon",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_clothingpickup": {
+    "methods": [
+      [
+        "caelum/equipment/CaelumClothing.zs",
+        "CaelumClothingPickup",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_craftingstation": {
+    "methods": [
+      [
+        "caelum/crafting/CaelumCraftingStation.zs",
+        "CaelumCraftingStation",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_environmentprop": {
+    "methods": [
+      [
+        "caelum/world/CaelumEnvironmentProps.zs",
+        "CaelumEnvironmentProp",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_equipmentitem": {
+    "methods": [
+      [
+        "caelum/equipment/CaelumEquipmentPickups.zs",
+        "CaelumEquipmentItem",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_gateblocker": {
+    "methods": [
+      [
+        "caelum/world/CaelumBreakableGate.zs",
+        "CaelumGateBlocker",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_hostilemachine": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeEncounter.zs",
+        "CaelumHostileMachine",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_houseresidents": {
+    "methods": [
+      [
+        "caelum/world/CaelumHouseResidents.zs",
+        "CaelumHouseResidents",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_machineoperator": {
+    "methods": [
+      [
+        "caelum/world/CaelumMachineOwnership.zs",
+        "CaelumMachineOperator",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_mandinga": {
+    "methods": [
+      [
+        "caelum/actors/CaelumFolkloreCharacters.zs",
+        "CaelumMandinga",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_movableprop": {
+    "methods": [
+      [
+        "caelum/actors/CaelumMovableProp.zs",
+        "CaelumMovableProp",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_notificationinbox": {
+    "methods": [
+      [
+        "caelum/hud/CaelumNotifications.zs",
+        "CaelumNotificationInbox",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_player": {
+    "methods": [
+      [
+        "caelum/player/CaelumPlayer.zs",
+        "CaelumPlayer",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_portcommander": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortCommander",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_portdefender": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortDefender.zs",
+        "CaelumPortDefender",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_portsiege": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_rentalagent": {
+    "methods": [
+      [
+        "caelum/dialogue/CaelumRentalAgent.zs",
+        "CaelumRentalAgent",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_restbed": {
+    "methods": [
+      [
+        "caelum/world/CaelumRestFurniture.zs",
+        "CaelumRestBed",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_restfurniture": {
+    "methods": [
+      [
+        "caelum/world/CaelumRestFurniture.zs",
+        "CaelumRestFurniture",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_ridinghorse": {
+    "methods": [
+      [
+        "caelum/world/CaelumTransportVehicles.zs",
+        "CaelumRidingHorse",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_searchpoint": {
+    "methods": [
+      [
+        "caelum/actors/CaelumPerceptionMemory.zs",
+        "CaelumSearchPoint",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_siegeencounter": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeEncounter.zs",
+        "CaelumSiegeEncounter",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_stackexposure": {
+    "methods": [
+      [
+        "caelum/survival/CaelumContaminationStack.zs",
+        "CaelumStackExposure",
+        "Tick",
+        ""
+      ]
+    ]
+  },
+  "tick_starcargo": {
+    "methods": [
+      [
+        "caelum/core/CaelumTarotStar.zs",
+        "CaelumStarCargo",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_vehiclepart": {
+    "methods": [
+      [
+        "caelum/world/CaelumTravelVehicles.zs",
+        "CaelumVehiclePart",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "tick_zupaycolossus": {
+    "methods": [
+      [
+        "caelum/actors/CaelumFolkloreCharacters.zs",
+        "CaelumZupayColossus",
+        "Tick",
+        "",
+        "Super.Tick();"
+      ]
+    ]
+  },
+  "event_alchemyevents": {
+    "methods": [
+      [
+        "caelum/crafting/CaelumAlchemyPlacement.zs",
+        "CaelumAlchemyEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_arenaevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumArenaMenu.zs",
+        "CaelumArenaEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_autosaveevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumAutosaveEvents.zs",
+        "CaelumAutosaveEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_conversationresume": {
+    "methods": [
+      [
+        "caelum/ui/CaelumConversationResume.zs",
+        "CaelumConversationResume",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_fermentationevents": {
+    "methods": [
+      [
+        "caelum/crafting/CaelumFermentationPlacement.zs",
+        "CaelumFermentationEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_househubevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumHouseHub.zs",
+        "CaelumHouseHubEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_journalinput": {
+    "methods": [
+      [
+        "caelum/hud/CaelumJournalOverlay.zs",
+        "CaelumJournalInput",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_landsourceevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumLandSources.zs",
+        "CaelumLandSourceEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_mainm00questcontroller": {
+    "methods": [
+      [
+        "caelum/quests/CaelumMainM00QuestController.zs",
+        "CaelumMainM00QuestController",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_massaischeduler": {
+    "methods": [
+      [
+        "caelum/actors/CaelumMassAIScheduler.zs",
+        "CaelumMassAIScheduler",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_menuaudio": {
+    "methods": [
+      [
+        "caelum/ui/CaelumMenuAudio.zs",
+        "CaelumMenuAudio",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_profileevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumProfileEvents.zs",
+        "CaelumProfileEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_profilevacancyevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumProfileVacancy.zs",
+        "CaelumProfileVacancyEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_sessionidentity": {
+    "methods": [
+      [
+        "caelum/world/CaelumSessionIdentity.zs",
+        "CaelumSessionIdentity",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_sessionlifecycleevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumSessionLifecycle.zs",
+        "CaelumSessionLifecycleEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_siegeevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeEncounter.zs",
+        "CaelumSiegeEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_standalonematchevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumStandaloneMatch.zs",
+        "CaelumStandaloneMatchEvents",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_thermalworld": {
+    "methods": [
+      [
+        "caelum/survival/CaelumThermalEnvironment.zs",
+        "CaelumThermalWorld",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_vehicleworld": {
+    "methods": [
+      [
+        "caelum/world/CaelumTravelVehicles.zs",
+        "CaelumVehicleWorld",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "event_worldclockticker": {
+    "methods": [
+      [
+        "caelum/world/CaelumWorldClock.zs",
+        "CaelumWorldClockTicker",
+        "WorldTick",
+        ""
+      ]
+    ]
+  },
+  "victory": {
+    "methods": [
+      [
+        "caelum/world/CaelumSiegeEncounter.zs",
+        "CaelumSiegeEncounter",
+        "ResolveVictory",
+        ""
+      ]
+    ]
+  },
+  "population": {
+    "methods": [
+      [
+        "caelum/actors/CaelumPopulationState.zs",
+        "CaelumPopulationState",
+        "Refresh",
+        ""
+      ]
+    ]
+  },
+  "formation": {
+    "methods": [
+      [
+        "caelum/world/CaelumFormation.zs",
+        "CaelumFormation",
+        "Refresh",
+        ""
+      ]
+    ]
+  },
+  "memory_orders": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCommunication.zs",
+        "CaelumCommunication",
+        "ChooseOrderedFocus",
+        ""
+      ]
+    ]
+  },
+  "noise_propagation": {
+    "methods": [
+      [
+        "caelum/actors/CaelumNoise.zs",
+        "CaelumNoise",
+        "Emit",
+        ""
+      ]
+    ]
+  },
+  "animation_sampling": {
+    "methods": [
+      [
+        "caelum/actors/CaelumEnemyAttackView.zs",
+        "CaelumEnemyAttackView",
+        "WeaponSample",
+        "-1"
+      ]
+    ]
+  },
+  "held_inventory": {
+    "pause_inventory": true
+  },
+  "display_charactersettings": {
+    "methods": [
+      [
+        "caelum/character/CaelumCharacterSettings.zs",
+        "CaelumCharacterSettings",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_debugoverlay": {
+    "methods": [
+      [
+        "caelum/debug/CaelumDebugOverlay.zs",
+        "CaelumDebugOverlay",
+        "UiTick",
+        ""
+      ],
+      [
+        "caelum/debug/CaelumDebugOverlay.zs",
+        "CaelumDebugOverlay",
+        "RenderOverlay",
+        ""
+      ]
+    ]
+  },
+  "display_maplegendevents": {
+    "methods": [
+      [
+        "caelum/hud/CaelumCartography.zs",
+        "CaelumMapLegendEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_hudoverlay": {
+    "methods": [
+      [
+        "caelum/hud/CaelumHUDOverlay.zs",
+        "CaelumHUDOverlay",
+        "UiTick",
+        ""
+      ],
+      [
+        "caelum/hud/CaelumHUDOverlay.zs",
+        "CaelumHUDOverlay",
+        "RenderOverlay",
+        ""
+      ]
+    ]
+  },
+  "display_journaloverlay": {
+    "methods": [
+      [
+        "caelum/hud/CaelumJournalOverlay.zs",
+        "CaelumJournalOverlay",
+        "RenderOverlay",
+        ""
+      ]
+    ]
+  },
+  "display_journalinput": {
+    "methods": [
+      [
+        "caelum/hud/CaelumJournalOverlay.zs",
+        "CaelumJournalInput",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_cardtableevents": {
+    "methods": [
+      [
+        "caelum/trucazo/CaelumCardTableMenu.zs",
+        "CaelumCardTableEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_trucazoevents": {
+    "methods": [
+      [
+        "caelum/trucazo/CaelumTrucazoMenu.zs",
+        "CaelumTrucazoEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_trucoevents": {
+    "methods": [
+      [
+        "caelum/trucazo/CaelumTrucoMenu.zs",
+        "CaelumTrucoEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_menuaudio": {
+    "methods": [
+      [
+        "caelum/ui/CaelumMenuAudio.zs",
+        "CaelumMenuAudio",
+        "RenderOverlay",
+        ""
+      ],
+      [
+        "caelum/ui/CaelumMenuAudio.zs",
+        "CaelumMenuAudio",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_tarotraceevents": {
+    "methods": [
+      [
+        "caelum/ui/CaelumTarotRaceMenu.zs",
+        "CaelumTarotRaceEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_absentarrivalevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumAbsentArrival.zs",
+        "CaelumAbsentArrivalEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_arenaevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumArenaMenu.zs",
+        "CaelumArenaEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_autosaveevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumAutosaveEvents.zs",
+        "CaelumAutosaveEvents",
+        "UiTick",
+        ""
+      ],
+      [
+        "caelum/world/CaelumAutosaveEvents.zs",
+        "CaelumAutosaveEvents",
+        "PostUiTick",
+        ""
+      ]
+    ]
+  },
+  "display_cooperativetimeevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumCooperativeTimeMenu.zs",
+        "CaelumCooperativeTimeEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_cooperativetravelevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumCooperativeTravelMenu.zs",
+        "CaelumCooperativeTravelEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_huntarcanaevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumHuntArcana.zs",
+        "CaelumHuntArcanaEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_mapnoteevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumMapNotes.zs",
+        "CaelumMapNoteEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_profilevacancyevents": {
+    "methods": [
+      [
+        "caelum/world/CaelumProfileVacancy.zs",
+        "CaelumProfileVacancyEvents",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "display_sessionidentity": {
+    "methods": [
+      [
+        "caelum/world/CaelumSessionIdentity.zs",
+        "CaelumSessionIdentity",
+        "UiTick",
+        ""
+      ]
+    ]
+  },
+  "audio_engine": {
+    "sound": true
+  },
+  "collision_callbacks": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "CollidedWith",
+        "",
+        "Super.CollidedWith(other,passive);"
+      ]
+    ]
+  },
+  "damage_pipeline": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "DamageMobj",
+        "Super.DamageMobj(inflictor,source,damage,mod,flags,angle)"
+      ]
+    ]
+  },
+  "resistance_effects": {
+    "methods": [
+      [
+        "caelum/actors/CaelumCombatActor.zs",
+        "CaelumCombatActor",
+        "TakeSpecialDamage",
+        "Super.TakeSpecialDamage(inflictor,source,damage,mod)"
+      ]
+    ]
+  },
+  "siege_walk": {
+    "methods": [
+      [
+        "caelum/world/CaelumPortSiege.zs",
+        "CaelumPortSiege",
+        "WalkTo",
+        ""
+      ]
+    ]
+  },
+  "route_markers": {
+    "park_thinkers": "CaelumSewerEscapeTarget"
+  },
+  "native_dirt_carriers": {
+    "park_thinkers": "CaelumContaminationCarrier"
+  },
+  "connected_water": {
+    "methods": [
+      [
+        "caelum/world/CaelumConnectedWaterWorld.zs",
+        "CaelumConnectedWaterMap",
+        "Sync",
+        ""
+      ]
+    ]
+  },
+  "weather_update": {
+    "methods": [
+      [
+        "caelum/world/CaelumWeather.zs",
+        "CaelumWeatherState",
+        "Sync",
+        ""
+      ]
+    ]
+  },
+  "shop_restock": {
+    "methods": [
+      [
+        "caelum/equipment/CaelumShopRestock.zs",
+        "CaelumShopRestock",
+        "UpdateActive",
+        ""
+      ]
+    ]
+  },
+  "time_skip": {
+    "methods": [
+      [
+        "caelum/world/CaelumTimeSkip.zs",
+        "CaelumTimeSkipState",
+        "PrepareStep",
+        ""
+      ]
+    ]
+  },
+  "calendar_init": {
+    "methods": [
+      [
+        "caelum/world/CaelumCalendar.zs",
+        "CaelumCalendarState",
+        "EnsureCampaign",
+        "true"
+      ]
+    ]
+  },
+  "calendar_schedule": {
+    "methods": [
+      [
+        "caelum/world/CaelumSchedule.zs",
+        "CaelumScheduleState",
+        "Sync",
+        ""
+      ]
+    ]
+  },
+  "clock_advance": {
+    "methods": [
+      [
+        "caelum/world/CaelumWorldClock.zs",
+        "CaelumWorldClock",
+        "AdvanceOnMap",
+        ""
+      ]
+    ]
+  }
+}

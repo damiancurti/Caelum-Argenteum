@@ -59,12 +59,17 @@ class CaelumVisualPerception : Object play
     // Reutilizarla no conserva posiciones entre tics ni cambia los filtros.
     static bool CanSee(CaelumCombatActor observer,Actor candidate,double knownDistance=-1)
     {
+        return SampleSight(observer,candidate,knownDistance);
+    }
+
+    static bool,bool SampleSight(CaelumCombatActor observer,Actor candidate,double knownDistance=-1)
+    {
         if(!Living(observer) || !Living(candidate) || observer==candidate || observer.bDormant
-            || observer.ForcedSleepTics>0 || observer.CombatLucidityPhysicalStunRemaining>0)return false;
-        if(Touching(observer,candidate))return true;
-        if(Abs(observer.DeltaAngle(observer.Angle,observer.AngleTo(candidate)))>CaelumPerceptionData.VISUAL_FIELD_DEGREES/2)return false;
-        if((knownDistance>=0 ? knownDistance : observer.Distance3D(candidate))>Range(observer,candidate))return false;
-        return observer.CheckSight(candidate);
+            || observer.ForcedSleepTics>0 || observer.CombatLucidityPhysicalStunRemaining>0)return false,false;
+        if(Touching(observer,candidate))return true,true;
+        if(Abs(observer.DeltaAngle(observer.Angle,observer.AngleTo(candidate)))>CaelumPerceptionData.VISUAL_FIELD_DEGREES/2)return false,false;
+        if((knownDistance>=0 ? knownDistance : observer.Distance3D(candidate))>Range(observer,candidate))return false,false;
+        return observer.CheckSight(candidate),false;
     }
 
     // La relación real autoriza combatir; nunca se deduce por ropa o apariencia.
@@ -103,7 +108,11 @@ class CaelumVisualPerception : Object play
 
     static double QueryRadius(CaelumCombatActor observer)
     {
-        let population=CaelumPopulationState.Get();
+        return RadiusForPopulation(observer,CaelumPopulationState.Get());
+    }
+
+    static double RadiusForPopulation(CaelumCombatActor observer,CaelumPopulationState population)
+    {
         double height=population!=null ? population.PerceptionMaximumHeight : CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
         return CaelumPhysicsUnits.MapUnits(CaelumPerceptionData.VISUAL_BASE_METERS)
             *InsightFactor(observer)*height/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
@@ -114,21 +123,44 @@ class CaelumVisualPerception : Object play
     // de contacto mantienen dentro de la cota todo contacto fisico posible.
     static bool OutsideGroupReach(CaelumCombatActor observer,Actor candidate,double sightUpper)
     {
-        double reach=sightUpper*Max(0.0,candidate.Height)/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT
-            +Max(0.0,observer.Radius)+Max(0.0,candidate.Radius)+CaelumPerceptionData.CONTACT_MARGIN;
-        return Abs(observer.Pos.X-candidate.Pos.X)>reach || Abs(observer.Pos.Y-candidate.Pos.Y)>reach;
+        double vision=sightUpper*Max(0.0,candidate.Height)/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
+        double contact=Max(0.0,observer.Radius)+Max(0.0,candidate.Radius)+CaelumPerceptionData.CONTACT_MARGIN;
+        // Conservar un margen exterior también al comparar las distancias al cuadrado.
+        double reach=Max(vision,contact)+CaelumPerceptionData.CONTACT_MARGIN;
+        double dx=observer.Pos.X-candidate.Pos.X,dy=observer.Pos.Y-candidate.Pos.Y;
+        return dx*dx+dy*dy>reach*reach;
     }
 
     static Actor Candidate(CaelumCombatActor observer)
+    {return SampleCandidate(observer);}
+
+    // La muestra sólo se entrega a quien retorna por esta misma llamada sin avanzar el mundo.
+    static Actor,bool,bool SampleCandidate(CaelumCombatActor observer)
     {
         let evidence=Evidence(observer);
-        if(observer.PendingTheftTarget!=null && CanSee(observer,observer.PendingTheftTarget))return observer.PendingTheftTarget;
+        bool visible,contact;
+        if(observer.PendingTheftTarget!=null)
+        {
+            [visible,contact]=SampleSight(observer,observer.PendingTheftTarget);
+            if(visible)return observer.PendingTheftTarget,true,contact;
+        }
         Actor current=evidence.PreviousSampleVisible && CaelumPerceptionMemoryData.Fresh(evidence.LastVisualTic) ? evidence.Subject : null;
-        if(Opponent(observer,current) && CanSee(observer,current))return current;
+        if(Opponent(observer,current))
+        {
+            [visible,contact]=SampleSight(observer,current);
+            if(visible)return current,true,contact;
+        }
         if(evidence.CandidateCacheReady && evidence.CandidateCacheTic==level.time)
-            return Opponent(observer,evidence.CandidateCache) && CanSee(observer,evidence.CandidateCache) ? evidence.CandidateCache : null;
+        {
+            if(Opponent(observer,evidence.CandidateCache))
+            {
+                [visible,contact]=SampleSight(observer,evidence.CandidateCache);
+                if(visible)return evidence.CandidateCache,true,contact;
+            }
+            return null,false,false;
+        }
         Actor nearest;double best=1e30;
-        CaelumCombatActor ally;double allyDistance=1e30;
+        CaelumCombatActor ally;double allyDistance=1e30;bool allyContact;
         let group=CaelumCommunication.CandidatesFor(observer);
         if(group!=null)
         {
@@ -145,6 +177,9 @@ class CaelumVisualPerception : Object play
             {
                 let candidate=group.Candidates[i];
                 if(candidate==null)continue;
+                // En un solo grupo de portales cada eje es una cota inferior de Distance3D.
+                if(nearest!=null && readOnlyRelation && sightUpper>=0
+                    && (Abs(observer.Pos.X-candidate.Pos.X)>best || Abs(observer.Pos.Y-candidate.Pos.Y)>best))continue;
                 if(readOnlyRelation && sightUpper>=0 && OutsideGroupReach(observer,candidate,sightUpper))continue;
                 if(!Opponent(observer,candidate))continue;
                 if(!readOnlyRelation && sightUpper>=0 && OutsideGroupReach(observer,candidate,sightUpper))continue;
@@ -155,13 +190,19 @@ class CaelumVisualPerception : Object play
             {
                 let entry=group.Members[i];let friend=entry!=null ? entry.Body : null;
                 if(friend==observer || !Living(friend))continue;
+                if(ally!=null && sightUpper>=0
+                    && (Abs(observer.Pos.X-friend.Pos.X)>allyDistance || Abs(observer.Pos.Y-friend.Pos.Y)>allyDistance))continue;
                 if(sightUpper>=0 && OutsideGroupReach(observer,friend,sightUpper))continue;
                 double distance=observer.Distance3D(friend);
-                if(distance<allyDistance && CanSee(observer,friend,distance)){ally=friend;allyDistance=distance;}
+                if(distance<allyDistance)
+                {
+                    [visible,contact]=SampleSight(observer,friend,distance);
+                    if(visible){ally=friend;allyDistance=distance;allyContact=contact;}
+                }
             }
-            if(ally!=null)CaelumCommunication.ObserveAlly(observer,ally);
+            if(ally!=null)CaelumCommunication.ObserveAlly(observer,ally,readOnlyRelation,allyContact);
             evidence.CandidateCache=nearest;evidence.CandidateCacheTic=level.time;evidence.CandidateCacheReady=true;
-            return nearest;
+            return nearest,false,false;
         }
         // #851: la cota compartida también descarta vecinos locales invisibles.
         // Las relaciones con migración conservan su consulta antes del descarte.
@@ -171,10 +212,11 @@ class CaelumVisualPerception : Object play
         bool readOnlyLocalRelation=!(observer is "CaelumAnchoredResident")
             && !(observer is "CaelumSummonedZupay")
             && !(observer is "CaelumTarotAutomaton") && !(observer is "CaelumTarotClone");
-        let local=BlockThingsIterator.Create(observer,QueryRadius(observer));
+        let local=BlockThingsIterator.Create(observer,RadiusForPopulation(observer,localPopulation));
         while(local.Next())
         {
             let candidate=local.thing;
+            if(candidate==observer || !Living(candidate))continue;
             if(readOnlyLocalRelation && localSightUpper>=0 && candidate!=null && OutsideGroupReach(observer,candidate,localSightUpper))continue;
             bool localOpponent=Opponent(observer,candidate);
             if(!readOnlyLocalRelation && localSightUpper>=0 && candidate!=null && OutsideGroupReach(observer,candidate,localSightUpper))continue;
@@ -194,10 +236,9 @@ class CaelumVisualPerception : Object play
         }
         // Los guardias estacionados carecen de blockmap. Reutilizar la lista
         // tipada del censo compartido; jamás iniciar otro recorrido global.
-        let population=CaelumPopulationState.Get();
-        if(population!=null)for(int i=0;i<population.UnlinkedGuards.Size();i++)
+        if(localPopulation!=null)for(int i=0;i<localPopulation.UnlinkedGuards.Size();i++)
         {
-            let entry=population.UnlinkedGuards[i];
+            let entry=localPopulation.UnlinkedGuards[i];
             let candidate=entry!=null ? entry.Body : null;
             if(!Opponent(observer,candidate))continue;
             double distance=observer.Distance3D(candidate);
@@ -206,28 +247,34 @@ class CaelumVisualPerception : Object play
         }
         if(ally!=null)CaelumCommunication.ObserveAlly(observer,ally);
         evidence.CandidateCache=nearest;evidence.CandidateCacheTic=level.time;evidence.CandidateCacheReady=true;
-        return nearest;
+        return nearest,false,false;
     }
 
-    static bool Identify(CaelumCombatActor observer,Actor candidate)
+    static bool Identify(CaelumCombatActor observer,Actor candidate,bool sampled=false,bool contact=false)
     {
         if(observer==null)return false;
         if(candidate is "CaelumSearchPoint")return false;
         if(observer.IsCaelumMassDiagnosticActor())return candidate!=null;
-        return Evidence(observer).Observe(observer,candidate) && CaelumCommunication.MayEngage(observer,candidate);
+        return Evidence(observer).Observe(observer,candidate,sampled,contact) && CaelumCommunication.MayEngage(observer,candidate);
     }
 
     static Actor Acquire(CaelumCombatActor observer,Actor hint=null)
     {
         let evidence=Evidence(observer);let memory=evidence.GetMemory();
+        bool sampled,contact;
         Actor candidate=CaelumTarotEmperor.CommandCandidate(observer);
         if(candidate==null)
         {
             memory.ChooseFocus(observer);
             if(memory.HasFocus(observer))candidate=memory.Focus;
-            else candidate=hint!=null && CanSee(observer,hint) ? hint : Candidate(observer);
+            else
+            {
+                if(hint!=null)[sampled,contact]=SampleSight(observer,hint);
+                if(sampled)candidate=hint;
+                else [candidate,sampled,contact]=SampleCandidate(observer);
+            }
         }
-        if(Identify(observer,candidate) && Opponent(observer,candidate))
+        if(Identify(observer,candidate,sampled,contact) && Opponent(observer,candidate))
         {memory.Focus=candidate;memory.ClearGoal(observer);return candidate;}
         return null;
     }

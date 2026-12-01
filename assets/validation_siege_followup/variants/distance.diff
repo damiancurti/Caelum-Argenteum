@@ -1,0 +1,12 @@
+--- a/caelum/actors/CaelumVisualPerception.zs
++++ b/caelum/actors/CaelumVisualPerception.zs
+@@ -126,3 +126,6 @@
+-        double reach=sightUpper*Max(0.0,candidate.Height)/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT
+-            +Max(0.0,observer.Radius)+Max(0.0,candidate.Radius)+CaelumPerceptionData.CONTACT_MARGIN;
+-        return Abs(observer.Pos.X-candidate.Pos.X)>reach || Abs(observer.Pos.Y-candidate.Pos.Y)>reach;
++        double vision=sightUpper*Max(0.0,candidate.Height)/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
++        double contact=Max(0.0,observer.Radius)+Max(0.0,candidate.Radius)+CaelumPerceptionData.CONTACT_MARGIN;
++        // Conservar un margen exterior también al comparar las distancias al cuadrado.
++        double reach=Max(vision,contact)+CaelumPerceptionData.CONTACT_MARGIN;
++        double dx=observer.Pos.X-candidate.Pos.X,dy=observer.Pos.Y-candidate.Pos.Y;
++        return dx*dx+dy*dy>reach*reach;

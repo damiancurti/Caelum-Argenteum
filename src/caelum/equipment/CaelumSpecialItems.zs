@@ -167,11 +167,33 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
     CaelumFoodLots FoodLots;
     CaelumFoodClock FoodClock;
     int FoodSchemaRevision;
+    int MineralVisualType, MineralFormStamp;
+
+    void CopyMineralForm(CaelumMaterialPickup copy)
+    {
+        if(copy==null || copy==self)return;
+        copy.MineralVisualType=MineralVisualType;
+        copy.MineralFormStamp=MineralFormStamp;
+    }
+
+    int GroundMineralFrame()
+    {
+        int kind=GetSpecialType();
+        if(MineralVisualType!=kind || MineralFormStamp==0)
+        {
+            MineralVisualType=kind;
+            // El sello positivo conserva la forma si se divide, carga o suelta la pila.
+            bool mineral=CaelumLooseMineralForms.Contains(kind);
+            MineralFormStamp=1+(mineral?CaelumWorldPropAppearance.SiteForm(Pos):0);
+        }
+        return MineralFormStamp-1;
+    }
 
     override Inventory CreateCopy(Actor other)
     {
         CaelumFoodInventory.Reconcile(self);
         let copy=CaelumMaterialPickup(Super.CreateCopy(other));
+        CopyMineralForm(copy);
         if(copy==self)CaelumContaminationStack.KeepOldest(self);
         if(copy==self && FoodLots!=null && Amount<FoodLots.Units())FoodLots=FoodLots.CopyOldest(Amount);
         if(copy!=null && copy!=self)CaelumFoodInventory.Transfer(self,copy,copy.Amount,true);
@@ -181,6 +203,7 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
     {
         CaelumFoodInventory.Reconcile(self);let previousOwner=Owner;
         let copy=Super.CreateTossable(quantity);
+        CopyMineralForm(CaelumMaterialPickup(copy));
         if(copy!=null && copy!=self)CaelumFoodInventory.Transfer(self,copy,copy.Amount,true);
         if(copy!=null)CaelumFoodInventory.Relocate(copy);
         CaelumActorMaintenance.InventoryChanged(previousOwner);return copy;
@@ -237,6 +260,7 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
             rest.LimboQuotaReserved = prepaid;
             rest.LimboQuotaPlayer = user.PlayerNumber();
             rest.bDropped = true;
+            CopyMineralForm(rest);
             rest.UpdateMaterialVisuals();
         }
         user.RefreshSocialJournalSnapshot();
@@ -386,17 +410,19 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
         return GetMaterialIconPathForType(GetSpecialType());
     }
 
-    String GetMaterialSpriteName()
+    static clearscope String MaterialSpriteName(int material)
     {
-        switch (GetSpecialType())
+        switch (material)
         {
             case CaelumConstants.MATERIAL_STAFF_BASE: return "CSTF";
             case CaelumConstants.MATERIAL_BELL_BASE: return "CBEL";
             case CaelumConstants.MATERIAL_BOOK_BASE: return "CBOO";
             case CaelumConstants.MATERIAL_STATUETTE_BASE: return "CSTA";
-            default: return String.Format("M%03d", GetSpecialType());
+            default: return String.Format("M%03d", material);
         }
     }
+
+    String GetMaterialSpriteName() { return MaterialSpriteName(GetSpecialType()); }
 
     void UpdateMaterialVisuals()
     {
@@ -410,7 +436,7 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
             Scale.X = 0.25;
             Scale.Y = 0.25;
             sprite = GetSpriteIndex(GetMaterialSpriteName());
-            frame = 0;
+            frame = GroundMineralFrame();
         }
     }
 
@@ -761,10 +787,17 @@ class CaelumSilverKey : CaelumWeightedKey
         Scale 0.125;
     }
 
+    override void Tick()
+    {
+        Super.Tick();
+        // Las partidas antiguas conservan la misma llave con el anterior cuadro A.
+        if (Owner == null && !bDestroyed && frame != 3) frame = 3;
+    }
+
     override int GetKeyType()
     {
         return CaelumConstants.KEY_SILVER;
     }
 
-    States { Spawn: CKEY A -1; Stop; }
+    States { Spawn: CKEY D -1; Stop; }
 }

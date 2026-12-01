@@ -294,7 +294,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "1d8baace897f3a786c92c7f1210a1f2e6818258f3e80582d1ef48519e4754dbf",
+    "DESIGN.json": "cb0e8e3900178aae149f60976995d499e2999445e2163e2408e1e5ff1d834243",
     "PROVENANCE.json": "a394355d8dc359d1d82cf281b2d008a0ca3df7de64090c3c1e864c0deac7d071"
   },
   "external_source_sha256": {
@@ -303,7 +303,7 @@
     "src/caelum/crafting/CaelumRecipeLearning.zs": "a02fa0c0bafdf03b93d3e9695343f5580277ac99f8fb7f60dc33b8b023f2c6ff",
     "src/caelum/data/hygiene_resources.textures": "554791a8da7242257380c50b64dcc801c23dc647a7caed4d43ec78b09e17ae99",
     "src/caelum/equipment/CaelumHygieneSupplies.zs": "54094eb1fcdd350c402747785da37cf8b0a64a8b3923ca737afc79d989494b48",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/graphics/caelum/icons/ca_book.png": "02457fa302004e61899e38293c0fe3148deac32b2f541f1506f9a6b4fea42acd",
     "src/graphics/caelum/icons/ca_key.png": "fdb427311193fc58482ce8c0dbf06c955783759d08b21a7b08dcfe2662fa03c8",
     "src/graphics/caelum/icons/ca_sealed_letter.png": "4d1ad062fb402dfd25636364671c912416d1104fce579aa0a46375c6cb1e99dc",

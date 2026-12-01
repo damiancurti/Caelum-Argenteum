@@ -2,14 +2,18 @@
 
 Documentation version: **5.18.61** - 2026-12-01.
 
+5.18.60: scenery/minerals (#1014).
+
+5.18.59: carried-object illustrations (#1013).
+
 Domestic fauna (#1015).
 
 5.18.55–56: model materials, modular sprites (#1006–1007).
 
-5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks recorded in HISTORY.
+5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 Integration: validation_v5_17_123/integration-decision.json.
-Full siege below FPS target. LegacyMap02Revision5 retained.
+#1012 siege below target. LegacyMap02Revision5 retained.
 **#403 scope:** independent MAP01-MAP03 beta; existing modes/limits,
 separate GZDoom4.14.2, current audio,19reserved tracks. Separate commits/tests/PRs;
  Later campaign needs authoring.
@@ -344,12 +348,12 @@ Prisoners match their source character's combat stats, follow/fight alongside
 the player and extract alive through an exit before the MAP02 boss; they do
 not fight that boss. At the port, each grants +10 reputation with its own
 faction and a fixed 25 gold coins once, independent of character size.
-The latest #10/#14 author decision supersedes the former weapon-price formula.
+#10/#14 supersede the former weapon-price formula.
 The #15 fronts and #80 powers are integrated; Tarot author checks passed 2026-10-04.
 Siege rules retain their separate acceptance.
 Prisoner source/faction mapping: Caella/Unitarians, Ronnie/Federals,
 Rulo/Free Peoples, Argento/Cult of the Tarot; do not reassign mansion NPCs.
-PROJECT owns scope/dependencies; HISTORY preserves earlier evidence.
+PROJECT owns scope/dependencies. HISTORY preserves evidence.
 
 Layout/reading: AGENTS.md.
 

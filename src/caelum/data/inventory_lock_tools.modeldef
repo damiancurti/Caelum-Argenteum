@@ -1,0 +1,27 @@
+// #1013: formas propias del candado y las ganzuas. CKEY A conserva la llave de par.
+Model CaelumLockItem
+{
+    Path "models/caelum/inventory/lock_tools"
+    Model 0 "padlock.md3"
+    Scale 1 1 1
+    CorrectPixelStretch
+    FrameIndex CKEY B 0 0
+}
+Model CaelumLockItem
+{
+    Path "models/caelum/inventory/lock_tools"
+    Model 0 "picks.md3"
+    Scale 1 1 1
+    CorrectPixelStretch
+    FrameIndex CKEY C 0 0
+}
+Model CaelumSilverKey
+{
+    Path "models/caelum"
+    Model 0 "inventory/documents/key.md3"
+    SurfaceSkin 0 0 "world/mate/silver.png"
+    Scale 1 1 1
+    CorrectPixelStretch
+    FrameIndex CKEY A 0 0
+    FrameIndex CKEY D 0 0
+}
