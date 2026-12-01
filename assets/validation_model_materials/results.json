@@ -1,0 +1,113 @@
+{
+  "issue": 1006,
+  "head": "6663c7483e4aa7ae4c3bee8288620ecc316a1779",
+  "package_sha256": "6efab9aa2626260b8cb9ed6b3cfe1783cb0b23dfcd87c9fc4529e2d59995cca2",
+  "verified_packaged_pngs": 322,
+  "native_runtime_resolved": 322,
+  "registered_face_cells_preserved": 792,
+  "tier_pages": 28,
+  "ground_tier_pixels_beyond_specular_mask_changed": 0,
+  "ground_tier_pixels_beyond_specular_mask_checked": 1236536,
+  "native_hall": {
+    "performers": 107,
+    "players": 14,
+    "enemy_roster": 91,
+    "rest_pilot": 1,
+    "palomo": 1,
+    "resident_shortcut": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      107
+    ],
+    "troop_shortcut": [
+      82,
+      83,
+      84,
+      85
+    ],
+    "guard_faces": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "minimum_frame_changes": 55,
+    "samples_per_modular_gesture": 5,
+    "fixture_sha256": "8eb9edc7572bf3b77e5cc70acb9f57f68cdc47981d0fe4bc4d7bc949f6d444eb"
+  },
+  "controlled_model_screenshots": {
+    "CaelumPlayer": {
+      "visible": 19835,
+      "changed": 10639,
+      "percent": 53.6,
+      "max_change": 65
+    },
+    "CaelumMandinga": {
+      "visible": 34346,
+      "changed": 17853,
+      "percent": 52.0,
+      "max_change": 57
+    },
+    "CaelumZupayColossus": {
+      "visible": 38430,
+      "changed": 21810,
+      "percent": 56.8,
+      "max_change": 54
+    },
+    "CaelumTravelBandit": {
+      "visible": 17336,
+      "changed": 9202,
+      "percent": 53.1,
+      "max_change": 55
+    }
+  },
+  "controlled_equipment_screenshots": {
+    "f0-s0-k0-t2-g0.png": {
+      "delta2": 4163,
+      "delta4": 3136,
+      "delta8": 563
+    },
+    "f0-s0-k0-t3-g1.png": {
+      "delta2": 7914,
+      "delta4": 6254,
+      "delta8": 1703
+    },
+    "f0-s3-k1-t2-g0.png": {
+      "delta2": 50047,
+      "delta4": 16124,
+      "delta8": 5727
+    },
+    "f0-s3-k1-t2-g1.png": {
+      "delta2": 75870,
+      "delta4": 27769,
+      "delta8": 10466
+    },
+    "f0-s2-k0-t3-g1.png": {
+      "delta2": 50145,
+      "delta4": 37559,
+      "delta8": 13382
+    },
+    "f0-s1-k1-t2-g0.png": {
+      "delta2": 36417,
+      "delta4": 27795,
+      "delta8": 13743
+    },
+    "f0-s1-k1-t3-g1.png": {
+      "delta2": 46482,
+      "delta4": 34146,
+      "delta8": 10463
+    }
+  },
+  "native_audio": "-nosound",
+  "model_contact_sheet": "comparacion-final/materiales-en-juego.jpg",
+  "validate_project": {
+    "version": "5.18.55",
+    "errors": []
+  }
+}
