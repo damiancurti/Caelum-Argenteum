@@ -3658,7 +3658,7 @@
     "src/graphics/caelum/icons/materials/ca_material_wind_essence.png": "1101f4a264224ba2c0d5c695c901026bae02cba2eb584dff010583e0cdf5b036",
     "src/graphics/caelum/icons/materials/ca_material_quintessence.png": "98b59cad87ddeba0859e583b83f426430da0f6dabf4baab1c647f40f016675a8",
     "assets/manifests/sprites_v4.json": "1eb337e47bda4d1fafd976001512da49f43c891ce80360580b0c7a0a90238e48",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04"
+    "src/caelum/equipment/CaelumSpecialItems.zs": "c06cdd4cc3fa9378a0b7042485684419b196542c829d5be416b6b4835582c03a"
   },
   "dimensions_note": "Editable art coordinates and curve sampling only, traced from the five owned128px icon silhouettes; the original opaque icon envelope determines native scale. Preserve actor scale/collision and all fifteen type/tier cases. Elemental surrounds, including the quintessence orbit/satellites, are static decorative mesh volumes with no new gameplay, particle, dynamic-light or acquisition rules. These are crafting materials, not Tarot essences."
 }

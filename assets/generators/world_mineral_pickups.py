@@ -15,6 +15,7 @@ from character_mesh_frames import Surface, encode, read_model
 from generate_environment_models import Mesh
 from generate_world_prop_forms import SRC,MODEL_DIR,ROOT,asset_write
 from world_prop_forms import Original
+from world_mineral_facets import PALETTES, face_uv, paint
 
 REG=ROOT/"assets/source/art/world_prop_forms/LOOSE_MINERALS.json"
 FRAMES=SRC/"caelum/data/world_mineral_pickups.modeldef"
@@ -78,7 +79,7 @@ def sculpt(num,stem,form):
     return mesh
 
 
-def native(mesh,source_span,original_scale):
+def native(mesh,source_span,original_scale,mineral):
     verts=np.array(mesh.vertices)
     low,high=verts.min(0),verts.max(0)
     span=high-low
@@ -92,8 +93,12 @@ def native(mesh,source_span,original_scale):
     surfs=[]
     for mat,tri in groups.items():
         assert (SRC/mat).is_file(),mat
-        ids,faces=np.unique(np.array(tri).ravel(),return_inverse=True)
-        surfs.append(Surface(verts[ids][None,:,:],faces.reshape(-1,3),np.array(mesh.uvs)[ids],mat))
+        material="host" if mat.endswith("/rock_granite.png") else mineral
+        shader=(MODEL_DIR/f"facet_{material}.png").as_posix()
+        corners=verts[np.array(tri)]
+        faces=np.arange(3*len(tri),dtype=int).reshape(-1,3)
+        uvs=np.array([face_uv(face,i,material) for i,face in enumerate(corners)]).reshape(-1,2)
+        surfs.append(Surface(corners.reshape(1,-1,3),faces,uvs,shader))
     return surfs
 
 
@@ -113,6 +118,8 @@ def with_offset(png,x,y):
 
 def generate(check=False):
     texture=(SRC/"TEXTURES").read_text()+"\n"+(SRC/"caelum/data/chemistry_resources.textures").read_text()
+    for material in PALETTES:
+        asset_write(SRC/MODEL_DIR/f"facet_{material}.png",paint(material),check)
     defs=[];report={}
     for num,path,modelscale in donor_rows():
         if path.suffix==".md3":
@@ -127,13 +134,14 @@ def generate(check=False):
         hashes=[]
         for form,letter in enumerate("BC",1):
             name=f"loose_{path.stem}_{form}"
-            packed=encode(name,native(sculpt(num,path.stem,form),np.ptp(points,axis=0),modelscale))
+            mineral=path.stem.removeprefix("raw_").removesuffix("_gem")
+            packed=encode(name,native(sculpt(num,path.stem,form),np.ptp(points,axis=0),modelscale,mineral))
             out=MODEL_DIR/(name+".md3")
             asset_write(SRC/out,packed,check)
             asset_write(SRC/f"sprites/caelum/loose_minerals/M{num:03d}{letter}0.png",fallback,check)
             hashes.append(sha256(packed).hexdigest())
             defs.append(f'Model CaelumMaterialPickup {{ Path "{MODEL_DIR.as_posix()}" Model 0 "{name}.md3" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex M{num:03d} {letter} 0 0 }}')
-        report[str(num)]={"source":path.as_posix(),"original_model_scale":modelscale,"icon":icon,"forms_sha256":hashes}
+        report[str(num)]={"source":path.as_posix(),"original_model_scale":modelscale,"icon":icon,"facet_sha256":sha256(paint(mineral)).hexdigest(),"forms_sha256":hashes}
     assert len(report)==17,len(report)
     numbers=sorted(map(int,report))
     lines=["// Identidades de minerales con tres cuadros físicos en el suelo.",

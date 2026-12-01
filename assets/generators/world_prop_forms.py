@@ -169,8 +169,8 @@ def furniture(source, form):
     def rod(a,b,r,mat=wood,sides=8):
         mesh.add_frustum(mat,tuple(a),tuple(b),r,r*.88,sides)
     if any(s in stem for s in ("chair","sofa","table","dining","desk","bed","bookcase","shelf")):
-        # Preserve seat, headrest and tabletop heights. Shape the lower legs
-        # as a swept cabriole or an inward taper with joined cross stretchers.
+        # Straight stretchers or diagonal braces meet the original supports
+        # beneath the seat or tabletop without shifting their usable height.
         for side in (-1,1):
             xx=source.mid[0]+side*width*.37
             front=source.mid[2]+depth*.35
