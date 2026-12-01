@@ -39,11 +39,15 @@ class CaelumVisualEvidence : Object play
         LastDecayTic=level.time;
     }
 
-    bool Observe(CaelumCombatActor observer,Actor candidate)
+    bool Observe(CaelumCombatActor observer,Actor candidate,bool sampled=false,bool sampledContact=false)
     {
         Decay();
         bool visible,contact;
-        [visible,contact]=CaelumVisualPerception.SampleSight(observer,candidate);
+        // CheckSight puede consumir azar ante un blanco invisible. Mantener esas dos tiradas.
+        if(sampled && candidate!=null && (sampledContact || (!candidate.bInvisible && !candidate.bMInvisible
+            && candidate.Alpha>=1 && candidate.GetRenderStyle()==STYLE_Normal)))
+        {visible=true;contact=sampledContact;}
+        else [visible,contact]=CaelumVisualPerception.SampleSight(observer,candidate);
         if(visible)
         {
             bool same=Subject==candidate && PreviousSampleVisible;

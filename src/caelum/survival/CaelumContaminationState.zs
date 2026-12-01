@@ -129,7 +129,7 @@ class CaelumContaminationStorage : Object play
         if(npc!=null){npc.ContaminationBody=carrier.State;npc.ContaminationBodyReady=true;}
         return carrier.State;
     }
-    static double Value(Actor body)
+    static double Value(Actor body,double nativeContactStamp=-1)
     {
         CaelumContaminationState entry;
         // Las piezas medidas no pueden ser pilas, cofres remotos ni jugadores.
@@ -145,7 +145,16 @@ class CaelumContaminationStorage : Object play
         }
         // Contacto/recogida pueden ocurrir antes del primer tic tras cargar.
         // Cerrar primero el intervalo guardado o cargado, sin buscar otros actores.
-        if(entry!=null && entry.Exposure!=null)entry.Exposure.SettleNow();
+        if(entry!=null && entry.Exposure!=null)
+        {
+            let exposure=entry.Exposure;
+            // La pareja ya leyó el reloj en este mismo Tick. Cada extremo lee
+            // su concentración actual, incluso cuando otro enlace la acaba de cambiar.
+            if(nativeContactStamp>=0 && exposure.Ready && exposure.Body==body
+                && exposure.GetClassName()=='CaelumContaminationObject')
+                exposure.SettleReadyAt(nativeContactStamp,true);
+            else exposure.SettleNow();
+        }
         return entry!=null && entry.Revision>=CaelumContaminationData.STATE_REVISION
             ? entry.Concentration : 0;
     }
@@ -197,9 +206,9 @@ class CaelumContaminationStorage : Object play
         if(body is 'CaelumCombatActor')return CaelumContaminationRules.BodyDoseFactor(body.Mass);
         return 1;
     }
-    static void TransferNativeParts(Actor first,Actor second,double area,double seconds)
+    static void TransferNativeParts(Actor first,Actor second,double area,double seconds,double stamp=-1)
     {
-        double a=Value(first),b=Value(second);
+        double a=Value(first,stamp),b=Value(second,stamp);
         if(a>b)Set(second,CaelumContaminationRules.AfterContact(b,a,area,seconds,1));
         else if(b>a)Set(first,CaelumContaminationRules.AfterContact(a,b,area,seconds,1));
     }

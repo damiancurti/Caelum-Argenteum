@@ -150,7 +150,7 @@ class CaelumContaminationContact : Thinker
         ClockReady=world!=null && world.ReferenceClock!=null;
         if(ClockReady)LastStamp=CaelumThermalRuntime.Stamp(world.ReferenceClock);
     }
-    void Exchange(double seconds)
+    void Exchange(double seconds,double worldStamp=-1)
     {
         int a=CaelumConstants.ARMOR_SLOT_BODY,b=a;
         double area=CaelumContaminationData.BODY_CONTACT_M2;
@@ -161,7 +161,7 @@ class CaelumContaminationContact : Thinker
         // Las piezas de portón y vehículo usan el portador nativo, sin ropa ni pilas.
         if(CaelumContaminationStorage.NativeCarrierBody(First) && CaelumContaminationStorage.NativeCarrierBody(Second))
         {
-            CaelumContaminationStorage.TransferNativeParts(First,Second,area,seconds);
+            CaelumContaminationStorage.TransferNativeParts(First,Second,area,seconds,worldStamp);
             return;
         }
         FirstPoint=CaelumContaminationCombat.Exterior(First,a,FirstPoint);
@@ -180,6 +180,6 @@ class CaelumContaminationContact : Thinker
         if(!ClockReady){Rebase();return;}
         double now=CaelumThermalRuntime.Stamp(world.ReferenceClock);
         double seconds=Max(0.0,now-LastStamp);LastStamp=now;
-        if(seconds>0)Exchange(seconds);
+        if(seconds>0)Exchange(seconds,now);
     }
 }

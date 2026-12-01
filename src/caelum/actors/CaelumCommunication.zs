@@ -171,12 +171,12 @@ class CaelumCommunication : Object play
     }
 
     // Esta muestra procede de la consulta visual ya existente, no de otro censo.
-    static void ObserveAlly(CaelumCombatActor observer,CaelumCombatActor candidate)
+    static void ObserveAlly(CaelumCombatActor observer,CaelumCombatActor candidate,bool sampled=false,bool contact=false)
     {
         if(!Eligible(observer,candidate))return;
         let communication=StateFor(observer);
         if(communication.AllyEvidence==null){communication.AllyEvidence=new("CaelumVisualEvidence");communication.AllyEvidence.Initialize();}
-        if(!communication.AllyEvidence.Observe(observer,candidate))return;
+        if(!communication.AllyEvidence.Observe(observer,candidate,sampled,contact))return;
         communication.RememberedAlly=candidate;communication.AllyPosition=candidate.Pos;communication.AllyObservedTic=level.time;
     }
 
