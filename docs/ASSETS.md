@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+## 5.18.59 - Carried object illustrations (#1013)
+
+`assets/generators/bake_inventory_objects.py` reads native inventory MODELDEF registrations and projects their MD3 and OBJ surfaces, texture coordinates and active materials. Its manifest records the model, texture dependencies, camera and PNG hash for each illustration. Different denominations represented by the same coin model share its picture. The three javelin ammunition models retain separate pictures despite their shared CJAV sprite. The carried Tarot deck uses the approved card back. The player sees the model for carried furniture and the open, closed or locked chest. Quick use and mate preparation draw the carried item with the same model artwork. Repair and dismantling show the selected item's own type, slot and tier. The three padlock sizes share a chamfered body and curved shackle. A separate pair of picks has two bent steel tips. Paired and master keys retain the original key silhouette. The silver key uses the game's silver metal on its original shaft and bow.
 
 ## 5.18.56 - Sprites from native models (#1007)
 

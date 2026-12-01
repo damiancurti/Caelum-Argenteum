@@ -2482,6 +2482,7 @@ class CaelumInventoryService : Object play
     {
         if (!CaelumPlayerAuthority.CanMutate(user)) return;
         user.FormalInventoryRowKind[row] = -1;
+        user.FormalInventoryRowArtClass[row] = 'None';
         user.FormalInventoryRowType[row] = -1;
         user.FormalInventoryRowArmorSlot[row] = -1;
         user.FormalInventoryRowTier[row] = 0;
@@ -2508,6 +2509,7 @@ class CaelumInventoryService : Object play
         if (entry == null) { return; }
         int kind = user.GetFormalInventoryEntryKind(entry);
         user.FormalInventoryRowKind[row] = kind;
+        user.FormalInventoryRowArtClass[row] = entry.GetClassName();
         if(CaelumFoodInventory.IsFood(entry))
         {
             CaelumFoodInventory.Reconcile(entry);let lots=CaelumFoodInventory.GetLots(entry);
@@ -2538,6 +2540,7 @@ class CaelumInventoryService : Object play
         let cargo=CaelumChestCargo(entry);
         if(cargo!=null)
         {
+            if(cargo.Chest!=null)user.FormalInventoryRowArtClass[row]=Name(cargo.Chest.StorageVisualClass());
             user.FormalInventoryRowType[row]=cargo.Chest!=null ? cargo.Chest.StorageDisplayType() : CaelumContainerRules.MEDIUM;
             user.FormalInventoryRowAmount[row]=1;user.FormalInventoryRowInMagicBox[row]=cargo.InMagicBox;return;
         }
@@ -2610,6 +2613,7 @@ class CaelumInventoryService : Object play
     {
         if (!CaelumPlayerAuthority.CanMutate(user)) return;
         if (entry != null && entry.Owner != user) return;
+        user.EquipmentShowsFormalArt = entry != null && entry == user.FormalInventoryArtEntry;
         user.EquipmentSelectionItemId = 0;
         if (entry == null) { return; }
         int kind = user.GetFormalInventoryEntryKind(entry);
@@ -2689,6 +2693,8 @@ class CaelumInventoryService : Object play
             user.ClearFormalInventoryRow(row);
         }
 
+        user.FormalInventoryArtEntry = null;
+        user.EquipmentShowsFormalArt = false;
         if (user.FormalInventoryEntryCount <= 0)
         {
             user.FormalInventorySelectionIndex = 0;
@@ -2720,11 +2726,11 @@ class CaelumInventoryService : Object play
         {
             int entryIndex = user.FormalInventoryVisibleStart + row;
             if (entryIndex >= user.FormalInventoryEntryCount) { break; }
-            user.FillFormalInventoryRow(row, user.GetFormalInventoryEntryAt(entryIndex));
+            let entry = user.GetFormalInventoryEntryAt(entryIndex);
+            user.FillFormalInventoryRow(row, entry);
+            if (entryIndex == user.FormalInventorySelectionIndex) user.FormalInventoryArtEntry = entry;
         }
-        user.ApplyFormalInventorySelection(
-            user.GetFormalInventoryEntryAt(user.FormalInventorySelectionIndex)
-        );
+        user.ApplyFormalInventorySelection(user.FormalInventoryArtEntry);
     }
 
     static void CycleFormalInventorySelection(CaelumPlayer user, int direction)
@@ -4563,7 +4569,7 @@ class CaelumInventoryService : Object play
         user.RefreshCraftingPreview();
     }
 
-    static Name GetConsumableClassName(CaelumPlayer user, int consumableType)
+    static clearscope Name GetConsumableClassName(CaelumPlayer user, int consumableType)
     {
         if(CaelumMealData.IsMeal(consumableType))return CaelumMealData.ItemClass(consumableType);
         if(consumableType==CaelumCampData.POT_CONSUMABLE)return CaelumCampData.ItemClass(1);
@@ -4611,7 +4617,7 @@ class CaelumInventoryService : Object play
         }
     }
 
-    static Name GetAmmunitionClassName(CaelumPlayer user, int ammunitionType)
+    static clearscope Name GetAmmunitionClassName(CaelumPlayer user, int ammunitionType)
     {
         switch (ammunitionType)
         {
@@ -4632,7 +4638,7 @@ class CaelumInventoryService : Object play
         }
     }
 
-    static Name GetSpecialItemClassName(CaelumPlayer user, int specialCategory, int specialType)
+    static clearscope Name GetSpecialItemClassName(CaelumPlayer user, int specialCategory, int specialType)
     {
         if (specialCategory == CaelumConstants.EQUIPMENT_KIND_CURRENCY)
         {

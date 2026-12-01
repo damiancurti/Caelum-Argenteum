@@ -146,9 +146,8 @@ class CaelumCraftingBrowser : Object play
         let item = user.FindNativeEquipmentItemById(SelectedWeaponId);
         if (!Accessible(user, item)) return;
         Title = EquipmentName(item);
-        Icon = CaelumIconResolver.ResolveTierPath(item.EquipmentKind == CaelumConstants.EQUIPMENT_KIND_ARMOR
-            ? CaelumIconResolver.GetArmorBasePath(item.ArmorSlot, item.ItemType)
-            : CaelumIconResolver.GetWeaponBasePath(item.ItemType), item.Tier);
+        Icon = CaelumIconResolver.ResolveEquipmentPath(item.EquipmentKind, item.ItemType,
+            item.ArmorSlot, item.Tier);
         Durability = item.Durability; MaximumDurability = user.GetEquipmentTaskMaximumDurability(item);
         Tier = item.Tier; Size = item.EquipmentSize;
         Essence = item.EquipmentKind == CaelumConstants.EQUIPMENT_KIND_WEAPON

@@ -3,3 +3,6 @@ Open the animation hall and fitting room with the candidate game. Inspect family
 
 CA1007-01 | 5.18.56 | #1007
 Open Taller.cmd with both release archives installed together. Compare the player and enemy in the same pose, rotate them, then switch to first person, attack with the sword, fire and reload the carbine, and inspect the icons in the inventory. Expect aligned feet, a visible grip and recognizable equipment at each tier.
+
+CA1013-01 | 5.18.59 | #1013
+Open the Journal inventory and inspect ammunition, a material, a consumable, coins, furniture and a key or quest object. Compare the Journal row with the enlarged object. Inspect a quick-use supply and mate, then open the repair view with owned equipment. The Tarot deck shows its illustrated back.

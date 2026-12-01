@@ -7,7 +7,8 @@ import numpy as np
 from numba import njit
 from PIL import Image
 
-from character_mesh_frames import ROOT, read_model
+from character_mesh_frames import ROOT, Surface, read_model
+from generate_inventory_camp_models import read_obj
 
 SRC = ROOT / "src"
 FINISH = SRC / "filter/game-doom"
@@ -15,7 +16,30 @@ FINISH = SRC / "filter/game-doom"
 
 @lru_cache(maxsize=14)
 def mesh(name):
-    return read_model((SRC/name).read_bytes())
+    path=SRC/name
+    data=path.read_bytes()
+    if path.suffix.lower()!=".obj":
+        return read_model(data)
+    vertices,coordinates,faces=read_obj(data)
+    # OBJ uses Y-up and a bottom-origin V axis. MD3 and the baker use Z-up.
+    vertices=np.array([(x,-z,y) for x,y,z in vertices],dtype="f")[None]
+    uv=np.array([(u,1-v) for u,v in coordinates],dtype="f")
+    materials={}
+    for line in data.decode("utf-8").splitlines():
+        if line.startswith("mtllib "):
+            source=path.parent/line.split(maxsplit=1)[1]
+            active=""
+            for raw in source.read_text("utf-8").splitlines():
+                if raw.startswith("newmtl "):active=raw.split(maxsplit=1)[1]
+                if raw.startswith("map_Kd "):
+                    shader=raw.split(maxsplit=1)[1]
+                    materials[active]=shader if (SRC/shader).is_file() else (source.parent/shader).relative_to(SRC).as_posix()
+    groups={}
+    for material,face in faces:
+        triangles=groups.setdefault(material,[])
+        triangles.extend((face[0]-1,face[n]-1,face[n+1]-1) for n in range(1,len(face)-1))
+    return [Surface(vertices,np.array(triangles,dtype=np.int32),uv,materials.get(material,material))
+            for material,triangles in groups.items()]
 
 
 @lru_cache(maxsize=48)

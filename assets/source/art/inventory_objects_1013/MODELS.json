@@ -1,0 +1,5682 @@
+{
+  "source": "Native inventory MODELDEF, published MD3/OBJ geometry, UVs and owned materials.",
+  "classes": 80,
+  "material_states": 114,
+  "models": {
+    "anima_small-84a04af045.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/anima_small.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "e64a828b333c434049a9ae4e2ec20c35933d2d1c184f948198198c58565299dd",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/anima_small.md3": "997eedce2beea889e81e42e1d73d4331fa55baf1d2acec143f82cd15304a1e9a"
+      },
+      "states": [
+        [
+          "CaelumAnimaPotion",
+          "CANIA"
+        ]
+      ]
+    },
+    "anima_large-704a117bd7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/anima_large.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "e6182caefebb68ce8d3f7aa93fa5d73abe98db4c4df6e94bb8bdab6816130ce5",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/anima_large.md3": "8013aaa7b64ddfeb3a6feb4152fcd8a4e1f9728bf55d790f8bfd9ea00eca0c9c"
+      },
+      "states": [
+        [
+          "CaelumAnimaPotionLarge",
+          "CALGA"
+        ]
+      ]
+    },
+    "anima_medium-894451efd5.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/anima_medium.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "efd8080eb4e1a109c67a6215347ededbe74aee714186ad78f9e2981dc12df4c9",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/anima_medium.md3": "71f62fcd940585ac3caedfaf651a4e16e0f6da7c281e7059c986d296f9970ee3"
+      },
+      "states": [
+        [
+          "CaelumAnimaPotionMedium",
+          "CAMDA"
+        ]
+      ]
+    },
+    "arrow-ab7afbea58.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/arrow.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "fd3d6659fe7a3d4b118df6be9421ca9ceb535e84a5a93cebfd1eecbb11b36f47",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/arrow.md3": "b9540fc0266061c26a8e46da24eec14346370e6c499997c1a1ddee405a0947c0"
+      },
+      "states": [
+        [
+          "CaelumArrowAmmo",
+          "CARRA"
+        ]
+      ]
+    },
+    "ca_rest_bed-9256399ffb.png": {
+      "parts": [
+        [
+          "models/caelum/props/rest/ca_rest_bed.obj",
+          null,
+          {},
+          0,
+          [
+            23.1140462281,
+            23.1140462281,
+            23.1140462281
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "aad613d92314253e2d48e3fe55b5f24afa47f9219a9c42f5d6c4a618a595594f",
+      "dependencies": {
+        "models/caelum/props/rest/ca_rest_bed.obj": "c127d6a55d2a17eb64e5e6d6ae2bd2b24851b8c1c73c76f99600e5449ed272f5",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
+        "models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a"
+      },
+      "states": [
+        [
+          "CaelumBasicBedItem",
+          "CBIBA"
+        ]
+      ]
+    },
+    "ca_rest_chair-8e683eb464.png": {
+      "parts": [
+        [
+          "models/caelum/props/rest/ca_rest_chair.obj",
+          null,
+          {},
+          0,
+          [
+            39.8792613636,
+            39.8792613636,
+            39.8792613636
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "4824a24289109491c47ad7cb3a31aec109ebac00bbef2dae4ae527014df4c5fb",
+      "dependencies": {
+        "models/caelum/props/rest/ca_rest_chair.obj": "a2531e42c20dc717dcbef74ec039cdb3f7cd01bcf2ae75eb1a1b61f3796f336b",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumBasicChairItem",
+          "CBICA"
+        ]
+      ]
+    },
+    "bolt-27bc9af051.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/bolt.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "970ff6842de021bad33449e3e5ff7edb995f60607f995e0c2fea6139940d8d56",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/bolt.md3": "195c0454cbf8652bab2b7f681345a74ee0a52fbeda06042085bdb41543988d9c"
+      },
+      "states": [
+        [
+          "CaelumBoltAmmo",
+          "CBOLA"
+        ]
+      ]
+    },
+    "ca_study_bookcase-f793bd14ce.png": {
+      "parts": [
+        [
+          "models/caelum/props/study/ca_study_bookcase.obj",
+          null,
+          {},
+          0,
+          [
+            13.2275132275,
+            13.2275132275,
+            13.2275132275
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "cdec6095dea1d0f58c9232c28d2e311105a9ba0ff73d8e5e041386c2d342ebb8",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/props/study/ca_study_bookcase.obj": "ea953b494e234ee525cbc237d9b76922c95271cf6faa0fe99e31f36da372b9f4"
+      },
+      "states": [
+        [
+          "CaelumBookcaseItem",
+          "CSBKA"
+        ]
+      ]
+    },
+    "bottle_large-a8622cb64c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/bottle_large.md3",
+          "models/caelum/inventory/water/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "0cbae083cb79e083b434bee10209bdce60287459a39f228b40506769800760e4",
+      "dependencies": {
+        "models/caelum/inventory/water/bottle_large.md3": "54c419b2bf487db6b185f9997f41b14e9e7ac0ca2ce7de3ed398f10c9905981b",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca"
+      },
+      "states": [
+        [
+          "CaelumBottleLarge",
+          "CW2XA"
+        ]
+      ]
+    },
+    "bottle_normal-e8c1bfd4b7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/bottle_normal.md3",
+          "models/caelum/inventory/water/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "9b34cb2ebe0afa26f0af0a49eda509bc6d79c7cc4bba8461a7dc1e728db64bf0",
+      "dependencies": {
+        "models/caelum/inventory/water/bottle_normal.md3": "612ffdcc70aa046f2ca3cfec4f2c16d253d2e5361388adb0b56d3ffde8d7743c",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca"
+      },
+      "states": [
+        [
+          "CaelumBottleNormal",
+          "CW1XA"
+        ]
+      ]
+    },
+    "bottle_small-320d8d726e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/bottle_small.md3",
+          "models/caelum/inventory/water/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "d308be1e2319b871fc136eb32f4e5858191c7216900eeb220c6b48fefaf944b3",
+      "dependencies": {
+        "models/caelum/inventory/water/bottle_small.md3": "a05a084badfcb90562199e4ee3adb6423b2e9b4db323150caa03d27a291229c9",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca"
+      },
+      "states": [
+        [
+          "CaelumBottleSmall",
+          "CW0XA"
+        ]
+      ]
+    },
+    "bread-56a7030359.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/food/bread.md3",
+          "models/caelum/inventory/food/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "79654bf2eaa30a05c3a091a981570a1968579fb362ad3f33a80af5a394176b48",
+      "dependencies": {
+        "models/caelum/inventory/food/bread.md3": "9e43cd5a9e4969bcc38de3d6450ba1e9ff49834aec22a055cf35b21afa9ea2df",
+        "models/caelum/inventory/food/materials.png": "134ab37377600dc1f1e74ef2fd81c74535b47d0c37414cc25f49ace0c769aaf1"
+      },
+      "states": [
+        [
+          "CaelumBread",
+          "FBRDA"
+        ]
+      ]
+    },
+    "pot-dfbd171c45.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/camp/pot.obj",
+          null,
+          {},
+          0,
+          [
+            2.49795661556,
+            2.49795661556,
+            2.49795661556
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "d9546f737717ce0c360689bc8c4965ac2a9224c4cf216131ee7761de151368bc",
+      "dependencies": {
+        "models/caelum/inventory/camp/pot.obj": "95e5392a32c2b7795673d96a80421d9fda226bbfabc7ab5a580df509548181a4",
+        "models/caelum/props/stations/ca_station_iron.png": "02312891cf9b5fcd5be597cbf77877f919f5a86a478a6d45efad751a3e75325f"
+      },
+      "states": [
+        [
+          "CaelumCampPot",
+          "CPPTA"
+        ]
+      ]
+    },
+    "tent-feea5aa048.png": {
+      "parts": [
+        [
+          "models/caelum/world/camp/tent.obj",
+          null,
+          {},
+          0,
+          [
+            0.866318731211,
+            0.866318731211,
+            0.866318731211
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "d2ba1486b82b6f50e788dfb6e062323d8adce4f03fb0dd578809e721d6b217fb",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/props/stations/ca_station_iron.png": "02312891cf9b5fcd5be597cbf77877f919f5a86a478a6d45efad751a3e75325f",
+        "models/caelum/props/stations/ca_station_leather.png": "caf6005df986fe383efd88c62910e7cab5d3b231eb707900abc727ae49787b1e",
+        "models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
+        "models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+        "models/caelum/world/camp/tent.obj": "6ff87979ce79892485714f51ad8c9b18d4895fda594c39771131aa904e4bf708"
+      },
+      "states": [
+        [
+          "CaelumCampTent",
+          "CPTNA"
+        ]
+      ]
+    },
+    "canteen_large-3ec50f06f0.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/canteen_large.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "c520cd0174555d96600fa28c672f4564984275a473ca1402673a29291a4181ac",
+      "dependencies": {
+        "graphics/caelum/icons/water/canteen_large.png": "953705175aeac528dec03387e6e4a1281f4f26b486484b1e5e601ba65a8b6241",
+        "models/caelum/inventory/water/canteen_large.obj": "771d4412e5e37eb24750de6265ef94dee1594297f4096b8e2bae7ad2a7097250"
+      },
+      "states": [
+        [
+          "CaelumCanteenLarge",
+          "CW5XA"
+        ]
+      ]
+    },
+    "canteen_normal-12dbe9c7f4.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/canteen_normal.md3",
+          "models/caelum/inventory/water/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "c9c7f33b35bcc76ab3e92c7d962eb1ddadb4df2bbbba419a2593b5a3d069c1d0",
+      "dependencies": {
+        "models/caelum/inventory/water/canteen_normal.md3": "cf7c3d818e49250dcd0a488c09b0c88028a35792c5ba5aafdd13b12505edee3f",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca"
+      },
+      "states": [
+        [
+          "CaelumCanteenNormal",
+          "CW4XA"
+        ]
+      ]
+    },
+    "canteen_small-c7d8c879e6.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/water/canteen_small.md3",
+          "models/caelum/inventory/water/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "63736aaec123631ba2021a32d5359e26b564362bbd8e3a44388c7b1d03824ecd",
+      "dependencies": {
+        "models/caelum/inventory/water/canteen_small.md3": "04a8770983c1f2edd2a41fde753a1b72cafd69bf49a3c19040ca28f6b4a2b00d",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca"
+      },
+      "states": [
+        [
+          "CaelumCanteenSmall",
+          "CW3XA"
+        ]
+      ]
+    },
+    "carbine-8d9891e023.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/carbine.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "be0d98b35db3d55ddbfa5244b5ef6fee26c6be313a5a041f3e5954872210a6eb",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/carbine.md3": "450b6087f2011f61109fb16be3b38b49e89d2f044328589f02f290e1c55e1c20"
+      },
+      "states": [
+        [
+          "CaelumCarbineAmmo",
+          "CCAAA"
+        ],
+        [
+          "CaelumJavelinAmmo",
+          "CCAAA"
+        ]
+      ]
+    },
+    "cloth-67d8f89b53.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/cloth.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "3ee2c284baf9ec52609234835b07bc0ffebc441a21fecb6211910269338ab37b",
+      "dependencies": {
+        "filter/game-doom/models/caelum/folklore/pombero461/materials.png": "0b53b650a82a193b6e0a02fffac242cdbb9f880ad3439d2307415cc7ac36badc",
+        "models/caelum/inventory/documents/cloth.md3": "bb9a28cdfa8bee5fb914da1e26aef5e384c4d558bfab9a48c2fb82677ae41c44"
+      },
+      "states": [
+        [
+          "CaelumCleaningCloth",
+          "HYCLA"
+        ]
+      ]
+    },
+    "copper-2cef3880b7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/coins/copper.obj",
+          "models/caelum/inventory/coins/copper.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "76a7011e3b06a8d966787fe5a79f06f28de4e28d8eea328250ec40c8475c2a5d",
+      "dependencies": {
+        "models/caelum/inventory/coins/copper.mtl": "45e334299a3518825cdab9f3847df385c2469cadfe7d58a1132543f29dddaf2c",
+        "models/caelum/inventory/coins/copper.obj": "c99909551e8104304d232d213c44555dac209454c58c994d77ec37f93d889875",
+        "models/caelum/inventory/coins/copper.png": "1a9d5909ea825f1898424df7dcb14a660455904e0ba863ee503eabb3adddc1bb"
+      },
+      "states": [
+        [
+          "CaelumCopperCoin",
+          "CCOPA"
+        ],
+        [
+          "CaelumCopperCoin100",
+          "CCOPA"
+        ],
+        [
+          "CaelumCopperCoin20",
+          "CCOPA"
+        ],
+        [
+          "CaelumCopperCoin5",
+          "CCOPA"
+        ],
+        [
+          "CaelumCopperCoin50",
+          "CCOPA"
+        ]
+      ]
+    },
+    "closed-31c065c84d.png": {
+      "parts": [
+        [
+          "models/caelum/props/kitchen_fixtures/closed.obj",
+          null,
+          {},
+          0,
+          [
+            0.933977455717,
+            0.933977455717,
+            0.933977455717
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "158bc976b36bb461400c3ea514f6e052396205cd53f3f1f1c457013c04d8b685",
+      "dependencies": {
+        "models/caelum/props/kitchen_fixtures/closed.obj": "1dc7c23127d125f0044d83b43e786a04d60f38f1ddcc2ebfec91ceb5881f8a8f",
+        "models/caelum/props/stash/ca_stash_lock.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumCupboardItem",
+          "CKCBA"
+        ]
+      ]
+    },
+    "ca_study_desk-bd1f6fd480.png": {
+      "parts": [
+        [
+          "models/caelum/props/study/ca_study_desk.obj",
+          null,
+          {},
+          0,
+          [
+            23.7002522422,
+            23.7002522422,
+            23.7002522422
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "de579886703af05ed85fe8c1cc30905d083038067b325872b71a1ec187412632",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/props/study/ca_study_desk.obj": "85d07a7a7583440ef1de27fc73f0478f1753018cecbebdb323805d655744dc70"
+      },
+      "states": [
+        [
+          "CaelumDeskItem",
+          "CSDKA"
+        ]
+      ]
+    },
+    "energy_small-b4fc70650d.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/energy_small.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "5e418a38978fbb1a1957cebeba87ea5c74d7ed9e5f5ee5a7f69dc7c81209c315",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/energy_small.md3": "b0cceeed2137e43bf0b8596f9d844da4a219a599ac454084cd4693950429c154"
+      },
+      "states": [
+        [
+          "CaelumEnergyDrink",
+          "CENEA"
+        ]
+      ]
+    },
+    "energy_large-a89abd88c8.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/energy_large.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "76a0c5188b95d736e3e7de49eca000bbb058bcc28ce90ce774a588ac0baff9f6",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/energy_large.md3": "d49c9969af8ac81553412147884ee734b0b3f375105c84d2560d77b649cdb205"
+      },
+      "states": [
+        [
+          "CaelumEnergyDrinkLarge",
+          "CELGA"
+        ]
+      ]
+    },
+    "energy_medium-56cf85b327.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/energy_medium.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "2f12f4e38c40056e20fabd1b53dcad7abc922bbb8146ed6cca20a5a691e032e3",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/energy_medium.md3": "edbdb31229b77145a7e35c350f325c2746d8e9f9cbebff25ca2993767a82965b"
+      },
+      "states": [
+        [
+          "CaelumEnergyDrinkMedium",
+          "CEMDA"
+        ]
+      ]
+    },
+    "ration-1822324f9a.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/food/ration.md3",
+          "models/caelum/inventory/food/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "1b5a5cf8f7f3e13dddfa1ce2beab0bb4543206ea645a284e3dc8376d2c34b0a4",
+      "dependencies": {
+        "models/caelum/inventory/food/materials.png": "134ab37377600dc1f1e74ef2fd81c74535b47d0c37414cc25f49ace0c769aaf1",
+        "models/caelum/inventory/food/ration.md3": "ade3f8f782ec5f51a93e426b0b41e4238ca8d4c87332cd2ccbbe169346e55435"
+      },
+      "states": [
+        [
+          "CaelumFoodRation",
+          "CFOOA"
+        ],
+        [
+          "CaelumMazeFood",
+          "CFOOA"
+        ]
+      ]
+    },
+    "gold-800a719d21.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/coins/gold.obj",
+          "models/caelum/inventory/coins/gold.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "3246038f3f94adb8740888eb2c469b0f48a7934efd2d18905d8263b41522f9d3",
+      "dependencies": {
+        "models/caelum/inventory/coins/gold.mtl": "e81f3fe030e05b01e9b3508898982a5375372ca2710e519f7fa64fc9a9b539e7",
+        "models/caelum/inventory/coins/gold.obj": "e8e5b56db09a15fd61457b94fa679af072a1d8446783940bde76bb9dbec03235",
+        "models/caelum/inventory/coins/gold.png": "16d90390d480f92721c7c2c423e3c3ea4458c6d0d06ed288259da87f4d5b7066"
+      },
+      "states": [
+        [
+          "CaelumGoldCoin",
+          "CGOLA"
+        ],
+        [
+          "CaelumGoldCoin100",
+          "CGOLA"
+        ],
+        [
+          "CaelumGoldCoin20",
+          "CGOLA"
+        ],
+        [
+          "CaelumGoldCoin5",
+          "CGOLA"
+        ],
+        [
+          "CaelumGoldCoin50",
+          "CGOLA"
+        ]
+      ]
+    },
+    "ca_hazard_boulder-b71331f021.png": {
+      "parts": [
+        [
+          "models/caelum/world/hazards/ca_hazard_boulder.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "b4f6649e4ef9dc5d07b54293974941aeae7bb7ce5b76edacba7e7a49c9aad19d",
+      "dependencies": {
+        "models/caelum/world/environment/rock_granite.png": "0e08265a122e7870169ae0af6f8a5f6c45ee716acec6663e74589e436cd92191",
+        "models/caelum/world/hazards/ca_hazard_boulder.obj": "a53e4b15c53cbef1c1e0aab5c126a13887818ade8af7facd1bd3173855ad7be4"
+      },
+      "states": [
+        [
+          "CaelumHazardRockVisual",
+          "CARKA"
+        ]
+      ]
+    },
+    "ingot-d87085e837.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/ingot.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "33f92373e8f5cf9675b670ea5c15b2b44511b655ea18ec103d10bf9be63b80c7",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/documents/ingot.md3": "400280e6ed358c7bf2d928b32905fbbe81cf57cdf336d8532e40146e9f8b6bf9"
+      },
+      "states": [
+        [
+          "CaelumIronIngot",
+          "M000A"
+        ]
+      ]
+    },
+    "javelin_one-8e8b9219f0.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/javelin_one.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "e15a984634b2222ef8c8ea55c15c668b60346a897c92527a6581ff1633aaec05",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/javelin_one.md3": "280b8fde45d823c9d34fc3edb29a63078f42326e6f7c625e8ead621a5b9b50a2"
+      },
+      "states": [
+        [
+          "CaelumJavelinTierOneAmmo",
+          "CJAVA"
+        ]
+      ]
+    },
+    "javelin_three-b55f5324d1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/javelin_three.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "b28ea06330d209eca2b68d60737bd231742430b3f313812786b263e126213c65",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/javelin_three.md3": "a20672458f166d6377ec28e67d687b7acc177689a9cb26d64edf6510a4285957"
+      },
+      "states": [
+        [
+          "CaelumJavelinTierThreeAmmo",
+          "CJAVA"
+        ]
+      ]
+    },
+    "javelin_two-7fa9724e95.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/javelin_two.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "85e882622eb4a798674638436ac80fc2b4100dec528442164ce9d96faf35299f",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/ammunition/javelin_two.md3": "1c19fb66cb364a42fde19867a1e92c67a3e592bc013d253b0345dbceeb45e622"
+      },
+      "states": [
+        [
+          "CaelumJavelinTierTwoAmmo",
+          "CJAVA"
+        ]
+      ]
+    },
+    "dining_large-56d383e6e1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/furniture/dining_large.obj",
+          null,
+          {},
+          0,
+          [
+            9.2715680955,
+            9.2715680955,
+            9.2715680955
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "99197faf47cdd37f3d37ac4b4a21f7722b3a2bc5f8cf162cf1f24f83ae4cd139",
+      "dependencies": {
+        "models/caelum/inventory/furniture/dining_large.obj": "6a1a4a919e73206344deaaa2f2d89cab8359e2dd2a2a3a833556c873c01fb329",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumLargeDiningSetItem",
+          "CD12A"
+        ]
+      ]
+    },
+    "ca_large_river_painting-467b89724f.png": {
+      "parts": [
+        [
+          "models/caelum/props/ornamental/ca_large_river_painting.obj",
+          null,
+          {},
+          0,
+          [
+            19.3142361111,
+            19.3142361111,
+            19.3142361111
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "f703d19d8026660a2fe22e9758ad087b37088ebb8b85d1812f55d404f4c51c0c",
+      "dependencies": {
+        "models/caelum/props/ornamental/ca_large_river_painting.obj": "d7e010c8ea04f6a6c68edcd970d5fd938ac683a6a54c64971dd2cda289d5fbe3",
+        "models/caelum/props/ornamental/carved_wood.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
+        "models/caelum/props/ornamental/river_landscape.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumLargePaintingItem",
+          "COTPA"
+        ]
+      ]
+    },
+    "medikit_small-66d8275ab1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/medikit_small.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "d519fb4f1773a7268a918ddcaf5dbc5828d1f00d5ba455debab8378bee0c6e32",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/medikit_small.md3": "9866f70ff2695eb27e251372eb9d63490d946b1d2f95b59cecc03cc08c8ebc74"
+      },
+      "states": [
+        [
+          "CaelumLifePotion",
+          "CMEDA"
+        ]
+      ]
+    },
+    "medikit_large-3ed5c25293.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/medikit_large.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "06cd72f5a8f8a34e9da0a854f9cc4a2cdb1ff32e7fb252194e236c1ddb8b49e7",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/medikit_large.md3": "07874b527490894e781c49cf1efe73a39f540036356f93d1d968ebe393c65fbf"
+      },
+      "states": [
+        [
+          "CaelumLifePotionLarge",
+          "CMLGA"
+        ]
+      ]
+    },
+    "medikit_medium-80514c1292.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/consumables/medikit_medium.md3",
+          "models/caelum/inventory/consumables/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "4cf0effcec624ba525a995b8808d2131a37df49eda13bb49da1c337da986cdf7",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/consumables/medikit_medium.md3": "0b65744b29d2e1f2df84778fc7581ea75f4b1265c47627b62676398be127be97"
+      },
+      "states": [
+        [
+          "CaelumLifePotionMedium",
+          "CMMDA"
+        ]
+      ]
+    },
+    "key-78f5e144df.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/key.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "26434efa0d08457f3c8b9ca08010685a585cb420899555a473e95a7ad9930b47",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/documents/key.md3": "32c974458449cd3ac4fcbc873b8b622fba1f001f20d405ad590217461e361904",
+        "models/caelum/props/stations/ca_station_cloth.png": "0e1d06ccc24a99753bcce3653856ba6477b7ee2bf5342d2680272e901bcd523e"
+      },
+      "states": [
+        [
+          "CaelumLockItem",
+          "CKEYA"
+        ]
+      ]
+    },
+    "padlock-6cda629327.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/lock_tools/padlock.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.33,
+        0.16
+      ],
+      "png_sha256": "f53319feeaaff5042765834203309dc9e17a34cdb27bb7dcac0b28bf546f8532",
+      "dependencies": {
+        "models/caelum/inventory/lock_tools/padlock.md3": "f4c5ab3669793c14919c30700fbafb31930e8bd8f9c9dcd44fbb7c6f5684e13a",
+        "models/caelum/world/mate/silver_shade0.png": "e7011ddbe14f1f673e2f4b6e8118286c2893a66286977440f447d24cd66affe5",
+        "models/caelum/world/mate/silver_shade2.png": "e9c4b4bde47a930e3a3d24375b5f578c2f2907ae3a797241051262058aed5e3e",
+        "models/caelum/world/mate/silver_shade7.png": "84744750c56e0abd00f663a5c0a2812fa47154d3aee027412da27b9aa9a90c52"
+      },
+      "states": [
+        [
+          "CaelumLockItem",
+          "CKEYB"
+        ]
+      ]
+    },
+    "picks-463bd52cc9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/lock_tools/picks.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.33,
+        0.16
+      ],
+      "png_sha256": "97225dd309806071dccb27c86bdede6ec05a0afb83494301823e217ca2bc1404",
+      "dependencies": {
+        "models/caelum/inventory/lock_tools/picks.md3": "7e5b94090307eb26990c96a0fbc104cf04787dc589b1c93230417aeea29ae3af",
+        "models/caelum/world/mate/silver_shade0.png": "e7011ddbe14f1f673e2f4b6e8118286c2893a66286977440f447d24cd66affe5",
+        "models/caelum/world/mate/silver_shade7.png": "84744750c56e0abd00f663a5c0a2812fa47154d3aee027412da27b9aa9a90c52"
+      },
+      "states": [
+        [
+          "CaelumLockItem",
+          "CKEYC"
+        ]
+      ]
+    },
+    "ca_luxury_bed-caefca7062.png": {
+      "parts": [
+        [
+          "models/caelum/props/luxury/ca_luxury_bed.obj",
+          null,
+          {},
+          0,
+          [
+            16.5475632615,
+            16.5475632615,
+            16.5475632615
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "a4d7a023ea838ce32502b92e8cad31f60139b59accc36592f66205f121eefedf",
+      "dependencies": {
+        "models/caelum/props/luxury/ca_luxury_bed.obj": "3eb6220fc85c6a6d01751c88a64027f618b05f1f42103cc389b2b25e10dd9284",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
+        "models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a"
+      },
+      "states": [
+        [
+          "CaelumLuxuryBedItem",
+          "CLIBA"
+        ]
+      ]
+    },
+    "ca_luxury_chair-783264f450.png": {
+      "parts": [
+        [
+          "models/caelum/props/luxury/ca_luxury_chair.obj",
+          null,
+          {},
+          0,
+          [
+            37.8061767838,
+            37.8061767838,
+            37.8061767838
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "8c269850adb59717ea98e7f18a76005b25b535166bd24a911e6875c03adea563",
+      "dependencies": {
+        "models/caelum/props/luxury/ca_luxury_chair.obj": "06637f5ce0f01b8076e14eb99e61d8deef8f09118c7e14db1842ca93b102c346",
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumLuxuryChairItem",
+          "CLICA"
+        ]
+      ]
+    },
+    "dining_luxury-10bd666832.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/furniture/dining_luxury.obj",
+          null,
+          {},
+          0,
+          [
+            7.70099653745,
+            7.70099653745,
+            7.70099653745
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "2096ea6e2234c34d667b6e281a10280c07ef45b691db2e889430b24cffef6b07",
+      "dependencies": {
+        "models/caelum/inventory/furniture/dining_luxury.obj": "3e3910d94122c1701f0324215ce41b57c91f11b06d8bf465051d175a28bb668c",
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumLuxuryDiningSetItem",
+          "CDLXA"
+        ]
+      ]
+    },
+    "gold-266bbe4610.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/mates/gold.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "97d0d65527562108b5a2cf549ab37c4e065d791461898937c41916d16143392d",
+      "dependencies": {
+        "models/caelum/inventory/mates/gold.md3": "f483800c340593cd277348493105484d142ee7fa81d2119be1b10b07944e20bb",
+        "models/caelum/inventory/mates/gold.png": "67e7035fdcad010e5bebd7c401b4fa6aeac1279aaafb39d552d60b4bd7a0f5a8"
+      },
+      "states": [
+        [
+          "CaelumMateGold",
+          "CMA2A"
+        ]
+      ]
+    },
+    "gourd-3c620e1f83.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/mates/gourd.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "e8493b86a9fa60989a1322c6ee95c1e1d18fb871708e3674bedccf664da669c9",
+      "dependencies": {
+        "models/caelum/inventory/mates/gourd.md3": "0608c435f7196a31727f217a4045a4a5f4488f3b895109a9dd91b15b5cd8de35",
+        "models/caelum/inventory/mates/gourd.png": "f0f6b9ded14507b0c4639ee683a56b11251c868f646726aaf145e2c3393fce0d"
+      },
+      "states": [
+        [
+          "CaelumMateGourd",
+          "CMA0A"
+        ]
+      ]
+    },
+    "silver-c5f232273e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/mates/silver.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "da7235a1f0bbbff71966a540b4c79ba0227594dce48cc6aaa2a211fb5cd32d68",
+      "dependencies": {
+        "models/caelum/inventory/mates/silver.md3": "d7003aa5dd2a139cf4653f56130b01f73dd716b9192b9a208fc7ef6c9ba4e0ee",
+        "models/caelum/inventory/mates/silver.png": "29fd3284307167144ec5afcbc2c3426c9177b6e6586540db06d29a3590082534"
+      },
+      "states": [
+        [
+          "CaelumMateSilver",
+          "CMA1A"
+        ]
+      ]
+    },
+    "bell-5a5d8a037c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/bell.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "e1c4bb86a1ea8ffde75e5dedaa520f58ce148e7f91199bb3e3a3adaca65a61e1",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/bell.md3": "882751e5245047f554f9aca7295b2969232ce97eb0acd06df93af053bc14d744"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "CBELA"
+        ]
+      ]
+    },
+    "book-2f974ff9c2.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/book.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "2b75ab85a1102abd0caa62a2704efb285e68c66bb53676e0fb1bb7b7d425a230",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/equipment/support_implements/paper_0.png": "bd21c6ec26062a3346df51e76b4d2769725487f53cc71742347b863d67cb6df2",
+        "models/caelum/inventory/documents/book.md3": "b61151ce14971ca16900341189f3a87a7880cb4fc8c2aa296dd84a2260bf57d8",
+        "models/caelum/props/stations/ca_station_cloth.png": "0e1d06ccc24a99753bcce3653856ba6477b7ee2bf5342d2680272e901bcd523e"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "CBOOA"
+        ],
+        [
+          "CaelumProcessingManual",
+          "CBOOA"
+        ],
+        [
+          "CaelumRecipeBook",
+          "CBOOA"
+        ]
+      ]
+    },
+    "statuette-33494da5ec.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/statuette.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "d005e60e13c3600dbcaec7f997275dd5e66bd0633b8ac71a0cec0afa39031dba",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/statuette.md3": "31374154be69444614ebdd76438c321f4325abab0f110a21b945b7386b083cd9"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "CSTAA"
+        ]
+      ]
+    },
+    "staff-ee02faeb10.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/staff.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "15c79ac4edc5a221dd64ce2c69ea9b40ee3594d8215c874cd58f7b733cf1c719",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/staff.md3": "9d5deaa289aedd594d454224a69c81c3010453b0a582b95b2f3cf0ca13878061"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "CSTFA"
+        ]
+      ]
+    },
+    "iron-13b4a9b4d9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/iron.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "75dc1de225c219b7cffd5785c10085567c4e20de0fc67c5744e2dd658255ace3",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_iron_ingot.png": "82dd215ceb46deee151ab1674847f80d9798f168e72b3f2ec71b961f30dd6c74",
+        "models/caelum/inventory/ingots/iron.md3": "e0ba864e60c31a3b5fd63f4804216cf3f9ed5db321fdafccb52a84cdf92b8f4a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M000A"
+        ]
+      ]
+    },
+    "blade-8cf5be6a61.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/blade.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "00e97e3ad258d60eeeebd2c6e6a939a56070024d7189bfb7240183ac0d27f89f",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/blade.md3": "dde6c0df366900c51c022641f49f2afcc65d3ededc93cdb07425c9a61884bd24"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M001A"
+        ]
+      ]
+    },
+    "small_blade-1f912d636f.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/small_blade.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "42cb2f6e77bf75520741aecf1c1411053a171a72cbec15e83bf1f98ed6d0d479",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/small_blade.md3": "d32b3cb67c97ebcc3c2f6b7fe3b10b0484d52e09b91d989a3d26aa5eb90bc2a2"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M002A"
+        ]
+      ]
+    },
+    "curved_blade-b8f29ed551.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/curved_blade.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "03b6883f37048b17da7f223d3bb60e37a95e5b708a638b6ce2d763afe57231e1",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/curved_blade.md3": "69d83312adaaed400f6a831a3b11a8fd78fba801b5029b4dd75bf01992fff2bc"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M003A"
+        ]
+      ]
+    },
+    "long_blade-10c2f7559d.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/long_blade.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "49c2475de178a4bee7570238335b7649b015d166666eecef230026805aa41ca9",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/long_blade.md3": "90966c775da79cafa3bee72e27b5f1b3fd5a3c950d021497f6f045db645039e0"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M004A"
+        ]
+      ]
+    },
+    "broad_blade-de1030e83c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/broad_blade.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "b179ad4d9763b6383852174381b56c7aa652272a23ba06392f9e507506707dab",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/broad_blade.md3": "bc29f51abd4917fac146a80cebee3efcb824bc9c4a7a5e71a85fff7ce9882d9b"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M005A"
+        ]
+      ]
+    },
+    "shaft-20dacc82d0.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/shaft.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "9fe2712a9647320f89e5e94b79ab876079ed792c90b5ca6d5c215cbf3355c6aa",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/wood_components/shaft.md3": "a89db56633c65a888fc8565cb0804ed175c8d1c935861323a465f7e38e6c8cf9"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M006A"
+        ]
+      ]
+    },
+    "frame-59d066ca26.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/frame.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "cb5e6e49f597452f3eee006a40a2f0d6328558963bb2ee7e5e99351e77c8a864",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/wood_components/frame.md3": "fd63f74f506357b186c1d61dc9817befb2dcb6b61048a6096a966834bb0c9c0b"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M007A"
+        ]
+      ]
+    },
+    "long_frame-8ce2cd9b32.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/long_frame.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "b5627f74ea04c35d88215dc00a4527f7a4f3b10730531d864fdc44b10550eab1",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/wood_components/long_frame.md3": "6c649d680237cd5caee7b322cbaf4ed17e6b41d60cdc065bfc1f7077979415bc"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M008A"
+        ]
+      ]
+    },
+    "weapon_head-535371ecb5.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/weapon_head.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "cd820d7160ddaeaba01b443ee174bd6c489ec06f517e38968325a6a70eec4361",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/weapon_head.md3": "6ae2e43b1367dac0a5a2a8651e4522ce10581f7d497d68bdb25a054195450e73"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M009A"
+        ]
+      ]
+    },
+    "round_head-8984f1c928.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/round_head.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "5e9369721d9d247149305fd55a42564b90ce8a98b08de97dfcb3b7b2fc64f789",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/round_head.md3": "c812120ad19a827829c9a06a4e17b81e41dc82fa2d63b9d9d86ba82ba0a02d58"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M010A"
+        ]
+      ]
+    },
+    "plate-ac2faa8cca.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "17ca3867c7275f9eb75a3a4589e51979356bc43d42e07bac2461a64d1ffed1d6",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/plates/plate.md3": "c6221d9e446482a2e6df9464e390b66eddb95ee271d1c64f745c2a0ab1687eaf",
+        "models/caelum/inventory/plates/plate.png": "e574f392b1458855f6f55a0a151afe94d5d717bef62e779aa9895442fe2264a7"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M011A"
+        ]
+      ]
+    },
+    "round_plate-ca4d973d92.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/round_plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "47334051ad5bf363107ddc3a5c2dd7cd3bd8f97252f231fdd58bf9064ecbda64",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/plates/round_plate.md3": "4ab0f740564be441b8d072a3376a9d85dd994663e4f60d0d21e1524e8558032e",
+        "models/caelum/inventory/plates/round_plate.png": "46afc549efa87795d69b835ac78334afcaa974513ad1703e5ef33b1be7251047"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M012A"
+        ]
+      ]
+    },
+    "kite_plate-59931d5741.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/kite_plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "0e1ceac10e5f76ae482f8e5c2e5fc100d9e30e802ab170037f7896d41c284412",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/plates/kite_plate.md3": "1d0d47ab12fe88bb1d3e219dd086f41a099e50284acd61b962815b20606c7def",
+        "models/caelum/inventory/plates/kite_plate.png": "b8bbf211cec42ae1068a527bc4d796856542e9f4d64dbbef2cdd50ecc06ae145"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M013A"
+        ]
+      ]
+    },
+    "tower_plate-4c9262b0fe.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/tower_plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "4f25df0ab5f7495c827311bb5054b749f55d5317001aecb72bd1bd5cf99e1bef",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/plates/tower_plate.md3": "4437878628fce581e99aea36e1102cd6cc7ab7368998bfa25a4b1f827345d846",
+        "models/caelum/inventory/plates/tower_plate.png": "10942f564a5b3f8e7dd363c65fb6b99244b0681e994a7bf567b8916df21ccd2b"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M014A"
+        ]
+      ]
+    },
+    "magic_plate-0dabc3c8bd.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/magic_plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "89e54f5717d4c20b8c3b312c3aceac2bc15bc051f699e2057f32bbaa4eaa4d4f",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/plates/magic_plate.md3": "681cea6b544070a277df129f6631860155b59c69f41fa0172c2e384178df1510",
+        "models/caelum/inventory/plates/magic_plate.png": "74deb8a7a5f494b40ee9cdca69f9ae755f8b72cf4aa5e139dae43541c603bfa3"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M015A"
+        ]
+      ]
+    },
+    "large_plate-e98ca5bbb9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/plates/large_plate.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "470a7e280f6b2f1ced1c620ec6033d242f7418478314bc9f02702075b2ef3f6a",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/plates/large_plate.md3": "08da0a2ca0fedf9f810676fe5ec0d4f4383f6d1664440b2fa18bb7119bd44e6a",
+        "models/caelum/inventory/plates/large_plate.png": "1ec39ac36b71e0a6d3ef474d3924dfb9762efa812acbbfee3aa284a5385d8515"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M016A"
+        ]
+      ]
+    },
+    "chainmail-17404ad197.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/chainmail/chainmail.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "f51883a92ad207b890e73e469abfd3ede9d8637065d0a2280bb10fffd192e525",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/chainmail/chainmail.md3": "f8e8d5a500a612a3fed041a5b70284b889c812f2430c895e9c323f3d59cc2f84"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M017A"
+        ]
+      ]
+    },
+    "fabric-d140efb915.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/fabric.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "33d383c3f703a88df2746aaf9e10af567eb057050df2ab9080f218547144f304",
+      "dependencies": {
+        "models/caelum/inventory/textiles/fabric.md3": "cabf7ca482f4b58a03e710a7ebf77df65711de158a01ddd7e748b1f676fbb908",
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M018A"
+        ]
+      ]
+    },
+    "leather-8394fdbca8.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hides/leather.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "68d544e2a24aeaef8244e9a2fcc92c2d806db168ff9c1e677cfc8bf2cc46ca35",
+      "dependencies": {
+        "models/caelum/inventory/hides/leather.md3": "7d637246ea3fbb51babf88e82267d44f8ee2cda9d6cf61fa531db9493cba0595",
+        "models/caelum/inventory/hides/materials.png": "cea34a9774411ba52d742358d854791940f578403ba1787e65f9515729cec7f6"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M019A"
+        ]
+      ]
+    },
+    "fire-0176ea770a.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/essences/fire.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "2d65c82fcef0ffc28b6b67c3e85b1f922819a513ea92ddabdb4cf6ce8e98414c",
+      "dependencies": {
+        "models/caelum/inventory/essences/fire.md3": "94022643f7d78ab03a8a295d376e4256bae564624281354c93f9ce67e39b6dc7",
+        "models/caelum/inventory/essences/fire.png": "1214dd4981b3b64c68c6f544eb4a7a49d0ff848a0494b24cf135a1c9fe90f497"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M020A"
+        ]
+      ]
+    },
+    "water-d2e927164e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/essences/water.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "79d2a271845fdfe5ed5e52e0014d6cb6f41391bf27add777e4afce8da5075e54",
+      "dependencies": {
+        "models/caelum/inventory/essences/water.md3": "c561c48bba153d133115001c098e889d65bc490ee7b5be3cf4502c296c59d6a6",
+        "models/caelum/inventory/essences/water.png": "d84544e63a0cd382f830f1d3a1c9ae5245860f40a22ea3b9bbfc8db3c73453ab"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M021A"
+        ]
+      ]
+    },
+    "earth-ed50c36bdf.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/essences/earth.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "0841e5dc3e9e37faad1b1c29cd391dcd406cf5629ecdd842abeddb17ceeefee0",
+      "dependencies": {
+        "models/caelum/inventory/essences/earth.md3": "47f5005f15ed006f85f198af5ff80ca891bdf25ae503f861f3143501d7ffc8db",
+        "models/caelum/inventory/essences/earth.png": "ac52a4ee2797f831542797e2fcfa9c76a3a9aed8522e9c341d342b5fedd4ec0a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M022A"
+        ]
+      ]
+    },
+    "wind-db2f8432f3.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/essences/wind.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "4d22a8a1b4d9da5b1af8b10081ee0e2525597dbefa5c2b6c3b03cb0a44176059",
+      "dependencies": {
+        "models/caelum/inventory/essences/wind.md3": "42215fec28d0f49c6750b07fa1e938a288e4f9a9dcad8d982c86e387ae9c4604",
+        "models/caelum/inventory/essences/wind.png": "1101f4a264224ba2c0d5c695c901026bae02cba2eb584dff010583e0cdf5b036"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M023A"
+        ]
+      ]
+    },
+    "quintessence-cc00584891.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/essences/quintessence.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "11fba3e9c86a5c3ea5579ef810f8d050c27a00c3bd0cd72843e38ddefbe60cff",
+      "dependencies": {
+        "models/caelum/inventory/essences/quintessence.md3": "6a5b41fe1f47f968fb224b077a88e8ff02356ba3530537a72949a6367198a5a7",
+        "models/caelum/inventory/essences/quintessence.png": "98b59cad87ddeba0859e583b83f426430da0f6dabf4baab1c647f40f016675a8"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M024A"
+        ]
+      ]
+    },
+    "hilt-bb940c9fd3.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/hilt.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "ba62864825816bba191aa61f826916a5800e7c41e71820c2e14c598e3a1b0131",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62",
+        "models/caelum/inventory/assembly_components/hilt.md3": "f7691357d5836d7d39688620d0e102b664636aa76e61e71cf0be326a8e2eacdf"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M025A"
+        ]
+      ]
+    },
+    "long_hilt-312ff1a710.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/long_hilt.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "ca9de0f8f58f97f13b4df91f2759693c9766f2bbab5e415aca218c21549a7b50",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62",
+        "models/caelum/inventory/assembly_components/long_hilt.md3": "e1e10fd702b85d9d4e2156d1865da4043b5295d721e6a52617891433a88b2584"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M026A"
+        ]
+      ]
+    },
+    "point-d67778344d.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/point.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "74bf4c7b2fc2ff6548a6f3bdede58a7bb948b7dd4b0c98dc6e7043baec562635",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/point.md3": "d7e981c82411bfa3f9d3e9a32c6bed6a044d307c64262b95dc2e1dcc77719c73"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M027A"
+        ]
+      ]
+    },
+    "handle-d4ea57772c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/handle.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "a2d7e62f742e6898171b21b821f93697e8e3777751372743f984df1751931738",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/wood_components/handle.md3": "8cf1d2090dbc7c9aef7b589e02540d89ea62f2b08b3d27ed0345577c4f7ca7f7"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M028A"
+        ]
+      ]
+    },
+    "long_handle-643437f3a5.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/long_handle.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "04133f4be8dcc05d037a8a625681079b339e16e31d584e247d834d3423d56c95",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/wood_components/long_handle.md3": "f2a7144f6eecfefb8014bf7b652237c56ebbd4cee8cbf7c8e9806c1241a8e807"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M029A"
+        ]
+      ]
+    },
+    "bowstring-f6c2cc0c58.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/bowstring.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "5529562883b95d52fc6509f8e5d3d919c32ac24c480110836fcd890c991b9818",
+      "dependencies": {
+        "models/caelum/inventory/assembly_components/bowstring.md3": "38756b7ac92a4226325737d0b8e9b26aa0a91b6df6503f651b76d65ff569cdf6",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M030A"
+        ]
+      ]
+    },
+    "reinforced_bowstring-44470e2ac7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/reinforced_bowstring.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "d2eab025d463fcc763427497dfc78b12aac7d5e46f3d0c2f2b7b281acbd3b194",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62",
+        "models/caelum/inventory/assembly_components/reinforced_bowstring.md3": "d4dec6fed0ec2754cdb84131038e0d0bd52c2eb7d5b8900a2f1fd1f75fc864c1"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M031A"
+        ]
+      ]
+    },
+    "strap-b7ea7a4ce1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/strap.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "ea89703e0d8d81742c09fd2bb1380417f449888a2c0d73ead4582ad387b9dc2f",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62",
+        "models/caelum/inventory/assembly_components/strap.md3": "67da8095f614d1d9491ec1f8d9dbead845acd8c6ddf7c0081f1511203974e2bd"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M032A"
+        ]
+      ]
+    },
+    "reinforced_strap-19ce37ff55.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/reinforced_strap.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "7388a9aeeb5815eda50f78d7994bd9bc59f3e372fe849f42f7848f04ca153c3c",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/fibers.png": "d53ee33e337ee7264be88dac540e46ebb022df8540ab222dae73e533fcf0ee62",
+        "models/caelum/inventory/assembly_components/reinforced_strap.md3": "79b7c78630dc2739d2a215f7ca90a45182cf8f65199b891919557d65164ea5a3"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M033A"
+        ]
+      ]
+    },
+    "barrel-b942ec9d9f.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/barrel.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "8e074f950975b9f8789c9e3da2ab6868c9fd86325dd2e7ed895c01ca6319ac29",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/barrel.md3": "7ee7311708fd2867d8b3f31c0eef48a24cd531de5c978f6b27be83fb0363a3bb"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M034A"
+        ]
+      ]
+    },
+    "mechanism-3d753261e7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/assembly_components/mechanism.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "bf9d179398a9e107186542b48ce63c71106ce009320471dfb89bd50c90be16e8",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/assembly_components/mechanism.md3": "96137400151d3d4c49f6ee5ce4974c07003610891a2031c4dad41c4bf73b589c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M035A"
+        ]
+      ]
+    },
+    "small_weapon_head-51d695d44a.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/weapon_components/small_weapon_head.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "3edacf66aa0c849ee55afc753956d72d0c8ba958e169facc1392d5b6c1c1fe06",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/weapon_components/metals.png": "68dea8dc44deeac0dd4c02ac7f7ffe1160294409ff2d80be174c0adf98412563",
+        "models/caelum/inventory/weapon_components/small_weapon_head.md3": "8e113e68e36ca0f98cee519afb4cc829c3565b84a117199b8cad53a8ba558313"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M040A"
+        ]
+      ]
+    },
+    "chain-cfc02017c2.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/chains/chain.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "955cf182a8d80db9af22e2e698c7186b2e4eb1afb804b35c5292db0895d354b8",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/chains/chain.md3": "069e3948ad72af82d1492891f6b1c73aaffa9ea8fd643fbe90c85088c9b6595a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M041A"
+        ]
+      ]
+    },
+    "wood-cae6ed450f.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/wood_components/wood.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "1c4afa1de720f22c08e9f31d742fb41bb4300615ed8f58ee145587c9c3b8ad6d",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "models/caelum/inventory/wood_components/wood.md3": "a8c642a524aa69fb74eb45c32224ede15e9aa53f9d0fe710cad1ce095460b51c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M042A"
+        ]
+      ]
+    },
+    "silver_chain-9c5c7f2aa2.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/chains/silver_chain.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "c0759df2a4c9d08037f32f86599ea91811c999bcbd00a800afdd1cc20e7959d2",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/chains/silver_chain.md3": "717d384aa7a1d22a2f9ab40ac2610df34d1d4c30c54a6f0b1a8512531670e181"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M043A"
+        ]
+      ]
+    },
+    "seal-e4cb7c5d7f.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/seal.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "42596625976d8cf5eaa35388dcc746c4911f3af2dbce85efc0c555afc2f1a169",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/seal.md3": "2ce1dc52aebcf992d2424f4364e00fde5dc8bcf73d5965a2aef8379cdd24cdea"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M044A"
+        ]
+      ]
+    },
+    "ruby_pendant-f342d10229.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/ruby_pendant.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "ce7ff796e892b80d85a82e6feea33f25929b0cb684d6106a4ed6815465acf918",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/gems/ruby_pendant.md3": "6b0baf1909a5b2d083facb559b6908268a6a9c26e104678d5da47b859f770d77",
+        "models/caelum/inventory/gems/ruby_pendant.png": "fbfd40f35d0f9b9994e25587b7bdc7650fa7ece93bdd762e9d4d89b03a2db360"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M045A"
+        ]
+      ]
+    },
+    "sapphire_pendant-ff1642ead6.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/sapphire_pendant.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "a216d3fba948de60e0699be74643d4e71e897ed7d1defcac2ed252bd69046f01",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/gems/sapphire_pendant.md3": "307e64fbe4ccc96e25c0b4aeedfb9e43c323a3b87fea5f90083d8497ccc62cb1",
+        "models/caelum/inventory/gems/sapphire_pendant.png": "0fc1567fe625c4a61141a943226a691d03116f5641b7b837033e572e6c34741a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M046A"
+        ]
+      ]
+    },
+    "emerald_pendant-d55f96631d.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/emerald_pendant.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "fa7304931382f5d6a68459d15ed5ea5ec06cd4f164a9a68a62516187afce1772",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/gems/emerald_pendant.md3": "c40e4ba2d7a39d490bf1100bfaac91997fdf5de6e8166915909c1284e6862b8e",
+        "models/caelum/inventory/gems/emerald_pendant.png": "16fcca27e8ab7f1c407637ac7935e53fe422b7520c095e4ca036054feb5bb858"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M047A"
+        ]
+      ]
+    },
+    "topaz_pendant-9ba2493b3e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/topaz_pendant.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "2ca617a9cdb5e36cfd7974279209eef88f25fcca7dc4e14bf02447e578515b41",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/gems/topaz_pendant.md3": "cc234537586401b14334e0ef1b769ef3aeae13e905610768dff4473142801f97",
+        "models/caelum/inventory/gems/topaz_pendant.png": "281906fd21a2d70309f61f9877ea5a64e0ab236e6aef97a4b1ba6f68832a33d9"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M048A"
+        ]
+      ]
+    },
+    "ruby_gem-60d2693e41.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/ruby_gem.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "ec996741620f372d4955ef02e7919b07f6e232790394618e5aa04e6dc8e757f0",
+      "dependencies": {
+        "models/caelum/inventory/gems/ruby_gem.md3": "2f5b3a24bb1211187b5557a59ab1a5b491050bca779521b63558b1db1ad740e0",
+        "models/caelum/inventory/gems/ruby_gem.png": "b05ca2af74668d51145218aa1e1426010b01c971d80cd6f6cfe6af592491f9b5"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M049A"
+        ]
+      ]
+    },
+    "sapphire_gem-7a631f63b5.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/sapphire_gem.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "c8be37e00dd764f5db403e6821e913875dabb4222aa1b6f7275e6b7a7d8a679e",
+      "dependencies": {
+        "models/caelum/inventory/gems/sapphire_gem.md3": "e2517a0401b1b1ab7280debc4d579e88a7bdfa46389ddd5a2353e9f2f1a1aa75",
+        "models/caelum/inventory/gems/sapphire_gem.png": "5bf753d7a16d8db51622a9bbc7f9670aaf63ecc956903bdc4236fab88889652f"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M050A"
+        ]
+      ]
+    },
+    "emerald_gem-1545e1feb7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/emerald_gem.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "1b55074be3925a7b8ec5bba07371320a2fb4a8e7c70903acc3ef6f431abd6675",
+      "dependencies": {
+        "models/caelum/inventory/gems/emerald_gem.md3": "d83b1129e6ea78f90ba2205574a34dd5bd7bceffea4b0e6d7558b09aa33802c3",
+        "models/caelum/inventory/gems/emerald_gem.png": "b35bded87a438d5e14cd858ec2e4fcb50c3e68bbd0bdf943faadbf7af0cf074f"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M051A"
+        ]
+      ]
+    },
+    "topaz_gem-f945100ec7.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/topaz_gem.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "370e9fd2bacf12ab2b06dff4e99762bb0f50623ecb8ee7f970563f475d90c306",
+      "dependencies": {
+        "models/caelum/inventory/gems/topaz_gem.md3": "b34400d33428548bd122e62c3260ee78712e8e6f7b6548d5bddabf0615aaead7",
+        "models/caelum/inventory/gems/topaz_gem.png": "dde9c018ac07dde1a17467903dd8c57a90f1af588f0f811e34309c8cb0332266"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M052A"
+        ]
+      ]
+    },
+    "opal_brooch-f5b854acc2.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/opal_brooch.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "2a25d65c54e2e203f68e9bc5cf64909b4e4d3532d4da06139e89d8284300f34e",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/gems/opal_brooch.md3": "d1904c3990b8585a67bd7d4e55a811e3752133677f7a71d562fd210ddd6c5f71",
+        "models/caelum/inventory/gems/opal_brooch.png": "058fc3b5893c8492c45030b2df0fcbc983e78979c83fdcda8d28312323e5e044"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M053A"
+        ]
+      ]
+    },
+    "raw_ruby-8bf55141c0.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/raw_ruby.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "5594fa2febf5f95d264cb935544341b1bed3427274e7d150f2ae96110c3235ec",
+      "dependencies": {
+        "models/caelum/inventory/gems/raw_ruby.md3": "dcd983eae50b469729837b7d8b9f9b89261d77ef26cc24bb05781772838d1131",
+        "models/caelum/inventory/gems/raw_ruby.png": "646753d85f824c71960f1781656925066a00d28ae6378cf35ab5215ba807f2ef"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M054A"
+        ]
+      ]
+    },
+    "raw_sapphire-d557b85573.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/raw_sapphire.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "9ca79680905cef05d728b070af9a79a8dfe47bc0e329e88b115d8960e108c47f",
+      "dependencies": {
+        "models/caelum/inventory/gems/raw_sapphire.md3": "af40dba6d383a822c4f5fcdbf3c1172dfa811dda98b6cc51f2e9402b672265b8",
+        "models/caelum/inventory/gems/raw_sapphire.png": "ba23a4834eefdf7b20a33f8453176da6c1747386a380e7c623f9da0b3dca22f1"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M055A"
+        ]
+      ]
+    },
+    "raw_emerald-f9dbfb5099.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/raw_emerald.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "42707c832782b0975f9092a4d5175b667675392e7f92e35ecf38e98c95a1b317",
+      "dependencies": {
+        "models/caelum/inventory/gems/raw_emerald.md3": "33d55286aabcaea55691825316e3804def6af6602ef4cd7217cb7b09c766a9d5",
+        "models/caelum/inventory/gems/raw_emerald.png": "e88cce74cccec0bded005a747cc6d94313a8ee69ba9a2807b35d53fe8aeeff2f"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M056A"
+        ]
+      ]
+    },
+    "raw_topaz-45a59eaa0e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/raw_topaz.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "94c450441eb4b79277903bc78b607cb976ffcc6221f5bf4452335092388d0e33",
+      "dependencies": {
+        "models/caelum/inventory/gems/raw_topaz.md3": "a30feb54b7e34a470a9cbbce8402c7293632c73d910ac07a44ec13786c1e637d",
+        "models/caelum/inventory/gems/raw_topaz.png": "45f830828c36e878d8776daf462f8c2f45e7ed0c4b6dd9e2716fd5514de14a17"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M057A"
+        ]
+      ]
+    },
+    "raw_opal-ce872dd862.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/gems/raw_opal.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "fd47bdf18b5a7d83ec7011c58bc119670d9dab4713770164e3c9477eeb0f7937",
+      "dependencies": {
+        "models/caelum/inventory/gems/raw_opal.md3": "5312e9efa4c7fd0ad68bc1731d73d4ee9a1c47a4f0502b37aa6a56178e52f8b4",
+        "models/caelum/inventory/gems/raw_opal.png": "a5bd0b418befbb1abfcbd3b412146657fa591a99f604f2c7b52bee98a73b8d56"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M058A"
+        ]
+      ]
+    },
+    "copper-7274027bcf.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/copper.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "ffd16280b2e4de3140e8f066952f55ca652cc32d617ab7a0a1fd722c3875bfa1",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_copper_ingot.png": "687238a41812d2269d2ed936bb2f073bbe195c6195c4e18460e2a6bbe49d17c6",
+        "models/caelum/inventory/ingots/copper.md3": "c01b8d7cf2cb65ba9f100270b6f8943b4041b79214c97b7ed96baaf281c9aec5"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M059A"
+        ]
+      ]
+    },
+    "tin-2dbbc8c886.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/tin.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "3f3113a3d307feecf7aab859f48f7c4b9fc160a587fe5cb2a19841343f7da6b6",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_tin_ingot.png": "4c9e53f85cc4c85cd05aad0774d65204b2d1dcd1f14fc3699713622ae0d76889",
+        "models/caelum/inventory/ingots/tin.md3": "242e4104c0930deeafcdf668559afd2a3443c11188295624cc00b8dadf153e44"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M060A"
+        ]
+      ]
+    },
+    "coal-1fb87a0849.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/coal.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "33299efa4cea529999cd3b75b9eb3c1ac9b875f9d0372243f2803e07304efe2b",
+      "dependencies": {
+        "models/caelum/inventory/ores/coal.md3": "107b5a3eb59bb079acd71309e8c02369ac99bb5515f9aaf66946a77b66b18050",
+        "models/caelum/inventory/ores/coal.png": "c7df4776a41daa7ca62753b12ea48c7826b8d3002b6dc9946b154d1faccbaa1a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M061A"
+        ]
+      ]
+    },
+    "raw_copper-5ae792625e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/raw_copper.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "f3505674fa786677c64f77f6d2ccbee2400baabad60969defb12f19bc5df54de",
+      "dependencies": {
+        "models/caelum/inventory/ores/raw_copper.md3": "aa858b9261983568ad24776a3a9f5d086ee9e3266f9ada9a56df9cb4ed81722d",
+        "models/caelum/inventory/ores/raw_copper.png": "ac7392bfa8e856df417f06d66e23efc7e7ed2d6229f35f5aec0c3d581e2c028d"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M062A"
+        ]
+      ]
+    },
+    "raw_tin-e4289e4acf.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/raw_tin.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "8463b33b592f26652eee717bad17961f28bedda559b1d8666d3c0414b9091aeb",
+      "dependencies": {
+        "models/caelum/inventory/ores/raw_tin.md3": "5d25c6173d8ef4a85d5b0f7642b29f23ff9a3ad1c1d05cc3be8587a491b1b2e7",
+        "models/caelum/inventory/ores/raw_tin.png": "314ccf34e9bbd5d3c91a6be3092408a243c4cd6e1e0751f6e3865a6f62706337"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M063A"
+        ]
+      ]
+    },
+    "raw_iron-b935bd520f.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/raw_iron.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "0e3068b1c7656cb6277dc0b669ca73e079f5edd14c94bfbff3d40f1d10163663",
+      "dependencies": {
+        "models/caelum/inventory/ores/raw_iron.md3": "2561faa5f3b5309342e2b3d2e721d4331ed7a1a2020b36dcda17d5dfb6b00c69",
+        "models/caelum/inventory/ores/raw_iron.png": "c3f1fd7c4283375af675268a331b95a9f785f46590b0126b2fc6be80a2a0ea83"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M064A"
+        ]
+      ]
+    },
+    "raw_silver-d2fa4a8ad9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/raw_silver.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "1946cb534121858c479cbbfbee07e5148535fa8fb5abc1e87a86fe6925a16b91",
+      "dependencies": {
+        "models/caelum/inventory/ores/raw_silver.md3": "8a251b62d22e4dc4fe06c820d7d839db83a3829ca614ebc9fac3d554f4af65d2",
+        "models/caelum/inventory/ores/raw_silver.png": "80ce77812414f4f8c6a9fa86cc28d59e3b935f1546c181174c6859594fd5e54c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M065A"
+        ]
+      ]
+    },
+    "raw_gold-1703c472cc.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ores/raw_gold.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "e6019da1992ad93714f32a4d8e649b319b1c8ded48e0b2c7f0f464fd69e64d58",
+      "dependencies": {
+        "models/caelum/inventory/ores/raw_gold.md3": "9e10dd82fb5af3cceb9930ba8cbae567dd3c813efa8a4f062e464dd8a508045d",
+        "models/caelum/inventory/ores/raw_gold.png": "d950367b679dd570040a5212f32466b2c326790d4207b7fb292b14758e07634e"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M066A"
+        ]
+      ]
+    },
+    "bronze-8bc35d6e63.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/bronze.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "d1acb5337eb0ce2e06d646dbdcb0cd9dfa48da457a5cb1420b04a0230b74ea5c",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_bronze_ingot.png": "432cf7a1a10ea198e2282cf3c4e20b24098cab21758bf9d05c873fb834c75677",
+        "models/caelum/inventory/ingots/bronze.md3": "eeaf8ddd4b8eb5b3388e4e9bf32bd75da5424d563cd0b2fc2809c30dfbca4b3c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M067A"
+        ]
+      ]
+    },
+    "steel-f1885123a1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/steel.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "f1424604960aa6e5d0ce0d6cc6dce30155d3aa1113f02135adecf768860cbe17",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_steel_ingot.png": "353901f4271eaa64e05628b638e2eb3bf799b9f4dcf0bf729e55e46634f9d99a",
+        "models/caelum/inventory/ingots/steel.md3": "8195eea3c2b26309b4585f9f547949cefd3d88e325047d51e0ba4e5c0b5380ba"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M068A"
+        ]
+      ]
+    },
+    "silver-d3f509a936.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/silver.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "874f5bb9fbb08cba5fe8ca075780908a59ffb9c2ae36554c1c8d98b1b7c9734a",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_silver_ingot.png": "d8a652358b9d98322b70e5eb5987a0af3d366e3d352bedb07d301007a5a3d340",
+        "models/caelum/inventory/ingots/silver.md3": "aa5d66478862fc74d944c75052a28ec815380684623c71a2538cc7086a8867ee"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M069A"
+        ]
+      ]
+    },
+    "gold-7c4dbe8e74.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ingots/gold.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "f9bc84e679bd633dd72e160fcb855fe07765bcc13388cb83e2a1d8671d942b2e",
+      "dependencies": {
+        "graphics/caelum/icons/materials/ca_material_gold_ingot.png": "bc95b522850d0ea81d0c059742f102ef9e5c20f015450a1043fbe7a89840268e",
+        "models/caelum/inventory/ingots/gold.md3": "9635b2587ad23b7e229ef50d9aa0b206a421bd00df41e54eb1706ee3aeb39508"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M070A"
+        ]
+      ]
+    },
+    "wool-d725d3cff8.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/wool.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "ce4c27a21f483f66d9acaadcbe57194abd4ad445eb682f0881f89f97171782fb",
+      "dependencies": {
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f",
+        "models/caelum/inventory/textiles/wool.md3": "dfa61ba24cb6d7a2c1407eee7bb8262ca4c099f92ff7db1f6bd8cb257a9139c1"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M071A"
+        ]
+      ]
+    },
+    "cotton-b690891867.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/cotton.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "5612d4d680691a21bd395bf17f04a09deffd1a92960175e962d03b2c7237dd6f",
+      "dependencies": {
+        "models/caelum/inventory/textiles/cotton.md3": "d32df7265ab07cdb1476a726d85b633446c5a11ac49c6e4422a9efccdc70a06c",
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M072A"
+        ]
+      ]
+    },
+    "raw_silk-bf337c8734.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/raw_silk.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "4163bd885e644c2c348a5b33841f3e14de4b44d9cd0f137624ef0991b259b071",
+      "dependencies": {
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f",
+        "models/caelum/inventory/textiles/raw_silk.md3": "263c0ca24ea7ad2a7508886c6cb149d8f868cd91d5bc7e6a98058e175752c36a"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M073A"
+        ]
+      ]
+    },
+    "plant_fiber-9ab792a138.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/plant_fiber.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "013436f3904e53791f6bdbd380e49a09d02c68d30625ea7654e0c44d5ee9ae59",
+      "dependencies": {
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f",
+        "models/caelum/inventory/textiles/plant_fiber.md3": "aa9e227bc5c9803092e0aef327df2a39f0246dc6685cb21ad5cd5865d1f9d495"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M074A"
+        ]
+      ]
+    },
+    "rope-839bbea3bd.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/textiles/rope.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "ab08f2e8c7401c4ebb0eb54235554ea137ab2cf5d5741299e232bae16650a7bc",
+      "dependencies": {
+        "models/caelum/inventory/textiles/materials.png": "c7218f6bbc76e6c8ccb20db5829d5d9c91e07552bad034d596d2bdb5d95f1d1f",
+        "models/caelum/inventory/textiles/rope.md3": "2e8eef19d2f69e1368e69a835d9bf3707e305c81676e33df3d8fc85d777699b7"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M075A"
+        ]
+      ]
+    },
+    "cow_hide-86bc731ad9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hides/cow_hide.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "6fe3f499e327c8f9a95faf308f21ec7f088cb1265c1c3b5a151d8e6346ce3ae5",
+      "dependencies": {
+        "models/caelum/inventory/hides/cow_hide.md3": "ee08e4dc5e528014ed98d6621626f8e3a09108024b16e910253e8d932f568154",
+        "models/caelum/inventory/hides/materials.png": "cea34a9774411ba52d742358d854791940f578403ba1787e65f9515729cec7f6"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M076A"
+        ]
+      ]
+    },
+    "predator_hide-f7b49b58e9.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hides/predator_hide.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "c58b402ebdd254a3aff08e547ce48113566f85f1ea8fc4f0f8a24b8b82b1f63d",
+      "dependencies": {
+        "models/caelum/inventory/hides/materials.png": "cea34a9774411ba52d742358d854791940f578403ba1787e65f9515729cec7f6",
+        "models/caelum/inventory/hides/predator_hide.md3": "a774e9cb90e8acb38c23f062e89e55fd33843669e53224fdc0de01fb5356a4ad"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M077A"
+        ]
+      ]
+    },
+    "monster_hide-026fcbf65c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hides/monster_hide.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "9cd909e9f804fac492f7efcbdbc58b5b2eb669592fd2571a7ebf95b1ed842c1c",
+      "dependencies": {
+        "models/caelum/inventory/hides/materials.png": "cea34a9774411ba52d742358d854791940f578403ba1787e65f9515729cec7f6",
+        "models/caelum/inventory/hides/monster_hide.md3": "7d95fa381b2f9d4793b25089f94f45af98bb2ac0a25099b905c17cc2d50788b9"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M078A"
+        ]
+      ]
+    },
+    "carbine_kit-618d598c13.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/cartridge_kits/carbine_kit.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "40962f21cdbbe7ba937ac347b19c9a07a0fba316385c95b034cdedb84eaf2da1",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/cartridge_kits/carbine_kit.md3": "b925efd26703dbf2d9bfbabf43ba81f80de0ce209593ba1faa853c8e6ed24e15",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M079A"
+        ]
+      ]
+    },
+    "shotgun_kit-c156123877.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/cartridge_kits/shotgun_kit.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "f2b6b450d2256db3cc800413c3f9203e1f48fd3f9ab8efc2373977ef65b83424",
+      "dependencies": {
+        "filter/game-doom/models/caelum/actors/training/ca_training_dummy.png": "291125569c22289613babd577f89f461ee2b816f1b3bb83aaf7150e03215f2c5",
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/inventory/cartridge_kits/shotgun_kit.md3": "03621069cc846526796adf6d576d8ce616591f38159f345775fffb269fa32d63",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M080A"
+        ]
+      ]
+    },
+    "yerba_mate_bundle-8db8fd39b4.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/yerba_mate_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "0a883218ab6a3add9636dfc4900d6350b42bcd5306e593cf352024a5d142fbca",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b",
+        "models/caelum/world/environment/foliage_plains.png": "a3b7d1c9e0b20c5e13ed2c749f8c544dfb5cd3417b5ad2751b1302a6905bb6ac",
+        "models/caelum/world/land_resources/yerba_mate_bundle.obj": "56b4f42ea6a9fd3cb1f9301ab8c0c95dacfc47a73412fa81c3b2b757d6ac4153"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M081A"
+        ]
+      ]
+    },
+    "marcela_bundle-b846c8f2cd.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/marcela_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "b545dfbc9710a77bfe5e16cda2a708167f8c73fae246dbebe824a376366794c0",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_wax.png": "e0f7c884c5cd71b3c6faed7f1a007c5fa2b93c942fe490d5deaf4fdfe176da45",
+        "models/caelum/world/environment/foliage_plains.png": "a3b7d1c9e0b20c5e13ed2c749f8c544dfb5cd3417b5ad2751b1302a6905bb6ac",
+        "models/caelum/world/land_resources/marcela_bundle.obj": "5c460365612f6e1c14a935ef93afc28fcc08ca6b4d95ac91078270de37576a97"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M082A"
+        ]
+      ]
+    },
+    "irupe_flower_bundle-a37d941cd1.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/irupe_flower_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "d49ee4396974918eb7c63f2fdf111b0d025dd8025c4872a26577ed730501c462",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_paper.png": "57f9c8bc7ac9a161b8513abb5c30e28c4d7c300d3a254f5cbf365119d828f8e8",
+        "models/caelum/props/stations/ca_station_wax.png": "e0f7c884c5cd71b3c6faed7f1a007c5fa2b93c942fe490d5deaf4fdfe176da45",
+        "models/caelum/world/environment/foliage_plains.png": "a3b7d1c9e0b20c5e13ed2c749f8c544dfb5cd3417b5ad2751b1302a6905bb6ac",
+        "models/caelum/world/land_resources/irupe_flower_bundle.obj": "fb8bcb984392fe3c01dde28ffed9e672aa570cec470803174d9a958e79f4832c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M083A"
+        ]
+      ]
+    },
+    "cypella_flower_bundle-39d3c70abc.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/cypella_flower_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "4f1fd4b57277f739a58d5d3f16abea3ecf8bf3a01540b809827fbe20b2afe544",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_gem.png": "5fe2c1674fc25fc99d630b1f15c1ac1a3c57239fbe780e6211d5ecf577624b0e",
+        "models/caelum/props/stations/ca_station_wax.png": "e0f7c884c5cd71b3c6faed7f1a007c5fa2b93c942fe490d5deaf4fdfe176da45",
+        "models/caelum/world/environment/foliage_plains.png": "a3b7d1c9e0b20c5e13ed2c749f8c544dfb5cd3417b5ad2751b1302a6905bb6ac",
+        "models/caelum/world/land_resources/cypella_flower_bundle.obj": "49af7c8bdcefd779537a4d077cc98b1b18da87bc7d67aef79ec638ce2c867616"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M084A"
+        ]
+      ]
+    },
+    "sugarcane_bundle-cb859615c7.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/sugarcane_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "780b876d6bc57bbb5626b6f2720ec81a0b395e996704df62f5db71060370caed",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b",
+        "models/caelum/world/environment/foliage_plains.png": "a3b7d1c9e0b20c5e13ed2c749f8c544dfb5cd3417b5ad2751b1302a6905bb6ac",
+        "models/caelum/world/land_resources/sugarcane_bundle.obj": "b8bce52514a7bf634aac53f8b6d1d31435c8adde98ae9036e0e6f9d8d5d47f10"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M085A"
+        ]
+      ]
+    },
+    "honey_bundle-4c800ac42f.png": {
+      "parts": [
+        [
+          "models/caelum/world/land_resources/honey_bundle.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "d340901d5f5d52cc86d092d1ae0a22631d4f9d42acd107ebc50a92bbb2034c32",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_wax.png": "e0f7c884c5cd71b3c6faed7f1a007c5fa2b93c942fe490d5deaf4fdfe176da45",
+        "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b",
+        "models/caelum/world/land_resources/honey_bundle.obj": "1b447d910266ed29157019572ca6aea27c0602a779822caec89ae154d7a85b75"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M086A"
+        ]
+      ]
+    },
+    "dried_kelp-9716d40f5d.png": {
+      "parts": [
+        [
+          "models/caelum/world/marine_resources/dried_kelp.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "c11f4980e6cbe3fc13d1e98a05a277ec46ead1310affefe2f16f28aaad7fa837",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_paper.png": "57f9c8bc7ac9a161b8513abb5c30e28c4d7c300d3a254f5cbf365119d828f8e8",
+        "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b",
+        "models/caelum/world/marine_resources/dried_kelp.obj": "d4117d800f5c6f361762e7ad719326e52d97e73197cbfa739cbefe1351f717f1"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M087A"
+        ]
+      ]
+    },
+    "iodine-a252046a3b.png": {
+      "parts": [
+        [
+          "models/caelum/world/marine_resources/iodine.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "29b9e9b46b63b334e8dfa3859b69ece57e3b818daa31031979c22e0f4fd91e1d",
+      "dependencies": {
+        "models/caelum/props/stations/ca_station_gem.png": "5fe2c1674fc25fc99d630b1f15c1ac1a3c57239fbe780e6211d5ecf577624b0e",
+        "models/caelum/props/stations/ca_station_iron.png": "02312891cf9b5fcd5be597cbf77877f919f5a86a478a6d45efad751a3e75325f",
+        "models/caelum/props/stations/ca_station_paper.png": "57f9c8bc7ac9a161b8513abb5c30e28c4d7c300d3a254f5cbf365119d828f8e8",
+        "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b",
+        "models/caelum/world/marine_resources/iodine.obj": "b3d25cb891e337ba60e57a9450032fc55e4889ffc95c1c08dd9a6e0d2ea54b0e"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M088A"
+        ]
+      ]
+    },
+    "censer-58387c16d3.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/censer.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "4126ab9e70f5e0159cf6d5fc482e63fc2029c0d044c46d6d28e3ec2b90671f66",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/censer.md3": "5c79ec3ea003195c558fb1a5dae371b3a06090ce4558c6c7b6a64e50f0e82c97"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M089A"
+        ]
+      ]
+    },
+    "scepter-cf337a7a02.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/magic_bases/scepter.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "d431406ebc3b9aa14fd9fe8e08f96752d6440deb9b5fbc129b4ef50faf626123",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/magic_bases/materials.png": "43ceca51ad399274c3f2f49326701aea1fa3af63b6acfdf55b0a734c3d27eeab",
+        "models/caelum/inventory/magic_bases/scepter.md3": "b838cfb0247ddc756450040cb611e334a7e6e6c6d181f000dca6131aa8ce21a5"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M090A"
+        ]
+      ]
+    },
+    "orb_t1-4ce545486e.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/orbs/orb_t1.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "765c9a93a1788ffdc58ffb79cd78598e2ff563a2474abd345599140aabc23cac",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/orbs/atlas.png": "1e9e55751d8bc1ccb57be1141db4000827d21cd8a5edc2d52d526738ea3aae0b",
+        "models/caelum/inventory/orbs/orb_t1.md3": "5775729b313e50cb0a994ebe5b09b02aad4e6bcac60b612ce30503d9a8cc17ba"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M091A"
+        ]
+      ]
+    },
+    "saltpeter-16a8fe60d8.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/saltpeter.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "bb026ebb91ebd829dc8cdccfe5bb2a67f0bfaa4280a743b293057768bfa696ed",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/salt_shade0.png": "f2dcb9d0f6c080475213b02309d35e88faaff1c2c84960085dd208fac84b666a",
+        "models/caelum/world/alchemy_ingredients/salt_shade1.png": "e3934a64c755f4c5bf27d31d12fb5d38455375b7792d38838517abf051570902",
+        "models/caelum/world/alchemy_ingredients/salt_shade2.png": "c1f13514c12d3888641e7b1d7df470074b70dd466eb3bd813e6d246714391d6b",
+        "models/caelum/world/alchemy_ingredients/salt_shade3.png": "e3190d51786f15f368af47572856d4f9e78e98c7da84ffbb159c4caf720a7ddf",
+        "models/caelum/world/alchemy_ingredients/salt_shade4.png": "08d725a4c9196b47c52df4b13a3910577c7284f29786e8d0d5e03bf07a8296a6",
+        "models/caelum/world/alchemy_ingredients/salt_shade5.png": "3fa8ac3d7aef959467cb7471e678a28b7c6055fa6af924cd5545d98ffe7b59ff",
+        "models/caelum/world/alchemy_ingredients/salt_shade6.png": "48c608f3b281efd7bbfbafe30bdd41aef2ac27309b093daaa0c685b3c6cc76fc",
+        "models/caelum/world/alchemy_ingredients/salt_shade7.png": "caf81588f8d27ae0020d5aca56d64a70448509d60babe191bba8ff3486a84c6c",
+        "models/caelum/world/alchemy_ingredients/saltpeter.obj": "9c056c33379fce44d4c0065613c3c1f51d510e7218e713a96a99686e04f1ee92"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M092A"
+        ]
+      ]
+    },
+    "sulfur-a8c7071015.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/sulfur.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "133d93fc046a581664c3c242f4f0225c867a0cdae8927e16cc6caaeef0274b1d",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/sulfur.obj": "ced08f9844d4260fe0e2d2c720d4a04ad3928f8e608236440bb2a7a1d14a95f8",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade0.png": "1b8e0280c8d06951603e74113bb074ba013e3b19c0848c9f03002973ca1b5afc",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade1.png": "fd2eb72610f754770fe51638a8d413a5ac4b88677cc4ef635e3b25765f551abc",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade2.png": "9d0f99ea42ef2cde7fdc316d38c6451f3c42d7906b10ad983387df515d3c6ac9",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade3.png": "422d31c577eff29b5f839fbbc1c2a62640b9baf578e802bd57c8d718e64200bc",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade4.png": "ee0d2220e0896dd3208aeac8a4c4d60466d8fd010505b467525f36c07813e529",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade5.png": "57cb27f5d4aeb10b5e42ca9dd381ca7f86ccc77f3138325e73c3f70b5e608b05",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade6.png": "f4dc6548e62f43ca03ee77675c7d217213cec99f9d0cb5b6e1ebe040cc0b30e8",
+        "models/caelum/world/alchemy_ingredients/sulfur_shade7.png": "9bfed1e2d111fa26acbc14e20d5cc886d039f20ed1dfdd3a3cf26da650c693b9"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M093A"
+        ]
+      ]
+    },
+    "charcoal-afa12eab59.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/charcoal.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "4bed081f4a275e8a2bfb9a751ec0d60e0063ced3f4c1fa858e8332c1a78f3436",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/charcoal.obj": "2e02ba9af1a2873aaa3bc46cb7270b040e7a065e68b6d66e017305b235b19819",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade0.png": "c5f09205d2694e98594bdae23900a3e4cbda238bfd821570d5809c7999da2c94",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade1.png": "0f30c7efcb6d66f20729757dc2c1e25c5925c69121df2d58d6398c9fbeca01ee",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade2.png": "2ecc468f3b918d3ebcfcd936e984b16ca2cb15fbaf1389bf21ca132527cde126",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade3.png": "82a9f9f2a929889a0a7d90c03798a72881e3c7b84aae9ccf1c325d71a7a72978",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade4.png": "aa3d5027c253a63917d1ec9c1e2081ba125db69ec9affd89c57d9250cbeeda30",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade5.png": "a9472116891bdaaf575c16a7f114e5dc4d6c0ae5b644a3510c744fc3bb0dc8d8",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade6.png": "7e2c2d3725bcab95e5da6789cedbc686ec90b8287748ffaba5ed208b581518b5",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade7.png": "f265302f8260d228595ff6eb0f36aec46dda9f93e1026d03293ff83f03959735"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M094A"
+        ]
+      ]
+    },
+    "molasses-70383fa0fe.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/molasses.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "d9729fba5d1cdda21cf37e390039c6093f27f1ff1b5540428bf6bc9e58621268",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/ceramic_shade0.png": "24a8b0e3ec26ca026064a7730330806ada971a249fa300bbc1fad13a0cdb50b7",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade1.png": "cf354f7514188912754725b7fb172e6e1f6abcd421d7285d33a5e62fbc8b94fc",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade2.png": "f6e29a608726e28f47933721f0cb0657071841588f4fda7b2cf27c1dd5e9483e",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade3.png": "f95efb038f988323b0dd14dab4fa32242447b966bcc5a98a287c6397247b9a00",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade4.png": "1f697fa577c1451a77d124c1c619082d5d7beffecb4a6f6c7bf2a0b8e6e56512",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade5.png": "7a53123cf6d0cab49148d904cfe985cc643cc106b6a400d837a30b48b32c1640",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade6.png": "d44ab50d5288e2fc686cec6c27377473932fbfe7c90858881d7e83b2f33e4c6e",
+        "models/caelum/world/alchemy_ingredients/ceramic_shade7.png": "f9d7500499a044a7abc76d19399e3cfbe53c598da7b06ddb917712fb97f57b65",
+        "models/caelum/world/alchemy_ingredients/molasses.obj": "f16fb907a30772a5ba8637693170da29bcd10ed5e1affc224e0dab01a29af538",
+        "models/caelum/world/alchemy_ingredients/molasses_shade0.png": "5c8faab4c3b3c5e3c0a3ccacad3a32d02a77bc5f5508e72c44ab247bde77412a",
+        "models/caelum/world/alchemy_ingredients/molasses_shade1.png": "7b51e4785acc0a063b2d4171c26a7890c62dd3e8b9ee6ea3443012dd27e6aa9e",
+        "models/caelum/world/alchemy_ingredients/molasses_shade2.png": "c8c0e198b8caeaf328dbbd2acbf59dae66df955b6cd3772d826716450531177d",
+        "models/caelum/world/alchemy_ingredients/molasses_shade3.png": "0971fc8e1939db688cc985826bb6eef812dbadf6aa8d3bf3f56963f838c6e5be",
+        "models/caelum/world/alchemy_ingredients/molasses_shade4.png": "3583405e22bf2845c43c5ff9bc9b09b9970a3bb45f2d513353b8ea812dda0445",
+        "models/caelum/world/alchemy_ingredients/molasses_shade5.png": "cea000e3c9cabb9fc72e65c14b7ce4bc18e57e0b4627b362a8d5c9b6d122a8a1"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M095A"
+        ]
+      ]
+    },
+    "fermented_intermediate-6782ee5b4b.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/fermented_intermediate.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "b40de9242859e179267622cbf3118b738f03d587142b059b1542510a27907d70",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/cork_shade0.png": "10d8ac9d63ca322371cd264748a12a11a923359f8901253054b1ffa2529b465c",
+        "models/caelum/world/alchemy_ingredients/cork_shade1.png": "e5dae37f0005e44d49f7920c8009eec612294f94dad0b351bdf57ff4b88059ce",
+        "models/caelum/world/alchemy_ingredients/cork_shade2.png": "3318073482f5ae123d188fe1379611df3efa92b25022737cb71cd0d0bd419447",
+        "models/caelum/world/alchemy_ingredients/cork_shade3.png": "afee7e61864b74e290e91c46709e71479fcfb6ed3bc6d2af86cac50ae6866b6b",
+        "models/caelum/world/alchemy_ingredients/cork_shade4.png": "94ea7959fbb64dee1d95cdddcfd83a6e1b259f4af968597dbe4e28f92515e4b6",
+        "models/caelum/world/alchemy_ingredients/cork_shade5.png": "ef5cabd0978437d224936c91ebebdb289b5102d0ba12b14c7c4f5c99e9cdf3df",
+        "models/caelum/world/alchemy_ingredients/fermented_intermediate.obj": "e8878bd6e5701789312213de21ff8d92f84561f0c988555178cb68ed7a04c81e",
+        "models/caelum/world/alchemy_ingredients/iron_shade0.png": "e4fa36a5ae2e491123f1b29bb7594f77574105f1806ced6fbccbe14f1cf28cb0",
+        "models/caelum/world/alchemy_ingredients/iron_shade1.png": "93b1bf8cadbffa56f92e4bdedc20d45c200cc29736aef073a4e094fbb824a52d",
+        "models/caelum/world/alchemy_ingredients/iron_shade2.png": "9f0525a5a2686ca383b0347189689556c1cf14b353e5930dd116d4cd4d1f758f",
+        "models/caelum/world/alchemy_ingredients/iron_shade3.png": "50ae5dec230e118a6ad6c5a29bacdc4e531e125be24ab65f5beda16f555663b5",
+        "models/caelum/world/alchemy_ingredients/iron_shade4.png": "cf29ede301fc27cf95adcd89d04debf23ead8cbff947c30d8a67e7e49423b045",
+        "models/caelum/world/alchemy_ingredients/iron_shade5.png": "487054dc9eaf17174084387de6da00883e229496181379837472a39c01c8bd8e",
+        "models/caelum/world/alchemy_ingredients/wood_shade0.png": "aa5baca03d599618df011d3e9a8c25c63256ba0e3e29ee2e099e563ec2029f5d",
+        "models/caelum/world/alchemy_ingredients/wood_shade1.png": "e46f3c3e231c5743a30d46dd85167be6782008f5d43f991ab01603bce8303c9f",
+        "models/caelum/world/alchemy_ingredients/wood_shade2.png": "83a49f6bd686c8de2f915ede1540cd3855e58b94c3f322eca350ff2233bf1e21",
+        "models/caelum/world/alchemy_ingredients/wood_shade3.png": "0cb653587232fc1ba6392a6a351d3733a6d72c8dfe52b5981eab29ecd5aa5f33",
+        "models/caelum/world/alchemy_ingredients/wood_shade4.png": "fb5c82b4c63ad355f7d20e7df314a5e21afc06873987f762501fefbc8099d565",
+        "models/caelum/world/alchemy_ingredients/wood_shade5.png": "f9428c4016638a25c2ae5935fa52e798dfc635f82d4e01178ab1427adf6a4487",
+        "models/caelum/world/alchemy_ingredients/wood_shade6.png": "26860668da4178b3a760c76611cbc20a796b70fa246a8453ac096b39b50eac7c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M096A"
+        ]
+      ]
+    },
+    "alcohol-e1b062fc1c.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/alcohol.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "39000e58af511ac75f02c1a92a13fd318d49a75ecee2bccf160ac5c653c4bb60",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/alcohol.obj": "d14b25018a954d53ca78b625c17bf8a5ae2a88de2a3fbd914e553c8224b91f46",
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+        "models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/cork_shade0.png": "10d8ac9d63ca322371cd264748a12a11a923359f8901253054b1ffa2529b465c",
+        "models/caelum/world/alchemy_ingredients/cork_shade1.png": "e5dae37f0005e44d49f7920c8009eec612294f94dad0b351bdf57ff4b88059ce",
+        "models/caelum/world/alchemy_ingredients/cork_shade2.png": "3318073482f5ae123d188fe1379611df3efa92b25022737cb71cd0d0bd419447",
+        "models/caelum/world/alchemy_ingredients/cork_shade3.png": "afee7e61864b74e290e91c46709e71479fcfb6ed3bc6d2af86cac50ae6866b6b",
+        "models/caelum/world/alchemy_ingredients/cork_shade4.png": "94ea7959fbb64dee1d95cdddcfd83a6e1b259f4af968597dbe4e28f92515e4b6",
+        "models/caelum/world/alchemy_ingredients/cork_shade5.png": "ef5cabd0978437d224936c91ebebdb289b5102d0ba12b14c7c4f5c99e9cdf3df",
+        "models/caelum/world/alchemy_ingredients/glass_shade0.png": "f26da6ee062494d64a9ab288b7a320e5145dd057e48f155117e6fc5982fa0340",
+        "models/caelum/world/alchemy_ingredients/glass_shade1.png": "c7f414919af3ff10bff4d4cd7484b2d622cea8fd24f55f0b95958356f6371236",
+        "models/caelum/world/alchemy_ingredients/glass_shade2.png": "b26930461b5ee2021422664fb0f8bc5d2d8b4249b57e22abae0b3481c01e1935",
+        "models/caelum/world/alchemy_ingredients/glass_shade3.png": "cfecd435804f48e3ccd2b212df4155bb5d00319bd077db4a12c27e1438918aa0",
+        "models/caelum/world/alchemy_ingredients/glass_shade4.png": "1488b5742896d5dc05d0a836b54e3d9d26ea389a20ff2aac61c8d0ed3869dd6d",
+        "models/caelum/world/alchemy_ingredients/glass_shade5.png": "848b395a935285d6eb2bdf317cf129c3abce8c723b23236cbe8f8227f409d189",
+        "models/caelum/world/alchemy_ingredients/glass_shade6.png": "79598219fb013e190bca296b5415a52ac848754d88ee4e892b0e0579f4ef15c4",
+        "models/caelum/world/alchemy_ingredients/glass_shade7.png": "6f93d7b9bc67207cf2ceb9c2f27f22c856f4ab5d58c9379c116e33ea452f465d"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M097A"
+        ]
+      ]
+    },
+    "yeast-7a68b78dd7.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/yeast.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "24e48895411a680c9164ff7d46112e0376b29b2a624b29daab9ca3b9b0dc5b5e",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/cloth_shade6.png": "3bbc18f8df9a7e184c23e6a542bb6f41570b9d3f96d3259dc77dfe53d6c7b9aa",
+        "models/caelum/world/alchemy_ingredients/yeast.obj": "fe8a6477da0ecdaac65ccaef79831ee22dc97f8f5c69c5253d1fb73b02ef662d",
+        "models/caelum/world/alchemy_ingredients/yeast_shade0.png": "5d6248a4d48ccb08e196a8a2b80b7d7a1bd5c8216dca6e8bf3177200568884da",
+        "models/caelum/world/alchemy_ingredients/yeast_shade1.png": "888ba0fe40b90fa4b2b230e5a754a0080220ef5bf9830274dc291bf3d436a7b4",
+        "models/caelum/world/alchemy_ingredients/yeast_shade3.png": "4489b9698a3ce4bba873b579d774c9394bb6cb71711c998ddd8df4b1c775803b",
+        "models/caelum/world/alchemy_ingredients/yeast_shade4.png": "4f16f4b31799c9bb5b1909647be15a9195db0dfd2d37da2b4f3722cef2fb04d8",
+        "models/caelum/world/alchemy_ingredients/yeast_shade5.png": "a20fc0cdc2cbd3f0d4d398e14dc973b721fb8aca7cbb27a334282a7ae7af94c4",
+        "models/caelum/world/alchemy_ingredients/yeast_shade6.png": "080550a12bab97d90e6e4af2417cda5649ba0d38723183b9b71132405c8fe16c"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M098A"
+        ]
+      ]
+    },
+    "sugar-a9a29c00fa.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/sugar.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "20863ab9f65d86c226bbf87f50d89a9aef7135bd24b56da2b10171d3ed1f8317",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/cloth_shade6.png": "3bbc18f8df9a7e184c23e6a542bb6f41570b9d3f96d3259dc77dfe53d6c7b9aa",
+        "models/caelum/world/alchemy_ingredients/salt_shade0.png": "f2dcb9d0f6c080475213b02309d35e88faaff1c2c84960085dd208fac84b666a",
+        "models/caelum/world/alchemy_ingredients/salt_shade1.png": "e3934a64c755f4c5bf27d31d12fb5d38455375b7792d38838517abf051570902",
+        "models/caelum/world/alchemy_ingredients/salt_shade3.png": "e3190d51786f15f368af47572856d4f9e78e98c7da84ffbb159c4caf720a7ddf",
+        "models/caelum/world/alchemy_ingredients/salt_shade4.png": "08d725a4c9196b47c52df4b13a3910577c7284f29786e8d0d5e03bf07a8296a6",
+        "models/caelum/world/alchemy_ingredients/salt_shade5.png": "3fa8ac3d7aef959467cb7471e678a28b7c6055fa6af924cd5545d98ffe7b59ff",
+        "models/caelum/world/alchemy_ingredients/salt_shade6.png": "48c608f3b281efd7bbfbafe30bdd41aef2ac27309b093daaa0c685b3c6cc76fc",
+        "models/caelum/world/alchemy_ingredients/salt_shade7.png": "caf81588f8d27ae0020d5aca56d64a70448509d60babe191bba8ff3486a84c6c",
+        "models/caelum/world/alchemy_ingredients/sugar.obj": "1ec45f2bd18ff7d87ed42c20b66db09e46a51b42131bcd499786236a5202ada6"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M099A"
+        ]
+      ]
+    },
+    "gunpowder-ec0cfdccc4.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/gunpowder.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.39
+      ],
+      "png_sha256": "777374d2a5a19852f2221a91be3d21e0d758bb93b8a5072510510edc472fc63e",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+        "models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/gunpowder.obj": "a48e60a01044bd6437170ee17dcf6f66ddcfbb03b209b64a3f135536498da702",
+        "models/caelum/world/alchemy_ingredients/iron_shade0.png": "e4fa36a5ae2e491123f1b29bb7594f77574105f1806ced6fbccbe14f1cf28cb0",
+        "models/caelum/world/alchemy_ingredients/iron_shade1.png": "93b1bf8cadbffa56f92e4bdedc20d45c200cc29736aef073a4e094fbb824a52d",
+        "models/caelum/world/alchemy_ingredients/iron_shade2.png": "9f0525a5a2686ca383b0347189689556c1cf14b353e5930dd116d4cd4d1f758f",
+        "models/caelum/world/alchemy_ingredients/iron_shade3.png": "50ae5dec230e118a6ad6c5a29bacdc4e531e125be24ab65f5beda16f555663b5",
+        "models/caelum/world/alchemy_ingredients/iron_shade4.png": "cf29ede301fc27cf95adcd89d04debf23ead8cbff947c30d8a67e7e49423b045",
+        "models/caelum/world/alchemy_ingredients/iron_shade5.png": "487054dc9eaf17174084387de6da00883e229496181379837472a39c01c8bd8e"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M100A"
+        ]
+      ]
+    },
+    "prepared_reagents-32b323b138.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/prepared_reagents.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "244539aefca4d97bc8b453a642d9ad7cc675a8de01d44bef3e6f6d86e1c0a2de",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/charcoal_shade0.png": "c5f09205d2694e98594bdae23900a3e4cbda238bfd821570d5809c7999da2c94",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade1.png": "0f30c7efcb6d66f20729757dc2c1e25c5925c69121df2d58d6398c9fbeca01ee",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade3.png": "82a9f9f2a929889a0a7d90c03798a72881e3c7b84aae9ccf1c325d71a7a72978",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade4.png": "aa3d5027c253a63917d1ec9c1e2081ba125db69ec9affd89c57d9250cbeeda30",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade5.png": "a9472116891bdaaf575c16a7f114e5dc4d6c0ae5b644a3510c744fc3bb0dc8d8",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade6.png": "7e2c2d3725bcab95e5da6789cedbc686ec90b8287748ffaba5ed208b581518b5",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade7.png": "f265302f8260d228595ff6eb0f36aec46dda9f93e1026d03293ff83f03959735",
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/cork_shade0.png": "10d8ac9d63ca322371cd264748a12a11a923359f8901253054b1ffa2529b465c",
+        "models/caelum/world/alchemy_ingredients/cork_shade2.png": "3318073482f5ae123d188fe1379611df3efa92b25022737cb71cd0d0bd419447",
+        "models/caelum/world/alchemy_ingredients/cork_shade3.png": "afee7e61864b74e290e91c46709e71479fcfb6ed3bc6d2af86cac50ae6866b6b",
+        "models/caelum/world/alchemy_ingredients/cork_shade5.png": "ef5cabd0978437d224936c91ebebdb289b5102d0ba12b14c7c4f5c99e9cdf3df",
+        "models/caelum/world/alchemy_ingredients/prepared_reagents.obj": "6af6791e6fa17a00b5de2cdef41823bd0153e145f04f7cd4f3150fa6b508d4fc"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M101A"
+        ]
+      ]
+    },
+    "sealed_carbine_parts-69c49ccbc2.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/sealed_carbine_parts.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "dfc4bd6281b2cc504ef349d645d6bd759a9842cc6e4c3fbf808efe0f14565c0b",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/charcoal_shade0.png": "c5f09205d2694e98594bdae23900a3e4cbda238bfd821570d5809c7999da2c94",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade3.png": "82a9f9f2a929889a0a7d90c03798a72881e3c7b84aae9ccf1c325d71a7a72978",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade4.png": "aa3d5027c253a63917d1ec9c1e2081ba125db69ec9affd89c57d9250cbeeda30",
+        "models/caelum/world/alchemy_ingredients/charcoal_shade5.png": "a9472116891bdaaf575c16a7f114e5dc4d6c0ae5b644a3510c744fc3bb0dc8d8",
+        "models/caelum/world/alchemy_ingredients/sealed_carbine_parts.obj": "b5b06596a5abdb5be4d1350a56c8feb5635e3cb8f41359ef927d4edc358e2eac",
+        "models/caelum/world/alchemy_ingredients/wood_shade0.png": "aa5baca03d599618df011d3e9a8c25c63256ba0e3e29ee2e099e563ec2029f5d",
+        "models/caelum/world/alchemy_ingredients/wood_shade3.png": "0cb653587232fc1ba6392a6a351d3733a6d72c8dfe52b5981eab29ecd5aa5f33",
+        "models/caelum/world/alchemy_ingredients/wood_shade4.png": "fb5c82b4c63ad355f7d20e7df314a5e21afc06873987f762501fefbc8099d565",
+        "models/caelum/world/alchemy_ingredients/wood_shade5.png": "f9428c4016638a25c2ae5935fa52e798dfc635f82d4e01178ab1427adf6a4487"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M102A"
+        ]
+      ]
+    },
+    "sealed_shotgun_parts-ef2078bc6f.png": {
+      "parts": [
+        [
+          "models/caelum/world/alchemy_ingredients/sealed_shotgun_parts.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "f0005c4e431bf90a17b6a6249138deb58f085cefc4609718a740fa05ba05da29",
+      "dependencies": {
+        "models/caelum/world/alchemy_ingredients/cloth_shade0.png": "39081170ee52d7e14b662e5387f64f705a4a3b6649e19c59be4a0413d0bc6842",
+        "models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+        "models/caelum/world/alchemy_ingredients/cloth_shade4.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+        "models/caelum/world/alchemy_ingredients/cloth_shade5.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+        "models/caelum/world/alchemy_ingredients/sealed_shotgun_parts.obj": "f2245199c5ad7eabeed0ee81785de24eb48fda262987b4179d087b30cffd1ebf",
+        "models/caelum/world/alchemy_ingredients/wood_shade0.png": "aa5baca03d599618df011d3e9a8c25c63256ba0e3e29ee2e099e563ec2029f5d",
+        "models/caelum/world/alchemy_ingredients/wood_shade3.png": "0cb653587232fc1ba6392a6a351d3733a6d72c8dfe52b5981eab29ecd5aa5f33",
+        "models/caelum/world/alchemy_ingredients/wood_shade4.png": "fb5c82b4c63ad355f7d20e7df314a5e21afc06873987f762501fefbc8099d565",
+        "models/caelum/world/alchemy_ingredients/wood_shade5.png": "f9428c4016638a25c2ae5935fa52e798dfc635f82d4e01178ab1427adf6a4487"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M103A"
+        ]
+      ]
+    },
+    "dry_gourd-761e18d05e.png": {
+      "parts": [
+        [
+          "models/caelum/world/mate/dry_gourd.obj",
+          null,
+          {},
+          0,
+          [
+            4.0,
+            4.0,
+            4.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "0e9ae98ce0f64cdf145d6c9630d49333158ad695077f121cc6199ed7259f6cff",
+      "dependencies": {
+        "models/caelum/world/mate/dry_gourd.obj": "d7abd46ebb5f06b6298e5e909fb5fdee554629d28ed37a8ca0faced9ddfb6879",
+        "models/caelum/world/mate/gourd_shade0.png": "8f3d0bd773085576cbe9cff0ec233342bcf07ff1b6ebc8f926d4872568927014",
+        "models/caelum/world/mate/gourd_shade1.png": "7a8d75a84fa3dedc9a79033f866551f8471f70279805b0bb23355c9fdb5b4052",
+        "models/caelum/world/mate/gourd_shade2.png": "918556440d61027c6460d6d86d14ca12983f98a10bee0517b352b0970ef67c08",
+        "models/caelum/world/mate/gourd_shade3.png": "6e751d9cd9a4706a70283e965a6a48ff889ac6d4af7810d03aca3e281bec6258",
+        "models/caelum/world/mate/gourd_shade4.png": "ffd03330a3bb2ba129ee1c83a808dacb6a5b931e31ce4b02c2c9e06bf8010966"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M104A"
+        ]
+      ]
+    },
+    "fat-44870784e3.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hygiene/fat.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "3e05a8d60115361448b8e7d6390bed3405eea163f7261475a7d2288542b5cc8a",
+      "dependencies": {
+        "models/caelum/inventory/hygiene/fat.md3": "579922d98ef01b2aed00b25d2782238c579ad068a3c605f5169c09dff995f6f3",
+        "models/caelum/inventory/hygiene/materials.png": "baad7dc08c7463a26b8b7abe79a2b9c17cfdb2413ab1d4881422c732e4297051"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M105A"
+        ]
+      ]
+    },
+    "soda-f89ec7bf14.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hygiene/soda.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "bb1a7293382d7fecf0794e0ce581f9adda91faa7bd46a76d0893e3fdc18228d6",
+      "dependencies": {
+        "models/caelum/inventory/hygiene/materials.png": "baad7dc08c7463a26b8b7abe79a2b9c17cfdb2413ab1d4881422c732e4297051",
+        "models/caelum/inventory/hygiene/soda.md3": "ca4280664692d3e9fd0bf376214e7cfcbafa4143734968726e245cfedca93a40"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M106A"
+        ]
+      ]
+    },
+    "soap-6fcd0fa3d8.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/hygiene/soap.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "9f1d3f52dcd7d0130879ff66fca037a694706ed4fe16926849332a109b4493b5",
+      "dependencies": {
+        "models/caelum/inventory/hygiene/materials.png": "baad7dc08c7463a26b8b7abe79a2b9c17cfdb2413ab1d4881422c732e4297051",
+        "models/caelum/inventory/hygiene/soap.md3": "97c28e54703aba143a72cc8b6cfa76b5838ca04bac3602a54a714802ee745317"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M107A"
+        ]
+      ]
+    },
+    "flour-ba39afadc5.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/flour.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "60b08570941fa504131bf55b6ae3918d02220dd58650a923d293e91223f1edba",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/flour.md3": "3c6873be7518b40499819f5dbba6ecff3724ddfb746a86049d74c15ae483c1c7",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M108A"
+        ]
+      ]
+    },
+    "beef-8aa973ffd8.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/beef.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "7a29e1dd60c685383c11c37dabfa86851e4ff63ad3b7b441dc6dd42be1a7a115",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/beef.md3": "38991fb6b0fb1dd4ddd0f370a0263d88d7b07c7a22fe4a5b12ceee8a959c550b",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M109A"
+        ]
+      ]
+    },
+    "fish-9966cbdefc.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/fish.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "796993dafd022953e36e64c1662bb1f9cafb8f0d4dee55ebc546d74a3eb4a05d",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/fish.md3": "1cda61099bdbe0c01d404559f96cfd913d4ec5d7f549a84ec205c37f56db17d5",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M110A"
+        ]
+      ]
+    },
+    "vegetables-8502cfd6c0.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/vegetables.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "1e7b5f1e343e8a96a4a4615fc79a82c0b1308c41119fc6bae13f8f584af90543",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637",
+        "models/caelum/inventory/kitchen_ingredients/vegetables.md3": "0e85e821068504c9a9fa8db4c2b242817e5ba367efee3e5f490a248048575c60"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M111A"
+        ]
+      ]
+    },
+    "salt-15456a22f1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/salt.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "462e64fcb0b8df3df279a1e5068c30fded0e150d11d062bfb5190ef9c78e8a07",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637",
+        "models/caelum/inventory/kitchen_ingredients/salt.md3": "a833f5e888902ca71cc548b109c79f590579e329dbe1ade350133a93b835fa09"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M112A"
+        ]
+      ]
+    },
+    "dough-b608ccf256.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/kitchen_ingredients/dough.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "47e688f91cdf6417884171b070e59424aec5548fb572af21d88aee488da15445",
+      "dependencies": {
+        "models/caelum/inventory/kitchen_ingredients/dough.md3": "61908fe0ad32efe2ce9f79d2aeefd34e9708f90d1d11c62819072d8e5ef85d96",
+        "models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637"
+      },
+      "states": [
+        [
+          "CaelumMaterialPickup",
+          "M113A"
+        ]
+      ]
+    },
+    "waterskin-cbf2e265d1.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/waterskin/waterskin.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "af9aef41a6b324f614123acbfa405d59ef2ac482d51e88dff5e3d3acbdc357aa",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "graphics/caelum/icons/ca_water_ration.png": "85aef1a0d31ad1466ea6362ea81c4752bf8f738259a2fbf4264f32813608dbd8",
+        "models/caelum/inventory/water/materials.png": "0c15178f14cd0afc4e6ac7ff4633e6f5bda022d1b07a33cb6b7d885e560848ca",
+        "models/caelum/inventory/waterskin/waterskin.md3": "20f1913ed58cb42a62207990cfc829115d03a70efb79a18d3ef9b6c10a2323fa",
+        "models/caelum/props/stations/ca_station_iron.png": "02312891cf9b5fcd5be597cbf77877f919f5a86a478a6d45efad751a3e75325f"
+      },
+      "states": [
+        [
+          "CaelumMazeWater",
+          "CWATA"
+        ],
+        [
+          "CaelumWaterRation",
+          "CWATA"
+        ]
+      ]
+    },
+    "dining_normal-066b330a98.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/furniture/dining_normal.obj",
+          null,
+          {},
+          0,
+          [
+            12.2679045093,
+            12.2679045093,
+            12.2679045093
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "112e1fdeba49552919203c06e1e46306311acbc81de74c4300af47d78de1ffd2",
+      "dependencies": {
+        "models/caelum/inventory/furniture/dining_normal.obj": "059ec6504299f74a517678d03c31cc9cfabe32316e78763a5020fc6970046419",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumNormalDiningSetItem",
+          "CDS6A"
+        ]
+      ]
+    },
+    "ca_river_painting-f969b66d21.png": {
+      "parts": [
+        [
+          "models/caelum/props/ornamental/ca_river_painting.obj",
+          null,
+          {},
+          0,
+          [
+            57.9427083333,
+            57.9427083333,
+            57.9427083333
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "bb0918779981876caacf6c0d1ce219b34c4637a4566633a1d54d763cbe48d694",
+      "dependencies": {
+        "models/caelum/props/ornamental/ca_river_painting.obj": "03f9d296e54f6c1351020992f8bc7b790a31ebc703cc123f8889f560737f8200",
+        "models/caelum/props/ornamental/carved_wood.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
+        "models/caelum/props/ornamental/river_landscape.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumPaintingItem",
+          "COTPA"
+        ]
+      ]
+    },
+    "puchero-355495779b.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/food/puchero.md3",
+          "models/caelum/inventory/food/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "e5f30932dee7c93950916ca5de1ab76345611aa0dec9f11dcb66f27bb6ece0dd",
+      "dependencies": {
+        "models/caelum/inventory/food/materials.png": "134ab37377600dc1f1e74ef2fd81c74535b47d0c37414cc25f49ace0c769aaf1",
+        "models/caelum/inventory/food/puchero.md3": "3190c2f34c38b47d0c6a4a5d8a8bebdc4c4cdeeda31f99590a2e7e7ae26baa43"
+      },
+      "states": [
+        [
+          "CaelumPuchero",
+          "FPCHA"
+        ]
+      ]
+    },
+    "roast_beef-a5c67d6199.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/food/roast_beef.md3",
+          "models/caelum/inventory/food/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "d2685e7ba2ce9c7027ce95a2368185e40184d00303765b57961dfc8191652d4c",
+      "dependencies": {
+        "models/caelum/inventory/food/materials.png": "134ab37377600dc1f1e74ef2fd81c74535b47d0c37414cc25f49ace0c769aaf1",
+        "models/caelum/inventory/food/roast_beef.md3": "22b29825dd5803704082f0a2a3e4e9a774fbc3428abcd431eb1c7a0260fb1669"
+      },
+      "states": [
+        [
+          "CaelumRoastBeef",
+          "FRBFA"
+        ]
+      ]
+    },
+    "roast_fish-c0e7d862ba.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/food/roast_fish.md3",
+          "models/caelum/inventory/food/materials.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "fbb5aa7f8ee30ed02220673869ecb2acf2f40e60783f2316637327fa6819329c",
+      "dependencies": {
+        "models/caelum/inventory/food/materials.png": "134ab37377600dc1f1e74ef2fd81c74535b47d0c37414cc25f49ace0c769aaf1",
+        "models/caelum/inventory/food/roast_fish.md3": "4f08a6895865e084d8aa844f9d2fd2813c5a954a669888b168cc85e4c693a446"
+      },
+      "states": [
+        [
+          "CaelumRoastFish",
+          "FRFSA"
+        ]
+      ]
+    },
+    "letter-ceeb00dcf6.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/letter.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "5d609f0f36552831cca385910548d440ff83e1605ce49340e7a40c25ada8a4c0",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "models/caelum/equipment/support_implements/paper_0.png": "bd21c6ec26062a3346df51e76b4d2769725487f53cc71742347b863d67cb6df2",
+        "models/caelum/inventory/documents/letter.md3": "2744f96f12cfd7404b78d7821c7c8016ba5438bc542f811bce5ee9ecbd27c291"
+      },
+      "states": [
+        [
+          "CaelumSealedLetter",
+          "CSELA"
+        ]
+      ]
+    },
+    "shotgun-96300089f6.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/ammunition/shotgun.md3",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.39
+      ],
+      "png_sha256": "2ec24782e9adb136a546ec35982d1e77711bbc402dffcf9189e311a4a9d882cf",
+      "dependencies": {
+        "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
+        "graphics/caelum/shotgun/icons.png": "68b20fb01e0c15394ae832ad082d22d121a33f05e8a623685afa8389aa59e9dc",
+        "models/caelum/inventory/ammunition/shotgun.md3": "1f995d2c494f4a00b01d2033f3e59ea6aec7e264a213610f4bafb525d5ca8231"
+      },
+      "states": [
+        [
+          "CaelumShotgunAmmo",
+          "CSAMA"
+        ]
+      ]
+    },
+    "silver-8b55e3350c.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/coins/silver.obj",
+          "models/caelum/inventory/coins/silver.png",
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        1.22,
+        0.9
+      ],
+      "png_sha256": "5936db00d7bc0a0ee9dde27a3e2b4bec90bfbab6a6bd921d70ceb939acb7a794",
+      "dependencies": {
+        "models/caelum/inventory/coins/silver.mtl": "030f863645de7ec2afa4cf7637ecf795f351e84220a00eba71e1aa9c9d93de6c",
+        "models/caelum/inventory/coins/silver.obj": "afa5dade212feee5daade7245cc7e17aacd76aa09f35bf8862c0011da44249e2",
+        "models/caelum/inventory/coins/silver.png": "58b3a04fd5ce8184e52bab7c69b899e3799bd53e7379b05ad11af902afa6760d"
+      },
+      "states": [
+        [
+          "CaelumSilverCoin",
+          "CSILA"
+        ],
+        [
+          "CaelumSilverCoin100",
+          "CSILA"
+        ],
+        [
+          "CaelumSilverCoin20",
+          "CSILA"
+        ],
+        [
+          "CaelumSilverCoin5",
+          "CSILA"
+        ],
+        [
+          "CaelumSilverCoin50",
+          "CSILA"
+        ]
+      ]
+    },
+    "key-6697aeed64.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/documents/key.md3",
+          null,
+          {
+            "0": "models/caelum/world/mate/silver.png"
+          },
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        0.62,
+        0.9
+      ],
+      "png_sha256": "9880abe0f510400c8656414aa93dbc778dde7b3df0e80b6cd74b1f10c88f344a",
+      "dependencies": {
+        "models/caelum/inventory/documents/key.md3": "32c974458449cd3ac4fcbc873b8b622fba1f001f20d405ad590217461e361904",
+        "models/caelum/props/stations/ca_station_cloth.png": "0e1d06ccc24a99753bcce3653856ba6477b7ee2bf5342d2680272e901bcd523e",
+        "models/caelum/world/mate/silver.png": "ecb820e10a461e0d04b5bb7fd15ea43d196b8b7820691a2593aa0ec9257ab370"
+      },
+      "states": [
+        [
+          "CaelumSilverKey",
+          "CKEYA"
+        ],
+        [
+          "CaelumSilverKey",
+          "CKEYD"
+        ]
+      ]
+    },
+    "ca_rest_bag_roll-9c8248c5b0.png": {
+      "parts": [
+        [
+          "models/caelum/props/rest/ca_rest_bag_roll.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "fc301889adfe2457469d5ae75fa7edb81bf2de6be55a9c6654215a682b68de7b",
+      "dependencies": {
+        "models/caelum/props/rest/ca_rest_bag_roll.obj": "0be0115929101b8ce34ab66f14988377aaefbf239995652b130ba56d36ecacfd",
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumSleepingBag",
+          "CSBGA"
+        ]
+      ]
+    },
+    "dining_small-572c0b46c2.png": {
+      "parts": [
+        [
+          "models/caelum/inventory/furniture/dining_small.obj",
+          null,
+          {},
+          0,
+          [
+            17.6499508358,
+            17.6499508358,
+            17.6499508358
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "c6a46718224cc5924a8d73b2deed11d9591b3252393d1f0384854e7fd7cef85c",
+      "dependencies": {
+        "models/caelum/inventory/furniture/dining_small.obj": "71f2422b57f44600c966c6255e3ec5ced75988500bd72dd52cd30ae1519215dc",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumSmallDiningSetItem",
+          "CDS2A"
+        ]
+      ]
+    },
+    "ca_stash_closed-10298c4495.png": {
+      "parts": [
+        [
+          "models/caelum/props/stash/ca_stash_closed.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "8162bf16cb230a505e74bb5bcec9839e1476f99ec2ba4472cd9c548f89fdbcd9",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_closed.obj": "dceb0fe8801bd3df58eaf3e724fc1c48168706945dfea5e4c86bec3512f14cc2",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumStashChestClosedVisual",
+          "CAHCA"
+        ]
+      ]
+    },
+    "ca_stash_locked-cab51778ef.png": {
+      "parts": [
+        [
+          "models/caelum/props/stash/ca_stash_locked.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "a766b7ee8e9e2a09b4f1059237db8f93cbed7713697df84567000216e48251fe",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_lock.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
+        "models/caelum/props/stash/ca_stash_locked.obj": "6690c75df52d4976fac8497a711abf75e5c69fd2f470229441f9a02a7cd5adb8",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumStashChestLockedVisual",
+          "CAHCC"
+        ]
+      ]
+    },
+    "ca_stash_open-53f3b4e321.png": {
+      "parts": [
+        [
+          "models/caelum/props/stash/ca_stash_open.obj",
+          null,
+          {},
+          0,
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "80c8ebda1f74619219b3faae79a8b165bf17bb39dca100db3d34cd3bc97988e9",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_open.obj": "0ce6067fa5e3026ad292b2730bf31132c4bd92d2aa8be493edf6bb5487ef5281",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumStashChestOpenVisual",
+          "CAHCB"
+        ]
+      ]
+    },
+    "ca_botanical_statue-c9581171df.png": {
+      "parts": [
+        [
+          "models/caelum/props/ornamental/ca_botanical_statue.obj",
+          null,
+          {},
+          0,
+          [
+            36.6071428571,
+            36.6071428571,
+            36.6071428571
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "70c304521f81a649749e94633a8c3566323ce44906eb7af7c3fdbce3052043eb",
+      "dependencies": {
+        "models/caelum/props/ornamental/ca_botanical_statue.obj": "e5bd86fd058d3071192a3f20f867579a71d3f5c9249e7577b642127dd7b9df8a",
+        "models/caelum/props/ornamental/carved_wood.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumStatueItem",
+          "COTSA"
+        ]
+      ]
+    },
+    "ca_sofa_3-8420b19e5a.png": {
+      "parts": [
+        [
+          "models/caelum/props/sofas/ca_sofa_3.obj",
+          null,
+          {},
+          0,
+          [
+            20.744931636,
+            20.744931636,
+            20.744931636
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "2a3bc37e1e3dd4565f1afcab101e174fbdb22f69bdf20f8801142256f8a73bf1",
+      "dependencies": {
+        "models/caelum/props/sofas/ca_sofa_3.obj": "17092f40af4acdb6b724321e95b80aecd1ca58a2dcf1cc27a8015eb94c7abd0e",
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumThreeSeatSofaItem",
+          "CSF3A"
+        ]
+      ]
+    },
+    "ca_sofa_2-71d8256afd.png": {
+      "parts": [
+        [
+          "models/caelum/props/sofas/ca_sofa_2.obj",
+          null,
+          {},
+          0,
+          [
+            18.8331117021,
+            18.8331117021,
+            18.8331117021
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "b86185ea6ac8eda042ea585ebb1d41f06906fec620d1c32bf88d1028dfd9c0fd",
+      "dependencies": {
+        "models/caelum/props/sofas/ca_sofa_2.obj": "7c33ebd31ee58c580aa15721a4b651b8682cd39a33ecbe871c54114258163a46",
+        "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36"
+      },
+      "states": [
+        [
+          "CaelumTwoSeatSofaItem",
+          "CSF2A"
+        ]
+      ]
+    },
+    "closed-7b84d0fc1c.png": {
+      "parts": [
+        [
+          "models/caelum/props/wardrobe/closed.obj",
+          null,
+          {},
+          0,
+          [
+            0.974188830463,
+            0.974188830463,
+            0.974188830463
+          ]
+        ]
+      ],
+      "camera_radians": [
+        4.42,
+        0.39
+      ],
+      "png_sha256": "033d804299cb668a8c96b954a4b0ab9311fdf75c7fe8edbc78f0392ededf314f",
+      "dependencies": {
+        "models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+        "models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+        "models/caelum/props/wardrobe/closed.obj": "e509ca5a2bbc5b3401b6e0aa60f5952ff5c85263f1cbb865a1d9499240af0951"
+      },
+      "states": [
+        [
+          "CaelumWardrobeItem",
+          "CWRDA"
+        ]
+      ]
+    }
+  }
+}

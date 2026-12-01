@@ -1265,43 +1265,10 @@ class CaelumJournalOverlay : EventHandler
                     localPlayer.FormalInventoryRowReservedUnits[row]
                 );
             }
-            if(kind==CaelumConstants.EQUIPMENT_KIND_CONTAINER && CaelumSunCargo.Display(localPlayer.FormalInventoryRowType[row]))
-                DrawTexture("graphics/caelum/ui/journal/icons/ca_ui_magic_box.png",30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && CaelumRestFurnitureData.IsKey(localPlayer.FormalInventoryRowType[row]))
-                DrawTexture(CaelumRestFurnitureData.Icon(localPlayer.FormalInventoryRowType[row]-CaelumRestFurnitureData.FIRST_KEY),30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && CaelumStorageFurnitureData.IsKey(localPlayer.FormalInventoryRowType[row]))
-                DrawTexture(CaelumStorageFurnitureData.Icon(localPlayer.FormalInventoryRowType[row]-CaelumStorageFurnitureData.FIRST_KEY),30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_CONTAINER && localPlayer.FormalInventoryRowType[row]==CaelumStoredReadingData.DISPLAY_TYPE)
-                DrawTexture(CaelumRestFurnitureData.Icon(CaelumRestFurnitureData.FIRST_STUDY_VARIANT+1),30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_CONTAINER && localPlayer.FormalInventoryRowType[row]==CaelumStorageFurnitureData.CUPBOARD_DISPLAY)
-                DrawTexture(CaelumStorageFurnitureData.Icon(1),30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_CONTAINER && localPlayer.FormalInventoryRowType[row]==CaelumWardrobeData.DISPLAY_TYPE)
-                DrawTexture("graphics/caelum/icons/furniture/wardrobe.png",30.0,165.0+row*21.0,20.0,20.0);
-            else if ((kind == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && localPlayer.FormalInventoryRowType[row]==CaelumCampData.TENT_KEY)
-                || (kind == CaelumConstants.EQUIPMENT_KIND_CONSUMABLE && localPlayer.FormalInventoryRowType[row]==CaelumCampData.POT_CONSUMABLE))
-                DrawTexture(CaelumCampData.Icon(kind == CaelumConstants.EQUIPMENT_KIND_CONSUMABLE?1:0),
-                    30.0,165.0+row*21.0,20.0,20.0);
-            else if(kind==CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && localPlayer.FormalInventoryRowType[row]==CaelumHygieneData.CLOTH_KEY)
-                DrawTexture("graphics/caelum/icons/hygiene/cloth.png",30.0,165.0+row*21.0,20.0,20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_CONSUMABLE
-                && CaelumMateData.IsConsumable(localPlayer.FormalInventoryRowType[row]))
-                DrawTexture(CaelumMateCrafting.Icon(localPlayer.FormalInventoryRowType[row]-CaelumMateData.FIRST_CONSUMABLE),
-                    30.0, 165.0 + row * 21.0, 20.0, 20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_CONSUMABLE
-                && CaelumMealData.IsMeal(localPlayer.FormalInventoryRowType[row]))
-                DrawTexture(CaelumMealData.Icon(localPlayer.FormalInventoryRowType[row]),
-                    30.0, 165.0 + row * 21.0, 20.0, 20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_MATERIAL)
-                DrawTexture(CaelumMaterialPickup.GetMaterialIconPathForType(
-                    localPlayer.FormalInventoryRowType[row]),
-                    30.0, 165.0 + row * 21.0, 20.0, 20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_WEAPON || kind == CaelumConstants.EQUIPMENT_KIND_SHIELD
-                || kind == CaelumConstants.EQUIPMENT_KIND_ARMOR || kind == CaelumConstants.EQUIPMENT_KIND_CLOTHING
-                || kind == CaelumConstants.EQUIPMENT_KIND_AMULET || kind == CaelumConstants.EQUIPMENT_KIND_SEAL)
-                DrawTexture(CaelumIconResolver.ResolveEquipmentPath(kind,
-                    localPlayer.FormalInventoryRowType[row], localPlayer.FormalInventoryRowArmorSlot[row],
-                    localPlayer.FormalInventoryRowTier[row]),
-                    30.0, 165.0 + row * 21.0, 20.0, 20.0);
+            String icon=CaelumIconResolver.InventoryPath(kind,localPlayer.FormalInventoryRowType[row],
+                localPlayer.FormalInventoryRowArmorSlot[row],localPlayer.FormalInventoryRowTier[row],
+                localPlayer.FormalInventoryRowArtClass[row]);
+            if(icon!="")DrawTexture(icon,30.0,165.0+row*21.0,20.0,20.0);
             DrawTextLine(
                 InventoryFont,
                 row == selectedRow ? Font.CR_GOLD : Font.CR_WHITE,

@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+5.18.59: carried-object illustrations (#1013).
 
 5.18.55–56: model materials and modular sprites (#1006–1007).
 
@@ -342,12 +344,12 @@ Prisoners match their source character's combat stats, follow/fight alongside
 the player and extract alive through an exit before the MAP02 boss; they do
 not fight that boss. At the port, each grants +10 reputation with its own
 faction and a fixed 25 gold coins once, independent of character size.
-The latest #10/#14 author decision supersedes the former weapon-price formula.
+#10/#14 supersede the former weapon-price formula.
 The #15 fronts and #80 powers are integrated; Tarot author checks passed 2026-10-04.
 Siege rules retain their separate acceptance.
 Prisoner source/faction mapping: Caella/Unitarians, Ronnie/Federals,
 Rulo/Free Peoples, Argento/Cult of the Tarot; do not reassign mansion NPCs.
-PROJECT owns scope/dependencies; HISTORY preserves earlier evidence.
+PROJECT owns scope/dependencies. HISTORY preserves evidence.
 
 Layout/reading: AGENTS.md.
 
