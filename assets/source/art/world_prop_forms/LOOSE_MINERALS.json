@@ -1,0 +1,155 @@
+{
+  "49": {
+    "source": "models/caelum/inventory/gems/ruby_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_ruby_gem.png",
+    "forms_sha256": [
+      "77fe63882fe5e44b6869058cf9f6acb713904c2b469ae9e5f7cefe17c3bca91d",
+      "8560475fc89c32138ba1101f64071946c60fb1cba28e2b4bb5f0178bcf908273"
+    ]
+  },
+  "50": {
+    "source": "models/caelum/inventory/gems/sapphire_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_sapphire_gem.png",
+    "forms_sha256": [
+      "6a6abe97f5eead740d967f3596d138593c06a161a04b656c0a34d997cd92adcc",
+      "71488e21d64f47b0288cc79e118bc636fcd578a24f292849528c37db7acfcc04"
+    ]
+  },
+  "51": {
+    "source": "models/caelum/inventory/gems/emerald_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_emerald_gem.png",
+    "forms_sha256": [
+      "9825fbb91a606a10c6e099999e3c81f920a95a8fb182ace309eaaaab164572f1",
+      "f141ed49377985b6b540e90b442d4db6fb76ad424ca3b4b7b65d3b511f2f7f8c"
+    ]
+  },
+  "52": {
+    "source": "models/caelum/inventory/gems/topaz_gem.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_topaz_gem.png",
+    "forms_sha256": [
+      "73a6cb315d5a4ac73eba714802dbbcb4821551d2a1ac2f324c1e1212fc227acc",
+      "cb08003c37b4d74a0649e4a954cb3ccbdcea63597f65acbd14f7a99c753319ab"
+    ]
+  },
+  "54": {
+    "source": "models/caelum/inventory/gems/raw_ruby.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_ruby.png",
+    "forms_sha256": [
+      "ac6b97725b6adfe9c7d60db82dc344f7329a61ae3b5f954894aeb05c2934ea18",
+      "872acbfab0ee2e4219c0a6d5a402bee0cd27c32dc7a7c6decfc4413b37c1a10b"
+    ]
+  },
+  "55": {
+    "source": "models/caelum/inventory/gems/raw_sapphire.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_sapphire.png",
+    "forms_sha256": [
+      "ccf572b5c61cc3e483d4ea9acd420d2c31efe4ef9ed322d1373f224ada9df6b0",
+      "52ca3458aa7788fb761cc9a965a9eb3c46986a38e6d3a041fecf87d4c1d1ba05"
+    ]
+  },
+  "56": {
+    "source": "models/caelum/inventory/gems/raw_emerald.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_emerald.png",
+    "forms_sha256": [
+      "8503c6abd206085b2fb7d1201f2c80ac0f4e31763cf5dac86ed9170baef551bf",
+      "8814b835d8b94b0ca0d97d637b874eb09f8da5fbe21fecb7d9a8da7b9be18e7b"
+    ]
+  },
+  "57": {
+    "source": "models/caelum/inventory/gems/raw_topaz.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_topaz.png",
+    "forms_sha256": [
+      "67da2eddacb32f0ac5fee21e4e4471cf87ab9eec16ee94058acc764385bb83c1",
+      "1b19d47cdf6e11a5d67cca5a5af73d59912aeae7a8ccaa5785a4b085cf58624a"
+    ]
+  },
+  "58": {
+    "source": "models/caelum/inventory/gems/raw_opal.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_opal.png",
+    "forms_sha256": [
+      "ed18b31cbb3a109eac8b41f861dac85d2b072bca2bc5f1d53e9a0571f4de388f",
+      "f3ca2b94bfcf0bf16600ea5f9dca7b3e61ea982cc95c8dfca8008368c8a0b7c1"
+    ]
+  },
+  "61": {
+    "source": "models/caelum/inventory/ores/coal.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_coal.png",
+    "forms_sha256": [
+      "bbccb17ddfb8a994ab81b03bdf9ef9e26bd599dcecd88e483d082a80f0a0ff91",
+      "7db6e5b8c9f5376116cca9029db12573792e75dc20ba33d4c353c0c4f2158dff"
+    ]
+  },
+  "62": {
+    "source": "models/caelum/inventory/ores/raw_copper.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_copper.png",
+    "forms_sha256": [
+      "8011f02d173b266368ebb49ac3ff716b1270a7ca187bead23ff7bfe8734ffa0f",
+      "bf01262cb71c553e2e5f0f89fc496a4d00489efa1ceaca4949d4e51eace64313"
+    ]
+  },
+  "63": {
+    "source": "models/caelum/inventory/ores/raw_tin.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_tin.png",
+    "forms_sha256": [
+      "f0a45e105341a545f6800f0a96329254cdadc77e2980aea0f794d0d533350185",
+      "79bc2d2ffc6d33b88db0c10719239667145f0df06f6f594700c7a9db15b3554f"
+    ]
+  },
+  "64": {
+    "source": "models/caelum/inventory/ores/raw_iron.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_iron.png",
+    "forms_sha256": [
+      "fde635c620fe0c230512cf5b0d064bd7bc2b4fc2cfca9b6bd5b1d4c4e8482f4d",
+      "5c20dd48eb62efa989aa78b78153ddc822998ad6a3912bf144ee6ec48de61af7"
+    ]
+  },
+  "65": {
+    "source": "models/caelum/inventory/ores/raw_silver.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_silver.png",
+    "forms_sha256": [
+      "09fb718339d7a208aa9d0df791e650c30aedfeaeeecf079f41ca98f6d18da7c6",
+      "10b070df9dba5a9a0b244a23d4cca4f5d8f7a3da8d5abfc9e9ba107897eae53f"
+    ]
+  },
+  "66": {
+    "source": "models/caelum/inventory/ores/raw_gold.md3",
+    "original_model_scale": 1.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_raw_gold.png",
+    "forms_sha256": [
+      "b53a994dee35684b887480d0568d0d6503d423e1633b0eab11d40572337489fd",
+      "483991e630d3d910cab990d2d7b0be2b3499f8a2a09936c432eed49534cfce0c"
+    ]
+  },
+  "92": {
+    "source": "models/caelum/world/alchemy_ingredients/saltpeter.obj",
+    "original_model_scale": 4.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_saltpeter.png",
+    "forms_sha256": [
+      "89e384db1f5a8e79a5173e79925482e4f9f064004900da56100ce6cf19a815f4",
+      "e64770c8b3abc18ed492899077b5008040b890002ae0b1bdaf92b2b58c097b15"
+    ]
+  },
+  "93": {
+    "source": "models/caelum/world/alchemy_ingredients/sulfur.obj",
+    "original_model_scale": 4.0,
+    "icon": "graphics/caelum/icons/materials/ca_material_sulfur.png",
+    "forms_sha256": [
+      "58d34a235672f2a6bf40ffbddd51eb548532a5e3a690a39a918ee0828489d49b",
+      "7ba4706f91613b9cc90aef4c5a10425ff8d67a8c086bad34b4f65061420459a3"
+    ]
+  }
+}

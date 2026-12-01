@@ -1723,3 +1723,11 @@ src/caelum/data/painted*.textures text eol=lf
 src/caelum/data/grip_layers.textures text eol=lf
 src/caelum/data/equipment_illustrations.textures text eol=lf
 src/graphics/caelum/model_sprites/**/frames.textures text eol=lf
+
+# Deterministic placed scenery and recorded native evidence (#1014).
+src/models/caelum/world/forms/*.obj text eol=lf
+src/caelum/data/CaelumWorldPropForms.zs text eol=lf
+assets/source/art/world_prop_forms/*.json text eol=lf
+assets/validation_world_prop_forms/*.json text eol=lf
+src/caelum/data/CaelumLooseMineralForms.zs text eol=lf
+src/caelum/data/world_mineral_pickups.modeldef text eol=lf
