@@ -59,12 +59,17 @@ class CaelumVisualPerception : Object play
     // Reutilizarla no conserva posiciones entre tics ni cambia los filtros.
     static bool CanSee(CaelumCombatActor observer,Actor candidate,double knownDistance=-1)
     {
+        return SampleSight(observer,candidate,knownDistance);
+    }
+
+    static bool,bool SampleSight(CaelumCombatActor observer,Actor candidate,double knownDistance=-1)
+    {
         if(!Living(observer) || !Living(candidate) || observer==candidate || observer.bDormant
-            || observer.ForcedSleepTics>0 || observer.CombatLucidityPhysicalStunRemaining>0)return false;
-        if(Touching(observer,candidate))return true;
-        if(Abs(observer.DeltaAngle(observer.Angle,observer.AngleTo(candidate)))>CaelumPerceptionData.VISUAL_FIELD_DEGREES/2)return false;
-        if((knownDistance>=0 ? knownDistance : observer.Distance3D(candidate))>Range(observer,candidate))return false;
-        return observer.CheckSight(candidate);
+            || observer.ForcedSleepTics>0 || observer.CombatLucidityPhysicalStunRemaining>0)return false,false;
+        if(Touching(observer,candidate))return true,true;
+        if(Abs(observer.DeltaAngle(observer.Angle,observer.AngleTo(candidate)))>CaelumPerceptionData.VISUAL_FIELD_DEGREES/2)return false,false;
+        if((knownDistance>=0 ? knownDistance : observer.Distance3D(candidate))>Range(observer,candidate))return false,false;
+        return observer.CheckSight(candidate),false;
     }
 
     // La relación real autoriza combatir; nunca se deduce por ropa o apariencia.
@@ -103,7 +108,11 @@ class CaelumVisualPerception : Object play
 
     static double QueryRadius(CaelumCombatActor observer)
     {
-        let population=CaelumPopulationState.Get();
+        return RadiusForPopulation(observer,CaelumPopulationState.Get());
+    }
+
+    static double RadiusForPopulation(CaelumCombatActor observer,CaelumPopulationState population)
+    {
         double height=population!=null ? population.PerceptionMaximumHeight : CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
         return CaelumPhysicsUnits.MapUnits(CaelumPerceptionData.VISUAL_BASE_METERS)
             *InsightFactor(observer)*height/CaelumPerceptionData.REFERENCE_VISIBLE_HEIGHT;
@@ -145,6 +154,9 @@ class CaelumVisualPerception : Object play
             {
                 let candidate=group.Candidates[i];
                 if(candidate==null)continue;
+                // En un solo grupo de portales cada eje es una cota inferior de Distance3D.
+                if(nearest!=null && readOnlyRelation && sightUpper>=0
+                    && (Abs(observer.Pos.X-candidate.Pos.X)>best || Abs(observer.Pos.Y-candidate.Pos.Y)>best))continue;
                 if(readOnlyRelation && sightUpper>=0 && OutsideGroupReach(observer,candidate,sightUpper))continue;
                 if(!Opponent(observer,candidate))continue;
                 if(!readOnlyRelation && sightUpper>=0 && OutsideGroupReach(observer,candidate,sightUpper))continue;
@@ -155,6 +167,8 @@ class CaelumVisualPerception : Object play
             {
                 let entry=group.Members[i];let friend=entry!=null ? entry.Body : null;
                 if(friend==observer || !Living(friend))continue;
+                if(ally!=null && sightUpper>=0
+                    && (Abs(observer.Pos.X-friend.Pos.X)>allyDistance || Abs(observer.Pos.Y-friend.Pos.Y)>allyDistance))continue;
                 if(sightUpper>=0 && OutsideGroupReach(observer,friend,sightUpper))continue;
                 double distance=observer.Distance3D(friend);
                 if(distance<allyDistance && CanSee(observer,friend,distance)){ally=friend;allyDistance=distance;}
@@ -171,10 +185,11 @@ class CaelumVisualPerception : Object play
         bool readOnlyLocalRelation=!(observer is "CaelumAnchoredResident")
             && !(observer is "CaelumSummonedZupay")
             && !(observer is "CaelumTarotAutomaton") && !(observer is "CaelumTarotClone");
-        let local=BlockThingsIterator.Create(observer,QueryRadius(observer));
+        let local=BlockThingsIterator.Create(observer,RadiusForPopulation(observer,localPopulation));
         while(local.Next())
         {
             let candidate=local.thing;
+            if(candidate==observer || !Living(candidate))continue;
             if(readOnlyLocalRelation && localSightUpper>=0 && candidate!=null && OutsideGroupReach(observer,candidate,localSightUpper))continue;
             bool localOpponent=Opponent(observer,candidate);
             if(!readOnlyLocalRelation && localSightUpper>=0 && candidate!=null && OutsideGroupReach(observer,candidate,localSightUpper))continue;
@@ -194,10 +209,9 @@ class CaelumVisualPerception : Object play
         }
         // Los guardias estacionados carecen de blockmap. Reutilizar la lista
         // tipada del censo compartido; jamás iniciar otro recorrido global.
-        let population=CaelumPopulationState.Get();
-        if(population!=null)for(int i=0;i<population.UnlinkedGuards.Size();i++)
+        if(localPopulation!=null)for(int i=0;i<localPopulation.UnlinkedGuards.Size();i++)
         {
-            let entry=population.UnlinkedGuards[i];
+            let entry=localPopulation.UnlinkedGuards[i];
             let candidate=entry!=null ? entry.Body : null;
             if(!Opponent(observer,candidate))continue;
             double distance=observer.Distance3D(candidate);

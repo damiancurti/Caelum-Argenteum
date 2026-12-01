@@ -107,7 +107,12 @@ class CaelumContaminationStorage : Object play
     }
     static CaelumContaminationState GetCarrier(Actor body,bool create,CaelumCombatActor npc)
     {
-        let carrier=CaelumContaminationCarrier(body.FindInventory('CaelumContaminationCarrier'));
+        // FindInventory busca la primera instancia del tipo exacto. Las piezas
+        // del asedio suelen tener precisamente ese objeto al inicio de su lista.
+        let first=body.Inv;
+        let carrier=CaelumContaminationCarrier(first);
+        if(first!=null && (carrier==null || carrier.GetClassName()!='CaelumContaminationCarrier'))
+            carrier=CaelumContaminationCarrier(body.FindInventory('CaelumContaminationCarrier'));
         if(carrier==null && create)
         {
             carrier=CaelumContaminationCarrier(Actor.Spawn('CaelumContaminationCarrier',body.Pos,NO_REPLACE));
@@ -192,6 +197,13 @@ class CaelumContaminationStorage : Object play
         if(body is 'CaelumCombatActor')return CaelumContaminationRules.BodyDoseFactor(body.Mass);
         return 1;
     }
+    static void TransferNativeParts(Actor first,Actor second,double area,double seconds)
+    {
+        double a=Value(first),b=Value(second);
+        if(a>b)Set(second,CaelumContaminationRules.AfterContact(b,a,area,seconds,1));
+        else if(b>a)Set(first,CaelumContaminationRules.AfterContact(a,b,area,seconds,1));
+    }
+
     static void Touch(Actor first,Actor second,double areaM2,double worldSeconds)
     {
         if(first==null || second==null || first==second || IsShielded(first) || IsShielded(second))return;
