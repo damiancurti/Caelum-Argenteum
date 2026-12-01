@@ -12,3 +12,6 @@ Enter the mature Barracas siege from the muted review terminal and compare the g
 
 CA1013-01 | 5.18.59 | #1013
 Open the Journal inventory and inspect ammunition, a material, a consumable, coins, furniture and a key or quest object. Compare the Journal row with the enlarged object. Inspect a quick-use supply and mate, then open the repair view with owned equipment. The Tarot deck shows its illustrated back.
+
+CA1014-01 | 5.18.60 | #1014
+With both release archives together, open the world gallery from README. Switch pieces with Page Up and Page Down and rotate with R. Compare trees, shrubs, rock strata, attached ore, cabinet panels, seat backs and raw or cut minerals. Inspect a house or atlas map afterward. Expect distinguishable three-dimensional forms and the same usable furniture or harvestable resource.

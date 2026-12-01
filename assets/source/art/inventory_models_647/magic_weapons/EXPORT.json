@@ -233,12 +233,12 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "f509eb68f1e953067baf57ec28e79abbf155e6afcf7e4b606ce27bd07e6107aa",
+    "DESIGN.json": "a2b079556b9787e8e0e65722127dbcff899b2ab8a5769c5aeca53564042cd1eb",
     "PROVENANCE.json": "9a444e7766034d80db7f40166a9d839ad1c7271c70a56f973866605f714bd0fb"
   },
   "external_source_sha256": {
-    "assets/source/art/inventory_models_647/magic_bases/EXPORT.json": "148aee140c0159f0801eb797d0b273a06bdfd1e0405c2ca3829297c8c681b343",
-    "assets/source/art/inventory_models_647/magic_bases/DESIGN.json": "fac0f8801979d322297d863c2bf35ba1efd255baabac00fe2cd8075665a87005",
+    "assets/source/art/inventory_models_647/magic_bases/EXPORT.json": "ad6356e6bd638a45693118939e9b4ce9805de1a5cdb9175748801e23677567be",
+    "assets/source/art/inventory_models_647/magic_bases/DESIGN.json": "d77b6af8ff4e23ec93e2e5149c660d745671303e5ea256619f7937a89ac88f59",
     "assets/source/art/inventory_models_647/magic_bases/PROVENANCE.json": "8f7978aa6fcd0af91b2fcde121c23ae6a36a49c0bbaf0b491f5bd7967210e34d",
     "src/models/caelum/inventory/magic_bases/materials.png": "10a848f89f7efd32cbf2b4ca9fe3c96a5ad4dd09079d19b80c878565f7d91041",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",

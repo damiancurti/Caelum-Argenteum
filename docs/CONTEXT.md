@@ -1,12 +1,14 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.59** - 2026-12-01.
+Documentation version: **5.18.60** - 2026-12-01.
+
+5.18.60: scenery/minerals (#1014).
 
 5.18.59: carried-object illustrations (#1013).
 
 5.18.55–56: model materials and modular sprites (#1006–1007).
 
-5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks recorded in HISTORY.
+5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 Integration: validation_v5_17_123/integration-decision.json.
 #1012 siege below target. LegacyMap02Revision5 retained.

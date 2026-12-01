@@ -266,8 +266,8 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "fc3f8d1381cf845a3ddd7734365b4c48484fba2e080ac292fa3f7b15f569d194",
-    "PROVENANCE.json": "9439126781a825b051e61ac4f33fa10aaf81f70b51614112d362c92f4e2a99ad"
+    "DESIGN.json": "7b3f837c473fda090ef11f1ae629a40bff5415261039a3bb6d03b998d68b5688",
+    "PROVENANCE.json": "a26bdb0cc5eed3e72c47b0a342abaa92cef2f0083392bc1753011eb0c331f220"
   },
   "external_source_sha256": {
     "src/graphics/caelum/icons/materials/ca_material_fire_essence.png": "1214dd4981b3b64c68c6f544eb4a7a49d0ff848a0494b24cf135a1c9fe90f497",
@@ -276,7 +276,7 @@
     "src/graphics/caelum/icons/materials/ca_material_wind_essence.png": "1101f4a264224ba2c0d5c695c901026bae02cba2eb584dff010583e0cdf5b036",
     "src/graphics/caelum/icons/materials/ca_material_quintessence.png": "98b59cad87ddeba0859e583b83f426430da0f6dabf4baab1c647f40f016675a8",
     "assets/manifests/sprites_v4.json": "1eb337e47bda4d1fafd976001512da49f43c891ce80360580b0c7a0a90238e48",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "8c33078cc662301e86b7aa2bc9a0fbebdd6b52651dbae5c9496c9a570e8dcbf7"
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433"
   },
   "generator_sha256": {
     "generate_inventory_elemental_essences_models.py": "fac482805df37a17f64690cd94a40bf4eca6daaebaa467d09e2b917e792a2cdd",

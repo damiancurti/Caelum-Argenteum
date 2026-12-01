@@ -4864,4 +4864,5 @@ Model CaelumBarricadeVisual
 
 #include "caelum/data/port_troops.modeldef"
 #include "caelum/data/painted_figures.modeldef"
+#include "caelum/data/world_mineral_pickups.modeldef"
 #include "caelum/data/inventory_lock_tools.modeldef"

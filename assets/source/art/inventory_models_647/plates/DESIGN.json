@@ -3672,7 +3672,7 @@
     "src/graphics/caelum/icons/materials/ca_material_tower_plate.png": "10942f564a5b3f8e7dd363c65fb6b99244b0681e994a7bf567b8916df21ccd2b",
     "src/graphics/caelum/icons/materials/ca_material_magic_plate.png": "74deb8a7a5f494b40ee9cdca69f9ae755f8b72cf4aa5e139dae43541c603bfa3",
     "src/graphics/caelum/icons/materials/ca_material_large_plate.png": "1ec39ac36b71e0a6d3ef474d3924dfb9762efa812acbbfee3aa284a5385d8515",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "8c33078cc662301e86b7aa2bc9a0fbebdd6b52651dbae5c9496c9a570e8dcbf7",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/caelum/core/CaelumConstants.zs": "08f5510cbf0dd058f9e45b3a46cc9fc0438c63dcdcc9769dbb60ef0a46d65dd4"
   },
   "texture_sources": {

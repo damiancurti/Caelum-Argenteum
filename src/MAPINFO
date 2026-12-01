@@ -553,3 +553,4 @@ DoomEdNums
 include "caelum/data/atlas_layouts.mapinfo"
 gameinfo { AddEventHandlers = "CaelumAtlasHubEvents", "CaelumAtlasHabitatEvents" }
 include "caelum/data/urban_houses.mapinfo"
+gameinfo { AddEventHandlers = "CaelumWorldPropAppearance" }

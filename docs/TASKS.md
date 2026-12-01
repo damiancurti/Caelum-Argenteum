@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.59** - 2026-12-01.
+Documentation version: **5.18.60** - 2026-12-01.
+
+## 5.18.60 - World models (#1014)
+
+The placed-world and loose-mineral registries, deterministic generators and native three-form gallery are implemented. The author can compare regional growth, mineral inclusions and furniture joinery in CA1014-01.
 
 #1013 extends model-based artwork beyond the equipment covered by #1007. Manual review of the inventory is tracked in `pending_test.txt`.
 

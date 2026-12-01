@@ -64,6 +64,7 @@ class CaelumStashChest : Actor
     Actor LastChestUser;
     CaelumStashChestVisual ChestVisual;
     int StorageRevision, StorageTier;
+    int WorldPropFormStamp;
     CaelumChestCargo Cargo;
     int LawfulRevision, TheftOpenings;
     CaelumLawfulIdentity LawfulOwner;
@@ -280,6 +281,7 @@ class CaelumStashChest : Actor
         if (ChestVisual != null)
         {
             ChestVisual.master = self;
+            CaelumWorldPropAppearance.ApplyStorage(self,ChestVisual);
             ChestVisual.Angle = Angle;
             double factor=StorageVisualScale();
             ChestVisual.Scale=(factor,factor);
