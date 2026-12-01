@@ -1,6 +1,26 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.57** - 2026-12-01.
+
+## 5.18.57 - Siege subsystem costs and repeated queries (#1010)
+
+Native GZDoom 4.14.2 measured the mature Barracas al Sud siege on Windows 11 with a Ryzen 9 5950X, RTX 3070 Ti and uncapped Vulkan at 1280 × 720. The shared checkpoint contains 988 attacking combatants, 601 defenders including the subcaptain, the player and 12 siege machines. The private camera fixture protects the player during the comparison. The author requested individual subsystem exclusions and production optimizations that preserve the battle.
+
+The 5.18.56 diagnostic sweep covered 129 configurations. With all systems active the gate ran at 1.90 FPS. Suspending the combatant tick reached 40.85 FPS, suspending siege decisions reached 3.42, hiding rendered actors reached 2.89, and hiding walls reached 1.93. Each switch was tested on its own. Freezing world-time advancement reached 2.31 FPS and suppressed downstream timed work. Isolating weather, water, restocking, scheduled events, time skips and calendar initialization individually produced 1.85 to 1.94 FPS. The fixed-tic actor profiler also put the attacking and defending troops first. The coverage inventory identifies independent actor callbacks, recurring handlers and conditions inactive in this scene. [Individual measurements](../assets/validation_siege_queries/ablation.csv) · [Native profiles](../assets/validation_siege_queries/native-thinkers.csv)
+
+Production now shares sight evidence within a sample, prunes provably distant candidates, resolves the command leader once per recipient test, and avoids repeating grounded-propulsion and exposure queries. Native gate and vehicle parts use their measured contact area and direct qualified inventory access. The ordinary inventory lookup remains available for custom layouts. Across 298 actor tics, the carrier search fell from 1,308,311 calls to zero, leader lookups from 2,025,079 to 710,108, and support queries from 498,721 to 25,199. Both releases performed 517,669 native sight tests, 46,639 march movement attempts and 95,821 route position tests. [61 query counts](../assets/validation_siege_queries/queries.csv)
+
+Four independent repetitions per release used each of the three camera positions. FPS is the median across runs. The p95 pools frame intervals at the same position.
+
+| View, 1,590 combatants | 5.18.56 FPS | 5.18.57 FPS | 5.18.56 p95 (ms) | 5.18.57 p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| South gate | 1.91 | 2.05 | 597.7 | 577.9 |
+| Ground at the gate | 1.81 | 1.87 | 647.0 | 634.9 |
+| Defended street | 1.92 | 2.09 | 602.3 | 576.7 |
+
+With the ground-facing camera, the three-run median was 62.9 FPS with 160 living combatants and 59.0 with 190. The 160-combatant runs ranged from 53.0 to 62.9 FPS. The 190-combatant runs ranged from 58.7 to 59.7. Frame-time tails, gate and street views, the 499/500 scheduler boundary, peaceful Barracas, the mansion and the sewers are recorded in the comparison. The full deployment remains well below the 60 FPS target. [Population and frame-time measurements](../assets/validation_siege_queries/release-comparison.csv)
+
+Both releases produced the same 15,105 recorded fields and rows of individual battlefield state at tic 4,888. Native report, help, order, altitude and physical-part checks passed. Native saves from both releases loaded and advanced. CA1010-SIEGE-01 awaits the author's interactive review. [Functional results](../assets/validation_siege_queries/gameplay.json) · [Build identities, scope and environment](../assets/validation_siege_queries/results.json)
 
 ## 5.18.56 - Sprites from native models (#1007)
 

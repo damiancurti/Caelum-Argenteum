@@ -1,0 +1,150 @@
+{
+  "issue": 1010,
+  "date_local": "2026-12-01",
+  "map": "MAP03, southern gate, Barracas al Sud",
+  "engine": "GZDoom 4.14.2",
+  "os": "Windows 11 build 26200",
+  "cpu": "AMD Ryzen 9 5950X, 16 cores / 32 threads",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "vulkan_api": "1.4.341",
+  "vulkan_driver": "610.352.0",
+  "window": [
+    1280,
+    720
+  ],
+  "vsync": false,
+  "frame_rate_cap": false,
+  "seed": 428,
+  "volume_percent": 0,
+  "audio": "Disabled for timings except the dedicated OpenAL-on comparison at zero master volume.",
+  "engine_sha256": "ec706c2ea1ef946eec13be7b1b461df8d52efcd47caa6c056ed0e0257f7f9ffa",
+  "vulkan_timing_layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf",
+  "map_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+  "checkpoint_sha256": "c7cc13ea19b8fc0b7a282ce332f837f9ec7ee18d0403fda4b7db22e30f4f5f28",
+  "builds": {
+    "before": {
+      "version": "5.18.56",
+      "core_sha256": "95d73634aafb7b7dd34e0bf7baab41768ad1796f67c02e6ee884640111cd0579",
+      "art_sha256": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3"
+    },
+    "after": {
+      "version": "5.18.57",
+      "core_sha256": "a478ba92d8fa3f2f936b19f9c6dee550acbb3688c2e060d983a494b5c87eafd8",
+      "art_sha256": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3"
+    },
+    "equivalent_candidate": {
+      "version": "5.18.57",
+      "core_sha256": "157d0aca752bb12f20754b0497c1e1b80d363548c75e7319ee3ebae57099743f",
+      "art_sha256": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3"
+    }
+  },
+  "population": {
+    "living_census": 1590,
+    "attacking_combatants": 988,
+    "defenders_including_subcaptain": 601,
+    "player": 1,
+    "machines_outside_living_census": 12,
+    "nominal_attacking_deployment_including_machines": 1000
+  },
+  "camera_conditions": "Fixed camera, invulnerable player in the shared fixture. Normal combat, machines, collisions and offscreen units in both shipping builds.",
+  "gate_front_markers": [
+    3919,
+    4218
+  ],
+  "gate_ground_markers": [
+    4254,
+    4553
+  ],
+  "defender_street_markers": [
+    4589,
+    4888
+  ],
+  "timing": "Successful vkQueuePresentKHR entry intervals, 150 ms trimmed inside each end of the marker interval. Median of per-run FPS. Nearest-rank p95/p99 over pooled retained intervals.",
+  "query_probes": {
+    "distinct": 61,
+    "complete_actor_tics": 298,
+    "separate_unscored_processes": true
+  },
+  "coverage": {
+    "isolated_conditions_including_control": 129,
+    "screen_runs": 162,
+    "matched_release_runs": 42,
+    "matched_release_view_comparisons": 29,
+    "labelled_saved_actor_tick_owners": 34,
+    "empty_tick_owners": [
+      "CaelumMachineStructure",
+      "CaelumRamHead"
+    ],
+    "declared_recurring_event_owners": 34,
+    "missing_recurring_owners": []
+  },
+  "interleaved_control_fps": {
+    "runs": 18,
+    "min": 1.875,
+    "median": 1.8995,
+    "max": 1.98
+  },
+  "repeated_switches": [
+    "body_tick",
+    "siege_ai",
+    "things",
+    "event_worldclockticker",
+    "clock_advance",
+    "perception",
+    "thermal",
+    "communication"
+  ],
+  "equivalent_candidate_runs": [
+    {
+      "cohort": "100",
+      "repeat": 1
+    },
+    {
+      "cohort": "190",
+      "repeat": 1
+    },
+    {
+      "cohort": "220",
+      "repeat": 1
+    },
+    {
+      "cohort": "400",
+      "repeat": 1
+    },
+    {
+      "cohort": "499",
+      "repeat": 1
+    },
+    {
+      "cohort": "60",
+      "repeat": 1
+    },
+    {
+      "cohort": "650",
+      "repeat": 1
+    },
+    {
+      "cohort": "800",
+      "repeat": 1
+    },
+    {
+      "cohort": "mansion",
+      "repeat": 1
+    },
+    {
+      "cohort": "peace",
+      "repeat": 1
+    },
+    {
+      "cohort": "sewers",
+      "repeat": 1
+    }
+  ],
+  "equivalent_candidate_note": "Archive member paths and CRCs were compared for both packages. Only PhysicalHazards and SewerMaze differed, each with the exact diagnostic version literal substitution. Art was identical. Exact final package was retimed at full strength and around the 60 FPS and scheduler thresholds. Individual trial core hashes are recorded with the raw intervals.",
+  "screen_reproduction": "All 129 source variants regenerated deterministically. Six first-pass script overlays used the same single-return guard without optional braces. Script payloads were compared with the measured variants. Only completed timing runs enter the tables.",
+  "verification": {
+    "manual_launcher": "Booted the reference save from option 1, reached MAP03 with both release archives at zero volume and advanced 100 ticks.",
+    "author_review": "CA1010-SIEGE-01 pending"
+  },
+  "scope": "A switch isolates a responsibility in this checkpoint. It may alter later battlefield state. Nested/overlapping switches cannot be added. Conditional systems inactive during the sample only establish their idle cost. Results describe this hardware, camera and deployment."
+}
