@@ -1,6 +1,8 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.58** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+The 5.18.59 inventory patch extends the 5.18.56 equipment art to the other carried object classes. The Journal and equipment detail use the same registered model pictures.
 
 ## 5.18.22 - Playable atlas layouts (#937)
 

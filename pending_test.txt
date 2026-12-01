@@ -9,3 +9,6 @@ Open the muted siege review terminal and enter the ongoing Barracas battle. Turn
 
 CA1012-SIEGE-01 | 5.18.58 | #1012
 Enter the mature Barracas siege from the muted review terminal and compare the gate, the ground and the defended street. Check that the guards and attackers keep advancing, an obstruction interrupts sight, and a save reopens with the same deployment. Report the view and FPS if a slow section changes during play. The same walkthrough covers CA1010-SIEGE-01.
+
+CA1013-01 | 5.18.59 | #1013
+Open the Journal inventory and inspect ammunition, a material, a consumable, coins, furniture and a key or quest object. Compare the Journal row with the enlarged object. Inspect a quick-use supply and mate, then open the repair view with owned equipment. The Tarot deck shows its illustrated back.

@@ -384,6 +384,9 @@ class CaelumPlayer : DoomPlayer
     int FormalInventoryEntryCount;
     int FormalInventoryVisibleStart;
     int FormalInventoryRowKind[FORMAL_INVENTORY_VISIBLE_ROWS];
+    transient Inventory FormalInventoryArtEntry;
+    transient bool EquipmentShowsFormalArt;
+    transient Name FormalInventoryRowArtClass[FORMAL_INVENTORY_VISIBLE_ROWS];
     int FormalInventoryRowType[FORMAL_INVENTORY_VISIBLE_ROWS];
     int FormalInventoryRowArmorSlot[FORMAL_INVENTORY_VISIBLE_ROWS];
     int FormalInventoryRowTier[FORMAL_INVENTORY_VISIBLE_ROWS];
@@ -3853,6 +3856,7 @@ class CaelumPlayer : DoomPlayer
         if (StaffCastPending) { CancelPendingStaffCast(false); }
         CloseCraftingStationSession();
         LastEquipmentAction = CaelumConstants.EQUIPMENT_ACTION_NONE;
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         PersistCharacterState();
 
@@ -3880,6 +3884,7 @@ class CaelumPlayer : DoomPlayer
 
     void CycleEquipmentKind()
     {
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         EquipmentSelectionKind = (EquipmentSelectionKind + 1)
             % CaelumConstants.EQUIPMENT_KIND_COUNT;
@@ -3913,6 +3918,7 @@ class CaelumPlayer : DoomPlayer
 
     void CycleEquipmentSlot(int direction)
     {
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         if (EquipmentSelectionKind == CaelumConstants.EQUIPMENT_KIND_WEAPON
             && WeaponModel != null
@@ -3943,6 +3949,7 @@ class CaelumPlayer : DoomPlayer
 
     void CycleEquipmentType(int direction)
     {
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         if (EquipmentSelectionKind
             == CaelumConstants.EQUIPMENT_KIND_AMMUNITION)
@@ -4019,6 +4026,7 @@ class CaelumPlayer : DoomPlayer
     void CycleEquipmentTier()
     {
         if(EquipmentSelectionKind==CaelumConstants.EQUIPMENT_KIND_CLOTHING)return;
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         if (EquipmentSelectionKind
                 == CaelumConstants.EQUIPMENT_KIND_AMMUNITION
@@ -4040,6 +4048,7 @@ class CaelumPlayer : DoomPlayer
 
     void CycleEquipmentSize()
     {
+        EquipmentShowsFormalArt = false;
         EquipmentSelectionItemId = 0;
         if (EquipmentSelectionKind
                 == CaelumConstants.EQUIPMENT_KIND_AMMUNITION

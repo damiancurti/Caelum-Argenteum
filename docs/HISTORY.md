@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.58** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+## 5.18.59 - Model-based inventory illustrations (#1013)
+
+The Journal now draws ammunition, currency, keys, quest objects, consumables, carried containers and crafting materials using the registered pickup models. The equipment detail view shares the same selection. The native Tarot deck retains its illustrated back. The patch adds 179 projections covering 80 registered classes and 114 material states. In muted GZDoom 4.14.2, the Journal rendered the expected images for 408 physical entries across all 13 categories. The enlarged selector resolved the same illustration for all 408 entries. All 94 adjacent combat-equipment tiers changed visibly at Journal scale, by at least 13 pixels. The final art revision revisited all 44 changed entries. Thirty-one quick-use entries, three mate panels and 129 owned items in each of the repair and dismantling views resolved their intended artwork. A 5.18.56 save retained its lock and matching key identity on upgrade, and the four lock tools and keys displayed their distinct world frames. A 5.18.54 MAP01 save loaded and saved again. The generator manifests and repeatable native checks are in `assets/source/art/inventory_objects_1013` and `assets/validation_inventory_objects`. The visual decision remains with the author under CA1013-01.
 
 ## 5.18.58 - Siege troop profiles, scoped sight and contact clocks (#1012)
 

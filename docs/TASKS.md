@@ -1,6 +1,8 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.58** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+#1013 extends model-based artwork beyond the equipment covered by #1007. Manual review of the inventory is tracked in `pending_test.txt`.
 
 ## 5.18.58 - Siege troop, sight and contact comparisons (#1012)
 

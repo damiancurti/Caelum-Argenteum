@@ -1,6 +1,8 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.58** - 2026-12-01.
+Documentation version: **5.18.59** - 2026-12-01.
+
+The Journal inventory and the equipment detail use the same pictures for the thirteen formal inventory categories. The illustration follows the carried object and its registered material or variant. Amount, tier, identity and condition remain in each row. The Tarot deck uses its approved illustrated back.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 

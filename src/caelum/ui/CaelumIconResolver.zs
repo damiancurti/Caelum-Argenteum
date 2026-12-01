@@ -106,6 +106,70 @@ class CaelumIconResolver : Object
         return "graphics/caelum/icons/jewelry/ca_seal_fire.png";
     }
 
+    // El acceso directo y el mate dibujan el objeto que aparece en el Diario.
+    static clearscope TextureID QuickItemTexture(Inventory item)
+    {
+        let material = CaelumMaterialPickup(item);
+        String path = material != null
+            ? InventoryPath(CaelumConstants.EQUIPMENT_KIND_MATERIAL, material.args[0], 0, 1, material.GetClassName())
+            : CaelumInventoryModelArt.ByClass(item.GetClassName());
+        if (path == "") return item.Icon;
+        return TexMan.CheckForTexture(path, TexMan.Type_MiscPatch);
+    }
+
+    // La clase física distingue munición y documentos que comparten sprite o tipo.
+    static clearscope String InventoryPath(int kind, int itemType, int slot, int tier, Name actual='None')
+    {
+        if (kind == CaelumConstants.EQUIPMENT_KIND_CONTAINER)
+        {
+            if (CaelumSunCargo.Display(itemType)) return CaelumInventoryModelArt.ByClass('CaelumHazardRockVisual');
+            if (itemType == CaelumWardrobeData.DISPLAY_TYPE) return CaelumInventoryModelArt.ByClass('CaelumWardrobeItem');
+            if (itemType == CaelumStorageFurnitureData.CUPBOARD_DISPLAY) return CaelumInventoryModelArt.ByClass('CaelumCupboardItem');
+            if (itemType == CaelumStoredReadingData.DISPLAY_TYPE) return CaelumInventoryModelArt.ByClass('CaelumBookcaseItem');
+            if (actual == 'CaelumStashChestLockedVisual' || actual == 'CaelumStashChestOpenVisual')
+                return CaelumInventoryModelArt.ByClass(actual);
+            return CaelumInventoryModelArt.ByClass('CaelumStashChestClosedVisual');
+        }
+        if (kind == CaelumConstants.EQUIPMENT_KIND_MATERIAL && actual != 'CaelumIronIngot')
+        {
+            String image=CaelumInventoryModelArt.ByMaterial(Name(CaelumMaterialPickup.MaterialSpriteName(itemType)));
+            return image!="" ? image : CaelumMaterialPickup.GetMaterialIconPathForType(itemType);
+        }
+        if (kind == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && itemType == CaelumConstants.KEY_ITEM_TAROT_DECK)
+            return "graphics/caelum/icons/ca_tarot_back.png";
+
+        if (kind == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && (actual == 'CaelumLockItem' || actual == 'None')
+            && itemType >= CaelumLockRules.FIRST_ITEM
+            && itemType <= CaelumLockRules.FIRST_ITEM + CaelumLockRules.MASTER)
+        {
+            int frame = CaelumLockRules.VisualFrame(itemType - CaelumLockRules.FIRST_ITEM);
+            return CaelumInventoryModelArt.ByLockFrame(frame == 1 ? 'CKEYB' : frame == 2 ? 'CKEYC' : 'CKEYA');
+        }
+        String model=CaelumInventoryModelArt.ByClass(actual);
+        if (model!="") return model;
+        Name cls='None';
+        switch (kind)
+        {
+            case CaelumConstants.EQUIPMENT_KIND_AMMUNITION:
+                cls=CaelumInventoryService.GetAmmunitionClassName(null,itemType); break;
+            case CaelumConstants.EQUIPMENT_KIND_CONSUMABLE:
+                cls=CaelumInventoryService.GetConsumableClassName(null,itemType); break;
+            case CaelumConstants.EQUIPMENT_KIND_KEY:
+                // Las llaves del laberinto usan el mismo estado CKEY que la llave de plata.
+                return itemType == CaelumConstants.KEY_SILVER ? CaelumInventoryModelArt.ByClass('CaelumSilverKey')
+                    : CaelumInventoryModelArt.ByLockFrame('CKEYA');
+            case CaelumConstants.EQUIPMENT_KIND_KEY_ITEM:
+                if (itemType==CaelumConstants.KEY_ITEM_RECIPE_BOOK) cls='CaelumRecipeBook';
+                else cls=CaelumInventoryService.GetSpecialItemClassName(null,kind,itemType);
+                break;
+            case CaelumConstants.EQUIPMENT_KIND_CURRENCY:
+                cls=CaelumEconomyRules.GetCurrencyClassName(itemType); break;
+            default:
+                return ResolveEquipmentPath(kind,itemType,slot,tier);
+        }
+        return CaelumInventoryModelArt.ByClass(cls);
+    }
+
     static clearscope String ResolveEquipmentPath(
         int equipmentKind, int itemType, int armorSlot, int tier
     )
