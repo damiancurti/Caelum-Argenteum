@@ -172,6 +172,25 @@ def groups():
                 found.setdefault(p, {})[rect] = name
         for p, windows in sorted(found.items()):
             yield p, sum(group.encode())%7, [(n,r) for r,n in windows.items()]
+    pombero = json.loads((ART/"pombero_455/DESIGN.json").read_bytes())
+    path = MODELS/"folklore/pombero461/materials.png"
+    with Image.open(path) as im:
+        cells=[(k,bounds(pombero,k,im.size)) for k in ("linen","burlap","straw","rope","leather")]
+    yield path, 1, cells
+    path = MODELS/"folklore/cuero660/materials.png"
+    with Image.open(path) as im:
+        w,h=im.size
+    yield path, 4, [("scales",(0,0,w//2,h//2))]
+    for sub, name, kind in (("folklore/nahuelito662","skin.png","scales"),
+                            ("bull","bull_skin.png","coat")):
+        path=MODELS/sub/name
+        with Image.open(path) as im:
+            yield path, 4, [(kind,(0,0,*im.size))]
+    path=MODELS/"inventory/orbs/atlas.png"
+    with Image.open(path) as im:
+        w,h=im.size
+    # Repeat the same engraved latitude on the three UV panels of this orb.
+    yield path, 3, [("silver",(w*i//3,0,w*(i+1)//3,h)) for i in range(3)]
     ground = {}
     for rec in records:
         path = SRC/rec["source"]
