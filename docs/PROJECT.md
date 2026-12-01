@@ -6,6 +6,8 @@ Documentation version: **5.18.60** - 2026-12-01.
 
 The independent beta includes additional scenery across the atlas and housing interiors. The review gallery presents three samples for 77 environmental designs and 17 loose minerals. Author assessment is tracked as CA1014-01.
 
+The 5.18.59 inventory patch extends the 5.18.56 equipment art to the other carried object classes. The Journal and equipment detail use the same registered model pictures.
+
 ## 5.18.22 - Playable atlas layouts (#937)
 
 The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.

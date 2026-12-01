@@ -4935,7 +4935,7 @@
     "assets/art_source/support_sprites/censer-source.png": "e26b48a467c241faf7fdc97e5588a15799c1f1dfb169c4678abf9d5b2b59fe74",
     "assets/art_source/support_sprites/REGISTRATION.json": "f3acb57ca1b76a064dde32d3a939e4d020ee704cdfe1a92067ccb7feefb07a5a",
     "src/caelum/data/support_sprites.textures": "40854287c9d22184a896d952227e3f19ff195f2f9b95ebf88cf264228d169c1f",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "c8742678ba07cd9d5aae066da4374e52cdb31bbac5dc06ce2650149d96e15962",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "assets/generators/generate_inventory_hygiene_models.py": "b85d6bac14b35faf4cc2f232c6c0e2fa8d9e2f6d5633400adc929f452a2c0a8e",
     "assets/generators/generate_inventory_weapon_components_models.py": "49db0176aef05d21f21f7a356e58c4623c285eac15d2d1537bc8ddc8ec227958",
     "assets/generators/generate_inventory_chains_models.py": "cd9296836666c78bd555c76e3de56d0ccc345c40ecb94a15d5e78f159719f94f",

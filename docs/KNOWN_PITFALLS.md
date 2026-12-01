@@ -4740,6 +4740,11 @@ reference averaged 62.82 QueuePresent FPS but p95 was 18.29 ms, so even that
 average does not establish a strict 60-FPS budget. Exact views, traces and
 limits: assets/validation_v5_18_2 and the 5.18.2 HISTORY entry.
 
+
+2026-12-01, #1010, ENGINE-VERIFIED. At the southern gate, the full-strength control advanced by about sixteen simulation tics per presented frame. The one-at-a-time screens use a common mature checkpoint and gate the gameplay switches after the initial census. A full combatant-tick bypass also removes native actor work. Nested switches therefore describe alternative scenarios and their frame-time differences cannot be summed. Repeated native controls, query counts, and individual-state comparisons run separately. [Barracas measurements](../assets/validation_siege_queries)
+
+2026-12-01, #1012, ENGINE-VERIFIED. A door can change sight between two calls in one simulation tic while both actors occupy the same coordinates. GZDoom 4.14.2 can consume random draws when it checks visibility to an invisible target. A scoped result may be reused only across a call chain that preserves geometry and the native random sequence. For linked environmental contacts the world timestamp can be shared, but concentrations must be read after settlement for each pair in transfer order. The native regressions include a moving door, seeded invisible targets, an exposure network and a reload. [Fixtures and results](../assets/validation_siege_followup)
+
 ## CA-KP-111 - A ground-facing view can increase large-map geometry work
 
 Status/evidence: CODE-VERIFIED engine cause and ENGINE-VERIFIED MAP06 symptom,

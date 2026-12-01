@@ -410,17 +410,19 @@ class CaelumMaterialPickup : CaelumSpecialInventoryItem
         return GetMaterialIconPathForType(GetSpecialType());
     }
 
-    String GetMaterialSpriteName()
+    static clearscope String MaterialSpriteName(int material)
     {
-        switch (GetSpecialType())
+        switch (material)
         {
             case CaelumConstants.MATERIAL_STAFF_BASE: return "CSTF";
             case CaelumConstants.MATERIAL_BELL_BASE: return "CBEL";
             case CaelumConstants.MATERIAL_BOOK_BASE: return "CBOO";
             case CaelumConstants.MATERIAL_STATUETTE_BASE: return "CSTA";
-            default: return String.Format("M%03d", GetSpecialType());
+            default: return String.Format("M%03d", material);
         }
     }
+
+    String GetMaterialSpriteName() { return MaterialSpriteName(GetSpecialType()); }
 
     void UpdateMaterialVisuals()
     {
@@ -785,10 +787,17 @@ class CaelumSilverKey : CaelumWeightedKey
         Scale 0.125;
     }
 
+    override void Tick()
+    {
+        Super.Tick();
+        // Las partidas antiguas conservan la misma llave con el anterior cuadro A.
+        if (Owner == null && !bDestroyed && frame != 3) frame = 3;
+    }
+
     override int GetKeyType()
     {
         return CaelumConstants.KEY_SILVER;
     }
 
-    States { Spawn: CKEY A -1; Stop; }
+    States { Spawn: CKEY D -1; Stop; }
 }

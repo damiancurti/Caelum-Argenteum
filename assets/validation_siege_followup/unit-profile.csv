@@ -1,0 +1,31 @@
+family,scope,calls,inclusive_ms_per_tic
+Mandinga,Native visual CheckSight,406238,
+Mandinga,Repeated observer-target within tic,55244,
+Mandinga,Repeated with same body origins,55244,
+Mandinga,Different result at same origins,0,
+Mandinga,Rejected by exact visual range,35571,
+Port defenders,Native visual CheckSight,111431,
+Port defenders,Repeated observer-target within tic,29097,
+Port defenders,Repeated with same body origins,29057,
+Port defenders,Different result at same origins,0,
+Port defenders,Rejected by exact visual range,49846,
+Mandinga,CaelumMandinga.Tick,294126,13.343176
+Mandinga,CaelumPortDefender.Tick,0,0.0
+Mandinga,CaelumPortSiege.Pulse,31691,3.856381
+Mandinga,CaelumVisualPerception.Candidate,31742,2.499586
+Mandinga,CaelumVisualPerception.SampleSight,584561,0.858497
+Mandinga,CaelumCommunication.Pulse,294126,1.757931
+Mandinga,CaelumPortSiege.WalkTo,3715,0.114751
+Mandinga,CaelumCombatActor.ThermalTryMove,28543,0.594838
+Mandinga,CaelumCombatActor.CollidedWith,1544,0.008827
+Mandinga,March CheckPosition and floor test,1570,0.00318
+Port defenders,CaelumMandinga.Tick,0,0.0
+Port defenders,CaelumPortDefender.Tick,179098,11.218677
+Port defenders,CaelumPortSiege.Pulse,44774,3.994813
+Port defenders,CaelumVisualPerception.Candidate,32124,1.750735
+Port defenders,CaelumVisualPerception.SampleSight,441321,0.71097
+Port defenders,CaelumCommunication.Pulse,179098,0.997193
+Port defenders,CaelumPortSiege.WalkTo,44358,1.44787
+Port defenders,CaelumCombatActor.ThermalTryMove,44402,0.916327
+Port defenders,CaelumCombatActor.CollidedWith,324,0.004112
+Port defenders,March CheckPosition and floor test,44310,0.132516

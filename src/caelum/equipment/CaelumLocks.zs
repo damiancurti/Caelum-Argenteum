@@ -91,6 +91,12 @@ class CaelumLockRules : Object play
     static bool SamePair(CaelumLockIdentity a,CaelumLockIdentity b)
     {return a!=null && b!=null && a.Token!="" && a.Token==b.Token;}
 
+    static clearscope int VisualFrame(int item)
+    {
+        if (item >= 0 && item < 3) return 1;
+        return item == PICKS ? 2 : 0;
+    }
+
     static clearscope bool IsRecipe(int recipe)
     {return recipe>=FIRST_RECIPE && recipe<FIRST_RECIPE+RECIPE_COUNT;}
     static clearscope int RecipeTier(int recipe)
@@ -142,7 +148,7 @@ class CaelumLockRules : Object play
         if(result!=null)
         {
             if(pair!=null && pair.Token=="")pair.Token=NewIdentity();
-            result.LockItemType=item;result.PairIdentity=pair;
+            result.LockItemType=item;result.PairIdentity=pair;result.SyncToolVisual();
         }
         return result;
     }
@@ -185,6 +191,13 @@ class CaelumLockItem : CaelumSpecialInventoryItem
     int LockItemType;
     bool MerchantPairedSale;
     CaelumLockIdentity PairIdentity;
+    void SyncToolVisual() { frame = CaelumLockRules.VisualFrame(LockItemType); }
+    override void Tick()
+    {
+        Super.Tick();
+        // Al soltar o cargar una partida antigua, Spawn puede recuperar el cuadro de la llave.
+        if (Owner == null && !bDestroyed) SyncToolVisual();
+    }
     void ToggleBox(CaelumPlayer user)
     {
         if(Owner!=user || !CaelumPlayerAuthority.CanMutate(user) || !user.MagicBoxOwned || LimboQuestUnits>0)return;
@@ -212,7 +225,7 @@ class CaelumLockItem : CaelumSpecialInventoryItem
     void CopyLock(Inventory other)
     {
         let copy=CaelumLockItem(other);
-        if(copy!=null && copy!=self){copy.LockItemType=LockItemType;copy.PairIdentity=PairIdentity;}
+        if(copy!=null && copy!=self){copy.LockItemType=LockItemType;copy.PairIdentity=PairIdentity;copy.SyncToolVisual();}
     }
     override Inventory CreateCopy(Actor other)
     {let copy=Super.CreateCopy(other);CopyLock(copy);return copy;}
@@ -224,5 +237,10 @@ class CaelumLockItem : CaelumSpecialInventoryItem
         Inventory.MaxAmount 1;
         Inventory.InterHubAmount 1;
     }
-    States { Spawn: CKEY A -1; Stop; }
+    States
+    {
+    Spawn: CKEY A -1; Stop;
+    Padlock: CKEY B -1; Stop;
+    Picks: CKEY C -1; Stop;
+    }
 }

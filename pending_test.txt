@@ -4,5 +4,14 @@ Open the animation hall and fitting room with the candidate game. Inspect family
 CA1007-01 | 5.18.56 | #1007
 Open Taller.cmd with both release archives installed together. Compare the player and enemy in the same pose, rotate them, then switch to first person, attack with the sword, fire and reload the carbine, and inspect the icons in the inventory. Expect aligned feet, a visible grip and recognizable equipment at each tier.
 
+CA1010-SIEGE-01 | 5.18.57 | #1010
+Open the muted siege review terminal and enter the ongoing Barracas battle. Turn from the southern gate to the ground and walk into the defended street with the FPS display visible. Compare the motion and responsiveness with a smaller deployment from the atlas. Expect active units, physical collision, working siege machines and ordinary saves. Report the population, view and frame rate for any remaining slow point.
+
+CA1012-SIEGE-01 | 5.18.58 | #1012
+Enter the mature Barracas siege from the muted review terminal and compare the gate, the ground and the defended street. Check that the guards and attackers keep advancing, an obstruction interrupts sight, and a save reopens with the same deployment. Report the view and FPS if a slow section changes during play. The same walkthrough covers CA1010-SIEGE-01.
+
+CA1013-01 | 5.18.59 | #1013
+Open the Journal inventory and inspect ammunition, a material, a consumable, coins, furniture and a key or quest object. Compare the Journal row with the enlarged object. Inspect a quick-use supply and mate, then open the repair view with owned equipment. The Tarot deck shows its illustrated back.
+
 CA1014-01 | 5.18.60 | #1014
 With both release archives together, open the world gallery from README. Switch pieces with Page Up and Page Down and rotate with R. Compare trees, shrubs, rock strata, attached ore, cabinet panels, seat backs and raw or cut minerals. Inspect a house or atlas map afterward. Expect distinguishable three-dimensional forms and the same usable furniture or harvestable resource.

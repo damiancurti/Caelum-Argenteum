@@ -141,8 +141,8 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "4cc7ca8b0efa4d3647ab4594db901bfdea0a036e6a759115cae388f3ace3c6ea",
-    "PROVENANCE.json": "eeeaf62b0f8844e900ea17cc15b2a3e13947f5a1800095d011ece693543d9d63"
+    "DESIGN.json": "bba8eea48ca7f93a26067422a53665b02039108a8a3e61254cc1badc1a958d9c",
+    "PROVENANCE.json": "ea7f33e4f4631c09adb35a670adf5825ddc059531cc7a373ecdead7d98eb84be"
   },
   "external_source_sha256": {
     "src/graphics/caelum/icons/support_sprites/orb_t1.png": "0b83ebd3f25cf1764e72f24158d51626e2680e68877b8a6b7853ceabe87df41d",
@@ -153,7 +153,7 @@
     "assets/art_source/support_sprites/MANIFEST.json": "78b6dc20c1426ea759fb1484696795f18d2c7174bec0e9643e7b68a720bfa6f3",
     "src/caelum/equipment/CaelumSupportArt.zs": "d606421b175aed7dd9543af641e6a484d90b8e4ec25afc143c669bfaebdaf449",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "c8742678ba07cd9d5aae066da4374e52cdb31bbac5dc06ce2650149d96e15962",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/caelum/data/CaelumSupportImplementData.zs": "a4b0381a2bf2f7ada432c44d81d6c987307a89172c5ce7b240486e8bbe406ad6"
   },
   "generator_sha256": {

@@ -10,7 +10,7 @@
     "assets/art_source/cartridge_kits/manifest.json": "bb90d48d07c9a37647186d549b97a50283559d33d97fcb74633f3a2f76b6de41",
     "assets/art_source/cartridge_kits/exports.json": "9daf0443cd6c6ad68de9bf60fbb270b5b89f8bbec926f59e9bf2b5b2d86d5e7d",
     "src/caelum/data/cartridge_kits.textures": "392dde666b7c61eb158c0479f468dd7b1520acc805a120da21bb7bb07280b1dd",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "c8742678ba07cd9d5aae066da4374e52cdb31bbac5dc06ce2650149d96e15962",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/graphics/caelum/icons/materials/ca_material_carbine_kit.png": "c5e64dbd0438bc9b045f59481474be710b03c9f237ab8a542f7e801c8fd1e438",
     "src/graphics/caelum/icons/materials/ca_material_shotgun_kit.png": "6415614d13d84ceb61209271ab2b44eed508ecda132c0d2871791cc80292a923",
     "src/models/caelum/inventory/kitchen_ingredients/materials.png": "a217d7e4b5d5355377429079a36fe1d338bb78a3a25ba7b268b48780a52c9637",

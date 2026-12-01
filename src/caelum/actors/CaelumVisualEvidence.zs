@@ -39,24 +39,29 @@ class CaelumVisualEvidence : Object play
         LastDecayTic=level.time;
     }
 
-    bool Observe(CaelumCombatActor observer,Actor candidate)
+    bool Observe(CaelumCombatActor observer,Actor candidate,bool sampled=false,bool sampledContact=false)
     {
         Decay();
-        bool visible=CaelumVisualPerception.CanSee(observer,candidate);
+        bool visible,contact;
+        // CheckSight puede consumir azar ante un blanco invisible. Mantener esas dos tiradas.
+        if(sampled && candidate!=null && (sampledContact || (!candidate.bInvisible && !candidate.bMInvisible
+            && candidate.Alpha>=1 && candidate.GetRenderStyle()==STYLE_Normal)))
+        {visible=true;contact=sampledContact;}
+        else [visible,contact]=CaelumVisualPerception.SampleSight(observer,candidate);
         if(visible)
         {
             bool same=Subject==candidate && PreviousSampleVisible;
             if(Subject!=candidate)IdentifiedSubject=null;
-            bool contact=CaelumVisualPerception.Touching(observer,candidate);
             int required=int(TICRATE*CaelumPerceptionData.IDENTIFICATION_SECONDS);
-            bool known=GetMemory().Find(candidate)!=null;
-            ContinuousSightTics=contact || known ? required : same ? Min(required,ContinuousSightTics+Max(0,level.time-LastSampleTic)) : 0;
+            let memory=GetMemory();
+            let record=memory.Find(candidate);
+            ContinuousSightTics=contact || record!=null ? required : same ? Min(required,ContinuousSightTics+Max(0,level.time-LastSampleTic)) : 0;
             double visual=double(ContinuousSightTics)*CaelumPerceptionData.SUSPICION_MAXIMUM/required;
             Suspicion=Max(Suspicion,visual);
             Subject=candidate;ObservedPosition=candidate.Pos;LastVisualTic=level.time;HasVisualPoint=true;
             LastEvidenceTic=level.time;HasEvidence=true;
             if(ContinuousSightTics>=required)
-            {IdentifiedSubject=candidate;GetMemory().Remember(candidate,ObservedPosition,level.time,observer);}
+            {IdentifiedSubject=candidate;memory.StoreObservation(record,candidate,ObservedPosition,level.time,observer);}
         }
         else {IdentifiedSubject=null;ContinuousSightTics=0;}
         VisibleNow=visible;PreviousSampleVisible=visible;LastSampleTic=level.time;

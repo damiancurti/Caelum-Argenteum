@@ -10,7 +10,11 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 Trees, undergrowth, rocks, ore veins and household furniture vary by location. See the three native forms together in the world gallery with `python assets/validation_world_prop_forms/review.py --game "<release directory>/caelum_argenteum.ipk3"`. Page Up and Page Down switch designs. R turns them.
 
+The Journal and equipment preview show the registered model artwork for carried objects, including ammunition, currency, supplies, materials and furniture.
+
 Keep `caelum_argenteum.ipk3` and `caelum_art.pk3` together in the release directory. GZDoom 4.14.2 loads the companion automatically. To open the muted art review from a source checkout, run `assets/validation_model_sprites/Taller.cmd --game "<release directory>/caelum_argenteum.ipk3"`.
+
+Barracas siege measurements cover the ordinary deployed army, smaller populations and three cameras on the Windows reference PC. [Release comparison](assets/validation_siege_queries/release-comparison.csv) · [Individual subsystem trials](assets/validation_siege_queries/ablation.csv) The follow-up measures Mandinga troops and port defenders separately and compares visibility and environmental contact changes at the same battlefield state. [FPS and frame times](assets/validation_siege_followup/performance.csv) · [Troop profiles](assets/validation_siege_followup/unit-profile.csv)
 
 Play Escoba de 15, Chinchón or Casita Robada against Argento in the mansion, or invite a second seated player at a dining table. The [card table review terminal](assets/validation_classic_games/Probar.cmd) opens the Spanish game selector with a physical deck and sound off.
 
