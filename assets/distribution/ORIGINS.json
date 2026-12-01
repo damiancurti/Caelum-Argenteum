@@ -122,6 +122,8 @@
         "graphics/**",
         "sprites/**",
         "models/**",
+        "filter/game-doom/graphics/caelum/icons/**",
+        "filter/game-doom/models/caelum/**",
         "hires/**"
       ],
       "decision": "project-art"

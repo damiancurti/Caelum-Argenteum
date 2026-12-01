@@ -1,0 +1,216 @@
+"""Bake the painted finishes for #1006 from the registered native UV materials."""
+import argparse
+from io import BytesIO
+from hashlib import sha256
+from pathlib import Path
+import json
+import math
+import re
+
+import numpy as np
+from PIL import Image
+
+from character_mesh_frames import ROOT, read_model
+from generate_enemy_textiles import bounds
+from sculpted_character_art import MATERIALS
+
+SRC = ROOT / "src"
+OUTPUT = SRC / "filter/game-doom"
+ART = ROOT / "assets/source/art"
+MODELS = SRC / "models/caelum"
+THREADS = [(187, 148, 97), (151, 167, 147), (193, 143, 121),
+           (147, 164, 180), (193, 164, 118), (174, 145, 132), (177, 160, 112)]
+
+
+def role(name):
+    names = name.lower().split("_")
+    if any(n in names for n in ("cloth", "trim", "seam", "sash", "poncho", "linen", "apron", "rags", "pants", "wool", "fiber", "burlap", "binding", "ribbon", "silk", "felt", "velvet", "cape", "lace", "damask", "brocade", "knit", "wrap", "border")):
+        return "weave"
+    if any(n in names for n in ("leather", "braid", "belt", "rope", "strap", "sole", "hide")):
+        return "leather"
+    if any(n in names for n in ("metal", "bronze", "brass", "iron", "steel", "silver", "gold", "copper", "chainmail")):
+        return "chased"
+    if any(n in names for n in ("wood", "haft", "stock", "timber", "straw")):
+        return "wood"
+    if any(n in names for n in ("scales", "scale", "scute", "shell", "carapace")):
+        return "scales"
+    if any(n in names for n in ("fur", "furshade", "furcream", "feathers", "plume", "plumage", "coverts", "feather", "mane", "hair", "flight", "coat")):
+        return "coat"
+    return None
+
+
+def finish(image, box, material, family):
+    kind = role(material)
+    if not kind:
+        return
+    tile = image.crop(box)
+    a = np.array(tile)
+    rgb = a[:, :, :3].astype(np.float32)
+    h, w = rgb.shape[:2]
+    y, x = np.ogrid[:h, :w]
+    u, v = (x + .5) / w, (y + .5) / h
+    phase = np.pi * 2
+    tone = np.mean(rgb, axis=2)
+    thread = np.array(THREADS[family % len(THREADS)])
+    def ridge(d, width):
+        return np.clip(1 - abs(d) / max(width, 1 / min(h, w)), 0, 1)
+    zig = 2 * abs((u * (3 + family % 3)) % 1 - .5)
+    if kind == "weave":
+        # Narrow outlines enclose a two-colour woven guard. The broken
+        # highlight follows alternate faces of the thread across the repeat.
+        band = ridge(v - .33, .16)
+        rails = np.maximum(ridge(v - .18, .027), ridge(v - .48, .027))
+        motif = np.maximum(ridge(v - .24 - zig * .18, .040),
+                           .65 * ridge(v - .42 + zig * .18, .031))
+        threadmask = np.maximum(rails, motif)
+        grain = np.sin(phase * (u * 19 + v * 29)) * .028
+        rgb *= (1 + grain - .19 * band + .055 * np.cos(phase * (u * 3 + v * .35)))[:, :, None]
+        accent = thread * (.43 + tone[:, :, None] / 250)
+        rgb += (accent - rgb) * (.78 * threadmask)[:, :, None]
+    elif kind == "leather":
+        edge = np.minimum(abs(v - .22), abs(v - .78))
+        stitches = ridge(edge - .022 * np.sin(phase * u * 9), .025) * (.18 + .82 * (np.cos(phase * u * 9) > -.35))
+        rgb *= (1 - .19 * ridge(edge, .075) + .05 * np.sin(phase * (v * 9 + u * 2)))[:, :, None]
+        rgb += (thread - rgb) * (.63 * stitches)[:, :, None]
+    elif kind == "chased":
+        # Cut grooves and their bevels remain in the local metal hue.
+        cut = v - .36 - .16 * zig
+        fillet = ridge(cut - .026, .022) - ridge(cut, .030)
+        rails = ridge(v - .16, .025) - ridge(v - .19, .025)
+        rgb += (42 * fillet + 32 * rails + 6 * np.cos(phase * (u + v * 2)))[:, :, None]
+    elif kind == "wood":
+        grain = np.sin(phase * (u * 5 + .27 * np.sin(v * 6) + .16 * np.sin(v * 11 + u * 3)))
+        rgb *= (1.04 - .18 * np.maximum(grain, 0) ** 5)[:, :, None]
+    elif kind == "scales":
+        arc = (v * 7) % 1 - .30 - .37 * np.sin(np.pi * ((u * 7 + np.floor(v * 7) / 2) % 1))
+        rgb *= (1 - .19 * ridge(arc, .14) + .15 * ridge(arc - .16, .16))[:, :, None]
+    else:
+        tufts = np.cos(phase * (u * 12 + .45 * np.sin(v * 9) + .23 * np.sin(u * 16)))
+        rgb *= (1 + .13 * tufts * (.3 + .7 * np.sin(v * 13 + u * 7) ** 2))[:, :, None]
+    a[:, :, :3] = np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
+    image.paste(Image.fromarray(a), box)
+
+
+def cell_boxes(width, height):
+    for i, name in enumerate(MATERIALS):
+        col, row = i % 8, i // 8
+        yield name, (col*width//8, row*height//4, (col+1)*width//8, (row+1)*height//4)
+
+
+def gear_cells(record):
+    path = SRC / record["source"]
+    if path.suffix == ".obj":
+        shaders = sorted({line.split()[1] for line in path.read_text().splitlines() if line.startswith("usemtl ")})
+        side = math.ceil(math.sqrt(len(shaders)))
+        for i, shader in enumerate(shaders):
+            c, r = i % side, i // side
+            yield Path(shader).stem, (c*256, r*256, (c+1)*256, (r+1)*256)
+        return
+    shaders = sorted({s.shader for s in read_model(path.read_bytes())})
+    side = math.ceil(math.sqrt(len(shaders)))
+    specpath = ART / "inventory_models_647" / path.parent.name / "DESIGN.json"
+    if not specpath.exists():
+        return
+    spec = json.loads(specpath.read_bytes())
+    for name, info in spec["materials"].items():
+        if info["texture"] not in shaders:
+            continue
+        i = shaders.index(info["texture"])
+        x, y = (i%side)*256+2, (i//side)*256+2
+        w, h = info["image_size"]
+        l, t, r, b = info["rect_pixels"]
+        yield name, (x+round(252*l/w), y+round(252*t/h), x+round(252*r/w), y+round(252*b/h))
+
+
+def groups():
+    players = MODELS / "players"
+    for path in sorted(players.glob("b[0-9]*.png")):
+        yield path, int(path.stem[1:]) // 2, list(cell_boxes(384, 192))
+    for sub in ("residents", "creatures", "troops"):
+        for path in sorted((MODELS/sub).rglob("*.png")):
+            key = path.parent.name if sub == "creatures" else re.sub(r"\d+$", "", path.stem)
+            family = sum(key.encode()) % 7
+            size = (768, 256) if sub == "troops" else (384,192)
+            yield path, family, list(cell_boxes(*size))
+    records = json.loads((ART / "worn_equipment_904/MODULES.json").read_bytes())
+    for rec in records:
+        key = rec["module"]
+        base = players/"gear"/(key+".png")
+        with Image.open(base) as im:
+            cells = list(cell_boxes(*im.size)) if im.size==(384,192) else list(gear_cells(rec))
+        if not any(role(n) for n,_ in cells):
+            with Image.open(base) as im:
+                cells = [("metal" if rec["category"]=="armor" else "leather", (0,0,*im.size))]
+        for p in [base, *sorted(base.parent.glob(key+"_t[23].png"))]:
+            yield p, sum(rec["item"].encode()) % 7, cells
+    # Use the actual game atlas, including subsequent author corrections.
+    aliases = {"beast_men":"beastmen", "forest_guardians":"forestguardians",
+               "hybrid_serpents":"hybrid_serpents", "teju":"teju"}
+    for manifest in sorted(ART.glob("*/ANIMATION.json")):
+        data = json.loads(manifest.read_bytes())
+        if not isinstance(data,dict) or not isinstance(data.get("species"),dict):
+            continue
+        group = re.sub(r"_\d+$", "", manifest.parent.name)
+        folder = MODELS/"folklore"/aliases.get(group, group.replace("_",""))
+        found = {}
+        for entry in data["species"].values():
+            if not isinstance(entry,dict) or not entry.get("design"):
+                continue
+            design = json.loads((ROOT/entry["design"]).read_bytes())
+            for name, info in design.get("materials",{}).items():
+                if not role(name) or not isinstance(info,dict) or not ("tile" in info or "uv_rect" in info):
+                    continue
+                batch = info.get("native_batch","atlas")
+                registered = (entry.get("textures") or {}).get(batch, "materials.png" if batch=="atlas" else "")
+                if not registered:
+                    continue
+                p = folder/Path(registered).name
+                if not p.exists():
+                    continue
+                with Image.open(p) as im:
+                    rect = bounds(design,name,im.size)
+                found.setdefault(p, {})[rect] = name
+        for p, windows in sorted(found.items()):
+            yield p, sum(group.encode())%7, [(n,r) for r,n in windows.items()]
+    ground = {}
+    for rec in records:
+        path = SRC/rec["source"]
+        spec = ART/"inventory_models_647"/path.parent.name/"DESIGN.json"
+        if not spec.is_file():
+            continue
+        for n, info in json.loads(spec.read_bytes()).get("materials",{}).items():
+            if role(n) and isinstance(info,dict) and "texture" in info:
+                ground.setdefault(SRC/info["texture"],{})[tuple(info["rect_pixels"])] = n
+    for path, mats in sorted(ground.items()):
+        yield path, 0, [(n,rect) for rect,n in mats.items()]
+
+
+def generate(check=False):
+    count = 0
+    cached = {}
+    for source, family, cells in groups():
+        target = OUTPUT / source.relative_to(SRC)
+        digest = sha256(source.read_bytes()).digest()
+        key = digest, family, tuple((m,tuple(b)) for m,b in cells)
+        if key not in cached:
+            with Image.open(source) as original:
+                im = original.convert("RGBA")
+            for material, box in cells:
+                finish(im,box,material,family)
+            out = BytesIO()
+            im.save(out,"PNG",compress_level=6)
+            cached[key] = out.getvalue()
+        expected = cached[key]
+        if check:
+            if target.read_bytes()!=expected:
+                raise ValueError(f"Stale painted finish: {target}")
+        else:
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(expected)
+        count += 1
+    print(f"{count} registered model skins {'verified' if check else 'painted'}")
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    generate(parser.parse_args().check)

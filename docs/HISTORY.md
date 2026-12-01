@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.54** - 2026-11-30.
+Documentation version: **5.18.55** - 2026-11-30.
+
+## 5.18.55 - Painted clothing and equipment (#1006)
+
+Woven trim, shaped leather stitching and chased metal follow registered material cells. Seven player-family palettes use the existing body rigs. Native GZDoom 4.14.2 resolved the game filter on the independent IWAD.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 
