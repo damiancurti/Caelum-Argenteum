@@ -33,6 +33,7 @@
   "regressions": {
     "standalone_launcher": 5,
     "session_tests_with_native_two_player_checkpoint": 12,
-    "inventory_model_family_validators": 29
+    "inventory_model_family_validators": 29,
+    "validate_project_errors": []
   }
 }
