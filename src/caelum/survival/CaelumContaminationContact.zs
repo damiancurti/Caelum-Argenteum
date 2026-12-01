@@ -56,7 +56,7 @@ class CaelumContaminationContacts : Object play
         while(nearby.Next())
         {
             let other=nearby.thing;
-            if(other!=item && Eligible(other) && Overlap(item,other) && item.CheckSight(other))Collision(item,other);
+            if(other!=item && Overlap(item,other) && Eligible(other) && item.CheckSight(other))Collision(item,other);
         }
         let world=CaelumContaminationWorld.Get();
         if(world!=null)world.ContactGrid().Observe(item);
@@ -64,14 +64,14 @@ class CaelumContaminationContacts : Object play
     static void Collision(Actor body,Actor other)
     {
         if(body==other || !Eligible(body) || !Eligible(other))return;
-        let user=CaelumPlayer(body);if(user!=null && !CaelumPlayerAuthority.CanMutate(user))return;
         let links=Get(body,true);if(links==null)return;
+        let otherOwner=CaelumDiningContamination.Owner(other);
         for(int i=0;i<links.Pairs.Size();i++)
         {
             let pair=links.Pairs[i];if(pair==null)continue;
-            if(CaelumDiningContamination.Owner(pair.First)==CaelumDiningContamination.Owner(other))
+            if(CaelumDiningContamination.Owner(pair.First)==otherOwner)
             {pair.First=other;pair.LastCollisionTic=level.maptime;return;}
-            if(CaelumDiningContamination.Owner(pair.Second)==CaelumDiningContamination.Owner(other))
+            if(CaelumDiningContamination.Owner(pair.Second)==otherOwner)
             {pair.Second=other;pair.LastCollisionTic=level.maptime;return;}
         }
         let pair=new('CaelumContaminationContact');pair.First=body;pair.Second=other;
@@ -158,6 +158,12 @@ class CaelumContaminationContact : Thinker
         {a=CaelumConstants.ARMOR_SLOT_FEET;b=CaelumConstants.ARMOR_SLOT_HEAD;area=CaelumContaminationData.FOOT_CONTACT_M2;}
         else if(Abs(Second.Pos.Z-(First.Pos.Z+First.Height))<=0.001)
         {b=CaelumConstants.ARMOR_SLOT_FEET;a=CaelumConstants.ARMOR_SLOT_HEAD;area=CaelumContaminationData.FOOT_CONTACT_M2;}
+        // Las piezas de portón y vehículo usan el portador nativo, sin ropa ni pilas.
+        if(CaelumContaminationStorage.NativeCarrierBody(First) && CaelumContaminationStorage.NativeCarrierBody(Second))
+        {
+            CaelumContaminationStorage.TransferNativeParts(First,Second,area,seconds);
+            return;
+        }
         FirstPoint=CaelumContaminationCombat.Exterior(First,a,FirstPoint);
         SecondPoint=CaelumContaminationCombat.Exterior(Second,b,SecondPoint);
         CaelumContaminationCombat.Transfer(FirstPoint,SecondPoint,area,seconds);

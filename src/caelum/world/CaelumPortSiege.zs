@@ -699,10 +699,10 @@ class CaelumPortSiege : CaelumSiegeEncounter
         {body.SetState(body.SeeState);return;}
         vector3 originalPoint=point;
         vector3 groundApproach=body.Pos;
-        if(soldier!=null && soldier.HomeRevision>0)
+        bool followsCrew=soldier!=null && soldier.HomeRevision>0 && soldier.FollowingCrewRoute;
+        if(followsCrew)
             groundApproach=CaelumCityRoutes.Point(soldier.HomeIdentity,CaelumCityRoutes.Count(soldier.HomeIdentity)-1);
-        bool crewGround=soldier!=null && soldier.HomeRevision>0 && soldier.FollowingCrewRoute
-            && body.FloorZ<=groundApproach.Z;
+        bool crewGround=followsCrew && body.FloorZ<=groundApproach.Z;
         bool cityRoute=soldier!=null && soldier.HomeRevision>0 && (!soldier.DeploymentComplete || soldier.ReturningFromYield || crewGround
             || (soldier.MilitaryMoving && soldier.MilitaryCrewStep<0));
         if(cityRoute)
@@ -1040,7 +1040,12 @@ class CaelumPortSiege : CaelumSiegeEncounter
         if(!Victory)
         {
             if(CommandDirty || level.time%CaelumPortData.COMMAND_UPDATE_TICS==0)
-            {RefillCrews();ElectCommands();RefreshTargets();if(CaelumBarracasData.IsCurrent())CaelumBarracasAssault.UpdateReserves(self);}
+            {
+                RefillCrews();ElectCommands();
+                // En alta densidad las consultas individuales y de grupo eligen su propio blanco.
+                if(!HighDensity)RefreshTargets();
+                if(CaelumBarracasData.IsCurrent())CaelumBarracasAssault.UpdateReserves(self);
+            }
             OrderGuns();
         }
         for(int i=0;i<MAXPLAYERS;i++)if(playeringame[i] && players[i].mo!=null)Calendar(CaelumPlayer(players[i].mo));

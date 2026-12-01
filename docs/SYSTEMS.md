@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.57** - 2026-12-01.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 
@@ -24,6 +24,14 @@ follow the native water surface; condors glide over their home territory.
 The species catalogue records the scientific names, habitat sheets and
 original mesh profiles. The atlas places the six additions once per visited
 sheet through wildlife revision 2, including when loading a revision 1 save.
+
+## Siege query workload (#1010)
+
+Perception samples record sight and physical contact together. The observer reuses its current evidence record when it identifies a subject. The nearest-target search can prune by axis distance in a single portal group and retains the original candidate order. Separate observers, moving geometry and later samples receive fresh checks.
+
+A moving combatant samples its pre-movement support for heat expenditure when it starts grounded with its own propulsion. Each gate or vehicle piece retains a separate contamination reading. Native piece-to-piece exchanges use their actual contact area and concentrations at the current world-clock time. The inventory lookup takes the first item directly when it has the exact native carrier class and follows the ordinary search for other inventory layouts.
+
+The high-density director uses individual and group targeting. At the established map-wide threshold it can omit the six-lane target arrays that previously had no readers. The native comparisons exercise the command schedule, route collision checks, combat resolution and offscreen participants. [Timing and query evidence](../assets/validation_siege_queries)
 
 ## Siege population trials (#953)
 

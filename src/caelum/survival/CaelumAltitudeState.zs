@@ -56,6 +56,9 @@ class CaelumAltitudeState : Object play
     double LastHeight, Ratio;
     int Race;
     double RecoveryFactor, EffortFactor;
+    transient bool FactorsReady;
+    transient int FactorRace;
+    transient double FactorRatio,FactorAdaptation;
 
     void Initialize()
     {
@@ -82,6 +85,8 @@ class CaelumAltitudeState : Object play
     }
     void RefreshFactors()
     {
+        if(FactorsReady && Ratio==FactorRatio && AdaptedDeficit==FactorAdaptation && Race==FactorRace)return;
+        FactorsReady=true;FactorRatio=Ratio;FactorAdaptation=AdaptedDeficit;FactorRace=Race;
         RecoveryFactor=CaelumAltitudeRules.Recovery(Ratio,AdaptedDeficit,Race);
         EffortFactor=CaelumAltitudeRules.Effort(Ratio,AdaptedDeficit,Race);
     }

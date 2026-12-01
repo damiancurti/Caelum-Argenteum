@@ -1,0 +1,37 @@
+{
+  "perception_reports": [
+    "CA428 RESULT reports complete passes=28 failures=0"
+  ],
+  "perception_help": [
+    "CA428 RESULT help complete passes=10 failures=0"
+  ],
+  "perception_orders": [
+    "CA428 RESULT automatic complete passes=3 failures=0"
+  ],
+  "altitude": [
+    "CA413 RESULT passed=47 failed=0 map=CAA413"
+  ],
+  "part_contact": [
+    "PART1010 RESULT passes=6 failures=0"
+  ],
+  "reload-v56": {
+    "saved_tic": 4907,
+    "native_message": "RESUME1010 MAP03 1 4941 1590"
+  },
+  "reload-v57": {
+    "saved_tic": 4914,
+    "native_message": "RESUME1010 MAP03 1 4948 1590"
+  },
+  "fixed_tic": {
+    "tic": 4888,
+    "lines_per_snapshot": [
+      15105,
+      15105
+    ],
+    "sha256": [
+      "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96",
+      "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+    ]
+  },
+  "failures": {}
+}

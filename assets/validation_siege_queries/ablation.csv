@@ -1,0 +1,130 @@
+experiment,responsibility,runs,fps,fps_change_percent,p95_ms,p99_ms,worst_ms,tics_s,frames,census_at_start,census_at_end_min,census_at_end_max,matched_control_endpoints
+body_tick,CaelumCombatActor.Tick,3,40.849,2050.51,34.71,75.022,148.724,36.858,954,1590,1590,1590,False
+siege_ai,CaelumPortSiege.Pulse,3,3.42,80.05,495.67,725.538,725.538,35.862,76,1590,1590,1590,False
+things,gl_render_things false,3,2.887,51.99,566.651,714.668,714.668,35.223,77,1590,1590,1590,True
+event_worldclockticker,CaelumWorldClockTicker.WorldTick,3,2.37,24.77,502.332,534.656,534.656,35.415,54,1590,1590,1590,True
+clock_advance,CaelumWorldClock.AdvanceOnMap,3,2.306,21.4,500.231,510.594,510.594,35.376,54,1590,1590,1590,True
+perception,CaelumVisualPerception.Acquire + CaelumVisualPerception.Candidate,3,2.213,16.5,504.109,615.323,615.323,35.092,52,1590,1590,1590,False
+held_inventory,Park carried Inventory,1,2.095,10.29,593.207,593.207,593.207,34.044,17,1590,1590,1590,True
+thermal,CaelumThermalRuntime.NPCStep,3,2.091,10.08,555.416,567.612,567.612,34.55,51,1590,1590,1590,True
+tick_portdefender,CaelumPortDefender.Tick,1,2.089,9.98,559.18,559.18,559.18,33.888,16,1590,1590,1590,True
+contamination_contacts,CaelumContaminationContact.Tick,1,2.082,9.61,549.942,549.942,549.942,33.981,16,1590,1590,1590,True
+event_mainm00questcontroller,CaelumMainM00QuestController.WorldTick,1,2.063,8.61,575.127,575.127,575.127,34.121,16,1590,1590,1590,True
+contamination_objects,CaelumContaminationObject.Tick,1,2.056,8.24,592.62,592.62,592.62,33.597,17,1590,1590,1590,True
+route_markers,CaelumSewerEscapeTarget,1,2.05,7.92,569.9,569.9,569.9,33.808,17,1590,1590,1590,True
+wardrobe,CaelumPortDefender.ApplyWardrobe,1,2.048,7.82,558.974,558.974,558.974,33.558,16,1590,1590,1590,True
+communication,CaelumCommunication.Pulse,3,2.043,7.55,544.193,550.281,550.281,33.634,50,1590,1590,1590,False
+siege_walk,CaelumPortSiege.WalkTo,1,2.039,7.34,557.445,557.445,557.445,33.899,17,1590,1590,1590,False
+demon,CaelumDemonService.Initialize + CaelumDemonService.UpdateBreath + CaelumDemonService.UpdatePotions,1,1.984,4.45,610.945,610.945,610.945,32.779,17,1590,1590,1590,True
+native_dirt_carriers,CaelumContaminationCarrier,1,1.977,4.08,569.097,569.097,569.097,33.067,16,1590,1590,1590,True
+breathing_audio,CaelumBreathing.UpdateSound,1,1.969,3.66,567.158,567.158,567.158,32.854,16,1590,1590,1590,True
+noise_propagation,CaelumNoise.Emit,1,1.957,3.03,603.66,603.66,603.66,32.881,16,1590,1590,1590,False
+contact_latch,CaelumCombatActor.UpdateImpactContactLatch,1,1.956,2.97,587.481,587.481,587.481,32.736,16,1590,1590,1590,True
+tick_gateblocker,CaelumGateBlocker.Tick,1,1.955,2.92,592.09,592.09,592.09,32.711,16,1590,1590,1590,True
+tick_movableprop,CaelumMovableProp.Tick,1,1.955,2.92,598.005,598.005,598.005,32.629,16,1590,1590,1590,True
+audio_engine,"OpenAL and music enabled, master volume zero",1,1.955,2.92,607.91,607.91,607.91,32.511,17,1590,1590,1590,True
+carbine,CaelumCityCarbine.Tick,1,1.954,2.87,585.763,585.763,585.763,32.699,16,1590,1590,1590,True
+march,CaelumPortSiege.WalkTo,1,1.945,2.4,578.758,578.758,578.758,32.542,17,1590,1590,1590,False
+battle_reports,CaelumPortSiege.ObserveBattle,1,1.945,2.4,631.691,631.691,631.691,32.291,16,1590,1590,1590,True
+tick_clothingpickup,CaelumClothingPickup.Tick,1,1.945,2.4,591.846,591.846,591.846,32.657,16,1590,1590,1590,True
+collision_callbacks,CaelumCombatActor.CollidedWith,1,1.945,2.4,612.36,612.36,612.36,32.323,16,1590,1590,1590,True
+altitude,CaelumAltitudeService.Update,1,1.944,2.34,656.586,656.586,656.586,32.746,16,1590,1590,1590,True
+recovery,CaelumCombatActor.UpdateCombatResourceRecovery,1,1.944,2.34,586.76,586.76,586.76,32.359,16,1590,1590,1590,True
+weather_update,CaelumWeatherState.Sync,1,1.939,2.08,615.603,615.603,615.603,32.375,17,1590,1590,1590,True
+tick_portsiege,CaelumPortSiege.Tick,1,1.938,2.03,597.901,597.901,597.901,32.675,16,1590,1590,1590,False
+elemental_status,CaelumElementalStatus.Tick,1,1.937,1.97,595.332,595.332,595.332,32.567,16,1590,1590,1590,True
+display_mapnoteevents,CaelumMapNoteEvents.UiTick,1,1.935,1.87,603.817,603.817,603.817,32.471,16,1590,1590,1590,True
+tick_notificationinbox,CaelumNotificationInbox.Tick,1,1.934,1.82,567.638,567.638,567.638,32.836,16,1590,1590,1590,True
+thermal_motion,CaelumThermalMotion.Physics,1,1.932,1.71,583.614,583.614,583.614,32.113,16,1590,1590,1590,True
+tick_mandinga,CaelumMandinga.Tick,1,1.932,1.71,599.111,599.111,599.111,32.346,16,1590,1590,1590,True
+event_standalonematchevents,CaelumStandaloneMatchEvents.WorldTick,1,1.932,1.71,582.636,582.636,582.636,32.312,16,1590,1590,1590,True
+tick_searchpoint,CaelumSearchPoint.Tick,1,1.931,1.66,583.639,583.639,583.639,32.403,16,1590,1590,1590,True
+health_effects,CaelumCombatActor.UpdateCombatHealthEffects,1,1.93,1.61,629.569,629.569,629.569,32.413,16,1590,1590,1590,True
+companion_motion,CaelumCompanionMotion.Tick,1,1.93,1.61,626.904,626.904,626.904,32.302,17,1590,1590,1590,True
+walls,gl_render_walls false,1,1.929,1.55,587.571,587.571,587.571,32.242,16,1590,1590,1590,True
+connected_water,CaelumConnectedWaterMap.Sync,1,1.928,1.5,584.43,584.43,584.43,32.495,16,1590,1590,1590,True
+tick_environmentprop,CaelumEnvironmentProp.Tick,1,1.927,1.45,577.336,577.336,577.336,32.386,16,1590,1590,1590,True
+population,CaelumPopulationState.Refresh,1,1.925,1.34,594.264,594.264,594.264,32.412,16,1590,1590,1590,True
+display_charactersettings,CaelumCharacterSettings.UiTick,1,1.925,1.34,611.96,611.96,611.96,32.215,16,1590,1590,1590,True
+reinforcements,CaelumSiegeReinforcements.Tick,1,1.924,1.29,602.216,602.216,602.216,32.068,16,1590,1590,1590,True
+tick_cannon,CaelumCannon.Tick,1,1.922,1.18,583.251,583.251,583.251,32.66,16,1590,1590,1590,True
+event_househubevents,CaelumHouseHubEvents.WorldTick,1,1.921,1.13,684.025,684.025,684.025,32.061,17,1590,1590,1590,True
+orders,CaelumPortSiege.ElectCommands,1,1.919,1.03,600.749,600.749,600.749,32.055,17,1590,1590,1590,True
+display_debugoverlay,CaelumDebugOverlay.UiTick + CaelumDebugOverlay.RenderOverlay,1,1.919,1.03,598.335,598.335,598.335,32.095,16,1590,1590,1590,True
+tick_craftingstation,CaelumCraftingStation.Tick,1,1.916,0.87,600.508,600.508,600.508,32.173,16,1590,1590,1590,True
+tick_player,CaelumPlayer.Tick,1,1.914,0.76,600.775,600.775,600.775,32.172,16,1590,1590,1590,True
+event_sessionlifecycleevents,CaelumSessionLifecycleEvents.WorldTick,1,1.914,0.76,594.038,594.038,594.038,31.954,16,1590,1590,1590,True
+display_menuaudio,CaelumMenuAudio.RenderOverlay + CaelumMenuAudio.UiTick,1,1.914,0.76,591.178,591.178,591.178,32.521,16,1590,1590,1590,True
+tick_hostilemachine,CaelumHostileMachine.Tick,1,1.913,0.71,592.564,592.564,592.564,32.073,16,1590,1590,1590,True
+tick_zupaycolossus,CaelumZupayColossus.Tick,1,1.913,0.71,605.246,605.246,605.246,31.897,17,1590,1590,1590,True
+tick_rentalagent,CaelumRentalAgent.Tick,1,1.912,0.66,587.852,587.852,587.852,32.598,16,1590,1590,1590,True
+memory_orders,CaelumCommunication.ChooseOrderedFocus,1,1.912,0.66,654.193,654.193,654.193,32.09,17,1590,1590,1590,True
+display_arenaevents,CaelumArenaEvents.UiTick,1,1.912,0.66,598.905,598.905,598.905,32.314,16,1590,1590,1590,True
+lane_queries,CaelumPortSiege.RefreshTargets,1,1.911,0.61,589.631,589.631,589.631,31.792,16,1590,1590,1590,True
+telekinesis,CaelumTelekinesisRules.Physics,1,1.911,0.61,611.865,611.865,611.865,31.961,16,1590,1590,1590,True
+display_cooperativetimeevents,CaelumCooperativeTimeEvents.UiTick,1,1.911,0.61,588.512,588.512,588.512,32.104,16,1590,1590,1590,True
+time_skip,CaelumTimeSkipState.PrepareStep,1,1.911,0.61,573.668,573.668,573.668,32.226,16,1590,1590,1590,True
+event_alchemyevents,CaelumAlchemyEvents.WorldTick,1,1.91,0.55,601.123,601.123,601.123,32.041,16,1590,1590,1590,True
+illness,CaelumContaminationNPC.IllnessStep,1,1.909,0.5,586.017,586.017,586.017,32.432,16,1590,1590,1590,True
+animation_sampling,CaelumEnemyAttackView.WeaponSample,1,1.909,0.5,616.484,616.484,616.484,31.82,16,1590,1590,1590,True
+display_hudoverlay,CaelumHUDOverlay.UiTick + CaelumHUDOverlay.RenderOverlay,1,1.908,0.45,580.866,580.866,580.866,32.499,16,1590,1590,1590,True
+event_fermentationevents,CaelumFermentationEvents.WorldTick,1,1.907,0.39,575.046,575.046,575.046,32.281,16,1590,1590,1590,True
+event_menuaudio,CaelumMenuAudio.WorldTick,1,1.907,0.39,600.094,600.094,600.094,32.028,16,1590,1590,1590,True
+models,r_models false,1,1.906,0.34,612.879,612.879,612.879,31.925,17,1590,1590,1590,True
+offensive_stats,CaelumCombatActor.UpdateActorOffensiveStatistics,1,1.906,0.34,609.808,609.808,609.808,32.376,16,1590,1590,1590,True
+event_landsourceevents,CaelumLandSourceEvents.WorldTick,1,1.906,0.34,583.997,583.997,583.997,32.447,16,1590,1590,1590,True
+shop_restock,CaelumShopRestock.UpdateActive,1,1.906,0.34,599.479,599.479,599.479,32.309,16,1590,1590,1590,True
+tick_starcargo,CaelumStarCargo.Tick,1,1.905,0.29,607.402,607.402,607.402,31.995,16,1590,1590,1590,True
+resistance_effects,CaelumCombatActor.TakeSpecialDamage,1,1.905,0.29,587.121,587.121,587.121,32.067,16,1590,1590,1590,True
+tick_siegeencounter,CaelumSiegeEncounter.Tick,1,1.904,0.24,607.043,607.043,607.043,32.172,16,1590,1590,1590,True
+tick_stackexposure,CaelumStackExposure.Tick,1,1.904,0.24,598.415,598.415,598.415,32.308,16,1590,1590,1590,True
+display_huntarcanaevents,CaelumHuntArcanaEvents.UiTick,1,1.904,0.24,599.515,599.515,599.515,32.104,16,1590,1590,1590,True
+event_siegeevents,CaelumSiegeEvents.WorldTick,1,1.902,0.13,586.335,586.335,586.335,31.877,16,1590,1590,1590,True
+display_sessionidentity,CaelumSessionIdentity.UiTick,1,1.902,0.13,592.04,592.04,592.04,31.932,16,1590,1590,1590,True
+navigation_queue,CaelumPortSiege.ProcessNavigationQueue,1,1.901,0.08,637.814,637.814,637.814,32.214,16,1590,1590,1590,False
+event_autosaveevents,CaelumAutosaveEvents.WorldTick,1,1.901,0.08,602.108,602.108,602.108,31.721,16,1590,1590,1590,True
+tick_houseresidents,CaelumHouseResidents.Tick,1,1.9,0.03,625.715,625.715,625.715,31.947,16,1590,1590,1590,True
+display_journaloverlay,CaelumJournalOverlay.RenderOverlay,1,1.9,0.03,607.675,607.675,607.675,31.932,17,1590,1590,1590,True
+display_trucoevents,CaelumTrucoEvents.UiTick,1,1.9,0.03,576.657,576.657,576.657,32.391,16,1590,1590,1590,True
+calendar_init,CaelumCalendarState.EnsureCampaign,1,1.9,0.03,587.292,587.292,587.292,32.272,16,1590,1590,1590,True
+control,All normal systems,18,1.899,0.0,590.266,610.62,642.922,31.977,291,1590,1590,1590,True
+tick_ridinghorse,CaelumRidingHorse.Tick,1,1.899,-0.03,596.427,596.427,596.427,32.017,16,1590,1590,1590,True
+tick_vehiclepart,CaelumVehiclePart.Tick,1,1.899,-0.03,592.028,592.028,592.028,32.311,16,1590,1590,1590,True
+tick_appearancehead,CaelumAppearanceHead.Tick,1,1.898,-0.08,594.363,594.363,594.363,31.846,16,1590,1590,1590,True
+event_sessionidentity,CaelumSessionIdentity.WorldTick,1,1.898,-0.08,614.288,614.288,614.288,31.752,16,1590,1590,1590,True
+display_absentarrivalevents,CaelumAbsentArrivalEvents.UiTick,1,1.898,-0.08,590.443,590.443,590.443,32.258,16,1590,1590,1590,True
+painted_alias,CaelumPaintedSprite.ApplyPaintedSprite + CaelumPaintedSprite.RestorePaintedSprite,1,1.896,-0.18,595.167,595.167,595.167,32.245,16,1590,1590,1590,True
+display_trucazoevents,CaelumTrucazoEvents.UiTick,1,1.896,-0.18,601.534,601.534,601.534,32.029,16,1590,1590,1590,True
+tick_restbed,CaelumRestBed.Tick,1,1.894,-0.29,622.24,622.24,622.24,31.835,17,1590,1590,1590,True
+crew_assignment,CaelumPortSiege.RefillCrews,1,1.893,-0.34,619.2,619.2,619.2,31.704,17,1590,1590,1590,True
+tick_portcommander,CaelumPortCommander.Tick,1,1.893,-0.34,618.27,618.27,618.27,31.809,16,1590,1590,1590,True
+flats,gl_render_flats false,1,1.892,-0.39,619.897,619.897,619.897,31.82,16,1590,1590,1590,True
+tick_equipmentitem,CaelumEquipmentItem.Tick,1,1.892,-0.39,591.089,591.089,591.089,32.018,16,1590,1590,1590,True
+display_tarotraceevents,CaelumTarotRaceEvents.UiTick,1,1.892,-0.39,592.743,592.743,592.743,32.168,16,1590,1590,1590,True
+event_arenaevents,CaelumArenaEvents.WorldTick,1,1.891,-0.45,579.24,579.24,579.24,32.033,16,1590,1590,1590,True
+cannon_orders,CaelumPortSiege.OrderGuns,1,1.89,-0.5,607.892,607.892,607.892,31.767,17,1590,1590,1590,True
+display_profilevacancyevents,CaelumProfileVacancyEvents.UiTick,1,1.89,-0.5,588.514,588.514,588.514,32.247,16,1590,1590,1590,True
+tick_batteringram,CaelumBatteringRam.Tick,1,1.889,-0.55,610.917,610.917,610.917,31.715,16,1590,1590,1590,False
+event_profileevents,CaelumProfileEvents.WorldTick,1,1.887,-0.66,600.637,600.637,600.637,31.951,16,1590,1590,1590,True
+event_thermalworld,CaelumThermalWorld.WorldTick,1,1.887,-0.66,680.095,680.095,680.095,31.504,16,1590,1590,1590,True
+damage_pipeline,CaelumCombatActor.DamageMobj,1,1.887,-0.66,586.612,586.612,586.612,31.605,16,1590,1590,1590,True
+event_vehicleworld,CaelumVehicleWorld.WorldTick,1,1.886,-0.71,606.784,606.784,606.784,31.723,16,1590,1590,1590,True
+formation,CaelumFormation.Refresh,1,1.886,-0.71,588.754,588.754,588.754,31.656,16,1590,1590,1590,True
+display_journalinput,CaelumJournalInput.UiTick,1,1.886,-0.71,592.928,592.928,592.928,32.075,16,1590,1590,1590,True
+display_cardtableevents,CaelumCardTableEvents.UiTick,1,1.882,-0.92,654.362,654.362,654.362,31.661,17,1590,1590,1590,True
+tick_machineoperator,CaelumMachineOperator.Tick,1,1.881,-0.97,690.379,690.379,690.379,31.485,17,1590,1590,1590,True
+event_journalinput,CaelumJournalInput.WorldTick,1,1.881,-0.97,641.436,641.436,641.436,31.641,16,1590,1590,1590,True
+display_autosaveevents,CaelumAutosaveEvents.UiTick + CaelumAutosaveEvents.PostUiTick,1,1.879,-1.08,591.121,591.121,591.121,31.566,16,1590,1590,1590,True
+event_massaischeduler,CaelumMassAIScheduler.WorldTick,1,1.878,-1.13,703.072,703.072,703.072,31.747,16,1590,1590,1590,True
+tick_breakablegate,CaelumBreakableGate.Tick,1,1.877,-1.18,600.851,600.851,600.851,31.892,16,1590,1590,1590,True
+display_maplegendevents,CaelumMapLegendEvents.UiTick,1,1.875,-1.29,605.706,605.706,605.706,31.528,16,1590,1590,1590,True
+victory,CaelumSiegeEncounter.ResolveVictory,1,1.872,-1.45,706.306,706.306,706.306,31.706,16,1590,1590,1590,True
+event_conversationresume,CaelumConversationResume.WorldTick,1,1.87,-1.55,678.324,678.324,678.324,31.565,16,1590,1590,1590,True
+reserves,CaelumBarracasAssault.UpdateReserves,1,1.866,-1.76,630.682,630.682,630.682,31.743,16,1590,1590,1590,True
+event_profilevacancyevents,CaelumProfileVacancyEvents.WorldTick,1,1.866,-1.76,605.824,605.824,605.824,31.492,17,1590,1590,1590,True
+siege_focus,CaelumSiegeFocus.ApplyToActor,1,1.864,-1.87,631.924,631.924,631.924,31.402,16,1590,1590,1590,True
+tick_arrivalhousehold,CaelumArrivalHousehold.Tick,1,1.857,-2.24,704.785,704.785,704.785,31.638,16,1590,1590,1590,True
+tick_restfurniture,CaelumRestFurniture.Tick,1,1.856,-2.29,721.028,721.028,721.028,31.265,17,1590,1590,1590,True
+display_cooperativetravelevents,CaelumCooperativeTravelEvents.UiTick,1,1.853,-2.45,657.136,657.136,657.136,31.146,16,1590,1590,1590,True
+calendar_schedule,CaelumScheduleState.Sync,1,1.848,-2.71,737.832,737.832,737.832,31.022,16,1590,1590,1590,True
+recognition_audio,CaelumCombatActor.UpdateCaelumRecognitionSound,1,1.815,-4.45,781.812,781.812,781.812,30.549,17,1590,1590,1590,True

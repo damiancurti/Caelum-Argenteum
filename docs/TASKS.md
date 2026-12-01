@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.57** - 2026-12-01.
+
+## 5.18.57 - Siege query cost (#1010)
+
+Review the full-strength Barracas checkpoint on the Windows reference PC and compare it with the smaller deployments. The performance measurements and native equivalence checks are recorded in HISTORY. Author review uses CA1010-SIEGE-01.
 
 ## 5.18.30 - Siege population measurements (#953)
 
