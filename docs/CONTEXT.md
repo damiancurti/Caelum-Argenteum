@@ -2,9 +2,9 @@
 
 Documentation version: **5.18.61** - 2026-12-01.
 
-Domestic fauna: #1015.
+Domestic fauna (#1015).
 
-5.18.55–56: model materials and modular sprites (#1006–1007).
+5.18.55–56: model materials, modular sprites (#1006–1007).
 
 5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks recorded in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).

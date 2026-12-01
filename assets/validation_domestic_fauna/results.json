@@ -1,110 +1,122 @@
 {
   "engine": "GZDoom 4.14.2 (Windows 11), muted",
-  "release_sha256": "30656acf955659eb34cc5e71e5d2bbcffb50bd0e8129c9d3be2eb6364f4037a2",
+  "release_sha256": "160cc178b8791931d18530806d3af7e11d417a4b9e6c6e70edbb7d580fd9050d",
   "companion_sha256": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3",
   "art": {
     "generated_source_count": 278,
     "aggregate_sha256": "7d0e5bd025840a4f23e19dabf5ad7af22e4da073860a9f329bbb5bf900f6db6e"
   },
   "native_population": [
-    [
-      "PASS",
-      "CABARRAS",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CABAPLAN",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT15",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT27",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT33",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT07",
-      "0",
-      "2",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT08",
-      "0",
-      "2",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT09",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CABAIRES",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "MAP03",
-      "0",
-      "3",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT19",
-      "0",
-      "0",
-      "0"
-    ],
-    [
-      "PASS",
-      "CAAT07",
-      "1",
-      "2",
-      "1"
-    ],
-    [
-      "PASS",
-      "CAAT07",
-      "2",
-      "2",
-      "1"
-    ]
+    {
+      "result": "PASS",
+      "map": "CABARRAS",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CABAPLAN",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT15",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT27",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT33",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT07",
+      "mode": 0,
+      "animals": 2,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT08",
+      "mode": 0,
+      "animals": 2,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT09",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CABAIRES",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "MAP03",
+      "mode": 0,
+      "animals": 3,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT19",
+      "mode": 0,
+      "animals": 0,
+      "rosters": 0
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT07",
+      "mode": 1,
+      "animals": 2,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT07",
+      "mode": 2,
+      "animals": 2,
+      "rosters": 1
+    },
+    {
+      "result": "PASS",
+      "map": "CAAT07",
+      "mode": 2,
+      "animals": 2,
+      "rosters": 1
+    }
   ],
-  "predecessor": "5.18.56 existing CAAT07, upgraded in 5.18.61 and restored with the first animal moved and its idle state frozen",
+  "predecessor": "5.18.56 CAAT07 save, upgraded to 5.18.61. The first animal retained a nine-unit offset from home, angle 147, wait 77, and 11 walking steps across save reload and the real CAAT07?CAAT08?CAAT07 hub return.",
   "gallery": {
     "exhibits": 32,
     "room_and_stations": 33,
     "three_angles": 84,
     "mouth_closeups": 32,
-    "dorsal": 2
-  }
+    "dorsal": 2,
+    "native_model_screenshots": 151,
+    "native_fallback_screenshots": 151,
+    "native_comparison": "Twenty domestic appearances rendered in model and fallback modes on private Windows desktops at zero audio."
+  },
+  "model_gallery_release_sha256": "30656acf955659eb34cc5e71e5d2bbcffb50bd0e8129c9d3be2eb6364f4037a2",
+  "model_gallery_equivalence": "The final package preserves all model, skin, sprite and MODELDEF members from the native model gallery. The fallback gallery and population checks used the final package."
 }
