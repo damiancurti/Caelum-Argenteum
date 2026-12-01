@@ -51,6 +51,7 @@ def main():
     parser.add_argument("game",type=Path)
     parser.add_argument("pairs",type=Path)
     parser.add_argument("out",type=Path)
+    parser.add_argument("--releases",nargs=2,default=("v56","v57"),metavar=("BEFORE","AFTER"))
     args = parser.parse_args()
     game, pairs, out = (p.resolve() for p in (args.game,args.pairs,args.out))
     if compare.active_engines():
@@ -83,8 +84,8 @@ def main():
         override void WorldTick(){if(++age==35){let p=CaelumPopulationState.Get();
             Console.Printf("RESUME1010 %s %d %d %d",level.MapName,resumed,level.time,p!=null?p.LivingCombatants:-1);}}
     }''')
-    for version in ("56","57"):
-        source = pairs/f"control-state-v{version}-full-r1"
+    for version in args.releases:
+        source = pairs/f"control-state-{version}-full-r1"
         state = [l for l in (source/"engine.log").read_text(encoding="utf8").splitlines() if l.startswith("STATE1010")]
         if not state or state[0]!="STATE1010 tic 4888" or state[-1]!="STATE1010 end":
             raise ValueError(f"Incomplete snapshot in {source}")
@@ -93,7 +94,7 @@ def main():
         with ZipFile(save) as z:
             globals_ = json.loads(z.read("globals.json"))
             saved_tic = globals_["leveltime"]
-        directory = out/f"reload-v{version}"
+        directory = out/f"reload-{version}"
         directory.mkdir(exist_ok=True)
         shutil.copyfile(save,directory/"resume.zds")
         try:
@@ -101,9 +102,9 @@ def main():
                             ["-loadgame","resume.zds"],"wait 80",r"^RESUME1010 MAP03 1 \d+ \d+$")
             _,_,_,tick,count = events[-1].split()
             if int(tick)<=saved_tic or int(count)<1:raise RuntimeError("World did not advance after reload")
-            results["reload-v"+version]={"saved_tic":saved_tic,"native_message":events[-1]}
+            results["reload-"+version]={"saved_tic":saved_tic,"native_message":events[-1]}
         except (RuntimeError,ValueError) as exc:
-            problems["reload-v"+version]=str(exc)
+            problems["reload-"+version]=str(exc)
     if snapshot[0]!=snapshot[1]:problems["equivalence"]="Individual fixed-tic snapshots differ"
     results["fixed_tic"]={"tic":4888,"lines_per_snapshot":[len(s) for s in snapshot],
                           "sha256":[hashlib.sha256("\n".join(s).encode()).hexdigest() for s in snapshot]}

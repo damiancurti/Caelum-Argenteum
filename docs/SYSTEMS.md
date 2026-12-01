@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.57** - 2026-12-01.
+Documentation version: **5.18.58** - 2026-12-01.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 
@@ -24,6 +24,12 @@ follow the native water surface; condors glide over their home territory.
 The species catalogue records the scientific names, habitat sheets and
 original mesh profiles. The atlas places the six additions once per visited
 sheet through wildlife revision 2, including when loading a revision 1 save.
+
+## Siege visibility and environmental contact (#1012)
+
+A group search in a single portal group can reject a body beyond both the conservative visual range and physical contact reach using horizontal distance squared. Exact visibility still accounts for elevation, lighting, body height and occlusion. A positive sight or contact sample may be passed directly from a search to its identification step. Moving doors, later calls and individual observers obtain fresh samples. Invisible and translucent targets retain the native visibility draws when identification requires them.
+
+When a gate or vehicle contact advances, its native exposure records can settle against the world-clock timestamp that the pair has already read. Each pair still rereads both concentrations in their original order. A second link can therefore propagate a concentration that just changed at the same instant. Restored, unresolved and foreign exposure records use the ordinary settlement path. [Contact and visibility checks](../assets/validation_siege_followup/functional.json)
 
 ## Siege query workload (#1010)
 

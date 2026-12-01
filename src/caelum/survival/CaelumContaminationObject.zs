@@ -162,11 +162,14 @@ class CaelumContaminationObject : Thinker
         if(!Ready){if(HistoryReady)Advance();return;}
         let world=CaelumThermalWorld.Get();
         if(world==null || world.ReferenceClock==null)return;
-        double now=CaelumThermalRuntime.Stamp(world.ReferenceClock);
+        SettleReadyAt(CaelumThermalRuntime.Stamp(world.ReferenceClock),nativePart);
+    }
+    void SettleReadyAt(double now,bool checkEligibility)
+    {
         // Otro contacto pudo cambiar la concentración en este mismo instante.
         // Sólo se omite el intervalo ambiental que ya está cerrado.
         if(Stamp==now && (!HistoryReady || HistoryStamp==now))return;
-        if(!nativePart || Eligible(Body))Settle(now);
+        if(!checkEligibility || Eligible(Body))Settle(now);
     }
     // Lecturas/contactos cierran sólo el intervalo: la geometría/clima actuales
     // siguen muestreándose a la cadencia escalonada, no por cada consulta.

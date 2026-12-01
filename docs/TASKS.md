@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.57** - 2026-12-01.
+Documentation version: **5.18.58** - 2026-12-01.
+
+## 5.18.58 - Siege troop, sight and contact comparisons (#1012)
+
+Review the ordinary Barracas deployment with the muted terminal. The troop-family profiles, rejected strategies and release measurements are recorded in HISTORY and in the follow-up validation assets.
 
 ## 5.18.57 - Siege query cost (#1010)
 
