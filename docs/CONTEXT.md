@@ -1,10 +1,12 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.54** - 2026-11-30.
+Documentation version: **5.18.55** - 2026-11-30.
+
+5.18.55 #1006: painted clothing and equipment.
 
 5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks recorded in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
-2026-11-26:130PRs/132issues; validation_v5_17_123/integration-decision.json.
+Integration: validation_v5_17_123/integration-decision.json.
 Full siege below FPS target. LegacyMap02Revision5 retained.
 **#403 scope:** independent MAP01-MAP03 beta; existing modes/limits,
 separate GZDoom4.14.2, current audio,19reserved tracks. Separate commits/tests/PRs;

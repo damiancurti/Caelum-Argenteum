@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.54** - 2026-11-30.
+Documentation version: **5.18.55** - 2026-11-30.
+
+## 5.18.55 - Painted clothing and equipment (#1006)
+
+The painted finish generator reads the registered UV cells and installed source textures. The game-doom material layer supplies their replacement pixels to the hardware renderer and to the sprite baker. The original UVs, specular masks and author corrections remain available in the source tree.
 
 ## 5.18.53 - Spanish playing card illustrations (#1001)
 
