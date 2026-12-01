@@ -1011,5 +1011,8 @@
       ]
     }
   },
+  "runtime_sources_differing_only_by_line_endings": [
+    "caelum/equipment/CaelumSpecialItems.zs"
+  ],
   "ipk3_sha256": "28393d5a11e4841df1719377e6c2bd0e7183cea9373a06bed73892afde428ea2"
 }

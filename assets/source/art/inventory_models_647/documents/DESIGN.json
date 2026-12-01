@@ -11,7 +11,7 @@
     "src/caelum/crafting/CaelumRecipeLearning.zs": "a02fa0c0bafdf03b93d3e9695343f5580277ac99f8fb7f60dc33b8b023f2c6ff",
     "src/caelum/data/hygiene_resources.textures": "554791a8da7242257380c50b64dcc801c23dc647a7caed4d43ec78b09e17ae99",
     "src/caelum/equipment/CaelumHygieneSupplies.zs": "54094eb1fcdd350c402747785da37cf8b0a64a8b3923ca737afc79d989494b48",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "c06cdd4cc3fa9378a0b7042485684419b196542c829d5be416b6b4835582c03a",
+    "src/caelum/equipment/CaelumSpecialItems.zs": "c8742678ba07cd9d5aae066da4374e52cdb31bbac5dc06ce2650149d96e15962",
     "src/graphics/caelum/icons/ca_book.png": "02457fa302004e61899e38293c0fe3148deac32b2f541f1506f9a6b4fea42acd",
     "src/graphics/caelum/icons/ca_key.png": "fdb427311193fc58482ce8c0dbf06c955783759d08b21a7b08dcfe2662fa03c8",
     "src/graphics/caelum/icons/ca_sealed_letter.png": "4d1ad062fb402dfd25636364671c912416d1104fce579aa0a46375c6cb1e99dc",

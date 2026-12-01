@@ -12,7 +12,7 @@
     "assets/art_source/support_sprites/MANIFEST.json": "78b6dc20c1426ea759fb1484696795f18d2c7174bec0e9643e7b68a720bfa6f3",
     "src/caelum/equipment/CaelumSupportArt.zs": "d606421b175aed7dd9543af641e6a484d90b8e4ec25afc143c669bfaebdaf449",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "9208b475941230f72c0e4a7ae89a8524b060a6bb6ce09439aa3bddb8c2b950a9",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "c06cdd4cc3fa9378a0b7042485684419b196542c829d5be416b6b4835582c03a"
+    "src/caelum/equipment/CaelumSpecialItems.zs": "c8742678ba07cd9d5aae066da4374e52cdb31bbac5dc06ce2650149d96e15962"
   },
   "iterations": "Initial native candidate; geometry and live review pending. Native visual01 copied the book fixture with quintessence, which the existing Orb ValidEssence rule rejects; migration retired those invalid test items, then a count mismatch caused a fixture null dereference. Use the already-supported water essence and guard incomplete fixture arrays. Preserve the rejection/crash evidence; no production migration or gameplay change. Native visual02 passes167 checks but grazing projection stretches the original dark outline across the sides/top. Restrict projection to the interior painted disk and smooth/lower the shallow radial relief; original image bytes remain unchanged."
 }

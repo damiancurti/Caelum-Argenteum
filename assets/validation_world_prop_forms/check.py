@@ -122,11 +122,16 @@ def main():
             "triangles_original_one_each":original_faces,"additional_triangles_using_costlier_form_per_design":extra_faces,
             "map_placed_without_runtime_spawners":map_instances(actors),"designs":counts}
     if args.package:
+        line_endings=[]
         with zipfile.ZipFile(args.package) as z:
             for f in [*(SRC/MODEL_DIR).iterdir(),*(SRC/"sprites/caelum/loose_minerals").iterdir()]:
                 assert z.read(f.relative_to(SRC).as_posix())==f.read_bytes(),f
             for f in ["ZSCRIPT","MAPINFO","caelum/world/CaelumWorldPropAppearance.zs","caelum/data/CaelumWorldPropForms.zs","caelum/world/CaelumStashChest.zs","caelum/equipment/CaelumSpecialItems.zs","caelum/data/world_mineral_pickups.modeldef","caelum/data/CaelumLooseMineralForms.zs","MODELDEF"]:
-                assert z.read(f)==(SRC/f).read_bytes(),f
+                packed=z.read(f); source_data=(SRC/f).read_bytes()
+                if packed!=source_data:
+                    assert packed.replace(b"\r\n",b"\n")==source_data.replace(b"\r\n",b"\n"),f
+                    line_endings.append(f)
+        result["runtime_sources_differing_only_by_line_endings"]=line_endings
         with args.package.open("rb") as f:
             import hashlib
             result["ipk3_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()

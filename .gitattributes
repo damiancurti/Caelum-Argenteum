@@ -1731,3 +1731,4 @@ assets/source/art/world_prop_forms/*.json text eol=lf
 assets/validation_world_prop_forms/*.json text eol=lf
 src/caelum/data/CaelumLooseMineralForms.zs text eol=lf
 src/caelum/data/world_mineral_pickups.modeldef text eol=lf
+src/caelum/world/CaelumWorldPropAppearance.zs text eol=lf
