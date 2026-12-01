@@ -4,7 +4,7 @@ Documentation version: **5.18.61** - 2026-12-01.
 
 ## 5.18.60 - Regional and domestic model variants (#1014)
 
-The independent beta includes additional scenery across the atlas and housing interiors. The review gallery presents three samples for 77 environmental designs and 17 loose minerals. Author assessment is tracked as CA1014-01.
+The independent beta includes additional scenery across the atlas and housing interiors. The review gallery presents three samples for 77 environmental designs and 17 loose minerals. The author accepted CA1014-01 on 2026-12-01.
 
 The 5.18.59 inventory patch extends the 5.18.56 equipment art to the other carried object classes. The Journal and equipment detail use the same registered model pictures.
 
