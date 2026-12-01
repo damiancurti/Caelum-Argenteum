@@ -22,11 +22,17 @@
     "hall": "SALA976 initialized its 107 performers.",
     "fitting": "VESTIDOR selected equipment slot 0 on form 1 and rendered the equipped pose.",
     "legacy_save": "Restored a 5.18.55 MAP01 save in the 5.18.56 standalone release.",
-    "development": "Launched the PWAD from a separate working directory using the production resource arguments. The engine mounted the art file once and rendered MAP01."
+    "development": "Launched the PWAD from a separate working directory using the production resource arguments. The engine mounted the art file once and rendered MAP01.",
+    "roster": "The model and sprite appeared for all 88 synchronized selections. See roster-visibility.json for per-figure pixel counts."
   },
   "acceptance": "Pending author review",
   "detailed_measurements": {
     "core_sha256": "db4f0d301d8bf0b411348da1af0872c5311c04f1292feb846e2053b5f33097fa",
     "comparison_to_release": "Same companion SHA-256. Core members match by name, size and CRC except GAMEINFO and the third-person head mount. First-person and Journal code and textures match."
+  },
+  "regressions": {
+    "standalone_launcher": 5,
+    "session_tests_with_native_two_player_checkpoint": 12,
+    "inventory_model_family_validators": 29
   }
 }
