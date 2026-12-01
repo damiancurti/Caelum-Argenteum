@@ -27,6 +27,20 @@ The species catalogue records the scientific names, habitat sheets and
 original mesh profiles. The atlas places the six additions once per visited
 sheet through wildlife revision 2, including when loading a revision 1 save.
 
+## Siege visibility and environmental contact (#1012)
+
+A group search in a single portal group can reject a body beyond both the conservative visual range and physical contact reach using horizontal distance squared. Exact visibility still accounts for elevation, lighting, body height and occlusion. A positive sight or contact sample may be passed directly from a search to its identification step. Moving doors, later calls and individual observers obtain fresh samples. Invisible and translucent targets retain the native visibility draws when identification requires them.
+
+When a gate or vehicle contact advances, its native exposure records can settle against the world-clock timestamp that the pair has already read. Each pair still rereads both concentrations in their original order. A second link can therefore propagate a concentration that just changed at the same instant. Restored, unresolved and foreign exposure records use the ordinary settlement path. [Contact and visibility checks](../assets/validation_siege_followup/functional.json)
+
+## Siege query workload (#1010)
+
+Perception samples record sight and physical contact together. The observer reuses its current evidence record when it identifies a subject. The nearest-target search can prune by axis distance in a single portal group and retains the original candidate order. Separate observers, moving geometry and later samples receive fresh checks.
+
+A moving combatant samples its pre-movement support for heat expenditure when it starts grounded with its own propulsion. Each gate or vehicle piece retains a separate contamination reading. Native piece-to-piece exchanges use their actual contact area and concentrations at the current world-clock time. The inventory lookup takes the first item directly when it has the exact native carrier class and follows the ordinary search for other inventory layouts.
+
+The high-density director uses individual and group targeting. At the established map-wide threshold it can omit the six-lane target arrays that previously had no readers. The native comparisons exercise the command schedule, route collision checks, combat resolution and offscreen participants. [Timing and query evidence](../assets/validation_siege_queries)
+
 ## Siege population trials (#953)
 
 In the atlas terminal, enter **asedio** for the ordinary deployment or **asedio N** for a diagnostic population of 3–1,590 living combatants including the player. The smaller deployments keep the reinforcement waves, resident distribution, siege director, machine crews, targeting, collision and normal calendar trigger. The output shows attacking and defending bodies separately. Siege engines and guns have their own counts. Loading a diagnostic trial uses a separate test save directory for each population. The production high-density switch still uses the whole-map living census at 500.

@@ -157,10 +157,19 @@ class CaelumContaminationObject : Thinker
     }
     virtual void SettleNow()
     {
-        if(!Eligible(Body))return;
+        bool nativePart=CaelumContaminationStorage.NativeCarrierBody(Body);
+        if(!nativePart && !Eligible(Body))return;
         if(!Ready){if(HistoryReady)Advance();return;}
         let world=CaelumThermalWorld.Get();
-        if(world!=null && world.ReferenceClock!=null)Settle(CaelumThermalRuntime.Stamp(world.ReferenceClock));
+        if(world==null || world.ReferenceClock==null)return;
+        SettleReadyAt(CaelumThermalRuntime.Stamp(world.ReferenceClock),nativePart);
+    }
+    void SettleReadyAt(double now,bool checkEligibility)
+    {
+        // Otro contacto pudo cambiar la concentración en este mismo instante.
+        // Sólo se omite el intervalo ambiental que ya está cerrado.
+        if(Stamp==now && (!HistoryReady || HistoryStamp==now))return;
+        if(!checkEligibility || Eligible(Body))Settle(now);
     }
     // Lecturas/contactos cierran sólo el intervalo: la geometría/clima actuales
     // siguen muestreándose a la cadencia escalonada, no por cada consulta.

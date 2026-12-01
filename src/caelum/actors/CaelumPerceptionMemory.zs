@@ -51,15 +51,22 @@ class CaelumPerceptionMemory : Object play
         return null;
     }
 
-    void Remember(Actor subject,vector3 point,int observedTic,
+    CaelumPerceptionRecord Remember(Actor subject,vector3 point,int observedTic,
         CaelumCombatActor originalWitness=null,CaelumCombatActor reporter=null)
     {
-        if(!CaelumVisualPerception.Living(subject) || !CaelumPerceptionMemoryData.Fresh(observedTic))return;
-        let record=Find(subject);
+        if(!CaelumVisualPerception.Living(subject) || !CaelumPerceptionMemoryData.Fresh(observedTic))return null;
+        return StoreObservation(Find(subject),subject,point,observedTic,originalWitness,reporter);
+    }
+
+    // El llamante ya comprobó sujeto y vigencia en esta misma observación.
+    CaelumPerceptionRecord StoreObservation(CaelumPerceptionRecord record,Actor subject,vector3 point,
+        int observedTic,CaelumCombatActor originalWitness,CaelumCombatActor reporter=null)
+    {
         if(record==null){record=new("CaelumPerceptionRecord");record.Subject=subject;Records.Push(record);}
-        else if(record.ObservedTic>observedTic || (record.ObservedTic==observedTic && reporter!=null))return;
+        else if(record.ObservedTic>observedTic || (record.ObservedTic==observedTic && reporter!=null))return record;
         record.Position=point;record.ObservedTic=observedTic;
         record.OriginalWitness=originalWitness;record.Reporter=reporter;
+        return record;
     }
 
     void ClearGoal(CaelumCombatActor body)

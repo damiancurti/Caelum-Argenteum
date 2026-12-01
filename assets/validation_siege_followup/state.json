@@ -1,0 +1,26 @@
+{
+  "combined": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  },
+  "contacts": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  },
+  "distance": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  },
+  "scope": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  },
+  "v57": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  },
+  "v58": {
+    "rows": 15105,
+    "sha256": "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+  }
+}

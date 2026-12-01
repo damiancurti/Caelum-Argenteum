@@ -6,6 +6,45 @@ Documentation version: **5.18.59** - 2026-12-01.
 
 The Journal now draws ammunition, currency, keys, quest objects, consumables, carried containers and crafting materials using the registered pickup models. The equipment detail view shares the same selection. The native Tarot deck retains its illustrated back. The patch adds 179 projections covering 80 registered classes and 114 material states. In muted GZDoom 4.14.2, the Journal rendered the expected images for 408 physical entries across all 13 categories. The enlarged selector resolved the same illustration for all 408 entries. All 94 adjacent combat-equipment tiers changed visibly at Journal scale, by at least 13 pixels. The final art revision revisited all 44 changed entries. Thirty-one quick-use entries, three mate panels and 129 owned items in each of the repair and dismantling views resolved their intended artwork. A 5.18.56 save retained its lock and matching key identity on upgrade, and the four lock tools and keys displayed their distinct world frames. A 5.18.54 MAP01 save loaded and saved again. The generator manifests and repeatable native checks are in `assets/source/art/inventory_objects_1013` and `assets/validation_inventory_objects`. The visual decision remains with the author under CA1013-01.
 
+## 5.18.58 - Siege troop profiles, scoped sight and contact clocks (#1012)
+
+The southern-gate profile covers 298 simulation tics in a mature, seeded siege. Mandinga troops issued 406,238 native sight checks and the defenders issued 111,431. Of 84,341 repeated observer/target pairs within one tic, 40 moved between checks. An endpoint-only cache failed to notice the gate closing during the same tic. A shortcut based on equal raw concentrations also failed to advance divergent exposures and propagate a fresh dose along a contact chain. Both counterexamples remain separate from the production code.
+
+Scoped observation reuse reduced native vision checks from 517,669 to 487,866 (5.8%). The tighter distance bound alone preserved all 517,669 native sight checks and rejected 104,441 more distant bodies before the subsequent tests. Mandinga accounted for 29,767 of the 29,803 eliminated sight calls.
+
+In an ordinary full deployment, sharing the timestamp of a native structural contact reduced thermal-world lookups from 2,367,924 to 1,321,944 and clock conversions from 1,704,700 to 658,720. Both builds performed 218,903 ambient settlements and 522,990 individual part transfers. The seeded invisible-target regression sampled 128 observation pairs. CA1012-SIEGE-01 covers the author's live review. [Troop profiles](../assets/validation_siege_followup/unit-profile.csv) · [Contact counts](../assets/validation_siege_followup/contact-queries.csv)
+
+Six independent, alternating pairs of the physical releases used the same three camera positions and mature save at 1,590 living combatants. Each FPS value is the median across runs. The p95 and p99 pool the presented frame intervals for that release and camera. The Tics/s column measures simulation separately.
+
+| Camera | 5.18.57 FPS | 5.18.58 FPS | 5.18.57 p95 ms | 5.18.58 p95 ms | 5.18.58 p99 ms | 5.18.58 tics/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| South gate | 2.06 | 2.18 | 564.32 | 567.49 | 589.26 | 33.47 |
+| Ground at the gate | 1.87 | 1.92 | 621.92 | 750.35 | 826.10 | 32.23 |
+| Defended street | 2.03 | 2.13 | 591.04 | 564.43 | 570.32 | 33.95 |
+
+Each smaller population was tested once per release per camera. With the ground-facing view, the delivery measured 64.9 FPS at 160, 61.9 FPS at 190, 62.3 FPS at 205, 57.9 FPS at 220, 41.6 FPS at 499, 44.4 FPS at 500 living combatants. The 1,590-combatant deployment remains below the 60 FPS target. All six captures of the optimized and reference battle at tic 4,888 contained the same 15,105 rows. Both versions’ native saves loaded and advanced. The ground-facing window in delivery repetition 5 fell to 1.40 FPS. The series retains that observation and includes two additional paired repetitions. [Presentation and tails](../assets/validation_siege_followup/performance.csv) · [State checks](../assets/validation_siege_followup/state.json) · [Engine, scene and build hashes](../assets/validation_siege_followup/environment.json)
+The pooled ground-facing p95 rose from 622 to 750 ms despite the higher median FPS.
+
+## 5.18.57 - Siege subsystem costs and repeated queries (#1010)
+
+Native GZDoom 4.14.2 measured the mature Barracas al Sud siege on Windows 11 with a Ryzen 9 5950X, RTX 3070 Ti and uncapped Vulkan at 1280 × 720. The shared checkpoint contains 988 attacking combatants, 601 defenders including the subcaptain, the player and 12 siege machines. The private camera fixture protects the player during the comparison. The author requested individual subsystem exclusions and production optimizations that preserve the battle.
+
+The 5.18.56 diagnostic sweep covered 129 configurations. With all systems active the gate ran at 1.90 FPS. Suspending the combatant tick reached 40.85 FPS, suspending siege decisions reached 3.42, hiding rendered actors reached 2.89, and hiding walls reached 1.93. Each switch was tested on its own. Freezing world-time advancement reached 2.31 FPS and suppressed downstream timed work. Isolating weather, water, restocking, scheduled events, time skips and calendar initialization individually produced 1.85 to 1.94 FPS. The fixed-tic actor profiler also put the attacking and defending troops first. The coverage inventory identifies independent actor callbacks, recurring handlers and conditions inactive in this scene. [Individual measurements](../assets/validation_siege_queries/ablation.csv) · [Native profiles](../assets/validation_siege_queries/native-thinkers.csv)
+
+Production now shares sight evidence within a sample, prunes provably distant candidates, resolves the command leader once per recipient test, and avoids repeating grounded-propulsion and exposure queries. Native gate and vehicle parts use their measured contact area and direct qualified inventory access. The ordinary inventory lookup remains available for custom layouts. Across 298 actor tics, the carrier search fell from 1,308,311 calls to zero, leader lookups from 2,025,079 to 710,108, and support queries from 498,721 to 25,199. Both releases performed 517,669 native sight tests, 46,639 march movement attempts and 95,821 route position tests. [61 query counts](../assets/validation_siege_queries/queries.csv)
+
+Four independent repetitions per release used each of the three camera positions. FPS is the median across runs. The p95 pools frame intervals at the same position.
+
+| View, 1,590 combatants | 5.18.56 FPS | 5.18.57 FPS | 5.18.56 p95 (ms) | 5.18.57 p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| South gate | 1.91 | 2.05 | 597.7 | 577.9 |
+| Ground at the gate | 1.81 | 1.87 | 647.0 | 634.9 |
+| Defended street | 1.92 | 2.09 | 602.3 | 576.7 |
+
+With the ground-facing camera, the three-run median was 62.9 FPS with 160 living combatants and 59.0 with 190. The 160-combatant runs ranged from 53.0 to 62.9 FPS. The 190-combatant runs ranged from 58.7 to 59.7. Frame-time tails, gate and street views, the 499/500 scheduler boundary, peaceful Barracas, the mansion and the sewers are recorded in the comparison. The full deployment remains well below the 60 FPS target. [Population and frame-time measurements](../assets/validation_siege_queries/release-comparison.csv)
+
+Both releases produced the same 15,105 recorded fields and rows of individual battlefield state at tic 4,888. Native report, help, order, altitude and physical-part checks passed. Native saves from both releases loaded and advanced. CA1010-SIEGE-01 awaits the author's interactive review. [Functional results](../assets/validation_siege_queries/gameplay.json) · [Build identities, scope and environment](../assets/validation_siege_queries/results.json)
+
 ## 5.18.56 - Sprites from native models (#1007)
 
 Character and equipment sprites are baked from the shipped MD3 poses and materials. The real weapon selector uses a palm behind the item and fingers in front. All 152 pairs reconstruct the original modular grip. GZDoom 4.14.2 showed the palm, sword and fingers in the correct order in all nine attack poses. Firing and reloading the carbine changed the magazine from 10 to 9 and back to 10. All 141 combat-equipment rows rendered their expected icon in the Journal. Each of the 94 adjacent tier pairs had a visible pixel difference at the actual row size. The native model and sprite gallery reached ATELIER, including the female player in front and side views. An existing 5.18.55 MAP01 save loaded in 5.18.56. The two art checks await author review.

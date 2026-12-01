@@ -1,0 +1,109 @@
+{
+  "contacts-base": [
+    "CONTACT_FOLLOWUP PASS two links have one identity per pair",
+    "CONTACT_FOLLOWUP PASS equal starting doses, divergent exposure and a same-tic dirty chain",
+    "CONTACT_FOLLOWUP PASS all three exposure intervals close at the actual clock stamp",
+    "CONTACT_FOLLOWUP PASS repeated clock stamp applies zero extra dose",
+    "CONTACT_FOLLOWUP PASS a fresh write at an already settled stamp propagates in callback order",
+    "CONTACT_FOLLOWUP PASS clock rollback rebases the contact without rewinding stored dose or exposure",
+    "CONTACT_FOLLOWUP PASS forward contact resumes before the older environmental stamp",
+    "CONTACT_FOLLOWUP PASS a moved part now uses the foot contact area",
+    "CONTACT_FOLLOWUP PASS separation retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS explicit detach retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS rejoining creates one active pair",
+    "CONTACT_FOLLOWUP RESULT fresh passed=11 failed=0",
+    "CONTACT_FOLLOWUP PASS save restores the attached pair once and leaves the separated pair detached",
+    "CONTACT_FOLLOWUP PASS two links have one identity per pair",
+    "CONTACT_FOLLOWUP PASS equal starting doses, divergent exposure and a same-tic dirty chain",
+    "CONTACT_FOLLOWUP PASS all three exposure intervals close at the actual clock stamp",
+    "CONTACT_FOLLOWUP PASS repeated clock stamp applies zero extra dose",
+    "CONTACT_FOLLOWUP PASS a fresh write at an already settled stamp propagates in callback order",
+    "CONTACT_FOLLOWUP PASS clock rollback rebases the contact without rewinding stored dose or exposure",
+    "CONTACT_FOLLOWUP PASS forward contact resumes before the older environmental stamp",
+    "CONTACT_FOLLOWUP PASS a moved part now uses the foot contact area",
+    "CONTACT_FOLLOWUP PASS separation retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS explicit detach retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS rejoining creates one active pair",
+    "CONTACT_FOLLOWUP RESULT load passed=12 failed=0"
+  ],
+  "contacts-candidate": [
+    "CONTACT_FOLLOWUP PASS two links have one identity per pair",
+    "CONTACT_FOLLOWUP PASS equal starting doses, divergent exposure and a same-tic dirty chain",
+    "CONTACT_FOLLOWUP PASS all three exposure intervals close at the actual clock stamp",
+    "CONTACT_FOLLOWUP PASS repeated clock stamp applies zero extra dose",
+    "CONTACT_FOLLOWUP PASS a fresh write at an already settled stamp propagates in callback order",
+    "CONTACT_FOLLOWUP PASS clock rollback rebases the contact without rewinding stored dose or exposure",
+    "CONTACT_FOLLOWUP PASS forward contact resumes before the older environmental stamp",
+    "CONTACT_FOLLOWUP PASS a moved part now uses the foot contact area",
+    "CONTACT_FOLLOWUP PASS separation retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS explicit detach retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS rejoining creates one active pair",
+    "CONTACT_FOLLOWUP RESULT fresh passed=11 failed=0",
+    "CONTACT_FOLLOWUP PASS save restores the attached pair once and leaves the separated pair detached",
+    "CONTACT_FOLLOWUP PASS two links have one identity per pair",
+    "CONTACT_FOLLOWUP PASS equal starting doses, divergent exposure and a same-tic dirty chain",
+    "CONTACT_FOLLOWUP PASS all three exposure intervals close at the actual clock stamp",
+    "CONTACT_FOLLOWUP PASS repeated clock stamp applies zero extra dose",
+    "CONTACT_FOLLOWUP PASS a fresh write at an already settled stamp propagates in callback order",
+    "CONTACT_FOLLOWUP PASS clock rollback rebases the contact without rewinding stored dose or exposure",
+    "CONTACT_FOLLOWUP PASS forward contact resumes before the older environmental stamp",
+    "CONTACT_FOLLOWUP PASS a moved part now uses the foot contact area",
+    "CONTACT_FOLLOWUP PASS separation retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS explicit detach retires both endpoint subscriptions",
+    "CONTACT_FOLLOWUP PASS rejoining creates one active pair",
+    "CONTACT_FOLLOWUP RESULT load passed=12 failed=0"
+  ],
+  "sight": {
+    "checks_per_package": 7,
+    "seed": 428,
+    "observations": 128,
+    "rng_trace_sha256": "fcb86013956cf60818548313c4059a4acdac9c9aacd428f5a8a58bda8254631c"
+  },
+  "position_only_cache": [
+    "SIGHT1012 FAIL same-tic closed gate",
+    "SIGHT1012 FAIL identification resamples after geometry changes"
+  ],
+  "raw_equal_skip": [
+    "CONTACT_FOLLOWUP FAIL equal starting doses, divergent exposure and a same-tic dirty chain",
+    "CONTACT_FOLLOWUP FAIL all three exposure intervals close at the actual clock stamp",
+    "CONTACT_FOLLOWUP FAIL repeated clock stamp applies zero extra dose",
+    "CONTACT_FOLLOWUP FAIL a fresh write at an already settled stamp propagates in callback order"
+  ],
+  "production": {
+    "perception_reports": [
+      "CA428 RESULT reports complete passes=28 failures=0"
+    ],
+    "perception_help": [
+      "CA428 RESULT help complete passes=10 failures=0"
+    ],
+    "perception_orders": [
+      "CA428 RESULT automatic complete passes=3 failures=0"
+    ],
+    "altitude": [
+      "CA413 RESULT passed=47 failed=0 map=CAA413"
+    ],
+    "part_contact": [
+      "PART1010 RESULT passes=6 failures=0"
+    ],
+    "reload-v57": {
+      "saved_tic": 4907,
+      "native_message": "RESUME1010 MAP03 1 4941 1590"
+    },
+    "reload-v58": {
+      "saved_tic": 4910,
+      "native_message": "RESUME1010 MAP03 1 4944 1590"
+    },
+    "fixed_tic": {
+      "tic": 4888,
+      "lines_per_snapshot": [
+        15105,
+        15105
+      ],
+      "sha256": [
+        "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96",
+        "30fe3aae02d86d10801f6e9fe9b8f2663ea4407531d2a49c486472caab693d96"
+      ]
+    },
+    "failures": {}
+  }
+}

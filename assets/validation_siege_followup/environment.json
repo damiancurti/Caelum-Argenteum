@@ -1,0 +1,55 @@
+{
+  "date_local": "2026-12-01",
+  "map": "MAP03, southern gate, Barracas al Sud",
+  "engine": "GZDoom 4.14.2",
+  "os": "Windows 11 build 26200",
+  "cpu": "AMD Ryzen 9 5950X, 16 cores / 32 threads",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "vulkan_api": "1.4.341",
+  "vulkan_driver": "610.352.0",
+  "window": [
+    1280,
+    720
+  ],
+  "vsync": false,
+  "frame_rate_cap": false,
+  "seed": 428,
+  "volume_percent": 0,
+  "population": {
+    "living_census": 1590,
+    "attacking_combatants": 988,
+    "defenders_including_subcaptain": 601,
+    "player": 1,
+    "machines_outside_living_census": 12,
+    "nominal_attacking_deployment_including_machines": 1000
+  },
+  "camera_conditions": "Fixed camera, invulnerable player in the shared fixture. Normal combat, machines, collisions and offscreen units in both shipping builds.",
+  "gate_front_markers": [
+    3919,
+    4218
+  ],
+  "gate_ground_markers": [
+    4254,
+    4553
+  ],
+  "engine_sha256": "ec706c2ea1ef946eec13be7b1b461df8d52efcd47caa6c056ed0e0257f7f9ffa",
+  "map03_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+  "checkpoint_sha256": "c7cc13ea19b8fc0b7a282ce332f837f9ec7ee18d0403fda4b7db22e30f4f5f28",
+  "layer_sha256": "7c2e3485bd46aad1270148ffa0472eb3956f505273c62fa7ae77471c6acceebf",
+  "issue": 1012,
+  "profiled_simulation_tics": 298,
+  "audio": "Disabled in every run.",
+  "samples": "Three randomized rounds per experimental variant and six alternating pairs of the two delivery archives at full strength. One paired run per view at 160, 190, 205, 220, 499 and 500. Separate instrumented passes collect counts and fixed-tic state.",
+  "prior_ablation": "assets/validation_siege_queries/ablation.csv",
+  "fixture_preparation": "Reconstruct the overlays from the 5.18.57 core with prepare_variants.py. The native control uses validation_siege_queries/run.py with the mature Barracas checkpoint and the Vulkan presentation recorder. Source overrides are listed in frames.json.gz. Repetitions 8 and 9 investigate the unusually slow ground-facing window in delivery repetition 5 without removing that run.",
+  "builds": {
+    "5.18.57": {
+      "caelum_argenteum.ipk3": "a478ba92d8fa3f2f936b19f9c6dee550acbb3688c2e060d983a494b5c87eafd8",
+      "caelum_art.pk3": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3"
+    },
+    "5.18.58": {
+      "caelum_argenteum.ipk3": "93adf215b6de85694724a256cb67f411df914f86ce9cadc7da63e6e211b55a0f",
+      "caelum_art.pk3": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3"
+    }
+  }
+}

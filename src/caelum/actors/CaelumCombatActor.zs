@@ -4155,8 +4155,9 @@ class CaelumCombatActor : Actor
             ArmorBalanceRevision = 1;
         }
         CaelumContaminationNPC.IllnessStep(self);
-        if (!CaelumRedemption.PreviouslyRaised(self)
-            && !(CaelumBolas.Restrained(self) || CaelumTelekinesisRules.Held(self)) && SiegeCombatant != null && SiegeCombatant.Withdrawing && health > 0)
+        if (SiegeCombatant != null && SiegeCombatant.Withdrawing && health > 0
+            && !CaelumRedemption.PreviouslyRaised(self)
+            && !(CaelumBolas.Restrained(self) || CaelumTelekinesisRules.Held(self)))
         {
             if (!InStateSequence(CurState,FindState("SiegeWithdrawal")))
                 SetStateLabel("SiegeWithdrawal");
@@ -4168,11 +4169,16 @@ class CaelumCombatActor : Actor
         Vector3 prePhysicsVelocity = Vel;
         vector3 thermalBefore=Pos;
         Sector thermalSector=CurSector;
-        let thermalSupport=CaelumThermalMotion.Support(self);
-        double thermalSupportHeight=CaelumThermalMotion.SupportHeight(thermalSector,thermalSupport,Pos.XY);
         let thermalMotion=ThermalState;
         vector2 thermalPropulsion=thermalMotion!=null ? thermalMotion.PropelledVelocity : (0,0);
         bool thermalGrounded=Pos.Z<=FloorZ+0.01;
+        F3DFloor thermalSupport=null;
+        double thermalSupportHeight=0;
+        if(thermalGrounded && thermalPropulsion!=(0,0))
+        {
+            thermalSupport=CaelumThermalMotion.Support(self);
+            thermalSupportHeight=CaelumThermalMotion.SupportHeight(thermalSector,thermalSupport,Pos.XY);
+        }
         bool held=CaelumTelekinesisRules.Held(self);
         bool bound=CaelumBolas.Restrained(self);
         int bolasSavedTics=tics;State bolasSavedState=CurState;
@@ -4183,8 +4189,11 @@ class CaelumCombatActor : Actor
         bool sleeping = ForcedSleepTics > 0;
         if (sleeping) { CaelumSleepRules.MaintainPose(self);tics = -1; if(!held)Vel = (0,0,0); }
         if(held)tics=-1;
-        CaelumTelekinesisRules.Physics(self);
-        if(CaelumTelekinesisRules.Held(self))prePhysicsVelocity=Vel;
+        if(held || sleeping)
+        {
+            CaelumTelekinesisRules.Physics(self);
+            if(CaelumTelekinesisRules.Held(self))prePhysicsVelocity=Vel;
+        }
         Super.Tick();
         if(held && !sleeping && !bolasFreeze && CurState==heldSavedState)tics=heldSavedTics;
         if(bolasFreeze && CurState==bolasSavedState)tics=bolasSavedTics;

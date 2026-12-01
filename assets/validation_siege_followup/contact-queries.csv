@@ -1,0 +1,10 @@
+query,baseline,contact_candidate,fewer_calls
+CaelumThermalWorld.Get,2367924,1321944,1045980
+CaelumThermalRuntime.Stamp,1704700,658720,1045980
+CaelumContaminationObject.SettleNow,1056942,10962,1045980
+CaelumContaminationObject.Settle,218903,218903,0
+CaelumContaminationStorage.Value,1101874,1101874,0
+CaelumContaminationStorage.GetCarrier,1308311,1308311,0
+CaelumContaminationStorage.TransferNativeParts,522990,522990,0
+CaelumContaminationContact.Touching,524429,524429,0
+CaelumContaminationContact.Exchange,523859,523859,0
