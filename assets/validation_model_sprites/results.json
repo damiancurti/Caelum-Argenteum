@@ -1,0 +1,32 @@
+{
+  "issue": 1007,
+  "version": "5.18.56",
+  "engine": "GZDoom 4.14.2",
+  "platform": "Windows 11, RTX 3070 Ti, Vulkan",
+  "sound": "disabled",
+  "release_sha256": "95d73634aafb7b7dd34e0bf7baab41768ad1796f67c02e6ee884640111cd0579",
+  "companion_sha256": "e489bd61e382be9b07d9c5b0e092fdb2b2a0d647e6559226b1b6b102664cbae3",
+  "sprites": {
+    "player_bodies": 14,
+    "other_actor_banks": 74,
+    "facings": 8,
+    "standard_player_poses": 33,
+    "gesture_samples": 60,
+    "combat_equipment_icons": 141,
+    "additional_inventory_icons": 52
+  },
+  "engine_checks": {
+    "comparison": "ATELIER entered, selected the female player, rotated to side view and advanced through Toro and Pombero.",
+    "first_person": "Attack and reload sampled in the native weapon selector. Contact masks and every attack position are recorded in measurements.json.",
+    "inventory": "Verified the icon in each of 141 actual Journal rows. All 94 consecutive tier pairs changed pixels at the displayed size.",
+    "hall": "SALA976 initialized its 107 performers.",
+    "fitting": "VESTIDOR selected equipment slot 0 on form 1 and rendered the equipped pose.",
+    "legacy_save": "Restored a 5.18.55 MAP01 save in the 5.18.56 standalone release.",
+    "development": "Launched the PWAD from a separate working directory using the production resource arguments. The engine mounted the art file once and rendered MAP01."
+  },
+  "acceptance": "Pending author review",
+  "detailed_measurements": {
+    "core_sha256": "db4f0d301d8bf0b411348da1af0872c5311c04f1292feb846e2053b5f33097fa",
+    "comparison_to_release": "Same companion SHA-256. Core members match by name, size and CRC except GAMEINFO and the third-person head mount. First-person and Journal code and textures match."
+  }
+}

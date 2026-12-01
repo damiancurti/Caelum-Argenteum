@@ -3059,7 +3059,7 @@
     "src/graphics/caelum/icons/ca_javelin.png": "a23d7bb4b2009ed4f50c53ff8134024f4b23ef521d4510d6664b88758acf64ee",
     "src/graphics/caelum/icons/ca_spear.png": "08eeb5a3e771be59e12bd3523358bf97ee18d2817daf091305d6527d3512b93b",
     "src/graphics/caelum/icons/ca_halberd.png": "c0481b3025dd4602f8ddca445c588d15421618f4cdefafa83f822814408fa41e",
-    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7"
+    "src/TEXTURES": "3bca7ec57039f40ef8987862a79abac7c64f768baab9c76713a53cfca720ae53"
   },
   "dimensions_note": "Effective TEXTURES world aliases override older physical sprite lumps. Current owned javelin/red tassels, spear/blue tassels and halberd/red tassels guide these assemblies. Utility staff uses its accepted ready atlas crop and sprite scale. Opaque display envelopes are verified after those transforms; hidden surfaces and simplified ornament remain author-review proposals.",
   "world_reference_resolution": {

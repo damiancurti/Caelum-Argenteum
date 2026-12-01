@@ -4,7 +4,7 @@ Documentation version: **5.18.56** - 2026-12-01.
 
 ## 5.18.56 - Sprites from native models (#1007)
 
-Character and equipment sprites are baked from the shipped MD3 poses and materials. The real weapon selector uses a palm behind the item and fingers in front. All 152 pairs reconstruct the original modular grip. Native tests cover sword attack and carbine reload. Author review is pending.
+Character and equipment sprites are baked from the shipped MD3 poses and materials. The real weapon selector uses a palm behind the item and fingers in front. All 152 pairs reconstruct the original modular grip. GZDoom 4.14.2 showed the palm, sword and fingers in the correct order in all nine attack poses. Firing and reloading the carbine changed the magazine from 10 to 9 and back to 10. All 141 combat-equipment rows rendered their expected icon in the Journal. Each of the 94 adjacent tier pairs had a visible pixel difference at the actual row size. The native model and sprite gallery reached ATELIER, including the female player in front and side views. An existing 5.18.55 MAP01 save loaded in 5.18.56. The two art checks await author review.
 
 ## 5.18.55 - Painted clothing and equipment (#1006)
 

@@ -57,8 +57,14 @@ def make_pair(folder):
         # Start with upright idle. Some original MODELDEFs list death first.
         keys.sort(key=lambda k:(0 if k[0] in ("MIID","ZUID","PAID","DOID","RUID","B300","CAID","ARID","ROID") else 1,k))
         parts=list(states[keys[0]].values())
-        hi=max(mesh(p[0])[0].positions[p[3],:,2].max()*p[4][2] for p in parts)
-        scale=78/max(18,hi)
+        height, radius = 18.0, 1.0
+        for name, _, _, frame, axes in parts:
+            for surface in mesh(name):
+                points = surface.positions[frame] * axes
+                height = max(height, points[:, 2].max())
+                radius = max(radius, (points[:, 0]**2 + points[:, 1]**2).max()**0.5)
+        # Leave space between long quadrupeds when they turn broadside.
+        scale = min(78 / height, 39 / radius)
         add(titles.get(actor,actor), "Review"+actor,scale,[(p+f,right(p)+f) for p,f in keys])
     for actor,block in read_blocks(SRC/"MODELDEF"):
         if actor in actors:models.append("Model Review"+actor+" {"+block+"}")
@@ -100,13 +106,13 @@ def run(game,folder,files,mapname,commands,private=False):
 
 
 def pair(game,folder,checks):
-    cmds=['crosshair 0','screenblocks 12','r_drawplayersprites 0','bind pgdn "netevent atelier_next 1"',
+    cmds=['show_messages false','crosshair 0','screenblocks 12','r_drawplayersprites 0','bind pgdn "netevent atelier_next 1"',
           'bind pgup "netevent atelier_next -1"','bind r "netevent atelier_turn 1"',
           'bind space "netevent atelier_pause"','bind leftarrow "netevent atelier_pose -1"',
           'bind rightarrow "netevent atelier_pose 1"','bind home "netevent atelier_go 0"',
           'bind end "netevent atelier_go 14"']
     if checks:
-        cmds+=['wait 90; netevent atelier_pause; wait 5; screenshot par-inicial.png; netevent atelier_go 1; wait 8; screenshot jugadora.png; netevent atelier_turn 2; wait 8; screenshot jugadora-lado.png; netevent atelier_go 14; wait 9; screenshot enemigo.png; netevent atelier_next 1; wait 6; screenshot enemigo2.png; wait 4; quit']
+        cmds+=['wait 90; netevent atelier_pause; wait 5; screenshot par-inicial.png; netevent atelier_go 1; wait 45; screenshot jugadora.png; netevent atelier_turn 2; wait 45; screenshot jugadora-lado.png; netevent atelier_go 14; wait 45; screenshot enemigo.png; netevent atelier_next 1; wait 45; screenshot enemigo2.png; wait 4; quit']
     run(game,folder,[make_pair(folder)],"ATELIER",cmds,checks)
 
 
@@ -130,7 +136,7 @@ def first_person(game,folder,checks=False):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game",type=Path,default=ROOT/"build/atelier/arte-5.18.56/caelum_argenteum.ipk3")
+    parser.add_argument("--game",type=Path,default=ROOT/"build/atelier/entrega-5.18.56/caelum_argenteum.ipk3")
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--pair",action="store_true")
     parser.add_argument("--check-equipment",action="store_true")

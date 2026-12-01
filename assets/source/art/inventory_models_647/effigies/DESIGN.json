@@ -3053,7 +3053,7 @@
     "src/caelum/data/CaelumSupportImplementData.zs": "a4b0381a2bf2f7ada432c44d81d6c987307a89172c5ce7b240486e8bbe406ad6",
     "src/caelum/data/support_sprites.textures": "40854287c9d22184a896d952227e3f19ff195f2f9b95ebf88cf264228d169c1f",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
-    "src/caelum/equipment/CaelumSupportArt.zs": "5933f0ea55b94e5d30894501d7e1ac590a03ef35844a3677370328d79d474762",
+    "src/caelum/equipment/CaelumSupportArt.zs": "d606421b175aed7dd9543af641e6a484d90b8e4ec25afc143c669bfaebdaf449",
     "src/graphics/caelum/icons/support_sprites/effigy_t1.png": "8d8aa932c6210656272d05ca36ada0cb603a587162a61729413465edc3420fa4",
     "src/graphics/caelum/icons/support_sprites/effigy_t2.png": "f9bdea1862d7586d0fc0bc21784a436917cf747a8c96c5d4d3518cccfb29e5ef",
     "src/graphics/caelum/icons/support_sprites/effigy_t3.png": "ac055d968849b5566a892d8fed6b3ad541192aa35a726c1b35a4b406b508727e",

@@ -526,9 +526,9 @@ SHA-256: `56e479e3893e27831a42d1dfe6ac0d5fcc80b556d6235ac8b9a076bb118376bb`
 - Lines 471-475 - [Sources and limitations](GZDOOM_DEVELOPMENT.md#sources-and-limitations) - context: GZDoom development guide — Caelum Argenteum
 - Lines 476-541 - [Private 4.14.2 native candidate and presentation capture (#435)](GZDOOM_DEVELOPMENT.md#private-4142-native-candidate-and-presentation-capture-435) - context: GZDoom development guide — Caelum Argenteum
 
-## [HISTORY.md](HISTORY.md) - 324773 words
+## [HISTORY.md](HISTORY.md) - 324854 words
 
-SHA-256: `b9c4c95c48283126bed8fa75a8c3603076f282450e43c4d87aa7c9d9f9b8a161`
+SHA-256: `d40f94ae98880f8fb5ea3d564ee94d7118bb74d037a097635ba557a70a7243eb`
 
 - Lines 1-4 - [Caelum Argenteum — Consolidated history](HISTORY.md#caelum-argenteum--consolidated-history) - context: -
 - Lines 5-8 - `5.18.56 - Sprites from native models (#1007)` - context: Caelum Argenteum — Consolidated history
@@ -1249,9 +1249,9 @@ SHA-256: `b9c4c95c48283126bed8fa75a8c3603076f282450e43c4d87aa7c9d9f9b8a161`
 - Lines 36099-36100 - [Historical validation of 0h (record preserved)](HISTORY.md#historical-validation-of-0h-record-preserved) - context: Caelum Argenteum — Consolidated history
 - Lines 36101-36158 - [Technical result of 4.33.0h](HISTORY.md#technical-result-of-4330h) - context: Caelum Argenteum — Consolidated history > Historical validation of 0h (record preserved)
 
-## [KNOWN_PITFALLS.md](KNOWN_PITFALLS.md) - 71354 words
+## [KNOWN_PITFALLS.md](KNOWN_PITFALLS.md) - 71376 words
 
-SHA-256: `286f87a8c22679c55b927dd3daa0c753baa289766a6211dd2546c5486f194e40`
+SHA-256: `960443b24942197e4bd4468dda0445b6dea1eaac327a4857615dbb14f7c30686`
 
 - Lines 1-6 - [Known pitfalls and verified lessons — Caelum Argenteum](KNOWN_PITFALLS.md#known-pitfalls-and-verified-lessons--caelum-argenteum) - context: -
 - Lines 7-16 - [CA-KP-285 - Measure both frame intervals and combat simulation in a crowded siege](KNOWN_PITFALLS.md#ca-kp-285---measure-both-frame-intervals-and-combat-simulation-in-a-crowded-siege) - context: Known pitfalls and verified lessons — Caelum Argenteum
@@ -3279,6 +3279,6 @@ SHA-256: `28a8488beadc0e51b013aa9623ddd9528cbb2c0e9c94c13c52dcb0487af15030`
 - Lines 6629-6641 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "6b9c858c41e095475d8da73b7b73014e09d61e39acbf399a2daca36cd57db3a9", "words": 96921}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "56e479e3893e27831a42d1dfe6ac0d5fcc80b556d6235ac8b9a076bb118376bb", "words": 5089}, {"path": "HISTORY.md", "sha256": "b9c4c95c48283126bed8fa75a8c3603076f282450e43c4d87aa7c9d9f9b8a161", "words": 324773}, {"path": "KNOWN_PITFALLS.md", "sha256": "286f87a8c22679c55b927dd3daa0c753baa289766a6211dd2546c5486f194e40", "words": 71354}, {"path": "MAP01.txt", "sha256": "345abe74284ba823b41d074c0b1b96d637f871beb60c77078141477cafcc082f", "words": 43317}, {"path": "PROJECT.md", "sha256": "6be0045ba019504ef9d274f7eb2428e17e3e40748f3bde2823732b4835e3062c", "words": 90088}, {"path": "SYSTEMS.md", "sha256": "b742ef9a039616e32b56a4f4d67e1c210c074017062c2b078e8508455bd9c736", "words": 177454}, {"path": "TASKS.md", "sha256": "28a8488beadc0e51b013aa9623ddd9528cbb2c0e9c94c13c52dcb0487af15030", "words": 54115}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "6b9c858c41e095475d8da73b7b73014e09d61e39acbf399a2daca36cd57db3a9", "words": 96921}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "56e479e3893e27831a42d1dfe6ac0d5fcc80b556d6235ac8b9a076bb118376bb", "words": 5089}, {"path": "HISTORY.md", "sha256": "d40f94ae98880f8fb5ea3d564ee94d7118bb74d037a097635ba557a70a7243eb", "words": 324854}, {"path": "KNOWN_PITFALLS.md", "sha256": "960443b24942197e4bd4468dda0445b6dea1eaac327a4857615dbb14f7c30686", "words": 71376}, {"path": "MAP01.txt", "sha256": "345abe74284ba823b41d074c0b1b96d637f871beb60c77078141477cafcc082f", "words": 43317}, {"path": "PROJECT.md", "sha256": "6be0045ba019504ef9d274f7eb2428e17e3e40748f3bde2823732b4835e3062c", "words": 90088}, {"path": "SYSTEMS.md", "sha256": "b742ef9a039616e32b56a4f4d67e1c210c074017062c2b078e8508455bd9c736", "words": 177454}, {"path": "TASKS.md", "sha256": "28a8488beadc0e51b013aa9623ddd9528cbb2c0e9c94c13c52dcb0487af15030", "words": 54115}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 

@@ -357,7 +357,7 @@ try {
         $CheckStream.Dispose()
     }
 
-    # GZDoom opens the art resources through GAMEINFO in development and IWADINFO in the standalone edition.
+    # The development launcher supplies the companion explicitly. The standalone IWAD declares its companion in IWADINFO.
     & python (Join-Path $ProjectRoot 'assets/generators/package_model_art.py') $TemporaryPath $DestinationPath
     if ($LASTEXITCODE) { throw 'Could not publish the runtime and companion art packages.' }
     Write-Host "PK3 created successfully: $DestinationPath"

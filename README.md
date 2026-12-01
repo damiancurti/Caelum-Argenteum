@@ -8,7 +8,7 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.56.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-Keep `caelum_argenteum.ipk3` and `caelum_art.pk3` together in the release directory. GZDoom 4.14.2 loads the companion automatically. The art review menu is `assets/validation_model_sprites/Taller.cmd` in a source checkout.
+Keep `caelum_argenteum.ipk3` and `caelum_art.pk3` together in the release directory. GZDoom 4.14.2 loads the companion automatically. To open the muted art review from a source checkout, run `assets/validation_model_sprites/Taller.cmd --game "<release directory>/caelum_argenteum.ipk3"`.
 
 Play Escoba de 15, Chinchón or Casita Robada against Argento in the mansion, or invite a second seated player at a dining table. The [card table review terminal](assets/validation_classic_games/Probar.cmd) opens the Spanish game selector with a physical deck and sound off.
 
