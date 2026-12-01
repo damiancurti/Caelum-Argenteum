@@ -497,7 +497,7 @@ class CaelumFirstPersonLayers : Object play
     }
 
     static void Clear(CaelumPlayer user)
-    { user.A_ClearOverlays(46,53); }
+    { user.A_ClearOverlays(45,53); }
 
     static void Place(CaelumPlayer user, int layer, State pose, Vector2 position,
         Vector2 pivot, double size, double rotation, bool percent=false)
@@ -524,6 +524,18 @@ class CaelumFirstPersonLayers : Object play
         vector2 turned=Turn(relative,rotation);
         State pose=CaelumAppearanceHands.Hand(user,hand);
         Place(user,layer,pose,anchor+turned,Pivot(200+hand),size,rotation,false);
+    }
+
+    static void GripHand(CaelumPlayer user,int back,int front,int hand,Vector2 anchor,
+        Vector2 relative,double size,double rotation)
+    {
+        int variant=CaelumAppearanceHands.Variant(user)+1;
+        let registry=GetDefaultByType("CaelumGripLayers");
+        String key=String.Format("H%dV%dS",hand,variant);
+        Vector2 position=anchor+Turn(relative,rotation),pivot=Pivot(200+hand);
+        // Ambos recortes comparten el mismo punto de agarre durante todo el movimiento.
+        Place(user,back,registry.FindStateByString(key.."0"),position,pivot,size,rotation);
+        Place(user,front,registry.FindStateByString(key.."1"),position,pivot,size,rotation);
     }
 
     static Vector2 Turn(Vector2 point,double rotation)
@@ -632,6 +644,7 @@ class CaelumFirstPersonLayers : Object play
     static void Draw(CaelumPlayer user,int kind,int tier,int phase,
         double dx,double dy,double rotation,double chainTurn=0)
     {
+        if(kind!=10 && kind!=11 && kind!=12)user.A_ClearOverlays(45,45);
         if(CaelumSupportArt.NewSprite(kind)){CaelumSupportArt.Draw(user,kind,tier,dx,dy,rotation);return;}
         if(kind==CaelumConstants.WEAPON_TYPE_SHOTGUN)
         {
@@ -664,21 +677,20 @@ class CaelumFirstPersonLayers : Object play
             else
             {
                 // Las dos manos quedan bajo la culata; la izquierda, centrada.
-                user.A_ClearOverlays(51,52);
-                Hand(user,48,6,grip,(-8,-25),0.88,rotation);
-                Hand(user,49,5,grip,(23,-27),0.88,rotation);
+                GripHand(user,48,51,6,grip,(-8,-25),0.88,rotation);
+                GripHand(user,49,52,5,grip,(23,-27),0.88,rotation);
             }
         }
         else
         {
             // El mango separado usa 48; no recrearlo cada tic para interpolar.
-            user.A_ClearOverlays(49,49);
+            if(kind==CaelumConstants.WEAPON_TYPE_BOLAS)user.A_ClearOverlays(49,49);
             if(kind!=7 && kind!=12)user.A_ClearOverlays(48,48);
             if(kind==CaelumConstants.WEAPON_TYPE_BOLAS)
                 Place(user,52,CaelumAppearanceHands.Resolve(user,"Bolas",GetDefaultByType("CaelumBolasFrames").FindStateByString("Hand")),grip,(216,160),1.0,rotation);
-            else Hand(user,52,0,grip,(0,0),1.0,rotation);
+            else GripHand(user,49,52,0,grip,(0,0),1.0,rotation);
             // La izquierda sostiene el tramo inferior, sin tapar la derecha.
-            if(large)Hand(user,51,3,grip,(0,24),0.85,rotation);
+            if(large)GripHand(user,45,51,3,grip,(0,24),0.85,rotation);
             else user.A_ClearOverlays(51,51);
         }
         // Signo comprobado en hw_weapon.cpp de GZDoom 4.14.2: negativo

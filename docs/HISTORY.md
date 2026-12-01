@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.55** - 2026-11-30.
+Documentation version: **5.18.56** - 2026-12-01.
+
+## 5.18.56 - Sprites from native models (#1007)
+
+Character and equipment sprites are baked from the shipped MD3 poses and materials. The real weapon selector uses a palm behind the item and fingers in front. All 152 pairs reconstruct the original modular grip. Native tests cover sword attack and carbine reload. Author review is pending.
 
 ## 5.18.55 - Painted clothing and equipment (#1006)
 

@@ -2,6 +2,14 @@
 // de navegación conservan el esquema del Zupay aceptado en las alcantarillas.
 class CaelumPortCommander : CaelumZupayColossus
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(64);
+        Super.Tick();
+        ApplyPaintedSprite(64);
+    }
+
     override bool IsSewerBoss() { return false; }
 
     override bool IsRetreatBoss()

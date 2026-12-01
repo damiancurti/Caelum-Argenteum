@@ -107,7 +107,6 @@ class CaelumAppearance : Object play
             ?user.AppearanceDeathGloves:CaelumAppearanceHands.HasGloves(user);
         user.sprite=SpriteFor(profile.Race,profile.Sex,profile.BeastForm,profile.SkinTone,pose,user.AppearanceHasGloves);
         user.frame=pose%26;
-        int sourceSprite=user.sprite, sourceFrame=user.frame;
         int sample=CaelumPlayerActionMotion.Sample(user);
         bool switchBank=user.VisualActionBank!=(sample>=0);
         user.VisualActionBank=sample>=0;
@@ -127,7 +126,9 @@ class CaelumAppearance : Object play
             user.Scale=ScaleFor(profile.Race,profile.Sex,profile.BeastForm,user.DerivedStats.ActorHeight,user.AppearanceHasGloves);
         if(authoredCrouch)user.crouchsprite=user.sprite;
         user.bNoSkin=true;
-        CaelumGestureSpriteBody.Sync(user,sourceSprite,sourceFrame,sample>=0);
+        int gestureSprite=sample<0?-1:CaelumPaintedPlayer.Gesture(Identity(profile.Race,profile.Sex,profile.BeastForm),
+            user.AppearanceHasGloves,Clamp(profile.SkinTone,0,2),sample);
+        CaelumGestureSpriteBody.Sync(user,gestureSprite,sample%26,sample>=0);
         CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves);
         CaelumWornEquipment.Sync(user,switchBank);
         if(user.AppearanceHead==null)

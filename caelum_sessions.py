@@ -51,6 +51,15 @@ def manifest(engine: Path, iwad: Path, packages: list[Path]) -> dict:
     additional=explicit_packages(iwad,packages)
     paths=[engine,engine.parent/'gzdoom.pk3',engine.parent/'game_support.pk3',
            engine.parent/'game_widescreen_gfx.pk3',iwad,*additional]
+    # Engine-declared companion art is loaded automatically. Pin it for peers
+    # without passing it twice to -file, including development PWAD sessions.
+    runtime=packages[0].resolve(strict=True)
+    if zipfile.is_zipfile(runtime):
+        with zipfile.ZipFile(runtime) as archive:
+            header="IWADINFO" if runtime==iwad.resolve(strict=True) else "GAMEINFO"
+            if header in archive.namelist() and b'"caelum_art.pk3"' in archive.read(header):
+                art=runtime.with_name("caelum_art.pk3")
+                if art not in paths:paths.append(art)
     return dict(revision=1,files=[dict(path=str(p.resolve(strict=True)),sha256=digest(p)) for p in paths],
                 explicit_packages=len(additional))
 

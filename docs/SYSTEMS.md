@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.55** - 2026-11-30.
+Documentation version: **5.18.56** - 2026-12-01.
 
 ## 5.18.54 - Escoba de 15, Chinchón and Casita Robada (#1002)
 

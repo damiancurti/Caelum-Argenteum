@@ -8388,3 +8388,7 @@ consume F5 before its gameplay binding executes, so the author fixture uses
 host UiTick checkpoints after changes, at most once per10 seconds, and the
 launcher selects the newest file. This is isolated fixture behavior, not a
 change to campaign autosave or a claim of author acceptance.
+
+### GZDoom 4.14.2 Windows large art archives (#1007)
+
+Verified on Windows 11: a 2,983,536,633-byte rehearsal IPK3 passed every ZIP CRC and then stopped with `Corrupt zlib stream` during texture initialization. The same runtime and art reached MAP01 as two archives with IWADINFO Load. Development PWADs use GAMEINFO Load. Keep both files in the same directory. Test archive resolution in the engine after packaging. A successful ZIP check alone did not reproduce that engine read.

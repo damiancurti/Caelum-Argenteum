@@ -357,12 +357,9 @@ try {
         $CheckStream.Dispose()
     }
 
-    # Atomic replacement: the previous PK3 remains available if the build fails.
-    if (Test-Path -LiteralPath $DestinationPath) {
-        [System.IO.File]::Replace($TemporaryPath, $DestinationPath, [NullString]::Value)
-    } else {
-        [System.IO.File]::Move($TemporaryPath, $DestinationPath)
-    }
+    # GZDoom opens the art resources through GAMEINFO in development and IWADINFO in the standalone edition.
+    & python (Join-Path $ProjectRoot 'assets/generators/package_model_art.py') $TemporaryPath $DestinationPath
+    if ($LASTEXITCODE) { throw 'Could not publish the runtime and companion art packages.' }
     Write-Host "PK3 created successfully: $DestinationPath"
     if ($LegacyHunt) { Write-Host 'Hunt compatibility: original pre-5.13.12 CAHUNT and navigation; new Arcana rooms unavailable.' }
     if ($LegacyTarotMaps) {

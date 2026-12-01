@@ -2,6 +2,7 @@
 // Cada arma y cada cartucho son inventario nativo, no un premio fabricado.
 class CaelumTravelBandit : CaelumPortDefender
 {
+    override int PaintedUniform(){return 61;}
     bool BanditInitialized;
     CaelumWeaponPickup Gear;
     virtual int BanditWeapon(){return CaelumConstants.WEAPON_TYPE_MACHETE;}
@@ -107,6 +108,7 @@ class CaelumTravelBandit : CaelumPortDefender
 }
 class CaelumTravelCarbineBandit : CaelumTravelBandit
 {
+    override int PaintedUniform(){return 62;}
     override int BanditWeapon(){return CaelumConstants.WEAPON_TYPE_CARBINE;}
 }
 

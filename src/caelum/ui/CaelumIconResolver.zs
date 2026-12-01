@@ -110,10 +110,20 @@ class CaelumIconResolver : Object
         int equipmentKind, int itemType, int armorSlot, int tier
     )
     {
+        // Cada ilustración se hornea con el modelo y acabado que equipa el personaje.
+        String key="";
+        if(equipmentKind==CaelumConstants.EQUIPMENT_KIND_WEAPON && itemType>=0 && itemType<CaelumConstants.WEAPON_TYPE_COUNT)
+            key=String.Format("w%d",itemType);
+        else if(equipmentKind==CaelumConstants.EQUIPMENT_KIND_SHIELD && itemType>=0 && itemType<CaelumConstants.SHIELD_TYPE_COUNT)
+            key=String.Format("s%d",itemType);
+        else if(equipmentKind==CaelumConstants.EQUIPMENT_KIND_ARMOR && itemType>=0 && itemType<CaelumConstants.ARMOR_TYPE_BASE_CLOTHING
+            && armorSlot>=CaelumConstants.ARMOR_SLOT_HEAD && armorSlot<=CaelumConstants.ARMOR_SLOT_FEET)
+            key=String.Format("a%d_%d",armorSlot,itemType);
+        if(key!="")return String.Format("graphics/caelum/equipment_illustrations/%s_t%d.png",key,Clamp(tier,1,3));
         String basePath = "";
         switch (equipmentKind)
         {
-            case CaelumConstants.EQUIPMENT_KIND_CLOTHING: return CaelumClothingData.Icon(itemType);
+            case CaelumConstants.EQUIPMENT_KIND_CLOTHING: return String.Format("graphics/caelum/equipment_illustrations/wc%02d_t1.png",Clamp(itemType,0,CaelumClothingData.COUNT-1));
             case CaelumConstants.EQUIPMENT_KIND_WEAPON:
                 basePath = GetWeaponBasePath(itemType);
                 break;
@@ -131,6 +141,12 @@ class CaelumIconResolver : Object
                 break;
             default:
                 return "";
+        }
+        if(equipmentKind==CaelumConstants.EQUIPMENT_KIND_AMULET || equipmentKind==CaelumConstants.EQUIPMENT_KIND_SEAL)
+        {
+            String prefix="graphics/caelum/icons/jewelry/ca_";
+            if(basePath.Left(prefix.Length())==prefix)
+                return "graphics/caelum/equipment_illustrations/"..basePath.Mid(prefix.Length(),basePath.Length()-prefix.Length()-4)..String.Format("_t%d.png",Clamp(tier,1,3));
         }
         return ResolveTierPath(basePath, tier);
     }

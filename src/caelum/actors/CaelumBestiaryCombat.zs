@@ -266,6 +266,14 @@ class CaelumBestiaryData : Object
 // La taxonomia no agrega razas jugables ni sustituye el perfil provisional.
 class CaelumBestiaryCombatActor : CaelumMandinga abstract
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(BestiaryIndex());
+        Super.Tick();
+        ApplyPaintedSprite(BestiaryIndex());
+    }
+
     virtual int BestiaryIndex(){return -1;}
     String BestiaryReference(){return CaelumBestiaryData.Reference(BestiaryIndex());}
     String BestiaryTaxonomy(){return CaelumBestiaryData.Taxonomy(BestiaryIndex());}

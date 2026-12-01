@@ -2,6 +2,9 @@
 // del jugador. Perfil, escudo, armadura y espada usan el catálogo compartido.
 class CaelumPortDefender : CaelumFolkloreCombatActor
 {
+    mixin CaelumPaintedSprite;
+    virtual int PaintedUniform(){return 60;}
+
     CaelumPortSiege Port;
     CaelumBattleDefender BattleDefender;
     CaelumMilitaryGroup MilitaryGroup;
@@ -188,6 +191,7 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
 
     override void Tick()
     {
+        RestorePaintedSprite(PaintedUniform());
         if(Companion!=null && Companion.Parked)return;
         // Un nacimiento que cruzó un mapa aún debe recibir PostBeginPlay nativo.
         // Después se archiva sin ejecutar combate en una casa que no está cargada.
@@ -221,6 +225,7 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
         if (!bInConversation && HasConversation())
             Level.ExecuteSpecial(CaelumConstants.GZDOOM_THING_SET_CONVERSATION_SPECIAL,
                 self, null, false, 0, 0);
+        ApplyPaintedSprite(PaintedUniform());
     }
 
     void BeginCrewRoute(int index)

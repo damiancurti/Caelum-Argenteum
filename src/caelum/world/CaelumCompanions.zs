@@ -545,6 +545,7 @@ class CaelumCompanionMotion : Object play
 
 class CaelumCompanionSubcaptain : CaelumPortDefender
 {
+    override int PaintedUniform(){return 63;}
     override int BirthAttribute(){return CaelumCompanionData.SUBCAPTAIN_ATTRIBUTE;}
     override bool Used(Actor user){return CaelumCompanions.Dialogue(CaelumPlayer(user),self);}
     Default { Tag "$CA_COMPANION_SUBCAPTAIN"; }

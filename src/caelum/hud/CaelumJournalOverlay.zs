@@ -1283,9 +1283,6 @@ class CaelumJournalOverlay : EventHandler
                     30.0,165.0+row*21.0,20.0,20.0);
             else if(kind==CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && localPlayer.FormalInventoryRowType[row]==CaelumHygieneData.CLOTH_KEY)
                 DrawTexture("graphics/caelum/icons/hygiene/cloth.png",30.0,165.0+row*21.0,20.0,20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_CLOTHING)
-                DrawTexture(CaelumClothingData.Icon(localPlayer.FormalInventoryRowType[row]),
-                    30.0, 165.0 + row * 21.0, 20.0, 20.0);
             else if (kind == CaelumConstants.EQUIPMENT_KIND_CONSUMABLE
                 && CaelumMateData.IsConsumable(localPlayer.FormalInventoryRowType[row]))
                 DrawTexture(CaelumMateCrafting.Icon(localPlayer.FormalInventoryRowType[row]-CaelumMateData.FIRST_CONSUMABLE),
@@ -1298,10 +1295,11 @@ class CaelumJournalOverlay : EventHandler
                 DrawTexture(CaelumMaterialPickup.GetMaterialIconPathForType(
                     localPlayer.FormalInventoryRowType[row]),
                     30.0, 165.0 + row * 21.0, 20.0, 20.0);
-            else if (kind == CaelumConstants.EQUIPMENT_KIND_WEAPON
-                && CaelumSupportArt.Index(localPlayer.FormalInventoryRowType[row]) >= 0)
+            else if (kind == CaelumConstants.EQUIPMENT_KIND_WEAPON || kind == CaelumConstants.EQUIPMENT_KIND_SHIELD
+                || kind == CaelumConstants.EQUIPMENT_KIND_ARMOR || kind == CaelumConstants.EQUIPMENT_KIND_CLOTHING
+                || kind == CaelumConstants.EQUIPMENT_KIND_AMULET || kind == CaelumConstants.EQUIPMENT_KIND_SEAL)
                 DrawTexture(CaelumIconResolver.ResolveEquipmentPath(kind,
-                    localPlayer.FormalInventoryRowType[row], 0,
+                    localPlayer.FormalInventoryRowType[row], localPlayer.FormalInventoryRowArmorSlot[row],
                     localPlayer.FormalInventoryRowTier[row]),
                     30.0, 165.0 + row * 21.0, 20.0, 20.0);
             DrawTextLine(
