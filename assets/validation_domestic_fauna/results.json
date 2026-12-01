@@ -118,5 +118,10 @@
     "native_comparison": "Twenty domestic appearances rendered in model and fallback modes on private Windows desktops at zero audio."
   },
   "model_gallery_release_sha256": "30656acf955659eb34cc5e71e5d2bbcffb50bd0e8129c9d3be2eb6364f4037a2",
-  "model_gallery_equivalence": "The final package preserves all model, skin, sprite and MODELDEF members from the native model gallery. The fallback gallery and population checks used the final package."
+  "model_gallery_equivalence": "The final package preserves all model, skin, sprite and MODELDEF members from the native model gallery. The fallback gallery and population checks used the final package.",
+  "repository_validation": {
+    "command": "python validate_project.py",
+    "errors": [],
+    "context_words": 2499
+  }
 }
