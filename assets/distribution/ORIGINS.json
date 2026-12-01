@@ -122,7 +122,8 @@
         "graphics/**",
         "sprites/**",
         "models/**",
-        "filter/game-doom/graphics/caelum/icons/**",
+        "filter/game-doom/graphics/caelum/**",
+        "filter/game-doom/sprites/**",
         "filter/game-doom/models/caelum/**",
         "hires/**"
       ],
@@ -156,6 +157,7 @@
         "TEXTURES.caelum467",
         "ZSCRIPT",
         "IWADINFO",
+        "GAMEINFO",
         "PLAYPAL"
       ],
       "decision": "project-source"

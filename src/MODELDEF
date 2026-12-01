@@ -4863,3 +4863,4 @@ Model CaelumBarricadeVisual
 #include "caelum/data/folklore_variant_frames.modeldef"
 
 #include "caelum/data/port_troops.modeldef"
+#include "caelum/data/painted_figures.modeldef"

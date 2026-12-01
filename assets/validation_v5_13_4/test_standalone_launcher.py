@@ -57,6 +57,26 @@ class StandaloneLauncherTests(unittest.TestCase):
             launcher.prepare(self.selection,self.root/'host',self.engine,self.iwad,[self.package])
         self.assertEqual((self.root/'host/session.json').read_bytes(),before)
 
+    def test_split_art_is_loaded_once_and_pinned_in_both_modes(self):
+        import zipfile
+        from caelum_sessions import manifest, resource_arguments, verify_manifest
+        with zipfile.ZipFile(self.package, 'a') as archive:
+            archive.writestr('IWADINFO', 'IWAD { Load = "caelum_art.pk3" }')
+        art = self.package.with_name('caelum_art.pk3')
+        art.write_bytes(b'original art')
+        for iwad, explicit in ((self.iwad, True), (self.package, False)):
+            with self.subTest(iwad=iwad):
+                packages = [self.package, art]
+                args = resource_arguments(iwad, packages)
+                self.assertEqual(args.count(str(art)), int(explicit))
+                pinned = manifest(self.engine, iwad, packages)
+                paths = [f['path'] for f in pinned['files']]
+                self.assertEqual(paths.count(str(art)), 1)
+                art.write_bytes(b'other art')
+                with self.assertRaises(ProfileError):
+                    verify_manifest(pinned, self.engine, iwad, packages)
+                art.write_bytes(b'original art')
+
     def test_menu_rejects_shell_text_and_out_of_range_parameters(self):
         for value in ('0|0|0|2|32480|0|localhost;quit|','0|0|0|9|32480|0|localhost|',
                       '0|4|0|2|32480|0|localhost|','0|0|4|2|32480|0|localhost|',

@@ -253,7 +253,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "cff3a2488b8a636f7f8422135fec45a32cefcbda447f5984d145e005c7c9491f",
+    "DESIGN.json": "56a35eb435a36b726046ccde19d52752a0193027760bad94ace8504f5b85460b",
     "PROVENANCE.json": "b5ebea0a46cdb02d4f39e0beec0c6cd30060e284fba95c58266605bc9d95969a"
   },
   "external_source_sha256": {
@@ -274,7 +274,7 @@
     "src/graphics/caelum/icons/ca_dagger.png": "30ac5bf3f2f4d0b30910cd2f3cbe23b4a168ba34cbcc496539c25bc6f0e02c82",
     "src/graphics/caelum/icons/ca_machete.png": "58b2cbf5d8aad9a1201b9050ecd8cb4f9758be756d452b544eea72dd1da91a5c",
     "src/graphics/caelum/first_person/v5/greatsword_icon_t1_source.png": "6f435da5cdb388a78095a7c0609086b679e7c629294ae0935e4fcca5b7fca996",
-    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7"
+    "src/TEXTURES": "3bca7ec57039f40ef8987862a79abac7c64f768baab9c76713a53cfca720ae53"
   },
   "generator_sha256": {
     "generate_inventory_ammunition_models.py": "aa7ffdc02cc126b116b87782ae962bdbb54e9bf060301344058aa4475f946b86",

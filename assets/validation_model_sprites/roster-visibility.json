@@ -1,0 +1,534 @@
+{
+  "engine": "GZDoom 4.14.2, Vulkan, muted",
+  "method": "Each selection was paused and captured after its native selection event. Images were resized to 640 by 360. Compare each half of rows 55 through 317 to the same room with both models and the head hidden. Count a pixel if an RGB channel differs by more than 14. Row numbers were matched with the engine log.",
+  "figures": [
+    {
+      "selection": 1,
+      "figure": "Humano · masculino",
+      "model_pixels": 3064,
+      "sprite_pixels": 2823
+    },
+    {
+      "selection": 2,
+      "figure": "Humano · femenino",
+      "model_pixels": 2933,
+      "sprite_pixels": 2683
+    },
+    {
+      "selection": 3,
+      "figure": "Caelith · masculino",
+      "model_pixels": 3241,
+      "sprite_pixels": 2972
+    },
+    {
+      "selection": 4,
+      "figure": "Caelith · femenino",
+      "model_pixels": 3080,
+      "sprite_pixels": 2843
+    },
+    {
+      "selection": 5,
+      "figure": "Duende · masculino",
+      "model_pixels": 3347,
+      "sprite_pixels": 3048
+    },
+    {
+      "selection": 6,
+      "figure": "Duende · femenino",
+      "model_pixels": 3165,
+      "sprite_pixels": 2917
+    },
+    {
+      "selection": 7,
+      "figure": "Lobo · masculino",
+      "model_pixels": 3346,
+      "sprite_pixels": 3030
+    },
+    {
+      "selection": 8,
+      "figure": "Lobo · femenino",
+      "model_pixels": 3170,
+      "sprite_pixels": 2919
+    },
+    {
+      "selection": 9,
+      "figure": "Oso · masculino",
+      "model_pixels": 3454,
+      "sprite_pixels": 3146
+    },
+    {
+      "selection": 10,
+      "figure": "Oso · femenino",
+      "model_pixels": 3192,
+      "sprite_pixels": 2979
+    },
+    {
+      "selection": 11,
+      "figure": "Puma · masculino",
+      "model_pixels": 3196,
+      "sprite_pixels": 2885
+    },
+    {
+      "selection": 12,
+      "figure": "Puma · femenino",
+      "model_pixels": 3033,
+      "sprite_pixels": 2768
+    },
+    {
+      "selection": 13,
+      "figure": "Jaguar · masculino",
+      "model_pixels": 3235,
+      "sprite_pixels": 2936
+    },
+    {
+      "selection": 14,
+      "figure": "Jaguar · femenino",
+      "model_pixels": 3080,
+      "sprite_pixels": 2822
+    },
+    {
+      "selection": 15,
+      "figure": "Toro",
+      "model_pixels": 2634,
+      "sprite_pixels": 2233
+    },
+    {
+      "selection": 16,
+      "figure": "Pombero",
+      "model_pixels": 4591,
+      "sprite_pixels": 4276
+    },
+    {
+      "selection": 17,
+      "figure": "Cuero / Cuero Uñudo",
+      "model_pixels": 3132,
+      "sprite_pixels": 1759
+    },
+    {
+      "selection": 18,
+      "figure": "Nahuelito",
+      "model_pixels": 845,
+      "sprite_pixels": 627
+    },
+    {
+      "selection": 19,
+      "figure": "Lobizón / Luisón",
+      "model_pixels": 3478,
+      "sprite_pixels": 3237
+    },
+    {
+      "selection": 20,
+      "figure": "Runa Uturunco / Uturunco",
+      "model_pixels": 4341,
+      "sprite_pixels": 4087
+    },
+    {
+      "selection": 21,
+      "figure": "Ucumar / Ucumarí",
+      "model_pixels": 3660,
+      "sprite_pixels": 3654
+    },
+    {
+      "selection": 22,
+      "figure": "Mikilo",
+      "model_pixels": 4147,
+      "sprite_pixels": 3859
+    },
+    {
+      "selection": 23,
+      "figure": "Coquena",
+      "model_pixels": 3691,
+      "sprite_pixels": 3489
+    },
+    {
+      "selection": 24,
+      "figure": "Yasí Yateré / Jasy Jaterê",
+      "model_pixels": 3118,
+      "sprite_pixels": 3049
+    },
+    {
+      "selection": 25,
+      "figure": "Yastay / Llastay",
+      "model_pixels": 3858,
+      "sprite_pixels": 3773
+    },
+    {
+      "selection": 26,
+      "figure": "Peuchén / Piuchén",
+      "model_pixels": 2670,
+      "sprite_pixels": 2697
+    },
+    {
+      "selection": 27,
+      "figure": "Cachirú / Cachurú",
+      "model_pixels": 2626,
+      "sprite_pixels": 2989
+    },
+    {
+      "selection": 28,
+      "figure": "Kakuy / Cacuy",
+      "model_pixels": 2114,
+      "sprite_pixels": 2304
+    },
+    {
+      "selection": 29,
+      "figure": "Kélenken",
+      "model_pixels": 2610,
+      "sprite_pixels": 2975
+    },
+    {
+      "selection": 30,
+      "figure": "Moñái",
+      "model_pixels": 3361,
+      "sprite_pixels": 2386
+    },
+    {
+      "selection": 31,
+      "figure": "Mbói Tatá",
+      "model_pixels": 3275,
+      "sprite_pixels": 2366
+    },
+    {
+      "selection": 32,
+      "figure": "Mbói Tu’ĩ",
+      "model_pixels": 1781,
+      "sprite_pixels": 1577
+    },
+    {
+      "selection": 33,
+      "figure": "Mbói Yaguá",
+      "model_pixels": 1758,
+      "sprite_pixels": 1604
+    },
+    {
+      "selection": 34,
+      "figure": "Basilisco criollo",
+      "model_pixels": 2783,
+      "sprite_pixels": 2770
+    },
+    {
+      "selection": 35,
+      "figure": "Familiar",
+      "model_pixels": 4014,
+      "sprite_pixels": 2569
+    },
+    {
+      "selection": 36,
+      "figure": "Ao Ao",
+      "model_pixels": 5285,
+      "sprite_pixels": 3419
+    },
+    {
+      "selection": 37,
+      "figure": "Tejú Jaguá / Teyú Yaguá",
+      "model_pixels": 1774,
+      "sprite_pixels": 1406
+    },
+    {
+      "selection": 38,
+      "figure": "Kasogonaga",
+      "model_pixels": 1376,
+      "sprite_pixels": 897
+    },
+    {
+      "selection": 39,
+      "figure": "Mulánima / Almamula",
+      "model_pixels": 2612,
+      "sprite_pixels": 1808
+    },
+    {
+      "selection": 40,
+      "figure": "Chancho de Lata",
+      "model_pixels": 2229,
+      "sprite_pixels": 1581
+    },
+    {
+      "selection": 41,
+      "figure": "Umita",
+      "model_pixels": 7483,
+      "sprite_pixels": 7267
+    },
+    {
+      "selection": 42,
+      "figure": "Chonchón / Tué Tué",
+      "model_pixels": 2222,
+      "sprite_pixels": 2299
+    },
+    {
+      "selection": 43,
+      "figure": "La Viuda",
+      "model_pixels": 4532,
+      "sprite_pixels": 4308
+    },
+    {
+      "selection": 44,
+      "figure": "La Llorona",
+      "model_pixels": 4417,
+      "sprite_pixels": 4118
+    },
+    {
+      "selection": 45,
+      "figure": "Futre",
+      "model_pixels": 3906,
+      "sprite_pixels": 3836
+    },
+    {
+      "selection": 46,
+      "figure": "Sachayoj",
+      "model_pixels": 3667,
+      "sprite_pixels": 3463
+    },
+    {
+      "selection": 47,
+      "figure": "Caá Porá",
+      "model_pixels": 3955,
+      "sprite_pixels": 3922
+    },
+    {
+      "selection": 48,
+      "figure": "Caá Yarí",
+      "model_pixels": 3692,
+      "sprite_pixels": 3619
+    },
+    {
+      "selection": 49,
+      "figure": "Zapam Zucum",
+      "model_pixels": 4567,
+      "sprite_pixels": 4273
+    },
+    {
+      "selection": 50,
+      "figure": "Shoort",
+      "model_pixels": 2233,
+      "sprite_pixels": 2189
+    },
+    {
+      "selection": 51,
+      "figure": "Tanu",
+      "model_pixels": 5564,
+      "sprite_pixels": 5197
+    },
+    {
+      "selection": 52,
+      "figure": "Halaháches / Kótaix",
+      "model_pixels": 2666,
+      "sprite_pixels": 2554
+    },
+    {
+      "selection": 53,
+      "figure": "Matan",
+      "model_pixels": 2486,
+      "sprite_pixels": 2458
+    },
+    {
+      "selection": 54,
+      "figure": "Ulen",
+      "model_pixels": 1697,
+      "sprite_pixels": 1812
+    },
+    {
+      "selection": 55,
+      "figure": "Brujas y brujos",
+      "model_pixels": 3770,
+      "sprite_pixels": 3601
+    },
+    {
+      "selection": 56,
+      "figure": "Brujas y brujos de la Salamanca",
+      "model_pixels": 2910,
+      "sprite_pixels": 2883
+    },
+    {
+      "selection": 57,
+      "figure": "Pericana",
+      "model_pixels": 3559,
+      "sprite_pixels": 3311
+    },
+    {
+      "selection": 58,
+      "figure": "Solapa",
+      "model_pixels": 3219,
+      "sprite_pixels": 2986
+    },
+    {
+      "selection": 59,
+      "figure": "Nóshtex / Nosjthej",
+      "model_pixels": 4139,
+      "sprite_pixels": 3937
+    },
+    {
+      "selection": 60,
+      "figure": "Pampayoj",
+      "model_pixels": 3190,
+      "sprite_pixels": 3012
+    },
+    {
+      "selection": 61,
+      "figure": "Mayu Maman",
+      "model_pixels": 4164,
+      "sprite_pixels": 3991
+    },
+    {
+      "selection": 62,
+      "figure": "Orko Maman",
+      "model_pixels": 4073,
+      "sprite_pixels": 3911
+    },
+    {
+      "selection": 63,
+      "figure": "Nowet",
+      "model_pixels": 4091,
+      "sprite_pixels": 3813
+    },
+    {
+      "selection": 64,
+      "figure": "Curupí / Kurupí",
+      "model_pixels": 4285,
+      "sprite_pixels": 4017
+    },
+    {
+      "selection": 65,
+      "figure": "Gualicho",
+      "model_pixels": 1654,
+      "sprite_pixels": 1728
+    },
+    {
+      "selection": 66,
+      "figure": "Uritu Orko",
+      "model_pixels": 3267,
+      "sprite_pixels": 3082
+    },
+    {
+      "selection": 67,
+      "figure": "Máip",
+      "model_pixels": 2427,
+      "sprite_pixels": 2402
+    },
+    {
+      "selection": 68,
+      "figure": "Xalpen",
+      "model_pixels": 864,
+      "sprite_pixels": 727
+    },
+    {
+      "selection": 69,
+      "figure": "Luz Mala",
+      "model_pixels": 4536,
+      "sprite_pixels": 4524
+    },
+    {
+      "selection": 70,
+      "figure": "Anchimallén",
+      "model_pixels": 3287,
+      "sprite_pixels": 3075
+    },
+    {
+      "selection": 71,
+      "figure": "Huayrapuca",
+      "model_pixels": 2057,
+      "sprite_pixels": 2187
+    },
+    {
+      "selection": 72,
+      "figure": "Mandinga",
+      "model_pixels": 3149,
+      "sprite_pixels": 2893
+    },
+    {
+      "selection": 73,
+      "figure": "Zupay / Supay",
+      "model_pixels": 3619,
+      "sprite_pixels": 3440
+    },
+    {
+      "selection": 74,
+      "figure": "Rata gigante",
+      "model_pixels": 1462,
+      "sprite_pixels": 913
+    },
+    {
+      "selection": 75,
+      "figure": "Rulo",
+      "model_pixels": 3351,
+      "sprite_pixels": 2954
+    },
+    {
+      "selection": 76,
+      "figure": "Caella",
+      "model_pixels": 3481,
+      "sprite_pixels": 3133
+    },
+    {
+      "selection": 77,
+      "figure": "Ronnie",
+      "model_pixels": 3174,
+      "sprite_pixels": 2749
+    },
+    {
+      "selection": 78,
+      "figure": "Argento",
+      "model_pixels": 3578,
+      "sprite_pixels": 3162
+    },
+    {
+      "selection": 79,
+      "figure": "Prisionero unitario",
+      "model_pixels": 2639,
+      "sprite_pixels": 2413
+    },
+    {
+      "selection": 80,
+      "figure": "Prisionero federal",
+      "model_pixels": 3154,
+      "sprite_pixels": 2714
+    },
+    {
+      "selection": 81,
+      "figure": "Prisionero bestia",
+      "model_pixels": 3358,
+      "sprite_pixels": 2995
+    },
+    {
+      "selection": 82,
+      "figure": "Prisionero del Tarot",
+      "model_pixels": 3017,
+      "sprite_pixels": 2798
+    },
+    {
+      "selection": 83,
+      "figure": "Palomo",
+      "model_pixels": 2659,
+      "sprite_pixels": 2379
+    },
+    {
+      "selection": 84,
+      "figure": "Comandante del puerto",
+      "model_pixels": 3619,
+      "sprite_pixels": 3440
+    },
+    {
+      "selection": 85,
+      "figure": "Guardia del puerto",
+      "model_pixels": 4009,
+      "sprite_pixels": 3610
+    },
+    {
+      "selection": 86,
+      "figure": "Bandido",
+      "model_pixels": 2680,
+      "sprite_pixels": 2353
+    },
+    {
+      "selection": 87,
+      "figure": "Bandido con carabina",
+      "model_pixels": 2015,
+      "sprite_pixels": 1788
+    },
+    {
+      "selection": 88,
+      "figure": "Subcapitán",
+      "model_pixels": 3991,
+      "sprite_pixels": 3589
+    }
+  ]
+}

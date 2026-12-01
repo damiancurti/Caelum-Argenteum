@@ -3,6 +3,7 @@ IWAD
     Name = "Caelum Argenteum"
     Game = "Doom"
     Config = "CaelumArgenteum"
+    Load = "caelum_art.pk3"
     Mapinfo = "mapinfo/doomcommon.txt"
     MustContain = "PLAYPAL", "ZSCRIPT", "MAP01"
 }

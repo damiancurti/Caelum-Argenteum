@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.55** - 2026-11-30.
+Documentation version: **5.18.56** - 2026-12-01.
+
+## 5.18.56 - Sprites from native models (#1007)
+
+The sprite baker projects both locomotion and gesture rigs into eight directions. The inventory uses the equipment model and tier. First-person layers preserve the individual grip masks, alpha, canvas and pivots.
+
+The generators in `assets/generators` run in this order: `refine_model_materials.py`, `bake_world_figures.py`, `bake_player_sprites.py`, `bake_equipment_illustrations.py`, `paint_first_person_layers.py`, `bake_grip_layers.py`. The offline MD3 rasterizer uses NumPy, Pillow, SciPy and Numba. Native state labels and MODELDEF bindings supply poses and material slots. To verify the material sources run `refine_model_materials.py --check`. The native review menu starts the gallery, inventory or fitting room with an isolated profile and muted audio.
 
 ## 5.18.55 - Painted clothing and equipment (#1006)
 

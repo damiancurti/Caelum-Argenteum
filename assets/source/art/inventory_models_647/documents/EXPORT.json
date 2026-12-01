@@ -294,11 +294,11 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "4d8c82575d43f5df44d2d3c756a763f7b13829a94444a7f2ed2f25462742a907",
+    "DESIGN.json": "1d8baace897f3a786c92c7f1210a1f2e6818258f3e80582d1ef48519e4754dbf",
     "PROVENANCE.json": "a394355d8dc359d1d82cf281b2d008a0ca3df7de64090c3c1e864c0deac7d071"
   },
   "external_source_sha256": {
-    "assets/source/art/inventory_models_647/ammunition/DESIGN.json": "41ab613726d5681a5461706afc5e5b7f9345aa24e27598ab4e149c28d8c43c16",
+    "assets/source/art/inventory_models_647/ammunition/DESIGN.json": "8c888cdec4affd2a0b3bb6fe257e377cefaaaf2ea4f1e085a2f9a4ee740d1715",
     "assets/source/art/pombero_455/DESIGN.json": "f66b4b190744155748aca7e92afaf8183c1acf6db8b64b295f3cf77b44eea025",
     "src/caelum/crafting/CaelumRecipeLearning.zs": "a02fa0c0bafdf03b93d3e9695343f5580277ac99f8fb7f60dc33b8b023f2c6ff",
     "src/caelum/data/hygiene_resources.textures": "554791a8da7242257380c50b64dcc801c23dc647a7caed4d43ec78b09e17ae99",

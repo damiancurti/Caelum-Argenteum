@@ -508,13 +508,13 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "41ab613726d5681a5461706afc5e5b7f9345aa24e27598ab4e149c28d8c43c16",
+    "DESIGN.json": "8c888cdec4affd2a0b3bb6fe257e377cefaaaf2ea4f1e085a2f9a4ee740d1715",
     "PROMPT.txt": "5235b6fdf9d877915e3522da4a3d0f44b6eaf15dd01c780d8d553bf7f45a1c74",
     "GENERATION_STATUS.json": "7919ddedc4e06608d9aecb30c4463b13b49b541a0ba4d1f1dc62940fdec7eb63"
   },
   "external_source_sha256": {
     "assets/source/art/elemental_518/MODELS.json": "08da944ff765fcb75c57b09e03540b97478589eb93f8d51b06254dc6ff03aa61",
-    "src/TEXTURES": "aef8d4629652b98d78e1d618e7903377ca2b055d18b2102d44a26b56cd4ae5f7",
+    "src/TEXTURES": "3bca7ec57039f40ef8987862a79abac7c64f768baab9c76713a53cfca720ae53",
     "src/graphics/caelum/icons/ca_arrow_ammo.png": "a921b29fd2eab24993ae16ac6962c0caaa9f1183b43eb1df9497587d03fd2a4b",
     "src/graphics/caelum/icons/ca_bolt_ammo.png": "9a493e3fd535c9f9f41ddf6b8a8d5fd0709ef7851368b9ddc247751ccfa647bc",
     "src/graphics/caelum/icons/ca_carbine_ammo.png": "8d7ef010bc87f32ac331b05c764eb07be8c152883e553ba977151d1032ece0d0",

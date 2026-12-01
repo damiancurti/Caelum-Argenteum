@@ -3,6 +3,14 @@
 // pero en las celdas quedan inertes, amistosos y sin contar como bajas.
 class CaelumPrisonerUnitario : CaelumCaella
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(65);
+        Super.Tick();
+        ApplyPaintedSprite(65);
+    }
+
     Default
     {
         Tag "$CA_PRISONER_UNITARIO_NAME";
@@ -86,6 +94,14 @@ class CaelumPrisonerUnitario : CaelumCaella
 
 class CaelumPrisonerFederal : CaelumRonnie
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(66);
+        Super.Tick();
+        ApplyPaintedSprite(66);
+    }
+
     Default
     {
         Tag "$CA_PRISONER_FEDERAL_NAME";
@@ -169,6 +185,14 @@ class CaelumPrisonerFederal : CaelumRonnie
 
 class CaelumPrisonerBestia : CaelumRulo
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(67);
+        Super.Tick();
+        ApplyPaintedSprite(67);
+    }
+
     Default
     {
         Tag "$CA_PRISONER_BESTIA_NAME";
@@ -252,6 +276,14 @@ class CaelumPrisonerBestia : CaelumRulo
 
 class CaelumPrisonerTarot : CaelumArgento
 {
+    mixin CaelumPaintedSprite;
+    override void Tick()
+    {
+        RestorePaintedSprite(68);
+        Super.Tick();
+        ApplyPaintedSprite(68);
+    }
+
     Default
     {
         Tag "$CA_PRISONER_TAROT_NAME";
