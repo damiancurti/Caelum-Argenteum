@@ -1,0 +1,88 @@
+{
+  "issue": 1013,
+  "version": "5.18.59",
+  "engine": "GZDoom 4.14.2",
+  "renderer": "Vulkan",
+  "sound": "-nosound",
+  "previous_delivery": {
+    "caelum_argenteum.ipk3": "996e0a4fd616984bbf60d1ce1490ff8939cbb6fd497b3498c3fb74b9cda2aaa9",
+    "caelum_art.pk3": "8d922358edc51381e5f89b39e4c0bf9f469ab37f42492983d5eb39543daebf17"
+  },
+  "final_delivery": {
+    "caelum_argenteum.ipk3": "996e0a4fd616984bbf60d1ce1490ff8939cbb6fd497b3498c3fb74b9cda2aaa9",
+    "caelum_art.pk3": "6f5924698f4ce1cad0ee4562287187b59321dbb5423be3aae11dfb15dc3d4e0e"
+  },
+  "archive_comparison": {
+    "caelum_argenteum.ipk3": {
+      "members": 24336,
+      "changed": []
+    },
+    "caelum_art.pk3": {
+      "members": 14592,
+      "changed": [
+        "graphics/caelum/equipment_illustrations/a0_2_t1.png",
+        "graphics/caelum/equipment_illustrations/a0_2_t2.png",
+        "graphics/caelum/equipment_illustrations/a0_2_t3.png",
+        "graphics/caelum/equipment_illustrations/a0_3_t1.png",
+        "graphics/caelum/equipment_illustrations/a0_3_t2.png",
+        "graphics/caelum/equipment_illustrations/a0_3_t3.png",
+        "graphics/caelum/equipment_illustrations/amulet_emerald_t1.png",
+        "graphics/caelum/equipment_illustrations/amulet_emerald_t2.png",
+        "graphics/caelum/equipment_illustrations/amulet_emerald_t3.png",
+        "graphics/caelum/equipment_illustrations/amulet_ruby_t1.png",
+        "graphics/caelum/equipment_illustrations/amulet_ruby_t2.png",
+        "graphics/caelum/equipment_illustrations/amulet_ruby_t3.png",
+        "graphics/caelum/equipment_illustrations/amulet_sapphire_t1.png",
+        "graphics/caelum/equipment_illustrations/amulet_sapphire_t2.png",
+        "graphics/caelum/equipment_illustrations/amulet_sapphire_t3.png",
+        "graphics/caelum/equipment_illustrations/amulet_topaz_t1.png",
+        "graphics/caelum/equipment_illustrations/amulet_topaz_t2.png",
+        "graphics/caelum/equipment_illustrations/amulet_topaz_t3.png",
+        "graphics/caelum/equipment_illustrations/objects/emerald_pendant-d55f96631d.png",
+        "graphics/caelum/equipment_illustrations/objects/opal_brooch-f5b854acc2.png",
+        "graphics/caelum/equipment_illustrations/objects/ruby_pendant-f342d10229.png",
+        "graphics/caelum/equipment_illustrations/objects/sapphire_pendant-ff1642ead6.png",
+        "graphics/caelum/equipment_illustrations/objects/topaz_pendant-9ba2493b3e.png",
+        "graphics/caelum/equipment_illustrations/seal_air_t1.png",
+        "graphics/caelum/equipment_illustrations/seal_air_t2.png",
+        "graphics/caelum/equipment_illustrations/seal_air_t3.png",
+        "graphics/caelum/equipment_illustrations/seal_earth_t1.png",
+        "graphics/caelum/equipment_illustrations/seal_earth_t2.png",
+        "graphics/caelum/equipment_illustrations/seal_earth_t3.png",
+        "graphics/caelum/equipment_illustrations/seal_fire_t1.png",
+        "graphics/caelum/equipment_illustrations/seal_fire_t2.png",
+        "graphics/caelum/equipment_illustrations/seal_fire_t3.png",
+        "graphics/caelum/equipment_illustrations/seal_quintessence_t1.png",
+        "graphics/caelum/equipment_illustrations/seal_quintessence_t2.png",
+        "graphics/caelum/equipment_illustrations/seal_quintessence_t3.png",
+        "graphics/caelum/equipment_illustrations/seal_water_t1.png",
+        "graphics/caelum/equipment_illustrations/seal_water_t2.png",
+        "graphics/caelum/equipment_illustrations/seal_water_t3.png",
+        "graphics/caelum/equipment_illustrations/w23_t1.png",
+        "graphics/caelum/equipment_illustrations/w23_t2.png",
+        "graphics/caelum/equipment_illustrations/w23_t3.png",
+        "graphics/caelum/equipment_illustrations/w24_t1.png",
+        "graphics/caelum/equipment_illustrations/w24_t2.png",
+        "graphics/caelum/equipment_illustrations/w24_t3.png"
+      ]
+    }
+  },
+  "journal_rows": 408,
+  "enlarged_selection_paths": 408,
+  "distinct_categories": 13,
+  "unchanged_cases_from_full_native_run": 364,
+  "recaptured_final_cases": 44,
+  "quick_use_textures": 31,
+  "mate_panels": 3,
+  "repair_preview": 129,
+  "dismantle_preview": 129,
+  "recaptured_repair_previews": 12,
+  "recaptured_dismantle_previews": 12,
+  "legacy_saves": {
+    "5.18.56": "The three lock items and silver key switched to their current world frames. The carried matching key still opens the padlock after the upgrade.",
+    "paired_token": "0fd52b9c1a91f4bb68ce7158082dfbab",
+    "5.18.54": "MAP01 loaded, displayed its Journal and saved again.",
+    "map01_input_sha256": "3b87a8e2c67881bbc663ddade311221fd01d11bec9055ca64457b2b3e8a42322"
+  },
+  "author_acceptance": "Pending CA1013-01"
+}
