@@ -5,17 +5,18 @@ class CaelumAtlasWildlife : Actor
     int Rest, Steps;
     virtual double Stride() { return 0; }
     virtual double RangeFromHome() { return 0; }
+    virtual int WildlifeRoll(int lo,int hi) { return Random[AtlasFauna](lo,hi); }
 
     override void PostBeginPlay()
     {
         Super.PostBeginPlay();
         Home=Pos.XY;
-        Rest=Random[AtlasFauna](2,9);
+        Rest=WildlifeRoll(2,9);
     }
     void Observe()
     {
         if(Rest>0){Rest--;return;}
-        Angle+=Random[AtlasFauna](-60,60);
+        Angle+=WildlifeRoll(-60,60);
         for(int p=0;p<MAXPLAYERS;p++)
         {
             if(!playeringame[p] || players[p].mo==null)continue;
@@ -26,14 +27,14 @@ class CaelumAtlasWildlife : Actor
                 break;
             }
         }
-        Steps=Random[AtlasFauna](12,36);
+        Steps=WildlifeRoll(12,36);
         SetStateLabel("Walk");
     }
     void Roam()
     {
         if(Steps<=0)
         {
-            Rest=Random[AtlasFauna](4,12);
+            Rest=WildlifeRoll(4,12);
             SetStateLabel("Spawn");
             return;
         }
@@ -45,7 +46,7 @@ class CaelumAtlasWildlife : Actor
             Angle=VectorAngle(back.X,back.Y);
             return;
         }
-        if(!TravelTo(next))Angle+=Random[AtlasFauna](90,160);
+        if(!TravelTo(next))Angle+=WildlifeRoll(90,160);
     }
 
     virtual bool TravelTo(Vector2 next)

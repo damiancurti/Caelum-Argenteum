@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.61** - 2026-12-01.
 
 ## 5.18.56 - Sprites from native models (#1007)
 
@@ -111,6 +111,8 @@ The bay coat, dark mane and tack follow the existing transport paintings. The st
 
 
 ## Native wildlife of the atlas
+
+The domestic series in `assets/campaign/DOMESTIC_FAUNA.json` adds three dog silhouettes (village dog, greyhound and mastiff), two cats (short-haired and Angora), three pigeons (rock, pouter and fantail) and four livestock profiles (ewe, ram, cow and pig). Each dog, cat and pigeon profile has two coat or plumage palettes. The original mesh generator sculpts eye sockets, toes or cloven hooves, mouth surfaces and breed-specific features. The shared exporter articulates the head, jaw and limbs. Run `python assets/generators/generate_domestic_fauna.py` to rebuild the meshes, skin atlases, runtime classes and eight-facing sprite sheets. Gallery stations 13–32 show the shipped models and skins. Page Up and Page Down select adjacent animals. J and K fix the closed and open mouth.
 
 Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, a locally authored texture and twelve matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
 

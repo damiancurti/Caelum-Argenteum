@@ -19,6 +19,7 @@ ANIMALS = [
     ('Caballo de montar', 'CaelumRidingHorse', 'CHRS', 'ABCD', 'caelum/data/transport_vehicles.modeldef', .4),
 ]
 NATIVE=json.loads((ROOT/'assets/campaign/ATLAS_NATIVE_FAUNA.json').read_bytes())['species']
+DOMESTIC=json.loads((ROOT/'assets/validation_domestic_fauna/framing.json').read_bytes())
 ANIMALS.extend((info['spanish'],'CaelumWild'+kind,info['sprite'],'ABCDEFGHIJKL',
                 'caelum/data/native_wildlife.modeldef',1) for kind,info in NATIVE.items())
 # Each row gives head and body X/Z/distance in the model's rendered map units.
@@ -28,6 +29,14 @@ FRAMING={
     7:(25.5,39,29,0,22,100),8:(27,8,31,-4,8,122),9:(3.7,4.8,7.0,0,3,16),
     10:(24,28,21,0,18,98),11:(24,30,22,0,19,99),12:(13,16,15,0,12,132),
 }
+PEDESTALS={9}
+for row in DOMESTIC:
+    prefix=next((name for key,name in (('Dog','Perro '),('Cat','Gato '),('Pigeon','Paloma ')) if row['key'].startswith(key)),'')
+    ANIMALS.append(((prefix+row['name']).capitalize(),'CaelumDomestic'+row['key'],row['sprite'],'ABCDEFGHIJKL',
+                    'caelum/data/domestic_fauna.modeldef',1))
+    FRAMING[len(ANIMALS)]=row['framing']
+    if row['pedestal']:
+        PEDESTALS.add(len(ANIMALS))
 COUNT=len(ANIMALS)
 WIDTH=160*COUNT
 FIRST_X=(160-WIDTH)//2
@@ -56,15 +65,17 @@ def room():
     for i,x in enumerate(range(FIRST_X,WIDTH//2,160)):
         entries.append(f'thing {{ x={x}; y=0; angle=330; height={48 if i==11 else 0}; type={26101+i}; id={301+i}; skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }}')
     entries.append(('thing { x=0; y=-OVERVIEW; angle=90; type=1; skill1=true; skill2=true; skill3=true; skill4=true; skill5=true; single=true; coop=true; dm=true; }').replace('OVERVIEW',str(OVERVIEW)))
-    # Lift the hornero to eye level on a small solid display block.
-    hx=FIRST_X+8*160
-    base_vertex=len(vertices);base_side=len(vertices)
-    entries.append('sector { heightfloor=36; heightceiling=160; texturefloor="FLAPARED"; textureceiling="FLATECH"; lightlevel=226; }')
-    for dx,dy in [(-6,-5),(-6,5),(6,5),(6,-5)]:
-        entries.append(f'vertex {{ x={hx+dx}; y={dy}; }}')
-    for j in range(4):
-        entries.extend(['sidedef { sector=1; }','sidedef { sector=0; texturebottom="FLAPARED"; }',
-                        f'linedef {{ v1={base_vertex+j}; v2={base_vertex+(j+1)%4}; sidefront={base_side+2*j}; sideback={base_side+2*j+1}; twosided=true; }}'])
+    for number,animal in enumerate(sorted(PEDESTALS)):
+        hx=FIRST_X+(animal-1)*160
+        base_vertex=len(vertices)+4*number
+        base_side=len(vertices)+8*number
+        entries.append('sector { heightfloor=36; heightceiling=160; texturefloor="FLAPARED"; textureceiling="FLATECH"; lightlevel=226; }')
+        width=6 if animal==9 else 12
+        for dx,dy in [(-width,-5),(-width,5),(width,5),(width,-5)]:
+            entries.append(f'vertex {{ x={hx+dx}; y={dy}; }}')
+        for j in range(4):
+            entries.extend([f'sidedef {{ sector={number+1}; }}','sidedef { sector=0; texturebottom="FLAPARED"; }',
+                            f'linedef {{ v1={base_vertex+j}; v2={base_vertex+(j+1)%4}; sidefront={base_side+2*j}; sideback={base_side+2*j+1}; twosided=true; }}'])
     return make_wad('\n'.join(entries))
 
 def label(base, number, name):
@@ -75,6 +86,8 @@ def label(base, number, name):
     d=ImageDraw.Draw(wall)
     font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',14)
     caption=f'{number}   {name}'
+    if d.textlength(caption,font=font)>146:
+        font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',11)
     width=int(d.textlength(caption,font=font))
     left=(160-width)//2
     d.rounded_rectangle((left-7,35,left+width+7,59),3,fill=(39,38,29),outline=(195,177,128))
@@ -83,7 +96,7 @@ def label(base, number, name):
     wall.save(out,format='PNG')
     return out.getvalue()
 
-def build(game_path):
+def build(game_path, domestic_sprites=False):
     OUT.mkdir(exist_ok=True,parents=True)
     script=['version "4.14.2"']
     models=[]
@@ -112,7 +125,8 @@ def build(game_path):
                 raise ValueError(f'Missing model for {source} in {game_path}')
             frames=''.join(letter for letter in frames if supports(block,sprite,letter))
             open_letter='K' if sprite=='B300' else 'C' if 'C' in frames else 'A'
-            models.append(re.sub(r'Model\s+'+source,'Model '+kind,block,count=1,flags=re.I))
+            if not domestic_sprites or i<=COUNT-len(DOMESTIC):
+                models.append(re.sub(r'Model\s+'+source,'Model '+kind,block,count=1,flags=re.I))
             script.append(f'class {kind} : Actor {{ Default {{ Scale {scale}; +NOINTERACTION +NOGRAVITY }} States {{ '
                           f'Spawn: {sprite} {frames} 8; Loop; JawClosed: {sprite} A -1; Stop; '
                           f'JawOpen: {sprite} {open_letter} -1; Stop; }} }}')
@@ -159,13 +173,14 @@ def build(game_path):
                 Console.Printf("FAUNARIO jaw=%d selection=%d",e.Args[0],selected);
                 return;
             }
-            if(e.Name!="fauna_ver" && e.Name!="fauna_giro") return;
+            if(e.Name!="fauna_ver" && e.Name!="fauna_giro" && e.Name!="fauna_paso") return;
             if(e.Name=="fauna_ver") selected=e.Args[0];
+            if(e.Name=="fauna_paso") selected=(selected+e.Args[0]+COUNT+1)%(COUNT+1);
             int i=selected; if(i<0 || i>COUNT) return;
             let p=players[e.Player].mo; if(p==null) return;
             players[e.Player].camera=p;
-            static const int distance[]={OVERVIEW,78,105,110,147,47,112,85,85,24,77,82,105};
-            static const int pitch[]={0,17,8,7,4,42,9,14,22,9,20,18,-9};
+            static const int distance[]={OVERVIEW,78,105,110,147,47,112,85,85,24,77,82,105,DISTANCES};
+            static const int pitch[]={0,17,8,7,4,42,9,14,22,9,20,18,-9,PITCHES};
             int x=i==0 ? 0 : FIRST_X+(i-1)*160;
             let itSubject=ActorIterator.Create(300+i);
             let subject=itSubject.Next();
@@ -177,7 +192,7 @@ def build(game_path):
             int count=0; for(int t=301;t<=300+COUNT;t++) {let it=ActorIterator.Create(t);if(it.Next()!=null)count++;}
             Console.Printf("FAUNARIO view=%d exhibits=%d", i,count);
           }
-        }'''.replace('FRAMING',', '.join(str(v) for i in range(1,COUNT+1) for v in FRAMING[i])).replace('COUNT',str(COUNT)).replace('FIRST_X',str(FIRST_X)).replace('OVERVIEW',str(OVERVIEW)))
+        }'''.replace('DISTANCES',','.join(str(row['distance']) for row in DOMESTIC)).replace('PITCHES',','.join(str(row['pitch']) for row in DOMESTIC)).replace('FRAMING',', '.join(str(v) for i in range(1,COUNT+1) for v in FRAMING[i])).replace('COUNT',str(COUNT)).replace('FIRST_X',str(FIRST_X)).replace('OVERVIEW',str(OVERVIEW)))
         hud_name='caelum/hud/CaelumHUDOverlay.zs'
         hud=game.read(hud_name).decode('utf8')
         hook=r'(override void RenderOverlay\(RenderEvent event\)\s*\{)'

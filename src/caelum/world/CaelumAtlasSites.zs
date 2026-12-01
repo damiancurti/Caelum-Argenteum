@@ -314,6 +314,7 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
             }
         }
         let site=CaelumAtlasSite.Journal();
+        CaelumDomesticAnimalRoster.Install();
         if(site!=null && site.PlantingRevision<1)
         {
             CaelumAtlasPlantings.Install(site.args[0]);

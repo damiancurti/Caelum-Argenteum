@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `cf308f16a5e63fd526c18792e6883cbe8d764953d4ebafd9226977d2eeeaf98c`. Locations include every definition; the last one per language wins.
+SHA-256: `e3b3d214871a4920dd6582b23fe794a7f68ddc3a95e3cb73d1dae67b197a3ef8`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -80,7 +80,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_DIALOGUE | 3 | CA_DIALOGUE_MORE | CA_DIALOGUE_RETURN |
 | CA_DINING | 5 | CA_DINING_PORTABLE_HINT | CA_DINING_SET_SMALL |
 | CA_DLG | 108 | CA_DLG_M01_ARGENTO_ACCEPT | CA_DLG_M01_WORKSHOP_RULO |
-| CA_DOMESTIC | 5 | CA_DOMESTIC_BATHTUB | CA_DOMESTIC_WATER_HINT |
+| CA_DOMESTIC | 25 | CA_DOMESTIC_BATHTUB | CA_DOMESTIC_WATER_HINT |
 | CA_DOOR | 7 | CA_DOOR_TRIAL_DISABLED | CA_DOOR_TRIAL_NOT_ENABLED |
 | CA_ECONOMY | 1 | CA_ECONOMY_TOTAL_MONEY | CA_ECONOMY_TOTAL_MONEY |
 | CA_EQUIPMENT | 84 | CA_EQUIPMENT_ACTION_BROKEN | CA_EQUIPMENT_STORAGE_NONE |

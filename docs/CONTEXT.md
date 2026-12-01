@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.61** - 2026-12-01.
+
+Domestic fauna: #1015.
 
 5.18.55–56: model materials and modular sprites (#1006–1007).
 

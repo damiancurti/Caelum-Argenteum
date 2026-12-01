@@ -17,6 +17,8 @@ sys.path.insert(0,str(ROOT))
 from atlas_save_compat import overlay_for
 sys.path.insert(0,str(ROOT/"assets/validation_v5_18_30"))
 from cohort import build_cohort
+sys.path.insert(0,str(ROOT/"assets/validation_v5_18_27"))
+from exhibit import COUNT as FAUNA_COUNT
 
 
 def siege_setup(game, directory, total):
@@ -118,7 +120,7 @@ def main():
         print("sala reúne a los jugadores y enemigos animados en una misma habitación.")
         print("gestos abre las animaciones del personaje modular.")
         print("ojos muestra al Lobizón. Probá ojos 68 para ver las siete cabezas del Tejú Jaguá.")
-        print("animales abre el faunario completo. animales 7 a animales 12 llevan a las seis especies nuevas.")
+        print(f"animales abre el faunario completo. animales 13 a animales {FAUNA_COUNT} llevan a las razas domésticas y al ganado.")
         print("Los guardados de esta prueba están en",folder)
         first_visit = "sala" if args.sala else "animales" if args.animales else ""
         while True:
@@ -143,8 +145,8 @@ def main():
             launch_config=config
             parts=key.split()
             if parts and parts[0]=="animales":
-                if len(parts)>2 or (len(parts)==2 and (not parts[1].isdecimal() or not 0<=int(parts[1])<=12)):
-                    print("Escribí animales o animales seguido del puesto, de 1 a 12.")
+                if len(parts)>2 or (len(parts)==2 and (not parts[1].isdecimal() or not 0<=int(parts[1])<=FAUNA_COUNT)):
+                    print(f"Escribí animales o animales seguido del puesto, de 1 a {FAUNA_COUNT}.")
                     continue
                 subprocess.run([sys.executable,"-X","utf8",str(ROOT/"assets/validation_v5_18_27/review.py"),
                                 "--game",str(game),"--animal",parts[1] if len(parts)==2 else "0"],cwd=ROOT)

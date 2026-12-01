@@ -17,6 +17,7 @@ def play(game, qa=False, initial=0):
               'crosshair 0','con_notifytime 0','vid_fps 0','bind q quit', 'bind m "netevent fauna_detalle 0"', 'bind v "netevent fauna_detalle 1"', 'bind j "netevent fauna_boca 0"', 'bind k "netevent fauna_boca 1"', 'bind r "netevent fauna_boca 2"', 'bind f "netevent fauna_giro 1"', 'bind l "netevent fauna_giro 2"', 'bind t "netevent fauna_giro 0"',
               *(f'bind {key} "netevent fauna_ver {i}"' for i,key in enumerate(["0","1","2","3","4","5","6","7","8","9","f10","f11","f12"][:COUNT+1]))]
     seq=['wait 60',f'netevent fauna_ver {initial}']
+    commands.extend(['bind pgdn "netevent fauna_paso 1"','bind pgup "netevent fauna_paso -1"'])
     if qa:
         for i in range(COUNT+1):
             if i:seq.append(f'netevent fauna_ver {i}')
@@ -46,17 +47,13 @@ def play(game, qa=False, initial=0):
     log=folder/('motor-'+str(time.time_ns())+'.log')
     args=[engine,'-noautoload','-nosound','-window','-width','1280','-height','720','-config',str(ini),'-savedir',str(folder),'-shotdir',str(folder),
           '-iwad',str(game),'-file',str(OUT/'faunario.pk3'),'+logfile',str(log),'+map','FAUNARIO','+exec',str(cfg)]
-    with (folder/'consola.log').open('wb') as output:
-        proc=subprocess.Popen(args,cwd=folder,stdout=output,stderr=output)
-        until=time.monotonic()+100
-        while proc.poll() is None:
-            if qa:
-                contents=log.read_text('utf8',errors='replace') if log.exists() else ''
-                if any(x in contents for x in ('Script error','VM execution aborted','Execution could not continue','Fatal error')) or time.monotonic()>until:
-                    proc.terminate()
-                    break
-            time.sleep(.35)
-        status=proc.wait()
+    if qa:
+        sys.path.insert(0,str(ROOT/'assets/validation_urban_door_visibility'))
+        from check_street_views import run_private
+        status=run_private(args,folder,log,time.monotonic()+100+3*COUNT)
+    else:
+        with (folder/'consola.log').open('wb') as output:
+            status=subprocess.run(args,cwd=folder,stdout=output,stderr=output).returncode
     if qa:
         report=log.read_text('utf8',errors='replace')
         views=re.findall(r'FAUNARIO view=(\d+) exhibits=(\d+)',report)
@@ -77,12 +74,13 @@ def main():
     parser.add_argument('--game',type=Path)
     parser.add_argument('--prueba',action='store_true')
     parser.add_argument('--animal',type=int,choices=range(COUNT+1),default=0)
+    parser.add_argument('--sprites',action='store_true',help='Show the domestic fallback sprites in their ordinary world poses.')
     args=parser.parse_args()
     version=re.search(r'Current release:\s*(\d+\.\d+\.\d+[a-z]?)',(ROOT/'README.md').read_text('utf8'))[1]
     game=(args.game or ROOT/f'build/CaelumArgenteum-{version}-animales/caelum_argenteum.ipk3').resolve()
     if not game.is_file() and not args.game:
         subprocess.run([sys.executable,str(ROOT/'build_release.py'),'--output',str(game.parent)],check=True)
-    build(game)
+    build(game,args.sprites)
     if args.prueba:
         play(game,True)
         return
@@ -94,14 +92,14 @@ def main():
         print('0  Sala completa')
         for i,(name,*_) in enumerate(ANIMALS,1):
             print(f'{i}  {name}')
-        print('\nEn el juego podés caminar, usar 0–9 o F10–F12 para acercarte y pulsar Q para volver acá.\nAudio apagado.',flush=True)
+        print('\nAv Pág y Re Pág recorren todos los animales. 0–9 y F10–F12 eligen los primeros. Q vuelve a esta terminal.\nAudio apagado.',flush=True)
         print('F = frente   L = lateral   T = tres cuartos',flush=True)
         print('M = primer plano de la boca   V = vista desde arriba   L = volver al perfil del cuerpo',flush=True)
         print('J = cerrar boca   K = abrir boca   R = reanudar el movimiento',flush=True)
         play(game,initial=args.animal)
         while True:
             try:
-                cmd=input('\nEnter para reabrir, 1–12 para elegir un animal, o salir > ').strip().lower()
+                cmd=input(f'\nEnter para reabrir, 1–{COUNT} para elegir un animal, o salir > ').strip().lower()
             except (EOFError,KeyboardInterrupt):
                 break
             if cmd in ('q','salir'):
@@ -109,7 +107,7 @@ def main():
             if cmd=='' or cmd in {str(i) for i in range(COUNT+1)}:
                 play(game,initial=int(cmd or '0'))
             else:
-                print('Usá un número de 0 a 12, Enter o salir.')
+                print(f'Usá un número de 0 a {COUNT}, Enter o salir.')
     finally:
         wake(0x80000000)
 if __name__=='__main__':

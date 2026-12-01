@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.56** - 2026-12-01.
+Documentation version: **5.18.61** - 2026-12-01.
+
+## 5.18.61 - Domestic animals and livestock (#1015)
+
+The author can review breeds and coats at stations 13–32 in the muted animal gallery and inspect the populated streets and farms listed in the domestic catalogue. Track this visual review under CA1015-01.
 
 ## 5.18.30 - Siege population measurements (#953)
 

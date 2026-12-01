@@ -95,7 +95,7 @@ def split_mouth(mesh, kind):
     mesh.faces=faces
 
 
-def build_model(kind, sprite_dir=None, species=None):
+def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
     mesh = Mesh()
     joints = {}
     def oval(center, radii, color=0, part="body", rings=6, sides=12):
@@ -162,7 +162,7 @@ def build_model(kind, sprite_dir=None, species=None):
             leg(9,side*5.8,28,8,14,10,1.55,2.7)
             leg(-13,side*6,28,-17,14,-14,1.6,3.2)
     if species is not None:
-        sculpt(kind,mesh,joints)
+        (artisan.sculpt if artisan else sculpt)(kind,mesh,joints)
     # The six original swatches and the oral tissues share one atlas. UVs remain inside
     # their swatch so texture filtering never mixes fur with eyes or hooves.
     palette=[*(species["palette"] if species else PALETTES[kind]),*MOUTH_COLORS]
@@ -203,6 +203,8 @@ def build_model(kind, sprite_dir=None, species=None):
     def rotate(x,z,ox,oz,angle):
         c,s=math.cos(angle),math.sin(angle)
         return ox+(x-ox)*c-(z-oz)*s,oz+(x-ox)*s+(z-oz)*c
+    posing=artisan.pose if artisan else pose_native_anatomy
+    moving=artisan.move if artisan else move_attachment
     frames=[]
     for frame in range(12):
         walking=frame>=4;phase=2*math.pi*((frame-4)/8 if walking else frame/4)
@@ -212,7 +214,7 @@ def build_model(kind, sprite_dir=None, species=None):
         points=[]
         for (x,y,z),part in zip(mesh.vertices,mesh.parts):
             if species and (part in ("head","jaw") or part.startswith("caiman_limb")):
-                x,y,z=pose_native_anatomy(kind,part,x,y,z,phase,walking)
+                x,y,z=posing(kind,part,x,y,z,phase,walking)
             if kind in JAWS and part=="jaw":
                 weight=max(0,min(1,(x-jaw_x)/blend))
                 x,z=rotate(x,z,jaw_x,jaw_z,-gape*weight*weight*(3-2*weight))
@@ -230,7 +232,7 @@ def build_model(kind, sprite_dir=None, species=None):
                 ox,oz=species["pivot"] if species else {"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
                 x,z=rotate(x,z,ox,oz,math.sin(phase)*(.038 if walking else .065))
             if species:
-                x,y,z=move_attachment(kind,part,x,y,z,phase,walking)
+                x,y,z=moving(kind,part,x,y,z,phase,walking)
             if not part.startswith(("leg","caiman_limb")):
                 z+=.4*math.sin(phase*(2 if walking else 1))
             points.append((x,y,max(.1,z)))
