@@ -300,7 +300,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "59f6d7b0ffde265e6bb2a9b24fc3e5655ee619db39822447031f767071652b2e",
+    "DESIGN.json": "8fbf4a335cef7fb3dfae86f22eae566ef5def078e83e3cafaf61f3c0094a7978",
     "PROVENANCE.json": "0ec3c4ba343d6fdb339473c64dfb044738e1d0bbf494ad5ed299e12479008426"
   },
   "external_source_sha256": {
@@ -311,7 +311,7 @@
     "src/graphics/caelum/icons/materials/ca_material_steel_ingot.png": "353901f4271eaa64e05628b638e2eb3bf799b9f4dcf0bf729e55e46634f9d99a",
     "src/graphics/caelum/icons/materials/ca_material_silver_ingot.png": "d8a652358b9d98322b70e5eb5987a0af3d366e3d352bedb07d301007a5a3d340",
     "src/graphics/caelum/icons/materials/ca_material_gold_ingot.png": "bc95b522850d0ea81d0c059742f102ef9e5c20f015450a1043fbe7a89840268e",
-    "assets/source/art/inventory_models_647/documents/DESIGN.json": "4d8c82575d43f5df44d2d3c756a763f7b13829a94444a7f2ed2f25462742a907",
+    "assets/source/art/inventory_models_647/documents/DESIGN.json": "1d8baace897f3a786c92c7f1210a1f2e6818258f3e80582d1ef48519e4754dbf",
     "src/caelum/core/CaelumConstants.zs": "08f5510cbf0dd058f9e45b3a46cc9fc0438c63dcdcc9769dbb60ef0a46d65dd4",
     "src/caelum/equipment/CaelumSpecialItems.zs": "17e80ee4c5f210dd7336c6ff874c96e38a34974c6be00e03135446444a8b3d04",
     "src/TEXTURES": "3bca7ec57039f40ef8987862a79abac7c64f768baab9c76713a53cfca720ae53"
