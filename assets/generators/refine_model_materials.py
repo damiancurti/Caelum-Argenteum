@@ -181,6 +181,14 @@ def groups():
         for n, info in json.loads(spec.read_bytes()).get("materials",{}).items():
             if role(n) and isinstance(info,dict) and "texture" in info:
                 ground.setdefault(SRC/info["texture"],{})[tuple(info["rect_pixels"])] = n
+    # These SurfaceSkin pages supersede the embedded material on dropped
+    # T2/T3 items. Use the existing specular footprint to chase the metal
+    # without spreading silver/gold onto the backing, wood or gemstone.
+    for path in sorted((MODELS/"inventory/ground_tiers").glob("*.png")):
+        if path.stem.endswith("_spec"):
+            continue
+        with Image.open(path) as im:
+            yield path, 0, [("metal",(0,0,*im.size))]
     for path, mats in sorted(ground.items()):
         yield path, 0, [(n,rect) for rect,n in mats.items()]
 
@@ -191,12 +199,18 @@ def generate(check=False):
     for source, family, cells in groups():
         target = OUTPUT / source.relative_to(SRC)
         digest = sha256(source.read_bytes()).digest()
+        if source.parent.name=="ground_tiers":
+            digest += sha256(source.with_stem(source.stem+"_spec").read_bytes()).digest()
         key = digest, family, tuple((m,tuple(b)) for m,b in cells)
         if key not in cached:
             with Image.open(source) as original:
                 im = original.convert("RGBA")
+            base = im.copy() if source.parent.name=="ground_tiers" else None
             for material, box in cells:
                 finish(im,box,material,family)
+            if base is not None:
+                with Image.open(source.with_stem(source.stem+"_spec")) as mask:
+                    im = Image.composite(im,base,mask.convert("L"))
             out = BytesIO()
             im.save(out,"PNG",compress_level=6)
             cached[key] = out.getvalue()
