@@ -15,3 +15,6 @@ Open the Journal inventory and inspect ammunition, a material, a consumable, coi
 
 CA1014-01 | 5.18.60 | #1014
 With both release archives together, open the world gallery from README. Switch pieces with Page Up and Page Down and rotate with R. Compare trees, shrubs, rock strata, attached ore, cabinet panels, seat backs and raw or cut minerals. Inspect a house or atlas map afterward. Expect distinguishable three-dimensional forms and the same usable furniture or harvestable resource.
+
+CA1015-01 | 5.18.61 | #1015
+Open the muted animal gallery from the atlas terminal with animales 13. Use Page Down through station 32, M for the head and J/K for the closed/open mouth. Review the domestic silhouettes, colours and walking poses. Check the corral and dairy on sheets 7?9 and the new town animals near the published neighbourhoods.

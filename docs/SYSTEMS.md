@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.60** - 2026-12-01.
+Documentation version: **5.18.61** - 2026-12-01.
 
 ## 5.18.60 - Appearance of placed scenery and materials (#1014)
 
@@ -32,6 +32,8 @@ follow the native water surface; condors glide over their home territory.
 The species catalogue records the scientific names, habitat sheets and
 original mesh profiles. The atlas places the six additions once per visited
 sheet through wildlife revision 2, including when loading a revision 1 save.
+Dogs, cats and domestic pigeons live in the town neighbourhoods of Barracas, Buenos Aires, Córdoba, Mendoza and the Quebrada. Sheep, a ram, cows and pigs inhabit the relay corral, sorting pens and dairy on sheets 7–9. The 28 animals share the existing passive observation, movement and retreat rules. Their own random stream leaves wild population decisions independent. The map-local domestic roster installs each published slot once, including in a previously visited hub. A saved animal retains its coat, home, facing, position and progress through its rest or walk.
+
 
 ## Siege visibility and environmental contact (#1012)
 

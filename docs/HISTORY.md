@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.60** - 2026-12-01.
+Documentation version: **5.18.61** - 2026-12-01.
+
+## 5.18.61 - Domestic animals and livestock (#1015)
+
+The farm and town catalogue adds seven kinds of animal in 20 appearances. It uses 12 original meshes, each with a recessed eye, an articulated mouth, four idle poses and eight walking poses. The same poses supply 1,920 directional sprite views. GZDoom 4.14.2 found the 28 inhabitants across ten destinations and displayed all 32 gallery stations. A 5.18.56 relay-corral save gained one ewe and one ram. Saving again after moving the ewe preserved its position, facing and movement state across reload. The visual review at stations 13–32 awaits the author.
 
 ## 5.18.60 - Placed scenery and mineral forms (#1014)
 

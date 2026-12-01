@@ -1,0 +1,419 @@
+Model CaelumDomesticDogCriolloTawny
+{
+    Path "models/caelum/fauna"
+    Model 0 "dogcriollo.md3"
+    Skin 0 "dogcriollo.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D001 A 0 0
+    FrameIndex D001 B 0 1
+    FrameIndex D001 C 0 2
+    FrameIndex D001 D 0 3
+    FrameIndex D001 E 0 4
+    FrameIndex D001 F 0 5
+    FrameIndex D001 G 0 6
+    FrameIndex D001 H 0 7
+    FrameIndex D001 I 0 8
+    FrameIndex D001 J 0 9
+    FrameIndex D001 K 0 10
+    FrameIndex D001 L 0 11
+}
+
+Model CaelumDomesticDogCriolloBlack
+{
+    Path "models/caelum/fauna"
+    Model 0 "dogcriollo.md3"
+    Skin 0 "dogcriollo_black.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D002 A 0 0
+    FrameIndex D002 B 0 1
+    FrameIndex D002 C 0 2
+    FrameIndex D002 D 0 3
+    FrameIndex D002 E 0 4
+    FrameIndex D002 F 0 5
+    FrameIndex D002 G 0 6
+    FrameIndex D002 H 0 7
+    FrameIndex D002 I 0 8
+    FrameIndex D002 J 0 9
+    FrameIndex D002 K 0 10
+    FrameIndex D002 L 0 11
+}
+
+Model CaelumDomesticDogGreyhoundFawn
+{
+    Path "models/caelum/fauna"
+    Model 0 "doggreyhound.md3"
+    Skin 0 "doggreyhound.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D003 A 0 0
+    FrameIndex D003 B 0 1
+    FrameIndex D003 C 0 2
+    FrameIndex D003 D 0 3
+    FrameIndex D003 E 0 4
+    FrameIndex D003 F 0 5
+    FrameIndex D003 G 0 6
+    FrameIndex D003 H 0 7
+    FrameIndex D003 I 0 8
+    FrameIndex D003 J 0 9
+    FrameIndex D003 K 0 10
+    FrameIndex D003 L 0 11
+}
+
+Model CaelumDomesticDogGreyhoundBrindle
+{
+    Path "models/caelum/fauna"
+    Model 0 "doggreyhound.md3"
+    Skin 0 "doggreyhound_brindle.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D004 A 0 0
+    FrameIndex D004 B 0 1
+    FrameIndex D004 C 0 2
+    FrameIndex D004 D 0 3
+    FrameIndex D004 E 0 4
+    FrameIndex D004 F 0 5
+    FrameIndex D004 G 0 6
+    FrameIndex D004 H 0 7
+    FrameIndex D004 I 0 8
+    FrameIndex D004 J 0 9
+    FrameIndex D004 K 0 10
+    FrameIndex D004 L 0 11
+}
+
+Model CaelumDomesticDogMastiffPied
+{
+    Path "models/caelum/fauna"
+    Model 0 "dogmastiff.md3"
+    Skin 0 "dogmastiff.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D005 A 0 0
+    FrameIndex D005 B 0 1
+    FrameIndex D005 C 0 2
+    FrameIndex D005 D 0 3
+    FrameIndex D005 E 0 4
+    FrameIndex D005 F 0 5
+    FrameIndex D005 G 0 6
+    FrameIndex D005 H 0 7
+    FrameIndex D005 I 0 8
+    FrameIndex D005 J 0 9
+    FrameIndex D005 K 0 10
+    FrameIndex D005 L 0 11
+}
+
+Model CaelumDomesticDogMastiffSable
+{
+    Path "models/caelum/fauna"
+    Model 0 "dogmastiff.md3"
+    Skin 0 "dogmastiff_sable.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D006 A 0 0
+    FrameIndex D006 B 0 1
+    FrameIndex D006 C 0 2
+    FrameIndex D006 D 0 3
+    FrameIndex D006 E 0 4
+    FrameIndex D006 F 0 5
+    FrameIndex D006 G 0 6
+    FrameIndex D006 H 0 7
+    FrameIndex D006 I 0 8
+    FrameIndex D006 J 0 9
+    FrameIndex D006 K 0 10
+    FrameIndex D006 L 0 11
+}
+
+Model CaelumDomesticCatShorthairTabby
+{
+    Path "models/caelum/fauna"
+    Model 0 "catshorthair.md3"
+    Skin 0 "catshorthair.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D007 A 0 0
+    FrameIndex D007 B 0 1
+    FrameIndex D007 C 0 2
+    FrameIndex D007 D 0 3
+    FrameIndex D007 E 0 4
+    FrameIndex D007 F 0 5
+    FrameIndex D007 G 0 6
+    FrameIndex D007 H 0 7
+    FrameIndex D007 I 0 8
+    FrameIndex D007 J 0 9
+    FrameIndex D007 K 0 10
+    FrameIndex D007 L 0 11
+}
+
+Model CaelumDomesticCatShorthairTuxedo
+{
+    Path "models/caelum/fauna"
+    Model 0 "catshorthair.md3"
+    Skin 0 "catshorthair_tuxedo.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D008 A 0 0
+    FrameIndex D008 B 0 1
+    FrameIndex D008 C 0 2
+    FrameIndex D008 D 0 3
+    FrameIndex D008 E 0 4
+    FrameIndex D008 F 0 5
+    FrameIndex D008 G 0 6
+    FrameIndex D008 H 0 7
+    FrameIndex D008 I 0 8
+    FrameIndex D008 J 0 9
+    FrameIndex D008 K 0 10
+    FrameIndex D008 L 0 11
+}
+
+Model CaelumDomesticCatAngoraCream
+{
+    Path "models/caelum/fauna"
+    Model 0 "catangora.md3"
+    Skin 0 "catangora.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D009 A 0 0
+    FrameIndex D009 B 0 1
+    FrameIndex D009 C 0 2
+    FrameIndex D009 D 0 3
+    FrameIndex D009 E 0 4
+    FrameIndex D009 F 0 5
+    FrameIndex D009 G 0 6
+    FrameIndex D009 H 0 7
+    FrameIndex D009 I 0 8
+    FrameIndex D009 J 0 9
+    FrameIndex D009 K 0 10
+    FrameIndex D009 L 0 11
+}
+
+Model CaelumDomesticCatAngoraBlue
+{
+    Path "models/caelum/fauna"
+    Model 0 "catangora.md3"
+    Skin 0 "catangora_blue.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D010 A 0 0
+    FrameIndex D010 B 0 1
+    FrameIndex D010 C 0 2
+    FrameIndex D010 D 0 3
+    FrameIndex D010 E 0 4
+    FrameIndex D010 F 0 5
+    FrameIndex D010 G 0 6
+    FrameIndex D010 H 0 7
+    FrameIndex D010 I 0 8
+    FrameIndex D010 J 0 9
+    FrameIndex D010 K 0 10
+    FrameIndex D010 L 0 11
+}
+
+Model CaelumDomesticPigeonRockBlue
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeonrock.md3"
+    Skin 0 "pigeonrock.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D011 A 0 0
+    FrameIndex D011 B 0 1
+    FrameIndex D011 C 0 2
+    FrameIndex D011 D 0 3
+    FrameIndex D011 E 0 4
+    FrameIndex D011 F 0 5
+    FrameIndex D011 G 0 6
+    FrameIndex D011 H 0 7
+    FrameIndex D011 I 0 8
+    FrameIndex D011 J 0 9
+    FrameIndex D011 K 0 10
+    FrameIndex D011 L 0 11
+}
+
+Model CaelumDomesticPigeonRockRed
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeonrock.md3"
+    Skin 0 "pigeonrock_red.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D012 A 0 0
+    FrameIndex D012 B 0 1
+    FrameIndex D012 C 0 2
+    FrameIndex D012 D 0 3
+    FrameIndex D012 E 0 4
+    FrameIndex D012 F 0 5
+    FrameIndex D012 G 0 6
+    FrameIndex D012 H 0 7
+    FrameIndex D012 I 0 8
+    FrameIndex D012 J 0 9
+    FrameIndex D012 K 0 10
+    FrameIndex D012 L 0 11
+}
+
+Model CaelumDomesticPigeonCropperBlack
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeoncropper.md3"
+    Skin 0 "pigeoncropper.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D013 A 0 0
+    FrameIndex D013 B 0 1
+    FrameIndex D013 C 0 2
+    FrameIndex D013 D 0 3
+    FrameIndex D013 E 0 4
+    FrameIndex D013 F 0 5
+    FrameIndex D013 G 0 6
+    FrameIndex D013 H 0 7
+    FrameIndex D013 I 0 8
+    FrameIndex D013 J 0 9
+    FrameIndex D013 K 0 10
+    FrameIndex D013 L 0 11
+}
+
+Model CaelumDomesticPigeonCropperPied
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeoncropper.md3"
+    Skin 0 "pigeoncropper_pied.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D014 A 0 0
+    FrameIndex D014 B 0 1
+    FrameIndex D014 C 0 2
+    FrameIndex D014 D 0 3
+    FrameIndex D014 E 0 4
+    FrameIndex D014 F 0 5
+    FrameIndex D014 G 0 6
+    FrameIndex D014 H 0 7
+    FrameIndex D014 I 0 8
+    FrameIndex D014 J 0 9
+    FrameIndex D014 K 0 10
+    FrameIndex D014 L 0 11
+}
+
+Model CaelumDomesticPigeonFantailWhite
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeonfantail.md3"
+    Skin 0 "pigeonfantail.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D015 A 0 0
+    FrameIndex D015 B 0 1
+    FrameIndex D015 C 0 2
+    FrameIndex D015 D 0 3
+    FrameIndex D015 E 0 4
+    FrameIndex D015 F 0 5
+    FrameIndex D015 G 0 6
+    FrameIndex D015 H 0 7
+    FrameIndex D015 I 0 8
+    FrameIndex D015 J 0 9
+    FrameIndex D015 K 0 10
+    FrameIndex D015 L 0 11
+}
+
+Model CaelumDomesticPigeonFantailBronze
+{
+    Path "models/caelum/fauna"
+    Model 0 "pigeonfantail.md3"
+    Skin 0 "pigeonfantail_bronze.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D016 A 0 0
+    FrameIndex D016 B 0 1
+    FrameIndex D016 C 0 2
+    FrameIndex D016 D 0 3
+    FrameIndex D016 E 0 4
+    FrameIndex D016 F 0 5
+    FrameIndex D016 G 0 6
+    FrameIndex D016 H 0 7
+    FrameIndex D016 I 0 8
+    FrameIndex D016 J 0 9
+    FrameIndex D016 K 0 10
+    FrameIndex D016 L 0 11
+}
+
+Model CaelumDomesticEweCream
+{
+    Path "models/caelum/fauna"
+    Model 0 "ewe.md3"
+    Skin 0 "ewe.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D017 A 0 0
+    FrameIndex D017 B 0 1
+    FrameIndex D017 C 0 2
+    FrameIndex D017 D 0 3
+    FrameIndex D017 E 0 4
+    FrameIndex D017 F 0 5
+    FrameIndex D017 G 0 6
+    FrameIndex D017 H 0 7
+    FrameIndex D017 I 0 8
+    FrameIndex D017 J 0 9
+    FrameIndex D017 K 0 10
+    FrameIndex D017 L 0 11
+}
+
+Model CaelumDomesticRamBrown
+{
+    Path "models/caelum/fauna"
+    Model 0 "ram.md3"
+    Skin 0 "ram.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D018 A 0 0
+    FrameIndex D018 B 0 1
+    FrameIndex D018 C 0 2
+    FrameIndex D018 D 0 3
+    FrameIndex D018 E 0 4
+    FrameIndex D018 F 0 5
+    FrameIndex D018 G 0 6
+    FrameIndex D018 H 0 7
+    FrameIndex D018 I 0 8
+    FrameIndex D018 J 0 9
+    FrameIndex D018 K 0 10
+    FrameIndex D018 L 0 11
+}
+
+Model CaelumDomesticCowOvero
+{
+    Path "models/caelum/fauna"
+    Model 0 "cow.md3"
+    Skin 0 "cow.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D019 A 0 0
+    FrameIndex D019 B 0 1
+    FrameIndex D019 C 0 2
+    FrameIndex D019 D 0 3
+    FrameIndex D019 E 0 4
+    FrameIndex D019 F 0 5
+    FrameIndex D019 G 0 6
+    FrameIndex D019 H 0 7
+    FrameIndex D019 I 0 8
+    FrameIndex D019 J 0 9
+    FrameIndex D019 K 0 10
+    FrameIndex D019 L 0 11
+}
+
+Model CaelumDomesticPigRose
+{
+    Path "models/caelum/fauna"
+    Model 0 "pig.md3"
+    Skin 0 "pig.png"
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex D020 A 0 0
+    FrameIndex D020 B 0 1
+    FrameIndex D020 C 0 2
+    FrameIndex D020 D 0 3
+    FrameIndex D020 E 0 4
+    FrameIndex D020 F 0 5
+    FrameIndex D020 G 0 6
+    FrameIndex D020 H 0 7
+    FrameIndex D020 I 0 8
+    FrameIndex D020 J 0 9
+    FrameIndex D020 K 0 10
+    FrameIndex D020 L 0 11
+}

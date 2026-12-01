@@ -1,0 +1,36 @@
+{
+  "provenance": "Original project-authored domestic animal silhouettes and coat studies. Locomotion reuses the neutral atlas runtime.",
+  "movement": {
+    "DogCriollo": "ManedWolf", "DogGreyhound": "ManedWolf", "DogMastiff": "ManedWolf",
+    "CatShorthair": "Capybara", "CatAngora": "Capybara",
+    "PigeonRock": "Hornero", "PigeonCropper": "Hornero", "PigeonFantail": "Hornero",
+    "Ewe": "Guanaco", "Ram": "Guanaco", "Cow": "Guanaco", "Pig": "Capybara"
+  },
+  "homes_description": "Each map stores an ordered list of [coat identity, world x, world y, facing degrees]. Published slot indices are permanent. The cattle, sheep and pigs use the relay corral (7), livestock pens (8) and dairy (9). The other animals live in street neighbourhoods.",
+  "homes": {
+    "CABARRAS": [["DogCriolloTawny",-2975,-17567,105],["CatShorthairTabby",445,973,195],["PigeonRockBlue",-2587,-3121,135]],
+    "CABAPLAN": [["DogMastiffPied",8494,-7962,75],["CatAngoraCream",3054,-2639,195],["PigeonCropperBlack",-914,737,225]],
+    "CAAT15": [["DogGreyhoundBrindle",1419,-861,345],["CatShorthairTuxedo",8510,-8730,120],["PigeonFantailWhite",3487,-4844,75]],
+    "CAAT27": [["DogGreyhoundFawn",-12362,-8903,135],["CatAngoraBlue",-6821,-1228,105],["PigeonRockRed",3988,1214,315]],
+    "CAAT33": [["DogCriolloBlack",-5911,-1908,15],["CatShorthairTabby",2455,1792,195],["PigeonCropperPied",-11928,-6578,105]],
+    "CAAT07": [["EweCream",24943,750,75],["RamBrown",25122,80,315]],
+    "CAAT08": [["EweCream",9366,6559,255],["PigRose",24115,-5170,165]],
+    "CAAT09": [["CowOvero",-7442,-2389,75],["CowOvero",-25497,-4654,135],["PigRose",-25110,-5324,285]],
+    "CABAIRES": [["DogMastiffSable",2031,1604,255],["CatAngoraBlue",3288,2176,0],["PigeonFantailBronze",2184,3408,90]],
+    "MAP03": [["DogCriolloTawny",-25208,3774,60],["CatShorthairTuxedo",-12216,-9538,60],["PigeonRockBlue",-26424,3774,60]]
+  },
+  "coats": {
+    "DogCriollo": [["Tawny", "criollo bayo", "tawny village dog", ["a96f41","e6ca9d","624636","29272a","a17b46","45352a"]], ["Black", "criollo negro y fuego", "black-and-tan village dog", ["353337","ad754b","29282b","1f1c1b","8a6942","332f2c"]]],
+    "DogGreyhound": [["Fawn", "galgo leonado", "fawn greyhound", ["bc9269","e4cfb3","886c59","282424","967742","655144"]], ["Brindle", "galgo atigrado", "brindle greyhound", ["976a46","d9bc92","594135","282322","a28051","4e4034"]]],
+    "DogMastiff": [["Pied", "mastín pío", "pied mastiff", ["d4c6a8","eee1c0","5a4538","302829","947642","574940"]], ["Sable", "mastín oscuro", "sable mastiff", ["816749","ac9071","443a32","292623","9a7745","483a32"]]],
+    "CatShorthair": [["Tabby", "criollo atigrado", "tabby shorthair", ["a38a66","dcbe92","5e503e","302923","a59a45","78634d"]], ["Tuxedo", "criollo bicolor", "tuxedo shorthair", ["3d3d40","e7ddc8","2e2c2b","32272a","a39960","665853"]]],
+    "CatAngora": [["Cream", "angora crema", "cream Angora", ["dbc299","f1ddb4","c2a77c","504139","8d9e65","ad967e"]], ["Blue", "angora azul", "blue Angora", ["7f8c9a","b4bac0","616c79","342f36","9c9f58","575a62"]]],
+    "PigeonRock": [["Blue", "común azul barrada", "blue-barred rock pigeon", ["84939e","b6b9b2","515963","242328","9a7548","845a55"]], ["Red", "común rojiza", "ash-red rock pigeon", ["ab8178","d3b6a2","795957","2a2527","ca8b4b","91635c"]]],
+    "PigeonCropper": [["Black", "buchona negra", "black pouter", ["424b50","93978e","34383d","242427","b78a52","815958"]], ["Pied", "buchona pinta", "pied pouter", ["d6cfc1","eee5d6","59575a","302a2a","a97f45","9a7370"]]],
+    "PigeonFantail": [["White", "colipava blanca", "white fantail", ["d9d5c9","ede9da","aba9a2","28292b","8b6b45","ab7271"]], ["Bronze", "colipava bronce", "bronze fantail", ["98725d","c5a98b","665148","292624","b18e55","956963"]]],
+    "Ewe": [["Cream", "oveja", "ewe", ["bfad90","ddceb3","9c8b74","37322c","a28c57","665744"]]],
+    "Ram": [["Brown", "carnero", "ram", ["8b7965","b7a384","655647","302d28","ac9465","70604d"]]],
+    "Cow": [["Overo", "vaca overa", "pied cow", ["c3aa8a","dfccad","76513e","342b2b","9b8450","b08777"]]],
+    "Pig": [["Rose", "cerdo", "pig", ["bf8e80","d5a998","98695f","473634","ac855c","896c61"]]]
+  }
+}
