@@ -1,6 +1,25 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.57** - 2026-12-01.
+Documentation version: **5.18.58** - 2026-12-01.
+
+## 5.18.58 - Siege troop profiles, scoped sight and contact clocks (#1012)
+
+The southern-gate profile covers 298 simulation tics in a mature, seeded siege. Mandinga troops issued 406,238 native sight checks and the defenders issued 111,431. Of 84,341 repeated observer/target pairs within one tic, 40 moved between checks. An endpoint-only cache failed to notice the gate closing during the same tic. A shortcut based on equal raw concentrations also failed to advance divergent exposures and propagate a fresh dose along a contact chain. Both counterexamples remain separate from the production code.
+
+Scoped observation reuse reduced native vision checks from 517,669 to 487,866 (5.8%). The tighter distance bound alone preserved all 517,669 native sight checks and rejected 104,441 more distant bodies before the subsequent tests. Mandinga accounted for 29,767 of the 29,803 eliminated sight calls.
+
+In an ordinary full deployment, sharing the timestamp of a native structural contact reduced thermal-world lookups from 2,367,924 to 1,321,944 and clock conversions from 1,704,700 to 658,720. Both builds performed 218,903 ambient settlements and 522,990 individual part transfers. The seeded invisible-target regression sampled 128 observation pairs. CA1012-SIEGE-01 covers the author's live review. [Troop profiles](../assets/validation_siege_followup/unit-profile.csv) · [Contact counts](../assets/validation_siege_followup/contact-queries.csv)
+
+Six independent, alternating pairs of the physical releases used the same three camera positions and mature save at 1,590 living combatants. Each FPS value is the median across runs. The p95 and p99 pool the presented frame intervals for that release and camera. The Tics/s column measures simulation separately.
+
+| Camera | 5.18.57 FPS | 5.18.58 FPS | 5.18.57 p95 ms | 5.18.58 p95 ms | 5.18.58 p99 ms | 5.18.58 tics/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| South gate | 2.06 | 2.18 | 564.32 | 567.49 | 589.26 | 33.47 |
+| Ground at the gate | 1.87 | 1.92 | 621.92 | 750.35 | 826.10 | 32.23 |
+| Defended street | 2.03 | 2.13 | 591.04 | 564.43 | 570.32 | 33.95 |
+
+Each smaller population was tested once per release per camera. With the ground-facing view, the delivery measured 64.9 FPS at 160, 61.9 FPS at 190, 62.3 FPS at 205, 57.9 FPS at 220, 41.6 FPS at 499, 44.4 FPS at 500 living combatants. The 1,590-combatant deployment remains below the 60 FPS target. All six captures of the optimized and reference battle at tic 4,888 contained the same 15,105 rows. Both versions’ native saves loaded and advanced. The ground-facing window in delivery repetition 5 fell to 1.40 FPS. The series retains that observation and includes two additional paired repetitions. [Presentation and tails](../assets/validation_siege_followup/performance.csv) · [State checks](../assets/validation_siege_followup/state.json) · [Engine, scene and build hashes](../assets/validation_siege_followup/environment.json)
+The pooled ground-facing p95 rose from 622 to 750 ms despite the higher median FPS.
 
 ## 5.18.57 - Siege subsystem costs and repeated queries (#1010)
 

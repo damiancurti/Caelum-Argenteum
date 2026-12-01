@@ -36,6 +36,7 @@ def profile(folder):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("work",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--delivery-runs",type=int,default=6,help="Required matched full-deployment delivery repetitions")
     a=p.parse_args();out=a.output;out.mkdir(parents=True,exist_ok=True)
     metrics=json.loads((HERE.parent/"validation_siege_queries/metrics.json").read_bytes())
     groups={};raw={};counts={};states={};overrides={}
@@ -69,10 +70,10 @@ def main():
     if not {"v57","scope","distance","combined"}.issubset(counts):
         raise ValueError("Incomplete variant-specific query counters")
     for label in required:
-        if not all(len(groups[label].get(("full",view),{})) >= (4 if label=="v58" else 3)
+        if not all(len(groups[label].get(("full",view),{}).keys() & groups["v57"].get(("full",view),{}).keys()) >= (a.delivery_runs if label=="v58" else 3)
                    for view in ("gate_front","gate_ground","defender_street")):
             raise ValueError("Incomplete full-deployment timings: "+label)
-    for case in ("160","190","499","500"):
+    for case in ("160","190","205","220","499","500"):
         if not all((case,view) in groups["v58"] for view in ("gate_front","gate_ground","defender_street")):
             raise ValueError("Missing delivery cohort "+case)
     write_table(out/"performance.csv",rows)

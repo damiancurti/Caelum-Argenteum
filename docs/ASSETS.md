@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.57** - 2026-12-01.
+Documentation version: **5.18.58** - 2026-12-01.
 
 ## 5.18.56 - Sprites from native models (#1007)
 

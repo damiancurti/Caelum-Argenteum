@@ -6,3 +6,6 @@ Open Taller.cmd with both release archives installed together. Compare the playe
 
 CA1010-SIEGE-01 | 5.18.57 | #1010
 Open the muted siege review terminal and enter the ongoing Barracas battle. Turn from the southern gate to the ground and walk into the defended street with the FPS display visible. Compare the motion and responsiveness with a smaller deployment from the atlas. Expect active units, physical collision, working siege machines and ordinary saves. Report the population, view and frame rate for any remaining slow point.
+
+CA1012-SIEGE-01 | 5.18.58 | #1012
+Enter the mature Barracas siege from the muted review terminal and compare the gate, the ground and the defended street. Check that the guards and attackers keep advancing, an obstruction interrupts sight, and a save reopens with the same deployment. Report the view and FPS if a slow section changes during play. The same walkthrough covers CA1010-SIEGE-01.
