@@ -2847,10 +2847,10 @@
         ]
       ],
       "camera_radians": [
-        1.22,
-        0.9
+        4.5,
+        0.45
       ],
-      "png_sha256": "ce7ff796e892b80d85a82e6feea33f25929b0cb684d6106a4ed6815465acf918",
+      "png_sha256": "4beadc6eb640acd964ea794dc7a0cfb640d14dc2b73b4baac69b44975f55831c",
       "dependencies": {
         "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
         "models/caelum/inventory/gems/ruby_pendant.md3": "6b0baf1909a5b2d083facb559b6908268a6a9c26e104678d5da47b859f770d77",
@@ -2878,10 +2878,10 @@
         ]
       ],
       "camera_radians": [
-        1.22,
-        0.9
+        4.5,
+        0.45
       ],
-      "png_sha256": "a216d3fba948de60e0699be74643d4e71e897ed7d1defcac2ed252bd69046f01",
+      "png_sha256": "fae61877cc267ad0cab4b51dcf0fbb8651ccc66f22abf12b4d316959ef2146f8",
       "dependencies": {
         "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
         "models/caelum/inventory/gems/sapphire_pendant.md3": "307e64fbe4ccc96e25c0b4aeedfb9e43c323a3b87fea5f90083d8497ccc62cb1",
@@ -2909,10 +2909,10 @@
         ]
       ],
       "camera_radians": [
-        1.22,
-        0.9
+        4.5,
+        0.45
       ],
-      "png_sha256": "fa7304931382f5d6a68459d15ed5ea5ec06cd4f164a9a68a62516187afce1772",
+      "png_sha256": "1c63965df9140a70e6a920e669ff446fd3ba934254cee7d755d7fd5f72b16c62",
       "dependencies": {
         "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
         "models/caelum/inventory/gems/emerald_pendant.md3": "c40e4ba2d7a39d490bf1100bfaac91997fdf5de6e8166915909c1284e6862b8e",
@@ -2940,10 +2940,10 @@
         ]
       ],
       "camera_radians": [
-        1.22,
-        0.9
+        4.5,
+        0.45
       ],
-      "png_sha256": "2ca617a9cdb5e36cfd7974279209eef88f25fcca7dc4e14bf02447e578515b41",
+      "png_sha256": "867ff191672b5325ea69892366efe6c193c48cb90e905f2825bafa6e7f696e71",
       "dependencies": {
         "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
         "models/caelum/inventory/gems/topaz_pendant.md3": "cc234537586401b14334e0ef1b769ef3aeae13e905610768dff4473142801f97",
@@ -3091,10 +3091,10 @@
         ]
       ],
       "camera_radians": [
-        1.22,
-        0.39
+        4.5,
+        0.45
       ],
-      "png_sha256": "2a25d65c54e2e203f68e9bc5cf64909b4e4d3532d4da06139e89d8284300f34e",
+      "png_sha256": "640f5025903d4c5bcc0938c9768be6e416dbc2a24f28d95a5234faf1a1e02fab",
       "dependencies": {
         "filter/game-doom/models/caelum/inventory/consumables/materials.png": "11e726b2334d8cb87f0af4be305e93d0fcbdde5a2c889ff025560c9f1ae91457",
         "models/caelum/inventory/gems/opal_brooch.md3": "d1904c3990b8585a67bd7d4e55a811e3752133677f7a71d562fd210ddd6c5f71",

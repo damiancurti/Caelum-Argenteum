@@ -30,7 +30,10 @@ def icon(module,tier):
     parts=[(meshpath,GEAR+skin+".png",{},0,(1.,1.,1.))]
     # Choose the broad side of each silhouette; a small elevation shows the
     # thickness of the boss, the crown of a helmet or the spine of the blade.
-    views=[render(parts,math.radians(a),.26,4,360)[0] for a in (20,65,110,155)]
+    # Favor the finished front of the book, the censer vents and the helmet opening.
+    face_angles = {"w23": (286,), "w24": (270,), "a0_2": (24,), "a0_3": (24,)}
+    angles=face_angles.get(prefix,(20,65,110,155))
+    views=[render(parts,math.radians(a),.26,4,360)[0] for a in angles]
     pic=max(views,key=lambda im:im.getchannel("A").histogram()[255])
     if key.startswith("w") and pic.height>pic.width*1.35:
         pic=pic.rotate(-23,Image.Resampling.BICUBIC,expand=True)
@@ -70,7 +73,9 @@ def main():
                     if tier>1 and (SRC/tuned).is_file():
                         overrides[j]=tuned
                 part=[(full,None,overrides,0,(1.,1.,1.))]
-                im,_,_=render(part,.95,.63,4,256)
+                # A jewelry mount carries its gem on the opposite side to its flat backing.
+                yaw,elevation=(.95,.63) if clothing else (4.50,.45)
+                im,_,_=render(part,yaw,elevation,4,256)
                 im=im.crop(im.getbbox())
                 im.thumbnail((114,114),Image.Resampling.LANCZOS)
                 canvas=Image.new("RGBA",(128,128));canvas.paste(im,((128-im.width)//2,(128-im.height)//2))

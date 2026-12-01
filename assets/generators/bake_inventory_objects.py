@@ -72,6 +72,9 @@ def illustration(parts):
     # These OBJ meshes put their doors, shelves and seats on the negative-Z side.
     if model.startswith(("models/caelum/props/", "models/caelum/inventory/furniture/")):
         views=[(4.42,.39)]
+    elif model.endswith(("_pendant.md3", "/opal_brooch.md3")):
+        # The stone and its setting face negative Y. The back is plain metal.
+        views=[(4.50,.45)]
     elif model.startswith("models/caelum/inventory/lock_tools/"):
         views=[(1.33,.16)]
     candidates = [(render(parts,yaw,tilt,4096,210)[0],yaw,tilt) for yaw,tilt in views]
