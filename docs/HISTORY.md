@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.62** - 2026-12-11.
+Documentation version: **5.18.63** - 2026-12-11.
+
+## 5.18.63 - Handle registration and two-hand poses (#1022)
+
+The held model and its animated hand targets now share the same item transform. Sleeves, gloves and fitted armor follow the pose. Armed fallback sprites use the posed meshes. GZDoom 4.14.2 rendered all 27 weapons from two angles and the normal and trial materials with identical camera and lighting. Both animation banks passed the contact check for fourteen bodies, with 15,624 bare and gloved hand samples. The most distant nearest glove or hand vertex was 1.04 cm from its registered contact. Author visual acceptance remains pending under CA1022-01.
 
 ## 5.18.62 - Character faces and held equipment (#1021)
 

@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.62** - 2026-12-11.
+Documentation version: **5.18.63** - 2026-12-11.
+
+## 5.18.63 - Weapon grips and material trial (#1022)
+
+The equipped model resolves the named grip, shaft, string or stock in the original editable mesh. Two-hand poses bring both sleeves and hands to the same rigid model during locomotion and action frames. The giant gauntlets retain their individual mounts. Open-hand implements use a separate palm pose. The grip registry is in `assets/source/art/held_grips_1022/POSES.json`. Rebuild the held meshes with `python assets/generators/generate_held_poses.py` and the armed sprite frames with the existing player sprite baker. The fitting room uses the production equipment bindings. The held bow omits the separate inventory quiver, and the held carbine omits the loose bandolier.
+
+The optional material study projects two original painted human portraits onto the first male and female face presets. It follows the Pombero's continuous facial-plate technique. The eyes, nose and mouth align with the existing moving head. Linen and leather use the owned Pombero material sheet, and steel and wood use the project material studies. The study ships as an offline review generator and can be opened with [Materiales.cmd](../assets/validation_held_grips/Materiales.cmd). Compare the [matched native captures](../assets/validation_held_grips/materiales-comparados.jpg) and the [two-hand poses](../assets/validation_held_grips/dos-manos.jpg).
 
 ## 5.18.62 - Faces and held equipment (#1021)
 

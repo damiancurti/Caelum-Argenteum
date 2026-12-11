@@ -1,0 +1,78 @@
+{
+  "version": "5.18.63",
+  "issue": 1022,
+  "engine": "GZDoom 4.14.2 / Vulkan / VESTIDOR",
+  "release_sha256": "a28d1d899178b949d699991bb949f4f205066dd58ee77bbc1ac3de190ceb90bc",
+  "companion_sha256": "b3ee808b40a0fccde9b096a08a6da4752a5d3d08cc3c55af8a234224ab12de7a",
+  "study_sha256": "4bcf40e97deb83656507da37c0a0d6d74f31e1b17408c3666a13ecbbb3ae366a",
+  "held_md3_files": 1812,
+  "contacts": {
+    "animated_hand_samples": 15624,
+    "max_nearest_hand_vertex_cm": 1.035,
+    "secondary_landmark_registration_error_cm": {
+      "carbine": 0.0,
+      "greatsword": 0.0,
+      "war_axe": 0.0,
+      "halberd": 0.0,
+      "shotgun": 0.0,
+      "longbow": 0.0,
+      "crossbow": 0.0
+    }
+  },
+  "native": {
+    "weapon_views": 54,
+    "additional_armored_forms": [
+      1,
+      8,
+      13
+    ],
+    "verified_equipped_tiers": 81,
+    "interactive_tour": "All 27 weapons and return to the sword in the separate visible window with the optional material study.",
+    "matched_material_frames": 7,
+    "differing_pixel_bounds": {
+      "armor": [
+        568,
+        195,
+        905,
+        705
+      ],
+      "carbine": [
+        569,
+        29,
+        810,
+        506
+      ],
+      "face-f-turn": [
+        722,
+        372,
+        822,
+        498
+      ],
+      "face-f": [
+        703,
+        371,
+        800,
+        498
+      ],
+      "face-turn": [
+        707,
+        371,
+        825,
+        500
+      ],
+      "face": [
+        700,
+        370,
+        818,
+        500
+      ],
+      "sword": [
+        415,
+        86,
+        789,
+        508
+      ]
+    }
+  },
+  "visual_acceptance": "Pending CA1022-01"
+}

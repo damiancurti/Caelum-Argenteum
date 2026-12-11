@@ -2,3 +2,8 @@ CA1021-01 | 5.18.62 | #1021 | Held weapons and material detail
 Prerequisites: GZDoom 4.14.2 and the Windows review checkout.
 Open assets/validation_v5_18_15/Exhibicion.cmd. Let the 27 named weapons cycle back to the sword. Pause with Space, select a weapon with A/D, check its three tiers with T and turn with the arrow keys. Use Z for detail, F4 to change face and V to inspect a torso armor piece.
 Expected: each weapon is recognizable in the character's hand. Skin and eyes keep the character's identity. Metal, leather and wood read at review distance, and the three finishes remain distinct.
+
+CA1022-01 | 5.18.63 | #1022 | Held grips and monster-inspired material trial
+Prerequisites: GZDoom 4.14.2 and the focused review checkout.
+Open assets/validation_v5_18_15/Exhibicion.cmd. Pause on the greatsword, halberd, longbow, carbine and crossbow with Space. Turn with the arrow keys and inspect each hand. Use A/D for other weapons and T for tiers. Compare the face, weapon and armor captures in the material trial.
+Expected: the primary hand meets the intended handle, two-hand weapons use both hands, and equipped gear follows the character. Tell the artist which material finish to keep.

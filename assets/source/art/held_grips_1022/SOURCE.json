@@ -1,0 +1,12 @@
+{
+  "issue": 1022,
+  "file": "human-face-study.png",
+  "sha256": "556af91396f56d1a8ff0f1790810834dd3d8ad6ce307d8b8a38f623b52c602f6",
+  "source": "Original OpenAI ImageGen study made for Caelum Argenteum on 2026-12-11. The two human faces are fictional.",
+  "use": "Optional fitting-room face plates, left panel for the male human and right panel for the female human. Default face variant only. The generator registers the eyes, nose and lips to the rest mesh, and retains both animation banks and all three skin tones.",
+  "material_references": [
+    "assets/source/art/pombero_455/DESIGN.json",
+    "src/models/caelum/folklore/pombero461/materials.png",
+    "assets/source/art/material_studies_1021/SOURCE.json"
+  ]
+}
