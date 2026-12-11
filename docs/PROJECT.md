@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.61** - 2026-12-01.
+Documentation version: **5.18.62** - 2026-12-11.
+
+## 5.18.62 - Held weapon review (#1021)
+
+The fitting room can cycle through the 27 weapon types on the player. Faces and equipped weapon and armor materials have updated textures. Author visual review is pending under CA1021-01.
 
 ## 5.18.60 - Regional and domestic model variants (#1014)
 

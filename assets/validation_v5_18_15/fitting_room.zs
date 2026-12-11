@@ -14,12 +14,21 @@ class FittingRoom : StaticEventHandler
     int selectedItems[6], selectedTiers[6];
     bool hideHUD;
     bool still;
+    bool weaponShow, scrolling;
+    int nextWeaponTic;
     bool combination, report, seated, detail;
     int reference, previousReference;
     override void NetworkProcess(ConsoleEvent e)
     {
         if(level.MapName!="VESTIDOR")return;
-        if(e.Name=='outfit_select')
+        if(e.Name=='outfit_showcase')
+        {
+            weaponShow=true;scrolling=!scrolling;
+            onFloor=false;combination=false;
+            SelectItem(selectedItems[0]);
+            nextWeaponTic=level.time+4*TICRATE;
+        }
+        else if(e.Name=='outfit_select')
         {
             form=Clamp(e.Args[0],0,13);SelectItem(Clamp(e.Args[1],0,ITEM_COUNT));combination=false;reference=0;
             static const int slots[]={SLOTS};
@@ -28,7 +37,10 @@ class FittingRoom : StaticEventHandler
         }
         else if(e.Name=='outfit_reference')reference=e.Args[0];
         else if(e.Name=='outfit_item')SelectItem((ITEM_COUNT+1+item+e.Args[0])%(ITEM_COUNT+1),true);
-        else if(e.Name=='outfit_weapon')CycleSlot(0,e.Args[0]<0?-1:1);
+        else if(e.Name=='outfit_weapon')
+        {
+            scrolling=false;CycleSlot(0,e.Args[0]<0?-1:1);
+        }
         else if(e.Name=='outfit_torso')CycleSlot(3);
         else if(e.Name=='outfit_hands')CycleSlot(4);
         else if(e.Name=='outfit_hud')hideHUD=e.Args[0]==0;
@@ -62,6 +74,8 @@ class FittingRoom : StaticEventHandler
         else if(e.Name=='outfit_boots')cycleSlot(5);
         else if(e.Name=='outfit_set')combination=!combination;
         else return;
+        if(e.Name!='outfit_showcase' && e.Name!='outfit_turn' && e.Name!='outfit_zoom')
+            scrolling=false;
         report=true;
     }
     static int ItemFor(int slot,int kind,int tier=1)
@@ -122,6 +136,10 @@ class FittingRoom : StaticEventHandler
             SelectItem(selectedItems[0]);combination=true;report=true;
             p.SetOrigin((0,0,0),false);
             players[0].Camera=eye;
+        }
+        if(scrolling && level.time>=nextWeaponTic)
+        {
+            CycleSlot(0);nextWeaponTic=level.time+4*TICRATE;report=true;
         }
         let look=p.CharacterProfile;
         look.Race=form<2?CaelumConstants.RACE_HUMAN:form<4?CaelumConstants.RACE_CAELITH:form<6?CaelumConstants.RACE_GOBLIN:CaelumConstants.RACE_BEAST_MAN;
@@ -261,6 +279,9 @@ class FittingRoom : StaticEventHandler
         else if(seated)mode=mode.."  |  Sentado";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(mode)/2,19,mode,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         String keys="A/D Arma   E Escudo   H Casco   V Torso   M Manos   B Botas   C Conjunto   T Tier";
+        if(weaponShow)
+            keys=scrolling?"Espacio: pausar   A/D: elegir arma   Flechas: girar   Z: acercar":
+                "Espacio: continuar   A/D: elegir arma   T: tier   F4: cara   Z: acercar";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(keys)/2,31,keys,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
     }
 }

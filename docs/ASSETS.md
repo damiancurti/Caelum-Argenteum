@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.61** - 2026-12-01.
+Documentation version: **5.18.62** - 2026-12-11.
+
+## 5.18.62 - Faces and held equipment (#1021)
+
+The player head atlases use gentler shadow transitions on the existing sculpt, local warmth on lips and ears, and a softer eye white. A four-panel material study supplies pores, polished steel, leather grain and longitudinal wood grain. The model baker samples the registered material cells at each existing skin tone and equipment tier. The same material study textures the projected weapon layers in first person. The source is an original OpenAI ImageGen study commissioned for this patch and kept in `assets/source/art/material_studies_1021/samples.png`. The existing project and upstream notices still cover the underlying meshes and designs.
+
+Run `refine_model_materials.py`, `paint_first_person_layers.py`, `bake_equipment_illustrations.py` and `bake_player_sprites.py` in `assets/generators` to reproduce the affected art. The game loads the material variants from `src/filter/game-doom`. The isolated fitting room uses the game's own equipment models and shows the three tiers on the selected body. [Before and after in GZDoom](../assets/validation_held_weapons/native-comparison.jpg) and [all 27 weapons in hand](../assets/validation_held_weapons/armas-en-mano.jpg).
 
 ## 5.18.60 - Regional scenery and loose minerals (#1014)
 
