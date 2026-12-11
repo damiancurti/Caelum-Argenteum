@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 
 NAME="caelum_art.pk3"
-DIRECTORIES=("graphics/caelum/model_sprites/","graphics/caelum/equipment_illustrations/","models/caelum/actions/")
+DIRECTORIES=("graphics/caelum/model_sprites/","graphics/caelum/equipment_illustrations/","models/caelum/actions/","models/caelum/held/")
 STAMP=(1980,1,1,0,0,0)
 
 

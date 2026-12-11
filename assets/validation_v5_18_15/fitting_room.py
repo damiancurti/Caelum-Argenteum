@@ -180,6 +180,7 @@ def check(out, pairs, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
+    parser.add_argument("--material-trial", action="store_true", help="Apply the optional folklore-inspired face and equipment study.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")
     parser.add_argument("--forms", nargs="+", type=int, choices=range(14),
@@ -197,6 +198,10 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "build_release.py"), "--output", str(folder)], check=True)
     game = game.resolve(strict=True)
     overlay, sockets = fixture(out, game)
+    trial = None
+    if args.material_trial:
+        trial = out / "material-trial.pk3"
+        subprocess.run([sys.executable, str(ROOT / "assets/validation_held_grips/material_trial.py"), str(trial)], check=True)
     if args.items and (not args.forms or any(i < 0 or i >= len(sockets) for i in args.items)):
         parser.error("--items needs --forms and valid catalogue positions")
     items = list(dict.fromkeys([0, *args.items])) if args.items else range(len(sockets))
@@ -213,7 +218,7 @@ def main():
         for attempt in range(3):
             run = out if not attempt else out / f"retry-{attempt}"
             run.mkdir(exist_ok=True)
-            log = run_engine(game, overlay, run, controls(run, pending, args.weapons), pending)
+            log = run_engine(game, overlay, run, controls(run, pending, args.weapons), pending, trial)
             if not pending:
                 return
             # Console captures can run ahead of a delayed network event in the
@@ -233,9 +238,9 @@ def main():
         awake(0x80000000)
 
 
-def run_engine(game, overlay, out, config, pairs):
+def run_engine(game, overlay, out, config, pairs, trial=None):
     engine = os.environ.get("GZDOOM_EXE", r"C:\Program Files (x86)\GZDoom\gzdoom.exe")
-    command = [engine, "-nosound", "-noautoload", "-iwad", str(game), "-file", str(overlay),
+    command = [engine, "-nosound", "-noautoload", "-iwad", str(game), "-file", str(overlay), *([str(trial)] if trial else []),
                "-config", str(out/"review.ini"), "-window", "+logfile", str(out/"engine.log"),
                "+map", "VESTIDOR", "+exec", str(config), "+language", "es"]
     with (out/"stdout.log").open("wb") as stream:

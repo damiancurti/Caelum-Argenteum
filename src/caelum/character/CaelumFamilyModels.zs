@@ -1,9 +1,11 @@
 // Presentación modular. Los índices proceden del perfil ya validado por el juego.
 class CaelumFamilyModels : Object play
 {
-    static void BindSlot(CaelumPlayer body,int slot,String mesh,String skin,bool visible=true)
+    static void BindSlot(CaelumPlayer body,int slot,String mesh,String skin,bool visible=true,String pose="")
     {
-        body.A_ChangeModel('None',slot,body.VisualActionBank?"models/caelum/actions":"models/caelum/players",Name(mesh),slot,
+        String bank=body.VisualActionBank?"actions":"players";
+        String folder=pose==""?"models/caelum/"..bank:"models/caelum/held/"..bank.."/"..pose;
+        body.A_ChangeModel('None',slot,folder,Name(mesh),slot,
             "models/caelum/players",Name(skin),visible?0:CMDL_HIDEMODEL);
     }
 
@@ -14,7 +16,7 @@ class CaelumFamilyModels : Object play
         return body.ArmorModel!=null && body.ArmorModel.ArmorType[slot]!=CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
     }
 
-    static void Bind(CaelumPlayer body,CaelumCharacterProfile profile,bool gloves)
+    static void Bind(CaelumPlayer body,CaelumCharacterProfile profile,bool gloves,int weaponKey)
     {
         int id=CaelumAppearance.Identity(profile.Race,profile.Sex,profile.BeastForm);
         int tone=Clamp(profile.SkinTone,0,2);
@@ -34,6 +36,8 @@ class CaelumFamilyModels : Object play
         key=key*8+int(boots)*4+int(helmet)*2+int(enclosed);
         key=key*4+int(armouredTorso)*2+int(armouredHands);
         key=key*2+int(body.VisualActionBank);
+        int kind=weaponKey>0?(weaponKey-1)/3:-1;
+        key=key*(CaelumConstants.WEAPON_TYPE_COUNT+1)+kind+1;
         if(body.FamilyVisualKey==key)return;
         body.FamilyVisualKey=key;
         // Al cambiar de cuerpo se vuelve a ajustar cada pieza, incluso si conserva tipo y tier.
@@ -41,13 +45,14 @@ class CaelumFamilyModels : Object play
             for(int slot=0;slot<CaelumConstants.ARMOR_SLOT_COUNT;slot++)body.WornVisualKeys[2+slot]=0;
         String base=String.Format("b%d",id);
         String cloth=base..".png";
-        BindSlot(body,0,base.."_shirt.md3",cloth);
+        String pose=CaelumWornEquipment.Grip(weaponKey);
+        BindSlot(body,0,base.."_shirt.md3",cloth,true,CaelumWornEquipment.Sleeve(pose));
         BindSlot(body,1,base.."_trousers.md3",cloth);
         BindSlot(body,2,base.."_belt.md3",cloth,!armouredTorso);
         int skin=id>=6?6+((id-6)/2)*3+tone:id>=2 && id<=3?3+tone:tone;
         BindSlot(body,3,base..(boots?"_ankles.md3":"_boots.md3"),boots?String.Format("hskin%d.png",skin):cloth);
         BindSlot(body,4,base..(gloves?"_gloves.md3":"_hands.md3"),
-            gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands);
+            gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands,pose);
         String head=String.Format("head%d_%d",id,face);
         String cut=enclosed?"tuck/":helmet?"open/":"";
         BindSlot(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone));
