@@ -9,7 +9,7 @@ import struct
 import numpy as np
 from PIL import Image, ImageFilter, PngImagePlugin
 
-from refine_model_materials import SRC, OUTPUT, MATERIALS
+from refine_model_materials import SRC, OUTPUT, MATERIALS, surface_relief
 
 
 def sources():
@@ -36,7 +36,7 @@ def swatch(name):
         return rgb-rgb.mean(axis=1,keepdims=True)
 
 
-def paint_layer(source,hand):
+def paint_layer(source,hand,weapon=False):
     image=source.convert("RGBA")
     area=image.getbbox()
     if not area:
@@ -81,6 +81,14 @@ def paint_layer(source,hand):
         # Painted bevels and leather tooling follow both the original light
         # and the material relief drawn into the corresponding model cell.
         result+=.70*grain+np.clip((tone-soft)*.30,-9,10)[:,:,None]
+        if weapon:
+            # Follow the same along/across coordinates as the original painted strokes.
+            # Keep saturated ribbons, gems and enchantment colours clear of steel grain.
+            muted = rgb.max(axis=2) - rgb.min(axis=2) < 38
+            steel = surface_relief("chased", (48, 48))[v, u]
+            grip = surface_relief("wood", (48, 48))[v, u]
+            detail = np.where(muted, steel, np.where(warm, grip, 0))
+            result += (detail * 20)[:, :, None]
     a[:,:,:3]=np.clip(np.rint(result),0,255).astype(np.uint8)
     image.paste(Image.fromarray(a),area)
     if not np.array_equal(np.asarray(image.getchannel("A")),np.asarray(source.convert("RGBA").getchannel("A"))):
@@ -102,7 +110,8 @@ def main(check=False):
     for p,hand in sources():
         data=p.read_bytes()
         with Image.open(BytesIO(data)) as im:
-            out=paint_layer(im,hand)
+            weapon = not hand and p.parent.name != "shields" and not p.name.startswith("DSHD")
+            out=paint_layer(im,hand,weapon)
         info=PngImagePlugin.PngInfo()
         for key,value in chunks(data):
             info.add(key,value)

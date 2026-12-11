@@ -1,0 +1,4 @@
+CA1021-01 | 5.18.62 | #1021 | Held weapons and material detail
+Prerequisites: GZDoom 4.14.2 and the Windows review checkout.
+Open assets/validation_v5_18_15/Exhibicion.cmd. Let the 27 named weapons cycle back to the sword. Pause with Space, select a weapon with A/D, check its three tiers with T and turn with the arrow keys. Use Z for detail, F4 to change face and V to inspect a torso armor piece.
+Expected: each weapon is recognizable in the character's hand. Skin and eyes keep the character's identity. Metal, leather and wood read at review distance, and the three finishes remain distinct.

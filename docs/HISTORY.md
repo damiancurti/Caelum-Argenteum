@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.61** - 2026-12-01.
+Documentation version: **5.18.62** - 2026-12-11.
+
+## 5.18.62 - Character faces and held equipment (#1021)
+
+The fitting room gained an automatic tour of the weapon catalogue. The patch adds a source material study, 96 player head skins, updated worn equipment textures and first-person weapon details. The generated sources retain the existing texture dimensions and grip registration. Matched GZDoom 4.14.2 captures compare the face, sword, carbine and armor. The timed tour returned to the sword after all 27 weapon types. GZDoom confirmed 81 equipped weapon/tier combinations using a model key and a rendered state stamp in each capture. Author visual acceptance is pending under CA1021-01.
 
 ## 5.18.61 - Domestic animals and livestock (#1015)
 
