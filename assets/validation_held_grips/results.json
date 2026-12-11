@@ -74,5 +74,9 @@
       ]
     }
   },
-  "visual_acceptance": "Pending CA1022-01"
+  "visual_acceptance": "Pending CA1022-01",
+  "regeneration": {
+    "held_meshes": "All 1812 checked byte for byte by generate_held_poses.py --check.",
+    "trial": "Two independent builds produced the same SHA-256."
+  }
 }
