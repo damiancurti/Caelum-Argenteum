@@ -8,7 +8,7 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.63.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-Open [the held-weapon fitting room](assets/validation_v5_18_15/Exhibicion.cmd) on Windows to see the character holding each weapon. Space pauses the tour, A and D select a weapon, T changes its tier and Z zooms in. Open the [optional material trial](assets/validation_held_grips/Materiales.cmd) to compare the default human faces and the equipment finishes with the folklore art direction.
+Open [the held-weapon fitting room](assets/validation_v5_18_15/Exhibicion.cmd) on Windows to see the character holding each weapon. Space pauses the tour, A and D select a weapon, T changes its tier and Z zooms in. Open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for the eight human faces. F4 changes the face, F6 changes skin tone, the arrows show the nape and F8 shows the shotgun. The [equipment material trial](assets/validation_held_grips/Materiales.cmd) remains available.
 
 The author approved all seven checks for 5.18.55–5.18.61 on 2026-12-01. The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
 

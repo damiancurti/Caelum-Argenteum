@@ -4,7 +4,7 @@ Documentation version: **5.18.63** - 2026-12-11.
 
 ## 5.18.63 - Handle registration and two-hand poses (#1022)
 
-The held model and its animated hand targets now share the same item transform. Sleeves, gloves and fitted armor follow the pose. Armed fallback sprites use the posed meshes. GZDoom 4.14.2 rendered all 27 weapons from two angles, all 81 equipped weapon tiers, and the normal and trial materials with identical camera and lighting. Both animation banks passed the contact check for fourteen bodies, with 15,624 bare and gloved hand samples. The most distant nearest glove or hand vertex was 1.04 cm from its registered contact. Author visual acceptance remains pending under CA1022-01.
+The held model and its animated hand targets now share the same item transform. Sleeves, gloves and fitted armor follow the pose. Armed fallback sprites use the posed meshes. GZDoom 4.14.2 rendered all 27 weapons from two angles, all 81 equipped weapon tiers, and the normal and trial materials with identical camera and lighting. Both animation banks passed the contact check for fourteen bodies, with 15,624 bare and gloved hand samples. The most distant nearest glove or hand vertex was 1.04 cm from its registered contact. The author liked the trial face and requested the other identities, continuous neck and nape skin, and a side-by-side shotgun silhouette. The review now includes all eight human faces and a rear view of each. The shotgun art was corrected at its editable source and re-exported for the floor and the equipped body. The remaining visual review is tracked under CA1022-01.
 
 ## 5.18.62 - Character faces and held equipment (#1021)
 
