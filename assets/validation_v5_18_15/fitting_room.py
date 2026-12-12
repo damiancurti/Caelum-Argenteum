@@ -105,7 +105,7 @@ def fixture(out, game):
     return overlay, sockets
 
 
-def controls(out, pairs, weapons=False):
+def controls(out, pairs, weapons=False, portraits=False):
     commands = [
         "snd_mastervolume 0", "i_pauseinbackground false", "vid_activeinbackground true",
         "vid_lowerinbackground false", "show_messages false", "crosshair 0", "screenblocks 12",
@@ -113,6 +113,7 @@ def controls(out, pairs, weapons=False):
         'bind v "netevent outfit_torso"', 'bind m "netevent outfit_hands"',
         'bind z "netevent outfit_zoom"', 'bind e "netevent outfit_shield"', 'bind h "netevent outfit_helm"',
         'bind g "netevent outfit_ground"', 'bind t "netevent outfit_next_tier"', 'bind f4 "netevent outfit_face"', 'bind f5 "netevent outfit_hair"',
+        'bind f6 "netevent outfit_skin"', 'bind f7 "netevent outfit_portrait"', 'bind f8 "netevent outfit_shotgun"',
         'bind s "netevent outfit_seat"', 'bind b "netevent outfit_boots"', 'bind 0 "netevent outfit_empty"',
         "r_drawplayersprites false", "vid_maxfps 60", 'bind pgup "netevent outfit_item -1"',
         'bind pgdn "netevent outfit_item 1"', 'bind f2 "netevent outfit_form -1"',
@@ -121,6 +122,8 @@ def controls(out, pairs, weapons=False):
     ]
     if weapons:
         commands += ['bind space "netevent outfit_showcase"', "wait 70; netevent outfit_showcase"]
+    if portraits:
+        commands.append("wait 70; netevent outfit_portrait")
     if pairs:
         commands.append("wait 140; exec step0000.cfg")
         for n, (form, item) in enumerate(pairs):
@@ -181,18 +184,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
     parser.add_argument("--material-trial", action="store_true", help="Apply the optional folklore-inspired face and equipment study.")
+    parser.add_argument("--portraits", action="store_true", help="Open a close-up of the human face variants.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")
     parser.add_argument("--forms", nargs="+", type=int, choices=range(14),
                         help="Capture every piece and the empty baseline for these body IDs.")
     parser.add_argument("--items", nargs="+", type=int, help="Limit the capture to these catalogue positions.")
     args = parser.parse_args()
+    if args.portraits and (args.forms or args.weapons):
+        parser.error("--portraits uses its own interactive view")
     if args.weapons and args.forms:
         parser.error("--weapons is interactive and cannot be combined with --forms")
     out = args.output.resolve()
     out.mkdir(exist_ok=True, parents=True)
     version = re.search(r"Current release:\s*(\d+\.\d+\.\d+[a-z]?)", (ROOT / "README.md").read_text("utf8"))[1]
     folder = ROOT / "build" / f"CaelumArgenteum-{version}-prologue"
+    if args.game is None:
+        # The same open art patch can revise a registered mesh between reviews.
+        catalogue = (ROOT / "assets/source/art/worn_equipment_904/MODULES.json").read_bytes()
+        cached = ROOT / "build/fitting-releases" / (version + "-" + hashlib.sha256(catalogue).hexdigest()[:12])
+        manifest = folder / "MANIFEST.json"
+        if cached.exists() or not manifest.is_file():
+            folder = cached
+        else:
+            digests = {r["path"]: r["sha256"] for r in json.loads(manifest.read_bytes())["files"]}
+            if any(digests.get("models/caelum/players/gear/" + r["module"] + ".md3") != r["sha256"]
+                   for r in json.loads(catalogue)):
+                folder = cached
     game = args.game or folder / "caelum_argenteum.ipk3"
     if args.game is None and not game.is_file():
         subprocess.run([sys.executable, str(ROOT / "build_release.py"), "--output", str(folder)], check=True)
@@ -218,7 +236,7 @@ def main():
         for attempt in range(3):
             run = out if not attempt else out / f"retry-{attempt}"
             run.mkdir(exist_ok=True)
-            log = run_engine(game, overlay, run, controls(run, pending, args.weapons), pending, trial)
+            log = run_engine(game, overlay, run, controls(run, pending, args.weapons, args.portraits), pending, trial)
             if not pending:
                 return
             # Console captures can run ahead of a delayed network event in the
