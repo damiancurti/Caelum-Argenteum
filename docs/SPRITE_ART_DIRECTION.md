@@ -1,6 +1,6 @@
 # Caelum Argenteum - Sprite art direction
 
-Documentation version: **5.18.62** - 2026-12-11.
+Documentation version: **5.18.63** - 2026-12-11.
 
 ## Folklore model reference handoff for #453 (2026-11-12)
 

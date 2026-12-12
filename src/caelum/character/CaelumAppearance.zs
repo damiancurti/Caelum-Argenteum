@@ -129,8 +129,9 @@ class CaelumAppearance : Object play
         int gestureSprite=sample<0?-1:CaelumPaintedPlayer.Gesture(Identity(profile.Race,profile.Sex,profile.BeastForm),
             user.AppearanceHasGloves,Clamp(profile.SkinTone,0,2),sample);
         CaelumGestureSpriteBody.Sync(user,gestureSprite,sample%26,sample>=0);
-        CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves);
-        CaelumWornEquipment.Sync(user,switchBank);
+        int weaponKey=CaelumWornEquipment.WeaponKey(user);
+        CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves,weaponKey);
+        CaelumWornEquipment.Sync(user,weaponKey,switchBank);
         if(user.AppearanceHead==null)
         {
             user.AppearanceHead=CaelumAppearanceHead(Actor.Spawn("CaelumAppearanceHead",user.Pos,NO_REPLACE));
@@ -141,6 +142,7 @@ class CaelumAppearance : Object play
 }
 
 #include "caelum/character/CaelumPlayerActionMotion.zs"
+#include "caelum/data/CaelumHeldPoses.zs"
 #include "caelum/character/CaelumFamilyModels.zs"
 #include "caelum/character/CaelumWornEquipment.zs"
 
