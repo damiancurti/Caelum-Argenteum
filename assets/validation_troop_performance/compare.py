@@ -135,6 +135,11 @@ def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_
     # Keep the saved handler type intact. The peaceful control stays on its ordinary date.
     if not source:
         original = original.replace("if(Age==520)", "if(false && Age==520)")
+        if map_name != "MAP03":
+            # The Barracas gate coordinates do not belong to other maps.
+            if original.count("Camera(0);") != 1:
+                raise ValueError("Unknown bootstrap camera initialization")
+            original = original.replace("Camera(0);", "")
     if case == "formation":
         original = original.replace("Age++;let user=", "return; Age++;let user=")
     with FixtureArchive(bootstrap, "w") as z:
@@ -201,19 +206,24 @@ def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_
     if others:
         raise RuntimeError(f"Another GZDoom session overlapped: {others}. Repeat this case.")
     with trace.open() as stream:
-        rows = [r for r in csv.DictReader(l for l in stream if not l.startswith("#")) if r["Result"] == "0"]
+        rows = list(csv.DictReader(l for l in stream if not l.startswith("#")))
     pids = Counter(r["PID"] for r in rows)
     if len(pids) != 1:
         raise ValueError(f"Expected one measured renderer: {pids}")
-    times = [float(r["EntryQPCms"]) for r in rows]
+    times = [(float(r["EntryQPCms"]), r["Result"], r["Swapchain"]) for r in rows]
     if "r_models false" not in render_commands and "r_models=true" not in config.read_text(errors="replace").lower():
         raise ValueError("Model rendering was not enabled")
     observations = {}
     for view in order:
         left, a = markers[view, 1]
         right, b = markers[view, 0]
-        points = [t for t in times if left + 150 < t < right - 150]
-        intervals = [v-u for u,v in zip(points, points[1:]) if v > u]
+        samples = [row for row in times if left + 150 < row[0] < right - 150]
+        if any(r != "0" for _, r, _ in samples) or len({s for _, _, s in samples}) != 1:
+            raise ValueError(("Invalid Vulkan presentation window", case, view))
+        points = [t for t, _, _ in samples]
+        if any(v <= u for u, v in zip(points, points[1:], strict=False)):
+            raise ValueError(("Non-monotonic presentation times", case, view))
+        intervals = [v-u for u,v in zip(points, points[1:], strict=False) if v > u]
         if len(intervals) < 10 or not a["camera_active"] or not b["camera_active"]:
             raise ValueError((case, view, len(intervals), a, b))
         required = int(case) if case.isdecimal() else 1590 if case == "full" else None
