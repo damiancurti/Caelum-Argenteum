@@ -4,6 +4,12 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-290 - Separate distance selection from frame presentation
+
+Status/evidence: ENGINE-VERIFIED measurements, #1044 / 5.18.73, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-13. [Interleaved controls and counter runs](HISTORY.md#51873---model-review-1044).
+
+When testing distance-based mesh changes, compare the original, the complete trial and a trial that records the selected level but skips the model switch. Time the selector separately. In the defender view the selector took about 0.26 ms per tic in both instrumented variants. The first four sessions still showed longer trial stalls alongside three higher FPS means. Record interval counts and repeat the unchanged control late in the series. A later unchanged window also stalled for 430 ms. Attribution to a particular CPU or GPU operation requires further evidence.
+
 ## CA-KP-289 - Count how often receivers revisit a shared roster
 
 Status/evidence: ENGINE-VERIFIED, #1042 / 5.18.72, GZDoom 4.14.2 on Windows 11, 2026-12-13. [Counter runs](../assets/validation_siege_groups/timings.csv) and [frame windows](../assets/validation_siege_groups/ablation.csv).

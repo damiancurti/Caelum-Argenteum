@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.72** - 2026-12-13.
+Documentation version: **5.18.73** - 2026-12-13.
+
+## 5.18.73 - Model review (#1044)
+
+The [local comparison](ASSETS.md#51873---model-and-material-comparison-1044) covers the siege detail trial and proposed creature surfaces. Both remain outside normal play. The [repeat runs](HISTORY.md#51873---model-review-1044) show substantial variation in frame delivery with the same simulation state. A stable 60 FPS at the full deployment remains unverified.
 
 ## 5.18.72 - Port command groups (#1042)
 

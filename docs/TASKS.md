@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.72** - 2026-12-13.
+Documentation version: **5.18.73** - 2026-12-13.
+
+## 5.18.73 - Model review (#1044)
+
+Await CA1044-01 on the detail transitions and creature surfaces. Check existing ear attachment on domestic meshes separately. Before deployment, bind approved materials to animated surfaces and test them in motion. Profile longer runs with fixed cameras, repeated cold and warm starts and separate renderer timings before assigning a cause to the long frame intervals. Keep CA1036-01 and CA1042-01 open.
 
 ## 5.18.72 - Port command groups (#1042)
 
