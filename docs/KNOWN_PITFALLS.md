@@ -4,6 +4,16 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-287 - Verify camera coordinates and background load in siege comparisons
+
+Status/evidence: ENGINE-VERIFIED, #1037 / 5.18.70, 2026-12-13, GZDoom 4.14.2 on Windows 11. The tested package is 5.18.69.
+
+The Barracas bootstrap relocates the player before the observer runs. A spawn camera that subsequently reads the player position can therefore sample the gate coordinates on the mansion or sewer map. Exclude those trials. Disable the gate relocation outside MAP03 and verify the active camera markers. The corrected MAP01 and MAP02 starts in the [traces](../assets/validation_siege_capacity/traces.json.gz) were (-1600, 0) and (0, -4864).
+
+At the same 205-combatant checkpoint the ground view averaged 53.30 FPS during concurrent build work and 60.44 FPS on a lighter repeat. Median total CPU usage in those windows was 15.4% and 8.1%. This association does not isolate a specific bottleneck. Record the run order and background load, repeat in both directions and retain slow observations. Reject windows with a renderer or swapchain change, a rejected presentation or nonmonotonic timestamps. Vulkan presentation calls measure submission cadence. They do not establish scanout timing.
+
+On the street shared by the 25- and 40-body samples, four consecutive stalls appeared about 6.85 seconds into the scored window even though p95 stayed within budget. Check the worst rolling 60-interval rate and align the raw gaps with the scene before interpreting a small roster as smooth. The evidence retains the durations of the instrumented API calls for gaps above 40 ms.
+
 ## CA-KP-286 - Qualify ZScript members hidden by local names
 
 Status/evidence: ENGINE-VERIFIED, #1036 / 5.18.69, 2026-12-13, Windows 11 and GZDoom 4.14.2.

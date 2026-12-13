@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.69** - 2026-12-13.
+Documentation version: **5.18.70** - 2026-12-13.
 
 ## 5.18.68 - Skin and fur on the remaining player heads (#1033)
 
