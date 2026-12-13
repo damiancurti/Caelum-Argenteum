@@ -92,6 +92,9 @@ void SetupMaterial(inout Material material)
     {
         // Keep iris, pupil and sclera on their separate original surfaces.
         vec2 local=eye/vec2(.0061,.0040);
+#ifdef STUDY48
+        local.y=(local.y+.14+.27*local.x)*1.12;
+#endif
         float r=length(local);
         float speck=sin(atan(local.y,local.x)*33.+r*3.);
         float edge=smoothstep(.58,1.,r);
@@ -99,9 +102,16 @@ void SetupMaterial(inout Material material)
         vec3 sclera=vec3(.79,.66,.53)*(1.-.32*smoothstep(.55,1.1,length(local*vec2(.42,.94)))-.26*local.y);
         vec3 eyeColor=materialId==4.?sclera:(materialId==5.?iris:vec3(.052,.026,.018));
         float glint=1.-smoothstep(.08,.23,length(local-vec2(.28*sign(pos.y),.36)));
+#ifdef STUDY48
+        eyeColor*=.90-.36*smoothstep(-.20,.78,local.y);
+        if(materialId==4.)eyeColor*=.86;
+#endif
         material.Base.rgb=mix(eyeColor,vec3(.99,.95,.89),glint);
         return;
     }
+#ifdef STUDY48
+    if(materialId==3.)material.Base.rgb=min(material.Base.rgb,vec3(.31,.21,.15));
+#endif
     if(materialId==2.){protect=false;tile=6.;amount=.13;repeat=10.;}
 #endif
     if(materialId==23. || materialId==24.)
@@ -180,12 +190,21 @@ void SetupMaterial(inout Material material)
         float dy=center.y-pos.z;
         vec2 face=vec2(.505-pos.y*mix(5.78,5.34,column),.367+dy*mix(7.55,7.62,column));
         // Match the modeled brow ridge and closed mouth without a second contour.
+#ifdef STUDY48
+        face.y+=mix(.024,.037,column)*smoothstep(.002,.010,-dy)*(1.-smoothstep(.011,.038,-dy));
+#else
         face.y+=mix(.027,.043,column)*smoothstep(.002,.011,-dy)*(1.-smoothstep(.011,.038,-dy));
+#endif
         face.y+=.026*smoothstep(.028,.048,dy);
         face.x+=.08*(face.x-.505)*smoothstep(.032,.046,dy);
         float socket=length(eye/vec2(.016,.0058));
         float cheek=1.-smoothstep(.051,.063,abs(pos.y));
         float fade=smoothstep(-.015,.031,pos.x)*cheek*smoothstep(.0,.09,face.y)*(1.-smoothstep(.833,.96,face.y));
+#ifdef STUDY48
+        // As the jaw narrows the outer corners of the portrait contain
+        // background. Blend to the sculpt's own skin before the edge.
+        fade*=1.-smoothstep(.205,.292,abs(face.x-.505))*smoothstep(.57,.77,face.y);
+#endif
         float lid=1.-smoothstep(.91,1.45,socket);
         vec3 skin=texture(brighttexture,vec2((column+clamp(face.x,.01,.99))*.5,clamp(face.y,.01,.99))).rgb;
         skin=mix(1.21*skin,color*.53,lid);

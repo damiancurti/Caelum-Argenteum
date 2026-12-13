@@ -133,7 +133,7 @@ def height_of(raw):
     return max(float(s.positions[0, :, 2].max()) for s in read_model(raw))
 
 
-def clothing_cases(overlay, game, selection):
+def clothing_cases(overlay, game, selection, expressions=False):
     manifest = json.loads((ART / "STUDY.json").read_bytes())
     study = (ART / manifest["file"]).read_bytes()
     if hashlib.sha256(study).hexdigest() != manifest["sha256"]:
@@ -145,6 +145,13 @@ def clothing_cases(overlay, game, selection):
     scripts = []
     models = []
     defs = []
+    if expressions:
+        import expression
+
+        expression.install(overlay)
+        selection = selection or [0, 1]
+        if not set(selection) <= {0, 1}:
+            raise ValueError("Select Mandinga (0) or Zupay (1)")
     with ZipFile(Path(game.filename).with_name("caelum_appearance.pk3")) as appearance:
         for i in selection or range(len(SUBJECTS)):
             clothes, extra, scale = subject(i, game)
@@ -199,6 +206,8 @@ def clothing_cases(overlay, game, selection):
             for j, (mesh, tex) in enumerate(heads):
                 overlay.writestr(folder + f"/head{j}.md3", mesh)
                 overlay.writestr(folder + f"/head{j}.png", tex)
+            if expressions:
+                expression.detail(overlay, defs, folder, *heads[0], i, h)
             aliases = []
             for side, stem in enumerate(["ref", "test"]):
                 alias = f"Clothes46_{i}_{side}"
@@ -214,12 +223,21 @@ def clothing_cases(overlay, game, selection):
                     for j in range(len(contents))
                 ]
                 parts.extend((f"head{j}", f"head{j}") for j in range(len(heads)))
+                if expressions:
+                    parts = [("test0", "cloth")]
+                    parts.extend(
+                        [("stern", "stern"), ("hands", "hands")]
+                        if side
+                        else [("head0", "head0")]
+                    )
                 for j, (mesh, tex) in enumerate(parts):
                     lines.append(
                         f' Model {j} "{mesh}.md3" Skin {j} "{tex}.png" FrameIndex P000 A {j} 0'
                     )
                 models.append("\n".join(lines) + "\n}")
-            for view, shot in enumerate(cameras(i, h)):
+            for view, shot in enumerate(
+                expression.cameras(i, h) if expressions else cameras(i, h)
+            ):
                 for side, alias in enumerate(aliases):
                     stages.append((f"{i}-{view}-{side}", alias, alias, shot))
     overlay.writestr("MODELDEF", "\n".join(models))

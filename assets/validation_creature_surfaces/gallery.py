@@ -1,4 +1,4 @@
-"""Capture the native #1042 tiers and the #1044 material study on stationary models."""
+"""Capture native detail tiers, surfaces, clothing and expressions on stationary models."""
 
 from pathlib import Path
 import argparse
@@ -35,7 +35,7 @@ class Study1044 : EventHandler
         static const name scenes[]={NAMES44};
         static const name models[]={MODELS44};
         static const double shots[]={VIEWS44};
-        int pick=e.Args[0], i=pick*5;
+        int pick=e.Args[0], i=pick*6;
         if(body)body.Destroy();
         body=Actor.Spawn(scenes[pick],(0,0,96),NO_REPLACE);
         body.Angle=0;
@@ -43,7 +43,7 @@ class Study1044 : EventHandler
         if(models[pick]!='None')body.A_ChangeModel(models[pick]);
         if(!lens)lens=Actor.Spawn('Lens1044',body.Pos,NO_REPLACE);
         double angle=shots[i+3],up=shots[i+4],dist=shots[i+2];
-        vector3 pivot=body.Pos+(shots[i],0,shots[i+1]);
+        vector3 pivot=body.Pos+(shots[i],shots[i+5],shots[i+1]);
         lens.SetOrigin(pivot+(Cos(angle)*Cos(up),Sin(angle)*Cos(up),Sin(up))*dist,false);
         lens.Angle=angle+180;lens.Pitch=up;
         lens.ClearInterpolation();
@@ -92,17 +92,23 @@ def write_package(game, folder, mode, selection):
         materials = ""
         if mode == "detail":
             script, cases = tier_cases(overlay, archive)
-        elif mode == "clothing":
+        elif mode in ("clothing", "expressions"):
             from tailoring import clothing_cases
 
-            script, cases, materials = clothing_cases(overlay, archive, selection)
+            script, cases, materials = clothing_cases(
+                overlay, archive, selection, mode == "expressions"
+            )
         else:
             from finishes import material_cases
 
             script, cases, materials = material_cases(overlay, archive, selection)
         names = ",".join("'" + c[1] + "'" for c in cases)
         models = ",".join("'" + c[2] + "'" for c in cases)
-        views = ",".join(str(round(q, 5)) for c in cases for q in c[3])
+        views = ",".join(
+            str(round(q, 5))
+            for c in cases
+            for q in (c[3] if len(c[3]) == 6 else (*c[3], 0))
+        )
         script += (
             CAMERA.replace("NAMES44", names)
             .replace("MODELS44", models)
@@ -269,7 +275,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("game", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("mode", choices=["detail", "materials", "clothing"])
+    p.add_argument("mode", choices=["detail", "materials", "clothing", "expressions"])
     p.add_argument("subjects", nargs="*", type=int)
     opts = p.parse_args()
     capture(opts.game.resolve(), opts.out.resolve(), opts.mode, opts.subjects)
