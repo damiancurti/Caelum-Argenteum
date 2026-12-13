@@ -1,12 +1,16 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.70** - 2026-12-13.
+Documentation version: **5.18.71** - 2026-12-13.
+
+## 5.18.71 - Siege frame times (#1040)
+
+The matched street and load investigations from #1037 are complete. Keep the 25/40-body street and 190/500/1,590-body gate checkpoints as regression scenes. Prioritize the common actor tick, siege decisions and the cost of drawing the city and its actors. Compare inclusive timers with native controls and validate decisions, contact transfers and resources before reusing results between bodies. Test old saves that already contain synchronized deadlines separately. A production cap or an automatic change to existing deadlines would require a separate decision. CA1036-01 remains outstanding.
 
 ## 5.18.70 - Siege measurements (#1037)
 
 The Barracas comparison measured presentation and simulation separately across three views. The full deployment still needs performance work. Keep the production scale and automatic high-density rule unchanged. Use the [saved measurement series](../assets/validation_siege_capacity/views.csv) for future comparison and repeat longer mixed encounters before treating any diagnostic count as a production limit. CA1036-01 remains the only outstanding author check.
 
-The 25- and 40-body checkpoints reproduce a burst of late frames on the street near (-4365, -13889). Isolate that moment with a matched fixed camera and a gameplay profiler before assigning the cause. The recorded Vulkan call durations alone do not explain it. Do not infer a new army cap from this observation.
+The 25- and 40-body checkpoints reproduced a burst of late frames on the street near (-4365, -13889). See #1040 above for the fixed-camera comparison and cause.
 
 ## 5.18.69 - Code audit (#1036)
 

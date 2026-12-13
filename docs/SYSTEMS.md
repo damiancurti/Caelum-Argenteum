@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.70** - 2026-12-13.
+Documentation version: **5.18.71** - 2026-12-13.
+
+## 5.18.71 - NPC thermal deadlines after loading (#1040)
+
+On a map without thermal surfaces, rebuilding a transient coefficient cache respects the NPC's saved update deadline. A missing cache alone does not close an exposure interval early. Real and world time still accrue from the previous sample, including queued energy. Due, explicitly forced and thermal-surface updates retain their prior paths. New NPCs and map changes keep the existing phase allocator. This is a save continuity correction at all populations. It adds no saved field, changes no environmental rate and does not redistribute previously synchronized deadlines. The separate high-density AI rule remains at 500 living combatants.
 
 ## 5.18.69 - Stored activity and campaign state (#1036)
 

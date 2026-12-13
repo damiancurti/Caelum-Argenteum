@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-288 - Distinguish first-use images from synchronized work after loading
+
+Status/evidence: ENGINE-VERIFIED, #1040 / 5.18.71, GZDoom 4.14.2 on Windows 11, 2026-12-13. [Isolated switches](../assets/validation_siege_stalls/ablation.csv) and [per-tic profiles](../assets/validation_siege_stalls/thermal.csv).
+
+Identify recurring intervals before ranking mean costs. At the 500-body gate, all 499 NPCs sampled exposure on tics 3856, 3891, 3926 and 3961. A transient coefficient cache was missing on load. Its initialization forced an early interval close and set every next deadline to the current tic plus TICRATE. NPCStep includes equipment, surface and contamination work. Pausing the clock also suppresses exposure by making the elapsed world time zero. Neither a fast average NPCStep nor a slow clock-off control isolates a cause. Compare counts per tic with the actual deadlines serialized in the input and a subsequent save. Keep force and thermal-surface paths intact. Previously synchronized input cannot demonstrate preservation of a distributed schedule.
+
+For first-use spikes, reloads within one process can retain renderer caches. Repeat each image variant in a fresh process, compare the same camera and resources, and retain presentation intervals. Four status frames mapped to the same large atlas triggered four separate delays. Separating only the breath fallback did not address them. Check the model skin separately. Preserve exact decoded pixels, scales, offsets, state indices and saved-frame behavior, including non-four-frame sequences.
+
 ## CA-KP-287 - Verify camera coordinates and background load in siege comparisons
 
 Status/evidence: ENGINE-VERIFIED, #1037 / 5.18.70, 2026-12-13, GZDoom 4.14.2 on Windows 11. The tested package is 5.18.69.

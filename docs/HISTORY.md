@@ -1,6 +1,57 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.70** - 2026-12-13.
+Documentation version: **5.18.71** - 2026-12-13.
+
+## 5.18.71 - Siege stalls (#1040)
+
+The author requested isolated subsystem comparisons after #1037. Two independent changes address brief stalls. The sustained cost of a large battle still limits performance.
+
+### First appearance of elemental effects
+
+With 25 and 40 combatants the original street view produced four gaps over 40 ms on each of six passes. The worst intervals were 112.54–119.75 ms. A separate native profiler logged gaps after tics 4835, 4839, 4843 and 4846. The first gap coincided with a burn visual and four flame segments. The first recorded damage was later at tic 4869. Suppressing actor drawing removed the burst. Dropping lights, walls, flats or models individually left all four gaps. A warm reload in the same process reduced the control maximum from 115.22 to 82.12 ms.
+
+Fresh processes at the fixed street camera separated the image costs. The original maximum was 113.51 ms. Splitting only the fallback breath frames yielded 113.65 ms. Splitting status images yielded one 51.50 ms interval. With the same model skin stored without PNG filtering or compression the peaks were 30.99 and 30.49 ms. The combined image package measured 31.51 ms in the short replay. See the [effects-only three-view check](../assets/validation_siege_stalls/effects/views.csv).
+
+The 20 derived PNGs and stored model skin add 7,185,431 bytes of image payload. Registration reproduced all 64 inspected files byte for byte. In-package RGBA comparisons covered the full skin and all 32 bindings. An isolated GZDoom probe compared 32 frames against aliases of the original clips on three backgrounds. It checked dimensions, offsets and saved actor frames, including breath frames E through P.
+
+### Why loaded NPCs produced periodic stalls
+
+The original 500-body save scheduled 11–17 NPCs on each of 35 phases. After load, missing transient coefficients forced a full update for every NPC. That overwrote the saved deadlines. The [per-tic timers](../assets/validation_siege_stalls/thermal.csv) found all 499 NPCs sampling together on tics 3856, 3891, 3926 and 3961. The thermal path cost 20.16–21.76 ms on those tics. Contamination within it took 12.64–13.49 ms, including 6.62–6.97 ms for exposure transfer and 4.96–5.39 ms for surface contact. These times overlap. Pausing exposure alone reduced the 500-body maximum to 29.78 ms. Removing thermal integration alone left a 45.29 ms peak.
+
+The correction respects the serialized deadline when only the derived cache needs reconstruction on a map without thermal surfaces. Explicit forces, due work, surfaces, initialization and map transitions retain their existing paths. On the same 500-body save, peak thermal time fell to 1.14 ms. The 160-tic window now includes 2,289 NPC exposure calls instead of four groups of 499. Complete 35-tic periods still process each NPC once in this encounter. Saved phase counts and observed exposure calls agreed for all 480 tics across 190, 500 and 1,590 combatants. The [subsequent saves](../assets/validation_siege_stalls/deadlines.json) preserved all three phase distributions. Saves already synchronized remain synchronized. No phase is reassigned and no new saved field is needed.
+
+### Sustained costs
+
+| Gate view, one intervention at a time | 500 combatants, FPS | 1,590 combatants, FPS |
+| --- | ---: | ---: |
+| Original controls | 45.08 / 45.49 | 1.69 / 1.83 |
+| Actor drawing off | 60.54 | 2.03 |
+| Visual acquisition off | 50.20 | 2.39 |
+| Communication off | 49.35 | 2.14 |
+| Exposure object thinkers off | 50.59 | 2.09 |
+| Siege decisions off | 50.35 | 5.34 |
+| Common combat Tick off | 63.46 | 36.42 |
+| Final game, all systems active | 43.16 / 43.91 | 1.81 / 1.89 |
+
+These diagnostic switches are absent from gameplay. The last two disabled paths changed movement. Bypassing common Tick also skips native state and physics. At 500 the separate wall and model tests gave 57.31 and 45.06 FPS. Hiding just the army yielded 54.83 in a second series whose controls were 46.03 and 43.82 FPS. The final 500-body p99 was 28.17–28.40 ms versus 42.78–44.19 ms in the original series. No final 500-body control interval exceeded 40 ms. The mean did not improve. The final 190-body gate sample averaged 59.55 FPS with p99 of 20.96 ms. The full deployment advanced at 30.78–31.85 tics/s and produced only eight scored intervals in each final window. Its tails are descriptive maxima from small samples.
+
+The [scoped measurements](../assets/validation_siege_stalls/timings.csv) distinguish the single shared census from repeated local work. At 1,590 the run without candidate counters measured 0.42 ms per tic for the census, 16.89 for common combat Tick, 5.75 for the siege pulse, 3.03 for acquisition, 1.99 for communication and 2.43 for NPC thermal work. These are nested inclusive timings. A separate counter run recorded 254,240 census visits, 800,364 local visual visits, 2,986,245 group candidate visits and 732,492 group or shout neighbors over 160 tics. The door assignment path did not run. Skipping just the group candidate loop yielded 1.81 FPS and skipping just the local loop 2.00. Disabling census refresh yielded 1.72 FPS. Prioritize measured costs across actor updates, local perception and city rendering. Test conservative candidate rejection and reuse of stable scenery data while retaining per-observer sight, relation checks, resource transfers, collision and offscreen play. These results establish no safe shortcut or new production limit.
+
+### Method and reproducibility
+
+GZDoom 4.14.2, Windows 11, Ryzen 9 5950X, RTX 3070 Ti, Vulkan window at 1280 by 720, uncapped, VSync off, unpaused private desktop, audio 5%. One engine ran at a time. Packaging or a low-priority validator overlapped some runs, including part of the second 500 series. Retain both control endpoints. Small differences across series cannot establish a speedup. The measurements time Vulkan presentation submissions, not scanout. All counts include the player and both sides. Twelve machines are extra. The ordinary deployment is 988 attacking bodies, 601 defending bodies and one player. No retired scenario was run.
+
+The [101 diagnostic windows](../assets/validation_siege_stalls/ablation.csv) use one checkpoint per size. The 40-body street uses tics 4770–4888. The gate looks down at 89 degrees over tics 3830–3990. Each switch reloads the input. Scoring removes 75 ms per edge. Both markers record camera, census, health and position sums. Matching them does not prove complete state identity. Profile and counter sessions include measurement overhead. The [separate three-view verification](../assets/validation_siege_stalls/views.csv) uses #1037's 300-tic windows and 150 ms margins.
+
+Session names through full in the [packed windows](../assets/validation_siege_stalls/windows.json.gz) use #1037's 5.18.69 reference. Sessions from packaged through split2 use the effects-only build with SHA-256 9fb66434b649857838917a39098528ae78ca516773b43c7bdad673aff00c25ef. Sessions starting with fixed use the final build eb2f1c787cec79b4e5e099477489fbb9de7060b2a0a4fd38acd025c8ac74552b. Overlay fields describe substitutions relative to that package. Only the thermal runtime differs between the two 5.18.71 game archives.
+
+Use [prepare.py](../assets/validation_siege_capacity/prepare.py) for the MAP03 checkpoints and the #1037 comparison harness for the three-view baseline. [prepare_street.py](../assets/validation_siege_stalls/prepare_street.py) takes the game, presentation layer directory, original 40-body comparison folder and a fresh output folder. Use [benchmark.py](../assets/validation_siege_stalls/benchmark.py) with a fresh label, census and switches in CSV order. Pass the game, layer, checkpoint directory and late street save using --game, --layer, --base and --late. Use --timers for counts, --time-only for scoped timers, --thermal-profile for per-tic thermal data and --save for schedule checks. [schedule.py](../assets/validation_siege_stalls/schedule.py) reads local saves. [report.py](../assets/validation_siege_stalls/report.py) verifies diagnostic tables offline. Run the #1037 report with --output assets/validation_siege_stalls and again with the effects subdirectory to verify both three-view tables. No executable, native checkpoint or diagnostic package is distributed.
+
+### Final validation
+
+The final 5.18.71 build passed project validation, deterministic asset registration, package comparison and the isolated rendered and saved-frame checks. In the nine ordinary views, all 54 start/end marker comparisons with #1037 matched except elapsed time, including population, health, position sums and camera. The street maxima were 31.08 ms at 25 combatants and 33.44 ms at 40. At 100 the three means were 89.50, 70.63 and 91.04 FPS. The slowest 60-interval rate was 64.29 FPS and individual intervals reached 21.07 ms. These short windows do not establish a guaranteed minimum, a global ceiling or author acceptance.
+
+The [reload test](../assets/validation_siege_stalls/reload.py) continued the 500-body save from tic 4014 to 4105 with unchanged phase counts. In a separate native probe at 4014, an ordinary cold cache retained the deadline 4034. An explicit force and a simulated map surface flag both advanced immediately and scheduled 4049. The flag probe checks dispatch only. It does not reproduce actual lava or ice contact.
 
 ## 5.18.70 - Siege frame pacing and capacity (#1037)
 

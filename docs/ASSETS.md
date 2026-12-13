@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.70** - 2026-12-13.
+Documentation version: **5.18.71** - 2026-12-13.
+
+## 5.18.71 - First-use elemental texture cost (#1040)
+
+The 16 status frames use exact rectangles from the original status atlas. Four fallback rectangles shared by the 16 breath frames use their original 256 by 170 grid. The 36 previously separated projectile frames use a different grid and retain their existing bytes. The model skin keeps the full original RGBA values and uses unfiltered, stored PNG data. Runtime scales, pivots, surface UVs, geometry, timing and actor names are unchanged.
+
+Run `python assets/generators/register_elemental_vfx.py` to rebuild the derived PNGs, bindings and [hash manifest](../assets/source/art/elemental_518/REGISTRATION.json). The breath model generator shares the same skin and fallback routines. The original artwork stays under assets/source/art/elemental_518. See the [measurements](../assets/validation_siege_stalls/) and HISTORY.
 
 ## 5.18.68 - Skin and fur on the remaining player heads (#1033)
 
