@@ -270,7 +270,7 @@ def shaded_uv(part):
     return uvs
 
 
-def surfaces(pieces, shader, transform):
+def surfaces(pieces, shader, transform, mapping=shaded_uv):
     """Keep native surface limits and each joint's animated coordinates."""
     result = []
     positions = []
@@ -291,7 +291,7 @@ def surfaces(pieces, shader, transform):
         poses = transform(part)
         positions.append(poses)
         faces.append(part.triangles + count)
-        uv.append(shaded_uv(part))
+        uv.append(mapping(part))
         count += len(part.vertices)
     if positions:
         flush()

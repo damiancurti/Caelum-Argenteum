@@ -1,0 +1,122 @@
+{
+  "issue": 1033,
+  "source": "beast-faces-1033.png",
+  "sha256": "9e27d6209a02e5d523c956595a1220c7c14940fad1cf4be146852ced0b59d6f7",
+  "provenance": "Original frontal material study for Caelum Argenteum made with built-in OpenAI ImageGen on 2026-12-13. Four cells in reading order. Use interior samples only. Crop excludes the outer tips of the wolf ears. No silhouette, eye mesh or body shape comes from the study.",
+  "prompt": "A square reference artwork for texture artists making a 3D dark fantasy RPG, one organized 2 by 2 grid with four exact equal square cells edge to edge. A natural history study of four mature animals, each seen frontally in an extreme close portrait, looking directly at the viewer. Top left a grey timber wolf with warm gray guard hairs, cream underside and expressive brow markings. Top right a richly chestnut brown bear, cinnamon brown muzzle. Bottom left an Argentine tawny puma (cougar), pale chin, subtle dark muzzle outline. Bottom right a golden Argentine jaguar with characteristic black rosettes and white whisker pads. Match all four compositions: head upright and centered, closed mouth, eye line approximately at 44 percent of each cell, head fills its cell, both sides of the face clearly visible and symmetrical, ears clear at top, neck fur visible below the chin. No clothing, text, labels, separators or borders. Plain dark warm grey studio background in the corners. Precise photorealistic fur, fine strands following facial anatomy from nose to temples, dark rim around eyes, short fine dense muzzle fur with small whisker follicles, detailed wet nose leather. Even, neutral, diffuse light coming from in front and a little overhead, no dramatic shadows, no rim lighting. No perspective distortion. All four animals are equally important, equally detailed. Sharp focus with no blur.",
+  "fur_source": "beast_men_680/materials-v2.png",
+  "humanoid_source": "The approved player portrait bank from bake_adult_faces.py, registered through FACES.json and ADULT_STUDY.json. Native head geometry from generate_player_families.py.",
+  "coordinates": "Cell fractions. Nose and ear rectangles use left, top, right, bottom. Eyes give center, height, half-spacing, horizontal and vertical mask radii. Base and accent give primary and secondary atlas tile indices. Frost is a cosmetic gray-fur blend per face.",
+  "frost": [
+    0.02,
+    0,
+    0.04,
+    0.03,
+    0.08,
+    0.14,
+    0.23,
+    0.4
+  ],
+  "animals": [
+    {
+      "family": "wolf",
+      "eyes": [
+        0.512,
+        0.431,
+        0.149,
+        0.061,
+        0.042
+      ],
+      "nose": [
+        0.437,
+        0.668,
+        0.606,
+        0.812
+      ],
+      "ear": [
+        0.122,
+        0.02,
+        0.285,
+        0.255
+      ],
+      "top": 0.075,
+      "base": 0,
+      "accent": 1
+    },
+    {
+      "family": "bear",
+      "eyes": [
+        0.51,
+        0.407,
+        0.16,
+        0.043,
+        0.038
+      ],
+      "nose": [
+        0.409,
+        0.56,
+        0.616,
+        0.729
+      ],
+      "ear": [
+        0.088,
+        0.036,
+        0.245,
+        0.2
+      ],
+      "top": 0.063,
+      "base": 4,
+      "accent": 5
+    },
+    {
+      "family": "puma",
+      "eyes": [
+        0.507,
+        0.38,
+        0.158,
+        0.069,
+        0.053
+      ],
+      "nose": [
+        0.421,
+        0.584,
+        0.6,
+        0.686
+      ],
+      "ear": [
+        0.1,
+        0.058,
+        0.241,
+        0.225
+      ],
+      "top": 0.076,
+      "base": 5,
+      "accent": 1
+    },
+    {
+      "family": "jaguar",
+      "eyes": [
+        0.51,
+        0.374,
+        0.164,
+        0.071,
+        0.056
+      ],
+      "nose": [
+        0.414,
+        0.56,
+        0.608,
+        0.68
+      ],
+      "ear": [
+        0.097,
+        0.06,
+        0.239,
+        0.225
+      ],
+      "top": 0.056,
+      "base": 2,
+      "accent": 3
+    }
+  ]
+}

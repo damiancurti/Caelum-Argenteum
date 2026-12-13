@@ -302,6 +302,11 @@ def generate(check=False):
     for source, family, cells in groups():
         target = OUTPUT / source.relative_to(SRC)
         face = source.parent == MODELS / "players" and source.name.startswith("head")
+        if face and not source.name.startswith(("head0_", "head1_")):
+            from species_portraits import texture
+            output(target, png(texture(source.stem)), check)
+            count += 1
+            continue
         gear = source.parent == MODELS / "players/gear" and source.name.startswith(("w", "a"))
         origin = tier_sources.get(source.stem) if source.parent.name == "ground_tiers" else source
         regions = ground.get(origin, {})

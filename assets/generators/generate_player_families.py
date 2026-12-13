@@ -13,6 +13,7 @@ from character_mesh_frames import ROOT, Surface, animate, animate_boot, animate_
 from sculpted_character_art import Sculpt, paint, surfaces, inset_eye
 import player_hair
 import beast_appearance
+import species_portraits
 from wearable_helmet_fit import open_face, tuck
 from sculpted_humanoid import FACE_PROFILES, figure, head, skull_profile
 
@@ -317,7 +318,7 @@ def follow(points, joint):
     return np.einsum("vi,fij->fvj", points, basis) + offset[:, None]
 
 
-def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=False):
+def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=False, species_only=False):
     output = {}
     provenance = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
     (OUT/"tuck").mkdir(exist_ok=True)
@@ -325,6 +326,8 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
 
     def emit(name, blob):
         if heads_only and not (name.split("/")[-1].startswith("head") and name.endswith(".md3")):
+            return
+        if species_only and not (name.split("/")[-1].startswith(("head","mane")) and name.endswith(".md3")):
             return
         path = OUT / name
         path.write_bytes(blob)
@@ -336,7 +339,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
             r"heights\[\] = \{([^}]+)", (SRC / "caelum/character/CaelumAppearanceRegistry.zs").read_text()
         )[1].split(",")
     ]
-    for i in range(6 if heads_only or hair_only else 14):
+    for i in range(2 if species_only else 0, 6 if heads_only or hair_only else 14):
         family = FAMILIES[i // 2]
         female = bool(i % 2)
         factor = heights[2 * i] / 170
@@ -384,10 +387,14 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
                 if eye:
                     groups.append(eye)
 
+            mapping = {}
+            if i>=2 and key.startswith(("head", "mane")):
+                mapping["mapping"] = species_portraits.registration(model, i, key)
+
             def mesh(transform):
                 if key.startswith("hair"):
                     return [player_hair.surface(model, texture, transform)]
-                return [surface for group in groups for surface in surfaces(group, texture, transform)]
+                return [surface for group in groups for surface in surfaces(group, texture, transform, **mapping)]
 
             emit(key+".md3", encode(key, mesh(head_motion)))
             def covered(part):
@@ -398,7 +405,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
                     return follow(open_face(fit(part), i//2), "face")
                 emit("open/"+key+".md3", encode(key, mesh(uncovered_face)))
 
-        if i < 6 and not (heads_only or trousers_only):
+        if i < 6 and not (heads_only or trousers_only or species_only):
             for style in range(4 if additions_only else 0, len(player_hair.PROFILES)):
                 key = f"hair{i}_{style}"
                 emit_head(key, hair(i, style))
@@ -433,9 +440,9 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
             "trim": shade(cloth, 1.13),
             "seam": shade(cloth, 0.71),
         }
-        if not additions_only:
+        if not (additions_only or species_only):
             emit(f"b{i}.png", paint(material))
-        for slot, m in (() if additions_only else parts.items()):
+        for slot, m in (() if additions_only or species_only else parts.items()):
             shader = REL + ("hskin0.png" if slot == "hands" else f"b{i}.png")
             emit(f"b{i}_{slot}.md3", encode(f"{family} {slot}", surfaces(m.parts, shader, body_motion)))
         first = (4 if i<6 else 1) if additions_only else 0
@@ -466,6 +473,8 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
                 m = beast_appearance.sculpt(animal_head(family, female), variant)
             key = f"head{i}_{variant}"
             emit_head(key, m)
+            if species_only:
+                continue
             for tone in range(3):
                 if i >= 6:
                     col = shade(CAT["world_fur_hand_tones"][(i - 6) // 2], CAT["fur_multipliers"][tone])
@@ -481,7 +490,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
                     }
                 emit(f"{key}_{tone}.png", paint(palette))
         print(i, family, flush=True)
-    if trousers_only or heads_only or hair_only or additions_only:
+    if trousers_only or heads_only or hair_only or additions_only or species_only:
         data = json.loads(provenance.read_bytes())
         data["sha256"].update(output)
         provenance.write_bytes((json.dumps(data, indent=2) + "\n").encode())
@@ -507,7 +516,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=
             "goblin_only": "assets/source/art/pombero_455",
             "identity_and_outfits": "assets/source/art/modular_proposals_736/REVIEW.json",
         },
-        "geometry": "Original modular three-dimensional sculpts. Faces use geometry for head planes, eye openings, nose, mouth, ears and hair. No projected images.",
+        "geometry": "Original modular three-dimensional sculpts. Faces use geometry for head planes, eye openings, nose, mouth, ears and hair. The skin projections are registered in ADULT_STUDY.json and SPECIES_STUDY.json.",
         "motion": "33 existing player poses, retargeted to the retained Domingo reference motion and hand sockets.",
         "generator": "assets/generators/generate_player_families.py",
         "sha256": output,
@@ -525,5 +534,6 @@ if __name__ == "__main__":
     subset.add_argument("--heads-only", action="store_true", help="Update the six humanoid head families and their hashes")
     subset.add_argument("--hair-only", action="store_true", help="Rebuild only the fitted hair and its six color variants")
     subset.add_argument("--additions-only", action="store_true", help="Bake the expanded player choices only")
+    subset.add_argument("--species-only", action="store_true", help="Rebind nonhuman face and coat textures")
     args = parser.parse_args()
-    main(args.trousers_only, args.heads_only, args.hair_only, args.additions_only)
+    main(args.trousers_only, args.heads_only, args.hair_only, args.additions_only, args.species_only)
