@@ -1,0 +1,59 @@
+{
+  "issue": 1025,
+  "version": "5.18.64",
+  "date": "2026-12-12",
+  "review_baseline": "5.18.63 equipped-character material trial with the portrait pack from #1022",
+  "review_candidate": "Production release 5.18.64 with the same portrait textures for the matched views. The tier checks use the production release without the portrait pack.",
+  "engine": "GZDoom 4.14.2, Windows, Vulkan, NVIDIA GeForce RTX 3070 Ti",
+  "release": {
+    "main_sha256": "614d8227d6d1e12fd1490b0fd9bfd81cb70fb43c5d1709b3af190c497705e4ce",
+    "companion_sha256": "3db63f4f32878a06e9ceefb880e23037a6a7be1de9b4ebe15c7a417d4b990ae1",
+    "source_files": 41535
+  },
+  "static": {
+    "registered_model_skins_checked": 418,
+    "equipment_diffuse_and_specular_pairs": 141,
+    "original_tier_reflection_masks_preserved": 86,
+    "first_person_layers_checked_with_original_alpha": 974,
+    "byte_identical_portrait_members": 75
+  },
+  "native": {
+    "tier_coverage": {
+      "worn": {
+        "verified_native_state_stamps": 129,
+        "state_table_sha256": "cac8cd1a1a74a24efa606bd44eb5e0c6b3ba213d54eb815923221a147163630a"
+      },
+      "ground": {
+        "verified_native_state_stamps": 129,
+        "state_table_sha256": "1fb47ac53d8f7ada8bb2592a2ef82dff8c77dbc982f54c5257045ceb5baa25e6"
+      }
+    },
+    "catalogue": {
+      "weapons": 27,
+      "armor_pieces": 16,
+      "tiers": 3
+    },
+    "matched_views": [
+      "boot",
+      "carbine",
+      "gauntlet",
+      "gilded",
+      "leather",
+      "mail",
+      "plate",
+      "robe",
+      "shotgun",
+      "sword"
+    ],
+    "first_person_MAP03": [
+      "CaelumSwordSelectorWeapon",
+      "CaelumCarbineSelectorWeapon",
+      "CaelumShotgunSelectorWeapon"
+    ]
+  },
+  "pictures": {
+    "comparacion.jpg": "33b7fb981fa937ef5c70e4f8337ac2e0fa3c1de03c051f2377e5e9ea1dd39958",
+    "primera-persona.jpg": "ef4ed5b8155a57f8bea3ea213750de7d5ed56c780d41467f9bc5c1f23040de99"
+  },
+  "author_review": "Pending CA1025-01"
+}
