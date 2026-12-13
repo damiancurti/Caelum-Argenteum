@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.74** - 2026-12-13.
+Documentation version: **5.18.75** - 2026-12-13.
+
+## 5.18.75 - Hands and expressions (#1048)
+
+The [visual review](ASSETS.md#51875---hands-and-expressions-1048) now pairs each demon's previous appearance with revised hand textures and a more severe expression. The proposed materials and mesh adjustments are confined to the viewer. See [verification and limits](HISTORY.md#51875---hands-and-expressions-1048).
 
 ## 5.18.74 - Character clothing study (#1046)
 

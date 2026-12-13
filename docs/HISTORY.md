@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.74** - 2026-12-13.
+Documentation version: **5.18.75** - 2026-12-13.
+
+## 5.18.75 - Hands and expressions (#1048)
+
+The author requested realistic hands and slightly more intimidating expressions on Mandinga and Zupay. In the [new comparison](ASSETS.md#51875---hands-and-expressions-1048), early close-ups exposed a stretched thumb, a dark stripe between texture samples and a socket edge that stayed in place as the lids moved. The final version samples each skin region separately, moves the socket edge with the lids and fades the portrait at the sides of the jaw.
+
+Project validation reported no errors. Rebuilding the two idle samples reproduced their MD3 bytes. The two hand and forearm sets contain 1,232 triangles per character. Together with the remaining surfaces they cover all 10,218 and 10,408 non-garment triangles respectively, each exactly once. The previous clothing meshes and textures match the #1046 study.
+
+In a separate room on GZDoom 4.14.2, 24 distinct 1536 by 864 captures produced 12 matched pairs. The viewer copies match the native pixel hashes. Another 16 captures reproduced the prior demon clothing views pixel for pixel. A scripted navigation check resolved all 524 local images across four tabs. CA1048-01 awaits author review. Motion, changing light and performance in play remain untested. Only the version labels changed under src.
 
 ## 5.18.74 - Character clothing study (#1046)
 

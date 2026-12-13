@@ -17,3 +17,8 @@ CA1046-01 | 5.18.74 | #1046 | Character clothing
 Prerequisites: a local checkout including assets/validation_creature_surfaces and a browser.
 Steps: open Comparar.html and select Vestuario. Compare Original and Propuesta on Mandinga, Zupay, a playable character, a resident and a guard. Switch among Cuerpo, Torso, Espalda and Cintura y piernas. Click a view and use the arrows to alternate finishes.
 Expected: the shirt, mantle, waistcoat, sash and trousers read as separate materials. Seams and embroidered borders remain legible. Report any distracting shine, oversized threads or stretching by subject and view.
+
+CA1048-01 | 5.18.75 | #1048 | Mandinga and Zupay
+Prerequisites: a local checkout including assets/validation_creature_surfaces and a browser.
+Steps: open Comparar.html and select Manos y gesto. For each character compare Rostro and Tres cuartos, then Dorso, Pulgar y muñeca, Otra mano and Cuerpo. Click a picture and use the arrows to alternate versions.
+Expected: the characters look a little more intimidating and remain recognizable. The eyes retain depth. Look for natural skin creases, nails and a consistent color from wrist to fingers. Report any distracting seam or change in character by view.
