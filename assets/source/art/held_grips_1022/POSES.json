@@ -1,0 +1,35 @@
+{
+  "description": "Visual fitting landmarks in the native character model space. Right is the dominant hand. Fractions locate a cross section of the named original component, from bottom to top. No gameplay dimensions are defined here.",
+  "shoulder": [-1, 19.8, 131], "elbow": [1, 27.2, 110], "wrist": [5, 28.1, 88], "palm": [5.25, 25.7, 81.7],
+  "styles": {
+    "edge": {"wrist": [14,-28,96], "axis": [0.87,-0.23,0.44]},
+    "shaft": {"wrist": [14,-28,96], "axis": [0.47,-0.22,0.85]},
+    "wand": {"wrist": [14,-28,96], "axis": [0.45,-0.2,-0.87]},
+    "palm": {"wrist": [14,-28,96], "axis": [0.97,0.15,0.15], "roll": 91},
+    "wide": {"right": [16,-17,108], "axis": [0.62,0.69,0.37], "separation": 29, "left_roll": -40},
+    "close": {"right": [29,-8,114], "axis": [0.51,-0.54,0.67], "separation": -16, "left_roll": -12},
+    "bow": {"right": [16,-13,111], "axis": [0.67,0.71,0.21], "left_roll": -14},
+    "pair": {}
+  },
+  "forward_components": {
+    "sword":"guard", "dagger":"guard", "machete":"guard", "greatsword":"guard",
+    "staff":"head", "hatchet":"head", "axe":"head", "flail":"head", "war_axe":"head",
+    "javelin":"point", "spear":"point", "halberd":"pike", "pickaxe":"head",
+    "utility_staff":"nozzle", "carbine":"barrel0", "shotgun":"barrel0", "crossbow":"limbs"
+  },
+  "handheld_components": {
+    "longbow":["bow","string","grip"],
+    "carbine":["stock","butt_plate","receiver","trigger_guard","trigger","barrel0","fore_stock","hammer","sling"]
+  },
+  "weapons": {
+    "sword": ["edge","grip",0.52], "staff": ["wand","shaft",0.26], "carbine": ["wide","stock",0.48,"fore_stock"],
+    "dagger": ["edge","grip",0.52], "hatchet": ["edge","grip",0.5], "machete": ["edge","grip",0.51],
+    "javelin": ["shaft","shaft",0.48], "axe": ["edge","grip",0.55], "flail": ["shaft","grip",0.34],
+    "spear": ["shaft","shaft",0.51], "greatsword": ["close","grip",0.77,"grip"], "war_axe": ["wide","grip",0.39,"shaft"],
+    "halberd": ["wide","shaft",0.30,"shaft"], "giant_gauntlets": ["pair"], "shotgun": ["wide","stock",0.49,"fore_stock"],
+    "longbow": ["bow","string",0.5,"grip"], "crossbow": ["wide","stock",0.39,"stock"], "bell": ["shaft","handle",0.56],
+    "scepter": ["shaft","fiber",0.5], "orb": ["palm","base",0.0], "pickaxe": ["shaft","grip",0.51],
+    "utility_staff": ["shaft","grip",0.56], "bolas": ["shaft","knot",0.5], "book": ["palm","cover",0.0],
+    "censer": ["palm","base",0.0], "statuette": ["palm","base",0.0], "effigy": ["shaft","fiber",0.5]
+  }
+}

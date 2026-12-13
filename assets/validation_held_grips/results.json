@@ -1,0 +1,104 @@
+{
+  "version": "5.18.63",
+  "issue": 1022,
+  "engine": "GZDoom 4.14.2 / Vulkan / VESTIDOR",
+  "release_sha256": "a28d1d899178b949d699991bb949f4f205066dd58ee77bbc1ac3de190ceb90bc",
+  "companion_sha256": "b3ee808b40a0fccde9b096a08a6da4752a5d3d08cc3c55af8a234224ab12de7a",
+  "study_sha256": "4bcf40e97deb83656507da37c0a0d6d74f31e1b17408c3666a13ecbbb3ae366a",
+  "held_md3_files": 1812,
+  "contacts": {
+    "animated_hand_samples": 15624,
+    "max_nearest_hand_vertex_cm": 1.035,
+    "secondary_landmark_registration_error_cm": {
+      "carbine": 0.0,
+      "greatsword": 0.0,
+      "war_axe": 0.0,
+      "halberd": 0.0,
+      "shotgun": 0.0,
+      "longbow": 0.0,
+      "crossbow": 0.0
+    }
+  },
+  "native": {
+    "weapon_views": 54,
+    "additional_armored_forms": [
+      1,
+      8,
+      13
+    ],
+    "verified_equipped_tiers": 81,
+    "interactive_tour": "All 27 weapons and return to the sword in the separate visible window with the optional material study.",
+    "matched_material_frames": 7,
+    "differing_pixel_bounds": {
+      "armor": [
+        568,
+        195,
+        905,
+        705
+      ],
+      "carbine": [
+        569,
+        29,
+        810,
+        506
+      ],
+      "face-f-turn": [
+        722,
+        372,
+        822,
+        498
+      ],
+      "face-f": [
+        703,
+        371,
+        800,
+        498
+      ],
+      "face-turn": [
+        707,
+        371,
+        825,
+        500
+      ],
+      "face": [
+        700,
+        370,
+        818,
+        500
+      ],
+      "sword": [
+        415,
+        86,
+        789,
+        508
+      ]
+    }
+  },
+  "visual_acceptance": "Pending CA1022-01",
+  "regeneration": {
+    "held_meshes": "All 1812 checked byte for byte by generate_held_poses.py --check.",
+    "trial": "Two independent builds produced the same SHA-256."
+  },
+  "portrait_and_shotgun_followup": {
+    "release_sha256": "ba4e304c263d7c240b4e03afbdbe75c4b0c952395f36ae364eb435a22756801d",
+    "companion_sha256": "8106ebaad770c7ce9b0481e1c01ef2e35bae5fc380239baeff499736316153e7",
+    "material_trial_sha256": "9c7354e0246256d8c38affa92b44b721bad79ae2342eb2dfaddd130dae008e7c",
+    "source_portraits": 8,
+    "human_skin_tones": 3,
+    "matched_native_portrait_views": 40,
+    "native_shotgun_views_with_material_trial": 15,
+    "before_and_after_shotgun_views_without_trial_per_package": 15,
+    "wrapped_head_meshes_with_original_animated_triangles": 48,
+    "side_by_side_animated_model_frames": 93,
+    "bare_hand_and_ankle_skins": 3,
+    "local_checks": [
+      "check_visual_followup.py",
+      "check_contacts.py",
+      "generate_held_poses.py --check",
+      "validate_inventory_ranged_weapons_models.py"
+    ],
+    "portrait_sheet_sha256": "c756e377de5b17637036059b1d73f23388a4b459f9faaf8aec1228b993abb20f",
+    "shotgun_comparison_sha256": "4b057c4a378600c9cffa42c82f90d4b95271f6e2d3fd22223dfff76955c44579",
+    "author_review": "Initial painted face liked. Other identities, skin continuity and corrected shotgun pending."
+  }
+}

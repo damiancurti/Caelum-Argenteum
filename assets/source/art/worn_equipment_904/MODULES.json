@@ -188,7 +188,7 @@
     "source": "models/caelum/inventory/ranged_weapons/shotgun.md3",
     "frames": 33,
     "surfaces": 3,
-    "sha256": "c7606d9a78e68bbed0e93c51d4b7839ca47fdeb3463f68ce927bcb807ff59cc5",
+    "sha256": "8ff9f2991eda18c2d8f10601390a12b83b2b3ac9c0060739c48c647e3dc69bfc",
     "finish_sha256": {
       "2": "58b1f8879faa607b0493794028168dfd256d7428c932191b3811496837c1c91a",
       "3": "f187656381fa59cb714e6084c501e67c086bac9d15a8d7c38340724b691f3912"

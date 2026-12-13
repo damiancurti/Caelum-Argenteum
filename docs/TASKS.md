@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.62** - 2026-12-11.
+Documentation version: **5.18.63** - 2026-12-11.
+
+## 5.18.63 - Character equipment review (#1022)
+
+Inspect handle registration, orientation and support-hand contact in the fitting room, including armor and alternate bodies. Review the four human faces per sex and their three tones in Rostros.cmd, rotate to see the nape, and inspect the revised shotgun from the front and in three-quarter view.
 
 ## 5.18.62 - Held weapons and surface detail (#1021)
 

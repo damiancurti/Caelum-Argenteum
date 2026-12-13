@@ -8,6 +8,7 @@ from PIL import Image
 
 from bake_world_figures import ALPHABET, DATA, OUT, sheet
 from render_native_sprites import SRC, mesh, render
+from held_weapon_geometry import DESIGN, WEAPONS
 
 FRAMES=33
 GESTURES=60
@@ -50,7 +51,14 @@ def bodies(job):
             code="Y"+bank((((identity*2+int(gloves))*3+tone)*3)+frame//26)
             weapon="w0_1" if 40<=frame<55 else "w2_1" if frame>=55 else None
         if weapon:
-            parts.append(part(tree,"gear/"+weapon,"gear/"+weapon,frame))
+            kind = int(weapon[1:].split("_")[0])
+            pose = DESIGN["weapons"][WEAPONS[kind]][0]
+            sleeve = pose if "right" in DESIGN["styles"][pose] else "single"
+            held = "held/" + tree
+            parts[0] = part(held, sleeve + "/" + key + "_shirt", key, frame)
+            hand = key + ("_gloves" if gloves else "_hands")
+            parts[4] = part(held, pose + "/" + hand, key if gloves else f"hskin{skin}", frame)
+            parts.append(part(held, weapon, "gear/" + weapon, frame))
         if tree=="actions" and 35<=frame<40:
             parts.append(("models/caelum/actions/tarot.md3","graphics/caelum/icons/ca_tarot_back.png",{},frame,(1.,1.,1.)))
         sheet(parts,code,chr(65+frame%26),folder,lines,density=.8)

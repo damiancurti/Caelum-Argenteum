@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.62** - 2026-12-11.
+Documentation version: **5.18.63** - 2026-12-11.
+
+## 5.18.63 - Equipped character poses (#1022)
+
+The third-person player uses item-specific grip landmarks and shared hand poses across body families and fitted armor. The artist's visual review is tracked as CA1022-01.
 
 ## 5.18.62 - Held weapon review (#1021)
 

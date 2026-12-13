@@ -142,19 +142,19 @@
       "native_bounds": [
         {
           "min": [
-            -10.45039425963466,
-            -6.761679689964879,
+            -10.615527199056201,
+            -6.868525040952609,
             0.0
           ],
           "max": [
-            84.58634321808789,
-            5.72789115517169,
-            119.99999999999999
+            83.21490004118141,
+            6.744055697924571,
+            120.0
           ]
         }
       ],
       "source_to_native": {
-        "factor": 1.3017934443572021,
+        "factor": 1.3223638623381513,
         "floor": -2.4251660660719208
       }
     },
@@ -327,7 +327,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "dfcf8fde736072aa8e9123d29511a9242eabb8c0a1397721132c1be7933185c7",
+    "DESIGN.json": "06d17bc48efeea07e3ab0b38b76f9bc2f31beb174d6ddba975ae8e3cff4142fc",
     "PROVENANCE.json": "fe26bd9c30abd124214c376f65245de3583958ec7563cb4c15b8f1697466f799",
     "CANVAS_PROMPT.json": "71215e684bbabdcddb1d9ae7d41ee2d3b27f3649cbaa40442b8384d43b4bc274"
   },
@@ -358,8 +358,8 @@
   "sha256": {
     "models/caelum/inventory/ranged_weapons/carbine.md3": "d362e926a5d54c7af3e419daafe2b34d5b2751fa204b893a8a84b65e2c78d3cd",
     "editable/carbine.obj": "53ae0fe3f27c9446d5bc2754307519e16b3495cadc3931f01736a8ee117ecd15",
-    "models/caelum/inventory/ranged_weapons/shotgun.md3": "84c1e645ed203d54f319679502f0c26481e4e5b063a3a80f1a04bc5ef765b120",
-    "editable/shotgun.obj": "f9a01ab4bf000faccfd1ee96b4d69ba925b9ca4c88f157ee02f13bc3306d23f6",
+    "models/caelum/inventory/ranged_weapons/shotgun.md3": "65c6dd4c5db82362ad65a613e4779631384f68cee61533d50325e5732a8aa75a",
+    "editable/shotgun.obj": "816f0d833afaa18d5c040f736581416afdb59132c1b7e6588700b9e2e803a0d1",
     "models/caelum/inventory/ranged_weapons/longbow.md3": "1bcdb9f884a053582c7ee1e0f3c0f210f6e6c0ecd1e68b0ce1963cee4e7b6cb9",
     "editable/longbow.obj": "07004a47c246a4c903b212b5fea7906b33d805b51944c8926007a781865eff42",
     "models/caelum/inventory/ranged_weapons/crossbow.md3": "06f90002a45c0315c2b9c7e51dff56ae1a06762a35710804379bac08d3da5b52",
