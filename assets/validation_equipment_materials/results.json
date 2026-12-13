@@ -15,7 +15,8 @@
     "equipment_diffuse_and_specular_pairs": 141,
     "original_tier_reflection_masks_preserved": 86,
     "first_person_layers_checked_with_original_alpha": 974,
-    "byte_identical_portrait_members": 75
+    "byte_identical_portrait_members": 75,
+    "validate_project_errors": []
   },
   "native": {
     "tier_coverage": {
