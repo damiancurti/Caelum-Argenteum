@@ -450,5 +450,5 @@
   },
   "new_player_head_skins": 96,
   "alpha_and_dimensions": "All changed images retain their prior alpha and dimensions. The new head variants preserve their underlying source dimensions and alpha.",
-  "author_review": "CA1021-01 pending"
+  "author_review": "CA1021-01 passed. Confirmed by the author on 2026-12-13."
 }

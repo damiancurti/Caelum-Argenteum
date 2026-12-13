@@ -536,9 +536,9 @@ SHA-256: `faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a`
 - Lines 476-543 - [Private 4.14.2 native candidate and presentation capture (#435)](GZDOOM_DEVELOPMENT.md#private-4142-native-candidate-and-presentation-capture-435) - context: GZDoom development guide — Caelum Argenteum
 - Lines 544-565 - [Repeating the Barracas subsystem comparison (#1010)](GZDOOM_DEVELOPMENT.md#repeating-the-barracas-subsystem-comparison-1010) - context: GZDoom development guide — Caelum Argenteum > Private 4.14.2 native candidate and presentation capture (#435)
 
-## [HISTORY.md](HISTORY.md) - 327132 words
+## [HISTORY.md](HISTORY.md) - 327237 words
 
-SHA-256: `f829e3625098d9e41e8c312114b7ad805c5bd6ab65c83be29515d26ecb63b524`
+SHA-256: `6a68f4372d2b2d001e29dfa0dbdcc552700daee02045bcea03f38f612a4c84a0`
 
 - Lines 1-4 - [Caelum Argenteum — Consolidated history](HISTORY.md#caelum-argenteum--consolidated-history) - context: -
 - Lines 5-12 - [5.18.68 - Species skin and fur (#1033)](HISTORY.md#51868---species-skin-and-fur-1033) - context: Caelum Argenteum — Consolidated history
@@ -1716,9 +1716,9 @@ SHA-256: `3e7cfc03502ae40486eddb952b7993d7abe925ce35ca41fdea5b3d27011c0370`
 - Lines 5282-5481 - `Narrative source [part 11]` - context: Caelum Argenteum — Missions, Reputation and Factions V4.33.0f
 - Lines 5482-5522 - `Narrative source [part 12]` - context: Caelum Argenteum — Missions, Reputation and Factions V4.33.0f
 
-## [PROJECT.md](PROJECT.md) - 90451 words
+## [PROJECT.md](PROJECT.md) - 90430 words
 
-SHA-256: `c9fef042ecc63b0cc649c653490aac62f212c741c524409e86932dc16149708c`
+SHA-256: `98fd05fa62f253c03b0150ad3f2c2c553b39dd8c4ffc6bd8772f5ac8d79f8407`
 
 - Lines 1-4 - [Caelum Argenteum — Project, status and roadmap](PROJECT.md#caelum-argenteum--project-status-and-roadmap) - context: -
 - Lines 5-8 - [5.18.68 - Textured species portraits (#1033)](PROJECT.md#51868---textured-species-portraits-1033) - context: Caelum Argenteum — Project, status and roadmap
@@ -2838,9 +2838,9 @@ SHA-256: `5f2235ec1bf0bb10dd7eac48a2fe2907c3a5cb9977265383f3e902543cbc67ba`
 - Lines 18339-18363 - [7. Integration with Mission Log](SYSTEMS.md#7-integration-with-mission-log) - context: Caelum Argenteum — Current systems and rules > Economy
 - Lines 18364-18402 - [Native dialogues and audio](SYSTEMS.md#native-dialogues-and-audio) - context: Caelum Argenteum — Current systems and rules
 
-## [TASKS.md](TASKS.md) - 54544 words
+## [TASKS.md](TASKS.md) - 54475 words
 
-SHA-256: `2e74930054921e33eca1491b8f47b4fe6b735aa6e20028db2ab8651752f7f789`
+SHA-256: `31598beb7ef15f6ec97f6d3dc72cbd33727beb96a783e777238355d00e0dadae`
 
 - Lines 1-4 - [TASKS.md — Active tasks](TASKS.md#tasksmd--active-tasks) - context: -
 - Lines 5-8 - [5.18.68 - Species portrait review (#1033)](TASKS.md#51868---species-portrait-review-1033) - context: TASKS.md — Active tasks
@@ -3325,6 +3325,6 @@ SHA-256: `2e74930054921e33eca1491b8f47b4fe6b735aa6e20028db2ab8651752f7f789`
 - Lines 6677-6689 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "1aa7da3aa501abeef35aa7a0850edb056719bee0844ba8d639602161572e8d70", "words": 98754}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "f829e3625098d9e41e8c312114b7ad805c5bd6ab65c83be29515d26ecb63b524", "words": 327132}, {"path": "KNOWN_PITFALLS.md", "sha256": "5f40e32a3194a369fef13a7d08dca59e39f67fa0a491719080e0aedd41c4c6fa", "words": 71713}, {"path": "MAP01.txt", "sha256": "3e7cfc03502ae40486eddb952b7993d7abe925ce35ca41fdea5b3d27011c0370", "words": 43317}, {"path": "PROJECT.md", "sha256": "c9fef042ecc63b0cc649c653490aac62f212c741c524409e86932dc16149708c", "words": 90451}, {"path": "SYSTEMS.md", "sha256": "5f2235ec1bf0bb10dd7eac48a2fe2907c3a5cb9977265383f3e902543cbc67ba", "words": 178128}, {"path": "TASKS.md", "sha256": "2e74930054921e33eca1491b8f47b4fe6b735aa6e20028db2ab8651752f7f789", "words": 54544}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "1aa7da3aa501abeef35aa7a0850edb056719bee0844ba8d639602161572e8d70", "words": 98754}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "6a68f4372d2b2d001e29dfa0dbdcc552700daee02045bcea03f38f612a4c84a0", "words": 327237}, {"path": "KNOWN_PITFALLS.md", "sha256": "5f40e32a3194a369fef13a7d08dca59e39f67fa0a491719080e0aedd41c4c6fa", "words": 71713}, {"path": "MAP01.txt", "sha256": "3e7cfc03502ae40486eddb952b7993d7abe925ce35ca41fdea5b3d27011c0370", "words": 43317}, {"path": "PROJECT.md", "sha256": "98fd05fa62f253c03b0150ad3f2c2c553b39dd8c4ffc6bd8772f5ac8d79f8407", "words": 90430}, {"path": "SYSTEMS.md", "sha256": "5f2235ec1bf0bb10dd7eac48a2fe2907c3a5cb9977265383f3e902543cbc67ba", "words": 178128}, {"path": "TASKS.md", "sha256": "31598beb7ef15f6ec97f6d3dc72cbd33727beb96a783e777238355d00e0dadae", "words": 54475}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 
