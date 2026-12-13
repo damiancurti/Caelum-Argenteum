@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.63** - 2026-12-11.
+Documentation version: **5.18.64** - 2026-12-12.
+
+## 5.18.64 - Equipment materials (#1025)
+
+The 27 weapons and 16 armor pieces use material-specific finishes in the game. The fitting room shows all three tiers. Author review is tracked under CA1025-01.
 
 ## 5.18.63 - Equipped character poses (#1022)
 

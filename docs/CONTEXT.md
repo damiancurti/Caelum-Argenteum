@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.63** - 2026-12-11.
+Documentation version: **5.18.64** - 2026-12-12.
 
-Grips/materials (#1021/#1022): CA1021-01/CA1022-01 pending.
+Art checks: CA1021-01, CA1022-01, CA1025-01 pending.
 
 5.18.55–61 accepted 2026-12-01. Models/sprites, inventory, scenery, fauna and siege checks: HISTORY.
 

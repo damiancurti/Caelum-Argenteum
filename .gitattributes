@@ -1732,3 +1732,6 @@ assets/validation_world_prop_forms/*.json text eol=lf
 src/caelum/data/CaelumLooseMineralForms.zs text eol=lf
 src/caelum/data/world_mineral_pickups.modeldef text eol=lf
 src/caelum/world/CaelumWorldPropAppearance.zs text eol=lf
+
+# Deterministic native material declarations (#1025).
+src/caelum/data/equipment_surface_response.gldefs text eol=lf

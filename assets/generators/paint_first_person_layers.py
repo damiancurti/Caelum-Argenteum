@@ -9,7 +9,8 @@ import struct
 import numpy as np
 from PIL import Image, ImageFilter, PngImagePlugin
 
-from refine_model_materials import SRC, OUTPUT, MATERIALS, surface_relief
+from equipment_materials import relief_field
+from refine_model_materials import SRC, OUTPUT, MATERIALS
 
 
 def sources():
@@ -77,18 +78,19 @@ def paint_layer(source,hand,weapon=False):
         u=((along-along.min())*47/max(1.,along.max()-along.min())).astype(int)
         v=((across-across.min())*47/max(1.,across.max()-across.min())).astype(int)
         warm=(rgb[:,:,0]>rgb[:,:,2]*1.24)&(rgb[:,:,0]>rgb[:,:,1]*1.12)
-        grain=np.where(warm[:,:,None],swatch("leather")[v,u],swatch("metal")[v,u])
-        # Painted bevels and leather tooling follow both the original light
-        # and the material relief drawn into the corresponding model cell.
-        result+=.70*grain+np.clip((tone-soft)*.30,-9,10)[:,:,None]
         if weapon:
-            # Follow the same along/across coordinates as the original painted strokes.
-            # Keep saturated ribbons, gems and enchantment colours clear of steel grain.
             muted = rgb.max(axis=2) - rgb.min(axis=2) < 38
-            steel = surface_relief("chased", (48, 48))[v, u]
-            grip = surface_relief("wood", (48, 48))[v, u]
-            detail = np.where(muted, steel, np.where(warm, grip, 0))
-            result += (detail * 20)[:, :, None]
+            dark = soft < 85
+            steel = relief_field("steel", (48, 48))[v, u]
+            iron = relief_field("iron", (48, 48))[v, u]
+            wood = relief_field("wood", (48, 48))[u, v]
+            leather = relief_field("leather", (48, 48))[v, u]
+            metal = np.where(dark, 12*iron, 18*steel)
+            grip = np.where(dark, 14*leather, 20*wood)
+            result += np.where(muted, metal, np.where(warm, grip, 0))[:, :, None]
+        else:
+            grain=np.where(warm[:,:,None],swatch("leather")[v,u],swatch("metal")[v,u])
+            result+=.70*grain+np.clip((tone-soft)*.30,-9,10)[:,:,None]
     a[:,:,:3]=np.clip(np.rint(result),0,255).astype(np.uint8)
     image.paste(Image.fromarray(a),area)
     if not np.array_equal(np.asarray(image.getchannel("A")),np.asarray(source.convert("RGBA").getchannel("A"))):

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.63** - 2026-12-11.
+Documentation version: **5.18.64** - 2026-12-12.
+
+## 5.18.64 - Equipment materials (#1025)
+
+The author requested a modest increase in realism for weapons and armor. Six original surface studies supply the new diffuse grain and material-specific reflections. The portrait review uses the same equipment finishes as the game. Author visual acceptance is pending under CA1025-01.
 
 ## 5.18.63 - Handle registration and two-hand poses (#1022)
 

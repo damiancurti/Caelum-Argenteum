@@ -183,7 +183,7 @@ def check(out, pairs, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
-    parser.add_argument("--material-trial", action="store_true", help="Apply the optional folklore-inspired face and equipment study.")
+    parser.add_argument("--material-trial", action="store_true", help="Show the optional portrait study with the current game equipment.")
     parser.add_argument("--portraits", action="store_true", help="Open a close-up of the human face variants.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")

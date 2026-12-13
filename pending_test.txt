@@ -8,3 +8,8 @@ Prerequisites: GZDoom 4.14.2 and the focused review checkout.
 Open assets/validation_v5_18_15/Exhibicion.cmd. Pause on the greatsword, halberd, longbow, carbine and crossbow with Space. Turn with the arrow keys and inspect each hand. Use A/D for other weapons and T for tiers. Compare the face, weapon and armor captures in the material trial.
 Open assets/validation_held_grips/Rostros.cmd. Use F4 for the four faces on each human body, F2/F3 to switch body, F6 for tone and arrows for the neck and nape. Press F8 to inspect the shotgun.
 Expected: the primary hand meets the intended handle, two-hand weapons use both hands, and equipped gear follows the character. Check continuity of exposed skin and the side-by-side shotgun silhouette. Tell the artist which equipment finish to keep. The author liked the original painted face.
+
+CA1025-01 | 5.18.64 | #1025 | Weapon and armor surfaces
+Prerequisites: GZDoom 4.14.2 and the 5.18.64 review checkout.
+Open assets/validation_held_grips/Materiales.cmd. Pause with Space. Use A/D for weapons, V for torso armor, H for helmets, M for gauntlets and B for boots. Use T for the three tiers, Z for detail and G for the floor view. Compare with assets/validation_equipment_materials/comparacion.jpg.
+Expected: steel catches a restrained highlight, iron stays dark, wood grain follows the stock, and leather and woven armor have different surfaces. Check that the three finishes remain readable at playing distance.

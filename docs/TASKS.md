@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.63** - 2026-12-11.
+Documentation version: **5.18.64** - 2026-12-12.
+
+## 5.18.64 - Equipment surface review (#1025)
+
+Review the wood and metal on the carbine and shotgun, the light leather torso, the woven robe and the steel and gilded plate at normal distance and in close-up. CA1025-01 covers this visual decision.
 
 ## 5.18.63 - Character equipment review (#1022)
 
