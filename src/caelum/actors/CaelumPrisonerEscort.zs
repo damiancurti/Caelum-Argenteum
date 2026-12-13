@@ -24,9 +24,9 @@ class CaelumPrisonerEscort : Object play
 
     void Observe(CaelumCombatActor body,CaelumPlayer leader)
     {
-        if(SchemaRevision<REVISION || Leader!=leader)
+        if(SchemaRevision<REVISION || self.Leader!=leader)
         {
-            SchemaRevision=REVISION;Leader=leader;ClearTrail();Path=null;
+            SchemaRevision=REVISION;self.Leader=leader;ClearTrail();Path=null;
             Acceleration=0;Controlled=false;RecoveryRetry=0;GivingWay=false;
             PreviousLeader=leader!=null?leader.Pos:(0,0,0);
             LeaderDirection=(0,0);

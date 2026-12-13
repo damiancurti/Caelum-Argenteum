@@ -83,7 +83,7 @@ class CaelumTimeSkipModel : CaelumJourneyModel
     {
         // El jugador calcula rendimiento al comienzo del tic, antes de curar
         // salud y decaer adrenalina. Respetar ese orden evita adelantar umbrales.
-        Sleeping=sleeping;
+        self.Sleeping=sleeping;
         // Los poderes pulsan antes de terminar la tarea en el avance real.
         if(ToiletTask || BathTask || CleaningTask)
         {

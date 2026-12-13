@@ -20,11 +20,23 @@ class CaelumFermentationBatch : Object play
             || !(durationSeconds > 0) || !(now >= 0)) return false;
         Revision = SCHEMA_REVISION;
         Generation++;
-        Recipe = recipe; OutputMaterial = material; OutputTier = tier;
+        self.Recipe = recipe; OutputMaterial = material; OutputTier = tier;
         OriginalUnits = units; RemainingUnits = units;
         WorkingLiters = liters; StartedAt = now; ReadyAt = now + durationSeconds;
         Occupied = true;
         return true;
+    }
+
+    // Los lotes antiguos guardaron 0 al crearse o -1 al reutilizar el barril.
+    // Resolver sólo el producto de fermentación conocido, sin modificar la partida.
+    clearscope int PracticeRecipe()
+    {
+        int first = CaelumChemistryData.FIRST_RECIPE;
+        if (Occupied && (Recipe == 0 || Recipe == -1)
+            && CaelumChemistryData.IsFermentation(first)
+            && OutputMaterial == CaelumChemistryData.OutputMaterial(first))
+            return first;
+        return Recipe;
     }
 
     clearscope bool Ready(double now)
