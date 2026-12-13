@@ -113,6 +113,30 @@ class CaelumContaminationContact : Thinker
     transient bool ClockReady;
     transient double LastStamp;
     transient CaelumContaminationContactPoint FirstPoint,SecondPoint;
+    transient CaelumPopulationState ContactPopulation;
+    transient Actor FixedA,FixedB;
+    transient vector3 PosA,PosB;
+    transient double RadiusA,RadiusB,HeightA,HeightB,NativeContactArea;
+
+    // Sólo se conserva la geometría de un par estable. Cualquier desplazamiento,
+    // redimensión, sustitución o cambio de solidez obliga a revisar el contacto.
+    bool StableParts()
+    {
+        if(First==null || Second==null || First.bDestroyed || Second.bDestroyed
+            || !First.bSolid || !Second.bSolid || First.bNoClip || Second.bNoClip
+            || First.bMissile || Second.bMissile)return false;
+        if(FixedA==First && FixedB==Second && First.Pos==PosA && Second.Pos==PosB
+            && First.Radius==RadiusA && Second.Radius==RadiusB && First.Height==HeightA
+            && Second.Height==HeightB)return true;
+        if(!CaelumContaminationStorage.NativeCarrierBody(First) || !CaelumContaminationStorage.NativeCarrierBody(Second)
+            || First.Radius<=0 || Second.Radius<=0 || First.Height<=0 || Second.Height<=0
+            || !CaelumContaminationContacts.Overlap(First,Second))return false;
+        FixedA=First;FixedB=Second;PosA=First.Pos;PosB=Second.Pos;
+        RadiusA=First.Radius;RadiusB=Second.Radius;HeightA=First.Height;HeightB=Second.Height;
+        NativeContactArea=Abs(PosA.Z-(PosB.Z+HeightB))<=0.001 || Abs(PosB.Z-(PosA.Z+HeightA))<=0.001
+            ? CaelumContaminationData.FOOT_CONTACT_M2 : CaelumContaminationData.BODY_CONTACT_M2;
+        return true;
+    }
 
     bool Duplicate()
     {
@@ -170,7 +194,9 @@ class CaelumContaminationContact : Thinker
     }
     override void Tick()
     {
-        if((!ClockReady && Duplicate()) || !Touching())
+        if(ContactPopulation==null)ContactPopulation=CaelumPopulationState.Get();
+        bool fixedPair=ContactPopulation!=null && ContactPopulation.HighDensity && StableParts();
+        if((!ClockReady && Duplicate()) || (!fixedPair && !Touching()))
         {
             CaelumContaminationContacts.Remove(First,self);CaelumContaminationContacts.Remove(Second,self);
             Destroy();return;
@@ -180,6 +206,8 @@ class CaelumContaminationContact : Thinker
         if(!ClockReady){Rebase();return;}
         double now=CaelumThermalRuntime.Stamp(world.ReferenceClock);
         double seconds=Max(0.0,now-LastStamp);LastStamp=now;
-        if(seconds>0)Exchange(seconds,now);
+        if(seconds<=0)return;
+        if(fixedPair)CaelumContaminationStorage.TransferNativeParts(First,Second,NativeContactArea,seconds,now);
+        else Exchange(seconds,now);
     }
 }

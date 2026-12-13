@@ -6,6 +6,7 @@ class CaelumVisualEvidence : Object play
     CaelumPerceptionMemory Memory;
     CaelumCommunicationState Communication;
     transient Actor CandidateCache;
+    transient CaelumSiegeWork SiegeWork;
     transient int CandidateCacheTic;
     transient bool CandidateCacheReady;
     int LastVisualTic;
@@ -70,6 +71,7 @@ class CaelumVisualEvidence : Object play
 
     void Damaged(CaelumCombatActor observer,Actor source)
     {
+        CaelumSiegeWork.Wake(observer,source);
         Suspicion=CaelumPerceptionData.SUSPICION_MAXIMUM;
         LastEvidenceTic=LastDecayTic=level.time;HasEvidence=true;
         // El puntero del proyectil no es conocimiento. Sólo guardar un autor percibido.

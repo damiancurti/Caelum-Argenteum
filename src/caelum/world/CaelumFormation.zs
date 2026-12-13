@@ -9,6 +9,13 @@ class CaelumFormationMember : Object play
     transient vector3 RecoveryOrigin;
 }
 
+// Distancias entre los puntos que ya recorrió el mando. El primer tramo
+// siempre parte de la posición viva; no sustituye TryMove ni la recuperación.
+class CaelumFormationTrail : Object play
+{
+    Array<double> Distance;
+}
+
 class CaelumFormation : Object play
 {
     int Revision,Shape,NextOrder,Capacity,OrderRevision;
@@ -25,11 +32,20 @@ class CaelumFormation : Object play
     transient double RecoveryDistance;
     transient bool RecoveryProbeReady;
     Array<double> TrailX,TrailY,TrailZ;
+    transient CaelumFormationTrail Route;
     int TrailSize(){return TrailX.Size();}
     vector3 TrailPoint(int i){return (TrailX[i],TrailY[i],TrailZ[i]);}
-    void ClearTrail(){TrailX.Clear();TrailY.Clear();TrailZ.Clear();}
-    void PushTrail(vector3 p){TrailX.Push(p.X);TrailY.Push(p.Y);TrailZ.Push(p.Z);}
-    void PopTrail(){TrailX.Delete(0);TrailY.Delete(0);TrailZ.Delete(0);}
+    void ClearTrail(){TrailX.Clear();TrailY.Clear();TrailZ.Clear();Route=null;}
+    void PushTrail(vector3 p)
+    {
+        if(Route!=null && TrailSize()>0)Route.Distance.Push((p-TrailPoint(TrailSize()-1)).Length());
+        TrailX.Push(p.X);TrailY.Push(p.Y);TrailZ.Push(p.Z);
+    }
+    void PopTrail()
+    {
+        if(Route!=null && Route.Distance.Size()>0)Route.Distance.Delete(0);
+        TrailX.Delete(0);TrailY.Delete(0);TrailZ.Delete(0);
+    }
     Actor TrailLeader;
     CaelumPlayer PlayerLeader;
 
@@ -154,6 +170,9 @@ class CaelumFormation : Object play
     void Layout()
     {
         if(!LayoutDirty)return;
+        if(CommandOwner!=null && Leader!=null && Leader.Body.SiegeCombatant!=null
+            && Leader.Body.SiegeCombatant.GroupCandidates!=null)
+            Leader.Body.SiegeCombatant.GroupCandidates.NextScoutTic=0;
         LayoutDirty=false;double radius=PlayerLeader!=null ? PlayerLeader.Radius : 0;
         for(int i=0;i<Members.Size();i++)if(Members[i].Body!=null)radius=Max(radius,Members[i].Body.Radius);
         Spacing=radius*2+CaelumPhysicsUnits.MapUnits(Shape==CaelumFormationData.DISPERSED
@@ -204,8 +223,9 @@ class CaelumFormation : Object play
                     || CaelumRedemption.PreviouslyRaised(body))))Remove(member);
         }
         RecoveryDistance=0;
-        for(int i=0;i<Members.Size();i++)
-            RecoveryDistance=Max(RecoveryDistance,(Members[i].Body.Pos-Members[i].RecoveryOrigin).Length());
+        if(SingleFile || CommandOwner==null || !CommandOwner.HighDensity)
+            for(int i=0;i<Members.Size();i++)
+                RecoveryDistance=Max(RecoveryDistance,(Members[i].Body.Pos-Members[i].RecoveryOrigin).Length());
         Elect();Layout();RememberRoute();
     }
 
@@ -223,9 +243,16 @@ class CaelumFormation : Object play
     vector3 RoutePoint(double behind)
     {
         vector3 newer=Anchor().Pos;
+        bool shared=CommandOwner!=null && CommandOwner.HighDensity;
+        if(shared && Route==null)
+        {
+            Route=new('CaelumFormationTrail');
+            for(int j=1;j<TrailSize();j++)Route.Distance.Push((TrailPoint(j)-TrailPoint(j-1)).Length());
+        }
         for(int i=TrailSize()-1;i>=0;i--)
         {
-            vector3 older=TrailPoint(i);double length=(newer-older).Length();
+            vector3 older=TrailPoint(i);
+            double length=shared && i<Route.Distance.Size() ? Route.Distance[i] : (newer-older).Length();
             if(length>=behind && length>0)return newer+(older-newer)*behind/length;
             behind-=length;newer=older;
         }
@@ -313,7 +340,9 @@ class CaelumFormation : Object play
         if((body.Pos.XY-destination.XY).Length()<=body.Speed && Abs(body.Pos.Z-destination.Z)<=body.MaxStepHeight)
         {body.Vel.X=0;body.Vel.Y=0;return true;}
         if(member.Goal==null)member.Goal=Actor.Spawn("CaelumSewerEscapeTarget",destination);
-        member.Goal.SetOrigin(destination,false);body.target=member.Goal;body.LastEnemy=null;
+        if(CommandOwner==null || !CommandOwner.HighDensity || member.Goal.Pos!=destination)
+            member.Goal.SetOrigin(destination,false);
+        body.target=member.Goal;body.LastEnemy=null;
         vector2 delta=destination.XY-body.Pos.XY;
         if(delta.Length()>0)
         {

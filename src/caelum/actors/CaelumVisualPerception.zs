@@ -258,7 +258,7 @@ class CaelumVisualPerception : Object play
         return Evidence(observer).Observe(observer,candidate,sampled,contact) && CaelumCommunication.MayEngage(observer,candidate);
     }
 
-    static Actor Acquire(CaelumCombatActor observer,Actor hint=null)
+    static Actor Acquire(CaelumCombatActor observer,Actor hint=null,bool enumerate=true)
     {
         let evidence=Evidence(observer);let memory=evidence.GetMemory();
         bool sampled,contact;
@@ -271,7 +271,7 @@ class CaelumVisualPerception : Object play
             {
                 if(hint!=null)[sampled,contact]=SampleSight(observer,hint);
                 if(sampled)candidate=hint;
-                else [candidate,sampled,contact]=SampleCandidate(observer);
+                else if(enumerate)[candidate,sampled,contact]=SampleCandidate(observer);
             }
         }
         if(Identify(observer,candidate,sampled,contact) && Opponent(observer,candidate))

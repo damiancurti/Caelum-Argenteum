@@ -5,7 +5,7 @@ class CaelumActorMaintenance : Object play
     const REVISION=1;
     int Phase,HealthDue,OffenseDue,WeightDue,ResourceDue;
     bool HealthReady,OffenseReady,WeightReady;
-    double HealthInputs[32],OffenseInputs[24],WeightInputs[12];
+    double SharedInputs[18],HealthInputs[10],OffenseInputs[4],WeightInputs[12];
     double HealthOutputs[6],OffenseOutputs[9];
     double Weight;
     Inventory InventoryHead;
@@ -24,68 +24,96 @@ class CaelumActorMaintenance : Object play
         if(body!=null && body.Maintenance!=null)body.Maintenance.WeightReady=false;
     }
 
+    // Los dos cálculos consecutivos leen la misma estructura. Un cambio
+    // invalida ambos resultados aunque el primero se consulte fuera del Tick.
+    void CheckStructure(CaelumCombatActor body)
+    {
+        bool changed=false;
+        double input0=body.Mass;
+        if(SharedInputs[0]!=input0)changed=true;
+        double input1=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[0] : -1);
+        if(SharedInputs[1]!=input1)changed=true;
+        double input2=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[1] : -1);
+        if(SharedInputs[2]!=input2)changed=true;
+        double input3=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[2] : -1);
+        if(SharedInputs[3]!=input3)changed=true;
+        double input4=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[3] : -1);
+        if(SharedInputs[4]!=input4)changed=true;
+        double input5=(body.CombatArmor!=null ? body.CombatArmor.Tier[0] : -1);
+        if(SharedInputs[5]!=input5)changed=true;
+        double input6=(body.CombatArmor!=null ? body.CombatArmor.Tier[1] : -1);
+        if(SharedInputs[6]!=input6)changed=true;
+        double input7=(body.CombatArmor!=null ? body.CombatArmor.Tier[2] : -1);
+        if(SharedInputs[7]!=input7)changed=true;
+        double input8=(body.CombatArmor!=null ? body.CombatArmor.Tier[3] : -1);
+        if(SharedInputs[8]!=input8)changed=true;
+        double input9=(body.CombatArmor!=null ? body.CombatArmor.Durability[0] : -1);
+        if(SharedInputs[9]!=input9)changed=true;
+        double input10=(body.CombatArmor!=null ? body.CombatArmor.Durability[1] : -1);
+        if(SharedInputs[10]!=input10)changed=true;
+        double input11=(body.CombatArmor!=null ? body.CombatArmor.Durability[2] : -1);
+        if(SharedInputs[11]!=input11)changed=true;
+        double input12=(body.CombatArmor!=null ? body.CombatArmor.Durability[3] : -1);
+        if(SharedInputs[12]!=input12)changed=true;
+        double input13=(body.CombatPersonality!=null ? body.CombatPersonality.PersonalityRevision : -1);
+        if(SharedInputs[13]!=input13)changed=true;
+        double input14=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[0] : -1);
+        if(SharedInputs[14]!=input14)changed=true;
+        double input15=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[1] : -1);
+        if(SharedInputs[15]!=input15)changed=true;
+        double input16=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[2] : -1);
+        if(SharedInputs[16]!=input16)changed=true;
+        double input17=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[3] : -1);
+        if(SharedInputs[17]!=input17)changed=true;
+        if(!changed)return;
+        HealthReady=false;OffenseReady=false;
+        SharedInputs[0]=input0;
+        SharedInputs[1]=input1;
+        SharedInputs[2]=input2;
+        SharedInputs[3]=input3;
+        SharedInputs[4]=input4;
+        SharedInputs[5]=input5;
+        SharedInputs[6]=input6;
+        SharedInputs[7]=input7;
+        SharedInputs[8]=input8;
+        SharedInputs[9]=input9;
+        SharedInputs[10]=input10;
+        SharedInputs[11]=input11;
+        SharedInputs[12]=input12;
+        SharedInputs[13]=input13;
+        SharedInputs[14]=input14;
+        SharedInputs[15]=input15;
+        SharedInputs[16]=input16;
+        SharedInputs[17]=input17;
+    }
+
     bool HealthChanged(CaelumCombatActor body)
     {
+        CheckStructure(body);
         bool changed=!HealthReady || level.maptime>=HealthDue;
-        double input0=body.Mass;
+        double input0=body.health;
         if(HealthInputs[0]!=input0)changed=true;
-        double input1=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[0] : -1);
+        double input1=body.CombatMaximumHealth;
         if(HealthInputs[1]!=input1)changed=true;
-        double input2=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[1] : -1);
+        double input2=body.CombatPatience;
         if(HealthInputs[2]!=input2)changed=true;
-        double input3=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[2] : -1);
+        double input3=body.CombatAgility;
         if(HealthInputs[3]!=input3)changed=true;
-        double input4=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[3] : -1);
+        double input4=body.CurrentCombatAdrenaline;
         if(HealthInputs[4]!=input4)changed=true;
-        double input5=(body.CombatArmor!=null ? body.CombatArmor.Tier[0] : -1);
+        double input5=body.MaximumCombatAdrenaline;
         if(HealthInputs[5]!=input5)changed=true;
-        double input6=(body.CombatArmor!=null ? body.CombatArmor.Tier[1] : -1);
+        double input6=body.CombatBaseSpeed;
         if(HealthInputs[6]!=input6)changed=true;
-        double input7=(body.CombatArmor!=null ? body.CombatArmor.Tier[2] : -1);
+        double input7=CaelumThermalEffects.Speed(body);
         if(HealthInputs[7]!=input7)changed=true;
-        double input8=(body.CombatArmor!=null ? body.CombatArmor.Tier[3] : -1);
+        double input8=(body.ElementalStatus!=null ? body.ElementalStatus.GetMovementMultiplier() : 1.0);
         if(HealthInputs[8]!=input8)changed=true;
-        double input9=(body.CombatArmor!=null ? body.CombatArmor.Durability[0] : -1);
+        double input9=CaelumSupportMagic.Factor(body);
         if(HealthInputs[9]!=input9)changed=true;
-        double input10=(body.CombatArmor!=null ? body.CombatArmor.Durability[1] : -1);
-        if(HealthInputs[10]!=input10)changed=true;
-        double input11=(body.CombatArmor!=null ? body.CombatArmor.Durability[2] : -1);
-        if(HealthInputs[11]!=input11)changed=true;
-        double input12=(body.CombatArmor!=null ? body.CombatArmor.Durability[3] : -1);
-        if(HealthInputs[12]!=input12)changed=true;
-        double input13=(body.CombatPersonality!=null ? body.CombatPersonality.PersonalityRevision : -1);
-        if(HealthInputs[13]!=input13)changed=true;
-        double input14=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[0] : -1);
-        if(HealthInputs[14]!=input14)changed=true;
-        double input15=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[1] : -1);
-        if(HealthInputs[15]!=input15)changed=true;
-        double input16=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[2] : -1);
-        if(HealthInputs[16]!=input16)changed=true;
-        double input17=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[3] : -1);
-        if(HealthInputs[17]!=input17)changed=true;
-        double input18=body.health;
-        if(HealthInputs[18]!=input18)changed=true;
-        double input19=body.CombatMaximumHealth;
-        if(HealthInputs[19]!=input19)changed=true;
-        double input20=body.CombatPatience;
-        if(HealthInputs[20]!=input20)changed=true;
-        double input21=body.CombatAgility;
-        if(HealthInputs[21]!=input21)changed=true;
-        double input22=body.CurrentCombatAdrenaline;
-        if(HealthInputs[22]!=input22)changed=true;
-        double input23=body.MaximumCombatAdrenaline;
-        if(HealthInputs[23]!=input23)changed=true;
-        double input24=body.CombatBaseSpeed;
-        if(HealthInputs[24]!=input24)changed=true;
-        double input25=CaelumThermalEffects.Speed(body);
-        if(HealthInputs[25]!=input25)changed=true;
-        double input26=(body.ElementalStatus!=null ? body.ElementalStatus.GetMovementMultiplier() : 1.0);
-        if(HealthInputs[26]!=input26)changed=true;
-        double input27=CaelumSupportMagic.Factor(body);
-        if(HealthInputs[27]!=input27)changed=true;
         if(changed)
         {
-            HealthInputs[27]=input27;
+            HealthInputs[9]=input9;
             HealthInputs[0]=input0;
             HealthInputs[1]=input1;
             HealthInputs[2]=input2;
@@ -95,24 +123,6 @@ class CaelumActorMaintenance : Object play
             HealthInputs[6]=input6;
             HealthInputs[7]=input7;
             HealthInputs[8]=input8;
-            HealthInputs[9]=input9;
-            HealthInputs[10]=input10;
-            HealthInputs[11]=input11;
-            HealthInputs[12]=input12;
-            HealthInputs[13]=input13;
-            HealthInputs[14]=input14;
-            HealthInputs[15]=input15;
-            HealthInputs[16]=input16;
-            HealthInputs[17]=input17;
-            HealthInputs[18]=input18;
-            HealthInputs[19]=input19;
-            HealthInputs[20]=input20;
-            HealthInputs[21]=input21;
-            HealthInputs[22]=input22;
-            HealthInputs[23]=input23;
-            HealthInputs[24]=input24;
-            HealthInputs[25]=input25;
-            HealthInputs[26]=input26;
         }
         return changed;
     }
@@ -135,77 +145,24 @@ class CaelumActorMaintenance : Object play
         body.EffectiveCombatEvasionChance=double(HealthOutputs[4]);
         body.Speed=double(HealthOutputs[5]);
     }
-    bool OffenseChanged(CaelumCombatActor body)
+    bool OffenseChanged(CaelumCombatActor body,bool afterHealth)
     {
+        if(!afterHealth)CheckStructure(body);
         bool changed=!OffenseReady || level.maptime>=OffenseDue;
-        double input0=body.Mass;
+        double input0=body.CombatDexterity;
         if(OffenseInputs[0]!=input0)changed=true;
-        double input1=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[0] : -1);
+        double input1=body.CombatInsight;
         if(OffenseInputs[1]!=input1)changed=true;
-        double input2=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[1] : -1);
+        double input2=body.CombatIntelligence;
         if(OffenseInputs[2]!=input2)changed=true;
-        double input3=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[2] : -1);
+        double input3=body.CombatStrength;
         if(OffenseInputs[3]!=input3)changed=true;
-        double input4=(body.CombatArmor!=null ? body.CombatArmor.ArmorType[3] : -1);
-        if(OffenseInputs[4]!=input4)changed=true;
-        double input5=(body.CombatArmor!=null ? body.CombatArmor.Tier[0] : -1);
-        if(OffenseInputs[5]!=input5)changed=true;
-        double input6=(body.CombatArmor!=null ? body.CombatArmor.Tier[1] : -1);
-        if(OffenseInputs[6]!=input6)changed=true;
-        double input7=(body.CombatArmor!=null ? body.CombatArmor.Tier[2] : -1);
-        if(OffenseInputs[7]!=input7)changed=true;
-        double input8=(body.CombatArmor!=null ? body.CombatArmor.Tier[3] : -1);
-        if(OffenseInputs[8]!=input8)changed=true;
-        double input9=(body.CombatArmor!=null ? body.CombatArmor.Durability[0] : -1);
-        if(OffenseInputs[9]!=input9)changed=true;
-        double input10=(body.CombatArmor!=null ? body.CombatArmor.Durability[1] : -1);
-        if(OffenseInputs[10]!=input10)changed=true;
-        double input11=(body.CombatArmor!=null ? body.CombatArmor.Durability[2] : -1);
-        if(OffenseInputs[11]!=input11)changed=true;
-        double input12=(body.CombatArmor!=null ? body.CombatArmor.Durability[3] : -1);
-        if(OffenseInputs[12]!=input12)changed=true;
-        double input13=(body.CombatPersonality!=null ? body.CombatPersonality.PersonalityRevision : -1);
-        if(OffenseInputs[13]!=input13)changed=true;
-        double input14=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[0] : -1);
-        if(OffenseInputs[14]!=input14)changed=true;
-        double input15=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[1] : -1);
-        if(OffenseInputs[15]!=input15)changed=true;
-        double input16=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[2] : -1);
-        if(OffenseInputs[16]!=input16)changed=true;
-        double input17=(body.CombatPersonality!=null ? body.CombatPersonality.Personality[3] : -1);
-        if(OffenseInputs[17]!=input17)changed=true;
-        double input18=body.CombatDexterity;
-        if(OffenseInputs[18]!=input18)changed=true;
-        double input19=body.CombatInsight;
-        if(OffenseInputs[19]!=input19)changed=true;
-        double input20=body.CombatIntelligence;
-        if(OffenseInputs[20]!=input20)changed=true;
-        double input21=body.CombatStrength;
-        if(OffenseInputs[21]!=input21)changed=true;
         if(changed)
         {
             OffenseInputs[0]=input0;
             OffenseInputs[1]=input1;
             OffenseInputs[2]=input2;
             OffenseInputs[3]=input3;
-            OffenseInputs[4]=input4;
-            OffenseInputs[5]=input5;
-            OffenseInputs[6]=input6;
-            OffenseInputs[7]=input7;
-            OffenseInputs[8]=input8;
-            OffenseInputs[9]=input9;
-            OffenseInputs[10]=input10;
-            OffenseInputs[11]=input11;
-            OffenseInputs[12]=input12;
-            OffenseInputs[13]=input13;
-            OffenseInputs[14]=input14;
-            OffenseInputs[15]=input15;
-            OffenseInputs[16]=input16;
-            OffenseInputs[17]=input17;
-            OffenseInputs[18]=input18;
-            OffenseInputs[19]=input19;
-            OffenseInputs[20]=input20;
-            OffenseInputs[21]=input21;
         }
         return changed;
     }

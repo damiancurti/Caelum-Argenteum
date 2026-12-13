@@ -23,6 +23,7 @@ class CaelumCombatActor : Actor
     {
         // Los plazos y suscriptores pertenecen al mapa, no al cuerpo trasladado.
         Maintenance=null;MaintenancePopulation=null;
+        if(VisualEvidence!=null)VisualEvidence.SiegeWork=null;
         CaelumTargetSubscriptions.Invalidate(self);
         if(SiegeCombatant!=null)CaelumTargetSubscriptions.Unwatch(SiegeCombatant);
     }
@@ -1379,10 +1380,10 @@ class CaelumCombatActor : Actor
             * CalculateActorType4Percent(effectiveEloquence) / 100.0;
     }
 
-    void UpdateActorOffensiveStatistics()
+    void UpdateActorOffensiveStatistics(bool afterHealth=false)
     {
         let cache=GetActorMaintenance();
-        if(cache!=null && !cache.OffenseChanged(self))
+        if(cache!=null && !cache.OffenseChanged(self,afterHealth))
         {
             // Restaurar también asignaciones alteradas por consumidores, como la recarga.
             cache.RestoreOffense(self);return;
@@ -2810,6 +2811,9 @@ class CaelumCombatActor : Actor
     override void CollidedWith(Actor other, bool passive)
     {
         Super.CollidedWith(other, passive);
+        if(other!=null && (other is "CaelumCombatActor" || other is "CaelumPlayer")
+            && MaintenancePopulation!=null && MaintenancePopulation.HighDensity
+            && CaelumVisualPerception.Opponent(self,other))CaelumSiegeWork.Wake(self,other);
         CaelumContaminationContacts.Collision(self,other);
 
         // Las caras que sólo se tocan verticalmente pertenecen al aterrizaje.
@@ -4277,7 +4281,8 @@ class CaelumCombatActor : Actor
         UpdateImpactContactLatch();
 
         UpdateCombatHealthEffects();
-        UpdateActorOffensiveStatistics();
+        // Ningún escritor puede intervenir entre estas dos consultas.
+        UpdateActorOffensiveStatistics(true);
         UpdateCombatResourceRecovery(sleeping);
         if (CombatLucidityPhysicalStunRemaining > 0.0)
         {

@@ -333,7 +333,7 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "3bcdae850facb0c739e57c6d4638aae76a8d00394272e6af3f51d6db18ae6648",
+    "DESIGN.json": "26051c70cb6a0dabc14b8d6311b9fe9f9fabe43e1ed422222e66a5e74c2164fb",
     "PROVENANCE.json": "1e8668b5580ac9f9867384534ff26727530e7fe057c6170659c7be31e5fd52ec"
   },
   "external_source_sha256": {
@@ -346,7 +346,7 @@
     "src/graphics/caelum/icons/materials/ca_material_magic_plate.png": "74deb8a7a5f494b40ee9cdca69f9ae755f8b72cf4aa5e139dae43541c603bfa3",
     "src/graphics/caelum/icons/materials/ca_material_large_plate.png": "1ec39ac36b71e0a6d3ef474d3924dfb9762efa812acbbfee3aa284a5385d8515",
     "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
-    "src/caelum/core/CaelumConstants.zs": "08f5510cbf0dd058f9e45b3a46cc9fc0438c63dcdcc9769dbb60ef0a46d65dd4"
+    "src/caelum/core/CaelumConstants.zs": "b3a1b5cd772f6cfbf83c898ae1340cba79c71fd7b82ac9b9d5d85a0eff91c3a2"
   },
   "generator_sha256": {
     "generate_inventory_ammunition_models.py": "aa7ffdc02cc126b116b87782ae962bdbb54e9bf060301344058aa4475f946b86",
