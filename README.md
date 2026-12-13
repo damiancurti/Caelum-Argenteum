@@ -6,11 +6,13 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.68.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.69.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 Open the [equipment viewer](assets/validation_held_grips/Materiales.cmd) on Windows. Space pauses or resumes the tour. A and D select a weapon, T changes its tier and Z zooms in. Press F9 for the giant gauntlets on both hands and C for the full outfit. V selects torso armor, H helmets, M gloves and B boots. [Compare the smooth metal panels and tier finishes in GZDoom](assets/validation_equipment_fit/equipo.jpg).
 
 The new [species portrait review](assets/validation_species_portraits/creador.jpg) covers the textured goblin, Caelith and animal faces. Press F7 or open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for eight adult faces per sex and form. F4 changes the face, F2 and F3 switch bodies, F6 changes skin tone and the arrows turn the head. Press Z for a [close look at the eye sockets and lids](assets/validation_equipment_fit/ojos.jpg). F5 changes hairstyle or coat, P changes hair color and R cycles humans, Caelith, goblins, wolves, bears, pumas and jaguars. F10 opens the appearance editor with the current selection. Esc returns to the fitting room. [Human, Caelith and goblin presets](assets/validation_species_portraits/humanoides.jpg) · [Animal forms](assets/validation_species_portraits/bestias.jpg). F8 shows the shotgun. The [standard fitting room](assets/validation_v5_18_15/Exhibicion.cmd) uses the regular game skins.
+
+5.18.69 corrects fermentation practice, escort trails, simulated sleep and cooperative travel time. The campaign tools now reject invalid character links. See the [audit checks](assets/validation_code_audit/) and [history](docs/HISTORY.md).
 
 The author approved all seven checks for 5.18.62–5.18.68 on 2026-12-13, including the [jaguar coat correction](assets/validation_species_portraits/jaguar.jpg). The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
 
@@ -4538,6 +4540,8 @@ world persistence and the complete campaign are assigned to V5 in PROJECT.md.
 The playtest export is a separate milestone from the final independent release.
 
 ## Pending validation
+
+CA1036-01 covers the shared campaign clock through a journey and reload. See [the outstanding author check](pending_test.txt).
 
 The author confirmed CA-4360I-VISUAL-01 passed after the 4.36.3 correction on
 2026-09-23. The author confirmed all 4.36.4 checks passed on 2026-09-23;

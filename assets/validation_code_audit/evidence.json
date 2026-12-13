@@ -1,0 +1,82 @@
+{
+  "issue": 1036,
+  "release": "5.18.69",
+  "date": "2026-12-13",
+  "baseline": "b5d6e6bff",
+  "engine": "GZDoom 4.14.2 on Windows 11",
+  "archive_files": 58292,
+  "sha256": {
+    "ipk3": "0a8cf3cf0070dd924d0ca6792796485cc6c3800abf2a1c955a818093f59baea9",
+    "art": "bb869c54850c2723165d33c8161c2ff2a962f22e15783564ea40a45f3dddebb9",
+    "appearance": "009faf8566857649ee1246573f6d544397fd6f787211358c995f439cdb38756f"
+  },
+  "baseline_survey": {
+    "runtime_zscript_files": 682,
+    "runtime_zscript_lines": 190717,
+    "entry_point_lines": 705,
+    "python_compiled": {
+      "root": 17,
+      "generators": 431,
+      "support": 1872
+    },
+    "powershell_parsed": 417,
+    "batch_inventory": 14,
+    "cpp_inventory": 5,
+    "fixture_zscript_inventory": 3014,
+    "review": "Ruff flagged 180 loop closure references and 15 wrapper names in validation_511. These are review candidates. Callback timing and the injected wrapper context matter. No blanket rewrites were made."
+  },
+  "reviewed_bindings": {
+    "before": "Five unqualified writes and a leader comparison shadowed their fields. A barrel stored zero, the escort retained one trail point after losing the leader, sleep flags failed to change and route 16 planned 4060 tics but stored zero.",
+    "after": "Three remaining assignment candidates are local declarations with initializers. Both peers reproduced that distinct pattern with a non-null owner and a known vector. The source contamination loop uses the inclusive counter for passes, never as a lot index."
+  },
+  "native": {
+    "fields": [
+      "AUDIT batch=1 recipe=176",
+      "AUDIT legacy=1 cleared=1 reused=1",
+      "AUDIT leader=1 trail=1",
+      "AUDIT same=1",
+      "AUDIT cleared=1 trail=0",
+      "AUDIT sleep=1 chair=0",
+      "AUDIT awake=1",
+      "AUDIT route=16 ready=1 elapsed=4060 available=4060",
+      "AUDIT duration=1",
+      "AUDIT end"
+    ],
+    "two_clients": {
+      "map": "MAP02 to MAP03, disposable rooms, route eligibility seeded on both players",
+      "each_peer": [
+        "BINDING initializers=1",
+        "AUDIT coop=1 planned=4060 delta=4060 mirrored=1"
+      ],
+      "saved_clock_pairs": [
+        [
+          4171,
+          4171
+        ],
+        [
+          4171,
+          4171
+        ]
+      ],
+      "note": "The elapsed journey is measured within the vote tick. Saved clocks include ordinary elapsed map time."
+    }
+  },
+  "passing_tests": {
+    "assets/validation_code_audit/recovery.py": 10,
+    "assets/validation_v5_12_0/test_profile_store.py": 8,
+    "assets/validation_v5_13_4/test_standalone_launcher.py": 6,
+    "assets/validation_v5_12_6/test_campaigns.py": 23,
+    "assets/validation_v5_12_6/test_profile_graph.py": 7,
+    "assets/validation_v5_17_124/test_audit.py": 11,
+    "assets/validation_v5_12_7/test_sessions.py": 12
+  },
+  "reproduction": [
+    "Run survey.py from the checkout root. PowerShell syntax was checked with System.Management.Automation.Language.Parser.ParseFile on tracked .ps1 paths.",
+    "Run recovery.py without arguments. Pass the standalone IPK3 and a new output directory to native.py and peers.py. Run peers.py separately with --save to generate a disposable #434 save for the historical suites. The original #434 room used development surface names. The retained helper selects owned surfaces.",
+    "Use a current disposable solo save for test_profile_store.py. Supply the release package and host save to the campaign and graph tests. For test_sessions.py append the engine executable and standalone IPK3. For test_audit.py supply the host save, gzdoom.pk3 and release package in that order."
+  ],
+  "limitations": [
+    "The static search is heuristic. It does not execute every generator, fixture or gameplay branch.",
+    "The two-peer test exercises real vote, clock, level transition and save paths in disposable rooms. Ordinary campaign play and reload remain under CA1036-01."
+  ]
+}

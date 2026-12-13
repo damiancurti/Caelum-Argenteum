@@ -1,0 +1,4 @@
+CA1036-01 | 5.18.69 | #1036 | Cooperative campaign clock
+Prerequisites: two players in a disposable campaign with an available journey and a known departure time.
+Steps: note the clock and proposed duration, have both players accept the same route, finish the trip without interruption and reload a new save.
+Expected: both players arrive together and agree on the updated world time. The journey duration is counted once and the clock persists across reload.

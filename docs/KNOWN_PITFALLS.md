@@ -4,6 +4,12 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-286 - Qualify ZScript members hidden by local names
+
+Status/evidence: ENGINE-VERIFIED, #1036 / 5.18.69, 2026-12-13, Windows 11 and GZDoom 4.14.2.
+
+ZScript ignores identifier case. A member named `Elapsed` and a local named `elapsed` can turn an assignment into a write to the local. The script compiles and the approved travel plan can still contain a positive duration while the clock receives zero. Use `self.Elapsed` for the destination and qualify comparisons such as `self.Leader != leader`. In the [isolated regression](../assets/validation_code_audit/fields.zs), inspect the stored value after the method returns and after the input changes. A successful method return alone missed all four failures.
+
 ## CA-KP-285 - Measure both frame intervals and combat simulation in a crowded siege
 
 Status/evidence: ENGINE-VERIFIED, #953 / 5.18.30, 2026-11-29, Windows 11, GZDoom 4.14.2, Vulkan, Ryzen 9 5950X and RTX 3070 Ti. Reproduction scripts and observations are in assets/validation_v5_18_30.

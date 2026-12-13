@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.68** - 2026-12-13.
+Documentation version: **5.18.69** - 2026-12-13.
 
-5.18.62–68 accepted 2026-12-13.
+5.18.62–68 accepted. #1036 audited.
 
 5.18.55–61 accepted 2026-12-01. Models/sprites, inventory, scenery, fauna and siege checks: HISTORY.
 
