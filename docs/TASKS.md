@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.71** - 2026-12-13.
+Documentation version: **5.18.72** - 2026-12-13.
+
+## 5.18.72 - Port command groups (#1042)
+
+Review CA1042-01 in the author queue. Retain the 500-body threshold and the approved full deployment for performance comparisons. Extend the short replays to sustained contact and leadership changes before estimating a new practical army size. Measure the remaining common actor tick and city rendering costs independently. CA1036-01 remains open.
 
 ## 5.18.71 - Siege frame times (#1040)
 

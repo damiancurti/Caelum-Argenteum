@@ -1,6 +1,50 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.71** - 2026-12-13.
+Documentation version: **5.18.72** - 2026-12-13.
+
+## 5.18.72 - Port command groups (#1042)
+
+The author chose a leader and one observer per flank, with model trials at 1,024, 2,048 and 4,096 units. Dense port encounters now use shared sightings, phased searches, shared route segment lengths, immediate invalidation of dependent actor results and reuse of stable environmental inputs. See [SYSTEMS](SYSTEMS.md#51872---shared-observation-in-port-sieges-1042). The visual trial stays outside gameplay. The full deployment is still far below 60 FPS.
+
+### Fixed gate comparison
+
+Two runs per build from the same checkpoint, looking down at the gate. The [frame windows](../assets/validation_siege_groups/ablation.csv) include separate instrumented sessions. These rows use uninstrumented gameplay with the camera and timestamp markers only.
+
+| Living combatants | 5.18.71 FPS | 5.18.72 FPS | 5.18.72 p95 ms | 5.18.72 p99 ms | 5.18.72 tics/s |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 190 | 64.24 / 65.11 | 63.42 / 60.08 | 18.09 / 19.78 | 20.19 / 21.91 | 35.11 / 34.87 |
+| 500 | 47.22 / 47.23 | 48.33 / 45.54 | 23.34 / 24.57 | 24.41 / 25.95 | 34.85 / 34.98 |
+| 1,590 | 2.04 / 2.55 | 2.89 / 6.91 | 376.00 / 184.23 | 376.00 / 204.69 | 34.70 / 35.23 |
+
+The full deployment has 988 attackers, 601 defenders and one player, plus 12 machines. Its two original windows contained 8 and 11 intervals. The new ones contained 12 and 30. The p99 is the maximum in these small samples. Neither 35 tics/s nor an average over 60 FPS proves that every frame fits 16.67 ms. The 500-body mean did not consistently improve.
+
+### What changed the cost
+
+Restoring just the old port perception entry points on the final build brought back 41,651 acquisitions and 2,986,245 group candidate visits over 160 tics. The new path made 7,068 acquisitions and 71,025 visits. Local candidate visits fell from 800,364 to 220,807. The existing census still visited 254,240 bodies in both runs. Leader candidate calls remained at 29. An exploratory single rotating observer visited 48,464 shared candidates. The author chose both flanks instead.
+
+In the [instrumented pair](../assets/validation_siege_groups/timings.csv), acquisition took 3.89 then 1.01 ms per tic, communication 2.01 then 0.54, the siege pulse 6.68 then 3.76 and common combat Tick 18.09 then 13.32. These inclusive scopes overlap and include counter overhead. Restoring the previous formation code measured 4.01 ms per tic across siege pulses. Restoring separate structural reads measured 14.22 ms per tic in common Tick. Timing varied even in unrelated scopes. Neither difference establishes a standalone FPS gain. Object and contact ticks together took 2.59 ms per tic without the environmental changes and 2.60 with them. No measurable throughput gain is attributed to those caches.
+
+### Visual trial
+
+Facing outward, the gate camera included 23–24 attackers with geometric sight at 500 and 58–60 at 1,590. The original nearby defender count was zero. With the [diagnostic tiers](ASSETS.md#51872---troop-distance-trial-1042), the 500-body front view went from 55.15 / 56.13 to 64.77 / 62.88 FPS. Its p99 remained 21.14 / 21.05 ms. The full view went from 3.28 / 3.96 to 4.34 / 7.20. Among defenders the 500-body comparison went from 51.70 / 50.31 to 58.95 / 57.03, but the full comparison fell from 2.75 / 2.64 to 2.05 / 1.69. The latter series overlapped packaging and is particularly sensitive to CPU load. The trial establishes neither consistent benefit nor acceptance of the generated meshes.
+
+### Reproduction and validation
+
+GZDoom 4.14.2 on Windows 11, Ryzen 9 5950X and RTX 3070 Ti, Vulkan at 1280 by 720, VSync off, uncapped, unpaused on a private desktop with 5% audio. Only one engine ran at a time. Some runs overlapped low-priority project validation. The 160-tic samples use #1040's checkpoints, tics 3830–3990 and a 75 ms trim on both ends. Both markers matched by population, HP, summed positions and camera within each comparison. These checks cover early movement, not the outcome of a long siege.
+
+Use [benchmark.py](../assets/validation_siege_stalls/benchmark.py) as in #1040. The pre1 and base sessions use 5.18.71. The side and model sessions used the final gameplay sources over that package with --formation. The model sessions also used --troop-detail. Remaining sessions use the 5.18.72 IPK3 with SHA-256 8c00af425f563fd11846b8d3499b65724ec786a6a6fa4eac8ee690afe0e68df5. Use --front for gate and tiers, adding --troop-detail for tiers. Use --timers for finalCount and the four old sessions. Supply --reference with 5.18.71 and --restore with perception, march, structure or contact respectively for oldCount, oldRoute, oldStats and oldContact. Run [report.py](../assets/validation_siege_stalls/report.py) with --output assets/validation_siege_groups to recompute the tables from the [recorded timestamps](../assets/validation_siege_groups/windows.json.gz).
+
+Use --check-groups for the [disposable end-of-window checks](../assets/validation_siege_groups/checks.zs). Nine groups at 500 and seventeen at 1,590 passed flank count, position, replacement when incapacitated or detached, and route comparisons. Both sessions also passed a hidden-target test, a simulated damage notification at contact, loss of sight, direct armor mutation in both query orders and a contact solidity change. These tests modify a private replay after scoring. They do not simulate an entire fight.
+
+The final500 replay used --save. The 499 NPCs retained identical phase counts at map times 3751, 4014 and 4105 after [reloading](../assets/validation_siege_stalls/reload.py). The separate ordinary, forced and thermal-surface deadline probes passed. The new transient caches were absent from the saved actor data. All 15 changed package entries matched source bytes. Regenerating the plate and ingot manifests reproduced both records and all 38 output digests. CA1042-01 awaits author review. CA1036-01 remains open.
+
+The project validator returned no errors. All four tier trials reproduced the same 66 derived meshes and model bindings byte for byte. The short-window verifier replayed 35 windows and 4,423 presentation intervals. The six #1037 analysis tests also passed.
+
+### Longer views
+
+The [300-tic comparisons](../assets/validation_siege_groups/views.csv) used the final game with 150 ms trimmed from each edge and one pass per view. With 100 combatants the three means were 68.87–89.97 FPS and the slowest rolling 60 frames reached 64.54 FPS. Some individual intervals still crossed 16.67 ms. At 190 the ground view averaged 59.03 and the slowest 60 frames dropped to 55.78. At 500 the three means ranged from 46.18 to 57.15 with p99 of 22.39–27.97 ms. The mansion averaged 61.12 with a 57.33 rolling minimum. Sewers averaged 154.13 and peaceful Barracas 93.93–140.23. These tests support using 100 as a conservative comparison point on this machine. They do not establish a universal maximum.
+
+Repeat with [run.py](../assets/validation_siege_capacity/run.py) from #1037 using the mansion, sewers, peace, 100, 190 and 500 cases. Use [the capacity report](../assets/validation_siege_capacity/report.py) with --output assets/validation_siege_groups to verify the 13 views and 8,829 [presentation intervals](../assets/validation_siege_groups/traces.json.gz).
 
 ## 5.18.71 - Siege stalls (#1040)
 
