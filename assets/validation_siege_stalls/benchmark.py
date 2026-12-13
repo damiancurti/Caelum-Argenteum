@@ -127,7 +127,35 @@ parser.add_argument(
 )
 parser.add_argument("--late", type=Path, default=ROOT / "build/initial1040b/late.zds")
 parser.add_argument("--out", type=Path, default=ROOT / "build/profiles1040")
+parser.add_argument(
+    "--troop-detail",
+    action="store_true",
+    help="Use the #1042 diagnostic mesh and sprite tiers",
+)
+parser.add_argument("--front", action="store_true", help="Use the horizontal gate view")
+parser.add_argument(
+    "--formation", action="store_true", help="Fix the camera among deployed guards"
+)
+parser.add_argument(
+    "--check-groups", action="store_true", help="Run post-window #1042 invariant checks"
+)
+parser.add_argument(
+    "--restore",
+    choices=["march", "contact", "structure", "perception"],
+    help="Isolate one #1042 change",
+)
+parser.add_argument(
+    "--reference", type=Path, help="5.18.71 IPK3 used to restore one subsystem"
+)
 args = parser.parse_args()
+if args.restore and (not args.reference or args.check_groups or args.save):
+    parser.error("Supply --reference for an isolated restore without checks or saving")
+if args.formation and args.front:
+    parser.error("Choose one camera")
+if (args.front or args.formation or args.troop_detail or args.check_groups) and (
+    args.count < 500 or args.save
+):
+    parser.error("Use a dense control, without saving a prototype")
 layer = args.layer.resolve()
 if not re.fullmatch("[a-zA-Z0-9_-]+", args.label):
     parser.error("Choose a safe label")
@@ -169,6 +197,11 @@ with zipfile.ZipFile(game) as z:
     def read(p):
         return z.read(names[p.lower()]).decode("utf8").replace("\r\n", "\n")
 
+    if args.restore:
+        sys.path.insert(0, str(ROOT / "assets/validation_siege_groups"))
+        from restore import restore
+
+        restore(args.restore, args.reference, read, scripts)
     for idx, mode in enumerate(tests, 1):
         if mode.startswith("skip_"):
             path = "caelum/actors/CaelumVisualPerception.zs"
@@ -231,6 +264,12 @@ with zipfile.ZipFile(game) as z:
         return owner!=null && owner.Population!=null && owner.Population.Diagnostic1040==index;
     }""",
     )
+    if args.troop_detail:
+        sys.path.insert(0, str(ROOT / "assets/validation_siege_groups"))
+        from detail import tier_script, write_tiers
+
+        body = "caelum/actors/CaelumCombatActor.zs"
+        scripts[body] = tier_script(scripts.get(body) or read(body))
     if args.timers:
         from timers1040 import instrument_all
 
@@ -302,7 +341,7 @@ class Probe1040 : StaticEventHandler
                 "VIEWPOS", "(-4365.25,-13888.61,41)" if street else "(-4352,-14016,41)"
             )
             .replace("VIEWYAW", "180" if street else "270")
-            .replace("VIEWPITCH", "0" if street else "89")
+            .replace("VIEWPITCH", "0" if street or args.front else "89")
             .replace("START_TIC", str(start))
             .replace("END_TIC", str(end))
         )
@@ -328,6 +367,54 @@ class Probe1040 : StaticEventHandler
             sourcecode = sourcecode.replace("if(View==null)", hide + "if(View==null)")
         if args.timers:
             sourcecode = sourcecode.replace("if(View==null)", report + "if(View==null)")
+        if args.formation:
+            camera = original[
+                original.index("    private Actor Chosen;") : original.index(
+                    "    void Mark("
+                )
+            ]
+            sourcecode = sourcecode.replace("    int Mode;", camera + "    int Mode;")
+            sourcecode = sourcecode.replace(
+                "Mode=0;View=null;", "Mode=0;View=null;Chosen=null;"
+            )
+            sourcecode = sourcecode.replace("players[0].camera=View;", "PlaceView(2);")
+        if args.check_groups:
+            checks = (ROOT / "assets/validation_siege_groups/checks.zs").read_text(
+                encoding="utf8"
+            )
+            sourcecode = sourcecode[:-2] + checks + "}\n"
+            sourcecode = sourcecode.replace(
+                "if(View==null)",
+                f"if(level.time=={end + 1})CheckGroups();\n        if(View==null)",
+            )
+        if args.front or args.formation:
+            # Count potential attackers at the two markers only. The original
+            # visible field covers nearby defenders, even when facing the army.
+            sourcecode = sourcecode.replace(
+                "int a = 0,", "int attackersInSight = 0; int a = 0,"
+            )
+            sourcecode = sourcecode.replace(
+                "a++; sx",
+                """
+                vector2 v = e.Body.Pos.XY - View.Pos.XY;
+                if ((v.X*Cos(View.Angle)+v.Y*Sin(View.Angle))>v.Length()*Cos(45)
+                    && View.CheckSight(e.Body,SF_IGNOREVISIBILITY))attackersInSight++;
+                a++; sx""",
+            ).replace(
+                'Console.Printf("M40 ',
+                'Console.Printf("SIGHT42 %d",attackersInSight);Console.Printf("M40 ',
+            )
+        if args.troop_detail:
+            sourcecode = write_tiers(overlay, z) + sourcecode
+            sourcecode = (
+                sourcecode.replace("int a = 0,", "int tiers[5]; int a = 0,")
+                .replace("a++; sx", "tiers[e.Body.TrialTier]++; a++; sx")
+                .replace("d++; sx", "tiers[body.TrialTier]++; d++; sx")
+                .replace(
+                    'Console.Printf("M40 ',
+                    'Console.Printf("TIERS42 %d %d %d %d %d",tiers[0],tiers[1],tiers[2],tiers[3],tiers[4]);Console.Printf("M40 ',
+                )
+            )
         overlay.writestr("ZSCRIPT", 'version "4.14.2"\n' + sourcecode)
         overlay.writestr("MAPINFO", 'gameinfo { AddEventHandlers="Probe1040" }')
 commands = []
@@ -430,12 +517,20 @@ finally:
             skin=args.skin,
             timers=args.timers,
             profile=args.profile,
+            front=args.front,
+            troop_detail=args.troop_detail,
+            formation=args.formation,
+            restore=args.restore,
         ),
         indent=2,
     )
 )
 if rc or len(markers) != 2 * len(tests):
     raise RuntimeError(log.read_text(errors="replace")[-520:])
+if args.check_groups and log.read_text(errors="replace").count("CHECK42 PASS") != len(
+    tests
+):
+    raise RuntimeError(log.read_text(errors="replace")[-800:])
 if args.save and not (folder / "advanced.zds").is_file():
     raise RuntimeError("No final save")
 print("Complete", folder.name)
