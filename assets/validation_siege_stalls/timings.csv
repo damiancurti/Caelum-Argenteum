@@ -1,0 +1,162 @@
+session,census,scope,calls_or_visits,per_tic,inclusive_ms_per_tic
+counts,500,CaelumPopulationState.Refresh,160,1.0,0.2173
+counts,500,CaelumCombatActor.Tick,79840,499.0,4.8217
+counts,500,CaelumCombatActor.ThermalTryMove,12096,75.6,0.2688
+counts,500,CaelumCombatActor.CollidedWith,308,1.925,0.0024
+counts,500,CaelumCombatActor.UpdateCombatHealthEffects,79840,499.0,0.2538
+counts,500,CaelumMandinga.Tick,49760,311.0,2.8614
+counts,500,CaelumPortDefender.Tick,29920,187.0,2.6097
+counts,500,CaelumPortDefender.AdvanceDeployment,7320,45.75,0.4478
+counts,500,CaelumPortSiege.Tick,160,1.0,0.0896
+counts,500,CaelumPortSiege.Pulse,13752,85.95,1.5268
+counts,500,CaelumPortSiege.WalkTo,8904,55.65,0.3742
+counts,500,CaelumVisualPerception.Acquire,13784,86.15,0.7391
+counts,500,CaelumVisualPerception.Candidate,16,0.1,0.0077
+counts,500,CaelumVisualPerception.SampleSight,153801,961.256,0.2832
+counts,500,CaelumCommunication.Pulse,79840,499.0,0.5828
+counts,500,CaelumCommandCandidates.Refresh,5776,36.1,0.1773
+counts,500,CaelumThermalRuntime.NPCStep,79840,499.0,0.6535
+counts,500,CaelumContaminationObject.Tick,272960,1706.0,1.8299
+counts,500,CaelumContaminationContact.Tick,281137,1757.106,0.753
+counts,500,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0061
+counts,500,CaelumWorldClockTicker.WorldTick,160,1.0,0.0305
+counts,500,CaelumPortDefender.AssignHome,0,0.0,0.0
+counts,500,Census bodies,79840,499.0,
+counts,500,Local visual candidates,142405,890.031,
+counts,500,Group visual candidates,175509,1096.931,
+counts,500,Group and shout neighbors,132022,825.138,
+counts,500,Contamination neighbors,190893,1193.081,
+counts,500,Off-blockmap guard visits,0,0.0,
+counts190,190,CaelumPopulationState.Refresh,160,1.0,0.1359
+counts190,190,CaelumCombatActor.Tick,30240,189.0,2.052
+counts190,190,CaelumCombatActor.ThermalTryMove,4367,27.294,0.0995
+counts190,190,CaelumCombatActor.CollidedWith,0,0.0,0.0
+counts190,190,CaelumCombatActor.UpdateCombatHealthEffects,30240,189.0,0.1004
+counts190,190,CaelumMandinga.Tick,18720,117.0,1.2617
+counts190,190,CaelumPortDefender.Tick,11360,71.0,1.0091
+counts190,190,CaelumPortDefender.AdvanceDeployment,2760,17.25,0.177
+counts190,190,CaelumPortSiege.Tick,160,1.0,0.1802
+counts190,190,CaelumPortSiege.Pulse,5900,36.875,0.776
+counts190,190,CaelumPortSiege.WalkTo,4180,26.125,0.1732
+counts190,190,CaelumVisualPerception.Acquire,5900,36.875,0.464
+counts190,190,CaelumVisualPerception.Candidate,0,0.0,0.0
+counts190,190,CaelumVisualPerception.SampleSight,92292,576.825,0.147
+counts190,190,CaelumCommunication.Pulse,30240,189.0,0.201
+counts190,190,CaelumCommandCandidates.Refresh,0,0.0,0.0
+counts190,190,CaelumThermalRuntime.NPCStep,30240,189.0,0.2593
+counts190,190,CaelumContaminationObject.Tick,272960,1706.0,1.7999
+counts190,190,CaelumContaminationContact.Tick,280800,1755.0,0.7861
+counts190,190,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0059
+counts190,190,CaelumWorldClockTicker.WorldTick,160,1.0,0.029
+counts190,190,CaelumPortDefender.AssignHome,0,0.0,0.0
+counts190,190,Census bodies,30240,189.0,
+counts190,190,Local visual candidates,265713,1660.706,
+counts190,190,Group visual candidates,0,0.0,
+counts190,190,Group and shout neighbors,0,0.0,
+counts190,190,Contamination neighbors,188953,1180.956,
+counts190,190,Off-blockmap guard visits,0,0.0,
+fullcounts,1590,CaelumPopulationState.Refresh,160,1.0,0.9766
+fullcounts,1590,CaelumCombatActor.Tick,254240,1589.0,19.0018
+fullcounts,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.2462
+fullcounts,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0082
+fullcounts,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.8503
+fullcounts,1590,CaelumMandinga.Tick,157920,987.0,11.7334
+fullcounts,1590,CaelumPortDefender.Tick,96160,601.0,9.7443
+fullcounts,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.5703
+fullcounts,1590,CaelumPortSiege.Tick,160,1.0,0.2738
+fullcounts,1590,CaelumPortSiege.Pulse,41504,259.4,7.1574
+fullcounts,1590,CaelumPortSiege.WalkTo,25864,161.65,1.2731
+fullcounts,1590,CaelumVisualPerception.Acquire,41651,260.319,4.2362
+fullcounts,1590,CaelumVisualPerception.Candidate,29,0.181,0.0503
+fullcounts,1590,CaelumVisualPerception.SampleSight,545647,3410.294,1.2469
+fullcounts,1590,CaelumCommunication.Pulse,254240,1589.0,2.098
+fullcounts,1590,CaelumCommandCandidates.Refresh,16786,104.912,1.2277
+fullcounts,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.6905
+fullcounts,1590,CaelumContaminationObject.Tick,272960,1706.0,2.0536
+fullcounts,1590,CaelumContaminationContact.Tick,281495,1759.344,0.8651
+fullcounts,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0061
+fullcounts,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.0532
+fullcounts,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+fullcounts,1590,Census bodies,254240,1589.0,
+fullcounts,1590,Local visual candidates,800364,5002.275,
+fullcounts,1590,Group visual candidates,2986245,18664.031,
+fullcounts,1590,Group and shout neighbors,732492,4578.075,
+fullcounts,1590,Contamination neighbors,199125,1244.531,
+fullcounts,1590,Off-blockmap guard visits,0,0.0,
+finaltime,1590,CaelumPopulationState.Refresh,160,1.0,0.4168
+finaltime,1590,CaelumCombatActor.Tick,254240,1589.0,16.8919
+finaltime,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.1562
+finaltime,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0077
+finaltime,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.8073
+finaltime,1590,CaelumMandinga.Tick,157920,987.0,10.2393
+finaltime,1590,CaelumPortDefender.Tick,96160,601.0,8.9425
+finaltime,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.4619
+finaltime,1590,CaelumPortSiege.Tick,160,1.0,0.2475
+finaltime,1590,CaelumPortSiege.Pulse,41504,259.4,5.752
+finaltime,1590,CaelumPortSiege.WalkTo,25864,161.65,1.1656
+finaltime,1590,CaelumVisualPerception.Acquire,41651,260.319,3.0298
+finaltime,1590,CaelumVisualPerception.Candidate,29,0.181,0.0337
+finaltime,1590,CaelumVisualPerception.SampleSight,545647,3410.294,1.1275
+finaltime,1590,CaelumCommunication.Pulse,254240,1589.0,1.9865
+finaltime,1590,CaelumCommandCandidates.Refresh,16786,104.912,0.86
+finaltime,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.433
+finaltime,1590,CaelumContaminationObject.Tick,272960,1706.0,1.8628
+finaltime,1590,CaelumContaminationContact.Tick,281495,1759.344,0.7848
+finaltime,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0055
+finaltime,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.034
+finaltime,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+heat500,500,CaelumThermalRuntime.NPCStep,79840,499.0,0.6596
+heat500,500,CaelumThermalEnvironment.Sample,2001,12.506,0.1072
+heat500,500,CaelumThermalService.Advance,2156,13.475,0.4585
+heat500,500,CaelumThermalService.Integrate,2156,13.475,0.0587
+heat500,500,CaelumThermalBody.Refresh,14260,89.125,0.1051
+heat500,500,CaelumContaminationNPC.Step,1996,12.475,0.3266
+heat500,500,CaelumContaminationNPC.Advance,1996,12.475,0.1695
+heat500,500,CaelumContaminationSurfaceContact.NPCContact,1996,12.475,0.1296
+heat500,500,CaelumContaminationContacts.Observe,9958,62.237,0.1001
+heat500,500,CaelumContaminationObject.Tick,272960,1706.0,1.8465
+heat500,500,CaelumContaminationContact.Tick,281137,1757.106,0.7839
+heat190,190,CaelumThermalRuntime.NPCStep,30240,189.0,0.2601
+heat190,190,CaelumThermalEnvironment.Sample,761,4.756,0.047
+heat190,190,CaelumThermalService.Advance,916,5.725,0.2092
+heat190,190,CaelumThermalService.Integrate,916,5.725,0.0259
+heat190,190,CaelumThermalBody.Refresh,5283,33.019,0.0495
+heat190,190,CaelumContaminationNPC.Step,756,4.725,0.1249
+heat190,190,CaelumContaminationNPC.Advance,756,4.725,0.0628
+heat190,190,CaelumContaminationSurfaceContact.NPCContact,756,4.725,0.0516
+heat190,190,CaelumContaminationContacts.Observe,8718,54.487,0.0992
+heat190,190,CaelumContaminationObject.Tick,272960,1706.0,1.8724
+heat190,190,CaelumContaminationContact.Tick,280800,1755.0,0.7942
+fixedheat500,500,CaelumThermalRuntime.NPCStep,79840,499.0,0.9378
+fixedheat500,500,CaelumThermalEnvironment.Sample,2294,14.338,0.1826
+fixedheat500,500,CaelumThermalService.Advance,2449,15.306,0.6504
+fixedheat500,500,CaelumThermalService.Integrate,2449,15.306,0.0763
+fixedheat500,500,CaelumThermalBody.Refresh,14553,90.956,0.1098
+fixedheat500,500,CaelumContaminationNPC.Step,2289,14.306,0.4874
+fixedheat500,500,CaelumContaminationNPC.Advance,2289,14.306,0.2433
+fixedheat500,500,CaelumContaminationSurfaceContact.NPCContact,2289,14.306,0.1935
+fixedheat500,500,CaelumContaminationContacts.Observe,10251,64.069,0.1152
+fixedheat500,500,CaelumContaminationObject.Tick,272960,1706.0,1.8862
+fixedheat500,500,CaelumContaminationContact.Tick,281137,1757.106,0.7901
+fixedheatfull,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.9157
+fixedheatfull,1590,CaelumThermalEnvironment.Sample,7273,45.456,0.5684
+fixedheatfull,1590,CaelumThermalService.Advance,7428,46.425,1.8901
+fixedheatfull,1590,CaelumThermalService.Integrate,7428,46.425,0.2239
+fixedheatfull,1590,CaelumThermalBody.Refresh,47001,293.756,0.3189
+fixedheatfull,1590,CaelumContaminationNPC.Step,7268,45.425,1.5231
+fixedheatfull,1590,CaelumContaminationNPC.Advance,7268,45.425,0.7782
+fixedheatfull,1590,CaelumContaminationSurfaceContact.NPCContact,7268,45.425,0.5904
+fixedheatfull,1590,CaelumContaminationContacts.Observe,15229,95.181,0.1558
+fixedheatfull,1590,CaelumContaminationObject.Tick,272960,1706.0,1.9236
+fixedheatfull,1590,CaelumContaminationContact.Tick,281495,1759.344,0.8136
+fixedheat190,190,CaelumThermalRuntime.NPCStep,30240,189.0,0.3919
+fixedheat190,190,CaelumThermalEnvironment.Sample,878,5.487,0.0828
+fixedheat190,190,CaelumThermalService.Advance,1033,6.456,0.3007
+fixedheat190,190,CaelumThermalService.Integrate,1033,6.456,0.034
+fixedheat190,190,CaelumThermalBody.Refresh,5400,33.75,0.0546
+fixedheat190,190,CaelumContaminationNPC.Step,873,5.456,0.2008
+fixedheat190,190,CaelumContaminationNPC.Advance,873,5.456,0.0999
+fixedheat190,190,CaelumContaminationSurfaceContact.NPCContact,873,5.456,0.0803
+fixedheat190,190,CaelumContaminationContacts.Observe,8835,55.219,0.1012
+fixedheat190,190,CaelumContaminationObject.Tick,272960,1706.0,1.8403
+fixedheat190,190,CaelumContaminationContact.Tick,280800,1755.0,0.7724
