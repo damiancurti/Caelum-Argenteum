@@ -56,8 +56,8 @@ def finish(image, box, material, family):
     thread = np.array(THREADS[family % len(THREADS)])
     def ridge(d, width):
         return np.clip(1 - abs(d) / max(width, 1 / min(h, w)), 0, 1)
-    zig = 2 * abs((u * (3 + family % 3)) % 1 - .5)
     if kind == "weave":
+        zig = 2 * abs((u * (3 + family % 3)) % 1 - .5)
         # Narrow outlines enclose a two-colour woven guard. The broken
         # highlight follows alternate faces of the thread across the repeat.
         band = ridge(v - .33, .16)
@@ -75,11 +75,8 @@ def finish(image, box, material, family):
         rgb *= (1 - .19 * ridge(edge, .075) + .05 * np.sin(phase * (v * 9 + u * 2)))[:, :, None]
         rgb += (thread - rgb) * (.63 * stitches)[:, :, None]
     elif kind == "chased":
-        # Cut grooves and their bevels remain in the local metal hue.
-        cut = v - .36 - .16 * zig
-        fillet = ridge(cut - .026, .022) - ridge(cut, .030)
         rails = ridge(v - .16, .025) - ridge(v - .19, .025)
-        rgb += (42 * fillet + 32 * rails + 6 * np.cos(phase * (u + v * 2)))[:, :, None]
+        rgb += (32 * rails + 6 * np.cos(phase * (u + v * 2)))[:, :, None]
     elif kind == "wood":
         grain = np.sin(phase * (u * 5 + .27 * np.sin(v * 6) + .16 * np.sin(v * 11 + u * 3)))
         rgb *= (1.04 - .18 * np.maximum(grain, 0) ** 5)[:, :, None]
@@ -331,10 +328,13 @@ def generate(check=False):
                 for material, rect in cells:
                     box = tuple(coordinate * scale for coordinate in rect)
                     kind = surface_kind(material)
+                    if source.stem.startswith("a0_") and inlay and inlay.crop(box).getextrema()[0] > 0:
+                        # The helmet painter also gilds the cloth trim cells at higher tiers.
+                        kind = "steel"
                     if scale > 1 and material == "navy":
                         kind = "wool"
                     if kind:
-                        # Recover the existing chasing and seams at a lower contrast.
+                        # Keep a soft edge highlight and subdued leather seams.
                         if kind in ("steel", "iron", "leather"):
                             original = im.crop(box)
                             finish(im, box, material, family)

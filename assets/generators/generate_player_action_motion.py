@@ -95,7 +95,7 @@ def pose(points, part, params, joints=None, step=False):
         result[:,0] += (12 + 3*np.sign(lateral))*crouch*knee
     return result
 
-def main():
+def main(heads_only=False):
     heights = re.search(r"heights\[\] = \{([^}]+)", (SRC/"caelum/character/CaelumAppearanceRegistry.zs").read_text()).group(1)
     heights = [int(x) for x in heights.split(",")][::2]
     hashes = {}
@@ -104,9 +104,11 @@ def main():
         windup, apex = np.array(windup), np.array(apex)
         frames.extend((windup*SAMPLES[0], windup, apex, apex*SAMPLES[2], apex*SAMPLES[3]))
     for source in sorted(MODELS.rglob("*.md3")):
+        if heads_only and not re.fullmatch(r"head[0-5]_\d", source.stem):
+            continue
         # Fitted armour and bare ankles bind to the exported body triangles after
         # the body bank has finished. Their recorded motion is regenerated below.
-        if re.fullmatch(r"a[1-3]_[0-3](?:_b\d+)?|b\d+_ankles",source.stem):
+        if re.fullmatch(r"(?:a[1-3]_[0-3]|w13_1)(?:_b\d+)?|b\d+_ankles",source.stem):
             continue
         if source.name == "conceal.md3":
             continue
@@ -136,6 +138,13 @@ def main():
         data = encode(source.stem, surfaces)
         output.write_bytes(data)
         hashes[rel.as_posix()] = hashlib.sha256(data).hexdigest()
+    if heads_only:
+        path = ART / "PROVENANCE.json"
+        data = json.loads(path.read_bytes())
+        data["models"].update(hashes)
+        path.write_bytes((json.dumps(data,indent=2)+"\n").encode())
+        print(len(hashes), "animated humanoid heads")
+        return
     # The card back is the original deck illustration. Crop its transparent
     # margin in UV space, so the card reaches the fingers at its base.
     corners=np.asarray([(7,-30,83),(23,-30,83),(23,-20,83),(7,-20,83)],dtype=float)
@@ -167,4 +176,7 @@ def main():
     fit_armour()
     print(len(hashes), "modular attachments;", len(frames), "action frames")
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--heads-only", action="store_true")
+    main(parser.parse_args().heads_only)

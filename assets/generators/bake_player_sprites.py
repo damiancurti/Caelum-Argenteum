@@ -132,7 +132,7 @@ def heads(identity):
 
 
 def registry(poses):
-    source=["// Puntos de uniÃ³n y giros tomados de los mismos modelos del cuerpo y la cabeza.",
+    source=["// Puntos de unión y giros tomados de los mismos modelos del cuerpo y la cabeza.",
             "class CaelumPaintedPlayer : Actor", "{",
             "    static int,Vector3 HeadPose(int id,int sample)", "    {"]
     rows=[]

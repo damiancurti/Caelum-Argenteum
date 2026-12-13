@@ -4,7 +4,9 @@ The hip, knee, ankle, elbow and neck heights follow the witch/Salamanca figure.
 Player wrists and soles use the shared animation and equipment attachment space.
 """
 
+import json
 from math import cos, sin, pi, exp, sqrt
+from character_mesh_frames import ROOT
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from sculpted_character_art import Sculpt, inset_eye
@@ -342,7 +344,10 @@ def skull_profile(width, jaw):
     ]
 
 
-def head(family, female, variant=0):
+FACE_PROFILES = json.loads((ROOT / "assets/source/art/player_families_903/FACE_PROFILES.json").read_bytes())
+
+
+def head(family, female, variant=0, player=False):
     m = Sculpt()
     j = "head"
     goblin = family == "goblin"
@@ -404,13 +409,25 @@ def head(family, female, variant=0):
 
         # A shallow almond sits inside the carved socket. Both lids rise back
         # to the surrounding face, shielding the iris when seen in profile.
+        eye = FACE_PROFILES["eyes"]
+        half_width = eye["half_width"] if player else 2.28
+        half_height = eye["half_height"] if player else .88
+
         def cornea(u,v):
-            y=ey+s*u*2.28
-            height=z+v*0.88
-            return (front(y,height,False)-1.62-0.20*(u*u+v*v),y,height)
+            y = ey + s*u*half_width
+            height = z + v*half_height
+            if player:
+                height -= .17*max(0., v)**2
+                # A curved globe sits behind the brow, with the apex over the pupil.
+                depth = eye["inset"] + eye["curve"] * (u*u + (v*half_height/half_width)**2)
+            else:
+                depth = 1.62 + .20*(u*u+v*v)
+            return (front(y,height,False)-depth,y,height)
+
         def lid(u,v):
-            return on(2.28*u,0.88*v,0.18)
-        inset_eye(m,cornea,lid,np.array([1,s*0.32,0]),"skin")
+            return on(half_width*u,half_height*v,0.18)
+
+        inset_eye(m,cornea,lid,np.array([1,s*0.32,0]),"skin",rounded=player)
         m.sweep(j,"brow",[(*on(d,h,0.18),r,r*0.75) for d,h,r in
                 [(-2.45,1.67,0.27),(-0.35,2.10,0.46),(1.20,2.18,0.40),(2.67,1.68,0.17)]],8)
         if goblin:
@@ -469,22 +486,23 @@ def head(family, female, variant=0):
         elif family != "caelith":
             m.oval(j, "skin", (-0.4, s * width, 155.5), (2.3, 1.72, 3.35), 11, 7)
             m.oval(j, "ear", (0, s * (width + 1.38), 155.65), (1.04, 0.43, 1.9), 9, 6)
-    breadth = (3.45 if goblin else 2.25) * [1, 0.86, 1.13, 0.99][variant]
-    m.loft(
-        j,
-        "skin",
-        [
-            (152.3, 9.6, 0, 1.15, breadth * 0.63),
-            (153.0, 11.0, 0, 2.18, breadth),
-            (154.05, 11.28, 0, 2.3, breadth * 0.9),
-            (155.55, 10, 0, 1.88, breadth * 0.61),
-            (158.6, 8.9, 0, 1.4, breadth * 0.55),
-            (160.3, 8.4, 0, 0.85, breadth * 0.66),
-        ],
-        12,
-    )
+    profile = FACE_PROFILES["noses"][variant if player else 0]
+    breadth = (3.45 if goblin else 2.25) * (profile["width"] if player else [1, .86, 1.13, .99][variant])
+    tip, bridge, lift = profile["tip"], profile["bridge"], profile["height"]
+    nose = [
+        (152.3 + lift, 9.6, 0, 1.15, breadth * .63),
+        (153.0 + lift, 11.0 + .40*tip, 0, 2.18 + .32*tip, breadth),
+        (154.05 + lift, 11.28 + .5*tip, 0, 2.3 + .5*tip, breadth * .9),
+        (155.55 + .5*lift, 10 + .5*bridge, 0, 1.88 + .5*bridge, breadth * .61),
+        (158.6, 8.9 + .25*bridge, 0, 1.4 + .25*bridge, breadth * .55),
+        (160.3, 8.4, 0, .85, breadth * .66),
+    ]
+    if player:
+        # Round the tip while keeping the same root at the brow.
+        nose = PchipInterpolator(np.arange(len(nose)), nose)(np.linspace(0, len(nose)-1, 21))
+    m.loft(j, "skin", nose, 12)
     for s in (-1, 1):
-        m.oval(j, "lip", (11.9, s * breadth * 0.65, 152.9), (0.55, 0.53, 0.25), 8, 5)
+        m.oval(j, "lip", (11.9 + .72*tip, s * breadth * .65, 152.9 + lift), (.55, .53, .25), 8, 5)
     m.sweep(
         j,
         "lip",

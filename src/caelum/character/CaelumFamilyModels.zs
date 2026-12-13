@@ -41,8 +41,12 @@ class CaelumFamilyModels : Object play
         if(body.FamilyVisualKey==key)return;
         body.FamilyVisualKey=key;
         // Al cambiar de cuerpo se vuelve a ajustar cada pieza, incluso si conserva tipo y tier.
+        bool gauntlets=kind==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS;
         if(body.health>0)
+        {
+            if(gauntlets)body.WornVisualKeys[0]=0;
             for(int slot=0;slot<CaelumConstants.ARMOR_SLOT_COUNT;slot++)body.WornVisualKeys[2+slot]=0;
+        }
         String base=String.Format("b%d",id);
         String cloth=base..".png";
         String pose=CaelumWornEquipment.Grip(weaponKey);
@@ -52,7 +56,7 @@ class CaelumFamilyModels : Object play
         int skin=id>=6?6+((id-6)/2)*3+tone:id>=2 && id<=3?3+tone:tone;
         BindSlot(body,3,base..(boots?"_ankles.md3":"_boots.md3"),boots?String.Format("hskin%d.png",skin):cloth);
         BindSlot(body,4,base..(gloves?"_gloves.md3":"_hands.md3"),
-            gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands,pose);
+            gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands && !gauntlets,pose);
         String head=String.Format("head%d_%d",id,face);
         String cut=enclosed?"tuck/":helmet?"open/":"";
         BindSlot(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone));

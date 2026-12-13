@@ -24,7 +24,8 @@ def byte_counts(data):
 
 def check(out, baseline):
     records = json.loads((ART / "MODULES.json").read_bytes())
-    torso_gloves_boots = {row["module"]: row for row in records if "body_fit_sha256" in row}
+    torso_gloves_boots = {row["module"]: row for row in records
+                          if row["category"] == "armor" and "body_fit_sha256" in row}
     assert len(torso_gloves_boots) == 12
     action_models = json.loads(ACTION_SOURCE.read_bytes())["models"]
     ankles = json.loads((ART / "FITTED_ARMOUR.json").read_bytes())["ankles"]

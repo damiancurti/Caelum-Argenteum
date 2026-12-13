@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.64** - 2026-12-12.
+Documentation version: **5.18.65** - 2026-12-13.
+
+## 5.18.65 - Equipment fit and portrait geometry (#1027)
+
+The author reported that giant gauntlets looked carried, rejected the zigzag on metal, and asked for distinct nose sizes and a small amount of eye relief within the sockets. The earlier action export drove both shells from one hand and the portrait study projected eye pigment across the entire face. Both fittings now use independent surfaces. [Test record](../assets/validation_equipment_fit/results.json). Author visual review is pending under CA1027-01.
 
 ## 5.18.64 - Equipment materials (#1025)
 
