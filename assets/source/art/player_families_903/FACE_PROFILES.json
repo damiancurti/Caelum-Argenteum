@@ -1,6 +1,6 @@
 {
   "issue": 1027,
-  "description": "Player sculpt proportions in the neutral head coordinate system. Profile order matches the four existing face slots. Projection offsets move the bridge and tip along the forward axis.",
+  "description": "Player sculpt proportions in the neutral head coordinate system. The original four slots are followed by four adult profiles added in #1031. Projection offsets move the bridge and tip along the forward axis.",
   "noses": [
     {
       "width": 1,

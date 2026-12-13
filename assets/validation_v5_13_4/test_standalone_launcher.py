@@ -77,6 +77,28 @@ class StandaloneLauncherTests(unittest.TestCase):
                     verify_manifest(pinned, self.engine, iwad, packages)
                 art.write_bytes(b'original art')
 
+    def test_appearance_companion_is_pinned_after_art(self):
+        import zipfile
+        from caelum_sessions import manifest, resource_arguments, verify_manifest
+        with zipfile.ZipFile(self.package, 'a') as archive:
+            archive.writestr('IWADINFO', 'IWAD { Load = "caelum_art.pk3", "caelum_appearance.pk3" }')
+        art = self.package.with_name('caelum_art.pk3')
+        appearance = self.package.with_name('caelum_appearance.pk3')
+        art.write_bytes(b'art')
+        for iwad in (self.iwad, self.package):
+            appearance.write_bytes(b'appearance')
+            packages = [self.package, appearance, art]
+            args = resource_arguments(iwad, packages)
+            expected = ['-iwad', str(iwad)]
+            if iwad != self.package:
+                expected.extend(['-file', str(self.package), str(art), str(appearance)])
+            self.assertEqual(args, expected)
+            pinned = manifest(self.engine, iwad, packages)
+            self.assertEqual([f['path'] for f in pinned['files']][-2:], [str(art), str(appearance)])
+            appearance.write_bytes(b'changed')
+            with self.assertRaises(ProfileError):
+                verify_manifest(pinned, self.engine, iwad, packages)
+
     def test_menu_rejects_shell_text_and_out_of_range_parameters(self):
         for value in ('0|0|0|2|32480|0|localhost;quit|','0|0|0|9|32480|0|localhost|',
                       '0|4|0|2|32480|0|localhost|','0|0|4|2|32480|0|localhost|',

@@ -23,3 +23,8 @@ CA1029-01 | 5.18.66 | #1029 | Hair texture and silhouette
 Prerequisites: GZDoom 4.14.2 and the review checkout.
 Open assets/validation_held_grips/Rostros.cmd. Cycle the four styles with F5, colors with P and races with R. Switch body with F2/F3. Turn with the arrows to check temples, ears and nape. Press F7 to leave portrait mode and H to try helmets.
 Expected: visible strands follow the cut. Short and long styles differ, curls read in silhouette, and the hair stays under the helmet crown. Check that the accepted face remains visible.
+
+CA1031-01 | 5.18.67 | #1031 | Adult faces and the native character preview
+Prerequisites: GZDoom 4.14.2, the three matching runtime packages and the review checkout.
+In New Character, reach Appearance after Height. Switch face and hair or coat, turn with PageUp/PageDown and switch walking with Backspace. Compare both sexes of humans, Caelith, goblins and all beast forms against assets/validation_held_grips/Rostros.cmd. Use R for species, F2/F3 for sex, F4 for face, F5 for hair or coat, F6 for tone and F10 for the appearance panel. Check the same choices in Player Setup > Appearance, confirm and reload a test save.
+Expected: eight faces and eight haircuts or coats per sex, from young adult to elderly. The chosen head stays on the shoulders and matches the portrait as the character turns and walks. Coat tone remains independent. The saved look returns after loading.

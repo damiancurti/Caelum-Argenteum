@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
 
 ## 5.18.60 - Appearance of placed scenery and materials (#1014)
 
@@ -9596,12 +9596,14 @@ The native creator includes Appearance after Height. It offers three skin/fur
 tones per race and wolf, bear, puma or jaguar form for Beast Men. Caelith use
 red/green/blue; humans and goblins use natural skin tones; beast tones remain
 within the selected animal's natural palette. These are cosmetic choices.
-Humans, goblins and Caelith also offer four faces and four hairstyles for each
-sex: short/long straight and short/long curly. All three share black, brown,
+As of #1031 every sex and form has eight faces covering adult ages. Humans,
+goblins and Caelith have eight hairstyles per sex. The four original short
+and long cuts are joined by a close crop, high bun, low ponytail and side waves. All three share black, brown,
 blonde, redhead, gray and white hair colors.
 
 Options > Player Setup > Appearance edits tone, Beast Man form where applicable,
-and humanoid face/hairstyle/hair color in an existing game. Race, sex, height,
+face and hairstyle or coat in an existing game. Hair color applies to
+humanoids. The eight coat styles follow the selected species and fur tone. Race, sex, height,
 professions, personality, allocations, equipment
 and resources remain authoritative saved gameplay data. Back/Escape cancels;
 Confirm/Enter commits once against the profile revision. Loading or replacing
@@ -9610,10 +9612,12 @@ replace a committed profile. AppearanceRevision 2 initializes missing face,
 hairstyle and hair color to option 0 once. Revision-1 saves keep their tone/form;
 pre-appearance saves also initialize tone/form 0. Subsequent binds/copies preserve
 all selections. The edit serial rejects stale confirmations independently of
-the schema revision.
+the schema revision. Revision 3 keeps humanoid indices and gives older
+beast profiles their original head and natural coat once, retaining form and tone.
 
-The preview uses native GetSpriteTexture and the same modular world sprite,
-rotation and physical-height scale as the saved character. It is a UI object,
+The creator and editor render eight views from the equipped body and head models.
+The walking figure projects the current neck attachment for each pose.
+The adjacent portrait shares the same angle and appearance. It is a UI object,
 not an actor: stepping its visual states executes no gameplay actions or sounds.
 Arrow keys and clickable controls select options; PageUp/PageDown rotate;
 Backspace switches standing/walking. Sex/height/summary also show the preview.

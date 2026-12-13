@@ -97,7 +97,7 @@ def fixture(out, game):
     overlay = out / "wardrobe.pk3"
     with zipfile.ZipFile(overlay, "w") as archive, zipfile.ZipFile(out / "galeria.pk3") as gallery:
         archive.writestr("ZSCRIPT", source.encode("utf8"))
-        archive.writestr("MAPINFO", 'gameinfo { PlayerClasses = "CaelumPlayer" EventHandlers = "FittingRoom" }\n'
+        archive.writestr("MAPINFO", 'gameinfo { PlayerClasses = "CaelumPlayer" EventHandlers = "FittingRoom", "CaelumCharacterSettings" }\n'
                          'map VESTIDOR "Probador de equipo" { nointermission }')
         archive.writestr("maps/VESTIDOR.wad", stage_wad())
         for name in gallery.namelist():
@@ -117,6 +117,7 @@ def controls(out, pairs, weapons=False, portraits=False):
         'bind f6 "netevent outfit_skin"', 'bind f7 "netevent outfit_portrait"', 'bind f8 "netevent outfit_shotgun"',
         'bind f9 "netevent outfit_gauntlets"', 'bind space "netevent outfit_showcase"',
         'bind p "netevent outfit_hair_tint"', 'bind r "netevent outfit_race"',
+        'bind f10 "event outfit_creator"',
         'bind s "netevent outfit_seat"', 'bind b "netevent outfit_boots"', 'bind 0 "netevent outfit_empty"',
         "r_drawplayersprites false", "vid_maxfps 60", 'bind pgup "netevent outfit_item -1"',
         'bind pgdn "netevent outfit_item 1"', 'bind f2 "netevent outfit_form -1"',
@@ -187,7 +188,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
     parser.add_argument("--material-trial", action="store_true", help="Show the optional portrait study with the current game equipment.")
-    parser.add_argument("--portraits", action="store_true", help="Open a close-up of the human face variants.")
+    parser.add_argument("--portraits", action="store_true", help="Open the portrait viewer for all seven species.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")
     parser.add_argument("--forms", nargs="+", type=int, choices=range(14),

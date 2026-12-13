@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
+
+## 5.18.67 - Appearance review (#1031)
+
+Check the creator and the in-game appearance editor against the portrait viewer under CA1031-01. Compare young adult through elderly profiles, hairstyle silhouettes and the eight coat choices per beast body.
 
 ## 5.18.66 - Hairstyle review (#1029)
 

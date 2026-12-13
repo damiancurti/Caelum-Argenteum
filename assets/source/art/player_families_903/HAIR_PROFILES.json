@@ -1,6 +1,6 @@
 {
   "issue": 1029,
-  "description": "Original hair sculpt in the neutral player head space. Order follows CA_APPEARANCE_HAIR_0 through _3. Length is the extra fall at the nape. Angles are in radians.",
+  "description": "Original hair sculpt in the neutral player head space. Order follows CA_APPEARANCE_HAIR_0 through _7, including four additional styles from #1031. Length is the extra fall at the nape. Angles are in radians.",
   "profiles": [
     {
       "name": "short straight",
