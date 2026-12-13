@@ -1,0 +1,13 @@
+{
+  "issue": 1021,
+  "source": "Original OpenAI ImageGen material study created for this project on 2026-12-11.",
+  "image": "samples.png",
+  "sha256": "1a464347a99d24418f9ed748ceb0cc658b56c05fb7deb6ca3074a52b12d4b8c3",
+  "quadrants": [
+    "skin",
+    "satin steel",
+    "saddle leather",
+    "hardwood"
+  ],
+  "usage": "The offline bakers crop the four quadrants, remove boundary pixels and use local luminance variation within the existing UV materials. The original mesh, skin and specular rights remain in their existing notices."
+}

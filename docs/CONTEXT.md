@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.61** - 2026-12-01.
+Documentation version: **5.18.62** - 2026-12-11.
+
+5.18.62/#1021: weapons, materials; CA1021-01 pending.
 
 5.18.55–61 accepted 2026-12-01. Models/sprites, inventory, scenery, fauna and siege checks: HISTORY.
 

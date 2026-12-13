@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.61** - 2026-12-01.
+Documentation version: **5.18.62** - 2026-12-11.
+
+## 5.18.62 - Held weapons and surface detail (#1021)
+
+Review the 27 weapons on the character in the fitting room. The outstanding visual check covers hand contact, faces, weapon materials and armor finishes. See CA1021-01 in the author queue.
 
 ## 5.18.61 - Domestic animals and livestock (#1015)
 

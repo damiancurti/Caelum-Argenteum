@@ -105,7 +105,7 @@ def fixture(out, game):
     return overlay, sockets
 
 
-def controls(out, pairs):
+def controls(out, pairs, weapons=False):
     commands = [
         "snd_mastervolume 0", "i_pauseinbackground false", "vid_activeinbackground true",
         "vid_lowerinbackground false", "show_messages false", "crosshair 0", "screenblocks 12",
@@ -119,6 +119,8 @@ def controls(out, pairs):
         'bind f3 "netevent outfit_form 1"', 'bind leftarrow "netevent outfit_turn -1"',
         'bind rightarrow "netevent outfit_turn 1"', 'bind c "netevent outfit_set"',
     ]
+    if weapons:
+        commands += ['bind space "netevent outfit_showcase"', "wait 70; netevent outfit_showcase"]
     if pairs:
         commands.append("wait 140; exec step0000.cfg")
         for n, (form, item) in enumerate(pairs):
@@ -178,11 +180,14 @@ def check(out, pairs, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
+    parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")
     parser.add_argument("--forms", nargs="+", type=int, choices=range(14),
                         help="Capture every piece and the empty baseline for these body IDs.")
     parser.add_argument("--items", nargs="+", type=int, help="Limit the capture to these catalogue positions.")
     args = parser.parse_args()
+    if args.weapons and args.forms:
+        parser.error("--weapons is interactive and cannot be combined with --forms")
     out = args.output.resolve()
     out.mkdir(exist_ok=True, parents=True)
     version = re.search(r"Current release:\s*(\d+\.\d+\.\d+[a-z]?)", (ROOT / "README.md").read_text("utf8"))[1]
@@ -208,7 +213,7 @@ def main():
         for attempt in range(3):
             run = out if not attempt else out / f"retry-{attempt}"
             run.mkdir(exist_ok=True)
-            log = run_engine(game, overlay, run, controls(run, pending), pending)
+            log = run_engine(game, overlay, run, controls(run, pending, args.weapons), pending)
             if not pending:
                 return
             # Console captures can run ahead of a delayed network event in the

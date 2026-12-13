@@ -1,6 +1,7 @@
 """Bake the painted finishes for #1006 from the registered native UV materials."""
 import argparse
 from io import BytesIO
+from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -97,6 +98,53 @@ def cell_boxes(width, height):
         yield name, (col*width//8, row*height//4, (col+1)*width//8, (row+1)*height//4)
 
 
+@lru_cache(maxsize=4)
+def surface_sample(kind):
+    column, row = {"skin": (0, 0), "chased": (1, 0), "leather": (0, 1), "wood": (1, 1)}[kind]
+    with Image.open(ART / "material_studies_1021/samples.png") as sheet:
+        w, h = sheet.width // 2, sheet.height // 2
+        # Keep the transition at the edge of adjoining painted studies outside each UV cell.
+        return sheet.crop((column*w + 8, row*h + 8, (column+1)*w - 8, (row+1)*h - 8)).convert("L")
+
+
+@lru_cache(maxsize=128)
+def surface_relief(kind, size):
+    sample = surface_sample(kind).resize(size, Image.Resampling.LANCZOS)
+    values = np.asarray(sample, dtype=np.float32)
+    low, high = np.percentile(values, [5, 95])
+    return np.clip((values - np.median(values)) / max(high-low, 1), -.85, .85)
+
+
+def model_detail(image, box, material, face):
+    kind = role(material)
+    if face:
+        if material not in ("skin", "cheek", "lip", "ear", "nose", "ivory", "iris"):
+            return
+        kind = "skin"
+    elif kind not in ("chased", "leather", "wood"):
+        return
+    tile = np.array(image.crop(box))
+    rgb = tile[:, :, :3].astype(np.float32)
+    relief = surface_relief(kind, (tile.shape[1], tile.shape[0]))[:, :, None]
+    if face:
+        # V already encodes the lighting of the sculpted surface. Soften the
+        # shadow ramp and retain local hue, including the Caelith skin colours.
+        shade = np.linspace(0, 1, tile.shape[0], dtype=np.float32)[:, None, None]
+        if material in ("ivory", "iris"):
+            rgb *= (.89 + .10 * shade) if material == "ivory" else (1.08 - .17 * shade)
+        else:
+            rgb *= 1 + .18 * shade + .15 * relief
+            if material in ("cheek", "lip", "ear"):
+                rgb += np.array([6, -1, -2], dtype=np.float32) * (1 - shade)
+    else:
+        # Modulate existing finishes so polished silver, gold and dark iron
+        # keep their tier colour and the existing specular map stays registered.
+        amplitude = {"chased": 32, "leather": 28, "wood": 34}[kind]
+        rgb += amplitude * relief * (.4 + rgb / 255)
+    tile[:, :, :3] = np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
+    image.paste(Image.fromarray(tile), box)
+
+
 def gear_cells(record):
     path = SRC / record["source"]
     if path.suffix == ".obj":
@@ -124,6 +172,9 @@ def gear_cells(record):
 
 def groups():
     players = MODELS / "players"
+    for path in sorted(players.glob("head*.png")):
+        with Image.open(path) as head:
+            yield path, 0, list(cell_boxes(*head.size))
     for path in sorted(players.glob("b[0-9]*.png")):
         yield path, int(path.stem[1:]) // 2, list(cell_boxes(384, 192))
     for sub in ("residents", "creatures", "troops"):
@@ -217,16 +268,21 @@ def generate(check=False):
     cached = {}
     for source, family, cells in groups():
         target = OUTPUT / source.relative_to(SRC)
+        face = source.parent == MODELS / "players" and source.name.startswith("head")
+        gear = source.parent == MODELS / "players/gear" and source.name.startswith(("w", "a"))
         digest = sha256(source.read_bytes()).digest()
         if source.parent.name=="ground_tiers":
             digest += sha256(source.with_stem(source.stem+"_spec").read_bytes()).digest()
-        key = digest, family, tuple((m,tuple(b)) for m,b in cells)
+        key = digest, family, face, gear, tuple((m,tuple(b)) for m,b in cells)
         if key not in cached:
             with Image.open(source) as original:
                 im = original.convert("RGBA")
             base = im.copy() if source.parent.name=="ground_tiers" else None
             for material, box in cells:
-                finish(im,box,material,family)
+                if not face:
+                    finish(im,box,material,family)
+                if face or gear:
+                    model_detail(im, box, material, face)
             if base is not None:
                 with Image.open(source.with_stem(source.stem+"_spec")) as mask:
                     im = Image.composite(im,base,mask.convert("L"))
