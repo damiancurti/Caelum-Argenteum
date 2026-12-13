@@ -1,7 +1,7 @@
 // Cada pieza toma su tipo del equipo real. Las ranuras sólo afectan al modelo.
 class CaelumWornEquipment : Object play
 {
-    static void UpdateSlot(CaelumPlayer body, int part, int key, String mesh, String skin = "",String pose = "")
+    static void UpdateSlot(CaelumPlayer body, int part, int key, String mesh, String skin = "",String pose = "",bool covered=false)
     {
         if(skin == "") skin=mesh;
         body.WornVisualKeys[part] = key;
@@ -11,7 +11,7 @@ class CaelumWornEquipment : Object play
         if(pose!="")folder="models/caelum/held/"..bank;
         if(pose!="" && part!=0)folder=folder.."/"..pose.."/gear";
         body.A_ChangeModel('None', slot, folder, Name(mesh..".md3"),
-            slot, "models/caelum/players/gear", Name(skin..".png"), key < 0 ? CMDL_HIDEMODEL : 0);
+            slot, "models/caelum/players/gear", Name(skin..".png"), key < 0 || covered ? CMDL_HIDEMODEL : 0);
     }
 
     static String TierSkin(String base,int quality)
@@ -52,12 +52,20 @@ class CaelumWornEquipment : Object play
         int kind=key>0?(key-1)/3:0;
         int tier=key>0?1+(key-1)%3:1;
         String pose=Grip(key);
+        bool gauntlets=kind==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS;
         if(force || body.WornVisualKeys[0]!=key)
         {
             bool tierMesh=kind==CaelumConstants.WEAPON_TYPE_SCEPTER || kind==CaelumConstants.WEAPON_TYPE_ORB
                 || CaelumSupportImplementData.IsSupport(kind);
             String mesh=key<0?"w0_1":String.Format("w%d_%d",kind,tierMesh?tier:1);
-            UpdateSlot(body,0,key,mesh,TierSkin(mesh,key<0?1:tier),pose);
+            String skin=TierSkin(mesh,key<0?1:tier);
+            if(gauntlets)
+            {
+                let profile=body.health<=0 && body.AppearanceDeathProfile!=null?body.AppearanceDeathProfile:body.CharacterProfile;
+                int identity=CaelumAppearance.Identity(profile.Race,profile.Sex,profile.BeastForm);
+                if(identity>0)mesh=mesh..String.Format("_b%d",identity);
+            }
+            UpdateSlot(body,0,key,mesh,skin,pose);
         }
         key=shield!=null && shield.Equipped?1+shield.ShieldType+(Clamp(shield.Tier,1,3)-1)*CaelumConstants.SHIELD_TYPE_COUNT:-1;
         if(frozen)key=body.WornVisualKeys[1];
@@ -93,7 +101,9 @@ class CaelumWornEquipment : Object play
                 String fit="";
                 if(key>0 && i==CaelumConstants.ARMOR_SLOT_BODY)fit=Sleeve(pose);
                 if(key>0 && i==CaelumConstants.ARMOR_SLOT_HANDS)fit=pose;
-                UpdateSlot(body,i+2,key,mesh,TierSkin(skin,quality),fit);
+                // Los guanteletes cubren el guante equipado y conservan su clave para restaurarlo.
+                UpdateSlot(body,i+2,key,mesh,TierSkin(skin,quality),fit,
+                    gauntlets && i==CaelumConstants.ARMOR_SLOT_HANDS);
             }
         }
     }

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.64** - 2026-12-12.
+Documentation version: **5.18.65** - 2026-12-13.
+
+## 5.18.65 - Gauntlets, metals and faces (#1027)
+
+Review the gauntlet cuffs, smooth metal finishes and the portrait eye relief and nose profiles in CA1027-01.
 
 ## 5.18.64 - Equipment surface review (#1025)
 

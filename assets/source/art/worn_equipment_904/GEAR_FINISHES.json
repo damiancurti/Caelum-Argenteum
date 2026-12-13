@@ -35,15 +35,15 @@
       "module": "w2_1",
       "item": "carbine",
       "tier": 2,
-      "skin_sha256": "a6fc3c3926939ad09c1c5fe43cbc075f47079629b28a955434dfc4050d368e49",
-      "specular_sha256": "31796175fed9741b50aff92f7d04e355298f42932afffab47eacb7eb086ab67c"
+      "skin_sha256": "ebbfbf95c4f9825ab2bd174ac4efa4449e8f34ca54403ebf57c3d691488773ac",
+      "specular_sha256": "e3d7bae6b02fe552a706517ccfc3d99d1e2363c7a622537ca4a52c008e17d05b"
     },
     "w2_1_t3": {
       "module": "w2_1",
       "item": "carbine",
       "tier": 3,
-      "skin_sha256": "fbcb465ee4063bd55200068b36a7d791bdb69c791af383ae6d38a39ae032a8b2",
-      "specular_sha256": "73f0ceeff9aab24ec4ec8a4c4b4717b88197b52fdd451a28610726929c540bb2"
+      "skin_sha256": "942042d5add4b5177784408f877b9bad8ca43b4ef3228c68824aa0635aa8ff42",
+      "specular_sha256": "6ddc9f6cac23e0ae55ccef7a1a94d43c15d2d481c85e7b1f376972261adbd503"
     },
     "w3_1_t2": {
       "module": "w3_1",
@@ -119,15 +119,15 @@
       "module": "w8_1",
       "item": "flail",
       "tier": 2,
-      "skin_sha256": "cc6ef4652f9e34535b451af4c06bce9802e25316eb6d87e37f64b0022334646e",
-      "specular_sha256": "51814b4dd47db1f640a53fd89fdd408d00ca3c2d5e23628047636b03002f6428"
+      "skin_sha256": "fbcefcbee29c47a8b390089f0468444244bbe6bad8335f507820fd52c876edef",
+      "specular_sha256": "8a272b1e570dc19af0c150a4bff46d725e6c017bc0564ab6d4dfe04cf5788cab"
     },
     "w8_1_t3": {
       "module": "w8_1",
       "item": "flail",
       "tier": 3,
-      "skin_sha256": "cfe237cf8c05dacb798b565d026d0813a2ee958dc118bb64e8a991d15dc66680",
-      "specular_sha256": "dbcffa1d9109d36efb034f4b06329da13401742429481d58b529764dd98c7a5f"
+      "skin_sha256": "00577f35e278383db64409d69d8f1094e90ad63e4c4fe7c276f2148b13b2b1d3",
+      "specular_sha256": "5bcfa4050ef254eaff00b440cf9822255e70e532b74d511078390d987eb42401"
     },
     "w9_1_t2": {
       "module": "w9_1",
@@ -175,43 +175,43 @@
       "module": "w12_1",
       "item": "halberd",
       "tier": 2,
-      "skin_sha256": "4477672e74617447cde2a16deb26c39b0d4347d6d245f7d2dfb336e7caec5927",
-      "specular_sha256": "9677deda4cb6f914488cc4070fa8e46b0c1ed02e4df539df8c9b30e9cf3c38c9"
+      "skin_sha256": "589cfb8e441d4c0c4f559dc210fdb637f8f993c9cbaa231be010a6bb314878c4",
+      "specular_sha256": "b0b0e8be8055fbf9071aff0cb77d12abd4d9bde42e21d08c104cc0c19f462093"
     },
     "w12_1_t3": {
       "module": "w12_1",
       "item": "halberd",
       "tier": 3,
-      "skin_sha256": "fa4d39f4a1dc18eb0686a9d4be7c93c9b2155122b30e0821c5fe4fe1c428e2fb",
-      "specular_sha256": "b2a83862c885c38a3abf879d0b0c033da8e48dcd8120533a9028254790c636a3"
+      "skin_sha256": "804768b354052461f37573158c4a186d8999fdb294fd0d5c04502021c9221427",
+      "specular_sha256": "993a510027cdd866239f2d4ec1a69ba6625911487fd34f01583f533f350f1fb6"
     },
     "w13_1_t2": {
       "module": "w13_1",
       "item": "giant_gauntlets",
       "tier": 2,
-      "skin_sha256": "4c6cd1df9fc8e3fd4979ab78a6f4fbc4e7140e3928e8aea742389ff39e85b3a4",
-      "specular_sha256": "12aa07a1bce5dd227ad2104500c61bbad9ef04df4d9d13d439d7264086059745"
+      "skin_sha256": "93d2345b7bb810528be5b898394369faec3c82fd2e538d6fd66e26404f32025b",
+      "specular_sha256": "c25e5ac44d8f41b7e7d55b900bdd38e7b95f23c5aebfbc1dc625a45f7e92e540"
     },
     "w13_1_t3": {
       "module": "w13_1",
       "item": "giant_gauntlets",
       "tier": 3,
-      "skin_sha256": "fbcb2e19db18185a0aae7a55a0c8c5b5fd6fe96ab6fec917612b7f01b846b9ce",
-      "specular_sha256": "cec711749e3cf8c053bf1e979ec038879ad7d537061fb236ac89af6864e52ec5"
+      "skin_sha256": "ebe2070afe90cce6e3df8e0ba7e5005196eb35162fb6e57de195f780bbf2a2df",
+      "specular_sha256": "53bac50abd5a03b3993fab399163313994c685685fa222650f6cfcd7922f0938"
     },
     "w14_1_t2": {
       "module": "w14_1",
       "item": "shotgun",
       "tier": 2,
-      "skin_sha256": "58b1f8879faa607b0493794028168dfd256d7428c932191b3811496837c1c91a",
-      "specular_sha256": "667ba87d36ab516dfd71d5b0dcd37f7d2edb25013ff1680a4b0f95e9e5111a41"
+      "skin_sha256": "296ef1c345a882d2817058292b2e33f0d9aa99de18d79f3fc098f211f91c20e1",
+      "specular_sha256": "b8e1b157911646e265894cf6d871c0136a7e3a1337fc6a67383c64da5f7be74e"
     },
     "w14_1_t3": {
       "module": "w14_1",
       "item": "shotgun",
       "tier": 3,
-      "skin_sha256": "f187656381fa59cb714e6084c501e67c086bac9d15a8d7c38340724b691f3912",
-      "specular_sha256": "468e45ceaedde1a2cfb13a2dc81df4200596a338612985aec6c4d67b03ecb7a0"
+      "skin_sha256": "09329c1f41aec087af1f2af14728cfde5adbbadc83c413603ac36a3562bae497",
+      "specular_sha256": "79bb50def2bdce058955bfc847879c6aa2ce8a61911f3bdb29b5f06cda7694ee"
     },
     "w15_1_t2": {
       "module": "w15_1",
@@ -231,15 +231,15 @@
       "module": "w16_1",
       "item": "crossbow",
       "tier": 2,
-      "skin_sha256": "0a06515b69cdbc977299f35e431e7d941a66844ca5a05774ac0160fed31db290",
-      "specular_sha256": "74d91844e6cc624f7ed1eb411e8a1a04c91143dfc7f51775dc948ba2b06d3b15"
+      "skin_sha256": "7b1e553920b49746f5797083d1ec99ae6ffc478139e9238861590393affa6dbf",
+      "specular_sha256": "0425c5f61bdec898862867ecd834f5f05f30d231a812f3b4479d700ef138d209"
     },
     "w16_1_t3": {
       "module": "w16_1",
       "item": "crossbow",
       "tier": 3,
-      "skin_sha256": "4bcba14a31689aaa8c70a2a784240584c204eca3bc72d14ca08ac160ccbd66f9",
-      "specular_sha256": "59d7679c9897974dc23d5d53d9ac1ceb7b1c64a7f843de890cc6346e63620f21"
+      "skin_sha256": "ae8d33e0bbe5a8ff10b82029d4020fb70ce194e2e59943036f394298f12020fe",
+      "specular_sha256": "619ecdae06286aac3f7e584b2e41761f74f553b1e324d2d1c66c77150ff4d5b7"
     },
     "w17_1_t2": {
       "module": "w17_1",
@@ -287,29 +287,29 @@
       "module": "w20_1",
       "item": "pickaxe",
       "tier": 2,
-      "skin_sha256": "eea41fd15ae543dd69a761a2afac5ee22919f5aa35eecd02ca27f47f4592ce79",
-      "specular_sha256": "c9749991066a986b3ddae09742af516c58594d2d2343c3727f4810ba1a719190"
+      "skin_sha256": "5325371abc27a2e7ae2c040a464c74e8af83aa9fbaea1086bc61296020d2085d",
+      "specular_sha256": "8be7b706a9c03e46a35a194749c563614d6d6f9e9d40a81c4e370c133d432d80"
     },
     "w20_1_t3": {
       "module": "w20_1",
       "item": "pickaxe",
       "tier": 3,
-      "skin_sha256": "f848b57180f68ea70c3c7a3fbc4eff175270927f66171afaafeaf42942b42518",
-      "specular_sha256": "c1d2b103c3b1a3b05585ea607484afbfb55f1da8adff87f3a23f0b641d5a10d7"
+      "skin_sha256": "6b2115db52ca1ad30b495012481fa96bdde2774958a57b83050887fa298d9062",
+      "specular_sha256": "4d25816b03312b2fcfd40adac644d86c1532623e8b15197047367c381745c84d"
     },
     "w21_1_t2": {
       "module": "w21_1",
       "item": "utility_staff",
       "tier": 2,
-      "skin_sha256": "a35b6aaedf01681dd8a682b92a80df8954dbdcc67ef27f5b0e29de41aa1f7b3b",
-      "specular_sha256": "739a8f833ef86f2d583b4f6613a222cc05cb3ef57401de1cf03a0c492fe51f8a"
+      "skin_sha256": "1695341bbf97ac540cf7eab4acd19b8dc1de2a06658dc05762b5886430c14a24",
+      "specular_sha256": "f6102f0cc5f204208e22de93fcde672ac520188d0d4739c06bcac99df8bc2358"
     },
     "w21_1_t3": {
       "module": "w21_1",
       "item": "utility_staff",
       "tier": 3,
-      "skin_sha256": "eecd9a673006d0ed362e492bed282365f71012d1a54a54f80e6c5be53fd024d9",
-      "specular_sha256": "9f831c3bc448692263771ca1725cec3d9c01580b84725f729df8173657bd3103"
+      "skin_sha256": "853c62cb20bbd3ff1f19769cd34cc819b77126eb1454b3fd2e44184f5384be84",
+      "specular_sha256": "5fd86a460f20d695dbd8be588a0089c2a73e3722da4c97371cf1988e9d613f69"
     },
     "w22_1_t2": {
       "module": "w22_1",
@@ -455,43 +455,43 @@
       "module": "a1_1",
       "item": "torso_light",
       "tier": 2,
-      "skin_sha256": "e967b95c381e7d7f74e25124bce68d57ea7271df2fd4b7f6b4797a5ab6fb1999",
-      "specular_sha256": "d4f7cf4ef53378c9029d4b2a38c0330dad4e76f77a49b8a3fbf5768a2c2d7f78"
+      "skin_sha256": "e35376fcee3d7a7b9b591e8fd0040b00358b464a1b42ab97183f222a7ade0677",
+      "specular_sha256": "eb019ed0057b98abe82df2214a49aa1d38d23315b7a11bba48da21c454b2cd8d"
     },
     "a1_1_t3": {
       "module": "a1_1",
       "item": "torso_light",
       "tier": 3,
-      "skin_sha256": "980e9fd3c0246c02843b0a73fcc0a0e96c0c5bb44243664e75c0afd404d93bf9",
-      "specular_sha256": "f1978d7129f814709da61c8943ab5e64e1e8a700dd5df8ac20b1dd8be8a5e7b0"
+      "skin_sha256": "da149ea2791c4bba91c3e08f5c11d592afd44e3ed1cf108f011fec7a9c21ad01",
+      "specular_sha256": "c3b864ca029620a6829edfe15e1ae2e004a36931183bf151b939d5ec5ed62851"
     },
     "a1_2_t2": {
       "module": "a1_2",
       "item": "torso_medium",
       "tier": 2,
-      "skin_sha256": "311cc56d9198dbc709dcf797660b648410e550cbf0c44127f6aacee568057985",
-      "specular_sha256": "6f83bdd6ebd78c9eb128a14acaf3844cb039655236362b5b59586167dc2857aa"
+      "skin_sha256": "92cd841aaac6c8e20944b53e765c22a48c13e1475c5eeef1586e95dafc2bd310",
+      "specular_sha256": "f9e8aa6fc1b260369f672367b220bbf6d16f59675cea6682dff693a8474fd40e"
     },
     "a1_2_t3": {
       "module": "a1_2",
       "item": "torso_medium",
       "tier": 3,
-      "skin_sha256": "d7a056fa42609a67ed401527cd0a934cac101212e2c46b21ee2a98817cc9b1fe",
-      "specular_sha256": "66777c24e46287db2b0c64cac6a64ba132088bde53f834d24836c76c359b3ad3"
+      "skin_sha256": "495d5c7b88b1cbf418de2627f3a53a35ef9f4084019f0f056b2c185e67a3a582",
+      "specular_sha256": "a4f61e9057a0c7f529ee0fd6148497334ca54283c282ae37ca4772f70c570130"
     },
     "a1_3_t2": {
       "module": "a1_3",
       "item": "torso_heavy",
       "tier": 2,
-      "skin_sha256": "74d9e4b222b3a48e04deb77184285a39c1726bcf10419e1e81fc4bc64e3de033",
-      "specular_sha256": "71b939b440fffcd937d7399e89264eafa6cf235fb2b3279da8d84757a3fedede"
+      "skin_sha256": "ff908cfaaa0867ffb82b6361ee0c6ef23eb0e62894bf971d850d93d3a8e0cf92",
+      "specular_sha256": "20173e4a377bb6c51d19a4a8823ee19dbfc174aa65acb6098b07b4d12dcff548"
     },
     "a1_3_t3": {
       "module": "a1_3",
       "item": "torso_heavy",
       "tier": 3,
-      "skin_sha256": "8df27432cc54e3e5b51246b69f5c153a496ba39c654f79b1e25e42e47dd0af7c",
-      "specular_sha256": "005c4aad82cf1907794ddd86891d443808e55dbbea78a6e85c0e76ed5ab779ee"
+      "skin_sha256": "89f94ff527b96aa528765e5b72089904f495f5a5f107aef1cb19f80d866d77e5",
+      "specular_sha256": "0ef75325adf1c42a385414bc19ebc1f8f8cb98e71e8789f79ccf2149e64a85ee"
     },
     "a2_0_t2": {
       "module": "a2_0",
@@ -518,8 +518,8 @@
       "module": "a2_1",
       "item": "hands_light",
       "tier": 3,
-      "skin_sha256": "188e837a92c5d72922036b307bdcd4b1cbaa7f3d3693d7c22509b2adc812621e",
-      "specular_sha256": "d740e7dc381e0d64663acfe277b9495113b1c30ae5a61527a8f32d308bb1e324"
+      "skin_sha256": "0659fedc2dfcf154f3ec022150cb274a1931661fe7f7e3d4d4e68c46e26d802d",
+      "specular_sha256": "a37bf4150a1cf5cb50c8bd454bb01907135d0e50cf6fb7ab808f61e6c2c70669"
     },
     "a2_2_t2": {
       "module": "a2_2",
@@ -532,22 +532,22 @@
       "module": "a2_2",
       "item": "hands_medium",
       "tier": 3,
-      "skin_sha256": "75ea6a50773d5068e86b0030f1eba7fdd22113c03b56de12034e18c6cd1ad198",
-      "specular_sha256": "e1343bec69dd2cca080566571a69cb9f972ed0d2b1ff4c98f56192a41c24b6b3"
+      "skin_sha256": "e10fd28d319a1ceba0479bcbfb3c429df8bf0995515575229427c03405d32564",
+      "specular_sha256": "934be6d449d133e69bb14e83a74aa031c3106aac80a10c50b1ab03c9eeb55bff"
     },
     "a2_3_t2": {
       "module": "a2_3",
       "item": "hands_heavy",
       "tier": 2,
-      "skin_sha256": "bbbfac0a1487b2cb9f93a9d4fb337e9ed56e9514d5223e43df7a0d4369303839",
-      "specular_sha256": "7aa54477c7f65c54ed776876e1bc20dedfbff4af5de5a292f3c105b75551dda4"
+      "skin_sha256": "4561cb0f7ddaf8c0ea8bbf6fd759277bec2ad392c8615deb15a1cbfb9e7f10a2",
+      "specular_sha256": "fa9cea18bb36f830d97266b55a891a35bb33b8862b1fc05fbf083c9d30e09ba2"
     },
     "a2_3_t3": {
       "module": "a2_3",
       "item": "hands_heavy",
       "tier": 3,
-      "skin_sha256": "ed0a2cbed130aa5d9dde7f47853f951c7c7bfde53fae3355490bccf44e4abbd8",
-      "specular_sha256": "2fee153fb8963c0c5ef92184741dc3bbabf9288ce22e62f0322160a3e935d3f9"
+      "skin_sha256": "5bbd9de8745eada6a6bfff9885a310b1b46698e8249128793012b85d8d72832a",
+      "specular_sha256": "df307ac0d9bb896e314a221b5032f4de7cbb622bd06ea05e10c0663e408a36f2"
     },
     "a3_0_t2": {
       "module": "a3_0",
@@ -574,8 +574,8 @@
       "module": "a3_1",
       "item": "feet_light",
       "tier": 3,
-      "skin_sha256": "31a9da7c7fdc80e6d802b90d442b420ef41e4c001a33cb6124209ceedbb9214f",
-      "specular_sha256": "ebdad980e13b24d03c184e6c86184c80f8338bec966a96e8de9ba78f9cbbf61d"
+      "skin_sha256": "2f46aab6cc101a0f7493c0dc96d5fb60e9c31f606aec6a10ef6e8ae09bfbbf7f",
+      "specular_sha256": "6e338b43d5c75f53d23e345eb7b2be86ed0242aa76d97710be317ba6353c2bcc"
     },
     "a3_2_t2": {
       "module": "a3_2",
@@ -588,22 +588,22 @@
       "module": "a3_2",
       "item": "feet_medium",
       "tier": 3,
-      "skin_sha256": "d77791fd82f37617a25765170b4ad2d0d658181fbf9cd349a9459b1011885cab",
-      "specular_sha256": "cab59c3816f88189cee2f46c3fc9a618b1fd90780fecf6bd9df6fac36554acc8"
+      "skin_sha256": "476ba44ba78fb063f0f66ccaa500349073523ae8c2e565a93424b95896b2cd16",
+      "specular_sha256": "8d0535900eda3a07b7b8649a14c8013cc1f735d4ca435f0c98a494bb455e43c7"
     },
     "a3_3_t2": {
       "module": "a3_3",
       "item": "feet_heavy",
       "tier": 2,
-      "skin_sha256": "11c20ef02247b4c5d6b913afcf1db902e012a255e440a6009218a37b2d71b1c7",
-      "specular_sha256": "63f11726891b7bf3e9565529a11652a849a4b6b2e31e29cfb5e70a0330656ace"
+      "skin_sha256": "e1b99404d1b6b1246da9fbdb85d0811ee96e2a86f04e2cfabaee581692fabdcd",
+      "specular_sha256": "1187e8c95dc1c32b625cf65f702c658d17318fd22bbd95b3fd966da810e56de4"
     },
     "a3_3_t3": {
       "module": "a3_3",
       "item": "feet_heavy",
       "tier": 3,
-      "skin_sha256": "4bfc991da179f75c41e2a4185df76c3a19883314019e484ad7d8f20748b8f31c",
-      "specular_sha256": "9ce1448ba9804c2daaeff9330979ea3386ac5833fb258e8e691a0a73f524640b"
+      "skin_sha256": "a3963e191f657f29351c3ffa58419caf24421ec5d88c0c109e6b3c9925df461f",
+      "specular_sha256": "53cbee18f283ae86474056ae41ab041cb0ef50f8f5d64a2ac81b60590afabc90"
     }
   }
 }

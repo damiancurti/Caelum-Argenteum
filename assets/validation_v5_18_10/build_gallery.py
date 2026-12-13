@@ -156,7 +156,7 @@ for seq,item in enumerate(gear):
         block=block.replace('Model 5 "head',f'Model 5 "{cut}/head').replace('Model 6 "hair','Model 6 "tuck/hair')
     if module.startswith("a1_"):
         block=block.replace(f'Model 2 "b{family}_belt.md3"', 'Model 2 "conceal.md3"')
-    if module.startswith("a2_"):
+    if module.startswith("a2_") or item["item"] == "giant_gauntlets":
         block=block.replace(f'Model 4 "b{family}_gloves.md3"', 'Model 4 "conceal.md3"')
     if module.startswith("a3_"):
         skin=6+((family-6)//2)*3 if family>=6 else 3 if family in (2,3) else 0

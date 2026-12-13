@@ -77,6 +77,7 @@ def fixture(out, game):
                 assert len(module["body_fit_sha256"]) == len(bodies)
                 for identity, checksum in enumerate(module["body_fit_sha256"][1:], 1):
                     assert hashlib.sha256(package.read(f"{stem}_b{identity}.md3")).hexdigest() == checksum
+            if "body_fit_sha256" in module and module["category"] == "armor":
                 ground = package.read(f"models/caelum/players/gear/ground/{key}.md3")
                 bounds = struct.unpack_from("<6f", ground, struct.unpack_from("<I", ground, 92)[0])
                 width, depth, height = [(bounds[i+3] - bounds[i]) * 56 / 170 for i in range(3)]
@@ -114,6 +115,7 @@ def controls(out, pairs, weapons=False, portraits=False):
         'bind z "netevent outfit_zoom"', 'bind e "netevent outfit_shield"', 'bind h "netevent outfit_helm"',
         'bind g "netevent outfit_ground"', 'bind t "netevent outfit_next_tier"', 'bind f4 "netevent outfit_face"', 'bind f5 "netevent outfit_hair"',
         'bind f6 "netevent outfit_skin"', 'bind f7 "netevent outfit_portrait"', 'bind f8 "netevent outfit_shotgun"',
+        'bind f9 "netevent outfit_gauntlets"', 'bind space "netevent outfit_showcase"',
         'bind s "netevent outfit_seat"', 'bind b "netevent outfit_boots"', 'bind 0 "netevent outfit_empty"',
         "r_drawplayersprites false", "vid_maxfps 60", 'bind pgup "netevent outfit_item -1"',
         'bind pgdn "netevent outfit_item 1"', 'bind f2 "netevent outfit_form -1"',
@@ -121,7 +123,7 @@ def controls(out, pairs, weapons=False, portraits=False):
         'bind rightarrow "netevent outfit_turn 1"', 'bind c "netevent outfit_set"',
     ]
     if weapons:
-        commands += ['bind space "netevent outfit_showcase"', "wait 70; netevent outfit_showcase"]
+        commands.append("wait 70; netevent outfit_showcase")
     if portraits:
         commands.append("wait 70; netevent outfit_portrait")
     if pairs:

@@ -356,13 +356,15 @@ def follow(points, joint):
     return np.einsum("vi,fij->fvj", points, basis) + offset[:, None]
 
 
-def main(trousers_only=False):
+def main(trousers_only=False, heads_only=False):
     output = {}
     provenance = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
     (OUT/"tuck").mkdir(exist_ok=True)
     (OUT/"open").mkdir(exist_ok=True)
 
     def emit(name, blob):
+        if heads_only and not (name.split("/")[-1].startswith("head") and name.endswith(".md3")):
+            return
         path = OUT / name
         path.write_bytes(blob)
         output[path.relative_to(ROOT).as_posix()] = hashlib.sha256(blob).hexdigest()
@@ -373,7 +375,7 @@ def main(trousers_only=False):
             r"heights\[\] = \{([^}]+)", (SRC / "caelum/character/CaelumAppearanceRegistry.zs").read_text()
         )[1].split(",")
     ]
-    for i in range(14):
+    for i in range(6 if heads_only else 14):
         family = FAMILIES[i // 2]
         female = bool(i % 2)
         factor = heights[2 * i] / 170
@@ -414,14 +416,24 @@ def main(trousers_only=False):
 
         def emit_head(key, model):
             texture = REL + key + "_0.png"
-            emit(key+".md3", encode(key, surfaces(model.parts, texture, head_motion)))
+            # Give each cornea its own MD3 surface. Lids stay with the face mesh.
+            groups = [[piece for piece in model.parts if not piece.eye]]
+            for side in (-1, 1):
+                eye = [piece for piece in model.parts if piece.eye and side*piece.vertices[:, 1].mean() > 0]
+                if eye:
+                    groups.append(eye)
+
+            def mesh(transform):
+                return [surface for group in groups for surface in surfaces(group, texture, transform)]
+
+            emit(key+".md3", encode(key, mesh(head_motion)))
             def covered(part):
                 return follow(tuck(fit(part), i//2), "face")
-            emit("tuck/"+key+".md3", encode(key, surfaces(model.parts, texture, covered)))
+            emit("tuck/"+key+".md3", encode(key, mesh(covered)))
             if key.startswith("head"):
                 def uncovered_face(part):
                     return follow(open_face(fit(part), i//2), "face")
-                emit("open/"+key+".md3", encode(key, surfaces(model.parts, texture, uncovered_face)))
+                emit("open/"+key+".md3", encode(key, mesh(uncovered_face)))
 
         parts = figure(family, female)
         if trousers_only:
@@ -451,7 +463,7 @@ def main(trousers_only=False):
             emit(f"b{i}_{slot}.md3", encode(f"{family} {slot}", surfaces(m.parts, shader, body_motion)))
         for variant in range(4 if i < 6 else 1):
             if i < 6:
-                m = head(family, female, variant)
+                m = head(family, female, variant, player=True)
                 if family == "caelith":
                     for s in (-1, 1):
                         m.patch(
@@ -500,7 +512,7 @@ def main(trousers_only=False):
                         f"{key}_{number}.png", paint({"hair": col, "hairlight": shade(col, 1.13)}, "combed")
                     )
         print(i, family, flush=True)
-    if trousers_only:
+    if trousers_only or heads_only:
         data = json.loads(provenance.read_bytes())
         data["sha256"].update(output)
         provenance.write_bytes((json.dumps(data, indent=2) + "\n").encode())
@@ -539,5 +551,8 @@ def main(trousers_only=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--trousers-only", action="store_true", help="Rebake only the leg surfaces and their hashes")
-    main(parser.parse_args().trousers_only)
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--trousers-only", action="store_true", help="Rebake only the leg surfaces and their hashes")
+    subset.add_argument("--heads-only", action="store_true", help="Update the six humanoid head families and their hashes")
+    args = parser.parse_args()
+    main(args.trousers_only, args.heads_only)

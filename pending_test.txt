@@ -13,3 +13,8 @@ CA1025-01 | 5.18.64 | #1025 | Weapon and armor surfaces
 Prerequisites: GZDoom 4.14.2 and the 5.18.64 review checkout.
 Open assets/validation_held_grips/Materiales.cmd. Pause with Space. Use A/D for weapons, V for torso armor, H for helmets, M for gauntlets and B for boots. Use T for the three tiers, Z for detail and G for the floor view. Compare with assets/validation_equipment_materials/comparacion.jpg.
 Expected: steel catches a restrained highlight, iron stays dark, wood grain follows the stock, and leather and woven armor have different surfaces. Check that the three finishes remain readable at playing distance.
+
+CA1027-01 | 5.18.65 | #1027 | Worn gauntlets, metal and eye relief
+Prerequisites: GZDoom 4.14.2 and the review checkout.
+Open assets/validation_held_grips/Materiales.cmd. Use F9 to select the giant gauntlets, turn the character and switch the outfit with C. Check armor with V and alternate tiers with T. Press F7 for portraits and Z to zoom in on the eyes. Cycle the faces with F4, turn with the arrows and change the human body with F2/F3.
+Expected: the two cuffs surround the forearms, the fingers point away from the wrists and ordinary gloves reappear after switching back. Metal panels have no repeating zigzag. Nose size varies across the four faces. The eye curves gently inside its lids without a second painted eye.

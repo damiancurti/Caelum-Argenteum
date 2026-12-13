@@ -10,6 +10,7 @@ import numpy as np
 from character_mesh_frames import ROOT, Surface, encode, read_model
 from fitted_armour_rig import Body, Driver, MODELS
 from fitted_armour_sculpt import Garment
+from fitted_giant_gauntlets import attachments
 
 SRC=ROOT/"src"
 ART=ROOT/"assets/source/art/worn_equipment_904"
@@ -96,15 +97,26 @@ def boot_gap(body,check):
                             {"skin":(np.array([0.,0.]),np.array([1/8,1/4]))}),check)
 
 
-def generate(identities=range(14),check=False):
+def generate(identities=range(14),check=False,gauntlets_only=False):
     roster=json.loads((ART/"MODULES.json").read_bytes())
     by_name={r["module"]:r for r in roster}
     actions=json.loads(ACTION_SOURCE.read_bytes())
     evidence_path=ART/"FITTED_ARMOUR.json"
     prior=json.loads(evidence_path.read_bytes()) if evidence_path.is_file() else {}
     ankle_hashes=prior.get("ankles",{})
+    pair=next(row for row in roster if row["item"]=="giant_gauntlets")
     for identity in identities:
         body=Body(identity)
+        name=rest_key(pair["module"], identity)
+        fitted=attachments(body, pair)
+        normal,action=install_surfaces(Path(f"gear/{name}.md3"),fitted,check)
+        pair.setdefault("body_fit_sha256",[None]*14)[identity]=normal
+        pair.setdefault("action_body_fit_sha256",[None]*14)[identity]=action
+        actions["models"][f"gear/{name}.md3"]=action
+        if identity==0:
+            pair.update(sha256=normal,surfaces=len(fitted),sculpt="assets/generators/fitted_giant_gauntlets.py")
+        if gauntlets_only:
+            continue
         ankles=boot_gap(body,check)
         ankle_hashes[str(identity)]=ankles
         actions["models"][f"b{identity}_ankles.md3"]=ankles[1]
@@ -153,5 +165,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--identity",type=int,choices=range(14),action="append")
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--gauntlets-only",action="store_true")
     args=parser.parse_args()
-    generate(args.identity or range(14),args.check)
+    generate(args.identity or range(14),args.check,args.gauntlets_only)

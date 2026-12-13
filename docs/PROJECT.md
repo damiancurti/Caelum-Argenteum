@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.64** - 2026-12-12.
+Documentation version: **5.18.65** - 2026-12-13.
+
+## 5.18.65 - Character review (#1027)
+
+Giant gauntlets cover both hands, metallic equipment has smooth panels and the four humanoid face choices vary in nose profile. The fitted eyes and lids follow both animation banks. Visual acceptance is pending under CA1027-01.
 
 ## 5.18.64 - Equipment materials (#1025)
 

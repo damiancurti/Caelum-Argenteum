@@ -102,6 +102,7 @@ class Piece:
     vertices: np.ndarray
     triangles: np.ndarray
     uv: np.ndarray
+    eye: bool = False
 
 
 class Sculpt:
@@ -205,7 +206,7 @@ class Sculpt:
         self.parts.append(Piece(joint, points, np.asarray(faces), np.asarray(uv)))
 
 
-def inset_eye(mesh, surface, rim, outward, lid, white="ivory", iris="iris"):
+def inset_eye(mesh, surface, rim, outward, lid, white="ivory", iris="iris", rounded=False):
     """Build a continuous exposed cornea and lid rim with flush coloured regions."""
     angles=np.arange(24)*2*pi/24
     outer=[(cos(t),sin(t)*(0.42+0.58*abs(sin(t)))+0.075*cos(t)) for t in angles]
@@ -223,12 +224,26 @@ def inset_eye(mesh, surface, rim, outward, lid, white="ivory", iris="iris"):
         if np.cross(b-a,c-a).sum(axis=0)@outward<0:faces=faces[:,::-1]
         mat=MATERIALS.index(material)
         uv=np.tile(np.array(((mat%8+0.45)/8,(mat//8+0.41)/4)),(len(vertices),1))
-        mesh.parts.append(Piece("head",vertices,faces,uv))
+        mesh.parts.append(Piece("head",vertices,faces,uv,eye=rounded and material != lid))
     border=lens(outer)
-    ring(lid,np.array([rim(u*1.14,v*1.66) for u,v in outer]),border)
+    socket = np.array([rim(u*1.14,v*1.66) for u,v in outer])
+    if rounded:
+        # Roll each lid forward over the perimeter of the curved eye.
+        fold = .58*border + .42*socket + .26*outward
+        ring(lid, socket, fold)
+        ring(lid, fold, border)
+    else:
+        ring(lid, socket, border)
     edge=lens([(u*0.94,v*0.85) for u,v in outer])
     ring("dark",border,edge)
     limbus=lens([(0.39*cos(t),0.79*sin(t)) for t in angles])
+    if rounded:
+        # More samples along the white keep the globe convex in oblique views.
+        for t in (.33, .66):
+            band = lens([((1-t)*u*.94+t*.39*cos(a), (1-t)*v*.85+t*.79*sin(a))
+                         for (u,v),a in zip(outer,angles)])
+            ring(white, edge, band)
+            edge = band
     ring(white,edge,limbus)
     pupil=lens([(0.188*cos(t),0.55*sin(t)) for t in angles])
     ring(iris,limbus,pupil)

@@ -6,9 +6,11 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.64.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.65.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-Open [the held-weapon fitting room](assets/validation_v5_18_15/Exhibicion.cmd) on Windows to see the character holding each weapon. Space pauses the tour, A and D select a weapon, T changes its tier and Z zooms in. Open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for the eight human faces. F4 changes the face, F6 changes skin tone, the arrows show the nape and F8 shows the shotgun. The [equipment viewer](assets/validation_held_grips/Materiales.cmd) shows the new steel, iron, walnut, leather and textile finishes on the character. Use V for torso armor, H for helmets, M for gauntlets and B for boots. [Compare the finishes in GZDoom](assets/validation_equipment_materials/comparacion.jpg).
+Open the [equipment viewer](assets/validation_held_grips/Materiales.cmd) on Windows. Space pauses or resumes the tour. A and D select a weapon, T changes its tier and Z zooms in. Press F9 for the giant gauntlets on both hands and C for the full outfit. V selects torso armor, H helmets, M gloves and B boots. [Compare the smooth metal panels and tier finishes in GZDoom](assets/validation_equipment_fit/equipo.jpg).
+
+Press F7 or open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for the [eight human faces](assets/validation_equipment_fit/rostros.jpg). F4 changes the face, F2 and F3 switch bodies, F6 changes skin tone and the arrows turn the head. Press Z for a [close look at the eye sockets and lids](assets/validation_equipment_fit/ojos.jpg). F8 shows the shotgun. The [standard fitting room](assets/validation_v5_18_15/Exhibicion.cmd) uses the regular game skins.
 
 The author approved all seven checks for 5.18.55–5.18.61 on 2026-12-01. The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
 

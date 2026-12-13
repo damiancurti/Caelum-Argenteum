@@ -11,7 +11,7 @@ class FittingRoom : StaticEventHandler
     bool onFloor;
     CaelumShieldPickup testShield;
     int form, item, rotation, face, hair, skinTone;
-    bool portrait;
+    bool portrait, eyeDetail;
     int selectedItems[6], selectedTiers[6];
     bool hideHUD;
     bool still;
@@ -24,14 +24,15 @@ class FittingRoom : StaticEventHandler
         if(level.MapName!="VESTIDOR")return;
         if(e.Name=='outfit_portrait')
         {
-            portrait=!portrait;scrolling=false;combination=false;onFloor=false;
+            portrait=!portrait;eyeDetail=false;scrolling=false;combination=false;onFloor=false;
             if(portrait){form=form%2;SelectItem(0);detail=true;still=true;rotation=0;}
         }
         else if(e.Name=='outfit_skin')skinTone=(skinTone+1)%3;
-        else if(e.Name=='outfit_shotgun')
+        else if(e.Name=='outfit_shotgun' || e.Name=='outfit_gauntlets')
         {
             portrait=false;scrolling=false;combination=false;onFloor=false;
-            SelectItem(ItemFor(0,CaelumConstants.WEAPON_TYPE_SHOTGUN));rotation=0;detail=true;
+            int kind=e.Name=='outfit_gauntlets'?CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS:CaelumConstants.WEAPON_TYPE_SHOTGUN;
+            SelectItem(ItemFor(0,kind));rotation=0;detail=true;
         }
         else if(e.Name=='outfit_showcase')
         {
@@ -81,7 +82,11 @@ class FittingRoom : StaticEventHandler
         else if(e.Name=='outfit_still')still=true;
         else if(e.Name=='outfit_shield')cycleSlot(1);
         else if(e.Name=='outfit_detail')detail=e.Args[0]!=0;
-        else if(e.Name=='outfit_zoom')detail=!detail;
+        else if(e.Name=='outfit_zoom')
+        {
+            if(portrait)eyeDetail=!eyeDetail;
+            else detail=!detail;
+        }
         else if(e.Name=='outfit_angle')rotation=e.Args[0];
         else if(e.Name=='outfit_boots')cycleSlot(5);
         else if(e.Name=='outfit_set')combination=!combination;
@@ -220,7 +225,8 @@ class FittingRoom : StaticEventHandler
         if(portrait)
         {
             direction=p.Angle+rotation*30;
-            dist=height*.30;eyeHeight=height*.74-eye.CameraHeight;
+            dist=height*(eyeDetail?.18:.30);
+            eyeHeight=height*(eyeDetail?.79:.74)-eye.CameraHeight;
         }
         Vector3 eyePos=(cos(direction)*dist,sin(direction)*dist,eyeHeight);
         double pitch=0;
@@ -290,6 +296,7 @@ class FittingRoom : StaticEventHandler
         static const String pieces[]={PIECES};
         String title=String.Format("%s   |   %s",bodies[form],pieces[item]);
         static const int slots[]={SLOTS};
+        static const int kinds[]={KINDS};
         if(portrait)title=String.Format("%s   |   Rostro %d/4   |   Tono %d/3",bodies[form],face+1,skinTone+1);
         if(item>0)title=title..String.Format("   |   Tier %d",selectedTiers[slots[item]]);
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(title)/2,7,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
@@ -302,7 +309,9 @@ class FittingRoom : StaticEventHandler
         if(weaponShow)
             keys=scrolling?"Espacio: pausar   A/D: elegir arma   Flechas: girar   Z: acercar":
                 "Espacio: continuar   A/D: elegir arma   T: tier   F4: cara   Z: acercar";
-        if(portrait)keys="F4: rostro   F6: tono   F2/F3: personaje   Flechas: girar   F8: escopeta";
+        if(portrait)keys="F4 Rostro   F6 Tono   F2/F3 Cuerpo   Flechas Girar   Z Ojos   F8 Escopeta   F9 Guanteletes";
+        else if(!scrolling && slots[item]==0 && kinds[item]==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS)
+            keys="F7 Rostros   Flechas Girar   C Conjunto   T Nivel   A/D Arma   Espacio Recorrido";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(keys)/2,31,keys,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
     }
 }

@@ -94,7 +94,11 @@ def build(name, path, category, index, label, helmet_family=0):
     all_points = bounds(raw)
     low, high = all_points.min(0), all_points.max(0)
     surfaces = []
-    pair = (category=="weapon" and label=="giant_gauntlets") or (category=="armor" and index in (2,3))
+    if label == "giant_gauntlets":
+        # The fitted pass registers each shell on the corresponding hand in both banks.
+        return {"module":name, "category":category, "item":label,
+                "source":path.relative_to(SRC).as_posix(), "frames":33}
+    pair = category=="armor" and index in (2,3)
     for side in ((-1,1) if pair else (0,)):
         pieces = [subset(s, side * (s.positions[0][s.faces].mean(axis=1)[:,0]-(low[0]+high[0])/2)>=0) for s in raw] if pair else raw
         pieces = [s for s in pieces if s is not None]

@@ -104,10 +104,8 @@ def decorate(pixels, specular, role, material, tier):
     aa=1.5/min(h,w)
     full=np.ones((h,w),dtype=np.float32)
     none=np.zeros_like(full)
-    # Repeated engraved rail with a wider central motif and two fine borders.
-    chevron=np.abs((u*3)%1-.5)*2
+    # Keep the tier colors on straight borders around an uninterrupted panel.
     rails=np.maximum(fillet(v,.17,.024,aa),fillet(v,.83,.024,aa))
-    scroll=fillet(v,.38+.24*chevron,.042,aa)
     if role in ("silver","gold"):
         silver,gold=(full,none) if role=="silver" else (none,full)
         if role=="silver" and tier==3:
@@ -126,7 +124,7 @@ def decorate(pixels, specular, role, material, tier):
                                 fillet(corner,.249,.024,aa)]) if tier==3 else none
     elif role=="glove_stitch":
         silver=np.maximum(fillet(v,.16,.028,aa),fillet(v,.84,.028,aa))
-        gold=fillet(v,.44+.1*chevron,.042,aa) if tier==3 else none
+        gold=fillet(v,.76,.042,aa) if tier==3 else none
     elif role=="rim":
         silver,gold=full,none
     elif role=="fitting":
@@ -142,11 +140,9 @@ def decorate(pixels, specular, role, material, tier):
                 .68+.32*np.cos(3*np.pi*u)**2) if tier==3 else none
         else:
             silver=np.maximum(.82*full,rails)
-            gold=np.maximum(scroll,rails) if tier==3 else none
+            gold=rails if tier==3 else none
     elif role in ("barrel","steelwork"):
-        # The gun barrel and receiver keep blued panels between the bright
-        # bands. Engraved lines continue on dark gauntlets and armour plates.
-        silver=np.maximum(rails,np.maximum(scroll*.86,fillet(u,.5,.085,aa)))
+        silver=np.maximum(rails,fillet(u,.5,.085,aa))
         gold=np.maximum(fillet(v,.245,.049,aa),fillet(v,.755,.049,aa)) if tier==3 else none
     elif role=="bow_bands":
         silver=np.maximum(fillet(v,.22,.050,aa),fillet(v,.78,.050,aa))

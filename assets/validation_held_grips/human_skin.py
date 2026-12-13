@@ -9,7 +9,8 @@ from scipy.ndimage import map_coordinates
 
 from character_mesh_frames import Surface
 from refine_model_materials import ART, cell_boxes
-from sculpted_humanoid import skull_profile
+from sculpted_character_art import MATERIALS
+from sculpted_humanoid import FACE_PROFILES, skull_profile
 
 
 STUDIES = ART / "held_grips_1022"
@@ -82,6 +83,28 @@ def grain(form, variant, u, v):
     return map_coordinates(tile, coords, order=1, mode="grid-wrap").clip(-2.4, 2.4)
 
 
+# Dedicated patch away from the face and the cap seams, in centimeters per UV repeat.
+EYE_CENTER = np.array([.83, .30])
+EYE_SPAN = np.array([48., 16.])
+
+
+def eye_texture(u, v, variant):
+    x = (u - EYE_CENTER[0])*EYE_SPAN[0]
+    y = (v - EYE_CENTER[1])*EYE_SPAN[1]
+    distance = np.hypot(x, y)
+    # Warm sclera, a narrow limbal ring and a small corneal reflection.
+    shade = .87 - .36*ramp(.68, 1.85, abs(x)) - .28*ramp(.02, .46, -y)
+    white = shade[:, :, None]*np.array([175., 155., 139.])
+    angle = np.arctan2(y, x)
+    fibers = 1 + .12*np.sin(43*angle + distance*6) + .07*np.sin(71*angle)
+    fibers *= (.87 + .30*y)*(1 - .60*ramp(.52, .72, distance))
+    iris = fibers[:, :, None]*np.array(FACE_PROFILES["eyes"]["iris_rgb"][variant])
+    iris += (np.array([21., 16., 15.])-iris)*(1-ramp(.26, .33, distance))[:, :, None]
+    color = iris + (white-iris)*ramp(.75, .82, distance)[:, :, None]
+    reflection = np.exp(-((x+.17)**2+(y+.19)**2)/.012)
+    return color + (240-color)*reflection[:, :, None]
+
+
 def face_texture(base, form, variant):
     width, height = 1920, 640
     yy, xx = np.mgrid[0:height, 0:width]
@@ -90,16 +113,19 @@ def face_texture(base, form, variant):
     z = HIGH - (HIGH - LOW) * yy / (height - 1)
     _, radius = shape(form, variant, z)
     registration = REGISTRY["rows"][form][variant]
-    u = registration["center"] + np.sin(theta) * radius * registration[
-        "eye_half"
-    ] / eye_width(form, variant)
+    lateral = np.sin(theta)*radius
+    profile = FACE_PROFILES["noses"][variant]
+    nose = (1-ramp(1.4, 3.5, np.abs(lateral)))*np.exp(-((z-153.6)/2.1)**2)
+    u = registration["center"] + lateral * registration["eye_half"] / eye_width(form, variant)
+    u += (u-registration["center"])*nose*(1/profile["width"]-1)
+    eye_level = 157.85 + form*.3 + (.35 if variant == 1 else 0)
     v = np.interp(
-        z,
+        z - profile["height"]*nose,
         [
             144.5,
             149.95,
             152.8,
-            157.85 + form * 0.3 + (0.35 if variant == 1 else 0),
+            eye_level,
             165,
             170.1,
         ],
@@ -110,6 +136,11 @@ def face_texture(base, form, variant):
     cheek = source[260:273, 104:122] if not variant else source[226:240, 165:182]
     color_scale = (tint * 1.24 / cheek.mean(axis=(0, 1))).clip(0.45, 1.9)
     front = sample(source, u, v) * color_scale
+    # Keep the painted brow. Replace the source eye under the new lids with shaded skin.
+    orbit = np.hypot((abs(lateral)-eye_width(form, variant))/2.5, (z-eye_level)/1.01)
+    orbital_skin = sample(source, u, registration["features"][3]+.078) * color_scale
+    orbital_skin *= (.42 + .49*ramp(.6, 1.55, orbit))[:, :, None]
+    front += (orbital_skin-front)*(1-ramp(.84, 1.45, orbit))[:, :, None]
     angle = np.abs(np.arctan2(np.sin(theta), np.cos(theta)))
     neck = 1.0 - ramp(144.0, 152.0, z)
     side = np.sin(theta) ** 2
@@ -155,17 +186,31 @@ def face_texture(base, form, variant):
         * (1.0 - ramp(165.2, 168.2, z))
     )
     colors = skin + (front - skin) * blend[:, :, None]
+    eye_area = np.s_[height//5:height*2//5, width*3//4:width*9//10]
+    colors[eye_area] = eye_texture(xx[eye_area]/width, yy[eye_area]/height, variant)
+    colors[height//2:height*3//5, width*4//5:width*9//10] = [62, 39, 33]
     return Image.fromarray(np.uint8(np.clip(np.rint(colors), 0, 255)))
 
 
 def project(mesh, neutral, form, variant):
     result = []
     scale = max(s.positions[0, :, 2].max() for s in neutral) / 170.1
-    for surface, registration in zip(mesh, neutral, strict=True):
+    if len(mesh) != 3:
+        raise ValueError("A human portrait needs its skin and two independent eye surfaces")
+    for index, (surface, registration) in enumerate(zip(mesh, neutral, strict=True)):
         x, y, z = (registration.positions[0] / scale).T
+        if index:
+            # Register to the modeled pupil center, not to the eyebrows in the reference.
+            material = np.floor(registration.uv[:, 0]*8) + 8*np.floor(registration.uv[:, 1]*4)
+            pupil = material == MATERIALS.index("pupil")
+            across = y - y[pupil].mean() + .11*np.sign(y)
+            uv = EYE_CENTER + np.column_stack((across, z[pupil].mean()-z+.07))/EYE_SPAN
+            uv[material == MATERIALS.index("dark")] = [.85, .55]
+            result.append(Surface(surface.positions, surface.faces, uv, surface.shader))
+            continue
         center, radius = shape(form, variant, z)
         radial = np.arctan2(y, x - center)
-        # The anterior projection retains the registered pupils, nose and mouth.
+        # The anterior projection follows the nose, lids and mouth.
         projected = np.arcsin(np.clip(y / radius, -1, 1))
         weight = (1 - ramp(0.93, 1.38, abs(radial))) * ramp(144.0, 148.0, z)
         angle = radial + (projected - radial) * weight
