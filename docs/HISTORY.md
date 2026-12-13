@@ -1,10 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.65** - 2026-12-13.
+Documentation version: **5.18.66** - 2026-12-13.
+
+## 5.18.66 - Directional hair and layered ends (#1029)
+
+The author found the earlier smooth surface helmet-like. The palette painter used one small tile and replaced the vertical texture coordinate with lighting. Dedicated coordinates now follow the hair from roots to tips. The short and long cuts follow the existing menu labels. [Native views and verification](../assets/validation_player_hair/results.json). Author review remains pending under CA1029-01.
 
 ## 5.18.65 - Equipment fit and portrait geometry (#1027)
 
-The author reported that giant gauntlets looked carried, rejected the zigzag on metal, and asked for distinct nose sizes and a small amount of eye relief within the sockets. The earlier action export drove both shells from one hand and the portrait study projected eye pigment across the entire face. Both fittings now use independent surfaces. [Test record](../assets/validation_equipment_fit/results.json). Author visual review is pending under CA1027-01.
+The author reported that giant gauntlets looked carried, rejected the zigzag on metal, and asked for distinct nose sizes and a small amount of eye relief within the sockets. The earlier action export drove both shells from one hand and the portrait study projected eye pigment across the entire face. Both fittings now use independent surfaces. [Test record](../assets/validation_equipment_fit/results.json). On 2026-12-13 the author confirmed the giant gauntlets, face, eyes and nose for CA1027-01 (5.18.65, #1027). The metal finish remains pending.
 
 ## 5.18.64 - Equipment materials (#1025)
 
@@ -12,7 +16,7 @@ The author requested a modest increase in realism for weapons and armor. Six ori
 
 ## 5.18.63 - Handle registration and two-hand poses (#1022)
 
-The held model and its animated hand targets now share the same item transform. Sleeves, gloves and fitted armor follow the pose. Armed fallback sprites use the posed meshes. GZDoom 4.14.2 rendered all 27 weapons from two angles, all 81 equipped weapon tiers, and the normal and trial materials with identical camera and lighting. Both animation banks passed the contact check for fourteen bodies, with 15,624 bare and gloved hand samples. The most distant nearest glove or hand vertex was 1.04 cm from its registered contact. The author liked the trial face and requested the other identities, continuous neck and nape skin, and a side-by-side shotgun silhouette. The review now includes all eight human faces and a rear view of each. The shotgun art was corrected at its editable source and re-exported for the floor and the equipped body. The remaining visual review is tracked under CA1022-01.
+The held model and its animated hand targets now share the same item transform. Sleeves, gloves and fitted armor follow the pose. Armed fallback sprites use the posed meshes. GZDoom 4.14.2 rendered all 27 weapons from two angles, all 81 equipped weapon tiers, and the normal and trial materials with identical camera and lighting. Both animation banks passed the contact check for fourteen bodies, with 15,624 bare and gloved hand samples. The most distant nearest glove or hand vertex was 1.04 cm from its registered contact. The author liked the trial face and requested the other identities, continuous neck and nape skin, and a side-by-side shotgun silhouette. The review now includes all eight human faces and a rear view of each. The shotgun art was corrected at its editable source and re-exported for the floor and the equipped body. On 2026-12-13 the author confirmed the shotgun and facial appearance for CA1022-01 (5.18.63, #1022). The other grip and skin checks remain open.
 
 ## 5.18.62 - Character faces and held equipment (#1021)
 

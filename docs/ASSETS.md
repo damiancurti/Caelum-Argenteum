@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.65** - 2026-12-13.
+Documentation version: **5.18.66** - 2026-12-13.
+
+## 5.18.66 - Player hair (#1029)
+
+The four styles follow the existing menu order of short straight, long straight, short curly and long curly. Earlier rear lengths did not match those labels and the last style ended in a braid. Each modular hairstyle now uses a continuous scalp, separate tapered locks and a dedicated texture. Fibers follow the fall from crown to nape. The generator uses the existing six palette entries in appearance_catalog.json, with the same strand pattern in each color. These original procedural sculpts and textures require no external images. Beast fur, player faces, eyes and nose geometry stay unchanged.
+
+The style profiles are in assets/source/art/player_families_903/HAIR_PROFILES.json. Run generate_player_families.py --hair-only and then generate_player_action_motion.py --hair-only from assets/generators. The sprite baker uses the same fitted hair. In the portrait viewer, F5 cycles styles, P changes color, R switches humanoid race, F2/F3 switch body and the arrows turn the model.
 
 ## 5.18.65 - Worn gauntlets, plain metal and sculpted faces (#1027)
 

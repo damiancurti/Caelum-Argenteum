@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.65** - 2026-12-13.
+Documentation version: **5.18.66** - 2026-12-13.
+
+## 5.18.66 - Player hair (#1029)
+
+The author accepted the shotgun, paired giant gauntlets, face, eyes and nose on 2026-12-13. The remaining metal review is separate. The hair now has directional strands and shaped ends in the four existing styles. Review the front, side, nape and helmet fit under CA1029-01.
 
 ## 5.18.65 - Character review (#1027)
 

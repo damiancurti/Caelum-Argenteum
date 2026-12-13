@@ -1,0 +1,46 @@
+{
+  "issue": 1029,
+  "version": "5.18.66",
+  "date": "2026-12-13",
+  "art_source": "Original procedural hair. Style order matches CA_APPEARANCE_HAIR_0 through _3. Hair colors are taken from the existing appearance catalog.",
+  "release": {
+    "game_sha256": "d744db9d29aa56dfd58e18dea8e150f96acedd3cfbbd5bb82f9f9cd80e12df97",
+    "art_sha256": "c870b6bfec6865d161a65ce6506a23357c76d1bb4ee90e07ee1939acd475f7fc",
+    "verified_members": 41561,
+    "changed_from_5_18_65": {
+      "hair_meshes_and_skins": 240,
+      "hair_sprite_strips": 1728,
+      "release_markers": 2
+    },
+    "unchanged_portrait_study_sha256": "71581b8a15c37284fad5ccefa11a5e43c46816a148266a6688f7e4e1a4473bd7"
+  },
+  "static": {
+    "reproduced_files_including_manifests": 242,
+    "animated_meshes": 96,
+    "max_vertices_per_hair_mesh": 3699,
+    "skins": 144,
+    "eight_angle_sprite_strips": 1728,
+    "body_material_pairs": 56,
+    "upper_skull_rays": 10021,
+    "minimum_roof_clearance_model_units": 2.363,
+    "project_validation": "passed",
+    "dialogue_index": "passed"
+  },
+  "isolated_native": {
+    "engine": "GZDoom 4.14.2",
+    "renderer": "Vulkan, NVIDIA GeForce RTX 3070 Ti",
+    "views_per_run": {
+      "hair_styles_and_turns": 64,
+      "colors": 6,
+      "helmets": 4
+    },
+    "standard_skins": 74,
+    "with_human_portrait_study": 74
+  },
+  "evidence": {
+    "comparacion.jpg": "Same models, faces, colors, lighting and angles in 5.18.65 and 5.18.66.",
+    "peinados.jpg": "Human hair from the front, 30, 90 and 180 degrees.",
+    "colores.jpg": "Six hair colors, Caelith and goblin examples."
+  },
+  "author_review": "Pending CA1029-01."
+}
