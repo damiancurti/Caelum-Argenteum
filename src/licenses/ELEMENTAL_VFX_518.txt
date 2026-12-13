@@ -18,3 +18,10 @@ are exact RGBA crops at the original DESIGN.json cell boundaries. No pixels
 are repainted or resampled; names, dimensions, scales, pivots and animation
 data remain unchanged. Original atlases are retained, including model inputs.
 register_elemental_vfx.py and REGISTRATION.json record the derived-frame hashes.
+
+Release 5.18.71 / issue #1040, 2026-12-13
+The same project-owned art supplies the 16 status cells and the four original
+breath fallback rectangles. The model skin uses stored PNG blocks with the
+same RGBA values. The original source, dimensions, pivots, model coordinates
+and frame order remain unchanged. See register_elemental_vfx.py and
+assets/source/art/elemental_518/REGISTRATION.json for source and output hashes.

@@ -1,13 +1,14 @@
 """Map the untouched directional breath atlas to four cosmetic cone segments."""
 from pathlib import Path
-import math, shutil, json, struct
+import math, json, struct
+from register_elemental_vfx import register_breath, register_skin
 ROOT=Path(__file__).resolve().parents[2]
 BEGIN='// BEGIN GENERATED DEMON FLAME PLANES'
 END='// END GENERATED DEMON FLAME PLANES'
 
 def main():
     out=ROOT/'src/models/caelum/projectiles';out.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(ROOT/'assets/source/art/elemental_518/breath.png',out/'breath.png')
+    register_skin()
     data=json.loads((ROOT/'assets/source/art/elemental_518/DESIGN.json').read_text())
     width,height=struct.unpack('>II',(out/'breath.png').read_bytes()[16:24])
     blocks=[BEGIN]
@@ -40,9 +41,8 @@ def main():
     if BEGIN in text:text=text[:text.index(BEGIN)]+block+text[text.index(END)+len(END):]
     else:text+='\n'+block+'\n'
     path.write_text(text,encoding='utf-8')
-    # Native sprite registration supplies a fallback when model rendering is disabled.
-    text='\n'.join(f'Sprite "VFBR{chr(65+i)}0", 256, 170 {{ XScale 4 YScale 2.65625 Offset 128, 85 Patch "graphics/caelum/vfx/projectiles.png", {-256*(i%4)}, 0 }}' for i in range(16))
-    (ROOT/'src/graphics/caelum/vfx/breath.textures').write_text(text+'\n',encoding='utf-8')
+    # Share the exact fallback cells used by the elemental registration pass.
+    register_breath()
     print('Generated sixteen flame-plane frames; no gameplay cone or power changes.')
 
 if __name__=='__main__':main()

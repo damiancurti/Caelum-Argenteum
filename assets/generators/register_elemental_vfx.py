@@ -1,4 +1,4 @@
-"""Register original VFX art and lossless projectile-frame crops (#137, #840)."""
+"""Register original VFX art and lossless frame data (#137, #840, #1040)."""
 from pathlib import Path
 import json, shutil, hashlib, struct, zlib
 from register_carbine_world import rgba,alpha_bounds
@@ -8,7 +8,7 @@ SOURCE=ROOT/'assets/source/art/elemental_518'
 OUT=ROOT/'src/graphics/caelum/vfx'
 
 
-def cropped_png(rows, x1, y1, x2, y2):
+def cropped_png(rows, x1, y1, x2, y2, *, compression=9):
     """Encode the exact RGBA rectangle with fixed PNG filtering/compression."""
     def chunk(kind, payload):
         return (struct.pack('>I',len(payload))+kind+payload
@@ -18,8 +18,48 @@ def cropped_png(rows, x1, y1, x2, y2):
     raw=b''.join(b'\0'+pixels[y*width*4:(y+1)*width*4] for y in range(height))
     encoded=(b'\x89PNG\r\n\x1a\n'
              +chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,6,0,0,0))
-             +chunk(b'IDAT',zlib.compress(raw,9))+chunk(b'IEND',b''))
+             +chunk(b'IDAT',zlib.compress(raw,compression))+chunk(b'IEND',b''))
     return encoded,hashlib.sha256(pixels).hexdigest()
+
+
+def write_frame(rows, rect, group, sprite):
+    """Store the original texels once, outside the engine's first-use path."""
+    path = OUT / group / (sprite + '.png')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    encoded, pixel_hash = cropped_png(rows, *rect)
+    path.write_bytes(encoded)
+    return dict(patch=path.relative_to(ROOT/'src').as_posix(), rgba_sha256=pixel_hash,
+                png_sha256=hashlib.sha256(encoded).hexdigest())
+
+
+def register_skin():
+    # The four model segments share this texture. Keep the original pixels and
+    # avoid filtering and DEFLATE work the first time it enters the scene.
+    source = SOURCE / 'breath.png'
+    width, height, rows = rgba(source)
+    encoded, digest = cropped_png(rows, 0, 0, width, height, compression=0)
+    path = ROOT / 'src/models/caelum/projectiles/breath.png'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(encoded)
+    return dict(path=path.relative_to(ROOT/'src').as_posix(), rgba_sha256=digest,
+                png_sha256=hashlib.sha256(encoded).hexdigest(),
+                source_sha256=hashlib.sha256(source.read_bytes()).hexdigest())
+
+
+def register_breath():
+    # These legacy fallback clips differ from the DESIGN projectile grid.
+    _, _, rows = rgba(SOURCE/'projectiles.png')
+    records, lines = [], []
+    for phase in range(4):
+        clip = [phase*256, 0, (phase+1)*256, 170]
+        key = 'VFBR'+chr(65+phase)+'0'
+        records.append(dict(name=key, clip=clip, pivot=[128,85],
+                            **write_frame(rows,clip,'breath_frames',key)))
+    for i in range(16):
+        patch = records[i%4]['patch']
+        lines.append(f'Sprite "VFBR{chr(65+i)}0", 256, 170 {{ XScale 4 YScale 2.65625 Offset 128, 85 Patch "{patch}", 0, 0 }}')
+    (OUT/'breath.textures').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\r\n')
+    return records
 
 
 def main():
@@ -45,15 +85,10 @@ def main():
                 pivot=ch//2 if name=='projectiles' else max(b[3] for b in bounds)-y1+1
                 sx=cw/size[0] if name=='projectiles' else visible_width/size[0]
                 sy=ch/size[1] if name=='projectiles' else visible_height/size[1]
-                patch=f'graphics/caelum/vfx/{name}.png';px,py=-x1,-y1
                 record={'name':sprite,'clip':[x1,y1,x2,y2],'pivot':[cw//2,pivot]}
-                if name=='projectiles':
-                    # Avoid decoding the complete atlas for each first-use cell.
-                    patch=f'graphics/caelum/vfx/projectile_frames/{sprite}.png';px=py=0
-                    target=ROOT/'src'/patch;target.parent.mkdir(parents=True,exist_ok=True)
-                    encoded,pixel_hash=cropped_png(rows,x1,y1,x2,y2)
-                    target.write_bytes(encoded)
-                    record.update(patch=patch,rgba_sha256=pixel_hash,png_sha256=hashlib.sha256(encoded).hexdigest())
+                group='projectile_frames' if name=='projectiles' else 'status_frames'
+                record.update(write_frame(rows,record['clip'],group,sprite))
+                patch=record['patch'];px=py=0
                 lines.append(f'Sprite "{sprite}", {cw}, {ch} {{ XScale {sx:.9f} YScale {sy:.9f} Offset {cw//2}, {pivot} Patch "{patch}", {px}, {py} }}')
                 frames.append(record)
     (OUT/'elemental.textures').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\r\n')
@@ -71,9 +106,11 @@ def main():
     zs.append(' Stop; } }')
     target=ROOT/'src/caelum/actors/CaelumElementalVFXData.zs'
     target.write_text('\n'.join(zs)+'\n',encoding='utf-8',newline='\r\n')
-    outputs=[p for p in OUT.glob('*') if p.is_file()]+list((OUT/'projectile_frames').glob('*.png'))
-    manifest={'frames':frames,'sha256':{p.relative_to(OUT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(outputs)}}
+    breath=register_breath()
+    outputs=[p for p in OUT.glob('*') if p.is_file()]
+    outputs.extend(ROOT/'src'/row['patch'] for row in frames+breath)
+    manifest={'frames':frames,'breath':breath,'skin':register_skin(),'sha256':{p.relative_to(OUT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(outputs)}}
     (SOURCE/'REGISTRATION.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\r\n')
-    print('Registered 52 VFX frames, including 36 lossless projectile crops, and shared cosmetic data.')
+    print('Registered 52 VFX frames and 16 breath frames backed by 56 lossless PNGs.')
 
 if __name__=='__main__':main()
