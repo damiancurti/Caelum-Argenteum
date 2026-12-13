@@ -1,6 +1,18 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.73** - 2026-12-13.
+Documentation version: **5.18.74** - 2026-12-13.
+
+## 5.18.74 - Character clothing study (#1046)
+
+Open the [local viewer](../assets/validation_creature_surfaces/Comparar.html#ropa) and select **Vestuario**. The four cameras show a full figure, the torso, the back and the lower outfit. Use the arrows outside the enlarged view to change characters and inside it to alternate materials. The earlier **Piel, pelo y plumas** and **Niveles de detalle** tabs retain their captures.
+
+The [native overlay](../assets/validation_creature_surfaces/tailoring.py) uses the original idle poses of Mandinga, Zupay, all 14 playable bodies, the nine resident and prisoner models and six port troop variants. The player selection uses shirt, trousers, belt, boots and gloves with one example head and hairstyle or mane per body. Residents show the clothing-bearing model alone. Both demon columns use the same #1044 head study. Their original triangles are partitioned between two draw slots so that the clothing comparison leaves the face, metal fasteners and horn treatment unchanged. Their portrait projection still depends on the fixed stage.
+
+The [source record](../assets/source/art/character_clothing_1046/STUDY.json) gives the full prompt and hash for the original ImageGen [material sheet](../assets/source/art/character_clothing_1046/weaves.png). The [fabric shader](../assets/validation_creature_surfaces/weave.fp) uses the installed material colors with varying thread density, broad folds and surface response. The swatches cover linen, aged waistcoat leather, wool, red sash fabric, trouser cloth, gold thread, homespun, cotton folds and boot leather. The original shader-independent color ramp can stretch a painted highlight across a bent sleeve. This study takes a dye sample from the same cell and shades the weave using the mesh normals. UI sprites, armor, first-person layers and inventory props retain their installed appearance.
+
+In a separate overlay, cells 10 through 16 receive coordinates projected once from the mesh's rest pose. The coordinates stay attached through that MD3's frames. Troops use the upper half of their larger atlas. Review side seams and the undersides of hems for stretching. Separate pose files, movement under varied light and sustained rendering cost still require testing before gameplay use.
+
+To repeat, place the matching caelum_appearance.pk3 beside the #1044 independent IPK3 and run `python assets/validation_creature_surfaces/gallery.py GAME NEW_FOLDER clothing`. Optional zero-based subject indices restrict the run. The full run emits clothing.js for the viewer directory and the comparison PNGs for its clothing subdirectory. Keep the disposable fixture, configuration and logs in build.
 
 ## 5.18.73 - Model and material comparison (#1044)
 
