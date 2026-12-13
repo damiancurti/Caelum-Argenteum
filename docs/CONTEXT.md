@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.68** - 2026-12-13.
 
-Pending: CA1021-01/CA1022-01/CA1025-01/CA1027-01/CA1029-01/CA1031-01/CA1033-01.
+5.18.62–68 accepted 2026-12-13.
 
 5.18.55–61 accepted 2026-12-01. Models/sprites, inventory, scenery, fauna and siege checks: HISTORY.
 

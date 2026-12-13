@@ -74,7 +74,7 @@
       ]
     }
   },
-  "visual_acceptance": "Pending CA1022-01",
+  "visual_acceptance": "CA1022-01 passed. Confirmed by the author on 2026-12-13.",
   "regeneration": {
     "held_meshes": "All 1812 checked byte for byte by generate_held_poses.py --check.",
     "trial": "Two independent builds produced the same SHA-256."
@@ -99,6 +99,6 @@
     ],
     "portrait_sheet_sha256": "c756e377de5b17637036059b1d73f23388a4b459f9faaf8aec1228b993abb20f",
     "shotgun_comparison_sha256": "4b057c4a378600c9cffa42c82f90d4b95271f6e2d3fd22223dfff76955c44579",
-    "author_review": "Initial painted face liked. Other identities, skin continuity and corrected shotgun pending."
+    "author_review": "The author approved the initial painted face and later confirmed the remaining identities, skin continuity and corrected shotgun on 2026-12-13."
   }
 }

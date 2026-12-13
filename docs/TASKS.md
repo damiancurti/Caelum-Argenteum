@@ -4,31 +4,31 @@ Documentation version: **5.18.68** - 2026-12-13.
 
 ## 5.18.68 - Species portrait review (#1033)
 
-Under CA1033-01, confirm the corrected jaguar shows only the coat's own markings in the creator and model viewer.
+CA1033-01 passed on 2026-12-13. The author approved the species portraits, including the [jaguar correction](../assets/validation_species_portraits/jaguar.jpg) with markings confined to the coat texture.
 
 ## 5.18.67 - Appearance review (#1031)
 
-Check the creator and the in-game appearance editor against the portrait viewer under CA1031-01. Compare young adult through elderly profiles, hairstyle silhouettes and the eight coat choices per beast body.
+CA1031-01 passed on 2026-12-13. The author approved the adult face, hair and coat choices, the aligned creator and editor views and the saved appearance.
 
 ## 5.18.66 - Hairstyle review (#1029)
 
-Compare the four haircuts from front to back, check color changes and inspect the fit under helmets in CA1029-01. Preserve the author's approved facial features and gauntlets.
+CA1029-01 passed on 2026-12-13. The author approved the hair strands, silhouettes, color changes and fit under helmets.
 
 ## 5.18.65 - Gauntlets, metals and faces (#1027)
 
-The author confirmed the gauntlets and facial work. Check the remaining metal finishes in CA1027-01.
+CA1027-01 passed on 2026-12-13. The author approved the smooth metal finish, worn gauntlets, eye relief and nose profiles.
 
 ## 5.18.64 - Equipment surface review (#1025)
 
-Review the wood and metal on the carbine and shotgun, the light leather torso, the woven robe and the steel and gilded plate at normal distance and in close-up. CA1025-01 covers this visual decision.
+CA1025-01 passed on 2026-12-13. The author approved the weapon and armor surfaces across all three tiers.
 
 ## 5.18.63 - Character equipment review (#1022)
 
-Inspect handle registration, orientation and support-hand contact in the fitting room, including armor and alternate bodies. Review the four human faces per sex and their three tones in Rostros.cmd, rotate to see the nape, and inspect the revised shotgun from the front and in three-quarter view.
+CA1022-01 passed on 2026-12-13. The author approved the grips, two-handed poses, matching skin through the nape and the revised shotgun.
 
 ## 5.18.62 - Held weapons and surface detail (#1021)
 
-Review the 27 weapons on the character in the fitting room. The outstanding visual check covers hand contact, faces, weapon materials and armor finishes. See CA1021-01 in the author queue.
+CA1021-01 passed on 2026-12-13. The author approved the equipment tour, hand contact, faces and materials.
 
 ## 5.18.61 - Domestic animals and livestock (#1015)
 

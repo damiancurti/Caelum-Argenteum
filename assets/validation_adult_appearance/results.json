@@ -2,7 +2,7 @@
   "issue": 1031,
   "version": "5.18.67",
   "engine": "GZDoom 4.14.2 on Windows 11",
-  "author_acceptance": "Pending CA1031-01",
+  "author_acceptance": "CA1031-01 passed. Confirmed by the author on 2026-12-13.",
   "static": {
     "project_validation_errors": [],
     "launcher_unit_tests": 6,

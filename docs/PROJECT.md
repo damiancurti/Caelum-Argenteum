@@ -4,31 +4,31 @@ Documentation version: **5.18.68** - 2026-12-13.
 
 ## 5.18.68 - Textured species portraits (#1033)
 
-The human portrait treatment now extends to Caelith and goblins. The four beast forms use registered fur and muzzle studies. Existing eye relief, nasal profiles and saved choices remain the reference for CA1033-01.
+The human portrait treatment now extends to Caelith and goblins. The four beast forms use registered fur and muzzle studies. The author accepted CA1033-01 on 2026-12-13.
 
 ## 5.18.67 - Adult appearance choices (#1031)
 
-The author requested eight faces across adult ages and eight hairstyles per sex, including the existing goblins. Wolf, bear, puma and jaguar forms receive the same choice count with species-specific fur. The creator now shows the chosen head on the shoulders and a turning close-up. The visual review is tracked as CA1031-01.
+The author requested eight faces across adult ages and eight hairstyles per sex, including the existing goblins. Wolf, bear, puma and jaguar forms receive the same choice count with species-specific fur. The creator now shows the chosen head on the shoulders and a turning close-up. The author accepted CA1031-01 on 2026-12-13.
 
 ## 5.18.66 - Player hair (#1029)
 
-The author accepted the shotgun, paired giant gauntlets, face, eyes and nose on 2026-12-13. The remaining metal review is separate. The hair now has directional strands and shaped ends in the four existing styles. Review the front, side, nape and helmet fit under CA1029-01.
+The author accepted the shotgun, paired giant gauntlets, face, eyes and nose on 2026-12-13. The hair now has directional strands and shaped ends in the four existing styles. The author accepted CA1029-01 on 2026-12-13.
 
 ## 5.18.65 - Character review (#1027)
 
-Giant gauntlets cover both hands, metallic equipment has smooth panels and the four humanoid face choices vary in nose profile. The fitted eyes and lids follow both animation banks. Visual acceptance is pending under CA1027-01.
+Giant gauntlets cover both hands, metallic equipment has smooth panels and the four humanoid face choices vary in nose profile. The fitted eyes and lids follow both animation banks. The author accepted CA1027-01 on 2026-12-13.
 
 ## 5.18.64 - Equipment materials (#1025)
 
-The 27 weapons and 16 armor pieces use material-specific finishes in the game. The fitting room shows all three tiers. Author review is tracked under CA1025-01.
+The 27 weapons and 16 armor pieces use material-specific finishes in the game. The fitting room shows all three tiers. The author accepted CA1025-01 on 2026-12-13.
 
 ## 5.18.63 - Equipped character poses (#1022)
 
-The third-person player uses item-specific grip landmarks and shared hand poses across body families and fitted armor. The artist's visual review is tracked as CA1022-01.
+The third-person player uses item-specific grip landmarks and shared hand poses across body families and fitted armor. The author accepted CA1022-01 on 2026-12-13.
 
 ## 5.18.62 - Held weapon review (#1021)
 
-The fitting room can cycle through the 27 weapon types on the player. Faces and equipped weapon and armor materials have updated textures. Author visual review is pending under CA1021-01.
+The fitting room can cycle through the 27 weapon types on the player. Faces and equipped weapon and armor materials have updated textures. The author accepted CA1021-01 on 2026-12-13.
 
 ## 5.18.60 - Regional and domestic model variants (#1014)
 
