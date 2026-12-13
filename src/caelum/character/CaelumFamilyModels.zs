@@ -5,8 +5,11 @@ class CaelumFamilyModels : Object play
     {
         String bank=body.VisualActionBank?"actions":"players";
         String folder=pose==""?"models/caelum/"..bank:"models/caelum/held/"..bank.."/"..pose;
-        body.A_ChangeModel('None',slot,folder,Name(mesh),slot,
-            "models/caelum/players",Name(skin),visible?0:CMDL_HIDEMODEL);
+        bool portrait=slot==5 && (skin.Left(6)=="head0_" || skin.Left(6)=="head1_");
+        bool exposed=skin=="hskin0.png" || skin=="hskin1.png" || skin=="hskin2.png";
+        if(portrait)folder="models/caelum/portraits/"..bank;
+        String skins=portrait || exposed?"models/caelum/portraits/players":"models/caelum/players";
+        body.A_ChangeModel('None',slot,folder,Name(mesh),slot,skins,Name(skin),visible?0:CMDL_HIDEMODEL);
     }
 
     static bool WearsArmor(CaelumPlayer body,int slot)
@@ -20,10 +23,11 @@ class CaelumFamilyModels : Object play
     {
         int id=CaelumAppearance.Identity(profile.Race,profile.Sex,profile.BeastForm);
         int tone=Clamp(profile.SkinTone,0,2);
-        int face=id<6?Clamp(profile.Face,0,3):0;
-        int hair=id<6?Clamp(profile.HairStyle,0,3):0;
+        int face=Clamp(profile.Face,0,CaelumAppearance.FACE_COUNT-1);
+        int hair=Clamp(profile.HairStyle,0,CaelumAppearance.HAIR_COUNT-1);
         int color=id<6?Clamp(profile.HairColor,0,5):0;
-        int key=(((((id*3+tone)*4+face)*4+hair)*6+color)*2+int(gloves))+1;
+        int key=(((((id*3+tone)*CaelumAppearance.FACE_COUNT+face)*CaelumAppearance.HAIR_COUNT+hair)
+            *CaelumAppearance.HAIR_COLOR_COUNT+color)*2+int(gloves))+1;
         bool boots=WearsArmor(body,CaelumConstants.ARMOR_SLOT_FEET);
         bool armouredTorso=WearsArmor(body,CaelumConstants.ARMOR_SLOT_BODY);
         bool armouredHands=WearsArmor(body,CaelumConstants.ARMOR_SLOT_HANDS);
@@ -61,6 +65,12 @@ class CaelumFamilyModels : Object play
         String cut=enclosed?"tuck/":helmet?"open/":"";
         BindSlot(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone));
         String style=String.Format("hair%d_%d",id<6?id:0,hair);
-        BindSlot(body,6,(helmet?"tuck/":"")..style..".md3",String.Format("%s_%d.png",style,color),id<6);
+        String tint=String.Format("%s_%d.png",style,color);
+        if(id>=6 && hair>0)
+        {
+            style=String.Format("mane%d_%d",id,hair);
+            tint=String.Format("head%d_0_%d.png",id,tone);
+        }
+        BindSlot(body,6,(helmet?"tuck/":"")..style..".md3",tint,id<6 || hair>0);
     }
 }

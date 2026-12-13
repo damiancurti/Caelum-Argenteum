@@ -1,6 +1,18 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
+
+## 5.18.67 - Adult appearances and creator views (#1031)
+
+The current selection covers 6,912 humanoid combinations and 1,536 beast combinations. Each of the 14 bodies has eight faces and eight hairstyles or coat styles. The three natural coat tones remain independent. Humans, Caelith and goblins retain their first four choices and six hair colors. The additional haircuts are a close crop, high bun, low ponytail and side waves. The beast coats use the anatomy and color palette of each species. The first style preserves the original silhouette.
+
+The artist inputs are in assets/source/art/player_families_903. FACE_PROFILES.json, HAIR_PROFILES.json and BEAST_PROFILES.json define sculpt parameters. ADULT_STUDY.json records the original OpenAI ImageGen study, prompt, hash and facial registration for the additional human portraits. The previously reviewed human projection now supplies the game, including the neck and exposed skin. The portrait bank shares the player animation and helmet cuts.
+
+From assets/generators run generate_player_families.py --additions-only, generate_player_action_motion.py --additions-only, refine_model_materials.py and bake_adult_faces.py before bake_player_sprites.py, register_player_families.py and bake_creator_portraits.py. The creator combines rendered body, face and hair or fur layers at a shared projected neck position. The portrait and the walking figure share their face and hair layers. The software renderer uses the native head pose for each body and each of the 93 motion samples. The old 5.2.13 anchor table no longer controls these views. The shirt depth masks the neck where the collar is closer to the camera. In the portrait viewer, F10 opens the same Appearance panel. Enter applies the selection to this fitting session. Esc cancels.
+
+Compare [the native creator](../assets/validation_adult_appearance/creador.jpg), [adult faces and hair](../assets/validation_adult_appearance/humanoides.jpg) and [species-specific coats](../assets/validation_adult_appearance/bestias.jpg). The two 5.18.66 sheets in that directory preserve the earlier baseline. The new contact sheets pair each face with the style at the same index. Each option can be changed independently.
+
+Keep caelum_appearance.pk3 beside the main runtime and caelum_art.pk3. The appearance archive contains the modular head assets, portrait projections, head sprite strips and creator views. IWADINFO loads both companions automatically. The development launcher and session manifest preserve the same order.
 
 ## 5.18.66 - Player hair (#1029)
 
@@ -8455,7 +8467,7 @@ Domingo presentation. Heads, clothes and exposed hands are separate modules;
 native TEXTURES composes them without storing a full identity/pose PNG product.
 Original Domingo, Caella and equipment resources are preserved.
 
-| Supported choice | World/preview | First-person | Voice |
+| Original #148 choice | World/preview | First-person | Voice |
 | --- | --- | --- | --- |
 | Human, male/female | Separate head/body; three natural skin tones; four faces/four hairstyles/six hair colors | Shared human hand geometry, matching tone | Saved sex |
 | Goblin, male/female | Separate heads, scaled body; three natural skin tones; four faces/four hairstyles/six hair colors | Shared human hand geometry, matching tone | Saved sex |

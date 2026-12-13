@@ -13,7 +13,7 @@ class CaelumMoonEquipment : CaelumEquipmentItem
     }
 }
 
-class CaelumMoonHead : Actor
+class CaelumMoonHead : CaelumLayeredHead
 {
     void UpdateVisual()
     {
@@ -25,14 +25,19 @@ class CaelumMoonHead : Actor
     }
     void PoseHead(Actor body,CaelumCharacterProfile look,bool gloves,int pose)
     {
-        bInvisible=body.bInvisible || look.Race==CaelumConstants.RACE_BEAST_MAN;
-        if(bInvisible)return;
-        SetOrigin(body.Pos,true);Prev=body.Prev;Angle=body.Angle;Scale=body.Scale;
+        bInvisible=body.bInvisible;
+        if(bInvisible){if(HairLayer!=null)HairLayer.bInvisible=true;return;}
+        Angle=body.Angle;Scale=body.Scale;
         WorldOffset=body.WorldOffset;FloorClip=body.FloorClip;
-        sprite=CaelumAppearance.HeadSprite(look.Race,look.Sex,look.SkinTone,look.Face,look.HairStyle,look.HairColor);
-        int group;vector2 offset;
-        [group,offset]=CaelumAppearanceDetailsRegistry.Anchor(look.Sex,gloves,pose);
-        frame=group;SpriteOffset=(offset.X*Scale.X,offset.Y*Scale.Y);
+        int id=CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm);
+        sprite=CaelumAppearance.HeadSprite(id,look.SkinTone,look.Face);
+        int group; Vector3 center;
+        [group,center]=CaelumPaintedPlayer.HeadPose(id,pose);
+        Vector2 shift=(AngleToVector(Angle)*center.X+AngleToVector(Angle+90)*center.Y)*Scale.X;
+        Vector3 mount=(shift.X,shift.Y,center.Z*Scale.Y/1.2);
+        frame=group;SpriteOffset=(0,0);
+        SetOrigin(body.Pos+mount,true);Prev=body.Prev+mount;
+        ShowHair(id,look);
     }
     override void Tick(){Super.Tick();UpdateVisual();}
     Default {+NOBLOCKMAP +NOINTERACTION +NOGRAVITY}

@@ -2,13 +2,13 @@
 // Los índices guardados son semánticos; nunca se serializan TextureID/sprites.
 class CaelumAppearance : Object play
 {
-    const REVISION=2;
+    const REVISION=3;
     const PAGE=12;
     const TONE_COUNT=3;
     const FORM_COUNT=4;
     const POSE_COUNT=33;
-    const FACE_COUNT=4;
-    const HAIR_COUNT=4;
+    const FACE_COUNT=8;
+    const HAIR_COUNT=8;
     const HAIR_COLOR_COUNT=6;
 
     static clearscope bool Valid(int tone,int form)
@@ -24,13 +24,23 @@ class CaelumAppearance : Object play
     static clearscope bool ValidPacked(int tone,int packed)
     {return tone>=0 && tone<TONE_COUNT && packed>=0 && packed<FORM_COUNT*FACE_COUNT*HAIR_COUNT*HAIR_COLOR_COUNT;}
 
-    static clearscope int HeadSprite(int race,int sex,int tone,int face,int hair,int color)
+    static clearscope int HeadSprite(int id,int tone,int face)
     {
-        if(race==CaelumConstants.RACE_BEAST_MAN)return -1;
-        int look=Identity(race,sex,0)*TONE_COUNT+Clamp(tone,0,TONE_COUNT-1);
-        look=look*FACE_COUNT+Clamp(face,0,FACE_COUNT-1);
-        look=look*HAIR_COUNT+Clamp(hair,0,HAIR_COUNT-1);
-        look=look*HAIR_COLOR_COUNT+Clamp(color,0,HAIR_COLOR_COUNT-1);
+        return DetailSprite((id*FACE_COUNT+Clamp(face,0,FACE_COUNT-1))*TONE_COUNT+Clamp(tone,0,TONE_COUNT-1));
+    }
+
+    static clearscope int HairSprite(int id,int tone,int style,int color)
+    {
+        int start=14*FACE_COUNT*TONE_COUNT;
+        style=Clamp(style,0,HAIR_COUNT-1);
+        if(id<6)return DetailSprite(start+(id*HAIR_COUNT+style)*HAIR_COLOR_COUNT+Clamp(color,0,HAIR_COLOR_COUNT-1));
+        if(style==0)return -1;
+        start+=6*HAIR_COUNT*HAIR_COLOR_COUNT;
+        return DetailSprite(start+((id-6)*(HAIR_COUNT-1)+style-1)*TONE_COUNT+Clamp(tone,0,TONE_COUNT-1));
+    }
+
+    static clearscope int DetailSprite(int look)
+    {
         let registry=GetDefaultByType("CaelumAppearanceDetailsRegistry");
         let state=registry.FindStateByString(String.Format("Look%d",look),true);
         return state==null?-1:state.sprite;

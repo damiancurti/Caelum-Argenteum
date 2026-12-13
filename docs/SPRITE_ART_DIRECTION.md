@@ -1,6 +1,6 @@
 # Caelum Argenteum - Sprite art direction
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
 
 ## Folklore model reference handoff for #453 (2026-11-12)
 
@@ -139,18 +139,18 @@ ASSETS and the pilot DESIGN.json record reference roles and CC0 provenance.
 ## Characters and choices
 
 The following requirements record the author's #148 decisions, including the
-2026-10-11 face/hair amendment. They are requirements, not a claim that every
+2026-10-11 face/hair amendment and the 2026-12-13 expansion in #1031. They are requirements, not a claim that every
 requested option has already been integrated or visually accepted.
 
 | Character family | Body and skin/fur | Face and hair choices |
 | --- | --- | --- |
-| Human, male/female | Separate sex variants; natural skin tones appropriate to the setting | At least four distinct faces and four hairstyles per sex; six hair colors |
-| Goblin, male/female | Separate sex variants; preserve the established pointed-ear species silhouette; natural skin tones | At least four distinct faces and four hairstyles per sex; six hair colors |
-| Caelith, male/female | Separate sex variants; established Caelith anatomy; red, green or blue skin | At least four distinct faces and four hairstyles per sex; the same six hair colors |
-| Beast Man, male/female | Wolf, bear, puma or jaguar; typical natural colors of that animal; sex body variants | Existing animal heads; this amendment does not request human hairstyles or four faces for each beast form |
+| Human, male/female | Separate sex variants; natural skin tones appropriate to the setting | Eight adult faces and eight hairstyles per sex, six hair colors |
+| Goblin, male/female | Separate sex variants; preserve the established pointed-ear species silhouette; natural skin tones | Eight adult faces and eight hairstyles per sex, six hair colors |
+| Caelith, male/female | Separate sex variants; established Caelith anatomy; red, green or blue skin | Eight adult faces and eight hairstyles per sex, the same six hair colors |
+| Beast Man, male/female | Wolf, bear, puma or jaguar; typical natural colors of that animal; sex body variants | Eight faces and eight species-specific coat styles per sex and form, three natural tones |
 
 The current implementation briefs translate the requested length/curl variety
-as short straight, long straight, short curly and long curly. They still require
+as short straight, long straight, short curly, long curly, close crop, high bun, low ponytail and side waves. They still require
 visual review. Length and curl must remain distinguishable from front, profile and
 back. Long hair should be a separate reusable component; do not paint a new
 torso for each hairstyle. Keep the ear silhouette readable where the hairstyle

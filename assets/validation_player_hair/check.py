@@ -37,7 +37,7 @@ def check():
     largest = 0
     for identity in range(6):
         _, poses, _ = head_poses(identity)
-        for style in range(4):
+        for style in range(8):
             key = f"hair{identity}_{style}"
             reference = None
             for bank, frames in ((families.OUT, 33), (actions.OUT, 60)):

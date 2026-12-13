@@ -34,14 +34,15 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
 
-def companion_art(runtime: Path) -> Path | None:
-    """Read the standalone dependency shared by release and development packages."""
+def companions(runtime: Path) -> list[Path]:
+    """Honor the release load order, including older single-companion builds."""
     if not zipfile.is_zipfile(runtime):
-        return None
+        return []
     with zipfile.ZipFile(runtime) as archive:
-        if 'IWADINFO' in archive.namelist() and b'"caelum_art.pk3"' in archive.read('IWADINFO'):
-            return runtime.with_name('caelum_art.pk3').resolve(strict=True)
-    return None
+        data = archive.read('IWADINFO') if 'IWADINFO' in archive.namelist() else b''
+    return [runtime.with_name(name).resolve(strict=True)
+            for name in ('caelum_art.pk3', 'caelum_appearance.pk3')
+            if f'"{name}"'.encode() in data]
 
 
 def explicit_packages(iwad: Path, packages: list[Path]) -> list[Path]:
@@ -50,10 +51,10 @@ def explicit_packages(iwad: Path, packages: list[Path]) -> list[Path]:
         return []
     primary = iwad.resolve(strict=True)
     runtime = packages[0].resolve(strict=True)
-    art = companion_art(runtime)
-    files = [path for path in packages if path.resolve(strict=True) not in (primary, art)]
+    art = companions(runtime)
+    files = [path for path in packages if path.resolve(strict=True) not in (primary, *art)]
     if art and runtime != primary:
-        files.insert(1, art)
+        files[1:1] = art
     return files
 
 
@@ -69,9 +70,7 @@ def manifest(engine: Path, iwad: Path, packages: list[Path]) -> dict:
     paths=[engine,engine.parent/'gzdoom.pk3',engine.parent/'game_support.pk3',
            engine.parent/'game_widescreen_gfx.pk3',iwad]
     if packages[0].resolve(strict=True) == iwad.resolve(strict=True):
-        art = companion_art(iwad)
-        if art:
-            paths.append(art)
+        paths.extend(companions(iwad))
     paths.extend(additional)
     return dict(revision=1,files=[dict(path=str(p.resolve(strict=True)),sha256=digest(p)) for p in paths],
                 explicit_packages=len(additional))

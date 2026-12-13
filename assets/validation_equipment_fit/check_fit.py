@@ -81,7 +81,7 @@ def check_heads():
     relief = []
     for identity in range(6):
         projections = []
-        for variant in range(4):
+        for variant in range(8):
             name = f"head{identity}_{variant}.md3"
             neutral = read_model((MODELS / "players" / name).read_bytes())
             for bank, frames in (("players", 33), ("actions", 60)):
@@ -90,13 +90,15 @@ def check_heads():
                     face, left, right = surfaces[0], surfaces[-2], surfaces[-1]
                     assert all(len(s.positions) == frames for s in surfaces)
                     if bank == "players" and not cut:
-                        projections.append(float(face.positions[0, :, 0].max()))
+                        # The goblin cheeks can project beyond a short nose.
+                        front = face.positions[0]
+                        projections.append(float(front[front[:, 1] == 0, 0].max()))
                     for side, eye, rest in ((-1, left, neutral[-2]), (1, right, neutral[-1])):
                         relief.extend(check_relief(face, eye, rest))
                         if bank == "players" and not cut:
                             assert np.all(side*eye.positions[0, :, 1] > 0)
                     count += 1
-        assert len(set(projections)) == 4
+        assert len(set(projections)) == 8
         tips[str(identity)] = projections
     return {"head_meshes": count, "eye_frame_samples": len(relief),
             "pupil_projection_from_corner_chord_cm": [round(float(f(relief)), 4) for f in (min, max)],

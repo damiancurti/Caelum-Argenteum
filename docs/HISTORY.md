@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
+
+## 5.18.67 - Adult faces, coats and preview alignment (#1031)
+
+The author reported that the creator showed obsolete art and a head near the feet. The old overlay offsets referred to a different sprite origin. The creator now projects the model-space anchor of the current body and pose, using the same adult head, hair and coat sources as the rendered player. Beast heads are independent of the body sprite. The author confirmed the option counts and that gnomes meant the existing goblins. [Validation results](../assets/validation_adult_appearance/results.json) include a project validation pass, six launcher tests and archive CRC verification. Isolated GZDoom 4.14.2 runs covered the 14 bodies in 46 creator views, 112 portrait views, both cancel and confirm in the editor, and a jaguar profile saved and loaded with the last face and coat. The revision-2 check uses constructed profiles. Visual approval remains pending under CA1031-01.
 
 ## 5.18.66 - Directional hair and layered ends (#1029)
 

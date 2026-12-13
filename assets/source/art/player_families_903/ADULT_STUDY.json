@@ -1,0 +1,110 @@
+{
+  "issue": 1031,
+  "source": "adult-faces-1031.png",
+  "sha256": "3b40bd26a56f3321d27b872a450d5895b955315dca23e81fc9b31eaf789e152d",
+  "provenance": "Original fictional character art created with the built-in OpenAI ImageGen tool for Caelum Argenteum, 2026-12-13. Each column is an additional appearance. Age is cosmetic and independent of voice and stats.",
+  "prompt": "A meticulously illustrated character design reference sheet for an original historical roleplaying game set in nineteenth-century Argentina. Landscape 2:1 aspect ratio. EXACTLY eight fully clothed fictional adults in a clean grid, four portraits across, two rows. A row of FOUR DIFFERENT MEN, then a row of FOUR DIFFERENT WOMEN. The four columns show different stages of adulthood: young adult age 25, adult of 42, older adult of 61, and elderly adult in their eighties. Every subject wears a plain dark high collared buttoned shirt, Victorian era. Matching formal ID portrait composition in eight equally sized square cells against a flat warm gray backdrop without borders, labels or typography. Center every head at the same scale, crown near top edge of each square and full chin visible above their collar. Front view, eyes at the same level in each row, mouths closed. Natural adult features with varied bone structure. Young adults have smooth skin and softer jaws, middle aged adults have square faces and strong eyebrows, the third pair have lean cheekbones and deepening facial lines and the last pair have deeply creased faces with age spots, wispy white brows and thinner lips. Hair neatly combed away from the face to reveal the whole forehead, men clean-shaven. Detailed painterly realism with fine surface texture, visible pores, warm tan complexions, lifelike individuality and gentle frontal light. No dramatic shadows. Professional video game face reference art.",
+  "first_variant": 4,
+  "rows": [
+    [
+      {
+        "center": 0.508,
+        "eye_half": 0.104,
+        "features": [
+          0.77,
+          0.617,
+          0.522,
+          0.387,
+          0.213,
+          0.192
+        ]
+      },
+      {
+        "center": 0.51,
+        "eye_half": 0.105,
+        "features": [
+          0.765,
+          0.611,
+          0.524,
+          0.384,
+          0.18,
+          0.165
+        ]
+      },
+      {
+        "center": 0.509,
+        "eye_half": 0.105,
+        "features": [
+          0.777,
+          0.623,
+          0.532,
+          0.382,
+          0.167,
+          0.145
+        ]
+      },
+      {
+        "center": 0.506,
+        "eye_half": 0.11,
+        "features": [
+          0.788,
+          0.635,
+          0.538,
+          0.383,
+          0.139,
+          0.116
+        ]
+      }
+    ],
+    [
+      {
+        "center": 0.51,
+        "eye_half": 0.105,
+        "features": [
+          0.749,
+          0.605,
+          0.519,
+          0.38,
+          0.177,
+          0.157
+        ]
+      },
+      {
+        "center": 0.517,
+        "eye_half": 0.105,
+        "features": [
+          0.753,
+          0.601,
+          0.519,
+          0.369,
+          0.17,
+          0.152
+        ]
+      },
+      {
+        "center": 0.515,
+        "eye_half": 0.106,
+        "features": [
+          0.751,
+          0.607,
+          0.521,
+          0.369,
+          0.163,
+          0.143
+        ]
+      },
+      {
+        "center": 0.511,
+        "eye_half": 0.109,
+        "features": [
+          0.758,
+          0.609,
+          0.515,
+          0.361,
+          0.149,
+          0.129
+        ]
+      }
+    ]
+  ]
+}

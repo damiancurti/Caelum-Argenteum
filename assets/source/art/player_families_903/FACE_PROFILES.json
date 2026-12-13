@@ -1,6 +1,6 @@
 {
   "issue": 1027,
-  "description": "Player sculpt proportions in the neutral head coordinate system. Profile order matches the four existing face slots. Projection offsets move the bridge and tip along the forward axis.",
+  "description": "Player sculpt proportions in the neutral head coordinate system. The original four slots are followed by four adult profiles added in #1031. Projection offsets move the bridge and tip along the forward axis.",
   "noses": [
     {
       "width": 1,
@@ -25,6 +25,30 @@
       "tip": 1.38,
       "bridge": 1.01,
       "height": -0.61
+    },
+    {
+      "width": 0.89,
+      "tip": -0.76,
+      "bridge": -0.45,
+      "height": 0.37
+    },
+    {
+      "width": 1.12,
+      "tip": 0.74,
+      "bridge": 0.52,
+      "height": -0.21
+    },
+    {
+      "width": 0.95,
+      "tip": 1.12,
+      "bridge": 0.63,
+      "height": -0.46
+    },
+    {
+      "width": 1.15,
+      "tip": 0.26,
+      "bridge": 0.29,
+      "height": -0.8
     }
   ],
   "eyes": {
@@ -52,7 +76,77 @@
         108,
         73,
         42
+      ],
+      [
+        88,
+        64,
+        42
+      ],
+      [
+        77,
+        52,
+        32
+      ],
+      [
+        82,
+        79,
+        58
+      ],
+      [
+        93,
+        86,
+        73
       ]
     ]
-  }
+  },
+  "proportions": [
+    {
+      "width": 1,
+      "jaw": 1,
+      "eye_height": 0,
+      "age": 0
+    },
+    {
+      "width": 0.94,
+      "jaw": 0.89,
+      "eye_height": 0.35,
+      "age": 0
+    },
+    {
+      "width": 1.06,
+      "jaw": 1.07,
+      "eye_height": 0,
+      "age": 0
+    },
+    {
+      "width": 0.985,
+      "jaw": 0.94,
+      "eye_height": 0,
+      "age": 0
+    },
+    {
+      "width": 0.98,
+      "jaw": 0.95,
+      "eye_height": 0.26,
+      "age": 0
+    },
+    {
+      "width": 1.045,
+      "jaw": 1.16,
+      "eye_height": 0.06,
+      "age": 0.19
+    },
+    {
+      "width": 0.962,
+      "jaw": 0.975,
+      "eye_height": -0.17,
+      "age": 0.63
+    },
+    {
+      "width": 1.012,
+      "jaw": 0.91,
+      "eye_height": -0.28,
+      "age": 1
+    }
+  ]
 }

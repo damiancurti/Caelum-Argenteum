@@ -1,0 +1,133 @@
+{
+  "issue": 1031,
+  "version": "5.18.67",
+  "engine": "GZDoom 4.14.2 on Windows 11",
+  "author_acceptance": "Pending CA1031-01",
+  "static": {
+    "project_validation_errors": [],
+    "launcher_unit_tests": 6,
+    "hair": {
+      "reproduced_files_including_manifests": 482,
+      "animated_meshes": 192,
+      "max_vertices_per_hair_mesh": 3699,
+      "skins": 288,
+      "eight_angle_sprite_strips": 3456
+    },
+    "humanlike_geometry": {
+      "hand_samples": 2604,
+      "max_fingertip_to_hand_distance_change_cm": 0.0073,
+      "head_meshes": 288,
+      "eye_frame_samples": 26784,
+      "pupil_projection_from_corner_chord_cm": [
+        0.5022,
+        1.4208
+      ],
+      "neutral_nose_tip_x_by_body_cm": {
+        "0": [
+          13.578125,
+          12.21875,
+          14.046875,
+          14.953125,
+          12.8125,
+          14.3125,
+          14.703125,
+          13.84375
+        ],
+        "1": [
+          13.578125,
+          12.21875,
+          14.046875,
+          14.953125,
+          12.8125,
+          14.3125,
+          14.703125,
+          13.84375
+        ],
+        "2": [
+          13.734375,
+          12.359375,
+          14.21875,
+          15.140625,
+          12.96875,
+          14.484375,
+          14.875,
+          14.0
+        ],
+        "3": [
+          13.734375,
+          12.359375,
+          14.21875,
+          15.140625,
+          12.96875,
+          14.484375,
+          14.875,
+          14.0
+        ],
+        "4": [
+          19.765625,
+          17.921875,
+          20.40625,
+          21.625,
+          18.734375,
+          20.765625,
+          21.28125,
+          20.109375
+        ],
+        "5": [
+          19.171875,
+          17.390625,
+          19.796875,
+          20.984375,
+          18.1875,
+          20.140625,
+          20.640625,
+          19.515625
+        ]
+      }
+    },
+    "archives": {
+      "caelum_argenteum.ipk3": {
+        "bytes": 1884076768,
+        "sha256": "4ba06cd049784a1fbfcca49f2e34f6363bf1f168ce854361546db3e53955406e",
+        "entries": 24664,
+        "native_test_identical": true
+      },
+      "caelum_art.pk3": {
+        "bytes": 1577103360,
+        "sha256": "bb869c54850c2723165d33c8161c2ff2a962f22e15783564ea40a45f3dddebb9",
+        "entries": 13675,
+        "native_test_identical": true
+      },
+      "caelum_appearance.pk3": {
+        "bytes": 1659750611,
+        "sha256": "1f9c6dd67755908e11d63a08e63ad78ccf1fdb5753a696dc35e6cca87248b8c1",
+        "entries": 19953,
+        "native_test_identical": true
+      }
+    },
+    "archive_crc": "pass",
+    "duplicate_archive_members": 0
+  },
+  "isolated_native": {
+    "creator_captures": 46,
+    "bodies": 14,
+    "walks_at_eight_angles": [
+      0,
+      5,
+      6,
+      13
+    ],
+    "control_captures": 112,
+    "software_renderer_spot_checks": [
+      0,
+      4,
+      6,
+      13
+    ],
+    "profile_copy_pack_and_lookup_cases": 8448,
+    "migration": "Constructed revision 2 profiles for all bodies, then revision 3 idempotence",
+    "reload": "Serialized copy of the active female jaguar profile in a private map, tone 3, face 8 and coat 8 preserved in a fresh process",
+    "editor": "F10 opens the shared editor. Cancel left serial 0 unchanged. Confirm applied both final options and advanced the serial to 1.",
+    "limits": "The fitting room uses a disposable character. No campaign save was overwritten. The current study does not certify all helmet/style combinations or gameplay performance."
+  }
+}

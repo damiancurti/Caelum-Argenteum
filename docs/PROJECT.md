@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.66** - 2026-12-13.
+Documentation version: **5.18.67** - 2026-12-13.
+
+## 5.18.67 - Adult appearance choices (#1031)
+
+The author requested eight faces across adult ages and eight hairstyles per sex, including the existing goblins. Wolf, bear, puma and jaguar forms receive the same choice count with species-specific fur. The creator now shows the chosen head on the shoulders and a turning close-up. The visual review is tracked as CA1031-01.
 
 ## 5.18.66 - Player hair (#1029)
 
@@ -4773,7 +4777,7 @@ Evidence: assets/validation_5214/RESULTS.md. CA149-01 passed author acceptance o
 Implemented a rotating/animated native creator preview and an in-game cosmetic
 editor using the single saved profile. Author-approved modular race/sex bodies,
 finite skin/fur tones and four Beast Man forms share body/head/hand components.
-Humans, goblins and Caelith also have four faces/four hairstyles per sex and six
+At the original #148 release, humans, goblins and Caelith had four faces and hairstyles per sex and six
 hair colors, editable during play. A separate visual head uses native eight-view
 registration with reusable anchors; it shares the saved profile and corpse snapshot.
 First-person skin/fur follows the profile; actual equipped gloves select covered

@@ -8397,3 +8397,9 @@ change to campaign autosave or a claim of author acceptance.
 ### GZDoom 4.14.2 Windows large art archives (#1007)
 
 Verified on Windows 11: a 2,983,536,633-byte rehearsal IPK3 passed every ZIP CRC and then stopped with `Corrupt zlib stream` during texture initialization. The same runtime and art reached MAP01 as two archives with IWADINFO Load. The development launcher passes both absolute paths to GZDoom. With a separate working directory, GAMEINFO Load in a development PWAD failed to locate the adjacent art file. Keep both files in the same directory. Test archive resolution in the engine after packaging. A successful ZIP check alone did not reproduce that engine read.
+
+### Creator anchor and sprite registration follow-up (#1031)
+
+Verified in isolated GZDoom 4.14.2 sessions on Windows 11. A neck point stored in model space must be projected relative to the same floor origin, rotation and scale as the body. A legacy two-dimensional displacement left the head near the feet. Check the turned walking figure as well as the standing portrait. Use the shirt as a depth mask so the neck ends inside the collar.
+
+Registering the full product of 8,448 looks, 12 head orientations and eight angles required 811,008 sprite entries. Registering face and hair or coat independently reduced that to 76,032. On the Ryzen 9 5950X test PC the observed interval from engine log creation to the first native creator capture was about 67 seconds for the first build and 13 seconds for the layered build. These are single startup observations with other work in progress. They do not measure gameplay frame rates. The standalone IWAD now loads both art archives by name. All three files must stay together.

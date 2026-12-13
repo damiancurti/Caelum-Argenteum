@@ -5,7 +5,7 @@ current inventory; the five authoritative development maps are filtered out.
 """
 from pathlib import Path
 import argparse,ast,contextlib,hashlib,json,re,sys,zipfile
-from assets.generators.package_model_art import NAME as ART_PACK, DIRECTORIES as ART_DIRS, write_member
+from assets.generators.package_model_art import NAME as ART_PACK, DIRECTORIES as ART_DIRS, APPEARANCE, package_index, write_member
 from assets.generators.audit_distribution import audit
 from assets.generators.generate_standalone_467 import generate
 
@@ -72,7 +72,8 @@ def build(source,output,legacy_map02_revision5=False,legacy_map03_revision3=Fals
             main=stack.enter_context(zipfile.ZipFile(source))
             archives=[main]
             if not any(n.startswith(ART_DIRS) for n in main.namelist()):
-                archives.append(stack.enter_context(zipfile.ZipFile(source.parent/ART_PACK)))
+                for companion in (ART_PACK, APPEARANCE):
+                    archives.append(stack.enter_context(zipfile.ZipFile(source.parent/companion)))
             for archive in archives:
                 if archive.testzip() is not None:raise ValueError("Input package CRC failure")
                 for name in archive.namelist():
@@ -84,18 +85,20 @@ def build(source,output,legacy_map02_revision5=False,legacy_map03_revision3=Fals
         if not required.issubset(names):raise ValueError('Missing standalone bootstrap or prologue maps')
         output.mkdir(parents=True)
         target=output/'caelum_argenteum.ipk3'
-        with zipfile.ZipFile(target,'x') as release, zipfile.ZipFile(output/ART_PACK,'x') as art:
+        with zipfile.ZipFile(target,'x') as release, zipfile.ZipFile(output/ART_PACK,'x') as art, \
+                zipfile.ZipFile(output/APPEARANCE,'x') as appearance:
             for name in sorted(set(names)-excluded):
                 blob=replacements.get(name)
                 if blob is None:blob=inputs[name].read(name) if source else (ROOT/'src'/name).read_bytes()
                 if sha(blob)!=rows[name]['sha256']:raise ValueError('Input differs from source: '+name)
-                write_member(art if name.startswith(ART_DIRS) else release,name,blob)
+                write_member((release,art,appearance)[package_index(name)],name,blob)
     readme=(ROOT/'README.md').read_text(encoding='utf8')
     version=re.search(r'Current release:\s*([0-9]+\.[0-9]+\.[0-9]+[a-z]?)',readme)[1]
     guide=readme.split('<!-- independent-player-guide:start -->',1)[1].split('<!-- independent-player-guide:end -->',1)[0].strip()+'\n'
     manifest={'schema':1,'issue':469,'runtime_builder_origin_issue':467,'version':version,'engine':'GZDoom 4.14.2 installed separately','commercial_iwad_required':False,
         'variant':'legacy-'+'-'.join(variants) if variants else 'current',
         'game':'caelum_argenteum.ipk3','sha256':sha(target.read_bytes()),'bytes':target.stat().st_size,
+        'appearance_package':APPEARANCE,'appearance_sha256':sha((output/APPEARANCE).read_bytes()),
         'art_package':ART_PACK,'art_sha256':sha((output/ART_PACK).read_bytes()),
         'source_package_sha256':sha(source.read_bytes()) if source else None,
         'source_tree_sha256':sha(''.join(name+'\0'+rows[name]['sha256']+'\n' for name in sorted(rows)).encode()),

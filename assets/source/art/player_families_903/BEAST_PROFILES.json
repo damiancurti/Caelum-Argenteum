@@ -1,0 +1,121 @@
+{
+  "issue": 1031,
+  "description": "Cosmetic morphs in neutral head space. The original face and plain coat are slot zero. The order matches the localized menu.",
+  "faces": [
+    {
+      "shape": "classic",
+      "length": 1,
+      "width": 1,
+      "cheek": 1,
+      "ear": 1,
+      "bridge": 0
+    },
+    {
+      "shape": "young adult",
+      "length": 0.83,
+      "width": 0.97,
+      "cheek": 1.07,
+      "ear": 1.08,
+      "bridge": 0.52
+    },
+    {
+      "shape": "broad",
+      "length": 0.94,
+      "width": 1.09,
+      "cheek": 1.15,
+      "ear": 0.86,
+      "bridge": -0.35
+    },
+    {
+      "shape": "lean",
+      "length": 1.13,
+      "width": 0.9,
+      "cheek": 0.86,
+      "ear": 1.11,
+      "bridge": 0.22
+    },
+    {
+      "shape": "square",
+      "length": 1.05,
+      "width": 1.04,
+      "cheek": 1.24,
+      "ear": 0.94,
+      "bridge": 0.58
+    },
+    {
+      "shape": "mature",
+      "length": 1.15,
+      "width": 1.01,
+      "cheek": 1.06,
+      "ear": 0.91,
+      "bridge": -0.74
+    },
+    {
+      "shape": "veteran",
+      "length": 0.91,
+      "width": 1.09,
+      "cheek": 0.92,
+      "ear": 0.76,
+      "bridge": -0.98
+    },
+    {
+      "shape": "elder",
+      "length": 1.08,
+      "width": 0.96,
+      "cheek": 0.9,
+      "ear": 0.83,
+      "bridge": -1.5
+    }
+  ],
+  "coats": [
+    [],
+    [
+      "brow"
+    ],
+    [
+      "crest"
+    ],
+    [
+      "cheeks"
+    ],
+    [
+      "throat"
+    ],
+    [
+      "nape"
+    ],
+    [
+      "brow",
+      "cheeks",
+      "nape"
+    ],
+    [
+      "crest",
+      "cheeks",
+      "nape",
+      "throat"
+    ]
+  ],
+  "species": {
+    "wolf": {
+      "width": 9.8,
+      "brow": 7.3,
+      "tuft": 1.18
+    },
+    "bear": {
+      "width": 12.1,
+      "brow": 7.5,
+      "tuft": 1.03
+    },
+    "puma": {
+      "width": 9.7,
+      "brow": 7.5,
+      "tuft": 0.83
+    },
+    "jaguar": {
+      "width": 11.2,
+      "brow": 7.5,
+      "tuft": 0.95
+    }
+  }
+}

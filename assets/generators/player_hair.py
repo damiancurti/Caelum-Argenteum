@@ -21,6 +21,8 @@ def build_locks(model, style, shell, hem):
     sweep, part = profile["sweep"], profile["part"]
     rng = np.random.default_rng(1029 + style)
     long = profile["length"] > 10
+    cut = profile.get("cut")
+    tied = cut in ("bun", "tail")
     # The same strand coordinate follows the fall of the hair from crown to tips.
     # Keep the angular seam at the nape and twist only the upper part of the scalp.
     def position(t, v, lift=0., tip=0.):
@@ -29,6 +31,8 @@ def build_locks(model, style, shell, hem):
         if not long:
             angle -= .14 * sin(pi*v) * max(0, cos(t))
         angle += curl * .046*sin(13*v + 5*t + .55*sin(8*t))*sin(pi*v)
+        if tied:
+            angle -= .68*sin(t)*sin(pi*v)
         top = 170.1 + crown
         z = top - (top - hem(angle))*(1-cos(.5*pi*v)) - tip
         rise = max(0, (z - 164)/(top - 164))
@@ -77,6 +81,23 @@ def build_locks(model, style, shell, hem):
 
     # Each strip has a rounded cross section. The ends drift apart over the
     # forehead and temples, with longer loose ends at the back.
+    if tied:
+        rows, tex = [], []
+        for h in np.linspace(0, 1, 16):
+            row, uv = [], []
+            if cut == "bun":
+                x, z = -8.7, 176.3-11.6*h
+                radius = 5.85*sin(pi*h)**.56
+            else:
+                x, z = -11.1-4.35*sin(1.9*h), 160.5-24.8*h
+                radius = 3.35*sin(pi*h)**.65 + 1.22*max(0,1-3*h)
+            for t in np.linspace(-pi,pi,25):
+                r = radius*(1+.084*sin(9*t+4*h))
+                row.append((x+r*cos(t),1.12*r*sin(t),z))
+                uv.append(((t+pi)/(2*pi), .01+.59*h))
+            rows.append(row)
+            tex.append(uv)
+        patch(rows, tex)
     count = profile["locks"]
     for k in range(count + 14):
         fine = k >= count
@@ -97,6 +118,8 @@ def build_locks(model, style, shell, hem):
             fall += 5.8 + (k-count)*.56
         band = k % 12
         rows, tex = [], []
+        if tied or cut=="crop":
+            fall *= .38
         for a in np.linspace(0, 1, 11 if curl else 10):
             progress = start + (1-start)*a
             taper = max(.018, 1 - max(0., (a-.62)/.38)**1.32)
@@ -134,7 +157,7 @@ def surface(model, shader, transform):
     return Surface(np.concatenate(vertices, axis=1), np.vstack(faces), np.vstack(uv), shader)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=None)
 def fibers(style):
     # Periodic, multiscale strand bundles. Neighboring filaments share a wave,
     # but vary in length and reflect light in different places.
@@ -172,7 +195,7 @@ def fibers(style):
     return (value*shade)[:,:,None], shine[:,:,None]
 
 
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=None)
 def paint(style, rgb):
     value, shine = fibers(style)
     tint = np.asarray(rgb,dtype=float)

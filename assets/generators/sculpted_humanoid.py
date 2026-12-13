@@ -352,8 +352,10 @@ def head(family, female, variant=0, player=False):
     j = "head"
     goblin = family == "goblin"
     demon = family in ("mandinga", "zupay")
-    width = (9.15 if not female else 8.55) * (1.14 if goblin else 1) * [1, 0.94, 1.06, 0.985][variant]
-    jaw = (0.77 if not female else 0.65) * [1, 0.89, 1.07, 0.94][variant]
+    proportions = FACE_PROFILES["proportions"][variant]
+    width = (9.15 if not female else 8.55) * (1.14 if goblin else 1) * proportions["width"]
+    jaw = (0.77 if not female else 0.65) * proportions["jaw"]
+    age = proportions["age"] if player else 0.
     if goblin:
         jaw *= 1.12
     elif female:
@@ -372,13 +374,20 @@ def head(family, female, variant=0, player=False):
     rows = skull_profile(width, jaw)
 
     eye_y = 4.52 * width / 9
-    eye_z = 157.85 + (0.3 if female else 0) + (0.35 if variant == 1 else 0)
+    eye_z = 157.85 + (0.3 if female else 0) + proportions["eye_height"]
 
     def feature(y, z, carve=True):
         orbit = (abs(y) - eye_y) / 2.85
         height = (z - eye_z) / 1.7
         cheek = 1.35 * exp(-(((abs(y) - 5.7) / 2.8) ** 2) - ((z - 154.7) / 1.9) ** 2)
         brow = 0.92 * exp(-(((abs(y) - eye_y) / 3.0) ** 2) - ((z - eye_z - 2.3) / 1.0) ** 2)
+        if age:
+            # Mature cheeks sit lower, with less volume below the eyes and a deeper smile fold.
+            cheek -= age * (.68*exp(-((height+1.18)**2 + orbit**2))
+                            + .46*exp(-((abs(y) - 3.2 + .34*(z-151))/.59)**2 - ((z-151)/2.6)**2))
+            cheek += age*.34*exp(-((abs(y)-5.1)/2.4)**2 - ((z-149)/2.1)**2)
+            brow += age*.36*exp(-((z-eye_z-1.57)/.72)**2 - orbit**2)
+            brow -= age*.13*exp(-((z-162)/2)**2 - (y/5)**2)*cos(3.1*z+.07*y*y)
         return (1.2 if goblin else 1) * (cheek + brow - (3.65 * exp(-orbit**4 - height**4) if carve else 0))
 
     def front(y, z, carve=True):
@@ -527,4 +536,8 @@ def head(family, female, variant=0, player=False):
         ],
         8,
     )
+    if age:
+        for lip in m.parts[-2:]:
+            points = lip.vertices
+            points[:, 2] = 150 + (points[:, 2]-150)*(1-.32*age) - age*.38*(points[:, 1]/3)**2
     return m

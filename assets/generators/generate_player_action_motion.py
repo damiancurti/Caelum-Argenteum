@@ -50,7 +50,7 @@ def smooth(v):
 def pose(points, part, params, joints=None, step=False):
     result = points.copy()
     lateral, z = points[:, 1], points[:, 2]
-    head = part.startswith(("head", "hair", "a0_"))
+    head = part.startswith(("head", "hair", "mane", "a0_"))
     cloth = part.endswith("_shirt") or part.startswith("a1_")
     hand = part.endswith(("_gloves", "_hands")) or part.startswith("a2_")
     weapon = part.startswith("w") or part == "tarot"
@@ -95,7 +95,7 @@ def pose(points, part, params, joints=None, step=False):
         result[:,0] += (12 + 3*np.sign(lateral))*crouch*knee
     return result
 
-def main(heads_only=False, hair_only=False):
+def main(heads_only=False, hair_only=False, additions_only=False):
     heights = re.search(r"heights\[\] = \{([^}]+)", (SRC/"caelum/character/CaelumAppearanceRegistry.zs").read_text()).group(1)
     heights = [int(x) for x in heights.split(",")][::2]
     hashes = {}
@@ -104,7 +104,9 @@ def main(heads_only=False, hair_only=False):
         windup, apex = np.array(windup), np.array(apex)
         frames.extend((windup*SAMPLES[0], windup, apex, apex*SAMPLES[2], apex*SAMPLES[3]))
     for source in sorted(MODELS.rglob("*.md3")):
-        if hair_only and not re.fullmatch(r"hair[0-5]_[0-3]", source.stem):
+        if additions_only and not re.fullmatch(r"(?:hair|head)[0-5]_[4-7]|(?:head|mane)(?:[6-9]|1[0-3])_[1-7]", source.stem):
+            continue
+        if hair_only and not re.fullmatch(r"hair[0-5]_[0-7]", source.stem):
             continue
         if heads_only and not re.fullmatch(r"head[0-5]_\d", source.stem):
             continue
@@ -114,7 +116,7 @@ def main(heads_only=False, hair_only=False):
             continue
         if source.name == "conceal.md3":
             continue
-        identity = re.match(r"(?:b|head|hair)(\d+)_", source.stem)
+        identity = re.match(r"(?:b|head|hair|mane)(\d+)_", source.stem)
         factor = heights[int(identity[1])]/170 if identity else 1
         surfaces = []
         joints = None
@@ -140,7 +142,7 @@ def main(heads_only=False, hair_only=False):
         data = encode(source.stem, surfaces)
         output.write_bytes(data)
         hashes[rel.as_posix()] = hashlib.sha256(data).hexdigest()
-    if heads_only or hair_only:
+    if heads_only or hair_only or additions_only:
         path = ART / "PROVENANCE.json"
         data = json.loads(path.read_bytes())
         data["models"].update(hashes)
@@ -183,5 +185,6 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--heads-only", action="store_true")
     group.add_argument("--hair-only", action="store_true")
+    group.add_argument("--additions-only", action="store_true")
     args = parser.parse_args()
-    main(args.heads_only, args.hair_only)
+    main(args.heads_only, args.hair_only, args.additions_only)
