@@ -6,15 +6,20 @@ Expected: each weapon is recognizable in the character's hand. Skin and eyes kee
 CA1022-01 | 5.18.63 | #1022 | Held grips and monster-inspired material trial
 Prerequisites: GZDoom 4.14.2 and the focused review checkout.
 Open assets/validation_v5_18_15/Exhibicion.cmd. Pause on the greatsword, halberd, longbow, carbine and crossbow with Space. Turn with the arrow keys and inspect each hand. Use A/D for other weapons and T for tiers. Compare the face, weapon and armor captures in the material trial.
-Open assets/validation_held_grips/Rostros.cmd. Use F4 for the four faces on each human body, F2/F3 to switch body, F6 for tone and arrows for the neck and nape. Press F8 to inspect the shotgun.
-Expected: the primary hand meets the intended handle, two-hand weapons use both hands, and equipped gear follows the character. Check continuity of exposed skin and the side-by-side shotgun silhouette. Tell the artist which equipment finish to keep. The author liked the original painted face.
+Open assets/validation_held_grips/Rostros.cmd. Use F4 for the four faces on each human body, F2/F3 to switch body, F6 for tone and arrows for the neck and nape.
+Expected: the primary hand meets the intended handle, two-hand weapons use both hands, and equipped gear follows the character. Check continuity of exposed skin. Tell the artist which equipment finish to keep. The author liked the original painted face.
 
 CA1025-01 | 5.18.64 | #1025 | Weapon and armor surfaces
 Prerequisites: GZDoom 4.14.2 and the 5.18.64 review checkout.
 Open assets/validation_held_grips/Materiales.cmd. Pause with Space. Use A/D for weapons, V for torso armor, H for helmets, M for gauntlets and B for boots. Use T for the three tiers, Z for detail and G for the floor view. Compare with assets/validation_equipment_materials/comparacion.jpg.
 Expected: steel catches a restrained highlight, iron stays dark, wood grain follows the stock, and leather and woven armor have different surfaces. Check that the three finishes remain readable at playing distance.
 
-CA1027-01 | 5.18.65 | #1027 | Worn gauntlets, metal and eye relief
+CA1027-01 | 5.18.65 | #1027 | Smooth metal finishes
 Prerequisites: GZDoom 4.14.2 and the review checkout.
-Open assets/validation_held_grips/Materiales.cmd. Use F9 to select the giant gauntlets, turn the character and switch the outfit with C. Check armor with V and alternate tiers with T. Press F7 for portraits and Z to zoom in on the eyes. Cycle the faces with F4, turn with the arrows and change the human body with F2/F3.
-Expected: the two cuffs surround the forearms, the fingers point away from the wrists and ordinary gloves reappear after switching back. Metal panels have no repeating zigzag. Nose size varies across the four faces. The eye curves gently inside its lids without a second painted eye.
+Open assets/validation_held_grips/Materiales.cmd. Use V to choose armor, A/D for weapons, T for tier and Z to inspect the surface.
+Expected: no repeating zigzag appears on metallic panels or the silver and gold borders.
+
+CA1029-01 | 5.18.66 | #1029 | Hair texture and silhouette
+Prerequisites: GZDoom 4.14.2 and the review checkout.
+Open assets/validation_held_grips/Rostros.cmd. Cycle the four styles with F5, colors with P and races with R. Switch body with F2/F3. Turn with the arrows to check temples, ears and nape. Press F7 to leave portrait mode and H to try helmets.
+Expected: visible strands follow the cut. Short and long styles differ, curls read in silhouette, and the hair stays under the helmet crown. Check that the accepted face remains visible.

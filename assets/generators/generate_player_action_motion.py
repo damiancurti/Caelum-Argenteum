@@ -95,7 +95,7 @@ def pose(points, part, params, joints=None, step=False):
         result[:,0] += (12 + 3*np.sign(lateral))*crouch*knee
     return result
 
-def main(heads_only=False):
+def main(heads_only=False, hair_only=False):
     heights = re.search(r"heights\[\] = \{([^}]+)", (SRC/"caelum/character/CaelumAppearanceRegistry.zs").read_text()).group(1)
     heights = [int(x) for x in heights.split(",")][::2]
     hashes = {}
@@ -104,6 +104,8 @@ def main(heads_only=False):
         windup, apex = np.array(windup), np.array(apex)
         frames.extend((windup*SAMPLES[0], windup, apex, apex*SAMPLES[2], apex*SAMPLES[3]))
     for source in sorted(MODELS.rglob("*.md3")):
+        if hair_only and not re.fullmatch(r"hair[0-5]_[0-3]", source.stem):
+            continue
         if heads_only and not re.fullmatch(r"head[0-5]_\d", source.stem):
             continue
         # Fitted armour and bare ankles bind to the exported body triangles after
@@ -138,12 +140,12 @@ def main(heads_only=False):
         data = encode(source.stem, surfaces)
         output.write_bytes(data)
         hashes[rel.as_posix()] = hashlib.sha256(data).hexdigest()
-    if heads_only:
+    if heads_only or hair_only:
         path = ART / "PROVENANCE.json"
         data = json.loads(path.read_bytes())
         data["models"].update(hashes)
         path.write_bytes((json.dumps(data,indent=2)+"\n").encode())
-        print(len(hashes), "animated humanoid heads")
+        print(len(hashes), "animated hairstyles" if hair_only else "animated humanoid heads")
         return
     # The card back is the original deck illustration. Crop its transparent
     # margin in UV space, so the card reaches the fingers at its base.
@@ -178,5 +180,8 @@ def main(heads_only=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--heads-only", action="store_true")
-    main(parser.parse_args().heads_only)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--heads-only", action="store_true")
+    group.add_argument("--hair-only", action="store_true")
+    args = parser.parse_args()
+    main(args.heads_only, args.hair_only)

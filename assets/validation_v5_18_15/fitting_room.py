@@ -116,6 +116,7 @@ def controls(out, pairs, weapons=False, portraits=False):
         'bind g "netevent outfit_ground"', 'bind t "netevent outfit_next_tier"', 'bind f4 "netevent outfit_face"', 'bind f5 "netevent outfit_hair"',
         'bind f6 "netevent outfit_skin"', 'bind f7 "netevent outfit_portrait"', 'bind f8 "netevent outfit_shotgun"',
         'bind f9 "netevent outfit_gauntlets"', 'bind space "netevent outfit_showcase"',
+        'bind p "netevent outfit_hair_tint"', 'bind r "netevent outfit_race"',
         'bind s "netevent outfit_seat"', 'bind b "netevent outfit_boots"', 'bind 0 "netevent outfit_empty"',
         "r_drawplayersprites false", "vid_maxfps 60", 'bind pgup "netevent outfit_item -1"',
         'bind pgdn "netevent outfit_item 1"', 'bind f2 "netevent outfit_form -1"',

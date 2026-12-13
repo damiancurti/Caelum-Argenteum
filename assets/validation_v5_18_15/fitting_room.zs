@@ -10,7 +10,7 @@ class FittingRoom : StaticEventHandler
     CaelumEquipmentItem groundItem;
     bool onFloor;
     CaelumShieldPickup testShield;
-    int form, item, rotation, face, hair, skinTone;
+    int form, item, rotation, face, hair, skinTone, hairTint;
     bool portrait, eyeDetail;
     int selectedItems[6], selectedTiers[6];
     bool hideHUD;
@@ -25,7 +25,7 @@ class FittingRoom : StaticEventHandler
         if(e.Name=='outfit_portrait')
         {
             portrait=!portrait;eyeDetail=false;scrolling=false;combination=false;onFloor=false;
-            if(portrait){form=form%2;SelectItem(0);detail=true;still=true;rotation=0;}
+            if(portrait){if(form>=6)form=form%2;SelectItem(0);detail=true;still=true;rotation=0;}
         }
         else if(e.Name=='outfit_skin')skinTone=(skinTone+1)%3;
         else if(e.Name=='outfit_shotgun' || e.Name=='outfit_gauntlets')
@@ -57,7 +57,13 @@ class FittingRoom : StaticEventHandler
         else if(e.Name=='outfit_torso')CycleSlot(3);
         else if(e.Name=='outfit_hands')CycleSlot(4);
         else if(e.Name=='outfit_hud')hideHUD=e.Args[0]==0;
-        else if(e.Name=='outfit_form'){int count=portrait?2:14;form=(count+form+e.Args[0])%count;}
+        else if(e.Name=='outfit_form')
+        {
+            if(portrait)form=(form/2)*2+(form+2+e.Args[0])%2;
+            else form=(form+14+e.Args[0])%14;
+        }
+        else if(e.Name=='outfit_race' && portrait)form=(form+2)%6;
+        else if(e.Name=='outfit_hair_tint')hairTint=(hairTint+1)%6;
         else if(e.Name=='outfit_turn')rotation+=e.Args[0];
         else if(e.Name=='outfit_seat')seated=!seated;
         else if(e.Name=='outfit_empty'){SelectItem(0);combination=false;}
@@ -161,7 +167,7 @@ class FittingRoom : StaticEventHandler
         let look=p.CharacterProfile;
         look.Race=form<2?CaelumConstants.RACE_HUMAN:form<4?CaelumConstants.RACE_CAELITH:form<6?CaelumConstants.RACE_GOBLIN:CaelumConstants.RACE_BEAST_MAN;
         look.Sex=form%2;look.BeastForm=form<6?0:(form-6)/2;
-        look.SkinTone=skinTone;look.Face=face;look.HairStyle=hair;look.HairColor=1;
+        look.SkinTone=skinTone;look.Face=face;look.HairStyle=hair;look.HairColor=(hairTint+1)%6;
         static const int slots[]={SLOTS};
         static const int kinds[]={KINDS};
         static const int tiers[]={TIERS};
@@ -284,7 +290,11 @@ class FittingRoom : StaticEventHandler
             if(chosen>=0)Console.Printf("EQUIPMENT slot=%d kind=%d tier=%d floor=%d",chosen,kinds[item],selectedTiers[chosen],onFloor);
             if(chosen==2)Console.Printf("HELMET kind=%d tier=%d key=%d",kinds[item],p.ArmorModel.Tier[0],p.WornVisualKeys[2]);
             Console.Printf("FITPOSE pose=%d seated=%d",p.AppearancePose,seated);
-            if(portrait)Console.Printf("PORTRAIT form=%d face=%d tone=%d turn=%d",form,face,skinTone,rotation);
+            if(portrait)
+            {
+                Console.Printf("HAIR form=%d style=%d color=%d turn=%d",form,look.HairStyle,look.HairColor,rotation);
+                Console.Printf("PORTRAIT form=%d face=%d tone=%d turn=%d",form,face,skinTone,rotation);
+            }
             if(reference)Console.Printf("REFERENCE form=%d item=%d mode=%d",form,item,reference);
             report=false;
         }
@@ -301,7 +311,7 @@ class FittingRoom : StaticEventHandler
         if(item>0)title=title..String.Format("   |   Tier %d",selectedTiers[slots[item]]);
         Screen.DrawText(SmallFont,Font.CR_WHITE,320-SmallFont.StringWidth(title)/2,7,title,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
         String mode=combination?"Conjunto equipado":"Pieza sola";
-        if(portrait)mode="Retratos";
+        if(portrait)mode=String.Format("Peinado %d/4   |   Color %d/6",hair+1,(hairTint+1)%6+1);
         if(onFloor && item>0)mode="En el suelo";
         else if(seated)mode=mode.."  |  Sentado";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(mode)/2,19,mode,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
@@ -309,7 +319,7 @@ class FittingRoom : StaticEventHandler
         if(weaponShow)
             keys=scrolling?"Espacio: pausar   A/D: elegir arma   Flechas: girar   Z: acercar":
                 "Espacio: continuar   A/D: elegir arma   T: tier   F4: cara   Z: acercar";
-        if(portrait)keys="F4 Rostro   F6 Tono   F2/F3 Cuerpo   Flechas Girar   Z Ojos   F8 Escopeta   F9 Guanteletes";
+        if(portrait)keys="F5 Pelo   P Color   R Raza   F2/F3 Cuerpo   F4 Cara   F6 Tono   Flechas Girar   Z Ojos";
         else if(!scrolling && slots[item]==0 && kinds[item]==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS)
             keys="F7 Rostros   Flechas Girar   C Conjunto   T Nivel   A/D Arma   Espacio Recorrido";
         Screen.DrawText(SmallFont,Font.CR_GRAY,320-SmallFont.StringWidth(keys)/2,31,keys,DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);

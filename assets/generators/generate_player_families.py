@@ -11,6 +11,7 @@ from PIL import Image
 
 from character_mesh_frames import ROOT, Surface, animate, animate_boot, animate_thigh, encode, rigid_track
 from sculpted_character_art import Sculpt, paint, surfaces, inset_eye
+import player_hair
 from wearable_helmet_fit import open_face, tuck
 from sculpted_humanoid import figure, head, skull_profile
 
@@ -246,7 +247,8 @@ def hair(index, style):
     # widest selectable skull at each level, including the rear of the crown.
     skull = np.array(skull_profile(width * 1.06, 0.8))
 
-    crown = (1.75, 2.6, 2.1, 1.95)[style]
+    profile = player_hair.PROFILES[style]
+    crown = profile["crown"]
 
     def hairline(t):
         degrees = abs((t + pi) % (2 * pi) - pi) * 180 / pi
@@ -255,10 +257,11 @@ def hair(index, style):
             [0, 29, 48, 69, 87, 100, 122, 151, 180],
             [161.9, 161.7, 159.6, 155.7, 158.1, 156.6, 152.8, 151.4, 151.0],
         )
-        fringe = (0.85 + 0.30 * (style == 1)) * sin(t * 3 + 0.4) * max(0, cos(t))
-        return front + fringe + (0.55, 0.72, 0.45, 0.38)[style] * cos(7 * t + style) * max(0, cos(t))
+        parted = style in (1, 3)
+        fringe = .56 * sin(t*3 + .4) + .30*cos(7*t+style)
+        return front + (fringe + (.42 if not parted else 1.42 + 1.27*cos(2*t)))*max(0, cos(t))
 
-    long = (11 if female else 2, 4 if female else 1, 17 if female else 9, 5)[style]
+    long = profile["length"]
 
     def shell(t, z):
         # The cap extends down the nape; the combed highlights follow its surface.
@@ -289,58 +292,11 @@ def hair(index, style):
         return (cx + rx * np.sign(c) * abs(c) ** 0.86, ry * np.sign(s) * abs(s) ** 0.86, z)
 
     def hem(t):
-        side = np.clip((0.48 - cos(t)) / 0.92, 0, 1)
-        return hairline(t) - long * side + side * 0.65 * cos(9 * t + 0.8 * style)
+        side = np.clip((.28 - cos(t)) / .73, 0, 1)
+        side = side*side*(3 - 2*side)
+        return hairline(t) - long * side + side * .72 * cos(9*t + .8*style) + .16*cos(17*t+.3)
 
-    angles = np.arange(48) * 2 * pi / 48
-    rings = []
-    # Edge, scalp and crown all follow the same envelope. Absolute levels
-    # keep the shell outside the steep turn where the forehead meets the crown.
-    for zlevel in (
-        None,
-        151.5,
-        154,
-        156,
-        158,
-        160,
-        161.1,
-        163,
-        165,
-        166.5,
-        168,
-        169,
-        170.1,
-        170.1 + 0.48 * crown,
-        170.1 + 0.82 * crown,
-        170.1 + 0.995 * crown,
-    ):
-        ring = []
-        for t in angles:
-            base = hem(t)
-            z = base if zlevel is None else max(base + 0.015 * (len(rings)), zlevel)
-            ring.append(shell(t, z))
-        rings.append(ring)
-    m.rings("head", "hair", rings)
-    # Sweep the painted locks towards the part on the continuous surface.
-    # The pattern wraps at the seam and follows the same cap through all poses.
-    cap = m.parts[-1]
-    cap_vertices = (len(angles) + 1) * len(rings)
-    u = np.tile(np.arange(len(angles) + 1) / len(angles), len(rings))
-    level = np.clip((cap.vertices[:cap_vertices, 2] - 150) / 23, 0, 1)
-    turn = (0.095 + 0.025 * style) * np.sin(2 * pi * u + 0.45) * level
-    # Keep the 0/1 seam outside the tile margins after twisting.
-    turn -= turn.reshape(len(rings), -1)[:, 0].repeat(len(angles) + 1)
-    cap.uv[:cap_vertices, 0] += 0.93 / 8 * turn
-    if style == 3:
-        for k in range(7):
-            m.oval(
-                "head",
-                "hairlight" if k % 3 == 0 else "hair",
-                (-11.4 - 0.34 * k, (-1) ** k * 1.1, 153.3 - k * 2.55),
-                (3.45 - k * 0.23, 3.6 - k * 0.25, 3.15 - k * 0.16),
-                12,
-                7,
-            )
+    player_hair.build_locks(m, style, shell, hem)
     return m
 
 
@@ -356,7 +312,7 @@ def follow(points, joint):
     return np.einsum("vi,fij->fvj", points, basis) + offset[:, None]
 
 
-def main(trousers_only=False, heads_only=False):
+def main(trousers_only=False, heads_only=False, hair_only=False):
     output = {}
     provenance = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
     (OUT/"tuck").mkdir(exist_ok=True)
@@ -375,7 +331,7 @@ def main(trousers_only=False, heads_only=False):
             r"heights\[\] = \{([^}]+)", (SRC / "caelum/character/CaelumAppearanceRegistry.zs").read_text()
         )[1].split(",")
     ]
-    for i in range(6 if heads_only else 14):
+    for i in range(6 if heads_only or hair_only else 14):
         family = FAMILIES[i // 2]
         female = bool(i % 2)
         factor = heights[2 * i] / 170
@@ -424,6 +380,8 @@ def main(trousers_only=False, heads_only=False):
                     groups.append(eye)
 
             def mesh(transform):
+                if key.startswith("hair"):
+                    return [player_hair.surface(model, texture, transform)]
                 return [surface for group in groups for surface in surfaces(group, texture, transform)]
 
             emit(key+".md3", encode(key, mesh(head_motion)))
@@ -434,6 +392,16 @@ def main(trousers_only=False, heads_only=False):
                 def uncovered_face(part):
                     return follow(open_face(fit(part), i//2), "face")
                 emit("open/"+key+".md3", encode(key, mesh(uncovered_face)))
+
+        if i < 6 and not (heads_only or trousers_only):
+            for style in range(4):
+                key = f"hair{i}_{style}"
+                emit_head(key, hair(i, style))
+                for number, color in enumerate(CAT["hair_colors"]):
+                    emit(f"{key}_{number}.png", player_hair.paint(style, tuple(color["rgb"])))
+        if hair_only:
+            print(i, family, "hair", flush=True)
+            continue
 
         parts = figure(family, female)
         if trousers_only:
@@ -502,17 +470,8 @@ def main(trousers_only=False, heads_only=False):
                         "brow": shade(col, 0.43),
                     }
                 emit(f"{key}_{tone}.png", paint(palette))
-        if i < 6:
-            for style in range(4):
-                key = f"hair{i}_{style}"
-                emit_head(key, hair(i, style))
-                for number, color in enumerate(CAT["hair_colors"]):
-                    col = color["rgb"]
-                    emit(
-                        f"{key}_{number}.png", paint({"hair": col, "hairlight": shade(col, 1.13)}, "combed")
-                    )
         print(i, family, flush=True)
-    if trousers_only or heads_only:
+    if trousers_only or heads_only or hair_only:
         data = json.loads(provenance.read_bytes())
         data["sha256"].update(output)
         provenance.write_bytes((json.dumps(data, indent=2) + "\n").encode())
@@ -554,5 +513,6 @@ if __name__ == "__main__":
     subset = parser.add_mutually_exclusive_group()
     subset.add_argument("--trousers-only", action="store_true", help="Rebake only the leg surfaces and their hashes")
     subset.add_argument("--heads-only", action="store_true", help="Update the six humanoid head families and their hashes")
+    subset.add_argument("--hair-only", action="store_true", help="Rebuild only the fitted hair and its six color variants")
     args = parser.parse_args()
-    main(args.trousers_only, args.heads_only)
+    main(args.trousers_only, args.heads_only, args.hair_only)

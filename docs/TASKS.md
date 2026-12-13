@@ -1,10 +1,14 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.65** - 2026-12-13.
+Documentation version: **5.18.66** - 2026-12-13.
+
+## 5.18.66 - Hairstyle review (#1029)
+
+Compare the four haircuts from front to back, check color changes and inspect the fit under helmets in CA1029-01. Preserve the author's approved facial features and gauntlets.
 
 ## 5.18.65 - Gauntlets, metals and faces (#1027)
 
-Review the gauntlet cuffs, smooth metal finishes and the portrait eye relief and nose profiles in CA1027-01.
+The author confirmed the gauntlets and facial work. Check the remaining metal finishes in CA1027-01.
 
 ## 5.18.64 - Equipment surface review (#1025)
 
