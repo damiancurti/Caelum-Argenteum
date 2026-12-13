@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Caelum Argenteum · Estudio de modelos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101417;color:#e9e4d8;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1900px;margin:auto;padding:clamp(14px,2.6vw,48px)}button,select,a{color:inherit;background:#1e252a;border:1px solid #40515b;border-radius:6px;padding:.57em .88em;cursor:pointer;font:inherit;text-decoration:none}
+button:hover,select:hover,a:hover{border-color:#d3ac70}button[aria-pressed=true],.active{background:#e2c18c;color:#16181a;border-color:#e2c18c}
+header,nav,.choice,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.choice{justify-content:start;gap:7px}
+small{font-size:13px;letter-spacing:2.6px;color:#d8ad72}h1{font:400 clamp(30px,4vw,53px) Georgia,serif;letter-spacing:-1px;margin:8px 0 16px}
+nav{margin:10px 0 20px}section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}section.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{background:#1c2429;margin:0;overflow:hidden;border-radius:8px;border:1px solid #39434b}figcaption{padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+section.far .photo img{object-fit:none}
+section.far .photo{height:clamp(175px,34vh,500px)}
+figcaption span{font-size:14px;color:#c2c6c6}
+.photo{height:clamp(300px,56vh,860px);width:100%;display:block;padding:0;border:0;overflow:hidden;cursor:zoom-in;border-radius:0;background:#22282d}
+img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}section.pair .photo{height:auto;aspect-ratio:1.42}
+footer{color:#a8b8bf;font-size:14px;padding-top:16px;align-items:flex-start}
+p{margin:0;max-width:70ch}dialog{background:#0e1113;color:#eee;padding:0;border:1px solid #454e55;max-width:98vw;max-height:98vh;border-radius:9px}
+dialog::backdrop{background:#000c}dialog img{max-height:87vh;max-width:96vw;object-fit:contain}dialog div{padding:8px 14px}
+kbd{border:1px solid #44555f;border-radius:4px;padding:0 5px;color:#d4d4ce}
+@media(max-width:1000px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:auto;aspect-ratio:.72}section.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){section.pair{grid-template-columns:1fr}body{font-size:14px}section{gap:6px}figcaption{padding:8px}figcaption span{font-size:12px}button,select,a{padding:.5em}small{font-size:11px}select{max-width:65vw}}
+</style></head>
+<body><main><header><div><small>CAELUM ARGENTEUM · GZDOOM 4.14.2</small><h1 id="title"></h1></div><div class="choice"><a id="detail" href="#niveles">Niveles de detalle</a><a id="surface" href="#materiales" hidden>Piel, pelo y plumas</a></div></header>
+<nav><div class="choice"><button id="back" aria-label="Anterior">←</button><select id="model" aria-label="Modelo"></select><button id="next" aria-label="Siguiente">→</button></div><div class="choice" id="angles"></div></nav>
+<section id="grid" aria-live="polite"></section>
+<footer><p id="note"></p><p>Hacé clic para ampliar y usá <kbd>←</kbd> <kbd>→</kbd> para cambiar. <kbd>Esc</kbd> cierra la ampliación.</p></footer>
+<dialog id="zoom"><img alt=""><div class="choice"><button id="less">←</button><button id="more">→</button><button id="close">Cerrar</button><span id="caption"></span></div></dialog></main>
+<script src="subjects.js"></script>
+<script>
+const $=id=>document.getElementById(id), list=$('model'),grid=$('grid'),zoom=$('zoom');
+const troops=[['guard','Guardia',[3084,1928,924]],['mandinga','Mandinga',[18766,6048,2527]]];
+let pair=false,view=0,items=[],enlarged=0;
+function scene(){
+ pair=location.hash!=='#niveles'&&window.subjects.length>0;
+ $('surface').hidden=window.subjects.length===0;
+ $('surface').classList.toggle('active',pair);$('detail').classList.toggle('active',!pair);
+ $('title').textContent=pair?'Superficies de las criaturas':'Cuatro niveles de detalle';
+ items=pair?window.subjects:troops;view=pair?1:0;
+ list.replaceChildren(...items.map(([k,n],i)=>new Option(n,i)));
+ $('angles').replaceChildren(...(pair?['Cuerpo','Rostro','Tres cuartos']:['Tres cuartos','Perfil','Rostro','1.024','2.048','4.096']).map((label,i)=>{
+  let b=document.createElement('button');b.textContent=label;b.onclick=()=>{view=i;draw()};return b;}));
+ grid.classList.toggle('pair',pair);
+ draw();
+}
+function draw(){
+ const [key,name,counts]=items[list.selectedIndex];
+ const far=!pair&&view>=3;
+ grid.classList.toggle('far',far);
+ $('note').textContent=pair?'Misma pose, malla y cámara. Los materiales se probaron en una sala fija de GZDoom. La campaña conserva el aspecto original.':far?'Las cuatro versiones se muestran a la distancia elegida. Cada píxel de la captura ocupa un píxel de la página. Hacé clic para ver el encuadre completo.':'Las cuatro versiones se muestran de cerca para inspeccionar los detalles. Los números de arriba cambian la distancia real de la cámara en unidades del mapa.';
+ const desc=pair?['Original','Propuesta']:['Completo','Medio','Bajo','Sprite 2D'];
+ const ranges=['Hasta 1.024','> 1.024 a 2.048','> 2.048 a 4.096','Más de 4.096'];
+ Array.from($('angles').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
+ grid.replaceChildren(...desc.map((title,i)=>{
+  const f=document.createElement('figure'),c=document.createElement('figcaption'),b=document.createElement('button'),im=new Image();
+  im.src=(pair?'materials/':'detail/')+key+'-'+view+'-'+i+'.png';
+  im.alt=name+' · '+title;b.className='photo';b.onclick=()=>show(i);b.append(im);
+  c.innerHTML='<strong>'+title+'</strong><span>'+(pair?name:ranges[i])+'</span>';f.append(c,b);
+  if(!pair){const info=document.createElement('figcaption');info.textContent=i===3?'Imagen direccional':counts[i].toLocaleString('es-AR')+' triángulos';f.append(info)}
+  return f;
+ }));
+}
+function show(i){let pictures=grid.querySelectorAll('img');enlarged=(i+pictures.length)%pictures.length;let it=pictures[enlarged];zoom.querySelector('img').src=it.src;$('caption').textContent=it.alt;if(!zoom.open)zoom.showModal()}
+function move(d){if(zoom.open){show(enlarged+d);return}list.selectedIndex=(list.selectedIndex+d+items.length)%items.length;draw()}
+$('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('less').onclick=()=>move(-1);$('more').onclick=()=>move(1);$('close').onclick=()=>zoom.close();
+zoom.querySelector('img').onclick=()=>zoom.close();list.onchange=draw;
+addEventListener('keydown',e=>{if(e.target===list&&!zoom.open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+addEventListener('hashchange',scene);scene();
+</script></body></html>
