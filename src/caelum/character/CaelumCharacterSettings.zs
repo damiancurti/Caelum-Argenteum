@@ -70,14 +70,11 @@ class CaelumCharacterSettings : StaticEventHandler
         profile.SkinTone=e.Args[0];
         int packed=e.Args[1];
         if(profile.Race==CaelumConstants.RACE_BEAST_MAN)profile.BeastForm=packed%CaelumAppearance.FORM_COUNT;
-        else
-        {
-            packed/=CaelumAppearance.FORM_COUNT;
-            profile.Face=packed%CaelumAppearance.FACE_COUNT;
-            packed/=CaelumAppearance.FACE_COUNT;
-            profile.HairStyle=packed%CaelumAppearance.HAIR_COUNT;
-            profile.HairColor=packed/CaelumAppearance.HAIR_COUNT;
-        }
+        packed/=CaelumAppearance.FORM_COUNT;
+        profile.Face=packed%CaelumAppearance.FACE_COUNT;
+        packed/=CaelumAppearance.FACE_COUNT;
+        profile.HairStyle=packed%CaelumAppearance.HAIR_COUNT;
+        profile.HairColor=profile.Race==CaelumConstants.RACE_BEAST_MAN?0:packed/CaelumAppearance.HAIR_COUNT;
         profile.AppearanceEditSerial++;
         user.UpdateWorldCarbineVisual();
     }

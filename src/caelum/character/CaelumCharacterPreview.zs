@@ -65,34 +65,43 @@ class CaelumCharacterPreview : Object ui
     void Turn(int direction) { Rotation=(Rotation+direction+8)%8; }
     void ToggleWalking() { Walking=!Walking;Reset(); }
 
-    void Draw(double centerX,double floorY,double zoom)
+    void Layer(String folder,String piece,double x,double y,double extent)
+    {
+        let texture=TexMan.CheckForTexture(folder..piece..String.Format("_%d.png",Rotation));
+        if(!texture.IsValid())return;
+        double pixels=Screen.GetHeight()/600.0;
+        Screen.DrawTexture(texture,false,(x-extent/2)*pixels,(y-extent/2)*pixels,
+            DTA_DestWidthF,extent*pixels,DTA_DestHeightF,extent*pixels);
+    }
+
+    void Draw(double left,double width,double floorY,double zoom)
     {
         if(Frame==null)Reset();
         if(Frame==null)return;
-        let body=GetDefaultByType("CaelumPlayer");
-        TextureID texture; bool flip; Vector2 scale;
+        int id=CaelumAppearance.Identity(Race,Sex,BeastForm);
         int pose=CaelumAppearance.PoseFor(Frame.sprite,Frame.Frame);
-        int visual=CaelumAppearance.SpriteFor(Race,Sex,BeastForm,SkinTone,pose,Gloved);
-        if(visual<0)return;
-        [texture,flip,scale]=Frame.GetSpriteTexture(Rotation*2,0,
-            CaelumAppearance.ScaleFor(Race,Sex,BeastForm,ActorHeight>0?ActorHeight:body.Height,Gloved),visual,pose%26);
-        if(!texture.IsValid())return;
-        let size=TexMan.GetScaledSize(texture);
-        // La escala corporal es la misma del mundo; el zoom sólo encuadra el visor.
-        double pixels=Screen.GetHeight()/600.0;
-        Screen.DrawTexture(texture,false,centerX*pixels,floorY*pixels,
-            DTA_DestWidthF,size.X*scale.X*zoom*pixels,
-            DTA_DestHeightF,size.Y*scale.Y*zoom*pixels,DTA_FlipX,flip);
-        int head=CaelumAppearance.HeadSprite(Race,Sex,SkinTone,Face,HairStyle,HairColor);
-        if(head<0)return;
-        int group;Vector2 displacement;
-        [group,displacement]=CaelumAppearanceDetailsRegistry.Anchor(Sex,Gloved,pose);
-        [texture,flip,scale]=Frame.GetSpriteTexture(Rotation*2,0,scale,head,group);
-        if(!texture.IsValid())return;
-        size=TexMan.GetScaledSize(texture);
-        Screen.DrawTexture(texture,false,(centerX+displacement.X*scale.X*zoom)*pixels,
-            (floorY+displacement.Y*scale.Y*zoom)*pixels,
-            DTA_DestWidthF,size.X*scale.X*zoom*pixels,
-            DTA_DestHeightF,size.Y*scale.Y*zoom*pixels,DTA_FlipX,flip);
+        int group; Vector3 center;
+        [group,center]=CaelumPaintedPlayer.HeadPose(id,pose);
+        double height=ActorHeight>0?ActorHeight:GetDefaultByType("CaelumPlayer").Height;
+        double unit=Min(zoom*height,296.0)/CaelumAppearanceRegistry.StandingHeight(id,Gloved);
+        double x=left+width*0.23;
+        String folder=String.Format("graphics/caelum/creator/%d/",id);
+        // Las vistas de cuerpo tienen dos píxeles por unidad y el suelo en la fila 368.
+        Layer(folder,String.Format("b%d_%d",pose,Gloved?3:SkinTone),x,floorY-88*unit,192*unit);
+        // El punto de unión usa la misma proyección que la malla en cada paso y giro.
+        double angle=-45.0*Rotation;
+        double hx=x+(Sin(angle)*center.X-Cos(angle)*center.Y)*unit;
+        double hy=floorY-center.Z*unit;
+        String facePart=String.Format("f%d_%d",Face,SkinTone);
+        String hairPart=String.Format("h%d_%d",HairStyle,id>=6?SkinTone:HairColor);
+        bool hasHair=id<6 || HairStyle>0;
+        Layer(folder,facePart,hx,hy,64*unit);
+        if(hasHair)Layer(folder,hairPart,hx,hy,64*unit);
+        // Retrato de detalle con las mismas capas y orientación que la figura.
+        double side=Min(300.0,width*0.55);
+        double cx=left+width*0.705;
+        Layer(folder,"shoulders",cx,278,side);
+        Layer(folder,facePart,cx,278,side);
+        if(hasHair)Layer(folder,hairPart,cx,278,side);
     }
 }

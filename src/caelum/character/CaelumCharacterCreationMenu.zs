@@ -176,10 +176,11 @@ class CaelumCharacterCreationMenu : ListMenu
         if(Page==CaelumAppearance.PAGE)
         {
             AppearanceRow=Clamp(AppearanceRow,0,AppearanceRows()-1);
-            if(AppearanceRow==1 && Race==CaelumConstants.RACE_BEAST_MAN)
+            bool beast=Race==CaelumConstants.RACE_BEAST_MAN;
+            if(AppearanceRow==1 && beast)
                 BeastForm=Wrap(BeastForm+direction,CaelumAppearance.FORM_COUNT);
-            else if(AppearanceRow==1)Face=Wrap(Face+direction,CaelumAppearance.FACE_COUNT);
-            else if(AppearanceRow==2)HairStyle=Wrap(HairStyle+direction,CaelumAppearance.HAIR_COUNT);
+            else if(AppearanceRow==(beast?2:1))Face=Wrap(Face+direction,CaelumAppearance.FACE_COUNT);
+            else if(AppearanceRow==(beast?3:2))HairStyle=Wrap(HairStyle+direction,CaelumAppearance.HAIR_COUNT);
             else if(AppearanceRow==3)HairColor=Wrap(HairColor+direction,CaelumAppearance.HAIR_COLOR_COUNT);
             else SkinTone=Wrap(SkinTone+direction,CaelumAppearance.TONE_COUNT);
             return;
@@ -549,16 +550,19 @@ class CaelumCharacterCreationMenu : ListMenu
             || players[consoleplayer].mo!=EditSubject))Close();
     }
 
-    int AppearanceRows(){return Race==CaelumConstants.RACE_BEAST_MAN?2:4;}
+    int AppearanceRows(){return 4;}
 
     void DrawAppearancePage()
     {
         AppearanceRow=Clamp(AppearanceRow,0,AppearanceRows()-1);
         for(int row=0;row<AppearanceRows();row++)
         {
-            String label=row==0?"CA_APPEARANCE_TONE":Race==CaelumConstants.RACE_BEAST_MAN?"CA_APPEARANCE_FORM":
+            bool beast=Race==CaelumConstants.RACE_BEAST_MAN;
+            String label=row==0?"CA_APPEARANCE_TONE":beast?
+                (row==1?"CA_APPEARANCE_FORM":row==2?"CA_APPEARANCE_FACE":"CA_APPEARANCE_COAT"):
                 row==1?"CA_APPEARANCE_FACE":row==2?"CA_APPEARANCE_HAIR":"CA_APPEARANCE_HAIR_COLOR";
-            String value=row==0?CaelumAppearance.ToneKey(Race,SkinTone):Race==CaelumConstants.RACE_BEAST_MAN?CaelumAppearance.FormKey(BeastForm):
+            String value=row==0?CaelumAppearance.ToneKey(Race,SkinTone):beast?
+                (row==1?CaelumAppearance.FormKey(BeastForm):String.Format(row==2?"CA_APPEARANCE_BEAST_FACE_%d":"CA_APPEARANCE_COAT_%d",row==2?Face:HairStyle)):
                 String.Format(row==1?"CA_APPEARANCE_FACE_%d":row==2?"CA_APPEARANCE_HAIR_%d":"CA_APPEARANCE_HAIR_COLOR_%d",row==1?Face:row==2?HairStyle:HairColor);
             int color=AppearanceRow==row?Font.CR_GOLD:Font.CR_WHITE;
             double y=144+row*66;
@@ -579,7 +583,7 @@ class CaelumCharacterCreationMenu : ListMenu
         profile.FirstClass=FirstClass;profile.SecondClass=SecondClass;
         let stats=new("CaelumDerivedStats");
         Preview.ActorHeight=stats.GetActorHeightForTier(profile.GetSizeTier());
-        Preview.Draw(ContextLeft()+ContextWidth()/2,433,4.1);
+        Preview.Draw(ContextLeft(),ContextWidth(),433,4.1);
     }
 
     void PointerLayout(bool draw)

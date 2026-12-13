@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `e3b3d214871a4920dd6582b23fe794a7f68ddc3a95e3cb73d1dae67b197a3ef8`. Locations include every definition; the last one per language wins.
+SHA-256: `7f32a9324a8b8e59fd8c93d9e8977479ee3f8b5a0e96231e135f151ef4fdccd9`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -21,7 +21,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_AIR | 4 | CA_AIR_STATE_BREATHLESS | CA_AIR_STATE_TIRED |
 | CA_AMMUNITION | 1 | CA_AMMUNITION_SHOTGUN | CA_AMMUNITION_SHOTGUN |
 | CA_AMULET | 4 | CA_AMULET_EMERALD | CA_AMULET_TOPAZ |
-| CA_APPEARANCE | 37 | CA_APPEARANCE_FACE | CA_APPEARANCE_WALK |
+| CA_APPEARANCE | 62 | CA_APPEARANCE_BEAST_FACE_0 | CA_APPEARANCE_WALK |
 | CA_ARCANA | 5 | CA_ARCANA_CUPS_REVEAL | CA_ARCANA_WANDS_REVEAL |
 | CA_ARCANE | 2 | CA_ARCANE_CLOUD_CAST | CA_ARCANE_SUN_CAST |
 | CA_ARENA | 20 | CA_ARENA_ASK | CA_ARENA_YOUR_TEAM |

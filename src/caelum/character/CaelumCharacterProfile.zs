@@ -21,7 +21,8 @@ class CaelumCharacterProfile : Object
     {
         if(AppearanceRevision>=CaelumAppearance.REVISION)return;
         if(AppearanceRevision<1){SkinTone=0;BeastForm=0;}
-        if(AppearanceRevision<2){Face=0;HairStyle=0;HairColor=0;}
+        // Las versiones anteriores no mostraban cara ni peinado en las formas animales.
+        if(AppearanceRevision<2 || Race==CaelumConstants.RACE_BEAST_MAN){Face=0;HairStyle=0;HairColor=0;}
         AppearanceRevision=CaelumAppearance.REVISION;
     }
 

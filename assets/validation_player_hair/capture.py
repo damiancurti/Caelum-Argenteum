@@ -21,7 +21,7 @@ def capture(game, out, trial):
     for race in range(3):
         for sex in range(2):
             form = race * 2 + sex
-            for style in range(4):
+            for style in range(8):
                 for angle in ((0, 1, 3, 6) if race == 0 else (1, 6)):
                     shot(f"hair{form}-{style}-{angle}",
                          f"HAIR form={form} style={style} color=1 turn={angle}",
@@ -30,6 +30,7 @@ def capture(game, out, trial):
             commands.append(["netevent outfit_form 1", "wait 4"])
         commands.append(["netevent outfit_race", "wait 4"])
 
+    commands.append(["netevent outfit_select 0 0 1", "wait 4"])
     for step in range(6):
         color = (step + 1) % 6
         shot(f"color{color}", f"HAIR form=0 style=0 color={color} turn=1", "netevent outfit_angle 1")
@@ -52,7 +53,7 @@ def capture(game, out, trial):
                 raise ValueError(f"Unexpected state in {path.name}: {visible}")
     if expected:
         raise ValueError(f"Missing frames: {list(expected)}")
-    print("64 hairstyle views, six tints and four fitted helmets")
+    print("128 hairstyle views, six tints and four fitted helmets")
 
 
 if __name__ == "__main__":

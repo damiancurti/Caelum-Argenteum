@@ -127,34 +127,29 @@ def heads(identity):
             tree,frame=rig(sample)
             paths={(layer,style,tint):strip(folder/f"{layer}{group}_{style}_{tint}.png",parts,centers[sample])
                    for layer,style,tint,parts in layers(identity,tree,frame)}
-            for look,tone,face,style,color in looks(identity):
-                fp=paths["f",face,tone]
-                hp=paths.get(("h",style,color))
-                code="V"+bank(look)
+            for (layer,choice,tint),path in paths.items():
+                code="V"+bank(layer_index(identity,layer,choice,tint))
                 for i in range(8):
-                    hair=f' Patch "{hp}", {-i*HEAD_CELL}, 0' if hp else ""
-                    out.write(f'Sprite "{code}{chr(65+group)}{i+1}", {HEAD_CELL}, {HEAD_CELL} {{ Offset {HEAD_CELL//2}, {HEAD_CELL//2} YScale 1.2 Patch "{fp}", {-i*HEAD_CELL}, 0{hair} }}\n')
+                    out.write(f'Sprite "{code}{chr(65+group)}{i+1}", {HEAD_CELL}, {HEAD_CELL} {{ Offset {HEAD_CELL//2}, {HEAD_CELL//2} YScale 1.2 Patch "{path}", {-i*HEAD_CELL}, 0 }}\n')
     return target.relative_to(SRC).as_posix(),centers,groups
 
 
-def looks(identity):
-    for tone in range(3):
-        for face in range(8):
-            for style in range(8):
-                base=((identity*3+tone)*8+face)*8+style
-                if identity<6:
-                    for color in range(6):
-                        yield base*6+color,tone,face,style,color
-                else:
-                    yield 6*3*8*8*5+base,tone,face,style,tone
+def layer_index(identity,layer,choice,tint):
+    if layer=="f":
+        return (identity*8+choice)*3+tint
+    if identity<6:
+        return 14*8*3+(identity*8+choice)*6+tint
+    return 14*8*3+6*8*6+((identity-6)*7+choice-1)*3+tint
 
 
 def registry(poses):
     lines=["// Variantes de los mismos modelos en el renderizador por software.",
            "class CaelumAppearanceDetailsRegistry : Actor", "{", "    States", "    {", "    Spawn:"]
     for identity in range(14):
-        for index,*_ in looks(identity):
-            lines.extend([f"    Look{index}:",f"        V{bank(index)} A 1;"])
+        letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:max(poses[identity][2])+1]
+        for layer,choice,tint,_ in layers(identity,"players",0):
+            index=layer_index(identity,layer,choice,tint)
+            lines.extend([f"    Look{index}:",f"        V{bank(index)} {letters} 1;"])
     lines.extend(["        Stop;", "    }", "}"])
     (SRC/"caelum/character/CaelumAppearanceDetailsRegistry.zs").write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
     source=["// Puntos de unión y giros tomados de los mismos modelos del cuerpo y la cabeza.",

@@ -28,9 +28,11 @@ def bake(identity):
     centers, _, groups = head_poses(identity)
     # Idle and walking all use orientation zero, with per-frame neck motion.
     assert not any(groups[:4])
-    for layer, style, tone, parts in layers(identity, "players", 0):
-        views(folder, f"{layer}{style}_{tone}", parts, centers[0], 6, SIZE//2)
     base = f"b{identity}"
+    # Test against the collar before compositing the independent head layers.
+    collar = part("players", base+"_shirt", "@occlude", 0)
+    for layer, style, tone, parts in layers(identity, "players", 0):
+        views(folder, f"{layer}{style}_{tone}", [collar, *parts], centers[0], 6, SIZE//2)
     for pose in range(4):
         body = [part("players", base+"_"+piece, base, pose)
                 for piece in ("shirt", "trousers", "belt", "boots")]
