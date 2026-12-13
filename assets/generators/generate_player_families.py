@@ -76,34 +76,8 @@ def animal_head(family, female):
         steps=8 if 153<a[0]<161 else 1
         fine.extend([tuple(v+(w-v)*k/steps for v,w in zip(a,b)) for k in range(steps)])
     m.loft(j,"fur",[*fine,skull[-1]],76,sculpt=carve)
-    if family == "jaguar":
-        # Place rosettes in skull coordinates, preserving their shape in profile.
-        levels = [
-            (146, 3, 6.7, 0.55),
-            (149.5, 2, 9.4, 0.84),
-            (154.2, 0.8, 10.7, 1),
-            (159, -0.3, 11.3, 1.03),
-            (163.5, -1.2, 10.25, 0.98),
-            (166.5, -1.8, 8, 0.80),
-            (168, -2.2, 3.7, 0.43),
-        ]
-
-        def coat(t, z):
-            _, cx, rx, ry = [np.interp(z, [v[0] for v in levels], [v[k] for v in levels]) for k in range(4)]
-            return (cx + (rx + 0.12) * cos(t), (width * ry + 0.15) * sin(t), z)
-
-        for row, (z0, count) in enumerate(((153.3, 12), (157.0, 14), (161.8, 14), (165, 10))):
-            for i in range(count):
-                t = (i + 0.45 * (row % 2)) * 2 * pi / count
-                if cos(t) > 0.67 and z0 < 160:
-                    continue
-                for angle, span in ((0.15, 2.32), (3.25, 1.55)):
-                    arc = []
-                    for a in np.linspace(angle, angle + span, 5):
-                        angle_t = t + (0.095 + 0.019 * (i % 2)) * cos(a)
-                        z = z0 + (1.11 + 0.20 * (i % 3)) * sin(a)
-                        arc.append((*coat(angle_t, z), 0.35, 0.32))
-                    m.sweep(j, "mark", arc, 6)
+    # The jaguar's rosettes belong to the coat texture. The small marks
+    # on the whisker pads below are part of the muzzle on all cats.
     m.sweep(
         j,
         "fur",

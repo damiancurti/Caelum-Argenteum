@@ -275,7 +275,7 @@ def fur(form, variant, tone):
     tuft = np.exp(-((z-147)/5.8)**2)*ramp(.56,.96,np.cos(angle))
     coat = mix(dye, cream, tuft*.66)
     coat *= (1+.62*(grain-1))*(.78+.09*np.cos(angle)+.07*np.sin(z*.51))[...,None]
-    # Let the modeled rosettes define the darkest jaguar markings.
+    # Blend the jaguar study into the spotted coat while keeping its gold tone.
     if index==3:
         front = mix(front, dye, .34)
     weight = (1-ramp(1.03,1.75,abs(angle)))*ramp(147.7,154,z)*(1-ramp(166.4,168.5,z))
