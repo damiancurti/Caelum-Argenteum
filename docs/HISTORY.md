@@ -4,7 +4,7 @@ Documentation version: **5.18.64** - 2026-12-12.
 
 ## 5.18.64 - Equipment materials (#1025)
 
-The author requested a modest increase in realism for weapons and armor. Six original surface studies supply the new diffuse grain and material-specific reflections. The portrait review uses the same equipment finishes as the game. Author visual acceptance is pending under CA1025-01.
+The author requested a modest increase in realism for weapons and armor. Six original surface studies supply the new diffuse grain and material-specific reflections. The portrait review uses the same equipment finishes as the game. GZDoom review prompted a second pass to retain the steel engraving and give the blue robe more fabric detail. The 141 fitted texture registrations preserve the original coverage and tier reflection masks. [Native comparison and verification](../assets/validation_equipment_materials/results.json). Author visual acceptance is pending under CA1025-01.
 
 ## 5.18.63 - Handle registration and two-hand poses (#1022)
 

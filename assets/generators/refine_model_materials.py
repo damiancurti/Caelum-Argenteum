@@ -316,11 +316,30 @@ def generate(check=False):
             if existing.is_file():
                 with Image.open(existing) as mask:
                     inlay = mask.convert("L")
+            # The navy robe panel occupies just eight texels on the 512px fitted atlas.
+            # Give its existing UVs more yarn detail at close range.
+            scale = 4 if gear and source.stem.split("_t")[0] == "a1_0" else 1
+            if scale > 1:
+                size = (im.width * scale, im.height * scale)
+                alpha = im.getchannel("A").resize(size, Image.Resampling.NEAREST)
+                im = im.resize(size, Image.Resampling.BICUBIC)
+                im.putalpha(alpha)
+                if inlay is not None:
+                    inlay = inlay.resize(size, Image.Resampling.NEAREST)
             response = (inlay.copy() if inlay else Image.new("L", im.size)) if gear else None
             if gear:
-                for material, box in cells:
-                    kind = "wool" if source.stem.startswith("a1_0") and material == "navy" else surface_kind(material)
+                for material, rect in cells:
+                    box = tuple(coordinate * scale for coordinate in rect)
+                    kind = surface_kind(material)
+                    if scale > 1 and material == "navy":
+                        kind = "wool"
                     if kind:
+                        # Recover the existing chasing and seams at a lower contrast.
+                        if kind in ("steel", "iron", "leather"):
+                            original = im.crop(box)
+                            finish(im, box, material, family)
+                            strength = .74 if kind == "steel" else .48
+                            im.paste(Image.blend(original, im.crop(box), strength), box)
                         paint(im, box, kind, response, inlay)
                     else:
                         finish(im, box, material, family)

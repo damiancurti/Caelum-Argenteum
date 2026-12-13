@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.64** - 2026-12-12.
 
-Art checks: CA1021-01, CA1022-01, CA1025-01 pending.
+Pending: CA1021-01/CA1022-01/CA1025-01.
 
 5.18.55–61 accepted 2026-12-01. Models/sprites, inventory, scenery, fauna and siege checks: HISTORY.
 

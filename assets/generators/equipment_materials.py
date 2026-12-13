@@ -69,6 +69,13 @@ def paint(image, box, kind, response=None, inlay=None):
     trim = np.asarray(inlay.crop(box), dtype=np.float32)/255 if inlay is not None else 0.
     # The darkest oxides take less light, and the engraved tier trim keeps its authored value.
     delta = field * contrast * (.36 + .40*value/255) * (1 - .76*trim)
+    if kind == "steel":
+        # A broad satin reflection reads on facets even under a sector's ambient light.
+        # Dynamic highlights still come from the separate native reflection map.
+        y, x = np.ogrid[:tile.height, :tile.width]
+        band = .51*(x+.5)/tile.width + .87*(y+.5)/tile.height
+        sheen = np.exp(-((band-.56)/.18)**2)
+        delta += (sheen-.29) * (17 + .09*value) * (1-.48*trim)
     rgba[:, :, :3] = np.rint(np.clip(rgb + delta[:, :, None], 0, 255))
     image.paste(Image.fromarray(rgba), box)
     if response is not None:
