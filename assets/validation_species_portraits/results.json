@@ -8,7 +8,9 @@
     "geometry": {
       "heads": 576,
       "coats": 224,
-      "unchanged_geometry_samples": 37200,
+      "preserved_surface_frame_samples": 37200,
+      "jaguar_models_without_overlays": 96,
+      "removed_arcs_per_jaguar": 86,
       "deterministic_skins": 288,
       "human_portrait_bank": "unchanged"
     },
@@ -83,15 +85,28 @@
       }
     },
     "matches_previous_projection": true,
-    "byte_identical_sprite_strips_and_creator_layers": 12288
+    "byte_identical_sprite_strips_and_creator_layers": 12288,
+    "checked_head_attachments": 1302
+  },
+  "jaguar_review_against_first_5_18_68_build": {
+    "changed_package_entries": {
+      "anchors": 1,
+      "models": 96,
+      "creator": 736,
+      "sprites": 1080
+    },
+    "other_package_entries_changed": 0,
+    "preserved_jaguar_frame_samples": 4464,
+    "preserved_all_retained_uvs": true,
+    "unchanged_jaguar_coat_textures": 48
   },
   "release": {
     "verified_crc_sha256_manifest": true,
     "unique_files": 58292,
     "archives": {
       "caelum_argenteum.ipk3": {
-        "bytes": 1884076768,
-        "sha256": "d0e7a468f58f84d622037e728c3568b551f172a1559aec9339de18deb2d3d6cf",
+        "bytes": 1884076832,
+        "sha256": "791fda53871bb6c120b8bf1636bdddab42c2c71a06924988de0bed9a804ac7fa",
         "entries": 24664
       },
       "caelum_art.pk3": {
@@ -100,8 +115,8 @@
         "entries": 13675
       },
       "caelum_appearance.pk3": {
-        "bytes": 1989069431,
-        "sha256": "fd9c7b04ef4dbb9977ba4265ff27cb8bc12273d403e0c708f460e7c385317b94",
+        "bytes": 1899603623,
+        "sha256": "009faf8566857649ee1246573f6d544397fd6f787211358c995f439cdb38756f",
         "entries": 19953
       }
     }
@@ -117,5 +132,5 @@
     "creator": "All 14 bodies and four full eight-angle turns."
   },
   "review": "The comparison uses face 1 on male bodies and face 8 on female bodies at the same angle in both releases. No full campaign run or visual inspection of every combination.",
-  "author_acceptance": "Pending CA1033-01"
+  "author_acceptance": "Initial portrait review positive. CA1033-01 awaits confirmation of the jaguar correction."
 }

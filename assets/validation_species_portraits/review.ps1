@@ -1,8 +1,8 @@
 # Compare matched native screenshots from two versions of the same fitting room.
 param([Parameter(Mandatory)][string]$Before, [Parameter(Mandatory)][string]$After,
-      [Parameter(Mandatory)][string]$Creator)
+      [Parameter(Mandatory)][string]$Creator, [string]$FirstPortraits, [string]$FirstAngles, [string]$Angles)
 $ErrorActionPreference = 'Stop'
-& (Join-Path $PSScriptRoot '../validation_adult_appearance/sheets.ps1') -Portraits $After -Creator $Creator -OutputDirectory $PSScriptRoot
+. (Join-Path $PSScriptRoot '../validation_adult_appearance/sheets.ps1') -Portraits $After -Creator $Creator -OutputDirectory $PSScriptRoot
 $labels = @('Caelith','Duende','Lobo','Oso','Puma','Jaguar')
 $page = [System.Drawing.Bitmap]::new(1352,2084)
 $canvas = [System.Drawing.Graphics]::FromImage($page)
@@ -33,6 +33,28 @@ foreach ($sex in 0..1) {
     }
 }
 $page.Save((Join-Path $PSScriptRoot 'comparacion.jpg'),[System.Drawing.Imaging.ImageFormat]::Jpeg)
+if ($FirstPortraits -and $FirstAngles -and $Angles) {
+    $detail = [System.Drawing.Bitmap]::new(1520,1068)
+    $graphics = [System.Drawing.Graphics]::FromImage($detail)
+    $graphics.Clear([System.Drawing.Color]::FromArgb(22,30,35))
+    $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    # Compare the same tones and angles on both builds of the material patch.
+    foreach ($row in 0..1) {
+        $portraitDir = @($FirstPortraits,$After)[$row]
+        $angleDir = @($FirstAngles,$Angles)[$row]
+        $y = $row*532
+        $graphics.DrawString(@('Antes   /   Jaguar','Ahora   /   Jaguar')[$row],$font,$ink,12,$y+6)
+        foreach ($column in 0..2) {
+            $file = @("$portraitDir/p12-0.png","$angleDir/face13-1.png","$angleDir/face12-2.png")[$column]
+            $target = [System.Drawing.Rectangle]::new(10+502*$column,$y+42,494,482)
+            $source = [System.Drawing.Rectangle]::new(531,146,424,414)
+            Add-ReviewCapture $graphics $file $target $source
+        }
+    }
+    $detail.Save((Join-Path $PSScriptRoot 'jaguar.jpg'),[System.Drawing.Imaging.ImageFormat]::Jpeg)
+    $graphics.Dispose()
+    $detail.Dispose()
+}
 $font.Dispose()
 $ink.Dispose()
 $canvas.Dispose()

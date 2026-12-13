@@ -172,6 +172,8 @@ For #1033 retain the sculpted eyelids, eye curvature, nasal profiles, pointed
 ears and animal silhouettes. The iris belongs on the eye surface. Skin and
 directional fur must continue around the temples and nape. Animal muzzle,
 nose leather and whisker pads use separate areas of the material study.
+The jaguar's rosettes come entirely from its coat texture. Keep the whisker
+pads distinct and leave the surface of the head free of raised rings.
 
 The player's base outfit is simple clothing with no fixed armor or weapons
 painted into the body. Preserve the approved plain shirt, trousers and boots

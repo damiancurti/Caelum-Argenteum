@@ -4,7 +4,7 @@ Documentation version: **5.18.68** - 2026-12-13.
 
 ## 5.18.68 - Species portrait review (#1033)
 
-Compare the new facial skin, eyelids, nose, cheek fur and nape from the front and side. Confirm the creator and model viewer agree under CA1033-01.
+Under CA1033-01, confirm the corrected jaguar shows only the coat's own markings in the creator and model viewer.
 
 ## 5.18.67 - Appearance review (#1031)
 

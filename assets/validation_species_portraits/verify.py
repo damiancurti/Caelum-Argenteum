@@ -1,4 +1,4 @@
-"""Prove the species rewrap only changes texture coordinates on animated models."""
+"""Check the species rewrap and removal of the jaguar's raised rosettes."""
 from pathlib import Path
 import argparse
 import json
@@ -33,8 +33,36 @@ def geometry(data):
     return result, frames
 
 
+def jaguar_mesh(data, original):
+    # The old 5.18.67 jaguar exceeded the surface limit. Rejoin its two
+    # surfaces so vertex and triangle order can be compared after the cut.
+    offset = struct.unpack_from("<I", data, 100)[0]
+    points, triangles = [], []
+    base = 0
+    for _ in range(struct.unpack_from("<I", data, 84)[0]):
+        _, _, _, frames, _, count, n, tri, _, _, xyz, size = struct.unpack_from("<4s64s10I", data, offset)
+        points.append(np.frombuffer(data, "<i2", 4*frames*count, offset+xyz).reshape(frames, count, 4))
+        triangles.append(np.frombuffer(data, "<i4", 3*n, offset+tri).reshape(n, 3) + base)
+        base += count
+        offset += size
+    points = np.concatenate(points, axis=1)
+    triangles = np.vstack(triangles)
+    if original:
+        # Measured on the 5.18.67 head. The neck and skull precede the 86
+        # isolated arcs. Each has five rows of seven vertices and two caps.
+        start = 78 + 1619
+        stop = start + 86 * 37
+        inside = (triangles >= start) & (triangles < stop)
+        assert np.array_equal(inside.any(axis=1), inside.all(axis=1))
+        assert inside.all(axis=1).sum() == 86 * 60
+        triangles = triangles[~inside.any(axis=1)]
+        triangles[triangles >= stop] -= stop - start
+        points = np.concatenate((points[:, :start], points[:, stop:]), axis=1)
+    return points, triangles
+
+
 def check(previous):
-    heads = coats = samples = 0
+    heads = coats = samples = jaguars = 0
     with ZipFile(previous) as archive:
         for path in archive.namelist():
             match = MATCH.fullmatch(path)
@@ -43,14 +71,20 @@ def check(previous):
             old, new = archive.read(path), (SRC/path).read_bytes()
             before, frames = geometry(old)
             after, _ = geometry(new)
-            assert old != new and before == after, path
+            if match[2] == "head" and int(match[3]) in (12, 13):
+                prior = jaguar_mesh(old, True)
+                current = jaguar_mesh(new, False)
+                assert all(np.array_equal(a, b) for a, b in zip(prior, current)), path
+                jaguars += 1
+            else:
+                assert old != new and before == after, path
             heads += match[2]=="head"
             coats += match[2]=="mane"
             samples += frames
         for path in archive.namelist():
             if path.startswith("models/caelum/portraits/") and not path.endswith("/"):
                 assert archive.read(path)==(SRC/path).read_bytes(), path
-    assert (heads, coats)==(576,224)
+    assert (heads, coats, jaguars) == (576, 224, 96)
     checked = 0
     for i in range(2,14):
         for face in range(8):
@@ -59,7 +93,8 @@ def check(previous):
                 path = SRC/"filter/game-doom/models/caelum/players"/(key+".png")
                 assert png(texture(key))==path.read_bytes(), key
                 checked += 1
-    print(json.dumps(dict(heads=heads, coats=coats, unchanged_geometry_samples=samples,
+    print(json.dumps(dict(heads=heads, coats=coats, preserved_surface_frame_samples=samples,
+                          jaguar_models_without_overlays=jaguars, removed_arcs_per_jaguar=86,
                           deterministic_skins=checked, human_portrait_bank="unchanged"), indent=2))
 
 
