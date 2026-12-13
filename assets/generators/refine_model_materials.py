@@ -11,6 +11,7 @@ import re
 import numpy as np
 from PIL import Image
 
+from equipment_materials import paint, surface_kind
 from character_mesh_frames import ROOT, read_model
 from generate_enemy_textiles import bounds
 from sculpted_character_art import MATERIALS
@@ -115,32 +116,19 @@ def surface_relief(kind, size):
     return np.clip((values - np.median(values)) / max(high-low, 1), -.85, .85)
 
 
-def model_detail(image, box, material, face):
-    kind = role(material)
-    if face:
-        if material not in ("skin", "cheek", "lip", "ear", "nose", "ivory", "iris"):
-            return
-        kind = "skin"
-    elif kind not in ("chased", "leather", "wood"):
+def face_detail(image, box, material):
+    if material not in ("skin", "cheek", "lip", "ear", "nose", "ivory", "iris"):
         return
     tile = np.array(image.crop(box))
     rgb = tile[:, :, :3].astype(np.float32)
-    relief = surface_relief(kind, (tile.shape[1], tile.shape[0]))[:, :, None]
-    if face:
-        # V already encodes the lighting of the sculpted surface. Soften the
-        # shadow ramp and retain local hue, including the Caelith skin colours.
-        shade = np.linspace(0, 1, tile.shape[0], dtype=np.float32)[:, None, None]
-        if material in ("ivory", "iris"):
-            rgb *= (.89 + .10 * shade) if material == "ivory" else (1.08 - .17 * shade)
-        else:
-            rgb *= 1 + .18 * shade + .15 * relief
-            if material in ("cheek", "lip", "ear"):
-                rgb += np.array([6, -1, -2], dtype=np.float32) * (1 - shade)
+    relief = surface_relief("skin", (tile.shape[1], tile.shape[0]))[:, :, None]
+    shade = np.linspace(0, 1, tile.shape[0], dtype=np.float32)[:, None, None]
+    if material in ("ivory", "iris"):
+        rgb *= (.89 + .10 * shade) if material == "ivory" else (1.08 - .17 * shade)
     else:
-        # Modulate existing finishes so polished silver, gold and dark iron
-        # keep their tier colour and the existing specular map stays registered.
-        amplitude = {"chased": 32, "leather": 28, "wood": 34}[kind]
-        rgb += amplitude * relief * (.4 + rgb / 255)
+        rgb *= 1 + .18 * shade + .15 * relief
+        if material in ("cheek", "lip", "ear"):
+            rgb += np.array([6, -1, -2], dtype=np.float32) * (1 - shade)
     tile[:, :, :3] = np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
     image.paste(Image.fromarray(tile), box)
 
@@ -263,40 +251,133 @@ def groups():
         yield path, 0, [(n,rect) for rect,n in mats.items()]
 
 
+def equipment_regions():
+    from generate_ground_equipment_tiers import bindings, surfaces, select, art_name
+
+    records = json.loads((ART / "worn_equipment_904/MODULES.json").read_bytes())
+    ground = {}
+    for rec in records:
+        if rec["category"] not in ("weapon", "armor"):
+            continue
+        folder = (SRC / rec["source"]).parent.name
+        design = ART / "inventory_models_647" / folder / "DESIGN.json"
+        if not design.is_file():
+            continue
+        for material, info in json.loads(design.read_bytes()).get("materials", {}).items():
+            if not isinstance(info, dict) or "texture" not in info:
+                continue
+            kind = surface_kind(material)
+            if material == "navy" and folder == "armor_torso":
+                kind = "wool"
+            if kind:
+                ground.setdefault(SRC / info["texture"], {})[tuple(info["rect_pixels"])] = kind
+    tier_sources = {}
+    for folder, model, tier in sorted(set(bindings().values())):
+        if folder == "shields":
+            continue
+        parts = surfaces(f"models/caelum/inventory/{folder}/{model}.md3")
+        for index, (finish, _) in select(parts, tier, model, folder).items():
+            shader = parts[index][1]
+            tier_sources[art_name(shader, finish)] = SRC / shader
+    return ground, tier_sources
+
+
+def output(path, data, check):
+    if path.is_file() and path.read_bytes() == data:
+        return
+    if check:
+        raise ValueError(f"Stale equipment finish: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def png(im):
+    out = BytesIO()
+    im.save(out, "PNG", compress_level=6)
+    return out.getvalue()
+
+
 def generate(check=False):
     count = 0
     cached = {}
+    ground, tier_sources = equipment_regions()
+    declarations = []
     for source, family, cells in groups():
         target = OUTPUT / source.relative_to(SRC)
         face = source.parent == MODELS / "players" and source.name.startswith("head")
         gear = source.parent == MODELS / "players/gear" and source.name.startswith(("w", "a"))
+        origin = tier_sources.get(source.stem) if source.parent.name == "ground_tiers" else source
+        regions = ground.get(origin, {})
+        if gear or regions:
+            with Image.open(source) as original:
+                im = original.convert("RGBA")
+            existing = source.with_stem(source.stem + "_spec")
+            inlay = None
+            if existing.is_file():
+                with Image.open(existing) as mask:
+                    inlay = mask.convert("L")
+            # The navy robe panel occupies just eight texels on the 512px fitted atlas.
+            # Give its existing UVs more yarn detail at close range.
+            scale = 4 if gear and source.stem.split("_t")[0] == "a1_0" else 1
+            if scale > 1:
+                size = (im.width * scale, im.height * scale)
+                alpha = im.getchannel("A").resize(size, Image.Resampling.NEAREST)
+                im = im.resize(size, Image.Resampling.BICUBIC)
+                im.putalpha(alpha)
+                if inlay is not None:
+                    inlay = inlay.resize(size, Image.Resampling.NEAREST)
+            response = (inlay.copy() if inlay else Image.new("L", im.size)) if gear else None
+            if gear:
+                for material, rect in cells:
+                    box = tuple(coordinate * scale for coordinate in rect)
+                    kind = surface_kind(material)
+                    if scale > 1 and material == "navy":
+                        kind = "wool"
+                    if kind:
+                        # Recover the existing chasing and seams at a lower contrast.
+                        if kind in ("steel", "iron", "leather"):
+                            original = im.crop(box)
+                            finish(im, box, material, family)
+                            strength = .74 if kind == "steel" else .48
+                            im.paste(Image.blend(original, im.crop(box), strength), box)
+                        paint(im, box, kind, response, inlay)
+                    else:
+                        finish(im, box, material, family)
+            else:
+                # UV rectangles on replacement SurfaceSkin pages use the same coordinates as the source shader.
+                for box, kind in regions.items():
+                    paint(im, box, kind, inlay=inlay)
+            output(target, png(im), check)
+            if gear:
+                output(target.with_stem(target.stem + "_spec"), png(response), check)
+                if inlay is None:
+                    stem = source.relative_to(SRC).with_suffix("").as_posix()
+                    declarations.append(f'material texture "{stem}.png" {{ specular "{stem}_spec.png" glossiness 32 specularlevel 1.2 }}')
+            count += 1
+            continue
         digest = sha256(source.read_bytes()).digest()
         if source.parent.name=="ground_tiers":
             digest += sha256(source.with_stem(source.stem+"_spec").read_bytes()).digest()
-        key = digest, family, face, gear, tuple((m,tuple(b)) for m,b in cells)
+        key = digest, family, face, tuple((m,tuple(b)) for m,b in cells)
         if key not in cached:
             with Image.open(source) as original:
                 im = original.convert("RGBA")
             base = im.copy() if source.parent.name=="ground_tiers" else None
             for material, box in cells:
-                if not face:
-                    finish(im,box,material,family)
-                if face or gear:
-                    model_detail(im, box, material, face)
+                if face:
+                    face_detail(im, box, material)
+                else:
+                    finish(im, box, material, family)
             if base is not None:
                 with Image.open(source.with_stem(source.stem+"_spec")) as mask:
                     im = Image.composite(im,base,mask.convert("L"))
             out = BytesIO()
             im.save(out,"PNG",compress_level=6)
             cached[key] = out.getvalue()
-        expected = cached[key]
-        if check:
-            if target.read_bytes()!=expected:
-                raise ValueError(f"Stale painted finish: {target}")
-        else:
-            target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(expected)
+        output(target, cached[key], check)
         count += 1
+    output(SRC / "caelum/data/equipment_surface_response.gldefs",
+           ("\n".join(sorted(declarations)) + "\n").encode(), check)
     print(f"{count} registered model skins {'verified' if check else 'painted'}")
 
 if __name__=="__main__":

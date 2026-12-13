@@ -183,7 +183,7 @@ def check(out, pairs, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
-    parser.add_argument("--material-trial", action="store_true", help="Apply the optional folklore-inspired face and equipment study.")
+    parser.add_argument("--material-trial", action="store_true", help="Show the optional portrait study with the current game equipment.")
     parser.add_argument("--portraits", action="store_true", help="Open a close-up of the human face variants.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
     parser.add_argument("--output", type=Path, default=ROOT / "build/modular-fitting-room")
@@ -202,14 +202,18 @@ def main():
     if args.game is None:
         # The same open art patch can revise a registered mesh between reviews.
         catalogue = (ROOT / "assets/source/art/worn_equipment_904/MODULES.json").read_bytes()
-        cached = ROOT / "build/fitting-releases" / (version + "-" + hashlib.sha256(catalogue).hexdigest()[:12])
+        gear = ROOT / "src/filter/game-doom/models/caelum/players/gear"
+        finishes = {p.relative_to(ROOT / "src").as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in sorted(gear.glob("*.png"))}
+        identity = hashlib.sha256(catalogue + json.dumps(finishes, sort_keys=True).encode()).hexdigest()[:12]
+        cached = ROOT / "build/fitting-releases" / (version + "-" + identity)
         manifest = folder / "MANIFEST.json"
         if cached.exists() or not manifest.is_file():
             folder = cached
         else:
             digests = {r["path"]: r["sha256"] for r in json.loads(manifest.read_bytes())["files"]}
-            if any(digests.get("models/caelum/players/gear/" + r["module"] + ".md3") != r["sha256"]
-                   for r in json.loads(catalogue)):
+            meshes = {"models/caelum/players/gear/" + r["module"] + ".md3": r["sha256"] for r in json.loads(catalogue)}
+            if any(digests.get(path) != digest for path, digest in (meshes | finishes).items()):
                 folder = cached
     game = args.game or folder / "caelum_argenteum.ipk3"
     if args.game is None and not game.is_file():

@@ -1,0 +1,19 @@
+{
+  "issue": 1025,
+  "source": "Original OpenAI ImageGen surface studies generated for Caelum Argenteum on 2026-12-12.",
+  "file": "samples.png",
+  "sha256": "f9fd03ef5f43955da1a7db9b0440713698d5adce069126b159013b85404cc584",
+  "layout": [
+    [
+      "brushed steel",
+      "blackened iron",
+      "walnut"
+    ],
+    [
+      "saddle leather",
+      "linen",
+      "wool"
+    ]
+  ],
+  "use": "The deterministic equipment painter samples luminance. The model atlas supplies the palette, tier inlay, alpha and UVs."
+}
