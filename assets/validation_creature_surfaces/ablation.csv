@@ -1,0 +1,17 @@
+session,step,census,mode,frames_overlay,skin_overlay,intervals,fps,p95_ms,p99_ms,max_ms,over_40_ms,tics_s,end_health,end_x_sum,end_y_sum,both_markers_match
+repeatNativeA,1,1590,control,original,original,25,5.88,234.29,240.24,240.24,25,35.07,1421137,-24899172.74,-17284925.98,True
+repeatNativeA,2,1590,control,original,original,31,7.21,182.94,210.66,210.66,31,34.85,1421137,-24899172.74,-17284925.98,True
+repeatTiersA,1,1590,control,original,original,67,16.24,147.95,251.77,251.77,47,36.89,1421137,-24899172.74,-17284925.98,True
+repeatTiersA,2,1590,control,original,original,62,15.47,233.85,316.47,316.47,33,37.6,1421137,-24899172.74,-17284925.98,True
+repeatTiersB,1,1590,control,original,original,13,3.31,386.59,386.59,386.59,13,36.23,1421137,-24899172.74,-17284925.98,True
+repeatTiersB,2,1590,control,original,original,62,15.2,167.95,254.25,254.25,44,36.92,1421137,-24899172.74,-17284925.98,True
+repeatNativeB,1,1590,control,original,original,24,5.85,216.23,239.39,239.39,24,35.32,1421137,-24899172.74,-17284925.98,True
+repeatNativeB,2,1590,control,original,original,27,6.26,205.64,213.82,213.82,27,34.78,1421137,-24899172.74,-17284925.98,True
+onlyA,1,1590,control,original,original,15,3.59,323.23,323.23,323.23,15,35.27,1421137,-24899172.74,-17284925.98,True
+onlyA,2,1590,control,original,original,28,6.45,209.62,215.09,215.09,28,35.12,1421137,-24899172.74,-17284925.98,True
+repeatNativeC,1,1590,control,original,original,16,4.0,319.51,319.51,319.51,16,35.9,1421137,-24899172.74,-17284925.98,True
+repeatNativeC,2,1590,control,original,original,14,3.3,429.97,429.97,429.97,14,34.56,1421137,-24899172.74,-17284925.98,True
+onlyB,1,1590,control,original,original,23,5.64,220.54,252.31,252.31,23,35.07,1421137,-24899172.74,-17284925.98,True
+onlyB,2,1590,control,original,original,29,6.75,197.7,203.59,203.59,29,34.87,1421137,-24899172.74,-17284925.98,True
+timerDetail,1,1590,control,original,original,29,7.11,251.02,266.44,266.44,29,36.67,1421137,-24899172.74,-17284925.98,True
+timerClass,1,1590,control,original,original,14,3.59,354.07,354.07,354.07,14,35.54,1421137,-24899172.74,-17284925.98,True

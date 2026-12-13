@@ -147,7 +147,14 @@ parser.add_argument(
 parser.add_argument(
     "--reference", type=Path, help="5.18.71 IPK3 used to restore one subsystem"
 )
+parser.add_argument(
+    "--classify-only",
+    action="store_true",
+    help="Compute #1042 tiers without switching models",
+)
 args = parser.parse_args()
+if args.classify_only and not args.troop_detail:
+    parser.error("Use --classify-only with --troop-detail")
 if args.restore and (not args.reference or args.check_groups or args.save):
     parser.error("Supply --reference for an isolated restore without checks or saving")
 if args.formation and args.front:
@@ -270,8 +277,16 @@ with zipfile.ZipFile(game) as z:
 
         body = "caelum/actors/CaelumCombatActor.zs"
         scripts[body] = tier_script(scripts.get(body) or read(body))
+        if args.classify_only:
+            needle = "        TrialTier=tier;"
+            if scripts[body].count(needle) != 1:
+                raise ValueError("Tier assignment anchor moved")
+            scripts[body] = scripts[body].replace(needle, needle + "\n        return;")
     if args.timers:
-        from timers1040 import instrument_all
+        from timers1040 import SCOPES, instrument_all
+
+        if args.troop_detail and args.time_only and not args.thermal_profile:
+            SCOPES.append(("actors/CaelumCombatActor", "UpdateTier"))
 
         report = instrument_all(
             scripts, read, start, end, folder, not args.time_only, args.thermal_profile
@@ -519,6 +534,7 @@ finally:
             profile=args.profile,
             front=args.front,
             troop_detail=args.troop_detail,
+            classify_only=args.classify_only,
             formation=args.formation,
             restore=args.restore,
         ),
