@@ -57,6 +57,12 @@ def capture(game, out, portraits):
                 raise ValueError(f"Unexpected visible state for {name}: {state}")
     if expected:
         raise ValueError(f"Missing views: {list(expected)}")
+    for form in range(2):
+        for face in range(4):
+            detail = out / f"eyes{form}-{face}.png"
+            normal = out / f"face{form}-{face}-1.png"
+            if detail.read_bytes() == normal.read_bytes():
+                raise ValueError(f"Eye zoom did not change the portrait of {form}/{face}")
     print("14 paired fittings, nine tier examples, two outfit changes, 24 face views, eight eye close-ups and the gauntlet shortcut")
 
 

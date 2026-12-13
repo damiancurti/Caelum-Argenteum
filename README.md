@@ -10,7 +10,7 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 Open the [equipment viewer](assets/validation_held_grips/Materiales.cmd) on Windows. Space pauses or resumes the tour. A and D select a weapon, T changes its tier and Z zooms in. Press F9 for the giant gauntlets on both hands and C for the full outfit. V selects torso armor, H helmets, M gloves and B boots. [Compare the smooth metal panels and tier finishes in GZDoom](assets/validation_equipment_fit/equipo.jpg).
 
-Press F7 or open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for the eight human faces. F4 changes the face, F2 and F3 switch bodies, F6 changes skin tone and the arrows turn the head. [Compare eye relief and nose profiles](assets/validation_equipment_fit/rostros.jpg). F8 shows the shotgun. The [standard fitting room](assets/validation_v5_18_15/Exhibicion.cmd) uses the regular game skins.
+Press F7 or open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for the [eight human faces](assets/validation_equipment_fit/rostros.jpg). F4 changes the face, F2 and F3 switch bodies, F6 changes skin tone and the arrows turn the head. Press Z for a [close look at the eye sockets and lids](assets/validation_equipment_fit/ojos.jpg). F8 shows the shotgun. The [standard fitting room](assets/validation_v5_18_15/Exhibicion.cmd) uses the regular game skins.
 
 The author approved all seven checks for 5.18.55–5.18.61 on 2026-12-01. The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
 

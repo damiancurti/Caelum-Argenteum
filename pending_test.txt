@@ -16,5 +16,5 @@ Expected: steel catches a restrained highlight, iron stays dark, wood grain foll
 
 CA1027-01 | 5.18.65 | #1027 | Worn gauntlets, metal and eye relief
 Prerequisites: GZDoom 4.14.2 and the review checkout.
-Open assets/validation_held_grips/Materiales.cmd. Use F9 to select the giant gauntlets, turn the character and switch the outfit with C. Check armor with V and alternate tiers with T. Press F7 for portraits. Cycle the faces with F4, turn with the arrows and change the human body with F2/F3.
+Open assets/validation_held_grips/Materiales.cmd. Use F9 to select the giant gauntlets, turn the character and switch the outfit with C. Check armor with V and alternate tiers with T. Press F7 for portraits and Z to zoom in on the eyes. Cycle the faces with F4, turn with the arrows and change the human body with F2/F3.
 Expected: the two cuffs surround the forearms, the fingers point away from the wrists and ordinary gloves reappear after switching back. Metal panels have no repeating zigzag. Nose size varies across the four faces. The eye curves gently inside its lids without a second painted eye.

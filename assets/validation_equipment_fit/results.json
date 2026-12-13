@@ -1,0 +1,91 @@
+{
+  "issue": 1027,
+  "version": "5.18.65",
+  "date": "2026-12-13",
+  "release": {
+    "game_sha256": "27628a7bd7b91d882cb82aa485c5abc53397f2d9403d2572d924af167ccf27da",
+    "art_sha256": "05fac8c642aee9945cdeef0d107ae2ee19757bfb35cd0ef4967a318c8be10882",
+    "source_members_checked": 41561,
+    "portrait_trial_sha256": "71581b8a15c37284fad5ccefa11a5e43c46816a148266a6688f7e4e1a4473bd7",
+    "identical_trial_builds": 2
+  },
+  "static_checks": {
+    "hand_samples": 2604,
+    "max_fingertip_to_hand_distance_change_cm": 0.0073,
+    "head_meshes": 144,
+    "eye_frame_samples": 13392,
+    "pupil_projection_from_corner_chord_cm": [
+      0.5022,
+      1.4208
+    ],
+    "neutral_nose_tip_x_by_body_cm": {
+      "0": [
+        13.578125,
+        12.21875,
+        14.046875,
+        14.953125
+      ],
+      "1": [
+        13.578125,
+        12.21875,
+        14.046875,
+        14.953125
+      ],
+      "2": [
+        13.734375,
+        12.359375,
+        14.21875,
+        15.140625
+      ],
+      "3": [
+        13.734375,
+        12.359375,
+        14.21875,
+        15.140625
+      ],
+      "4": [
+        19.765625,
+        19.09375,
+        20.40625,
+        21.625
+      ],
+      "5": [
+        19.171875,
+        18.546875,
+        19.796875,
+        20.984375
+      ]
+    },
+    "fitted_armor_meshes": 364,
+    "helmet_body_pairs": 56,
+    "helmet_rays": 9894,
+    "portrait_heads_checked": 48,
+    "first_person_layers": 974,
+    "material_registrations": 141,
+    "tier_masks": 86,
+    "project_validation": "passed",
+    "dialogue_index": "passed"
+  },
+  "isolated_native_checks": {
+    "engine": "GZDoom 4.14.2",
+    "renderer": "Vulkan, NVIDIA GeForce RTX 3070 Ti",
+    "production_fitting_room_views": 58,
+    "portrait_trial_fitting_room_views": 58,
+    "each_fitting_room_run": {
+      "gauntlet_body_forms": 14,
+      "tier_examples": 9,
+      "outfit_transitions": 2,
+      "human_face_views": 24,
+      "eye_closeups": 8,
+      "portrait_to_gauntlet_shortcut": 1
+    },
+    "additional_portrait_skin_tone_and_turn_views": 40,
+    "worn_tier_frames": 141
+  },
+  "references": {
+    "rostros.jpg": "Registered human portrait study, front, 30 and 90 degree turns.",
+    "equipo.jpg": "Both giant gauntlets, outfit and three torso finishes.",
+    "ojos.jpg": "Eye detail camera in the portrait viewer, 30 degree turn."
+  },
+  "acceptance": "Pending author review, CA1027-01."
+}

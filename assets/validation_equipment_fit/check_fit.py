@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "assets/generators"))
 from character_mesh_frames import read_model
 from generate_fitted_armour import ART, MODELS, rest_key
+from sculpted_character_art import MATERIALS
 
 
 def positions(path):
@@ -46,13 +47,43 @@ def check_hands():
     return {"hand_samples": samples, "max_fingertip_to_hand_distance_change_cm": round(max_error, 4)}
 
 
+def material_mask(surface, material):
+    return (np.floor(surface.uv * [8, 4]) @ [1, 8]) == MATERIALS.index(material)
+
+
+def check_relief(face, eye, neutral):
+    # Pick the corners in the upright pose. Use those vertices in every animation,
+    # including frames where the head has turned or fallen to the ground.
+    rim = material_mask(eye, "dark")
+    edge = neutral.positions[0, rim]
+    corners = [edge[:, 1].argmin(), edge[:, 1].argmax()]
+    lids = [edge[:, 2].argmin(), edge[:, 2].argmax()]
+    ring = eye.positions[:, rim]
+    inner, outer = ring[:, corners].transpose(1, 0, 2)
+    low, high = ring[:, lids].transpose(1, 0, 2)
+    forward = np.cross(outer - inner, high - low)
+    forward /= np.linalg.norm(forward, axis=1, keepdims=True)
+    center = eye.positions[:, material_mask(eye, "pupil")].mean(axis=1)
+    relief = np.sum((center - (inner + outer) / 2) * forward, axis=1)
+    assert np.all(relief > 0), "The pupil must sit forward of the line between the two corners"
+    # The outer ring shares a closed boundary with the lids in the skin surface.
+    skin = {tuple(v): i for i, v in enumerate(face.positions[0])}
+    shared = [(i, skin[tuple(v)]) for i, v in enumerate(ring[0]) if tuple(v) in skin]
+    assert len(shared) == len(edge) // 2
+    eye_ids, lid_ids = zip(*shared)
+    assert np.array_equal(ring[:, eye_ids], face.positions[:, lid_ids])
+    return relief
+
+
 def check_heads():
     count = 0
     tips = {}
+    relief = []
     for identity in range(6):
         projections = []
         for variant in range(4):
             name = f"head{identity}_{variant}.md3"
+            neutral = read_model((MODELS / "players" / name).read_bytes())
             for bank, frames in (("players", 33), ("actions", 60)):
                 for cut in ("", "open", "tuck"):
                     surfaces = read_model((MODELS / bank / cut / name).read_bytes())
@@ -60,18 +91,16 @@ def check_heads():
                     assert all(len(s.positions) == frames for s in surfaces)
                     if bank == "players" and not cut:
                         projections.append(float(face.positions[0, :, 0].max()))
-                    for side, eye in ((-1, left), (1, right)):
-                        # Cornea vertices must describe a curved surface in every frame.
-                        xyz = eye.positions
-                        centered = xyz - xyz.mean(axis=1, keepdims=True)
-                        singular = np.linalg.svd(centered, compute_uv=False)
-                        assert np.all(singular[:, -1] > 0)
+                    for side, eye, rest in ((-1, left, neutral[-2]), (1, right, neutral[-1])):
+                        relief.extend(check_relief(face, eye, rest))
                         if bank == "players" and not cut:
-                            assert np.all(side*xyz[0, :, 1] > 0)
+                            assert np.all(side*eye.positions[0, :, 1] > 0)
                     count += 1
         assert len(set(projections)) == 4
         tips[str(identity)] = projections
-    return {"head_meshes": count, "neutral_nose_tip_x_by_body_cm": tips}
+    return {"head_meshes": count, "eye_frame_samples": len(relief),
+            "pupil_projection_from_corner_chord_cm": [round(float(f(relief)), 4) for f in (min, max)],
+            "neutral_nose_tip_x_by_body_cm": tips}
 
 
 if __name__ == "__main__":
