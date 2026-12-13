@@ -1,6 +1,6 @@
 # Caelum Argenteum - Sprite art direction
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
 
 ## Folklore model reference handoff for #453 (2026-11-12)
 
@@ -162,11 +162,18 @@ changes must preserve the hair's shading and alpha. The Caelith RGB choice
 applies to skin, not a restriction to RGB hair. Exact processed swatches belong
 to the shared asset catalog, not separate constants in UI or gameplay code.
 
-Four faces must represent four recognizably different individuals, not one face
+Each set of eight faces must represent eight recognizably different individuals, not one face
 with different expressions. Different jaw width, cheek volume, nose shape and
 facial proportions are useful art directions. Maintain the same attachment
 envelope so the hair and body remain reusable. Exact face designs are subject to
 visual review; these examples do not create named characters or biographies.
+
+For #1033 retain the sculpted eyelids, eye curvature, nasal profiles, pointed
+ears and animal silhouettes. The iris belongs on the eye surface. Skin and
+directional fur must continue around the temples and nape. Animal muzzle,
+nose leather and whisker pads use separate areas of the material study.
+The jaguar's rosettes come entirely from its coat texture. Keep the whisker
+pads distinct and leave the surface of the head free of raised rings.
 
 The player's base outfit is simple clothing with no fixed armor or weapons
 painted into the body. Preserve the approved plain shirt, trousers and boots

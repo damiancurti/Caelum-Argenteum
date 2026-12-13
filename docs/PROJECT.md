@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
+
+## 5.18.68 - Textured species portraits (#1033)
+
+The human portrait treatment now extends to Caelith and goblins. The four beast forms use registered fur and muzzle studies. Existing eye relief, nasal profiles and saved choices remain the reference for CA1033-01.
 
 ## 5.18.67 - Adult appearance choices (#1031)
 

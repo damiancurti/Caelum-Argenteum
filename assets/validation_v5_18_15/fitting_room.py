@@ -209,6 +209,14 @@ def main():
         gear = ROOT / "src/filter/game-doom/models/caelum/players/gear"
         finishes = {p.relative_to(ROOT / "src").as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in sorted(gear.glob("*.png"))}
+        # A second review of the same patch can change the head geometry.
+        # Use the registered model hashes so the viewer picks up those changes.
+        registry = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
+        finishes.update({path.removeprefix("src/"): digest
+                         for path, digest in json.loads(registry.read_bytes())["sha256"].items()
+                         if path.endswith(".md3") and Path(path).name.startswith(("head", "mane"))})
+        anchors = "caelum/data/CaelumPaintedPlayer.zs"
+        finishes[anchors] = hashlib.sha256((ROOT / "src" / anchors).read_bytes()).hexdigest()
         identity = hashlib.sha256(catalogue + json.dumps(finishes, sort_keys=True).encode()).hexdigest()[:12]
         cached = ROOT / "build/fitting-releases" / (version + "-" + identity)
         manifest = folder / "MANIFEST.json"

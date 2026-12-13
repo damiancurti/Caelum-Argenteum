@@ -1,5 +1,6 @@
 # Contact sheets of the native test captures. Use the same crop at every setting.
-param([Parameter(Mandatory)][string]$Portraits, [Parameter(Mandatory)][string]$Creator)
+param([Parameter(Mandatory)][string]$Portraits, [Parameter(Mandatory)][string]$Creator,
+      [string]$OutputDirectory = $PSScriptRoot)
 Add-Type -AssemblyName System.Drawing
 $names = @('Humano','Caelith','Duende','Lobo','Oso','Puma','Jaguar')
 $font = [System.Drawing.Font]::new('Segoe UI',16,[System.Drawing.FontStyle]::Bold)
@@ -41,7 +42,7 @@ foreach ($set in @('humanoides','bestias','creador')) {
             }
         }
     }
-    $page.Save((Join-Path $PSScriptRoot "$set.jpg"),[System.Drawing.Imaging.ImageFormat]::Jpeg)
+    $page.Save((Join-Path $OutputDirectory "$set.jpg"),[System.Drawing.Imaging.ImageFormat]::Jpeg)
     $canvas.Dispose()
     $page.Dispose()
 }

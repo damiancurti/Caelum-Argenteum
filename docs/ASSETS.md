@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
+
+## 5.18.68 - Skin and fur on the remaining player heads (#1033)
+
+The 12 nonhuman bodies use the same face slots, eye surfaces, profiles, motion banks and three tones as #1031. Caelith and goblins inherit the eye-free skin registration and age details from the human portrait bank. Caelith use the project RGB palette. Goblins use additional surface grain from the owned Pombero study. Pointed ears use their own cartilage samples. The four animal forms use the original #680 hair atlas and the new study in assets/source/art/player_families_903/SPECIES_STUDY.json, which records the exact ImageGen prompt, hash and feature positions. The source is a color and grain reference. The tips of the wolf ears come from the existing sculpt. The eyes, lids, jaw and nose remain modeled. The animal reference eyes are masked out before projecting the coat. The iris and reflection belong to the existing curved eye polygons.
+
+Rebuild the human portrait bank before the nonhuman material pass if the human inputs change. From assets/generators run generate_player_families.py --species-only and generate_player_action_motion.py --species-only. Run refine_model_materials.py to bind the registered finishes, then bake_player_sprites.py and bake_creator_portraits.py. The coordinates in species_portraits.py come from the neutral model, so the texture follows the surface through the fitted helmet variants and both animation banks. The unfiltered head images are retained as source palettes. Compare the [creator](../assets/validation_species_portraits/creador.jpg), [humanoid choices](../assets/validation_species_portraits/humanoides.jpg) and [four animal forms](../assets/validation_species_portraits/bestias.jpg).
 
 ## 5.18.67 - Adult appearances and creator views (#1031)
 

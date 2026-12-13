@@ -1,0 +1,136 @@
+{
+  "issue": 1033,
+  "version": "5.18.68",
+  "baseline": "5.18.67",
+  "engine": "GZDoom 4.14.2 on Windows 11",
+  "static": {
+    "project_validation_errors": [],
+    "geometry": {
+      "heads": 576,
+      "coats": 224,
+      "preserved_surface_frame_samples": 37200,
+      "jaguar_models_without_overlays": 96,
+      "removed_arcs_per_jaguar": 86,
+      "deterministic_skins": 288,
+      "human_portrait_bank": "unchanged"
+    },
+    "humanoid_projection": {
+      "head_meshes": 288,
+      "eye_frame_samples": 26784,
+      "pupil_projection_from_corner_chord_cm": [
+        0.5022,
+        1.4208
+      ],
+      "neutral_nose_tip_x_by_body_cm": {
+        "0": [
+          13.578125,
+          12.21875,
+          14.046875,
+          14.953125,
+          12.8125,
+          14.3125,
+          14.703125,
+          13.84375
+        ],
+        "1": [
+          13.578125,
+          12.21875,
+          14.046875,
+          14.953125,
+          12.8125,
+          14.3125,
+          14.703125,
+          13.84375
+        ],
+        "2": [
+          13.734375,
+          12.359375,
+          14.21875,
+          15.140625,
+          12.96875,
+          14.484375,
+          14.875,
+          14.0
+        ],
+        "3": [
+          13.734375,
+          12.359375,
+          14.21875,
+          15.140625,
+          12.96875,
+          14.484375,
+          14.875,
+          14.0
+        ],
+        "4": [
+          19.765625,
+          17.921875,
+          20.40625,
+          21.625,
+          18.734375,
+          20.765625,
+          21.28125,
+          20.109375
+        ],
+        "5": [
+          19.171875,
+          17.390625,
+          19.796875,
+          20.984375,
+          18.1875,
+          20.140625,
+          20.640625,
+          19.515625
+        ]
+      }
+    },
+    "matches_previous_projection": true,
+    "byte_identical_sprite_strips_and_creator_layers": 12288,
+    "checked_head_attachments": 1302
+  },
+  "jaguar_review_against_first_5_18_68_build": {
+    "changed_package_entries": {
+      "anchors": 1,
+      "models": 96,
+      "creator": 736,
+      "sprites": 1080
+    },
+    "other_package_entries_changed": 0,
+    "preserved_jaguar_frame_samples": 4464,
+    "preserved_all_retained_uvs": true,
+    "unchanged_jaguar_coat_textures": 48
+  },
+  "release": {
+    "verified_crc_sha256_manifest": true,
+    "unique_files": 58292,
+    "archives": {
+      "caelum_argenteum.ipk3": {
+        "bytes": 1884076832,
+        "sha256": "791fda53871bb6c120b8bf1636bdddab42c2c71a06924988de0bed9a804ac7fa",
+        "entries": 24664
+      },
+      "caelum_art.pk3": {
+        "bytes": 1577103360,
+        "sha256": "bb869c54850c2723165d33c8161c2ff2a962f22e15783564ea40a45f3dddebb9",
+        "entries": 13675
+      },
+      "caelum_appearance.pk3": {
+        "bytes": 1899603623,
+        "sha256": "009faf8566857649ee1246573f6d544397fd6f787211358c995f439cdb38756f",
+        "entries": 19953
+      }
+    }
+  },
+  "isolated_engine": {
+    "portraits_captures": 112,
+    "angles_captures": 36,
+    "creator_captures": 46,
+    "appearance_revision_2_to_3": "passed",
+    "saved_choices_checked": 8448,
+    "nonhuman_faces": 96,
+    "angles": "First tone facing forward, second in profile, third from the back for each nonhuman body.",
+    "creator": "All 14 bodies and four full eight-angle turns."
+  },
+  "review": "The comparison uses face 1 on male bodies and face 8 on female bodies at the same angle in both releases. No full campaign run or visual inspection of every combination.",
+  "author_acceptance": "Initial portrait review positive. CA1033-01 awaits confirmation of the jaguar correction."
+}

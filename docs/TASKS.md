@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
+
+## 5.18.68 - Species portrait review (#1033)
+
+Under CA1033-01, confirm the corrected jaguar shows only the coat's own markings in the creator and model viewer.
 
 ## 5.18.67 - Appearance review (#1031)
 
