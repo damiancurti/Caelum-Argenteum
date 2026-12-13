@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
 
 ## 5.18.60 - Appearance of placed scenery and materials (#1014)
 

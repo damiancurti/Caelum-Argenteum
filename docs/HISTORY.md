@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.67** - 2026-12-13.
+Documentation version: **5.18.68** - 2026-12-13.
+
+## 5.18.68 - Species skin and fur (#1033)
+
+The author requested more realistic facial textures while retaining the eyes, nose and other sculpted features. The changed material coordinates follow the existing head and fur models. The same material pass feeds the full figure, rotating portrait and sprite fallback.
+
+Project validation passed. The 37,200 animation samples retained their positions and normals. GZDoom 4.14.2 checked all 8,448 saved choices in isolation and produced 112 portraits, 36 additional views and 46 creator images. See the [matched comparison](../assets/validation_species_portraits/comparacion.jpg) and [test evidence](../assets/validation_species_portraits/results.json). Author review remains pending under CA1033-01.
 
 ## 5.18.67 - Adult faces, coats and preview alignment (#1031)
 
