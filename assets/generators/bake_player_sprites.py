@@ -20,8 +20,12 @@ def rig(sample):
 
 
 def part(folder,name,skin,frame):
+    portrait = name.startswith(("head0_", "head1_"))
+    if portrait:
+        folder="portraits/"+folder
+    material="portraits/players/" if portrait or skin in ("hskin0","hskin1","hskin2") else "players/"
     return ("models/caelum/"+folder+"/"+name+".md3",
-            "models/caelum/players/"+skin+".png" if skin!="@occlude" else skin,
+            "models/caelum/"+material+skin+".png" if skin!="@occlude" else skin,
             {},frame,(1.,1.,1.))
 
 
@@ -41,8 +45,6 @@ def bodies(job):
         tree,frame=rig(sample)
         parts=[part(tree,key+"_"+s,key,frame) for s in ("shirt","trousers","belt","boots")]
         parts.append(part(tree,key+("_gloves" if gloves else "_hands"),key if gloves else f"hskin{skin}",frame))
-        if identity>=6:
-            parts.append(part(tree,f"head{identity}_0",f"head{identity}_0_{tone}",frame))
         if sample<FRAMES:
             code=prefix+f"{identity*6+tone*2+frame//26:03}"
             # Existing carbine/shotgun states carry the ready, aimed and reload grip.
@@ -102,6 +104,20 @@ def strip(path,parts,anchor):
     return path.relative_to(SRC).as_posix()
 
 
+def layers(identity,tree,frame):
+    for face in range(8):
+        for tone in range(3):
+            stem=f"head{identity}_{face}"
+            yield "f",face,tone,[part(tree,stem,stem+f"_{tone}",frame)]
+    beast=identity>=6
+    for style in range(int(beast),8):
+        for color in range(3 if beast else 6):
+            stem=f"mane{identity}_{style}" if beast else f"hair{identity}_{style}"
+            skin=f"head{identity}_0_{color}" if beast else stem+f"_{color}"
+            yield "h",style,color,[part(tree,f"head{identity}_0","@occlude",frame),
+                                   part(tree,stem,skin,frame)]
+
+
 def heads(identity):
     centers,selected,groups=head_poses(identity)
     folder=OUT/f"head{identity}";folder.mkdir(exist_ok=True,parents=True)
@@ -109,38 +125,47 @@ def heads(identity):
     with target.open("w",encoding="utf8",newline="\n") as out:
         for group,sample in enumerate(selected):
             tree,frame=rig(sample)
-            anchor=centers[sample]
-            faces={}
-            hairs={}
-            for face in range(4):
-                for tone in range(3):
-                    stem=f"head{identity}_{face}"
-                    faces[face,tone]=strip(folder/f"f{group}_{face}_{tone}.png",
-                                          [part(tree,stem,stem+f"_{tone}",frame)],anchor)
-            for style in range(4):
-                for color in range(6):
-                    stem=f"hair{identity}_{style}"
-                    hairs[style,color]=strip(folder/f"h{group}_{style}_{color}.png",
-                        [part(tree,f"head{identity}_0","@occlude",frame),
-                         part(tree,stem,stem+f"_{color}",frame)],anchor)
-            for (face,tone),fp in faces.items():
-                for (style,color),hp in hairs.items():
-                    code="V"+bank(((((identity*3+tone)*4+face)*4+style)*6+color))
-                    for i in range(8):
-                        out.write(f'Sprite "{code}{chr(65+group)}{i+1}", {HEAD_CELL}, {HEAD_CELL} {{ Offset {HEAD_CELL//2}, {HEAD_CELL//2} YScale 1.2 Patch "{fp}", {-i*HEAD_CELL}, 0 Patch "{hp}", {-i*HEAD_CELL}, 0 }}\n')
+            paths={(layer,style,tint):strip(folder/f"{layer}{group}_{style}_{tint}.png",parts,centers[sample])
+                   for layer,style,tint,parts in layers(identity,tree,frame)}
+            for look,tone,face,style,color in looks(identity):
+                fp=paths["f",face,tone]
+                hp=paths.get(("h",style,color))
+                code="V"+bank(look)
+                for i in range(8):
+                    hair=f' Patch "{hp}", {-i*HEAD_CELL}, 0' if hp else ""
+                    out.write(f'Sprite "{code}{chr(65+group)}{i+1}", {HEAD_CELL}, {HEAD_CELL} {{ Offset {HEAD_CELL//2}, {HEAD_CELL//2} YScale 1.2 Patch "{fp}", {-i*HEAD_CELL}, 0{hair} }}\n')
     return target.relative_to(SRC).as_posix(),centers,groups
 
 
+def looks(identity):
+    for tone in range(3):
+        for face in range(8):
+            for style in range(8):
+                base=((identity*3+tone)*8+face)*8+style
+                if identity<6:
+                    for color in range(6):
+                        yield base*6+color,tone,face,style,color
+                else:
+                    yield 6*3*8*8*5+base,tone,face,style,tone
+
+
 def registry(poses):
+    lines=["// Variantes de los mismos modelos en el renderizador por software.",
+           "class CaelumAppearanceDetailsRegistry : Actor", "{", "    States", "    {", "    Spawn:"]
+    for identity in range(14):
+        for index,*_ in looks(identity):
+            lines.extend([f"    Look{index}:",f"        V{bank(index)} A 1;"])
+    lines.extend(["        Stop;", "    }", "}"])
+    (SRC/"caelum/character/CaelumAppearanceDetailsRegistry.zs").write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
     source=["// Puntos de unión y giros tomados de los mismos modelos del cuerpo y la cabeza.",
             "class CaelumPaintedPlayer : Actor", "{",
-            "    static int,Vector3 HeadPose(int id,int sample)", "    {"]
+            "    static clearscope int,Vector3 HeadPose(int id,int sample)", "    {"]
     rows=[]
     for name,centers,groups in poses:
         rows.extend((group,*center) for group,center in zip(groups,centers))
     source.extend(("        static const double pose[]={",
         ",\n".join("            "+",".join(f"{x:.3f}" for x in row) for row in rows),"        };",
-        f"        int k=(Clamp(id,0,5)*{FRAMES+GESTURES}+Clamp(sample,0,{FRAMES+GESTURES-1}))*4;",
+        f"        int k=(Clamp(id,0,13)*{FRAMES+GESTURES}+Clamp(sample,0,{FRAMES+GESTURES-1}))*4;",
         "        return int(pose[k]), (pose[k+1],pose[k+2],pose[k+3]);","    }",
         "    static int Gesture(int id,bool gloves,int tone,int frame)","    {",
         "        int index=((id*2+int(gloves))*3+tone)*3+frame/26;",
@@ -155,7 +180,7 @@ def registry(poses):
 def main(workers):
     jobs=[(i,g,t) for i in range(14) for g in (False,True) for t in range(3)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        poses=list(pool.map(heads,range(6)))
+        poses=list(pool.map(heads,range(14)))
         pages=list(pool.map(bodies,jobs))
     registry(poses)
     (DATA/"painted_players.textures").write_text("".join(f'#include "{p}"\n' for p in [*pages,*(s[0] for s in poses)]),encoding="utf8",newline="\n")

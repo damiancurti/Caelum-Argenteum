@@ -15,15 +15,22 @@ from sculpted_humanoid import FACE_PROFILES, skull_profile
 
 STUDIES = ART / "held_grips_1022"
 REGISTRY = json.loads((STUDIES / "FACES.json").read_bytes())
+ADULT_ART = ART / "player_families_903"
+ADULT = json.loads((ADULT_ART / "ADULT_STUDY.json").read_bytes())
 LOW, HIGH = 136.0, 171.0
 # The top and bottom cap fans can span a half-turn beyond the seam.
 UV_START, UV_PERIOD = .02, .64
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=None)
 def portrait(form, variant):
-    with Image.open(STUDIES / REGISTRY["sources"][int(variant != 0)]) as sheet:
-        if variant:
+    new = variant >= ADULT["first_variant"]
+    source = ADULT_ART / ADULT["source"] if new else STUDIES / REGISTRY["sources"][int(variant != 0)]
+    with Image.open(source) as sheet:
+        if new:
+            width, height = sheet.width // len(ADULT["rows"][form]), sheet.height // 2
+            x, y = (variant - ADULT["first_variant"]) * width, form * height
+        elif variant:
             width, height = sheet.width // 3, sheet.height // 2
             x, y = (variant - 1) * width, form * height
         else:
@@ -43,8 +50,9 @@ def ramp(lo, hi, x):
 
 
 def shape(form, variant, z):
-    width = (8.55 if form else 9.15) * [1, 0.94, 1.06, 0.985][variant]
-    jaw = (0.65 * 0.95 if form else 0.77) * [1, 0.89, 1.07, 0.94][variant]
+    proportions = FACE_PROFILES["proportions"][variant]
+    width = (8.55 if form else 9.15) * proportions["width"]
+    jaw = (0.65 * 0.95 if form else 0.77) * proportions["jaw"]
     rings = np.asarray(skull_profile(width, jaw))
     radius = np.interp(z, rings[:, 0], rings[:, 4])
     center = np.interp(z, rings[:, 0], rings[:, 1])
@@ -52,7 +60,7 @@ def shape(form, variant, z):
 
 
 def eye_width(form, variant):
-    return (4.3 if form else 4.6) * [1, 0.94, 1.06, 0.985][variant]
+    return (4.3 if form else 4.6) * FACE_PROFILES["proportions"][variant]["width"]
 
 
 def sample(pixels, u, v):
@@ -112,13 +120,15 @@ def face_texture(base, form, variant):
     theta = ((xx / (width - 1) - UV_START) / UV_PERIOD - 0.5) * 2 * np.pi
     z = HIGH - (HIGH - LOW) * yy / (height - 1)
     _, radius = shape(form, variant, z)
-    registration = REGISTRY["rows"][form][variant]
+    new = variant >= ADULT["first_variant"]
+    registration = (ADULT["rows"][form][variant - ADULT["first_variant"]]
+                    if new else REGISTRY["rows"][form][variant])
     lateral = np.sin(theta)*radius
     profile = FACE_PROFILES["noses"][variant]
     nose = (1-ramp(1.4, 3.5, np.abs(lateral)))*np.exp(-((z-153.6)/2.1)**2)
     u = registration["center"] + lateral * registration["eye_half"] / eye_width(form, variant)
     u += (u-registration["center"])*nose*(1/profile["width"]-1)
-    eye_level = 157.85 + form*.3 + (.35 if variant == 1 else 0)
+    eye_level = 157.85 + form*.3 + FACE_PROFILES["proportions"][variant]["eye_height"]
     v = np.interp(
         z - profile["height"]*nose,
         [
@@ -163,8 +173,10 @@ def face_texture(base, form, variant):
     )
     # Fold the photographed neck's broad colour variation around the nape.
     neck_v = 0.908 + 0.064 * (1.0 - np.clip((z - LOW) / 17.0, 0.0, 1.0))
-    neck_rgb = sample(source, 0.50 + 0.135 * np.sin(theta), neck_v) * color_scale
-    neutral = np.median(source[465:492, 208:304], axis=(0, 1)) * color_scale
+    # The high collars in the new sheet stop below the chin. Reuse the exposed neck study.
+    neck_source = portrait(form, 1) if new else source
+    neck_rgb = sample(neck_source, 0.50 + 0.135 * np.sin(theta), neck_v) * color_scale
+    neutral = np.median(neck_source[465:492, 208:304], axis=(0, 1)) * color_scale
     skin += (neck_rgb - neutral) * (0.66 * (1.0 - ramp(145.5, 152.0, z)))[:, :, None]
     # The helix and ear hollow come from the painted study, aligned to the existing ear.
     ear_source = portrait(form, 1)
@@ -181,7 +193,7 @@ def face_texture(base, form, variant):
     ear_blend = (1.0 - ramp(0.70, 1.0, boundary)) * 0.88
     skin += (ear * ear_tint - skin) * ear_blend[:, :, None]
     blend = (
-        (1.0 - ramp(0.96, 1.50, angle))
+        (1.0 - ramp(.75 if new else .96, 1.23 if new else 1.50, angle))
         * ramp(144.8, 147.8, z)
         * (1.0 - ramp(165.2, 168.2, z))
     )

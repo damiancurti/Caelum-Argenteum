@@ -240,7 +240,7 @@ def main():
         frames=''.join(chr(65+i) for i in range(len(groups[0])))
         for look in range(6*3*4*4*6):registry+=f'    Look{look}:\n        {prefix(look)} {frames} 1;\n'
         registry+='        Stop;\n    }\n}\n'
-        (ROOT/'src/caelum/character/CaelumAppearanceDetailsRegistry.zs').write_text(registry,encoding='utf-8')
+        (ROOT/'assets/source/art/appearance_5218/legacy_registry.zs').write_text(registry,encoding='utf-8')
         print(f'{count} small native head textures; {count//8} frames; {len(groups[0])} anchor groups per sex.')
     manifest={'issue':209,'generator':'assets/generators/generate_appearance_details.py','atlas_boxes':BOXES,'anchor_groups':groups,'pose_anchors':entries,'module_sha256':RECORDS}
     (ROOT/'assets/source/art/appearance_5218/DETAIL_REGISTRATION.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

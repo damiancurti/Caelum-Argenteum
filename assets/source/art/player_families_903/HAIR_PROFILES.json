@@ -2,9 +2,81 @@
   "issue": 1029,
   "description": "Original hair sculpt in the neutral player head space. Order follows CA_APPEARANCE_HAIR_0 through _3. Length is the extra fall at the nape. Angles are in radians.",
   "profiles": [
-    {"name": "short straight", "length": 2, "crown": 1.75, "part": -0.48, "sweep": 0.48, "curl": 0.0, "locks": 33},
-    {"name": "long straight", "length": 17, "crown": 2.1, "part": 0.09, "sweep": 0.24, "curl": 0.0, "locks": 34},
-    {"name": "short curly", "length": 2.6, "crown": 2.6, "part": 0.32, "sweep": -0.21, "curl": 1.0, "locks": 42},
-    {"name": "long curly", "length": 17, "crown": 2.6, "part": -0.25, "sweep": 0.26, "curl": 1.0, "locks": 39}
+    {
+      "name": "short straight",
+      "length": 2,
+      "crown": 1.75,
+      "part": -0.48,
+      "sweep": 0.48,
+      "curl": 0,
+      "locks": 33
+    },
+    {
+      "name": "long straight",
+      "length": 17,
+      "crown": 2.1,
+      "part": 0.09,
+      "sweep": 0.24,
+      "curl": 0,
+      "locks": 34
+    },
+    {
+      "name": "short curly",
+      "length": 2.6,
+      "crown": 2.6,
+      "part": 0.32,
+      "sweep": -0.21,
+      "curl": 1,
+      "locks": 42
+    },
+    {
+      "name": "long curly",
+      "length": 17,
+      "crown": 2.6,
+      "part": -0.25,
+      "sweep": 0.26,
+      "curl": 1,
+      "locks": 39
+    },
+    {
+      "name": "close crop",
+      "length": 0.1,
+      "crown": 0.81,
+      "part": -0.24,
+      "sweep": 0.04,
+      "curl": 0.12,
+      "locks": 25,
+      "cut": "crop"
+    },
+    {
+      "name": "high bun",
+      "length": 0.5,
+      "crown": 1.16,
+      "part": 0,
+      "sweep": 0,
+      "curl": 0.08,
+      "locks": 24,
+      "cut": "bun"
+    },
+    {
+      "name": "low ponytail",
+      "length": 0.4,
+      "crown": 1.36,
+      "part": 0.29,
+      "sweep": -0.25,
+      "curl": 0,
+      "locks": 26,
+      "cut": "tail"
+    },
+    {
+      "name": "side waves",
+      "length": 9,
+      "crown": 2.35,
+      "part": 0.78,
+      "sweep": -0.87,
+      "curl": 0.47,
+      "locks": 35,
+      "cut": "waves"
+    }
   ]
 }

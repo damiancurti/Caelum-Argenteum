@@ -12,8 +12,9 @@ from PIL import Image
 from character_mesh_frames import ROOT, Surface, animate, animate_boot, animate_thigh, encode, rigid_track
 from sculpted_character_art import Sculpt, paint, surfaces, inset_eye
 import player_hair
+import beast_appearance
 from wearable_helmet_fit import open_face, tuck
-from sculpted_humanoid import figure, head, skull_profile
+from sculpted_humanoid import FACE_PROFILES, figure, head, skull_profile
 
 SRC = ROOT / "src"
 OUT = SRC / "models/caelum/players"
@@ -46,7 +47,7 @@ def animal_head(family, female):
     j = "head"
     canine = family == "wolf"
     bear = family == "bear"
-    width = {"wolf": 9.8, "bear": 12.1, "puma": 9.7, "jaguar": 11.2}[family] * (0.95 if female else 1.0)
+    width = beast_appearance.DESIGN["species"][family]["width"] * (0.95 if female else 1.0)
     length = {"wolf": 19.7, "bear": 17.4, "puma": 14.6, "jaguar": 15.4}[family]
     m.loft(
         j,
@@ -257,6 +258,8 @@ def hair(index, style):
             [0, 29, 48, 69, 87, 100, 122, 151, 180],
             [161.9, 161.7, 159.6, 155.7, 158.1, 156.6, 152.8, 151.4, 151.0],
         )
+        if profile.get("cut") in ("crop","bun","tail"):
+            return front+2.04*max(0,cos(t))+.9
         parted = style in (1, 3)
         fringe = .56 * sin(t*3 + .4) + .30*cos(7*t+style)
         return front + (fringe + (.42 if not parted else 1.42 + 1.27*cos(2*t)))*max(0, cos(t))
@@ -275,6 +278,8 @@ def hair(index, style):
         c, s = cos(t), sin(t)
         curl = (0.13 * cos(12 * t + (z - 157) * 0.13) + 0.08 * sin(6 * t)) * min(1, max(0, (170.1 - z) / 3))
         thickness = 1.05 + curl + 0.4 * max(0, -c)
+        if profile.get("cut")=="crop":
+            thickness *= .61
         rx += thickness
         ry += thickness
         if z >= 165:
@@ -312,7 +317,7 @@ def follow(points, joint):
     return np.einsum("vi,fij->fvj", points, basis) + offset[:, None]
 
 
-def main(trousers_only=False, heads_only=False, hair_only=False):
+def main(trousers_only=False, heads_only=False, hair_only=False, additions_only=False):
     output = {}
     provenance = ROOT / "assets/source/art/player_families_903/PROVENANCE.json"
     (OUT/"tuck").mkdir(exist_ok=True)
@@ -371,7 +376,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False):
             return follow(fit(part), "face")
 
         def emit_head(key, model):
-            texture = REL + key + "_0.png"
+            texture = REL + (f"head{i}_0" if key.startswith("mane") else key) + "_0.png"
             # Give each cornea its own MD3 surface. Lids stay with the face mesh.
             groups = [[piece for piece in model.parts if not piece.eye]]
             for side in (-1, 1):
@@ -394,11 +399,14 @@ def main(trousers_only=False, heads_only=False, hair_only=False):
                 emit("open/"+key+".md3", encode(key, mesh(uncovered_face)))
 
         if i < 6 and not (heads_only or trousers_only):
-            for style in range(4):
+            for style in range(4 if additions_only else 0, len(player_hair.PROFILES)):
                 key = f"hair{i}_{style}"
                 emit_head(key, hair(i, style))
                 for number, color in enumerate(CAT["hair_colors"]):
                     emit(f"{key}_{number}.png", player_hair.paint(style, tuple(color["rgb"])))
+        if i>=6 and not trousers_only:
+            for style in range(1,len(beast_appearance.DESIGN["coats"])):
+                emit_head(f"mane{i}_{style}", beast_appearance.coat(family, female, style))
         if hair_only:
             print(i, family, "hair", flush=True)
             continue
@@ -425,11 +433,13 @@ def main(trousers_only=False, heads_only=False, hair_only=False):
             "trim": shade(cloth, 1.13),
             "seam": shade(cloth, 0.71),
         }
-        emit(f"b{i}.png", paint(material))
-        for slot, m in parts.items():
+        if not additions_only:
+            emit(f"b{i}.png", paint(material))
+        for slot, m in (() if additions_only else parts.items()):
             shader = REL + ("hskin0.png" if slot == "hands" else f"b{i}.png")
             emit(f"b{i}_{slot}.md3", encode(f"{family} {slot}", surfaces(m.parts, shader, body_motion)))
-        for variant in range(4 if i < 6 else 1):
+        first = (4 if i<6 else 1) if additions_only else 0
+        for variant in range(first, len(FACE_PROFILES["proportions"]) if i<6 else len(beast_appearance.DESIGN["faces"])):
             if i < 6:
                 m = head(family, female, variant, player=True)
                 if family == "caelith":
@@ -453,7 +463,7 @@ def main(trousers_only=False, heads_only=False, hair_only=False):
                             (0.7, s * 11.6, 160.7),
                         )
             else:
-                m = animal_head(family, female)
+                m = beast_appearance.sculpt(animal_head(family, female), variant)
             key = f"head{i}_{variant}"
             emit_head(key, m)
             for tone in range(3):
@@ -467,11 +477,11 @@ def main(trousers_only=False, heads_only=False, hair_only=False):
                         "cheek": shade(col, [0.95, 0.84, 0.82]),
                         "ear": shade(col, [0.97, 0.78, 0.76]),
                         "lip": shade(col, [0.84, 0.69, 0.72]),
-                        "brow": shade(col, 0.43),
+                        "brow": shade(col, .43 + .39*FACE_PROFILES["proportions"][variant]["age"]),
                     }
                 emit(f"{key}_{tone}.png", paint(palette))
         print(i, family, flush=True)
-    if trousers_only or heads_only or hair_only:
+    if trousers_only or heads_only or hair_only or additions_only:
         data = json.loads(provenance.read_bytes())
         data["sha256"].update(output)
         provenance.write_bytes((json.dumps(data, indent=2) + "\n").encode())
@@ -514,5 +524,6 @@ if __name__ == "__main__":
     subset.add_argument("--trousers-only", action="store_true", help="Rebake only the leg surfaces and their hashes")
     subset.add_argument("--heads-only", action="store_true", help="Update the six humanoid head families and their hashes")
     subset.add_argument("--hair-only", action="store_true", help="Rebuild only the fitted hair and its six color variants")
+    subset.add_argument("--additions-only", action="store_true", help="Bake the expanded player choices only")
     args = parser.parse_args()
-    main(args.trousers_only, args.heads_only, args.hair_only)
+    main(args.trousers_only, args.heads_only, args.hair_only, args.additions_only)
