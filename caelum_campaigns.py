@@ -13,7 +13,7 @@ from pathlib import Path
 import uuid
 import zipfile
 
-from caelum_profiles import ProfileError, ProfileStore, validate_anchor, recover_backup
+from caelum_profiles import ProfileError, ProfileStore, native_body, validate_anchor, recover_backup, owned_inventory as inventory_links
 from caelum_profile_graph import NativeSchema, PersonalGraph
 from migrate_arena_save import migrate as migrate_arena_rules
 
@@ -42,26 +42,26 @@ def pack(members: dict[str, bytes], name: str, level: dict) -> bytes:
 
 def require_native_sync(level: dict) -> None:
     """Never publish a native checkpoint that already records desynchronization."""
+    if any(not isinstance(player, dict) for player in level['players']):
+        raise ProfileError('Invalid native player record.')
     if any(player.get('inconsistant',0)!=0 for player in level['players']):
         raise ProfileError('The native save records desynchronization; retain it for diagnosis and recover the last synchronized common checkpoint.')
 
 
+def owned_inventory(level: dict, slot: int):
+    owner = native_body(level, slot)
+    for _, obj in inventory_links(level['objects'], owner):
+        yield obj
+
+
 def personal_record(level: dict, slot: int) -> dict:
-    if not 0 <= slot < len(level['players']):
-        raise ProfileError('Character slot is not present in this checkpoint.')
-    owner = level['players'][slot]['mo']
-    cursor = level['objects'][owner].get('inventory')
-    records, seen = [], set()
-    while cursor is not None:
-        if isinstance(cursor, bool) or not isinstance(cursor, int) or not 0 <= cursor < len(level['objects']) or cursor in seen:
-            raise ProfileError('Invalid native inventory chain.')
-        seen.add(cursor)
-        obj = level['objects'][cursor]
-        if obj.get('class:Inventory', {}).get('Owner') != owner:
-            raise ProfileError('Inventory belongs to another native body.')
+    records = []
+    for obj in owned_inventory(level, slot):
         if obj['classtype'] == 'CaelumPersistentCharacterState':
-            records.append(obj['class:CaelumPersistentCharacterState'])
-        cursor = obj.get('inventory')
+            record = obj.get('class:CaelumPersistentCharacterState')
+            if not isinstance(record, dict):
+                raise ProfileError('Invalid persistent character state.')
+            records.append(record)
     if len(records) != 1:
         raise ProfileError('Character requires exactly one initialized personal record.')
     return records[0]
@@ -69,6 +69,8 @@ def personal_record(level: dict, slot: int) -> dict:
 
 def script_member(state: dict, key: str):
     """Native FName spelling is case-insensitive and may differ from ZScript."""
+    if not isinstance(state, dict):
+        raise ProfileError('Invalid native script state.')
     matches = [value for name, value in state.items() if name.casefold() == key.casefold()]
     if len(matches) > 1:
         raise ProfileError('Ambiguous native script member; original retained.')
@@ -77,10 +79,12 @@ def script_member(state: dict, key: str):
 
 def native_identity(level: dict, slot: int) -> str:
     """Use the existing persistent legal identity, never a display name."""
-    index=personal_record(level,slot).get('LawfulIdentity')
+    index=script_member(personal_record(level,slot),'LawfulIdentity')
     if isinstance(index,bool) or not isinstance(index,int) or not 0<=index<len(level['objects']):
         raise ProfileError('Load and save this character with the current runtime before registering or transferring it.')
     obj=level['objects'][index]
+    if not isinstance(obj, dict):
+        raise ProfileError('Invalid native character identity.')
     token=script_member(obj.get('class:CaelumLawfulIdentity',{}),'Token')
     if obj.get('classtype')!='CaelumLawfulIdentity' or not isinstance(token,str) or not token:
         raise ProfileError('Invalid native character identity; original retained.')
@@ -89,16 +93,13 @@ def native_identity(level: dict, slot: int) -> str:
 
 def require_world_ledger(level: dict, slot: int) -> None:
     """Legacy worlds must first be reconciled by the native game, not guessed."""
-    owner=level['players'][slot]['mo'];cursor=level['objects'][owner].get('inventory');seen=set()
-    while cursor is not None and cursor not in seen:
-        seen.add(cursor);obj=level['objects'][cursor]
+    for obj in owned_inventory(level, slot):
         if obj.get('classtype')=='CaelumWorldClock':
-            index=obj.get('class:CaelumWorldClock',{}).get('CampaignQuests')
+            index=script_member(obj.get('class:CaelumWorldClock',{}),'CampaignQuests')
             if isinstance(index,int) and not isinstance(index,bool) and 0<=index<len(level['objects']):
                 world=level['objects'][index]
-                if (world.get('classtype')=='CaelumCooperativeQuests'
+                if (isinstance(world, dict) and world.get('classtype')=='CaelumCooperativeQuests'
                         and script_member(world.get('class:CaelumCooperativeQuests',{}),'Revision')==2):return
-        cursor=obj.get('inventory')
     raise ProfileError('Load and save both campaigns with the current runtime before transferring: world objective ledger is missing.')
 
 
@@ -175,17 +176,9 @@ class Campaigns:
                     if record.get('ExternalProfileId') or record.get('ExternalProfileCampaign') or not record.get('ProfileDeparted'):
                         raise ProfileError('Vacant slots cannot carry another campaign identity.')
                     require_world_ledger(level,slot)
-                    owner=level['players'][slot]['mo'];cursor=level['objects'][owner].get('inventory');visited=set()
-                    while cursor is not None:
-                        if type(cursor) is not int or not 0<=cursor<len(level['objects']) or cursor in visited:
-                            raise ProfileError('Invalid vacant inventory chain; original retained.')
-                        visited.add(cursor)
-                        obj=level['objects'][cursor]
-                        if obj.get('class:Inventory',{}).get('Owner')!=owner:
-                            raise ProfileError('A vacant slot references another owner.')
+                    for obj in owned_inventory(level, slot):
                         if self.adapter.personal_item(obj) and obj['classtype']!='CaelumPersistentCharacterState':
                             raise ProfileError('A vacant slot cannot retain personal material inventory.')
-                        cursor=obj.get('inventory')
                     record['ExternalProfileCampaign']=campaign
                     continue
                 if record.get('ExternalProfileId') or record.get('ProfileDeparted'):

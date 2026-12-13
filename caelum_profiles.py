@@ -35,6 +35,54 @@ class Profile:
     player: int
 
 
+def native_body(level: dict, slot: int) -> int:
+    """Validate a player's object reference before following native inventory links."""
+    if not isinstance(level, dict) or not isinstance(level.get("players"), list):
+        raise ProfileError("Missing native player list.")
+    players = level["players"]
+    if type(slot) is not int or not 0 <= slot < min(8, len(players)):
+        raise ProfileError("Character slot is not present in this checkpoint.")
+    player = players[slot]
+    if not isinstance(player, dict) or player.get("class") != "CaelumPlayer":
+        raise ProfileError("The selected slot has no Caelum character.")
+    body = player.get("mo")
+    objects = level.get("objects")
+    if not isinstance(objects, list) or type(body) is not int or not 0 <= body < len(objects):
+        raise ProfileError("The selected native body reference is invalid.")
+    if not isinstance(objects[body], dict) or objects[body].get("classtype") != "CaelumPlayer":
+        raise ProfileError("The selected native body is not a Caelum character.")
+    if any(i != slot and isinstance(peer, dict) and peer.get("mo") == body
+           for i, peer in enumerate(players)):
+        raise ProfileError("Native slots cannot share the same character body.")
+    return body
+
+
+def native_object(objects: list, index: int) -> dict:
+    """Read an object reference without Python boolean or negative indexing."""
+    if type(index) is not int or not 0 <= index < len(objects):
+        raise ProfileError("Invalid native object reference.")
+    obj = objects[index]
+    if not isinstance(obj, dict) or not isinstance(obj.get("classtype"), str):
+        raise ProfileError("Invalid native object.")
+    return obj
+
+
+def owned_inventory(objects: list, owner: int):
+    """Yield the index and item for each verified link in an owner's inventory."""
+    cursor = native_object(objects, owner).get("inventory")
+    seen = set()
+    while cursor is not None:
+        obj = native_object(objects, cursor)
+        if cursor in seen:
+            raise ProfileError("Cyclic native inventory chain.")
+        seen.add(cursor)
+        item = obj.get("class:Inventory")
+        if not isinstance(item, dict) or type(item.get("Owner")) is not int or item["Owner"] != owner:
+            raise ProfileError("Inventory belongs to another native body.")
+        yield cursor, obj
+        cursor = obj.get("inventory")
+
+
 def validate_anchor(data: bytes, player: int) -> str:
     """Read the selected native owner without rewriting any save member."""
     if isinstance(player, bool) or not isinstance(player, int) or not 0 <= player < 8:
@@ -48,17 +96,10 @@ def validate_anchor(data: bytes, player: int) -> str:
             if bad is not None:
                 raise ProfileError(f"Native save checksum failure: {bad}")
             info = json.loads(archive.read("info.json"))
+            if not isinstance(info, dict) or not isinstance(info.get("Current Map"), str):
+                raise ProfileError("The native save has no valid current map.")
             current = info["Current Map"].lower() + ".map.json"
-            level = json.loads(archive.read(current))
-            players = level["players"]
-            if player >= len(players) or players[player]["class"] != "CaelumPlayer":
-                raise ProfileError("The selected slot has no Caelum character.")
-            body = players[player]["mo"]
-            objects = level["objects"]
-            if isinstance(body, bool) or not isinstance(body, int) or not 0 <= body < len(objects):
-                raise ProfileError("The selected native body reference is invalid.")
-            if objects[body].get("classtype") != "CaelumPlayer":
-                raise ProfileError("The selected native body is not a Caelum character.")
+            native_body(json.loads(archive.read(current)), player)
     except (KeyError, IndexError, TypeError, json.JSONDecodeError, UnicodeError,
             zipfile.BadZipFile, RuntimeError) as exc:
         raise ProfileError(f"Cannot read the native recovery anchor: {exc}") from exc

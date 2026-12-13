@@ -15,7 +15,7 @@ import re
 from typing import Iterator
 import zipfile
 
-from caelum_profiles import ProfileError
+from caelum_profiles import ProfileError, native_body, native_object, owned_inventory
 
 
 @dataclass(frozen=True)
@@ -229,8 +229,9 @@ class PersonalGraph:
 
     def transfer_ready(self, level: dict, player: int) -> None:
         """Transfers require a quiescent character; ordinary saves do not."""
+        owner = native_body(level, player)
         native = level['players'][player]
-        body = level['objects'][native['mo']]
+        body = level['objects'][owner]
         live = body.get('class:CaelumPlayer', {})
         for field in self.policy['transfer_blocked_body_flags']:
             if live.get(field):
@@ -243,18 +244,12 @@ class PersonalGraph:
         if speaker is not None:
             if isinstance(speaker,bool) or not isinstance(speaker,int) or not 0 <= speaker < len(level['objects']):
                 raise ProfileError('Invalid native conversation reference.')
-            flags = level['objects'][speaker].get(guard['flags'], 0)
+            flags = native_object(level['objects'], speaker).get(guard['flags'], 0)
             if isinstance(flags,bool) or not isinstance(flags,int):
                 raise ProfileError('Invalid native conversation flags.')
             if flags & guard['active_mask']:
                 raise ProfileError('Finish the current conversation before transfer.')
-        cursor = body.get('inventory')
-        seen = set()
-        while cursor is not None:
-            if cursor in seen:
-                raise ProfileError('Cyclic inventory during transfer preparation.')
-            seen.add(cursor)
-            obj = level['objects'][cursor]
+        for _, obj in owned_inventory(level['objects'], owner):
             for kind, fields in self.policy['transfer_blocked_inventory_fields'].items():
                 values = obj.get('class:' + kind, {})
                 if any(values.get(field) in prohibited for field, prohibited in fields.items()):
@@ -270,21 +265,16 @@ class PersonalGraph:
             for field in ('TimeVote', 'TravelVote'):
                 index = clock.get(field)
                 if index is not None:
-                    vote = level['objects'][index]
+                    vote = native_object(level['objects'], index)
                     if any(values.get('Opened') for kind, values in vote.items() if kind.startswith('class:')):
                         raise ProfileError('Resolve the shared vote before transferring.')
-            cursor = obj.get('inventory')
 
     def capture(self, level: dict, player: int) -> dict:
-        if isinstance(player, bool) or not isinstance(player, int) or not 0 <= player < len(level["players"]):
-            raise ProfileError("Invalid native character slot.")
-        body = level["players"][player]["mo"]
+        body = native_body(level, player)
         objects = level["objects"]
 
         def read(index: int) -> dict:
-            if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < len(objects):
-                raise ProfileError("Invalid object reference in the native ownership graph.")
-            return objects[index]
+            return native_object(objects, index)
 
         actor = read(body)
         if self.schema.inherits(actor['classtype'], 'CaelumStandalonePlayer'):
@@ -292,18 +282,7 @@ class PersonalGraph:
         if actor["classtype"] != "CaelumPlayer":
             raise ProfileError("Selected owner is not a Caelum character.")
         live = actor.get("class:CaelumPlayer", {})
-        roots, seen = [], set()
-        cursor = actor.get("inventory")
-        while cursor is not None:
-            if cursor in seen:
-                raise ProfileError("Cyclic native inventory chain.")
-            seen.add(cursor)
-            obj = read(cursor)
-            if obj.get("class:Inventory", {}).get("Owner") != body:
-                raise ProfileError("A native inventory link belongs to another owner.")
-            if self.personal_item(obj):
-                roots.append(cursor)
-            cursor = obj.get("inventory")
+        roots = [index for index, obj in owned_inventory(objects, body) if self.personal_item(obj)]
         records = [index for index in roots if read(index)["classtype"] == "CaelumPersistentCharacterState"]
         if len(records) != 1:
             raise ProfileError("Exactly one committed personal record is required.")
@@ -343,18 +322,9 @@ class PersonalGraph:
                             pending.append(target)
             # Nested inventory belongs to the carried object, never a nearby NPC.
             if index in owned_actors and index not in roots and not self.schema.inherits(obj["classtype"], "Inventory"):
-                cursor = obj.get("inventory")
-                chain = set()
-                while cursor is not None:
-                    if cursor in chain:
-                        raise ProfileError("Cyclic carried-container inventory.")
-                    chain.add(cursor)
-                    child = read(cursor)
-                    if child.get("class:Inventory", {}).get("Owner") != index:
-                        raise ProfileError("Carried container points at another owner's item.")
+                for cursor, _ in owned_inventory(objects, index):
                     owned_actors.add(cursor)
                     pending.append(cursor)
-                    cursor = child.get("inventory")
             pending.extend(target for _, target in self.schema.references(obj))
 
         order = sorted(captured)
@@ -442,28 +412,14 @@ class PersonalGraph:
         """
         if graph.get("schema") != 1 or graph.get("packages") != self.schema.packages:
             raise ProfileError("Profile requires its exact engine and runtime packages.")
-        if not identity or revision < 0 or not isinstance(graph.get("health"), int):
+        if not identity or type(revision) is not int or revision < 0 or type(graph.get("health")) is not int:
             raise ProfileError("Missing profile identity, revision or native health.")
-        if not 0 <= player < len(level["players"]):
-            raise ProfileError("Destination native slot does not exist.")
+        body_index = native_body(level, player)
         result = copy.deepcopy(level)
         objects = result["objects"]
         native = result["players"][player]
-        body_index = native["mo"]
         body = objects[body_index]
-        if body["classtype"] != "CaelumPlayer":
-            raise ProfileError("Destination is not a Caelum player.")
-        existing, seen = [], set()
-        cursor = body.get("inventory")
-        while cursor is not None:
-            if cursor in seen or not isinstance(cursor, int) or not 0 <= cursor < len(objects):
-                raise ProfileError("Invalid destination inventory chain.")
-            seen.add(cursor)
-            obj = objects[cursor]
-            if obj.get("class:Inventory", {}).get("Owner") != body_index:
-                raise ProfileError("Destination slot references someone else's inventory.")
-            existing.append(cursor)
-            cursor = obj.get("inventory")
+        existing = [index for index, _ in owned_inventory(objects, body_index)]
         records = [i for i in existing if objects[i]["classtype"] == "CaelumPersistentCharacterState"]
         if len(records) != 1:
             raise ProfileError("Destination needs one initialized empty personal record.")
