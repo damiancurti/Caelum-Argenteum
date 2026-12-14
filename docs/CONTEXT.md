@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.78** - 2026-12-13.
 
-5.18.62–68 accepted. #1036 audited. #1037/#1040/#1042 measured. #1044-1051 previews. #1054 motion.
+5.18.62–78 accepted. #1054 integrates player motion and fabric.
 
 5.18.55–61 accepted 2026-12-01. Visuals/inventory/sieges in HISTORY.
 

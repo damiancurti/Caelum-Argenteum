@@ -4,45 +4,45 @@ Documentation version: **5.18.78** - 2026-12-13.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 
-Review CA1054-01 in the local player viewer and in a disposable campaign. Check the transition from movement to rest, guard, landing and the fit of each outfit. Retain the outstanding equipment and creature reviews.
+CA1054-01 passed on 2026-12-13. The 14 playable bodies now share the pilot motions and use the player fabric in normal play.
 
 ## 5.18.77 - Dagger silhouette (#1051)
 
-Review CA1051-01 with the author at all three angles. Keep CA1050-01 open for the live equipment checks. Campaign integration remains separate from this fitting-room study.
+CA1051-01 passed on 2026-12-13. Campaign integration remains separate from this fitting-room study.
 
 ## 5.18.76 - Equipped materials (#1050)
 
-Review CA1050-01 with the author. Check satin reflections and brushed metal at several angles, the distinction between leather, wood and cloth, and the visibility of each tier. Before adopting any of the study in play, test motion, lighting and frame cost and check related first-person layers, sprites, inventory and floor displays. Previous checks remain open.
+CA1050-01 passed on 2026-12-13. Before adopting any of the study in play, test motion, lighting and frame cost and check related first-person layers, sprites, inventory and floor displays.
 
 ## 5.18.75 - Hands and expressions (#1048)
 
-Use CA1048-01 to review both hands and the severity of each expression with the author. Inspect the wrist and thumb joins up close. Check the full pose sets, moving lights and rendering cost before any campaign adoption. The previous clothing and surface reviews remain open.
+CA1048-01 passed on 2026-12-13. Check the full pose sets, moving lights and rendering cost before any campaign adoption.
 
 ## 5.18.74 - Character clothing study (#1046)
 
-Review CA1046-01 with the author. Check fabric scale, side seams, visibility of accepted embroidery and separation of cloth from leather. Before adopting any approved material, verify the remaining pose banks, changing light, sprite consistency and cost in normal play. Keep previous checks open.
+CA1046-01 passed on 2026-12-13. Before extending the player update to the other wardrobes, verify the remaining pose banks, changing light, sprite consistency and cost in normal play.
 
 ## 5.18.73 - Model review (#1044)
 
-Await CA1044-01 on the detail transitions and creature surfaces. Check existing ear attachment on domestic meshes separately. Before deployment, bind approved materials to animated surfaces and test them in motion. Profile longer runs with fixed cameras, repeated cold and warm starts and separate renderer timings before assigning a cause to the long frame intervals. Keep CA1036-01 and CA1042-01 open.
+CA1044-01 passed on 2026-12-13. Check existing ear attachment on domestic meshes separately. Before deployment, bind approved materials to animated surfaces and test them in motion. Profile longer runs with fixed cameras, repeated cold and warm starts and separate renderer timings before assigning a cause to the long frame intervals.
 
 ## 5.18.72 - Port command groups (#1042)
 
-Review CA1042-01 in the author queue. Retain the 500-body threshold and the approved full deployment for performance comparisons. Extend the short replays to sustained contact and leadership changes before estimating a new practical army size. Measure the remaining common actor tick and city rendering costs independently. CA1036-01 remains open.
+CA1042-01 passed on 2026-12-13. Retain the 500-body threshold and the approved full deployment for performance comparisons. Extend the short replays to sustained contact and leadership changes before estimating a new practical army size. Measure the remaining common actor tick and city rendering costs independently.
 
 ## 5.18.71 - Siege frame times (#1040)
 
-The matched street and load investigations from #1037 are complete. Keep the 25/40-body street and 190/500/1,590-body gate checkpoints as regression scenes. Prioritize the common actor tick, siege decisions and the cost of drawing the city and its actors. Compare inclusive timers with native controls and validate decisions, contact transfers and resources before reusing results between bodies. Test old saves that already contain synchronized deadlines separately. A production cap or an automatic change to existing deadlines would require a separate decision. CA1036-01 remains outstanding.
+The matched street and load investigations from #1037 are complete. Keep the 25/40-body street and 190/500/1,590-body gate checkpoints as regression scenes. Prioritize the common actor tick, siege decisions and the cost of drawing the city and its actors. Compare inclusive timers with native controls and validate decisions, contact transfers and resources before reusing results between bodies. Test old saves that already contain synchronized deadlines separately. A production cap or an automatic change to existing deadlines would require a separate decision.
 
 ## 5.18.70 - Siege measurements (#1037)
 
-The Barracas comparison measured presentation and simulation separately across three views. The full deployment still needs performance work. Keep the production scale and automatic high-density rule unchanged. Use the [saved measurement series](../assets/validation_siege_capacity/views.csv) for future comparison and repeat longer mixed encounters before treating any diagnostic count as a production limit. CA1036-01 remains the only outstanding author check.
+The Barracas comparison measured presentation and simulation separately across three views. The full deployment still needs performance work. Keep the production scale and automatic high-density rule unchanged. Use the [saved measurement series](../assets/validation_siege_capacity/views.csv) for future comparison and repeat longer mixed encounters before treating any diagnostic count as a production limit.
 
 The 25- and 40-body checkpoints reproduced a burst of late frames on the street near (-4365, -13889). See #1040 above for the fixed-camera comparison and cause.
 
 ## 5.18.69 - Code audit (#1036)
 
-The isolated field and save recovery checks passed. CA1036-01 covers the remaining campaign check. Preserve historical tooling warnings for review against their own fixtures. Use #1037 for the separate siege measurement.
+CA1036-01 passed on 2026-12-13. Preserve historical tooling warnings for review against their own fixtures. Use #1037 for the separate siege measurement.
 
 ## 5.18.68 - Species portrait review (#1033)
 
