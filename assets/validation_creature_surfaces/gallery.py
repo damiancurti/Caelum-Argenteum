@@ -156,7 +156,12 @@ def capture(game, folder, mode, selection):
     if n.active_engines():
         raise RuntimeError("GZDoom is busy")
     folder.mkdir(parents=True, exist_ok=False)
-    cases = write_package(game, folder, mode, selection)
+    if mode == "equipment":
+        from equipment import build
+
+        cases = build(game, folder, selection)
+    else:
+        cases = write_package(game, folder, mode, selection)
     cfg = folder / "native.ini"
     cfg.write_text(
         CONFIG.replace("1296", "1552")
@@ -177,7 +182,12 @@ def capture(game, folder, mode, selection):
         group = []
         for j, shot in enumerate(cases[i : i + 6], i):
             group.extend(
-                [f"netevent study44 {j}", "wait 14", f"screenshot {shot}.png", "wait 5"]
+                [
+                    f"netevent study44 {j}",
+                    "wait 10" if mode == "equipment" else "wait 14",
+                    f"screenshot {shot}.png",
+                    "wait 5",
+                ]
             )
         group += ["quit" if i + 6 >= len(cases) else f"exec shots{i + 6}.cfg"]
         (folder / f"shots{i}.cfg").write_text(
@@ -204,7 +214,7 @@ def capture(game, folder, mode, selection):
         "+logfile",
         str(log),
         "+map",
-        "T985",
+        "VESTIDOR" if mode == "equipment" else "T985",
         "+exec",
         str(folder / "shots0.cfg"),
     ]
@@ -223,6 +233,10 @@ def capture(game, folder, mode, selection):
     seen = re.findall(r"^STUDY44 (\d+) ", report, re.M)
     if list(map(int, seen)) != list(range(len(cases))):
         raise ValueError(("Missing scenes", seen[-5:], report[-480:]))
+    if mode == "equipment":
+        from equipment import verify
+
+        verify(report, cases)
     meta = check_frames(folder, cases)
     if mode == "clothing" and not selection:
         from tailoring import SUBJECTS
@@ -275,7 +289,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("game", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("mode", choices=["detail", "materials", "clothing", "expressions"])
+    p.add_argument(
+        "mode", choices=["detail", "materials", "clothing", "expressions", "equipment"]
+    )
     p.add_argument("subjects", nargs="*", type=int)
     opts = p.parse_args()
     capture(opts.game.resolve(), opts.out.resolve(), opts.mode, opts.subjects)
