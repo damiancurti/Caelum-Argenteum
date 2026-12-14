@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.76** - 2026-12-13.
+Documentation version: **5.18.77** - 2026-12-13.
 
 ## 5.18.72 - Shared observation in port sieges (#1042)
 

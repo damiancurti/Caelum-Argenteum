@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.76** - 2026-12-13.
+Documentation version: **5.18.77** - 2026-12-13.
+
+## 5.18.77 - Dagger silhouette (#1051)
+
+Review CA1051-01 with the author at all three angles. Keep CA1050-01 open for the live equipment checks. Campaign integration remains separate from this fitting-room study.
 
 ## 5.18.76 - Equipped materials (#1050)
 

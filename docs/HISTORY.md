@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.76** - 2026-12-13.
+Documentation version: **5.18.77** - 2026-12-13.
+
+## 5.18.77 - Dagger silhouette (#1051)
+
+After reviewing #1050, the author found the dagger too thick. The [revised silhouette](ASSETS.md#51877---dagger-silhouette-1051) keeps the finishes and the original placement. CA1051-01 awaits visual review.
+
+Rebuilding the fixture produced identical bytes. All 33 poses retained the same 832 triangles and UVs, with no collapsed faces. The two other surfaces matched exactly. GZDoom 4.14.2 captured 18 views and a 24-image catalog sample. At each tier the initial view matched both the previous proposal and its replacement on the corresponding side. Pixel hashes matched #1050 for the remaining 279 catalog captures, including all 21 unchanged images in the fresh sample. In a separate native run two scripted switches restored the initial image exactly at each tier. Scripted navigation resolved all 824 viewer images. Ruff, version markers and the documentation index passed targeted checks.
 
 ## 5.18.76 - Equipped materials (#1050)
 
