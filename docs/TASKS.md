@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.74** - 2026-12-13.
+Documentation version: **5.18.75** - 2026-12-13.
+
+## 5.18.75 - Hands and expressions (#1048)
+
+Use CA1048-01 to review both hands and the severity of each expression with the author. Inspect the wrist and thumb joins up close. Check the full pose sets, moving lights and rendering cost before any campaign adoption. The previous clothing and surface reviews remain open.
 
 ## 5.18.74 - Character clothing study (#1046)
 

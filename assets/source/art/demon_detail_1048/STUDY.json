@@ -1,0 +1,17 @@
+{
+  "issue": 1048,
+  "source": "OpenAI ImageGen (built-in), generated 2026-12-13 for the project",
+  "plates": [
+    {
+      "file": "expressions.png",
+      "reference": "../creature_surfaces_1044/faces.png",
+      "sha256": "824f988118bf26d1c893d0e0ad43fbbdb71c0b621238f6f9bda17c69ebed268c",
+      "prompt": "Edit this two-character face atlas for the same original dark fantasy game. Keep exactly this edge-to-edge 2:1 split composition, same two heads, exact scale, proportions, eye centers at their current height, skin tones, diffuse illumination and neutral frontal perspective. Maintain all the characters' defining features including freckles, age, ears, goatees, horn shapes, wide and narrow noses and amber irises. Modify their expressions only. Give both a subtly more intimidating presence. The lean copper-skinned Mandinga on the left has a cunning, controlled, cold stare, a slightly asymmetric furrow of the inner brows, narrowed upper eyelids, and one barely raised corner of a tense CLOSED mouth. The darker, broad-faced Zupay on the right is heavier, more commanding, both inner brows knit lower over the bridge of the nose, believable vertical brow furrows, narrowed eyes with softened shadow from the brow ridge, squared jaw and his lips pressed shut, corners slightly downturned. Both keep making direct eye contact. Ultra realistic skin, tiny expression lines and subtle irregular hair texture. Do not change eye center positions, add teeth or new details such as scars, add theatrical lighting, turn heads, growl, smile broadly, add text, glow or change framing."
+    },
+    {
+      "file": "hands.png",
+      "sha256": "19378512f09761e311dedbaf03aaeb331f40307307a1058ed313a8fcf90e8591",
+      "prompt": "A professional skin texture reference plate for a 3D dark fantasy video game. Exactly two large aligned photographic adult masculine hands, straight out from the forearm without any foreshortening, on a uniform matte warm brown background. WIDE 3:2 canvas. Close, extremely detailed, even frontal shadowless orthographic scan. Use an identical adult hand anatomy, realistic human proportions and deep copper-red terracotta skin, like weather-beaten reddish sun-tanned leather. Hands have fine striations and pores, sparse hair near wrists, subtly visible veins, natural slight mottling and freckles, muted dull redder knuckles and paler tendon ridges. \nOn the LEFT HALF show the BACK of one hand, nails visible, index finger closest to center, relaxed thumb to right. On the RIGHT HALF show the PALM of the same type of hand, fine palm creases, relaxed thumb to the left. Fingertips point vertically DOWN in both halves. Both forearms enter the top edge and continue down into the wrists. Both wrists at about 20% of the height, knuckles at 55%, nails near 92%, all fingertips fully visible above the bottom edge. Keep all four long fingers on each hand straight, touching side by side, perfectly parallel, facing downward. Short neatly trimmed weathered nails with a pale ivory edge. Each half shows just one hand, with a thumb and exactly four fingers. No jewelry, tattoos, gloves, objects, wounds, writing, labels, logo or borders. Very sharp fine tactile skin detail as reference for UV texturing."
+    }
+  ]
+}

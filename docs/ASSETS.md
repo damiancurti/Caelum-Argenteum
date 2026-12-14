@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.74** - 2026-12-13.
+Documentation version: **5.18.75** - 2026-12-13.
+
+## 5.18.75 - Hands and expressions (#1048)
+
+In [Comparar.html](../assets/validation_creature_surfaces/Comparar.html#manos), open **Manos y gesto**. For each demon the previous face study and the proposal share the clothing from #1046, the same pose and six camera positions. Click to enlarge and alternate with the arrow keys. The two portraits show the new brow angles and narrower lids. Mandinga raises one corner of his mouth. Zupay has a deeper frown. The eyes, pupils, brows and lids remain separate modeled surfaces.
+
+The [ImageGen record](../assets/source/art/demon_detail_1048/STUDY.json) includes the two source sheets, their hashes, prompts and the original face reference. The [pose study](../assets/validation_creature_surfaces/expression.py) isolates each palm, thumb, four fingers and forearm. It follows the mesh rings around the joints, narrows overlapping finger edges and tapers the wrist without moving the hand. The [hand material](../assets/validation_creature_surfaces/hands.fp) blends the two sides of the skin and follows the joints to the nails. Check the join at the thumb and wrist in close-up. The component selection and facial projection depend on the original idle meshes at the fixed stage.
+
+Use the #1046 setup and run `python assets/validation_creature_surfaces/gallery.py GAME NEW_FOLDER expressions`. Copy the resulting 24 PNGs to the viewer's expressions directory. Preserve the existing clothing labels. The probe package, configuration and logs stay in build.
 
 ## 5.18.74 - Character clothing study (#1046)
 
