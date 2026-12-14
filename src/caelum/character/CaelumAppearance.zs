@@ -104,7 +104,7 @@ class CaelumAppearance : Object play
         return String.Format("CA_APPEARANCE_%s_%d",family,Clamp(tone,0,2));
     }
 
-    static void Apply(CaelumPlayer user)
+    static void Apply(CaelumPlayer user,int projected=-1)
     {
         if(user==null || user.CurState==null || user.CharacterProfile==null)return;
         // El cadáver conserva su propio perfil ligado al morir, aunque ya no
@@ -118,7 +118,15 @@ class CaelumAppearance : Object play
         user.sprite=SpriteFor(profile.Race,profile.Sex,profile.BeastForm,profile.SkinTone,pose,user.AppearanceHasGloves);
         user.frame=pose%26;
         int sample=CaelumPlayerActionMotion.Sample(user);
-        bool switchBank=user.VisualActionBank!=(sample>=0);
+        int motion=sample>=0?-1:projected>=0?projected:CaelumPlayerMotion.Sample(user,pose);
+        bool switchBank=user.VisualActionBank!=(sample>=0) || user.VisualMotionBank!=(motion>=0);
+        user.VisualMotionBank=motion>=0;
+        int baseSprite=user.sprite;
+        if(motion>=0)
+        {
+            user.sprite=CaelumPlayerMotion.BankSprite(motion);
+            user.frame=motion%26;
+        }
         user.VisualActionBank=sample>=0;
         if(sample>=0)
         {
@@ -138,7 +146,9 @@ class CaelumAppearance : Object play
         user.bNoSkin=true;
         int gestureSprite=sample<0?-1:CaelumPaintedPlayer.Gesture(Identity(profile.Race,profile.Sex,profile.BeastForm),
             user.AppearanceHasGloves,Clamp(profile.SkinTone,0,2),sample);
-        CaelumGestureSpriteBody.Sync(user,gestureSprite,sample%26,sample>=0);
+        // El renderizador sin modelos conserva la silueta direccional original.
+        CaelumGestureSpriteBody.Sync(user,motion>=0?baseSprite:gestureSprite,
+            motion>=0?pose%26:sample%26,motion>=0 || sample>=0);
         int weaponKey=CaelumWornEquipment.WeaponKey(user);
         CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves,weaponKey);
         CaelumWornEquipment.Sync(user,weaponKey,switchBank);
@@ -152,6 +162,8 @@ class CaelumAppearance : Object play
 }
 
 #include "caelum/character/CaelumPlayerActionMotion.zs"
+#include "caelum/character/CaelumMotionFrames.zs"
+#include "caelum/character/CaelumPlayerMotion.zs"
 #include "caelum/data/CaelumHeldPoses.zs"
 #include "caelum/character/CaelumFamilyModels.zs"
 #include "caelum/character/CaelumWornEquipment.zs"

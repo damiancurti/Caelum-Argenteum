@@ -10,7 +10,9 @@ class CaelumWornEquipment : Object play
         String folder="models/caelum/"..bank.."/gear";
         if(pose!="")folder="models/caelum/held/"..bank;
         if(pose!="" && part!=0)folder=folder.."/"..pose.."/gear";
-        body.A_ChangeModel('None', slot, folder, Name(mesh..".md3"),
+        if(body.VisualMotionBank && key>0)folder.Replace("models/caelum/","models/caelum/rig/");
+        String suffix=body.VisualMotionBank && key>0?".iqm":".md3";
+        body.A_ChangeModel('None', slot, folder, Name(mesh..suffix),
             slot, "models/caelum/players/gear", Name(skin..".png"), key < 0 || covered ? CMDL_HIDEMODEL : 0);
     }
 

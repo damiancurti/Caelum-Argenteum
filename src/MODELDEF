@@ -4848,6 +4848,7 @@ Model CaelumBarricadeVisual
 #include "caelum/data/native_creatures.modeldef"
 #include "caelum/data/player_families.modeldef"
 #include "caelum/data/player_actions.modeldef"
+#include "caelum/data/player_motion.modeldef"
 
 #include "caelum/data/zupay_slam.modeldef"
 #include "caelum/data/enemy_attacks.modeldef"

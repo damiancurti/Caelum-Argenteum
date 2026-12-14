@@ -1,0 +1,14 @@
+material texture "models/caelum/rig/b0.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b1.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b2.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b3.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b4.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_rustic.fp" }
+material texture "models/caelum/rig/b5.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_rustic.fp" }
+material texture "models/caelum/rig/b6.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b7.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b8.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b9.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b10.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b11.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b12.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
+material texture "models/caelum/rig/b13.png" { brightmap "models/caelum/rig/weave46.png" shader "shaders/caelum/cloth_shirt.fp" }
