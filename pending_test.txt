@@ -32,3 +32,8 @@ CA1051-01 | 5.18.77 | #1051 | Dagger silhouette
 Prerequisites: a local checkout with assets/validation_creature_surfaces and a browser.
 Steps: open Comparar.html and select Daga. Compare Forma anterior and Hoja afinada at each tier. Use the arrows to inspect Vista inicial, De costado and De canto. Click a picture to enlarge it and alternate with the arrow keys.
 Expected: the slimmer silhouette looks proportionate from the side and edge. The length, handle, hand position and finish should match. Report any remaining visual issue by view and tier.
+
+CA1054-01 | 5.18.78 | #1054 | Playable body motion and fabric
+Prerequisites: a Windows checkout, Python, GZDoom 4.14.2 with models enabled and a disposable campaign.
+Steps: open assets/validation_player_motion/Animaciones.cmd. Press 3, use A/D to select a sequence and Space to pause. Compare the same phase with 5. Change body with F2/F3, rotate with the arrows, toggle armor with B and inspect gestures with 2. In the campaign check third-person movement, guard, jumping, resting, eating and drinking. Save and reload.
+Expected: all 14 body types keep their identity, woven clothing and equipment throughout the motions. Transitions follow the action, jump input stays immediate and reloading preserves the character. Report any clipping by body, posture and outfit.

@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.77** - 2026-12-13.
+Documentation version: **5.18.78** - 2026-12-13.
+
+## 5.18.78 - Modular player motion and clothing (#1054)
+
+After character creation the third-person player uses the shared 3D animation set. The existing action gestures retain priority. Movement, pain, death and resurrection use the actor's states. The guard variants require active blocking and a valid source. A voluntary jump plays the takeoff motion starting at the native launch, with no extra input delay. A fall skips preparation. Landing is a visual transition. Ground tracking ignores prediction and resets during swimming, forced movement by telekinesis and rest.
+
+The rest system still controls sitting, lying down, getting up, eating and drinking. The body follows its current phase and elapsed time. The change grants no new actions or resources. The animation clocks are transient. First-person art and the directional sprite fallback retain their previous scope. The optional Domingo comparison remains available.
 
 ## 5.18.72 - Shared observation in port sieges (#1042)
 

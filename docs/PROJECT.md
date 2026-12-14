@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.77** - 2026-12-13.
+Documentation version: **5.18.78** - 2026-12-13.
+
+## 5.18.78 - Modular player motion and clothing (#1054)
+
+The playable 3D bodies now share Domingo's full movement set and use the player fabric study from #1046. The [animation viewer](ASSETS.md#51878---modular-player-motion-and-clothing-1054) can switch between the selected character and the original pilot at a matching phase. The independent package includes the player changes. The screening room is a local test only. Visual acceptance is pending.
 
 ## 5.18.77 - Dagger silhouette (#1051)
 

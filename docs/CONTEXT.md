@@ -1,10 +1,10 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.77** - 2026-12-13.
+Documentation version: **5.18.78** - 2026-12-13.
 
-5.18.62–68 accepted. #1036 audited. #1037/#1040/#1042 measured. #1044/#1046/#1048/#1050/#1051 previews.
+5.18.62–68 accepted. #1036 audited. #1037/#1040/#1042 measured. #1044-1051 previews. #1054 motion.
 
-5.18.55–61 accepted 2026-12-01. HISTORY covers visuals, inventory, sieges.
+5.18.55–61 accepted 2026-12-01. Visuals/inventory/sieges in HISTORY.
 
 5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).

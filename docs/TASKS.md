@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.77** - 2026-12-13.
+Documentation version: **5.18.78** - 2026-12-13.
+
+## 5.18.78 - Modular player motion and clothing (#1054)
+
+Review CA1054-01 in the local player viewer and in a disposable campaign. Check the transition from movement to rest, guard, landing and the fit of each outfit. Retain the outstanding equipment and creature reviews.
 
 ## 5.18.77 - Dagger silhouette (#1051)
 

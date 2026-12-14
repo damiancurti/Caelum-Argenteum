@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.77.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.78.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+Open [Animaciones.cmd](assets/validation_player_motion/Animaciones.cmd) from a Windows checkout to review the player models in GZDoom. Press **3** for the shared sequences and **5** to compare with Domingo. **A/D** selects a movement, **F2/F3** switches body and **B** toggles armor. The [viewer guide](docs/ASSETS.md#51878---modular-player-motion-and-clothing-1054) describes the different sections and the clothing now used in play.
 
 Open the [equipment viewer](assets/validation_held_grips/Materiales.cmd) on Windows. Space pauses or resumes the tour. A and D select a weapon, T changes its tier and Z zooms in. Press F9 for the giant gauntlets on both hands and C for the full outfit. V selects torso armor, H helmets, M gloves and B boots. [Compare the smooth metal panels and tier finishes in GZDoom](assets/validation_equipment_fit/equipo.jpg).
 

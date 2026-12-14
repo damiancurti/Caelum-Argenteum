@@ -1,6 +1,16 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.77** - 2026-12-13.
+Documentation version: **5.18.78** - 2026-12-13.
+
+## 5.18.78 - Modular player motion and clothing (#1054)
+
+The author noticed that the animation room showed the old clothing and more movements on Domingo. The #1046 fabric was confined to the study and Domingo was an optional animation pilot. The modular bodies previously drew on a sparse set of 33 source poses plus the separate gesture bank. Version 5.18.78 brings the shared sequences and player clothing into normal gameplay. A native comparison exposed thigh deformation during crouched movement and shirt intersections under light armor. The revised fit uses the original leg lengths and a fitted underlayer. See [the asset notes](ASSETS.md#51878---modular-player-motion-and-clothing-1054). CA1054-01 awaits author review.
+
+The generator reproduced all 2,532 members. All hashes matched the independent package. A separate check of 1,849 IQM files covered joint counts, triangle and blend indices, normalized weights and finite vertex attributes. The full project validator passed before the final underlayer and skin binding adjustments. Regeneration, packaging, binding checks, Ruff and the document index were checked on the revised files.
+
+GZDoom 4.14.2 ran the independent MAP01 opening without a screening add-on. A disposable 5.18.72 MAP01 save loaded on 5.18.78 and the new save reloaded. Both new snapshots had a single fallback body and the player used different idle frames in the new bank. This covers the opening profile only, with no multiplayer or long campaign run.
+
+The isolated room exercised the normal player's state selection, including jump, landing, both guard and ordinary movement, rest transitions and every tic of the seated and reclining meal phases. The display can also project a specific sample for comparison. The full tour covered 85 entries in 176 captures, with 14 distinct rendered bodies at each of six sampled phases. Selected captures were reviewed visually, including a paused jaguar in the hardware and software renderers. The tour does not verify every outfit combination or constitute author acceptance.
 
 ## 5.18.77 - Dagger silhouette (#1051)
 
