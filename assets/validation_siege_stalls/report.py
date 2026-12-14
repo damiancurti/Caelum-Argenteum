@@ -61,6 +61,17 @@ def capture(folder):
                 raise ValueError("Partial thermal profile")
             run["per_tic"] = [[int(e[2]), float(e[3])] for e in series]
     run["hidden"] = [line for line in log if line.startswith("HIDDEN40 ")]
+    if run.get("front") or run.get("formation"):
+        run["sight"] = [
+            int(line.split()[1]) for line in log if line.startswith("SIGHT42 ")
+        ]
+    if run.get("troop_detail"):
+        run["tiers"] = [line for line in log if line.startswith("TIERS42 ")]
+    checks = [line for line in log if line.startswith("CHECK42 ")]
+    if checks:
+        if any(not line.startswith("CHECK42 PASS ") for line in checks):
+            raise ValueError(("Group checks failed", folder))
+        run["checks"] = checks
     with (folder / "presentation.csv").open() as f:
         trace = [
             (float(r["EntryQPCms"]), r["PID"], r["Swapchain"], r["Result"])
@@ -81,6 +92,8 @@ def analyze(runs):
     methods = []
     saves = {}
     controls = {}
+    formation_cameras = {}
+    visible_counts = {}
     for run in runs:
         n = run["count"]
         if saves.setdefault(n, run["save_sha256"]) != run["save_sha256"]:
@@ -91,6 +104,12 @@ def analyze(runs):
         expected = (4770, 4888) if street else (3830, 3990)
         delta = expected[1] - expected[0]
         attackers = 988 if n == 1590 else round((n - 1) * 0.625)
+        if run.get("troop_detail"):
+            tiers = run["tiers"]
+            if len(tiers) != len(run["markers"]) or any(
+                sum(map(int, row.split()[1:])) != n - 1 for row in tiers
+            ):
+                raise ValueError(("Missing tier assignments", run["name"]))
         for label, calls, elapsed in run.get("scopes", []):
             methods.append(
                 dict(
@@ -119,8 +138,12 @@ def analyze(runs):
             camera = (
                 [-4365.25, -13888.61, 41, 180, 0]
                 if street
-                else [-4352, -14016, 41, 270, 89]
+                else [-4352, -14016, 41, 270, 0 if run.get("front") else 89]
             )
+            if run.get("formation"):
+                camera = formation_cameras.setdefault(n, list(map(float, a[14:])))
+                if int(a[12]) <= 0 or int(b[12]) <= 0 or camera[-1] != 0:
+                    raise ValueError(("No visible defenders", run["name"]))
             for m in (a, b):
                 if (
                     [int(v) for v in m[5:9]] != [n, attackers, n - 1 - attackers, 12]
@@ -128,8 +151,14 @@ def analyze(runs):
                     or list(map(float, m[14:])) != camera
                 ):
                     raise ValueError(("Camera or census", run["name"], m))
-            state = (a[9:13], b[9:13])
-            matched = controls.setdefault(n, state) == state
+            # Visible defenders vary by camera. Match the census, HP and motion across views.
+            state = (a[9:12], b[9:12])
+            view = (n, tuple(camera))
+            visible = (a[12], b[12])
+            matched = (
+                controls.setdefault(n, state) == state
+                and visible_counts.setdefault(view, visible) == visible
+            )
             if mode == "control" and not matched:
                 raise ValueError(("Changed control state", run["name"]))
             if (

@@ -72,6 +72,23 @@ class CaelumThermalWorld : StaticEventHandler
     Array<CaelumVehicleRanch> Ranches;
     int FireSampleTic;
     bool HasThermalSurfaces;
+    // La clave contiene todas las entradas de Ambient. Nunca se comparte
+    // concentración, abrigo, lluvia acumulada ni reloj de un objeto.
+    transient bool AmbientReady, DenseExposure;
+    transient double AmbientReference,AmbientAir,AmbientHumidity,AmbientRain,AmbientValue;
+    transient bool AmbientOpen;
+    double ObjectAmbient(double reference,double air,double humidity,double rain,bool uncovered)
+    {
+        if(!DenseExposure)return CaelumContaminationRules.Ambient(reference,air,humidity,rain,uncovered);
+        if(!AmbientReady || AmbientReference!=reference || AmbientAir!=air
+            || AmbientHumidity!=humidity || AmbientRain!=rain || AmbientOpen!=uncovered)
+        {
+            AmbientReference=reference;AmbientAir=air;AmbientHumidity=humidity;
+            AmbientRain=rain;AmbientOpen=uncovered;AmbientReady=true;
+            AmbientValue=CaelumContaminationRules.Ambient(reference,air,humidity,rain,uncovered);
+        }
+        return AmbientValue;
+    }
     override void WorldUnloaded(WorldEvent e)
     {
         // Un censo tipado por transición, acotado a la población nativa.
@@ -99,7 +116,7 @@ class CaelumThermalWorld : StaticEventHandler
         SampleSource=null;for(int i=0;i<5;i++)Samples[i]=null;
         // Una lectura de los sectores al cargar identifica mapas con catálogo
         // térmico. No recorre actores ni agrega consultas por tic a mapas ajenos.
-        HasThermalSurfaces=false;
+        HasThermalSurfaces=false;AmbientReady=false;DenseExposure=false;
         for(int i=0;i<level.Sectors.Size();i++)
             if(CaelumThermalSurfaceData.Valid(level.Sectors[i].GetUDMFInt('user_ca_thermal_surface')))
             {HasThermalSurfaces=true;break;}
@@ -151,6 +168,8 @@ class CaelumThermalWorld : StaticEventHandler
     override void WorldTick()
     {
         ReferenceWeather=null;ReferenceClock=null;ReferenceCalendar=null;
+        let population=CaelumPopulationState.Get();
+        DenseExposure=population!=null && population.HighDensity;
         if(level.maptime-FireSampleTic>=TICRATE || FireSampleTic>level.maptime)
         {
             FireSampleTic=level.maptime;

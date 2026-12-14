@@ -2,3 +2,8 @@ CA1036-01 | 5.18.69 | #1036 | Cooperative campaign clock
 Prerequisites: two players in a disposable campaign with an available journey and a known departure time.
 Steps: note the clock and proposed duration, have both players accept the same route, finish the trip without interruption and reload a new save.
 Expected: both players arrive together and agree on the updated world time. The journey duration is counted once and the clock persists across reload.
+
+CA1042-01 | 5.18.72 | #1042 | Siege flank response
+Prerequisites: a disposable Barracas siege save with at least 500 living combatants.
+Steps: watch one squad approach a narrow gate. Approach from either side, leave sight behind cover, then let the formation regroup. Save and reload during the encounter.
+Expected: the squad notices threats from either side, members still need their own sight and orders, and followers resume their places after the obstruction and reload. Report any unresponsive group or pursuit of a hidden moving target.

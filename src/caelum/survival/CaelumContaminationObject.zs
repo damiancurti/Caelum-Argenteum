@@ -7,6 +7,23 @@ class CaelumContaminationObject : Thinker
     transient bool Ready;
     transient int NextUpdate;
     transient double Stamp,Ambient,Rain;
+    transient CaelumPopulationState AreaPopulation;
+    transient Actor AreaOwner;
+    transient double AreaRadius,AreaHeight,NativeArea;
+
+    double CurrentArea()
+    {
+        if(Body==null)return 0;
+        if(AreaPopulation==null)AreaPopulation=CaelumPopulationState.Get();
+        if(AreaPopulation==null || !AreaPopulation.HighDensity)return Area(Body);
+        if(AreaOwner!=Body || AreaRadius!=Body.Radius || AreaHeight!=Body.Height)
+        {
+            if(!CaelumContaminationStorage.NativeCarrierBody(Body))return Area(Body);
+            AreaOwner=Body;AreaRadius=Body.Radius;AreaHeight=Body.Height;
+            NativeArea=CaelumContaminationRules.CylinderArea(AreaRadius,AreaHeight);
+        }
+        return NativeArea;
+    }
     bool SupportReady;double SupportStamp;vector3 SupportPosition;
     // Revisión 4 conserva el intervalo de un sello y lo cierra al salir;
     // el mapa ausente continúa sólo con su clima natural.
@@ -115,7 +132,7 @@ class CaelumContaminationObject : Thinker
         double reference=CaelumContaminationEnvironment.ReferenceAt(Body);
         if(reference>=0)
         {
-            NaturalAmbient=CaelumContaminationRules.Ambient(reference,local.AirTemperatureC,local.RelativeHumidityPercent,Rain,!roof);
+            NaturalAmbient=world.ObjectAmbient(reference,local.AirTemperatureC,local.RelativeHumidityPercent,Rain,!roof);
             Ambient=SampleTemporaryClimate?CaelumContaminationRules.Ambient(reference,local.AirTemperatureC+heat,
                 Clamp(local.RelativeHumidityPercent+humidity,0.0,100.0),Rain,!roof):NaturalAmbient;
         }
@@ -187,7 +204,7 @@ class CaelumContaminationObject : Thinker
         {
             let stored=CaelumContaminationStorage.Get(Body);
             double value=stored!=null?stored.Concentration:0;
-            double next=CaelumContaminationObjectBalance.Evolve(value,Ambient,Rain,Area(Body),now-Stamp);
+            double next=CaelumContaminationObjectBalance.Evolve(value,Ambient,Rain,CurrentArea(),now-Stamp);
             if(stored!=null && next!=value)stored.Concentration=Clamp(next,0.0,CaelumFoodData.MAX_CONTAMINATION);
         }
         Stamp=now;if(HistoryReady)HistoryStamp=now;
@@ -211,7 +228,7 @@ class CaelumContaminationObject : Thinker
     void RecordSample(double now)
     {
         Revision=4;HistoryReady=SampleReady;HistoryStamp=now;
-        HistoryAmbient=Ambient;HistoryRain=Rain;HistoryArea=Area(Body);
+        HistoryAmbient=Ambient;HistoryRain=Rain;HistoryArea=CurrentArea();
         HistoryTemporaryClimate=SampleTemporaryClimate;
         HistoryNaturalAmbient=NaturalAmbient;HistoryNaturalVariable=SampleNaturalVariable;
     }

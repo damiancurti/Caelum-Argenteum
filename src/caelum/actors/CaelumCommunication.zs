@@ -6,6 +6,46 @@ class CaelumCommandCandidates : Object play
     Array<Actor> Candidates;
     transient bool Ready;
     transient int SampleTic;
+    transient CaelumSiegeCombatant LeftScout,RightScout;
+    transient int NextScoutTic,ScoutCheckTic,SpotTic;
+    transient Actor Spot;
+
+    bool Available(CaelumSiegeCombatant member,CaelumSiegeCombatant leader)
+    {
+        return member!=null && member!=leader && member.CommandLeader==leader
+            && CaelumFormation.Capable(member.Body) && member.Body.Formation!=null
+            && member.Body.Formation.Group==leader.Body.Formation.Group;
+    }
+
+    // Usar los desplazamientos de la formación, no los ejes del mapa.
+    // En fila india se eligen los extremos longitudinales disponibles.
+    void AssignFlanks(CaelumSiegeCombatant leader)
+    {
+        LeftScout=null;RightScout=null;
+        vector2 left,right;
+        for(int i=0;i<Members.Size();i++)
+        {
+            let member=Members[i];if(!Available(member,leader))continue;
+            vector2 p=member.Body.Formation.Offset;
+            if(LeftScout==null || p.Y>left.Y || (p.Y==left.Y && p.X>left.X))
+            {LeftScout=member;left=p;}
+            if(RightScout==null || p.Y<right.Y || (p.Y==right.Y && p.X<=right.X))
+            {RightScout=member;right=p;}
+        }
+        if(LeftScout==RightScout)RightScout=null;
+        int step=CaelumPortData.COMMAND_UPDATE_TICS;
+        NextScoutTic=level.time+1+(Max(0,leader.StableIdentity)%step-(level.time+1)%step+step)%step;
+    }
+
+    bool Observes(CaelumSiegeCombatant entry,CaelumSiegeCombatant leader)
+    {
+        if(leader.Body.Formation==null)return true;
+        if(level.time>=NextScoutTic || (ScoutCheckTic!=level.time
+            && ((LeftScout!=null && !Available(LeftScout,leader))
+                || (RightScout!=null && !Available(RightScout,leader)))))AssignFlanks(leader);
+        ScoutCheckTic=level.time;
+        return entry==leader || entry==LeftScout || entry==RightScout;
+    }
 
     void Refresh(CaelumCombatActor leader)
     {
@@ -34,6 +74,7 @@ class CaelumCommandCandidates : Object play
 class CaelumCommunicationState : Object play
 {
     int Revision,LastPulseTic,LastShoutTic;
+    transient int NextAllyCheck;
     bool HasPulsed,HasShouted,LastDeliverySucceeded;
     CaelumVisualEvidence AllyEvidence;
     CaelumCombatActor RememberedAlly;
@@ -191,6 +232,7 @@ class CaelumCommunication : Object play
         if(order && Leader(receiver)==sender && received!=null
             && (received.OrderLeader!=sender || received.OrderObservedTic<packet.ObservedTic))
         {received.OrderLeader=sender;received.OrderObservedTic=packet.ObservedTic;}
+        if(received!=null)CaelumSiegeWork.Wake(receiver,packet.Subject);
         // Haber oido una voz no equivale a haber visto al aliado.
         ObserveAlly(receiver,sender);
         return true;
@@ -255,6 +297,15 @@ class CaelumCommunication : Object play
         if(!Awake(body) || body.IsCaelumMassDiagnosticActor())return;
         let evidence=CaelumVisualPerception.Evidence(body);
         if(evidence.Memory==null && evidence.Communication==null)return;
+        // Sin noticias ni aliado observado no hay entrega que actualizar.
+        if(body.MaintenancePopulation!=null && body.MaintenancePopulation.HighDensity
+            && evidence.SiegeWork!=null && (evidence.Memory==null || evidence.Memory.Records.Size()==0)
+            && !evidence.SiegeWork.Urgent && body.CombatTimeRemaining<=0)
+        {
+            let quiet=evidence.Communication;
+            if(quiet==null || quiet.RememberedAlly==null || level.time<quiet.NextAllyCheck)return;
+            quiet.NextAllyCheck=evidence.SiegeWork.NextTurn(CaelumConstants.SIEGE_WAIT_TICS);
+        }
         let communication=StateFor(body);
         if(communication.HasPulsed && communication.LastPulseTic==level.time)return;
         communication.HasPulsed=true;communication.LastPulseTic=level.time;

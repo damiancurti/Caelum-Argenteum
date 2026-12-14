@@ -10,6 +10,12 @@ class CaelumConstants : Object
     const HIGH_DENSITY_COMBATANTS = 500;
     // Autor, #353: respaldo distribuido y percepción compartida de alta densidad.
     const ACTOR_MAINTENANCE_TICS = 100;
+    // #1042: plazos máximos de búsqueda; el contacto y los avisos tienen prioridad.
+    const SIEGE_CONTACT_TICS = 1;
+    const SIEGE_ALERT_TICS = 5;
+    const SIEGE_MARCH_TICS = 15;
+    const SIEGE_WAIT_TICS = TICRATE;
+    const SIEGE_RESERVE_TICS = ACTOR_MAINTENANCE_TICS;
     const DEBUG_ALL_ATTRIBUTES_LEVEL_75 = 75;
     const DEBUG_ALL_ATTRIBUTES_LEVEL_100 = 100;
     // The design document defines twelve primary character attributes.

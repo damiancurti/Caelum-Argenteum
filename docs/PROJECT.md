@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.71** - 2026-12-13.
+Documentation version: **5.18.72** - 2026-12-13.
+
+## 5.18.72 - Port command groups (#1042)
+
+Large sieges now distribute visual searches across each command group. The leader and flank observers share potential targets while recognition and authorization remain individual. The change uses the existing map-wide activation rule and leaves the army sizes unchanged. The full deployment still falls short of 60 FPS. See [gameplay rules](SYSTEMS.md#51872---shared-observation-in-port-sieges-1042) and [measurements](HISTORY.md#51872---port-command-groups-1042).
 
 ## 5.18.71 - Two causes of late frames in Barracas (#1040)
 

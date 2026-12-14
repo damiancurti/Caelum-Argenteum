@@ -1,0 +1,141 @@
+session,census,scope,calls_or_visits,per_tic,inclusive_ms_per_tic
+finalCount,1590,CaelumPopulationState.Refresh,160,1.0,0.3902
+finalCount,1590,CaelumCombatActor.Tick,254240,1589.0,13.3209
+finalCount,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.1691
+finalCount,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0077
+finalCount,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.7804
+finalCount,1590,CaelumMandinga.Tick,157920,987.0,8.0573
+finalCount,1590,CaelumPortDefender.Tick,96160,601.0,7.4823
+finalCount,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.5115
+finalCount,1590,CaelumPortSiege.Tick,160,1.0,0.2424
+finalCount,1590,CaelumPortSiege.Pulse,41504,259.4,3.7565
+finalCount,1590,CaelumPortSiege.WalkTo,25864,161.65,1.2187
+finalCount,1590,CaelumVisualPerception.Acquire,7068,44.175,1.0147
+finalCount,1590,CaelumVisualPerception.Candidate,29,0.181,0.0412
+finalCount,1590,CaelumVisualPerception.SampleSight,74097,463.106,0.1378
+finalCount,1590,CaelumCommunication.Pulse,254240,1589.0,0.5427
+finalCount,1590,CaelumCommandCandidates.Refresh,546,3.413,0.4848
+finalCount,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.7126
+finalCount,1590,CaelumContaminationObject.Tick,272960,1706.0,1.8571
+finalCount,1590,CaelumContaminationContact.Tick,281495,1759.344,0.745
+finalCount,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0048
+finalCount,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.0259
+finalCount,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+finalCount,1590,Census bodies,254240,1589.0,
+finalCount,1590,Local visual candidates,220807,1380.044,
+finalCount,1590,Group visual candidates,71025,443.906,
+finalCount,1590,Group and shout neighbors,373957,2337.231,
+finalCount,1590,Contamination neighbors,197787,1236.169,
+finalCount,1590,Off-blockmap guard visits,0,0.0,
+oldCount,1590,CaelumPopulationState.Refresh,160,1.0,0.7325
+oldCount,1590,CaelumCombatActor.Tick,254240,1589.0,18.0918
+oldCount,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.1653
+oldCount,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0079
+oldCount,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.8045
+oldCount,1590,CaelumMandinga.Tick,157920,987.0,11.1477
+oldCount,1590,CaelumPortDefender.Tick,96160,601.0,9.2762
+oldCount,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.5045
+oldCount,1590,CaelumPortSiege.Tick,160,1.0,0.2562
+oldCount,1590,CaelumPortSiege.Pulse,41504,259.4,6.6764
+oldCount,1590,CaelumPortSiege.WalkTo,25864,161.65,1.1851
+oldCount,1590,CaelumVisualPerception.Acquire,41651,260.319,3.8949
+oldCount,1590,CaelumVisualPerception.Candidate,29,0.181,0.041
+oldCount,1590,CaelumVisualPerception.SampleSight,545647,3410.294,1.1658
+oldCount,1590,CaelumCommunication.Pulse,254240,1589.0,2.0103
+oldCount,1590,CaelumCommandCandidates.Refresh,16786,104.912,1.1108
+oldCount,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.8325
+oldCount,1590,CaelumContaminationObject.Tick,272960,1706.0,1.9062
+oldCount,1590,CaelumContaminationContact.Tick,281495,1759.344,0.7849
+oldCount,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0055
+oldCount,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.0384
+oldCount,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+oldCount,1590,Census bodies,254240,1589.0,
+oldCount,1590,Local visual candidates,800364,5002.275,
+oldCount,1590,Group visual candidates,2986245,18664.031,
+oldCount,1590,Group and shout neighbors,732492,4578.075,
+oldCount,1590,Contamination neighbors,197787,1236.169,
+oldCount,1590,Off-blockmap guard visits,0,0.0,
+oldRoute,1590,CaelumPopulationState.Refresh,160,1.0,0.4079
+oldRoute,1590,CaelumCombatActor.Tick,254240,1589.0,14.1256
+oldRoute,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.226
+oldRoute,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0077
+oldRoute,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.8332
+oldRoute,1590,CaelumMandinga.Tick,157920,987.0,8.6018
+oldRoute,1590,CaelumPortDefender.Tick,96160,601.0,7.8588
+oldRoute,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.5647
+oldRoute,1590,CaelumPortSiege.Tick,160,1.0,0.2538
+oldRoute,1590,CaelumPortSiege.Pulse,41504,259.4,4.0091
+oldRoute,1590,CaelumPortSiege.WalkTo,25864,161.65,1.2634
+oldRoute,1590,CaelumVisualPerception.Acquire,7068,44.175,1.1019
+oldRoute,1590,CaelumVisualPerception.Candidate,29,0.181,0.0474
+oldRoute,1590,CaelumVisualPerception.SampleSight,74097,463.106,0.1451
+oldRoute,1590,CaelumCommunication.Pulse,254240,1589.0,0.5578
+oldRoute,1590,CaelumCommandCandidates.Refresh,546,3.413,0.5337
+oldRoute,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.8675
+oldRoute,1590,CaelumContaminationObject.Tick,272960,1706.0,1.8886
+oldRoute,1590,CaelumContaminationContact.Tick,281495,1759.344,0.7746
+oldRoute,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0053
+oldRoute,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.028
+oldRoute,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+oldRoute,1590,Census bodies,254240,1589.0,
+oldRoute,1590,Local visual candidates,220807,1380.044,
+oldRoute,1590,Group visual candidates,71025,443.906,
+oldRoute,1590,Group and shout neighbors,373957,2337.231,
+oldRoute,1590,Contamination neighbors,197787,1236.169,
+oldRoute,1590,Off-blockmap guard visits,0,0.0,
+oldStats,1590,CaelumPopulationState.Refresh,160,1.0,0.5014
+oldStats,1590,CaelumCombatActor.Tick,254240,1589.0,14.2214
+oldStats,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.2364
+oldStats,1590,CaelumCombatActor.CollidedWith,908,5.675,0.0074
+oldStats,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.8082
+oldStats,1590,CaelumMandinga.Tick,157920,987.0,8.6067
+oldStats,1590,CaelumPortDefender.Tick,96160,601.0,7.9882
+oldStats,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.6265
+oldStats,1590,CaelumPortSiege.Tick,160,1.0,0.2513
+oldStats,1590,CaelumPortSiege.Pulse,41504,259.4,4.0931
+oldStats,1590,CaelumPortSiege.WalkTo,25864,161.65,1.3057
+oldStats,1590,CaelumVisualPerception.Acquire,7068,44.175,1.1429
+oldStats,1590,CaelumVisualPerception.Candidate,29,0.181,0.0515
+oldStats,1590,CaelumVisualPerception.SampleSight,74097,463.106,0.1505
+oldStats,1590,CaelumCommunication.Pulse,254240,1589.0,0.5519
+oldStats,1590,CaelumCommandCandidates.Refresh,546,3.413,0.5559
+oldStats,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.8812
+oldStats,1590,CaelumContaminationObject.Tick,272960,1706.0,1.9309
+oldStats,1590,CaelumContaminationContact.Tick,281495,1759.344,0.7745
+oldStats,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0056
+oldStats,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.0293
+oldStats,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+oldStats,1590,Census bodies,254240,1589.0,
+oldStats,1590,Local visual candidates,220807,1380.044,
+oldStats,1590,Group visual candidates,71025,443.906,
+oldStats,1590,Group and shout neighbors,373957,2337.231,
+oldStats,1590,Contamination neighbors,197787,1236.169,
+oldStats,1590,Off-blockmap guard visits,0,0.0,
+oldContact,1590,CaelumPopulationState.Refresh,160,1.0,0.4074
+oldContact,1590,CaelumCombatActor.Tick,254240,1589.0,13.4321
+oldContact,1590,CaelumCombatActor.ThermalTryMove,39549,247.181,1.158
+oldContact,1590,CaelumCombatActor.CollidedWith,908,5.675,0.007
+oldContact,1590,CaelumCombatActor.UpdateCombatHealthEffects,254240,1589.0,0.7587
+oldContact,1590,CaelumMandinga.Tick,157920,987.0,8.2092
+oldContact,1590,CaelumPortDefender.Tick,96160,601.0,7.48
+oldContact,1590,CaelumPortDefender.AdvanceDeployment,23800,148.75,1.5076
+oldContact,1590,CaelumPortSiege.Tick,160,1.0,0.2466
+oldContact,1590,CaelumPortSiege.Pulse,41504,259.4,3.8759
+oldContact,1590,CaelumPortSiege.WalkTo,25864,161.65,1.2059
+oldContact,1590,CaelumVisualPerception.Acquire,7068,44.175,1.1018
+oldContact,1590,CaelumVisualPerception.Candidate,29,0.181,0.0475
+oldContact,1590,CaelumVisualPerception.SampleSight,74097,463.106,0.14
+oldContact,1590,CaelumCommunication.Pulse,254240,1589.0,0.5525
+oldContact,1590,CaelumCommandCandidates.Refresh,546,3.413,0.5593
+oldContact,1590,CaelumThermalRuntime.NPCStep,254240,1589.0,2.703
+oldContact,1590,CaelumContaminationObject.Tick,272960,1706.0,1.8371
+oldContact,1590,CaelumContaminationContact.Tick,281495,1759.344,0.7493
+oldContact,1590,CaelumWorldClock.AdvanceOnMap,160,1.0,0.0054
+oldContact,1590,CaelumWorldClockTicker.WorldTick,160,1.0,0.0281
+oldContact,1590,CaelumPortDefender.AssignHome,0,0.0,0.0
+oldContact,1590,Census bodies,254240,1589.0,
+oldContact,1590,Local visual candidates,220807,1380.044,
+oldContact,1590,Group visual candidates,71025,443.906,
+oldContact,1590,Group and shout neighbors,373957,2337.231,
+oldContact,1590,Contamination neighbors,197787,1236.169,
+oldContact,1590,Off-blockmap guard visits,0,0.0,

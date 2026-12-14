@@ -460,6 +460,13 @@ class CaelumPortSiege : CaelumSiegeEncounter
             CaelumTargetSubscriptions.Unwatch(entry);
             entry.SharedTarget=null;entry.SharedTargetValid=false;entry.SharedTargetWasPresent=false;
             entry.NextSharedTargetTic=0;
+            if(entry.Body!=null && entry.Body.VisualEvidence!=null)entry.Body.VisualEvidence.SiegeWork=null;
+            if(entry.GroupCandidates!=null)
+            {
+                entry.GroupCandidates.Spot=null;
+                entry.GroupCandidates.LeftScout=null;entry.GroupCandidates.RightScout=null;
+                entry.GroupCandidates.NextScoutTic=0;
+            }
         }
         CandidatesValid=false;TargetCandidates.Clear();
         for(int i=0;i<Guns.Size();i++)if(Guns[i]!=null)Guns[i].NextTargetQuery=0;
@@ -527,7 +534,7 @@ class CaelumPortSiege : CaelumSiegeEncounter
         let victim=leader.SharedTarget;
         // La cache solo ahorra candidatos; la vision y las ordenes audibles
         // privadas siguen siendo obligatorias para autorizar el combate.
-        let perceived=CaelumVisualPerception.Acquire(entry.Body,victim);
+        let perceived=CaelumSiegeWork.Sample(entry.Body,null,leader,victim);
         if(perceived==null)perceived=CaelumVisualPerception.SearchGoal(entry.Body);
         return perceived;
     }
@@ -781,14 +788,14 @@ class CaelumPortSiege : CaelumSiegeEncounter
         if(military!=null && military.Withdraw(soldier))return true;
         if(soldier!=null && soldier.ReturningFromYield)
         {
-            Actor threat=CaelumVisualPerception.Acquire(soldier);
+            Actor threat=CaelumSiegeWork.Guard(soldier);
             bool immediate=threat!=null && threat.health>0 && soldier.Distance2D(threat)<=soldier.MeleeRange+threat.Radius && soldier.CheckSight(threat);
             if(!port.Victory && !immediate && soldier.Carbine!=null && soldier.Carbine.Attack(soldier,threat))return true;
             if(!immediate && soldier.FormationPassage())return true;
         }
         if(soldier!=null && soldier.HomeRevision>0 && !soldier.DeploymentComplete)
         {
-            Actor threat=CaelumVisualPerception.Acquire(soldier);
+            Actor threat=CaelumSiegeWork.Guard(soldier);
             bool immediate=threat!=null && threat.health>0 && soldier.Distance2D(threat)<=soldier.MeleeRange+threat.Radius && soldier.CheckSight(threat);
             if(soldier.Carbine!=null)soldier.Carbine.Select(!immediate);
             if(!port.Victory && !immediate && soldier.Carbine!=null && soldier.Carbine.Attack(soldier,threat))return true;
@@ -816,7 +823,7 @@ class CaelumPortSiege : CaelumSiegeEncounter
             if(soldier.Gun!=null && CaelumPortData.IsSouth() && !soldier.FollowingCrewRoute
                 && Abs(soldier.Pos.Z-soldier.Station.Z)>soldier.MaxStepHeight)
                 for(int i=6;i<port.Guns.Size();i++)if(port.Guns[i]==soldier.Gun){soldier.BeginCrewRoute(i-6);break;}
-            victim=port.Victory?null:CaelumVisualPerception.Acquire(soldier);post=soldier.CrewPost();
+            victim=port.Victory?null:CaelumSiegeWork.Guard(soldier);post=soldier.CrewPost();
             if(playerCrew)post=CaelumMachineOwnership.Post(soldier);
             else if(military!=null && soldier.MilitaryOrderKind!=CaelumMilitaryData.NONE && soldier.Gun==null)post=military.Post(soldier);
             hasPost=playerCrew || soldier.Gun!=null || victim==null

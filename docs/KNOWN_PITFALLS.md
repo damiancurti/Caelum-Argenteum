@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-289 - Count how often receivers revisit a shared roster
+
+Status/evidence: ENGINE-VERIFIED, #1042 / 5.18.72, GZDoom 4.14.2 on Windows 11, 2026-12-13. [Counter runs](../assets/validation_siege_groups/timings.csv) and [frame windows](../assets/validation_siege_groups/ablation.csv).
+
+A roster shared for one tic can still be read by every member on every decision. Count candidate visits, list requests and acquisitions separately. A shared empty result must survive ordinary movement noise. During development, treating friendly footsteps as urgent search triggers brought back much of the work. Keep investigation points separate from delivered reports, damage and contact. Test a hidden candidate, regained contact, lost sight and scout replacement after restoring a save. Check the private recognition and order path before accepting a group hint.
+
+A camera count is only as broad as its population filter. The gate observer's original count covered nearby defenders. Zero did not rule out the attacking column in front of it. The added diagnostic records attackers inside the horizontal cone with geometric line of sight at the two boundaries. That count and the distribution over model ranges are separate from actual renderer draw counts. Compare both camera directions, simulation progress and frame tails. A few very long intervals cannot predict a capacity limit.
+
 ## CA-KP-288 - Distinguish first-use images from synchronized work after loading
 
 Status/evidence: ENGINE-VERIFIED, #1040 / 5.18.71, GZDoom 4.14.2 on Windows 11, 2026-12-13. [Isolated switches](../assets/validation_siege_stalls/ablation.csv) and [per-tic profiles](../assets/validation_siege_stalls/thermal.csv).

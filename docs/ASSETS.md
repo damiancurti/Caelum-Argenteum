@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.71** - 2026-12-13.
+Documentation version: **5.18.72** - 2026-12-13.
+
+## 5.18.72 - Troop distance trial (#1042)
+
+The [offline trial](../assets/validation_siege_groups/detail.py) derives two cheaper versions of 33 shipped guard and Mandinga meshes from the original MD3 poses and skin coordinates. It welds nearby vertices in the bind pose with a UV grid and reuses that mapping for every pose. The original mesh set has 491,892 triangles counted once per file. The trial levels have 164,944 and 71,420. The author chose full detail through 1,024 map units, medium through 2,048, low through 4,096 and existing sprite bindings beyond that. The camera-dependent class overrides exist only in the disposable single-player diagnostic archive. The package retains all original models. Frame times improved in some views and worsened in another. Transitions, animation coverage and distant silhouettes still need visual review before any adoption. See the [comparison](HISTORY.md#51872---port-command-groups-1042).
+
+Two inventory source manifests and their export records reference the whole constants file. Only the source hashes changed for plates and ingots. Their installed art, geometry, definitions and balance inputs are unchanged.
 
 ## 5.18.71 - First-use elemental texture cost (#1040)
 

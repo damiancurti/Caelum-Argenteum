@@ -1,6 +1,18 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.71** - 2026-12-13.
+Documentation version: **5.18.72** - 2026-12-13.
+
+## 5.18.72 - Shared observation in port sieges (#1042)
+
+At the existing map-wide threshold of 500 living combatants the port army uses its existing command rosters. The leader and up to two other capable members search for threats. The author selected one observer per flank. The extreme lateral formation slots take the posts. In a single file the two available longitudinal extremes cover the column. A member cannot fill both posts. Layout and command changes, loss of a scout and phased reviews refresh those assignments. An isolated soldier without a group still looks for threats.
+
+The existing 100-tic group target and local candidate cache remain. A recent sighting can suggest a subject for another member to check for up to 15 tics. It supplies neither a position through a wall nor an order. Each recipient applies its own sight, recognition, hostility and command rules. A private memory or a target already under observation continues to be evaluated on decision pulses. Incoming damage, enemy collisions and delivered reports flag the next decision for immediate attention. Footsteps can still set an investigation point. They do not trigger a new group search for every listener.
+
+The new intervals govern **search eligibility**. Combat uses 1 tic, a known threat 5, marching or deploying 15, a waiting defender 35 and a reserve on a disabled, non-neutralized ram 100. The native state must also reach its decision pulse. Stable actor identities distribute deadlines. Quiet actors with no pending reports can recheck a remembered ally at a staggered one-second cadence. Companions retain their independent acquisition path. Movement, collision, individual attacks, ammunition, stamina and recovery keep their own rules.
+
+Followers reuse distances along the leader's recorded trail while keeping their formation offsets and individual approach progress. The first segment starts at the current leader position. An obstruction still invokes local movement, file formation and recovery. Consecutive health and offense evaluations now check the same 18 mass, armor and personality inputs once. A structural change invalidates both results. Standalone calls still check current values. Inventory notices and the 100-tic maintenance backstop remain in effect.
+
+Native gate and vehicle parts can reuse cylinder areas and unchanged pair geometry. Environmental sampling can reuse a result with identical reference, air, humidity, rain and cover. Each body's exposure clock, concentration and each transfer remain separate. New caches and observer assignments are transient. On load they rebuild from the saved command, formation and actor state. No saved schema changes.
 
 ## 5.18.71 - NPC thermal deadlines after loading (#1040)
 
