@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.75** - 2026-12-13.
+Documentation version: **5.18.76** - 2026-12-13.
+
+## 5.18.76 - Equipped materials (#1050)
+
+The author requested a more realistic equipment finish. The [paired review](ASSETS.md#51876---equipped-materials-1050) keeps the straight borders accepted in #1027. The first trial clipped highlights and captured part of the pose transition. The final version compresses bright reflections and isolates the idle pose. The author liked the result apart from the broad dagger silhouette. This feedback concerns the visible shape. CA1050-01 remains open for the live checks.
+
+Project validation, the documentation index, Ruff checks and binary reconstruction of the isolated package passed. Each of its 141 base textures matches the original installed skin. Two complete GZDoom 4.14.2 runs returned identical pixel hashes for all 282 images. The final run matched each requested tier to its actual slot and pose. All 141 pairs differ. Scripted navigation resolved 806 images across five tabs and checked all three equipment category filters.
+
+The full capture table affected the event handler during interactive testing. A preliminary diagnostic printed an incorrect local index even as the player reported the correct selection. The final capture log reads the selected item directly. The interactive package omits the automated capture branch. In a separate native run the switch restored the original view pixel for pixel after two changes on four views across body IDs 0, 1 and 7. That test used console events and the viewer controls configuration. It does not establish physical keyboard input, in-motion texture stability or performance. Only version diagnostics changed in src.
 
 ## 5.18.75 - Hands and expressions (#1048)
 

@@ -22,3 +22,8 @@ CA1048-01 | 5.18.75 | #1048 | Mandinga and Zupay
 Prerequisites: a local checkout including assets/validation_creature_surfaces and a browser.
 Steps: open Comparar.html and select Manos y gesto. For each character compare Rostro and Tres cuartos, then Dorso, Pulgar y muñeca, Otra mano and Cuerpo. Click a picture and use the arrows to alternate versions.
 Expected: the characters look a little more intimidating and remain recognizable. The eyes retain depth. Look for natural skin creases, nails and a consistent color from wrist to fingers. Report any distracting seam or change in character by view.
+
+CA1050-01 | 5.18.76 | #1050 | Equipped materials
+Prerequisites: a local checkout with assets/validation_creature_surfaces and the normal Windows fitting-room setup for live inspection.
+Steps: in Comparar.html select Armas y armaduras. Compare original and proposed finishes at each tier on a weapon, shield, helmet, torso, gloves and boots. Open Equipo.cmd, orbit with the arrow keys and press X to alternate. Use C to inspect a full set.
+Expected: metal panels remain free of zigzags and retain clear tier inlays. Wood, leather and cloth have distinct grain. Check the brightness of silver and gold at several angles. Report any distracting pattern or seam by item and tier.

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.75** - 2026-12-13.
+Documentation version: **5.18.76** - 2026-12-13.
+
+## 5.18.76 - Equipped materials (#1050)
+
+The [equipment study](ASSETS.md#51876---equipped-materials-1050) adds a live switch and paired captures for 27 weapons, four shields and 16 armor pieces across three tiers. Campaign assets remain unchanged. [Test scope](HISTORY.md#51876---equipped-materials-1050).
 
 ## 5.18.75 - Hands and expressions (#1048)
 
