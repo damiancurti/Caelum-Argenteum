@@ -88,7 +88,7 @@ def fixture(out, game):
                 floor_radii.append(0.0)
     assert set(sockets[1:]) == expected_sockets() and len(set(sockets)) == len(sockets)
     source = (HERE / "fitting_room.zs").read_text("utf8")
-    slots, kinds, tiers = zip(*sockets)
+    slots, kinds, tiers = zip(*sockets, strict=True)
     for placeholder, values in (("BODIES", bodies), ("PIECES", labels), ("SLOTS", slots),
                                 ("KINDS", kinds), ("TIERS", tiers),
                                 ("FLOOR_CENTRES", floor_centres), ("FLOOR_RADII", floor_radii)):
@@ -187,6 +187,7 @@ def check(out, pairs, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path)
+    parser.add_argument("--equipment-trial", action="store_true", help="Open the interactive #1050 equipment surface comparison.")
     parser.add_argument("--material-trial", action="store_true", help="Show the optional portrait study with the current game equipment.")
     parser.add_argument("--portraits", action="store_true", help="Open the portrait viewer for all seven species.")
     parser.add_argument("--weapons", action="store_true", help="Cycle through all held weapons in the fitting room.")
@@ -195,6 +196,8 @@ def main():
                         help="Capture every piece and the empty baseline for these body IDs.")
     parser.add_argument("--items", nargs="+", type=int, help="Limit the capture to these catalogue positions.")
     args = parser.parse_args()
+    if args.equipment_trial and (args.forms or args.weapons or args.material_trial or args.portraits):
+        parser.error("--equipment-trial uses its own interactive view")
     if args.portraits and (args.forms or args.weapons):
         parser.error("--portraits uses its own interactive view")
     if args.weapons and args.forms:
@@ -232,6 +235,11 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "build_release.py"), "--output", str(folder)], check=True)
     game = game.resolve(strict=True)
     overlay, sockets = fixture(out, game)
+    if args.equipment_trial:
+        sys.path.insert(0, str(HERE.parent / "validation_creature_surfaces"))
+        from equipment import prepare_room
+        prepare_room(game, out, overlay, interactive=True)
+        overlay = out / "probe.pk3"
     trial = None
     if args.material_trial:
         trial = out / "material-trial.pk3"
@@ -252,7 +260,11 @@ def main():
         for attempt in range(3):
             run = out if not attempt else out / f"retry-{attempt}"
             run.mkdir(exist_ok=True)
-            log = run_engine(game, overlay, run, controls(run, pending, args.weapons, args.portraits), pending, trial)
+            config = controls(run, pending, args.weapons, args.portraits)
+            if args.equipment_trial:
+                with config.open("a", encoding="utf8") as script:
+                    script.write('\nbind x "netevent finish50"\nwait 90; netevent outfit_still; netevent finish50\n')
+            log = run_engine(game, overlay, run, config, pending, trial)
             if not pending:
                 return
             # Console captures can run ahead of a delayed network event in the

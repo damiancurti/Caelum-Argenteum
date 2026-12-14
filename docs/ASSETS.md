@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.75** - 2026-12-13.
+Documentation version: **5.18.76** - 2026-12-13.
+
+## 5.18.76 - Equipped materials (#1050)
+
+Open [Comparar.html](../assets/validation_creature_surfaces/Comparar.html#equipo) locally and select **Armas y armaduras**. Filter the catalog by category, then choose a piece and a tier. Both views show the same player pose, camera and #1046 clothing treatment. The comparison uses the selected equipment slot on the first human body. Paired glove close-ups focus on the near hand.
+
+[Equipo.cmd](../assets/validation_creature_surfaces/Equipo.cmd) opens the separate live study. Press X to toggle finishes, C for a full set, Z to change the viewing distance, T to change tier and the arrow keys to orbit. A and D cycle weapons. E, H, V, M and B cycle shields, headwear, torso armor, gloves and boots. F2 and F3 change bodies. The close camera follows the equipment bounds on the first body. Other bodies retain the standard fitting-room camera. The equipped comparison does not apply to floor displays.
+
+The [fixture](../assets/validation_creature_surfaces/equipment.py) reuses the game's equipment binder and matches the installed skin bytes at each reachable tier. A second material path keeps the original mesh, tint and straight inlays. The [shader](../assets/validation_creature_surfaces/equipment.fp) samples the [six #1025 surface studies](../assets/source/art/equipment_materials_1025/SOURCE.json) across three planes, orienting their contribution by the surface normal. Metal gets broad reflections that move with the camera. Iron, wood, leather, linen and wool have distinct grain and gloss. The [#1046 fabric source](../assets/source/art/character_clothing_1046/STUDY.json) supplies the outfit on both sides. The two sheets are original project ImageGen references with their existing provenance. No new external assets are required.
+
+Run `python assets/validation_creature_surfaces/gallery.py GAME NEW_FOLDER equipment` with the independent IPK3 and matching art and appearance packages beside it. Optional zero-based indices restrict the subjects. A complete run produces equipment.js and 282 PNGs for the viewer's equipment directory. Keep the native fixture, logs and config in build. Both studies use fixed stage coordinates. Moving actors need stable material coordinates before campaign use.
 
 ## 5.18.75 - Hands and expressions (#1048)
 

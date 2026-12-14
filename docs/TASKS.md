@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.75** - 2026-12-13.
+Documentation version: **5.18.76** - 2026-12-13.
+
+## 5.18.76 - Equipped materials (#1050)
+
+Review CA1050-01 with the author. Check satin reflections and brushed metal at several angles, the distinction between leather, wood and cloth, and the visibility of each tier. Before adopting any of the study in play, test motion, lighting and frame cost and check related first-person layers, sprites, inventory and floor displays. Previous checks remain open.
 
 ## 5.18.75 - Hands and expressions (#1048)
 
