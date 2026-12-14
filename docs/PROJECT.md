@@ -4,31 +4,31 @@ Documentation version: **5.18.78** - 2026-12-13.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 
-The playable 3D bodies now share Domingo's full movement set and use the player fabric study from #1046. The [animation viewer](ASSETS.md#51878---modular-player-motion-and-clothing-1054) can switch between the selected character and the original pilot at a matching phase. The independent package includes the player changes. The screening room is a local test only. Visual acceptance is pending.
+The playable 3D bodies now share Domingo's full movement set and use the player fabric study from #1046. The [animation viewer](ASSETS.md#51878---modular-player-motion-and-clothing-1054) can switch between the selected character and the original pilot at a matching phase. The independent package includes the player changes. The screening room is a local test only. The author accepted CA1054-01 on 2026-12-13.
 
 ## 5.18.77 - Dagger silhouette (#1051)
 
-Version 5.18.77 adds a [three-angle comparison](ASSETS.md#51877---dagger-silhouette-1051) to the equipment preview. The proposed dagger is slimmer at all three tiers. The other 46 pieces retain their #1050 appearance. Campaign models, first-person art, inventory, sprites, saves and gameplay are unchanged.
+Version 5.18.77 adds a [three-angle comparison](ASSETS.md#51877---dagger-silhouette-1051) to the equipment preview. The proposed dagger is slimmer at all three tiers. The other 46 pieces retain their #1050 appearance. Campaign models, first-person art, inventory, sprites, saves and gameplay are unchanged. The author accepted CA1051-01 on 2026-12-13.
 
 ## 5.18.76 - Equipped materials (#1050)
 
-The [equipment study](ASSETS.md#51876---equipped-materials-1050) adds a live switch and paired captures for 27 weapons, four shields and 16 armor pieces across three tiers. Campaign assets remain unchanged. [Test scope](HISTORY.md#51876---equipped-materials-1050).
+The [equipment study](ASSETS.md#51876---equipped-materials-1050) adds a live switch and paired captures for 27 weapons, four shields and 16 armor pieces across three tiers. Campaign assets remain unchanged. [Test scope](HISTORY.md#51876---equipped-materials-1050). The author accepted CA1050-01 on 2026-12-13.
 
 ## 5.18.75 - Hands and expressions (#1048)
 
-The [visual review](ASSETS.md#51875---hands-and-expressions-1048) now pairs each demon's previous appearance with revised hand textures and a more severe expression. The proposed materials and mesh adjustments are confined to the viewer. See [verification and limits](HISTORY.md#51875---hands-and-expressions-1048).
+The [visual review](ASSETS.md#51875---hands-and-expressions-1048) now pairs each demon's previous appearance with revised hand textures and a more severe expression. The proposed materials and mesh adjustments are confined to the viewer. See [verification and limits](HISTORY.md#51875---hands-and-expressions-1048). The author accepted CA1048-01 on 2026-12-13.
 
 ## 5.18.74 - Character clothing study (#1046)
 
-The [clothing viewer](ASSETS.md#51874---character-clothing-study-1046) extends the material review to Mandinga, Zupay, playable characters, residents and port troops. The campaign still uses the existing wardrobe. See [test scope](HISTORY.md#51874---character-clothing-study-1046).
+The [clothing viewer](ASSETS.md#51874---character-clothing-study-1046) extends the material review to Mandinga, Zupay, playable characters, residents and port troops. The player wardrobe entered normal play in #1054. The other wardrobe changes remain in the viewer. See [test scope](HISTORY.md#51874---character-clothing-study-1046). The author accepted CA1046-01 on 2026-12-13.
 
 ## 5.18.73 - Model review (#1044)
 
-The [local comparison](ASSETS.md#51873---model-and-material-comparison-1044) covers the siege detail trial and proposed creature surfaces. Both remain outside normal play. The [repeat runs](HISTORY.md#51873---model-review-1044) show substantial variation in frame delivery with the same simulation state. A stable 60 FPS at the full deployment remains unverified.
+The [local comparison](ASSETS.md#51873---model-and-material-comparison-1044) covers the siege detail trial and proposed creature surfaces. Both remain outside normal play. The [repeat runs](HISTORY.md#51873---model-review-1044) show substantial variation in frame delivery with the same simulation state. A stable 60 FPS at the full deployment remains unverified. The author accepted CA1044-01 on 2026-12-13.
 
 ## 5.18.72 - Port command groups (#1042)
 
-Large sieges now distribute visual searches across each command group. The leader and flank observers share potential targets while recognition and authorization remain individual. The change uses the existing map-wide activation rule and leaves the army sizes unchanged. The full deployment still falls short of 60 FPS. See [gameplay rules](SYSTEMS.md#51872---shared-observation-in-port-sieges-1042) and [measurements](HISTORY.md#51872---port-command-groups-1042).
+Large sieges now distribute visual searches across each command group. The leader and flank observers share potential targets while recognition and authorization remain individual. The change uses the existing map-wide activation rule and leaves the army sizes unchanged. The full deployment still falls short of 60 FPS. See [gameplay rules](SYSTEMS.md#51872---shared-observation-in-port-sieges-1042) and [measurements](HISTORY.md#51872---port-command-groups-1042). The author accepted CA1042-01 on 2026-12-13.
 
 ## 5.18.71 - Two causes of late frames in Barracas (#1040)
 
@@ -42,7 +42,7 @@ These figures describe the sampled 5.18.69 scenes at 1280 by 720. They leave pro
 
 ## 5.18.69 - Runtime and save audit (#1036)
 
-The audit covered the packaged scripts, launcher, save handling and authoring tools. Native probes reproduced lost state in fermentation, prisoner escort, rest and cooperative travel planning. Corrections retain the existing save layout. The [regression checks](../assets/validation_code_audit/) cover these paths and malformed campaign anchors. See HISTORY for coverage and limits.
+The audit covered the packaged scripts, launcher, save handling and authoring tools. Native probes reproduced lost state in fermentation, prisoner escort, rest and cooperative travel planning. Corrections retain the existing save layout. The [regression checks](../assets/validation_code_audit/) cover these paths and malformed campaign anchors. See HISTORY for coverage and limits. The author accepted CA1036-01 on 2026-12-13.
 
 ## 5.18.68 - Textured species portraits (#1033)
 

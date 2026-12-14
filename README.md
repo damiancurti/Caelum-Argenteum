@@ -24,7 +24,7 @@ The [Barracas siege trials](assets/validation_siege_capacity/views.csv) on the 5
 
 5.18.69 corrects fermentation practice, escort trails, simulated sleep and cooperative travel time. The campaign tools now reject invalid character links. See the [audit checks](assets/validation_code_audit/) and [history](docs/HISTORY.md).
 
-The author approved all seven checks for 5.18.62–5.18.68 on 2026-12-13, including the [jaguar coat correction](assets/validation_species_portraits/jaguar.jpg). The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
+On 2026-12-13 the author confirmed that the eight checks for 5.18.69–5.18.78 passed, covering cooperative travel, squad response, art comparisons and player animation. This follows approval of the seven checks for 5.18.62–5.18.68, including the [jaguar coat correction](assets/validation_species_portraits/jaguar.jpg). The full-strength Barracas siege still falls below 60 FPS on the reference PC. [Acceptance and measurements](docs/HISTORY.md)
 
 Trees, undergrowth, rocks, ore veins and household furniture vary by location. See the three native forms together in the world gallery with `python assets/validation_world_prop_forms/review.py --game "<release directory>/caelum_argenteum.ipk3"`. Page Up and Page Down switch designs. R turns them.
 
