@@ -54,6 +54,11 @@ def motion(bank):
     h = model_positions(bank, "b0_hands.md3")
     mask = fingers[:, 1] < 0
     hm, ht = fit(fingers[mask], h[:, mask])
+    return relative_motion(cm, ct, hm, ht)
+
+
+def relative_motion(cm, ct, hm, ht):
+    """Express a sampled hand track in the local chest frame."""
     chest_inv = cm.transpose(0, 2, 1)
     local = Rotation.from_matrix(chest_inv @ hm).as_rotvec() * 0.48
     local *= np.minimum(1, 0.80 / np.maximum(np.linalg.norm(local, axis=1), 1e-8))[
@@ -72,7 +77,11 @@ def motion(bank):
 
 @lru_cache(maxsize=16)
 def carry(bank, style):
-    cm, ct, turn, travel = motion(bank)
+    return carry_track(motion(bank), style)
+
+
+def carry_track(track, style):
+    cm, ct, turn, travel = track
     forward, rotations, palms, wrists = geometry(style)
     pivot = wrists[0]
     shift = pivot + travel - np.einsum("fij,j->fi", turn, pivot)
@@ -91,7 +100,11 @@ def carry(bank, style):
 
 def bend(bank, style, side, scale, female):
     cm, ct, _, _ = motion(bank)
-    m, t = carry(bank, style)
+    return bend_track(cm, ct, carry(bank, style), style, side, scale, female)
+
+
+def bend_track(cm, ct, carried, style, side, scale, female):
+    m, t = carried
     _, rot, _, wrists = geometry(style)
     i = int(side > 0)
     shoulder = np.asarray(DESIGN["shoulder"]) * [1, side, 1] * scale

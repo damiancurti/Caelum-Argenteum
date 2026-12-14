@@ -39,7 +39,7 @@ class CaelumGestureSpriteBody : Actor
     {
         Super.Tick();
         let owner=CaelumPlayer(Master);
-        if(!owner || owner.GestureSpriteBody!=self || !owner.VisualActionBank)Destroy();
+        if(!owner || owner.GestureSpriteBody!=self || (!owner.VisualActionBank && !owner.VisualMotionBank))Destroy();
     }
     States { Spawn: TNT1 A -1; Stop; }
 }

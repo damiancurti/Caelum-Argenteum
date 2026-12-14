@@ -9,6 +9,14 @@ class CaelumFamilyModels : Object play
         bool exposed=skin=="hskin0.png" || skin=="hskin1.png" || skin=="hskin2.png";
         if(portrait)folder="models/caelum/portraits/"..bank;
         String skins=portrait || exposed?"models/caelum/portraits/players":"models/caelum/players";
+        // La tela usa las coordenadas de reposo también en los gestos.
+        bool cloth=slot<5 && skin.Left(5)!="hskin";
+        if(body.VisualMotionBank || (body.VisualActionBank && cloth))
+        {
+            folder.Replace("models/caelum/","models/caelum/rig/");
+            if(body.VisualMotionBank)mesh.Replace(".md3",".iqm");
+            if(cloth)skins="models/caelum/rig";
+        }
         body.A_ChangeModel('None',slot,folder,Name(mesh),slot,skins,Name(skin),visible?0:CMDL_HIDEMODEL);
     }
 
@@ -42,6 +50,7 @@ class CaelumFamilyModels : Object play
         key=key*2+int(body.VisualActionBank);
         int kind=weaponKey>0?(weaponKey-1)/3:-1;
         key=key*(CaelumConstants.WEAPON_TYPE_COUNT+1)+kind+1;
+        if(body.VisualMotionBank)key=-key;
         if(body.FamilyVisualKey==key)return;
         body.FamilyVisualKey=key;
         // Al cambiar de cuerpo se vuelve a ajustar cada pieza, incluso si conserva tipo y tier.
@@ -54,7 +63,8 @@ class CaelumFamilyModels : Object play
         String base=String.Format("b%d",id);
         String cloth=base..".png";
         String pose=CaelumWornEquipment.Grip(weaponKey);
-        BindSlot(body,0,base.."_shirt.md3",cloth,true,CaelumWornEquipment.Sleeve(pose));
+        String shirt=body.VisualMotionBank && armouredTorso?"_liner.md3":"_shirt.md3";
+        BindSlot(body,0,base..shirt,cloth,true,CaelumWornEquipment.Sleeve(pose));
         BindSlot(body,1,base.."_trousers.md3",cloth);
         BindSlot(body,2,base.."_belt.md3",cloth,!armouredTorso);
         int skin=id>=6?6+((id-6)/2)*3+tone:id>=2 && id<=3?3+tone:tone;

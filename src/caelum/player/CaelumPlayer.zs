@@ -85,7 +85,8 @@ class CaelumPlayer : DoomPlayer
     int AppearancePose;
     transient int FamilyVisualKey;
     transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;
-    transient bool VisualActionBank;
+    transient bool VisualActionBank, VisualMotionBank, VisualAirborne;
+    transient int VisualLaunch, VisualLanding;
     transient CaelumGestureSpriteBody GestureSpriteBody;
     int VisualGesture, VisualGestureStart, VisualGestureDuration;
     transient int WornVisualKeys[6];
@@ -7377,6 +7378,7 @@ class CaelumPlayer : DoomPlayer
         if(CaelumTelekinesisRules.Held(self))prePhysicsVelocity=Vel;
         Super.Tick();
         UpdateVoluntaryJumpState();
+        CaelumPlayerMotion.ObserveGround(self);
         CaelumUtilityStaff.Update(self);
         CaelumBolas.Update(self);
         CaelumRestState.Validate(self);
@@ -9788,6 +9790,7 @@ class CaelumPlayer : DoomPlayer
             {
                 EnsureVoluntaryJumpState();
                 VoluntaryJumpActive = true;
+                VisualLaunch=level.time+1;
             }
             ConsumeJumpAir();
             if(DerivedStats!=null)
