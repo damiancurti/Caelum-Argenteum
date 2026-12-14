@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.72** - 2026-12-13.
+Documentation version: **5.18.73** - 2026-12-13.
+
+## 5.18.73 - Model and material comparison (#1044)
+
+Open [Comparar.html](../assets/validation_creature_surfaces/Comparar.html) from a local checkout. Select **Niveles de detalle** to compare the full, medium, low and directional sprite representations from #1042. The first three cameras frame them up close. The other three place the lens at 1,024, 2,048 and 4,096 map units from the actor origin, forcing every representation at each distance. The original cutoff belongs to the more detailed level. The guard's eyes lose definition even in the middle mesh. Judge this at the intended distance as well as in close-up. The sprite changes the silhouette and costume. These are still poses.
+
+**Piel, pelo y plumas** compares Mandinga, Zupay and the 32 animal entries in the existing exhibit. Three views pair each shipped skin with its candidate on the same geometry. The [study shader](../assets/validation_creature_surfaces/surface.fp) reads the reference plates through a non-emitting texture slot. Portrait coordinates follow the nose, brows and lips while the original modeled eyes keep separate shading. Carved wildlife and domestic eye bounds come from the iris UVs. Short and long coats, wool, contour and flight feathers and caiman scutes use different regions of the surface plate. The jaguar retains its existing markings. The [source record](../assets/source/art/creature_surfaces_1044/STUDY.json) includes both original OpenAI ImageGen outputs, input references, hashes and full prompts. The comparison PNGs are native renders.
+
+The actor stands at a fixed origin while the camera moves. This projection would slide on a moving actor. Any approved treatment needs local UV mapping and checks across animation, lighting and crowd loads. Texture work preserves existing shape limitations, including the visible gap between a cat's ear and skull in close-up.
+
+Run `python assets/validation_creature_surfaces/gallery.py GAME NEW_FOLDER detail` and repeat with a separate new folder and `materials`. GAME is the independent 5.18.72 IPK3 identified in HISTORY. Optional numeric subject indices after `materials` select a subset. Only the PNGs belong in the corresponding gallery subdirectories. A complete materials run also emits subjects.js for the viewer directory. The capture tool checks dimensions, duplicate frames and camera drift at the edges. Keep the temporary overlays, engine logs and configuration local.
 
 ## 5.18.72 - Troop distance trial (#1042)
 

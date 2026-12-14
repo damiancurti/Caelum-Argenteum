@@ -1,6 +1,32 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.72** - 2026-12-13.
+Documentation version: **5.18.73** - 2026-12-13.
+
+## 5.18.73 - Model review (#1044)
+
+The author asked why the #1042 trial could be slower in some scenes and requested a visual comparison followed by more realistic creatures. [ASSETS](ASSETS.md#51873---model-and-material-comparison-1044) describes the offline viewer, source plates and reproduction steps. No runtime LOD, actor, save or production material change. Only existing diagnostic version labels changed in src.
+
+### Defender camera
+
+On the #1042 environment and 5.18.72 package, nine fresh sessions replayed the same 160-tic window with 1,590 living combatants. Four interleaved sessions used the original or trial meshes in A/B/B/A order. Later sessions isolated the selection step and included another control. The [full table](../assets/validation_creature_surfaces/ablation.csv) records p95, p99, worst interval, tics/s and interval counts. All 16 windows matched the population, health, summed positions and camera markers at both boundaries. These short samples describe the opening movement only.
+
+| Session | FPS by window | p99 ms by window |
+| --- | --- | --- |
+| Native A | 5.88 / 7.21 | 240.24 / 210.66 |
+| Tiers A | 16.24 / 15.47 | 251.77 / 316.47 |
+| Tiers B | 3.31 / 15.20 | 386.59 / 254.25 |
+| Native B | 5.85 / 6.26 | 239.39 / 213.82 |
+| Selection only A | 3.59 / 6.45 | 323.23 / 215.09 |
+| Native C | 4.00 / 3.30 | 319.51 / 429.97 |
+| Selection only B | 5.64 / 6.75 | 252.31 / 203.59 |
+
+The first four sessions showed better mean FPS in three trial windows and longer worst intervals in all four. Each trial window had only 13?67 intervals, so p99 equals its worst interval. Later the unchanged control also stalled. In Tiers A the two camera markers saw six and four nearby defenders and no attackers in the geometric sight test. The distance selector assigned 9 full models, 11 medium, 43 low and 1,525 sprites. One tracked body was outside the selected classes. These counts describe assignments, not renderer submissions. Fewer triangles save work only on submitted geometry. Actor updates and distance checks can still run outside the view. In separate [timed sessions](../assets/validation_creature_surfaces/timings.csv), 254,240 calls to UpdateTier cost 0.2657 ms per tic including model selection and 0.2594 ms with model changes suppressed. The timers include early returns and instrumentation. They cannot account for rendering or resource loading after a switch. The cause of individual stalls remains unresolved. The packaging overlap during #1042 is a confounder.
+
+Reproduce with the #1042 benchmark, the 1,590 checkpoint, --formation and two control windows. Tiers adds --troop-detail. Selection only also adds --classify-only. For timerDetail and timerClass use the respective options, one control and --time-only. Recompute from [479 intervals](../assets/validation_creature_surfaces/windows.json.gz) with `python assets/validation_siege_stalls/report.py --output assets/validation_creature_surfaces`.
+
+### Validation
+
+Project validation passed with no errors. The offline replay report covers 9 sessions and 46 timer rows. GZDoom 4.14.2 Vulkan on a private desktop produced 48 tier and 204 material captures at 1536 by 864. An early bull comparison caught a camera change in progress. The final captures wait longer and were checked for dimensions, duplicate frames and mismatched backgrounds. The material study ran separately from the performance tests. No performance claim applies to the new surfaces. CA1044-01 awaits author review.
 
 ## 5.18.72 - Port command groups (#1042)
 

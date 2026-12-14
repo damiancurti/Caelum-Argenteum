@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.72** - 2026-12-13.
+Documentation version: **5.18.73** - 2026-12-13.
 
-5.18.62–68 accepted. #1036 audited. #1037/#1040/#1042 measured.
+5.18.62–68 accepted. #1036 audited. #1037/#1040/#1042 measured. #1044-review.
 
 5.18.55–61 accepted 2026-12-01. HISTORY covers visuals, inventory and siege.
 

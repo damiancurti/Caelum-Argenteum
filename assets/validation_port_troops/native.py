@@ -15,9 +15,9 @@ from exhibit import make_wad
 from check_street_views import run_private
 
 
-def room():
+def room(size=512):
     maptext = ['namespace="ZDoom";']
-    for x, y in [(-512, -512), (-512, 512), (512, 512), (512, -512)]:
+    for x, y in [(-size, -size), (-size, size), (size, size), (size, -size)]:
         maptext.append(f"vertex {{x={x};y={y};}}")
     for i in range(4):
         maptext.extend(

@@ -7,3 +7,8 @@ CA1042-01 | 5.18.72 | #1042 | Siege flank response
 Prerequisites: a disposable Barracas siege save with at least 500 living combatants.
 Steps: watch one squad approach a narrow gate. Approach from either side, leave sight behind cover, then let the formation regroup. Save and reload during the encounter.
 Expected: the squad notices threats from either side, members still need their own sight and orders, and followers resume their places after the obstruction and reload. Report any unresponsive group or pursuit of a hidden moving target.
+
+CA1044-01 | 5.18.73 | #1044 | Model and creature material review
+Prerequisites: a local checkout including assets/validation_creature_surfaces and a browser.
+Steps: open Comparar.html. Compare Original and Propuesta in all three views for Mandinga, Zupay and the animals. Select Niveles de detalle and inspect the guard and Mandinga at close range, 1,024, 2,048 and 4,096 units. Click to enlarge and use the arrows to alternate.
+Expected: both materials preserve the same pose and facial relief. Fur, wool and plumage should remain distinct. Identify acceptable surfaces and any distracting loss of silhouette, facial features or clothing at the indicated distances.
