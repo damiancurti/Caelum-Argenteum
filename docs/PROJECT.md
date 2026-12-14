@@ -1,6 +1,12 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.69** - 2026-12-13.
+Documentation version: **5.18.70** - 2026-12-13.
+
+## 5.18.70 - Barracas siege capacity (#1037)
+
+For the current test machine, start playtesting near 100 living combatants including the player. At that size, 62 attackers and 37 defenders plus the player were active alongside 12 siege machines. The slowest 60 consecutive intervals still averaged 66.34 FPS. Individual frames could exceed 16.67 ms. The largest tested group with a mean of at least 60 FPS in every sample was 190. At 205 the outcome depended on the run, and at 220 every ground-facing trial fell below 60 FPS.
+
+These figures describe the sampled 5.18.69 scenes at 1280 by 720. They leave production army sizes and the high-density switch intact. See the [complete measurements](../assets/validation_siege_capacity/views.csv) and [method and limitations](HISTORY.md#51870---siege-frame-pacing-and-capacity-1037).
 
 ## 5.18.69 - Runtime and save audit (#1036)
 

@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.69** - 2026-12-13.
+Documentation version: **5.18.70** - 2026-12-13.
 
 ## 5.18.69 - Stored activity and campaign state (#1036)
 

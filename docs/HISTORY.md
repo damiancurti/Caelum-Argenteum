@@ -1,6 +1,52 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.69** - 2026-12-13.
+Documentation version: **5.18.70** - 2026-12-13.
+
+## 5.18.70 - Siege frame pacing and capacity (#1037)
+
+The author asked how large a siege can remain fluid at 60 FPS on this machine. This measurement uses the 5.18.69 standalone game from #1036. The 5.18.70 patch adds evidence, tools and release markers. Production admissions, AI, graphics, collision, resources and the automatic 500-combatant threshold are unchanged.
+
+### Test conditions
+
+Windows 11 Pro, Ryzen 9 5950X, GeForce RTX 3070 Ti, GZDoom 4.14.2 and Vulkan in a 1280 by 720 window. Models were enabled, VSync and frame caps disabled, audio at 5% and background simulation unpaused. Native sessions ran on a private desktop. A process-local layer timed calls to vkQueuePresentKHR. The interval measures presentation submissions, not display scanout or GPU time. Each measurement had exclusive GZDoom use.
+
+Each census includes one player and both sides, including offscreen bodies. Twelve siege machines are separate. For each requested total, the diagnostic admission overlay allocates approximately five attackers to three defenders. It leaves deployment order, reinforcement logic and individual updates active. The same saved checkpoint for each size was reused across passes. Saves came from the preceding 5.18.68 package with the original siege and map. The game loaded them with the 5.18.69 code under test. Barracas admission counts, camera position and live census were checked in the loaded map. Each observation started and ended with the specified roster.
+
+For each siege the camera sampled the southern gate, the same point looking down at 89 degrees and a street near a deployed defender. The street follows the selected defender for each roster, so street positions can differ between sizes. Each view used 300 scheduled tics with a 35-tic separation. The scoring window discards 150 ms on both sides of the observed markers, leaving about 8.2 seconds. At each size the three measurements used the same checkpoint, camera order and battle age. These are short repeated scenes, not independent campaign histories.
+
+The first sweep of 60 through 220 ran in ascending order with validation and some concurrent packaging. The second ran in descending order. Packaging finished during its 220-body case and validation finished during the 190-body case. The third tested 60, 80, 100, 190, 205, 220 and 160 with those jobs finished. The controls were taken after the first and last sweeps. A slow third pass at 60 prompted three additional passes at 40 after the controls. The repeated street hitch at 40 prompted three at 25 from the same street position. All valid observations are retained. Early trials with the wrong MAP01 and MAP02 coordinates were excluded and rerun after the bootstrap fix in CA-KP-287.
+
+### Reproduction
+
+Use [prepare.py](../assets/validation_siege_capacity/prepare.py) with the 5.18.68 IPK3, a new checkpoint directory and the sizes below. Keep both art archives adjacent to each IPK3. Use seed 428 and the standard MAP03 calendar trigger in the helper. The harness requests a save at tic 3750. Start each run with a clean output location. The [presentation layer](../assets/validation_v5_17_98/presentation_layer.cpp) was compiled with Zig 0.13.0 C++17 for x86_64-windows-gnu at -O2 with Vulkan-Headers 1.3.275. Place its DLL beside the [layer manifest](../assets/validation_v5_17_98/evidence/rebuild-layer06/ca_presentation.json) in a local directory.
+
+Run [run.py](../assets/validation_siege_capacity/run.py) with the 5.18.69 IPK3, layer directory, checkpoint directory, output directory and case names in order. Set `--repeat` to 1, 2 or 3. Use `peace mansion sewers` for the controls, numbered 1 and 2. Run [report.py](../assets/validation_siege_capacity/report.py) with `--source` and the output directory to collect results or without arguments to verify the published [CSV](../assets/validation_siege_capacity/views.csv) against the [compressed timestamps and markers](../assets/validation_siege_capacity/traces.json.gz). No engine, local game archive, DLL or save is part of this evidence.
+
+### Interpretation
+
+The mean rate is the number of intervals divided by their total duration. Frame times use nearest-rank percentiles. The test uses 1000/60 ms as the per-frame budget. It also computes the lowest FPS over every consecutive group of 60 intervals within each sample. A 95th percentile within budget is a practical smoothness indicator chosen for this analysis. It allows occasional late frames. The final column reports the largest fraction of late frames in any one sample. Each column takes its own worst observation across cameras and repeats.
+
+| Living | Attackers | Defenders | Ground FPS range | Median ground FPS | Lowest rolling FPS | p95 ms | p99 ms | Frames over budget |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 25 | 15 | 9 | 81.77–86.35 | 84.02 | 52.73 | 14.51 | 18.48 | 1.44% |
+| 40 | 24 | 15 | 77.79–81.76 | 81.01 | 52.77 | 14.69 | 20.26 | 1.17% |
+| 60 | 37 | 22 | 65.32–75.37 | 74.70 | 58.67 | 18.68 | 20.55 | 25.70% |
+| 80 | 49 | 30 | 67.08–76.21 | 73.24 | 59.29 | 18.31 | 22.41 | 11.23% |
+| 100 | 62 | 37 | 67.71–72.25 | 71.22 | 66.34 | 17.10 | 19.73 | 7.72% |
+| 160 | 99 | 60 | 61.04–65.25 | 61.40 | 56.58 | 19.26 | 24.05 | 32.27% |
+| 190 | 118 | 71 | 60.95–64.25 | 62.36 | 58.35 | 18.67 | 24.98 | 31.74% |
+| 205 | 128 | 76 | 53.30–62.01 | 60.44 | 46.26 | 24.90 | 29.50 | 81.32% |
+| 220 | 137 | 82 | 57.27–59.80 | 57.43 | 50.26 | 22.14 | 29.55 | 57.63% |
+
+The series contains 33 native runs, 89 camera samples and 61,020 intervals. The simulation ran at 34.94–35.08 tics/s across siege windows. Six timing and integrity regression tests passed. The CSV was reproduced from the stored timestamps. The full project validator passed on the measured 5.18.69 patch. For the 5.18.70 evidence update, release headers, diagnostic strings and index freshness were checked separately.
+
+Treat 100 as a starting point for playtesting on this PC. Its median ground-facing p95 was 16.56 ms. The slowest 60-interval stretch still averaged 66.34 FPS and the worst p95 was 17.10 ms. The 60 and 80 groups each had a slower outlier run than the 100 group. CPU load and defender positions varied, so the data cannot establish a monotonic cost per body or an exact cutoff between the sampled sizes.
+
+The largest tested census above 60 FPS on average in every trial was 190. Its worst rolling interval fell to 58.35 FPS. With 205, two runs averaged over 60 in every view and the ground view of one fell to 53.30. With 220 the ground view missed 60 in all three trials. The ground view was slowest in 26 of 27 siege runs. The street was marginally slower in the second 25-body run. The stable simulation rate did not prevent late frames. The older 5.18.58 measurements at 499, 500 and 1,590 are historical context only. This series does not establish a global maximum across different battle phases or high-density modes.
+
+Controls ran at the ordinary MAP01 and MAP02 starting positions and at the peaceful MAP03 southern gate. The mansion averaged 59.49 and 64.72 FPS with p95 of 19.38 and 17.51 ms. The sewers averaged 155.54 and 163.59 with p95 of 7.87 and 8.04 ms. The peaceful gate averaged 120.63 and 146.41 facing outward, 93.39 and 105.23 facing down. Use these as scene references, not a guarantee for the rest of each map.
+
+Only the 25 and 40 cohorts kept p95 within the budget in every sample. Both still suffered a repeated hitch at street coordinates (-4365.25, -13888.61). In all six trials four consecutive gaps above 40 ms began about 6.85 seconds into the scored window. The largest gap in each run was 112.54–119.75 ms. In each of those intervals the selected instrumented API calls excluding presentation totalled less than 4 ms. That partial trace cannot establish the cause. The two small groups used a different street viewpoint from the 100 group. No tested census guaranteed that every single frame met the 16.67 ms budget.
 
 ## 5.18.69 - Code audit and state recovery (#1036)
 

@@ -1,6 +1,12 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.69** - 2026-12-13.
+Documentation version: **5.18.70** - 2026-12-13.
+
+## 5.18.70 - Siege measurements (#1037)
+
+The Barracas comparison measured presentation and simulation separately across three views. The full deployment still needs performance work. Keep the production scale and automatic high-density rule unchanged. Use the [saved measurement series](../assets/validation_siege_capacity/views.csv) for future comparison and repeat longer mixed encounters before treating any diagnostic count as a production limit. CA1036-01 remains the only outstanding author check.
+
+The 25- and 40-body checkpoints reproduce a burst of late frames on the street near (-4365, -13889). Isolate that moment with a matched fixed camera and a gameplay profiler before assigning the cause. The recorded Vulkan call durations alone do not explain it. Do not infer a new army cap from this observation.
 
 ## 5.18.69 - Code audit (#1036)
 
