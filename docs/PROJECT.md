@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.73** - 2026-12-13.
+Documentation version: **5.18.74** - 2026-12-13.
+
+## 5.18.74 - Character clothing study (#1046)
+
+The [clothing viewer](ASSETS.md#51874---character-clothing-study-1046) extends the material review to Mandinga, Zupay, playable characters, residents and port troops. The campaign still uses the existing wardrobe. See [test scope](HISTORY.md#51874---character-clothing-study-1046).
 
 ## 5.18.73 - Model review (#1044)
 

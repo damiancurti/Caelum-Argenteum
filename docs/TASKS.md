@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.73** - 2026-12-13.
+Documentation version: **5.18.74** - 2026-12-13.
+
+## 5.18.74 - Character clothing study (#1046)
+
+Review CA1046-01 with the author. Check fabric scale, side seams, visibility of accepted embroidery and separation of cloth from leather. Before adopting any approved material, verify the remaining pose banks, changing light, sprite consistency and cost in normal play. Keep previous checks open.
 
 ## 5.18.73 - Model review (#1044)
 

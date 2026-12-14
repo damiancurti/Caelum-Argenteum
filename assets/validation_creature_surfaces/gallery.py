@@ -92,6 +92,10 @@ def write_package(game, folder, mode, selection):
         materials = ""
         if mode == "detail":
             script, cases = tier_cases(overlay, archive)
+        elif mode == "clothing":
+            from tailoring import clothing_cases
+
+            script, cases, materials = clothing_cases(overlay, archive, selection)
         else:
             from finishes import material_cases
 
@@ -214,6 +218,14 @@ def capture(game, folder, mode, selection):
     if list(map(int, seen)) != list(range(len(cases))):
         raise ValueError(("Missing scenes", seen[-5:], report[-480:]))
     meta = check_frames(folder, cases)
+    if mode == "clothing" and not selection:
+        from tailoring import SUBJECTS
+
+        labels = [[str(i), name] for i, name in enumerate(SUBJECTS)]
+        (folder / "clothing.js").write_text(
+            "window.clothing=" + json.dumps(labels, ensure_ascii=False) + ";\n",
+            encoding="utf8",
+        )
     if mode == "materials" and not selection:
         from finishes import SUBJECTS
 
@@ -257,7 +269,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("game", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("mode", choices=["detail", "materials"])
+    p.add_argument("mode", choices=["detail", "materials", "clothing"])
     p.add_argument("subjects", nargs="*", type=int)
     opts = p.parse_args()
     capture(opts.game.resolve(), opts.out.resolve(), opts.mode, opts.subjects)

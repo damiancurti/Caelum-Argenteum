@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.73** - 2026-12-13.
+Documentation version: **5.18.74** - 2026-12-13.
+
+## 5.18.74 - Character clothing study (#1046)
+
+The author requested more realistic clothing for Mandinga, Zupay and the characters. The [wardrobe comparison](ASSETS.md#51874---character-clothing-study-1046) extends #1044. The first trial stretched yarn at the mantle hem and left oversized shirt fibers. The next exposed the painted highlight bending across the guard's uniform. The final trial adjusts the projection and fiber scale, samples the garment dye separately and preserves the original modeled details. Only version diagnostics changed in src.
+
+A binary comparison of 87 clothing-bearing MD3 files checked the packed positions and normals across 2,861 module frames, the coverage of 270,976 original triangles, stable material cells and unchanged non-garment UVs. The proposal assigns coordinates to 81,951 garment vertices. Those counts include the separate body modules for each playable identity. This structural test cannot establish the appearance of every pose.
+
+GZDoom 4.14.2 Vulkan rendered 31 subjects, four views and two finishes at 1536 by 864 on a private desktop with 5% audio. The 248 native captures cover the standing poses. All 124 pairs differ and the copied images match the capture hashes. The prior 252 images are unchanged. A separate local test selected walk frames 2 and 3 on all body slots for subjects 2, 3, 4, 6, 8, 10, 12, 14 and 25. The original and new finishes produced 36 distinct views in those static poses. Continuous interpolation remains unchecked. Project validation, document indexing, targeted lint checks and all 500 viewer paths passed. CA1046-01 remains open for author review.
 
 ## 5.18.73 - Model review (#1044)
 
