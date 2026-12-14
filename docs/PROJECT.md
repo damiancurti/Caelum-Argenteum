@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.76** - 2026-12-13.
+Documentation version: **5.18.77** - 2026-12-13.
+
+## 5.18.77 - Dagger silhouette (#1051)
+
+Version 5.18.77 adds a [three-angle comparison](ASSETS.md#51877---dagger-silhouette-1051) to the equipment preview. The proposed dagger is slimmer at all three tiers. The other 46 pieces retain their #1050 appearance. Campaign models, first-person art, inventory, sprites, saves and gameplay are unchanged.
 
 ## 5.18.76 - Equipped materials (#1050)
 

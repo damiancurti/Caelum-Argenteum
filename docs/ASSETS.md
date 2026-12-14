@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.76** - 2026-12-13.
+Documentation version: **5.18.77** - 2026-12-13.
+
+## 5.18.77 - Dagger silhouette (#1051)
+
+Open **Daga** in the [comparison](../assets/validation_creature_surfaces/Comparar.html#daga). Use the arrows to change the angle and click either image to enlarge it. Both sides use the #1050 finish, clothing, pose and camera. The **Armas y armaduras** tab and the X toggle in Equipo.cmd instead compare the original equipment with the full proposal, including the new silhouette for this item.
+
+The [review fixture](../assets/validation_creature_surfaces/equipment.py) uses the matching surface in the project's sword model as a proportion reference. It changes only the first surface of the held dagger in a private copy across all 33 poses. The length axis, other mesh surfaces, UV coordinates and slot bindings are preserved. The campaign assets remain unchanged.
+
+Run `python assets/validation_creature_surfaces/gallery.py GAME NEW_FOLDER dagger` with the #1050 setup to reproduce the 18 images in the viewer's dagger folder. Use the equipment mode below to regenerate the combined catalog.
 
 ## 5.18.76 - Equipped materials (#1050)
 

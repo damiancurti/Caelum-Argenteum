@@ -156,10 +156,10 @@ def capture(game, folder, mode, selection):
     if n.active_engines():
         raise RuntimeError("GZDoom is busy")
     folder.mkdir(parents=True, exist_ok=False)
-    if mode == "equipment":
+    if mode in ("equipment", "dagger"):
         from equipment import build
 
-        cases = build(game, folder, selection)
+        cases = build(game, folder, selection, mode == "dagger")
     else:
         cases = write_package(game, folder, mode, selection)
     cfg = folder / "native.ini"
@@ -184,7 +184,7 @@ def capture(game, folder, mode, selection):
             group.extend(
                 [
                     f"netevent study44 {j}",
-                    "wait 10" if mode == "equipment" else "wait 14",
+                    "wait 10" if mode in ("equipment", "dagger") else "wait 14",
                     f"screenshot {shot}.png",
                     "wait 5",
                 ]
@@ -214,7 +214,7 @@ def capture(game, folder, mode, selection):
         "+logfile",
         str(log),
         "+map",
-        "VESTIDOR" if mode == "equipment" else "T985",
+        "VESTIDOR" if mode in ("equipment", "dagger") else "T985",
         "+exec",
         str(folder / "shots0.cfg"),
     ]
@@ -233,10 +233,10 @@ def capture(game, folder, mode, selection):
     seen = re.findall(r"^STUDY44 (\d+) ", report, re.M)
     if list(map(int, seen)) != list(range(len(cases))):
         raise ValueError(("Missing scenes", seen[-5:], report[-480:]))
-    if mode == "equipment":
+    if mode in ("equipment", "dagger"):
         from equipment import verify
 
-        verify(report, cases)
+        verify(report, cases, mode == "dagger")
     meta = check_frames(folder, cases)
     if mode == "clothing" and not selection:
         from tailoring import SUBJECTS
@@ -290,7 +290,15 @@ if __name__ == "__main__":
     p.add_argument("game", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument(
-        "mode", choices=["detail", "materials", "clothing", "expressions", "equipment"]
+        "mode",
+        choices=[
+            "detail",
+            "materials",
+            "clothing",
+            "expressions",
+            "equipment",
+            "dagger",
+        ],
     )
     p.add_argument("subjects", nargs="*", type=int)
     opts = p.parse_args()

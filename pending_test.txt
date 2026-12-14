@@ -27,3 +27,8 @@ CA1050-01 | 5.18.76 | #1050 | Equipped materials
 Prerequisites: a local checkout with assets/validation_creature_surfaces and the normal Windows fitting-room setup for live inspection.
 Steps: in Comparar.html select Armas y armaduras. Compare original and proposed finishes at each tier on a weapon, shield, helmet, torso, gloves and boots. Open Equipo.cmd, orbit with the arrow keys and press X to alternate. Use C to inspect a full set.
 Expected: metal panels remain free of zigzags and retain clear tier inlays. Wood, leather and cloth have distinct grain. Check the brightness of silver and gold at several angles. Report any distracting pattern or seam by item and tier.
+
+CA1051-01 | 5.18.77 | #1051 | Dagger silhouette
+Prerequisites: a local checkout with assets/validation_creature_surfaces and a browser.
+Steps: open Comparar.html and select Daga. Compare Forma anterior and Hoja afinada at each tier. Use the arrows to inspect Vista inicial, De costado and De canto. Click a picture to enlarge it and alternate with the arrow keys.
+Expected: the slimmer silhouette looks proportionate from the side and edge. The length, handle, hand position and finish should match. Report any remaining visual issue by view and tier.

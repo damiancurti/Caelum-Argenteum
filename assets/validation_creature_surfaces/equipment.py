@@ -16,7 +16,7 @@ sys.path[:0] = [
     str(ROOT / "assets/generators"),
     str(HERE.parent / "validation_v5_18_15"),
 ]
-from character_mesh_frames import read_model
+from character_mesh_frames import encode, read_model
 from equipment_materials import SHEET, SURFACES, surface_kind
 from refine_model_materials import gear_cells, cell_boxes, role
 from fitting_room import binding, fixture
@@ -189,12 +189,57 @@ def replace_one(source, anchor, text):
     return source.replace(anchor, text)
 
 
-def study(script, game, art, records, cases):
+def slimmer_model(art, records):
+    """Use the proportions of the existing long silhouette on the short mesh."""
+
+    def artwork(label):
+        stem = next(r["module"] for r in records if r["item"] == label)
+        key = "models/caelum/held/players/" + stem + ".md3"
+        parts = read_model(art.read(key))
+        return stem, parts
+
+    stem, parts = artwork("dagger")
+    _, reference = artwork("sword")
+    panel = parts[0]
+    if not np.array_equal(panel.faces, reference[0].faces):
+        raise ValueError("Review the matched art surfaces")
+
+    def axes(points):
+        local = points.astype(float) - points.astype(float).mean(0)
+        basis = np.linalg.svd(local, full_matrices=False)[2]
+        extent = np.ptp(local @ basis.T, axis=0)
+        return basis, extent / extent[0]
+
+    # Use the same local proportions in every pose. The leading axis,
+    # the other surfaces, texture coordinates and pose indices remain fixed.
+    ratio = axes(reference[0].positions[0])[1] / axes(panel.positions[0])[1]
+    if not np.all((ratio[1:] > 0) & (ratio[1:] < 1)):
+        raise ValueError("Unexpected reference")
+    for pose in panel.positions:
+        basis, _ = axes(pose)
+        origin = pose.astype(float).mean(0)
+        pose[:] = (
+            np.rint((origin + (((pose - origin) @ basis.T) * ratio) @ basis) * 64) / 64
+        )
+    return stem, encode(stem, parts)
+
+
+def study(script, game, art, records, cases, stem, silhouette):
     # Reuse the game's equipment binder verbatim apart from class and skin path.
     # Both branches therefore use the same pose, fit, visibility and tier rules.
     binder = game.read("caelum/character/CaelumWornEquipment.zs").decode("utf8")
     binder = replace_one(binder, "class CaelumWornEquipment", "class StudyEquipment50")
     binder = replace_one(binder, '"' + GEAR + '"', '"' + TRIAL + '"')
+    previous = ""
+    if silhouette:
+        previous = replace_one(
+            binder, "class StudyEquipment50", "class PriorEquipment51"
+        )
+    binder = replace_one(
+        binder,
+        "body.A_ChangeModel(",
+        f'if(part==0 && mesh=="{stem}" && bank=="players")folder="{TRIAL}";\n        body.A_ChangeModel(',
+    )
     poses = [(0, 0, 0, 0, 0, 0)] + [framing(r, game, art) for r in records]
     shots = ",".join(f"{q:.5f}" for pose in poses for q in pose)
     picks = ",".join(str(q) for case in cases for q in case[1:])
@@ -263,10 +308,28 @@ def study(script, game, art, records, cases):
         """if(!portrait && !onFloor)mode=mode..(preview50?"   |   Propuesta":"   |   Original").."   |   X: alternar";
         if(onFloor && item>0)mode=""",
     )
-    return script + "\n" + binder + "\n"
+    if silhouette:
+        script = replace_one(
+            script, "else CaelumWornEquipment.Sync(", "else PriorEquipment51.Sync("
+        )
+        script = replace_one(
+            script,
+            "rotation=0;\n            combination=false;detail=true;still=true;hideHUD=true;",
+            "rotation=e.Args[0]/6;\n            combination=false;detail=true;still=true;hideHUD=true;",
+        )
+        script = replace_one(
+            script,
+            "pitch=shots50[k+5];",
+            """pitch=shots50[k+5];
+            if(rotation==1){direction=p.Angle-105;pitch=0;}
+            if(rotation==2){direction=p.Angle-22;pitch=-56;}""",
+        )
+    return script + "\n" + binder + "\n" + previous + "\n"
 
 
-def prepare_room(game, folder, wardrobe, selection=(), *, interactive=False):
+def prepare_room(
+    game, folder, wardrobe, selection=(), *, interactive=False, silhouette=False
+):
     records = json.loads((ART / "MODULES.json").read_bytes())
     base = [j for j, r in enumerate(records, 1) if binding(r["module"])[2] == 1]
     labels = [
@@ -297,16 +360,30 @@ def prepare_room(game, folder, wardrobe, selection=(), *, interactive=False):
             for side in range(2)
         ]
     )
+    if silhouette:
+        if selection:
+            raise ValueError("The silhouette review has one subject")
+        subject = next(j for j in base if records[j - 1]["item"] == "dagger")
+        cases = [
+            (f"{angle}-{tier - 1}-{side}", subject, tier, side)
+            for angle in range(3)
+            for tier in (1, 2, 3)
+            for side in range(2)
+        ]
     with (
         ZipFile(game) as z,
         ZipFile(game.with_name("caelum_art.pk3")) as art,
         ZipFile(wardrobe) as source,
         ZipFile(folder / "probe.pk3", "w") as out,
     ):
+        stem, slim = slimmer_model(art, records)
+        write_member(out, TRIAL + "/" + stem + ".md3", slim)
         for file in source.namelist():
             data = source.read(file)
             if file == "ZSCRIPT":
-                data = study(data.decode("utf8"), z, art, records, cases).encode()
+                data = study(
+                    data.decode("utf8"), z, art, records, cases, stem, silhouette
+                ).encode()
             write_member(out, file, data)
         count, layouts = install(out, z, records)
     if count != len(base) * 3:
@@ -317,7 +394,7 @@ def prepare_room(game, folder, wardrobe, selection=(), *, interactive=False):
     return [c[0] for c in cases]
 
 
-def verify(report, cases):
+def verify(report, cases, silhouette=False):
     """Match the requested finish and actual player slot to each ordered capture."""
     records = json.loads((ART / "MODULES.json").read_bytes())
     base = [
@@ -335,6 +412,10 @@ def verify(report, cases):
     poses = {}
     for j, (case, event) in enumerate(zip(cases, events, strict=True)):
         i, t, s = map(int, case.split("-"))
+        if silhouette:
+            i = next(
+                q for q, (k, _) in enumerate(base) if records[k - 1]["item"] == "dagger"
+            )
         index, (slot, kind) = base[i]
         expected = (j, index, t + 1, s, index, slot, kind, t + 1)
         if tuple(map(int, event[:8])) != expected or event[-1] != case:
@@ -343,6 +424,6 @@ def verify(report, cases):
             raise ValueError(("Different poses", case))
 
 
-def build(game, folder, selection):
+def build(game, folder, selection, silhouette=False):
     wardrobe, _ = fixture(folder, game)
-    return prepare_room(game, folder, wardrobe, selection)
+    return prepare_room(game, folder, wardrobe, selection, silhouette=silhouette)

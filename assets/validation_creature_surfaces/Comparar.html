@@ -22,7 +22,7 @@ kbd{border:1px solid #44555f;border-radius:4px;padding:0 5px;color:#d4d4ce}
 @media(max-width:1000px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:auto;aspect-ratio:.72}section.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){section.pair{grid-template-columns:1fr}body{font-size:14px}section{gap:6px}figcaption{padding:8px}figcaption span{font-size:12px}button,select,a{padding:.5em}small{font-size:11px}select{max-width:65vw}}
 </style></head>
-<body><main><header><div><small>CAELUM ARGENTEUM · GZDOOM 4.14.2</small><h1 id="title"></h1></div><div class="choice"><a id="gear" href="#equipo">Armas y armaduras</a><a id="expressions" href="#manos">Manos y gesto</a><a id="clothes" href="#ropa">Vestuario</a><a id="detail" href="#niveles">Niveles de detalle</a><a id="surface" href="#materiales" hidden>Piel, pelo y plumas</a></div></header>
+<body><main><header><div><small>CAELUM ARGENTEUM · GZDOOM 4.14.2</small><h1 id="title"></h1></div><div class="choice"><a id="profile" href="#daga">Daga</a><a id="gear" href="#equipo">Armas y armaduras</a><a id="expressions" href="#manos">Manos y gesto</a><a id="clothes" href="#ropa">Vestuario</a><a id="detail" href="#niveles">Niveles de detalle</a><a id="surface" href="#materiales" hidden>Piel, pelo y plumas</a></div></header>
 <nav><div id="categories" class="choice" hidden></div><div class="choice"><button id="back" aria-label="Anterior">←</button><select id="model" aria-label="Modelo"></select><button id="next" aria-label="Siguiente">→</button></div><div class="choice" id="angles"></div></nav>
 <section id="grid" aria-live="polite"></section>
 <footer><p id="note"></p><p>Hacé clic para ampliar y usá <kbd>←</kbd> <kbd>→</kbd> para cambiar. <kbd>Esc</kbd> cierra la ampliación.</p></footer>
@@ -34,6 +34,7 @@ kbd{border:1px solid #44555f;border-radius:4px;padding:0 5px;color:#d4d4ce}
 const $=id=>document.getElementById(id), list=$('model'),grid=$('grid'),zoom=$('zoom');
 const troops=[['guard','Guardia',[3084,1928,924]],['mandinga','Mandinga',[18766,6048,2527]]];
 const studies={
+ '#daga':['profile','Silueta de la daga','dagger',[['0','Daga · Vista inicial'],['1','Daga · De costado'],['2','Daga · De canto']],['Nivel 1','Nivel 2','Nivel 3'],0],
  '#equipo':['gear','Armas y armaduras','equipment',window.equipment,['Nivel 1','Nivel 2','Nivel 3'],0],
  '#manos':['expressions','Manos y expresión','expressions',window.clothing.slice(0,2),['Rostro','Tres cuartos','Dorso','Pulgar y muñeca','Otra mano','Cuerpo'],0],
  '#ropa':['clothes','Tejidos y cueros','clothing',window.clothing,['Cuerpo','Torso','Espalda','Cintura y piernas'],1],
@@ -46,12 +47,12 @@ function options(entries){
  list.replaceChildren(...items.map(([k,n],i)=>new Option(n,i)));
 }
 function scene(){
- const [tab,title,path,entries,views,start]=studies[location.hash]||studies['#equipo'];
+ const [tab,title,path,entries,views,start]=studies[location.hash]||studies['#daga'];
  folder=path;view=start;pair=tab!=='detail';
  for(const [id] of Object.values(studies))$(id).classList.toggle('active',id===tab);
  $('title').textContent=title;
  $('categories').hidden=tab!=='gear';
- grid.classList.toggle('equipment',tab==='gear');
+ grid.classList.toggle('equipment',tab==='gear'||tab==='profile');
  options(entries);
  if(tab==='gear'){
   const groups=[['','Todo'],['weapon','Armas'],['shield','Escudos'],['armor','Armaduras']];
@@ -74,11 +75,11 @@ function scene(){
 function draw(){
  const [key,name,counts]=items[list.selectedIndex];
  const far=!pair&&view>=3;
- const gear=folder==='equipment',detailStudy=folder==='expressions',cloth=folder==='clothing';
- const caption=gear?name+' · Nivel '+(view+1):name;
+ const profile=folder==='dagger',gear=folder==='equipment',detailStudy=folder==='expressions',cloth=folder==='clothing';
+ const caption=gear||profile?name+' · Nivel '+(view+1):name;
  grid.classList.toggle('far',far);
- $('note').textContent=gear?'Ambas vistas usan la misma pose y el mismo vestuario. Elegí una categoría y un nivel para comparar los acabados. En el probador de GZDoom, X alterna entre las dos versiones.':detailStudy?'Las dos versiones llevan el vestuario de la última prueba. Compará el ceño, los párpados y las manos en la misma pose.':cloth?(Number(key)<2?'Las dos vistas usan el mismo rostro de la prueba anterior. Cambian el tejido, el cuero y el sombreado de la ropa.':'La pose, la silueta y el color de base se mantienen. La propuesta cambia la trama y el sombreado de las prendas.'):pair?'Misma pose, malla y cámara. Los materiales se probaron en una sala fija de GZDoom. La campaña conserva el aspecto original.':far?'Las cuatro versiones se muestran a la distancia elegida. Cada píxel de la captura ocupa un píxel de la página. Hacé clic para ver el encuadre completo.':'Las cuatro versiones se muestran de cerca para inspeccionar los detalles. Los números de arriba cambian la distancia real de la cámara en unidades del mapa.';
- const desc=detailStudy?['Versión anterior','Propuesta']:pair?['Original','Propuesta']:['Completo','Medio','Bajo','Sprite 2D'];
+ $('note').textContent=profile?'Las dos versiones llevan el mismo acabado. Cambiá de ángulo con las flechas para comparar el ancho y el perfil de la hoja. Hacé clic en la imagen para ampliarla.':gear&&Number(key)===3?'La propuesta cambia el acabado y la silueta. En la pestaña Daga podés comparar ambas formas con el mismo acabado.':gear?'Ambas vistas usan la misma pose y el mismo vestuario. Elegí una categoría y un nivel para comparar los acabados. En el probador de GZDoom, X alterna entre las dos versiones.':detailStudy?'Las dos versiones llevan el vestuario de la última prueba. Compará el ceño, los párpados y las manos en la misma pose.':cloth?(Number(key)<2?'Las dos vistas usan el mismo rostro de la prueba anterior. Cambian el tejido, el cuero y el sombreado de la ropa.':'La pose, la silueta y el color de base se mantienen. La propuesta cambia la trama y el sombreado de las prendas.'):pair?'Misma pose, malla y cámara. Los materiales se probaron en una sala fija de GZDoom. La campaña conserva el aspecto original.':far?'Las cuatro versiones se muestran a la distancia elegida. Cada píxel de la captura ocupa un píxel de la página. Hacé clic para ver el encuadre completo.':'Las cuatro versiones se muestran de cerca para inspeccionar los detalles. Los números de arriba cambian la distancia real de la cámara en unidades del mapa.';
+ const desc=profile?['Forma anterior','Hoja afinada']:detailStudy?['Versión anterior','Propuesta']:pair?['Original','Propuesta']:['Completo','Medio','Bajo','Sprite 2D'];
  const ranges=['Hasta 1.024','> 1.024 a 2.048','> 2.048 a 4.096','Más de 4.096'];
  Array.from($('angles').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
  grid.replaceChildren(...desc.map((title,i)=>{
