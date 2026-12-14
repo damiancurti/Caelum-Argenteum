@@ -14,8 +14,8 @@ CONFIG = native.CONFIG.replace("snd_mastervolume=0", "snd_mastervolume=0.05")
 
 
 def prepare(game, output, total):
-    if not 3 <= total <= 500:
-        raise ValueError("Use a small siege census including the player")
+    if total != 1590 and not 3 <= total <= 500:
+        raise ValueError("Use a small siege census or the unmodified Barracas deployment")
     if native.active_engines():
         raise RuntimeError("Wait for exclusive GZDoom use")
     folder = output / str(total)
@@ -34,8 +34,12 @@ def prepare(game, output, total):
         def read(name):
             return base.read(names[name.lower()]).decode("utf8").replace("\r\n", "\n")
 
-        attackers = round((total - 1) * 0.625)
-        native.write_admissions(read, z, attackers, total - 1 - attackers)
+        if total == 1590:
+            attackers = 988
+            z.writestr("diagnostic.txt", "Unmodified production deployment")
+        else:
+            attackers = round((total - 1) * 0.625)
+            native.write_admissions(read, z, attackers, total - 1 - attackers)
     config = folder / "native.ini"
     config.write_text(CONFIG, encoding="ascii")
     cfg = folder / "save.cfg"

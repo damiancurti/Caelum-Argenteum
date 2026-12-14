@@ -50,10 +50,11 @@ class CaelumThermalRuntime : Object play
     {
         if(npc.health<=0)return;
         int surfaceKind=CaelumThermalSurfaceData.NONE;
+        bool rebuildSurface=false;
         if(npc.ThermalState!=null)
         {
             let contact=npc.ThermalState.Coefficients;
-            if(contact==null)force=true;
+            if(contact==null)rebuildSurface=true;
             else if(contact.SurfaceMap)
             {
                 surfaceKind=CaelumThermalSurface.KindAt(npc);
@@ -63,7 +64,7 @@ class CaelumThermalRuntime : Object play
         }
         // La programación ya pertenece al NPC: los tics intermedios no
         // reconstruyen reloj, atributos ni búsquedas globales.
-        if(!force && npc.ThermalState!=null && npc.ThermalState.RuntimeReady
+        if(!force && !rebuildSurface && npc.ThermalState!=null && npc.ThermalState.RuntimeReady
             && npc.ThermalState.RuntimeMap==level.MapName && level.maptime>=npc.ThermalState.LastRealTic
             && level.maptime<npc.ThermalState.NextUpdateTic)return;
         if(!npc.CombatProfileInitialized || !CaelumThermalBody.Supported(npc))return;
@@ -77,6 +78,9 @@ class CaelumThermalRuntime : Object play
             contact.SurfaceScheduleReady=true;contact.SurfaceMap=world.HasThermalSurfaces;
             surfaceKind=contact.SurfaceMap ? CaelumThermalSurface.KindAt(npc) : CaelumThermalSurfaceData.NONE;
             contact.PreviousSurface=surfaceKind;
+            // Al cargar se pierde la caché, no el turno guardado de cada NPC.
+            // Con superficies térmicas conservamos la muestra inmediata de contacto.
+            if(rebuildSurface && contact.SurfaceMap)force=true;
         }
         double now=Stamp(world.ReferenceClock);
         if(!thermal.RuntimeReady || thermal.RuntimeMap!=level.MapName || thermal.LastRealTic>level.maptime)

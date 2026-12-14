@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.70** - 2026-12-13.
+Documentation version: **5.18.71** - 2026-12-13.
+
+## 5.18.71 - Two causes of late frames in Barracas (#1040)
+
+The street burst came from first-use elemental images. The once-per-second spikes at the gate came from NPC exposure updates coinciding after a saved game was loaded. The game now reads individual status frames and respects saved NPC update times on maps without thermal surfaces. These corrections preserve the army, the visual content and individual simulation. The sustained cost of a full deployment remains above the 60 FPS target. See the [isolated trials](../assets/validation_siege_stalls/ablation.csv), [per-tic timings](../assets/validation_siege_stalls/thermal.csv) and [history](HISTORY.md#51871---siege-stalls-1040).
 
 ## 5.18.70 - Barracas siege capacity (#1037)
 

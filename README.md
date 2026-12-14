@@ -6,11 +6,13 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.70.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.71.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 Open the [equipment viewer](assets/validation_held_grips/Materiales.cmd) on Windows. Space pauses or resumes the tour. A and D select a weapon, T changes its tier and Z zooms in. Press F9 for the giant gauntlets on both hands and C for the full outfit. V selects torso armor, H helmets, M gloves and B boots. [Compare the smooth metal panels and tier finishes in GZDoom](assets/validation_equipment_fit/equipo.jpg).
 
 The new [species portrait review](assets/validation_species_portraits/creador.jpg) covers the textured goblin, Caelith and animal faces. Press F7 or open the [portrait viewer](assets/validation_held_grips/Rostros.cmd) for eight adult faces per sex and form. F4 changes the face, F2 and F3 switch bodies, F6 changes skin tone and the arrows turn the head. Press Z for a [close look at the eye sockets and lids](assets/validation_equipment_fit/ojos.jpg). F5 changes hairstyle or coat, P changes hair color and R cycles humans, Caelith, goblins, wolves, bears, pumas and jaguars. F10 opens the appearance editor with the current selection. Esc returns to the fitting room. [Human, Caelith and goblin presets](assets/validation_species_portraits/humanoides.jpg) · [Animal forms](assets/validation_species_portraits/bestias.jpg). F8 shows the shotgun. The [standard fitting room](assets/validation_v5_18_15/Exhibicion.cmd) uses the regular game skins.
+
+Version 5.18.71 reduces stalls when elemental effects first appear and keeps NPC exposure updates spread across the saved schedule. [Siege investigation](docs/HISTORY.md#51871---siege-stalls-1040) · [Frame measurements](assets/validation_siege_stalls/views.csv)
 
 The [Barracas siege trials](assets/validation_siege_capacity/views.csv) on the 5.18.69 build put the practical starting point near 100 combatants including the player, with 12 additional siege machines. At 190 the three views still averaged at least 60 FPS in each run, with slower stretches. The results depend on the PC, resolution and scene. Version 5.18.70 records the [method and results](docs/HISTORY.md#51870---siege-frame-pacing-and-capacity-1037) without changing the game’s army sizes.
 
