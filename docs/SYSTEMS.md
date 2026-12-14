@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.68** - 2026-12-13.
+Documentation version: **5.18.69** - 2026-12-13.
+
+## 5.18.69 - Stored activity and campaign state (#1036)
+
+An occupied barrel retains the actual recipe for practice credit. For older batches with recipe 0 or -1 the practice lookup recognizes the original fermentation product without changing the save. Prisoner escorts reset their trail on a leader change. Rest simulation applies the current sleeping flag on each step. A cooperative travel plan retains the agreed duration for clock advancement.
+
+Campaign tools validate the selected native player body and its inventory ownership before following character or campaign references. Native script names match without regard to case. Conflicting references and malformed saves fail validation.
 
 ## 5.18.60 - Appearance of placed scenery and materials (#1014)
 

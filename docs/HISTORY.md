@@ -1,6 +1,16 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.68** - 2026-12-13.
+Documentation version: **5.18.69** - 2026-12-13.
+
+## 5.18.69 - Code audit and state recovery (#1036)
+
+On 2026-12-13 the baseline survey counted 682 packaged ZScript files plus the entry point, 2,320 Python sources and 417 PowerShell scripts. The static pass compiled Python, parsed PowerShell and searched gameplay scripts for suspicious assignments, comparisons, loop bounds, invalid dereferences and scans. The review concentrated on reproducible runtime and save failures. Historical test fixtures, batch files and native utilities were inventoried. This does not establish complete branch coverage or certify every past generator and test.
+
+An isolated GZDoom 4.14.2 probe reproduced four failures on the previous build. An occupied barrel had recipe zero, an escort lost its leader reference but retained a trail, simulated sleep changes failed and the cooperative planner stored zero elapsed tics on a 4,060-tic journey. ZScript resolved unqualified names to the parameters or local variable. Explicit member access restored each state transition. On the standalone 5.18.69 build the [MAP02 probe](../assets/validation_code_audit/fields.zs) verified recipe 176, both legacy values, reuse after withdrawal, retaining and clearing the escort, both rest modes and 4,060 elapsed tics for route 16. The initial route probe seeded eligibility for one participant.
+
+In the [two-client test](../assets/validation_code_audit/travel.zs) both native players began in a disposable MAP02 room. The first acceptance advanced no time. The second advanced exactly 4,060 tics on both clients. Both reached MAP03 and saved both clock replicas at day 0, tic 4,171, including ordinary play. A separate two-client session generated the checkpoint for campaign and profile tests.
+
+All 77 automated checks passed, including ten [recovery tests](../assets/validation_code_audit/recovery.py) for valid anchors, malformed metadata, ambiguous keys, invalid slots, inventory ownership and transfer references. The project validator reported zero errors. The verified standalone build contains 58,292 files and excludes five test maps. All three game archives matched the engine trials byte for byte. See [scope, commands and evidence](../assets/validation_code_audit/evidence.json). No save schema or balance values changed. CA1036-01 remains open for the author's ordinary campaign check.
 
 ## 5.18.68 - Species skin and fur (#1033)
 

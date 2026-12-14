@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.68** - 2026-12-13.
+Documentation version: **5.18.69** - 2026-12-13.
+
+## 5.18.69 - Runtime and save audit (#1036)
+
+The audit covered the packaged scripts, launcher, save handling and authoring tools. Native probes reproduced lost state in fermentation, prisoner escort, rest and cooperative travel planning. Corrections retain the existing save layout. The [regression checks](../assets/validation_code_audit/) cover these paths and malformed campaign anchors. See HISTORY for coverage and limits.
 
 ## 5.18.68 - Textured species portraits (#1033)
 

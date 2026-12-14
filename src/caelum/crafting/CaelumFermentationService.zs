@@ -142,7 +142,7 @@ class CaelumFermentationService : Object play
             if (detached == null) return false;
         }
         // Descontar exactamente una vez después de preflight y antes del aviso.
-        int recipe = batch.Recipe;
+        int recipe = batch.PracticeRecipe();
         if (!batch.Withdraw(units, now))
         { if (detached != null) detached.Destroy(); return false; }
         user.AddRecoveredMaterial(existing, detached, units, boxed);

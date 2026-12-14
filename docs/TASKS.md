@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.68** - 2026-12-13.
+Documentation version: **5.18.69** - 2026-12-13.
+
+## 5.18.69 - Code audit (#1036)
+
+The isolated field and save recovery checks passed. CA1036-01 covers the remaining campaign check. Preserve historical tooling warnings for review against their own fixtures. Use #1037 for the separate siege measurement.
 
 ## 5.18.68 - Species portrait review (#1033)
 

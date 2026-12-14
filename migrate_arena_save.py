@@ -16,16 +16,16 @@ def migrate(data: bytes) -> bytes:
         if len(names)!=len(set(names)) or source.testzip() is not None:
             raise ValueError('Duplicate or corrupt native save members.')
         info=json.loads(source.read('info.json'))
-        if info.get('Engine')!='GZDOOM' or info.get('Save Version')!=4560:
+        if not isinstance(info,dict) or info.get('Engine')!='GZDOOM' or info.get('Save Version')!=4560:
             raise ValueError('Only native GZDoom 4.14.2 save revision 4560 is supported.')
         if MANIFEST in names:
             record=json.loads(source.read(MANIFEST))
-            if record.get('revision')!=REVISION:raise ValueError('Unsupported arena migration revision.')
+            if not isinstance(record,dict) or record.get('revision')!=REVISION:raise ValueError('Unsupported arena migration revision.')
         changed={}
         for name in names:
             if not name.endswith('.map.json'):continue
             level=json.loads(source.read(name))
-            if level.get('saveversion')!=4560 or not isinstance(level.get('objects'),list):
+            if not isinstance(level,dict) or level.get('saveversion')!=4560 or not isinstance(level.get('objects'),list):
                 raise ValueError('Unsupported saved level: '+name)
             if level.get('teamdamage')!=1:
                 level['teamdamage']=1.0

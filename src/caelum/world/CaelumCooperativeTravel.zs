@@ -195,7 +195,7 @@ class CaelumCooperativeTravel : Inventory
             if(Plans[i]!=null)Plans[i].Destroy();Plans[i]=fresh[i];
             if(fresh[i]!=null && fresh[i].Available.Health<=0)Interrupted=true;
         }
-        Pace=speed;Elapsed=elapsed;return true,changed;
+        Pace=speed;self.Elapsed=elapsed;return true,changed;
     }
     bool Request(CaelumPlayer user,int operation,int expected)
     {

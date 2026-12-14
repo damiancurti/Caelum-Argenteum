@@ -13,7 +13,7 @@ class CaelumPowerupRestModel : CaelumTimeSkipModel
         FoodInventory=null;Contamination=null;
         Scale=CaelumWorldClock.MapTimeScale(level.MapName);
         HungerLoss*=Scale;ThirstLoss*=Scale;SleepLoss*=Scale;AltitudeSecondsPerTic*=Scale;
-        Sleeping=sleeping;HasChair=!sleeping;
+        self.Sleeping=sleeping;HasChair=!sleeping;
         ChairFactor=CaelumRestRules.CHAIR_RESOURCE_FACTOR;
         let bed=CaelumRestFurniture(GetDefaultByType('CaelumRestBed'));
         BedFactor=bed.ComfortFactor();
