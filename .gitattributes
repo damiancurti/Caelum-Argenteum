@@ -1735,3 +1735,10 @@ src/caelum/world/CaelumWorldPropAppearance.zs text eol=lf
 
 # Deterministic native material declarations (#1025).
 src/caelum/data/equipment_surface_response.gldefs text eol=lf
+
+# Launcher sources and byte-pinned GZDoom inventory (#1057).
+/assets/portable/** text eol=lf
+/assets/portable/*.ico binary
+/assets/portable/*.sha256 -text
+/assets/portable/*.cmd text eol=crlf
+/build_portable.py text eol=lf

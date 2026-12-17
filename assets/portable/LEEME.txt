@@ -1,0 +1,93 @@
+﻿CAELUM ARGENTEUM
+Edición portable para Windows de 64 bits
+Damián Curti
+
+CÓMO EMPEZAR
+
+1. Extraé el ZIP completo en una carpeta con permiso de escritura. Usá
+   NTFS o exFAT si lo transportás en un pendrive. El ZIP supera los 4 GB.
+2. Hacé doble clic en Jugar.cmd. Windows prepara el lanzador con el
+   ícono del Sol de Mayo y la luna. Requiere .NET Framework 4.8, que
+   viene con Windows 11. No hace falta una copia de Doom.
+3. Elegí Jugar. Si falta el motor, el lanzador busca una instalación oficial compatible
+   de GZDoom 4.14.2. Si no la encuentra te ofrece obtenerlo desde GitHub
+   (unos 21 MB). Lo verifica por SHA-256 y lo guarda en Motor.
+4. Desde entonces podés abrir Caelum Argenteum.exe sin conexión.
+   Usá el menú del juego para empezar una partida o cargar una anterior.
+
+PARA JUGAR SIN INTERNET DESDE EL PRIMER INICIO
+
+Podés llevar el ZIP original del motor junto a Jugar.cmd, sin descomprimir
+ni cambiarle el nombre. Usá la versión oficial para Windows de 64 bits.
+https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom-4-14-2-windows.zip
+SHA-256  6d01c5bb48610cebfa9dfd0b7705a1e20bfd56032a74484ac256d8c4e3c51bee
+
+Otra opción es preparar el juego en una computadora con Internet y
+después copiar toda la carpeta, incluido Motor, a tu otra computadora.
+
+ACTUALIZACIONES
+
+Abrí Caelum Argenteum.exe y elegí Buscar actualizaciones. Se consulta la
+última publicación estable del proyecto en GitHub. Revisá las novedades y
+el tamaño antes de elegir Actualizar juego. Conservá espacio suficiente
+para una copia completa del juego y otra de Datos.
+
+Para actualizar sin conexión elegí Desde archivo y abrí el índice
+caelum-update-v1.json de una entrega de confianza. Conservá los archivos
+de la entrega junto al índice. Un índice local puede incluir programas y
+no se autentica en GitHub.
+
+En la parte inferior del lanzador podés elegir una copia y usar Restaurar
+versión. Respaldos conserva el juego anterior y una copia de tus datos.
+Restaurar mantiene las partidas y preferencias actuales. Si una partida
+necesita una versión más nueva, volvé a esa versión antes de abrirla.
+Las copias ocupan espacio y se conservan hasta que decidas retirarlas.
+Una operación interrumpida puede dejar una carpeta Preparacion o
+Interrumpido. El lanzador recupera el juego al abrirse de nuevo.
+La lista SHA256SUMS de la raíz corresponde al ZIP original. Los archivos
+actualizados tienen sus sumas en Juego.
+
+TUS DATOS
+
+Al abrir el juego se crea Datos. Cerrá el juego antes de mover la carpeta.
+Conservá Datos al cambiar de versión y hacé una copia antes de actualizar.
+Para compartir una copia limpia usá el ZIP original. Tu carpeta de juego
+puede contener partidas, perfiles y preferencias personales.
+
+  Datos\Partidas      Partidas de la campaña individual
+  Datos\Capturas      Capturas de pantalla
+  Datos\gzdoom.ini    Controles, idioma, volumen, video y otras opciones
+  Datos\latest.log    Registro del último inicio
+  Juego               Paquetes, documentación original y licencias
+  Herramientas        Modos adicionales y archivos del lanzador
+
+CONTROLES
+
+Tab abre el diario y el inventario. M abre el mapa, L muestra la leyenda,
+R recarga, F activa el zoom o bloqueo, B usa el sello, T usa el tarot
+y Y permite descansar o esperar. Revisá las asignaciones en Opciones.
+La primera partida comienza en ventana, en español y con volumen al 5 %.
+Podés ajustar estos valores desde el juego.
+
+MODOS ADICIONALES
+
+Abrí Herramientas\Multijugador.cmd o Herramientas\Perfiles.cmd.
+Sólo estas herramientas usan Python. En el primer inicio pueden obtener
+la edición portable de Python 3.12.10 desde python.org (unos 11 MB).
+El archivo oficial también se puede llevar junto a Jugar.cmd.
+https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip
+SHA-256  4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3
+
+ALCANCE
+
+Esta beta contiene el prólogo jugable. La campaña posterior sigue en
+desarrollo. Conservá juntos caelum_argenteum.ipk3, caelum_art.pk3 y
+caelum_appearance.pk3 en Juego. La guía técnica original que está en
+Juego describe el inicio independiente por scripts. Para esta edición
+portable seguí estas instrucciones.
+
+Los créditos están en el menú del juego. Los avisos del proyecto se
+conservan en Juego\LICENSE.md, Juego\ORIGINS.json y los paquetes.
+Los componentes externos se rigen por sus propias licencias.
+https://github.com/ZDoom/gzdoom/releases/tag/g4.14.2
+https://www.python.org/downloads/release/python-31210/

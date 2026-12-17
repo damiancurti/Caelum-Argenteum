@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

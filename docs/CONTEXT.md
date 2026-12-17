@@ -1,12 +1,12 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
 
-5.18.62–78 accepted. #1054 integrates player motion and fabric.
+5.18.79/#1057 portable updater pending. 5.18.62–78 accepted (#1054 player motion/fabric).
 
 5.18.55–61 accepted 2026-12-01. Visuals/inventory/sieges in HISTORY.
 
-5.18.49–54 accepted 2026-11-30: equipment, Spanish deck and Argentine table games. Six checks in HISTORY.
+5.18.49–54 accepted 2026-11-30: equipment, Spanish deck, Argentine games. Six checks in HISTORY.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 Integration: validation_v5_17_123/integration-decision.json.
 #1012 siege below target. LegacyMap02Revision5 retained.
