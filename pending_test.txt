@@ -1,0 +1,7 @@
+CA1057-01 | 5.18.79 | #1057 | Windows portable launcher
+Use the new portable copy on Windows 11 with a writable folder. Open Jugar.cmd
+or the prepared executable. Confirm the Sol de Mayo and moon, check for updates,
+then choose Jugar. The launcher should show the installed version and a clear
+result even if no newer release is available. The game should open in Spanish.
+With a prepared engine, disconnect and reopen the game. Verify that your settings
+and a test save survive both launches.

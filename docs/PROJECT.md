@@ -1,6 +1,18 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
+
+## 5.18.79 - Windows portable updates (#1057)
+
+The Windows portable launcher supports user-initiated updates from the latest
+stable GitHub Release or a trusted local folder. See the [portable instructions](../README.md#windows-portable-updates).
+SHA-256 verification covers the release inventory and every assembled game
+file. Downloads are limited to files whose hashes changed. A new directory
+is staged on the same volume, with recoverable renames, a previous game
+tree and a separate player snapshot. Restoring a verified game never rolls
+back player data automatically. This delivery changes packaging only. A
+merge does not publish a release. The launcher and pinned external runtimes
+are outside the game update scope.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

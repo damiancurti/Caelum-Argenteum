@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.78.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.79.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+The [Windows portable launcher](#windows-portable-updates) supports offline play, verified updates from GitHub Releases and local rollback. Author review is pending.
 
 Open [Animaciones.cmd](assets/validation_player_motion/Animaciones.cmd) from a Windows checkout to review the player models in GZDoom. Press **3** for the shared sequences and **5** to compare with Domingo. **A/D** selects a movement, **F2/F3** switches body and **B** toggles armor. The [viewer guide](docs/ASSETS.md#51878---modular-player-motion-and-clothing-1054) describes the different sections and the clothing now used in play.
 
@@ -4696,6 +4698,59 @@ reproduction steps and relevant latest.log at
 https://github.com/damiancurti/Caelum-Argenteum/issues. Share only the needed
 diagnostic evidence, never an engine or commercial IWAD.
 <!-- independent-player-guide:end -->
+
+## Windows portable updates
+
+Extract the entire Windows x64 ZIP to a writable NTFS or exFAT folder.
+Run **Jugar.cmd** once. Windows 11 builds the launcher locally with its
+.NET Framework compiler. Open **Caelum Argenteum.exe** and choose **Jugar**.
+On first use the launcher checks an existing GZDoom 4.14.2 installation or
+offers the verified official download. A local copy of the official engine
+ZIP also works. Only profile and multiplayer tools need the separate Python
+runtime. Neither runtime ships in this ZIP.
+
+To upgrade the 5.18.78 portable, close the game and keep the original
+folder. Extract the new portable separately, then copy the entire old
+**Datos** folder into the new folder. The original executable predates
+the updater. Retain the old version until you have checked your saves.
+
+Use **Buscar actualizaciones** to check the latest stable publication of
+[this repository](https://github.com/damiancurti/Caelum-Argenteum/releases).
+Review its notes and transfer size. Choose **Actualizar juego** and confirm.
+**Desde archivo** accepts a trusted local copy of the update index with
+its assets alongside it. Local files can contain programs. Their checksums
+detect corruption but cannot authenticate their publisher. Playing offline
+does not trigger an update check.
+
+Allow free space for a complete new game tree plus a copy of player data.
+**Respaldos** retains earlier game folders and snapshots of **Datos**.
+Select a backup and **Restaurar versión** to roll back the game while keeping
+current player files. Saves may need a matching game version. After interruption
+reopen the launcher for recovery. Incomplete staging folders and old backups
+are retained for the owner to review. The ZIP root checksums describe the
+original export. The active inventory is always in **Juego**.
+
+### Preparing a portable publication
+
+Build an independent current release as documented below. Use a fresh output
+directory for each run. Add `--zip` for a complete first-install ZIP and SHA-256.
+
+```powershell
+python build_portable.py --release build/independent-review --output build/portable --zip
+```
+
+For a reviewed update, use the exact release tag `v<version>` and attach **every**
+file directly inside `build/portable/actualizacion` to one GitHub Release. Keep
+the generated filenames and add player-facing notes. Check all assets in a
+draft before publishing it as the latest stable release. The launcher uses
+GitHub's SHA-256 digests for the index and each file. The builder rejects
+individual assets at or above GitHub's 2 GiB limit. Host the full ZIP separately
+if needed. A merge alone never publishes a game update. Launcher, engine or
+protocol changes require a separate portable refresh. Keep tokens out of
+the portable folder. The project does not automatically upload artifacts.
+
+Run `python assets/validation_portable_updater/check.py build/updater-check`
+on Windows with a fresh destination for isolated update and recovery checks.
 
 ## Building the independent review beta from source
 

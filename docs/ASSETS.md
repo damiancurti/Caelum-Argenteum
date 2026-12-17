@@ -1,6 +1,15 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
+
+## 5.18.79 - Windows portable updates (#1057)
+
+The [portable launcher icon](../assets/portable/Caelum%20Argenteum.ico)
+uses the original Sol de Mayo and moon artwork generated with OpenAI
+ImageGen for the author's portable export on 2026-12-17. The icon contains
+ten transparent PNG sizes from 16 to 256 pixels. It supplies the Windows
+executable, launcher header and game window. No engine or commercial IWAD
+is included in the portable export.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

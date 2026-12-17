@@ -1,6 +1,13 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
+
+## 5.18.79 - Windows portable updates (#1057)
+
+CA1057-01 awaits author review. The first live update requires a separate
+approved publication with all assets described in the [release instructions](../README.md#windows-portable-updates).
+Test a future stable publication against the preceding installed version
+before declaring the public channel verified.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

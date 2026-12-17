@@ -1,0 +1,206 @@
+using System;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+sealed class LauncherWindow : Form
+{
+    readonly Updates updates;
+    readonly Color paper = Color.FromArgb(244, 236, 214);
+    readonly Color gold = Color.FromArgb(236, 190, 104);
+    readonly Color muted = Color.FromArgb(177, 196, 209);
+    readonly Color panel = Color.FromArgb(27, 44, 61);
+    readonly Label edition, title, status;
+    readonly TextBox details;
+    readonly Button play, check, install, local, restore, cancel;
+    readonly ComboBox backups;
+    readonly ProgressBar progress;
+    CancellationTokenSource work;
+    UpdatePlan plan;
+
+    public LauncherWindow(Updates updater)
+    {
+        updates = updater;
+        Text = "Caelum Argenteum";
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        BackColor = Color.FromArgb(15, 27, 40);
+        ForeColor = paper;
+        Font = new Font("Segoe UI", 10f);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        StartPosition = FormStartPosition.CenterScreen;
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        ClientSize = new Size(736, 511);
+
+        using (var seal = new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                "Juego", "Caelum Argenteum.ico"), 96, 96))
+            Place(new PictureBox { Image = Icon.FromHandle(seal.Handle).ToBitmap(), SizeMode = PictureBoxSizeMode.Zoom }, 23, 16, 88, 88);
+        Place(new Label { Text = "Caelum Argenteum", Font = new Font("Georgia", 25, FontStyle.Bold),
+            ForeColor = paper }, 123, 23, 564, 48);
+        edition = Caption("", 126, 71, 560, 26, gold);
+        Place(new Panel { BackColor = Color.FromArgb(96, 83, 64) }, 28, 119, 680, 1);
+        title = Caption("", 27, 138, 676, 32, paper);
+        title.Font = new Font("Segoe UI Semibold", 14);
+        var notes = Place(new Panel { BackColor = panel }, 28, 181, 680, 129);
+        details = Place(new TextBox { ReadOnly = true, BorderStyle = BorderStyle.None, Multiline = true,
+            BackColor = panel, ForeColor = paper, ScrollBars = ScrollBars.Vertical, TabStop = false },
+            43, 193, 654, 104);
+        details.Parent = notes;
+        details.Location = new Point(15, 12);
+        progress = Place(new ProgressBar { Visible = false }, 28, 316, 680, 6);
+        status = Caption("", 26, 329, 683, 26, muted);
+        status.AutoEllipsis = true;
+        play = ActionButton("Jugar", 28, 364, 139, true);
+        check = ActionButton("Buscar actualizaciones", 179, 364, 218, false);
+        local = ActionButton("Desde archivo…", 409, 364, 150, false);
+        cancel = ActionButton("Cancelar", 571, 364, 137, false);
+        cancel.Visible = false;
+        install = ActionButton("Actualizar juego", 179, 364, 218, true);
+        install.Visible = false;
+        backups = Place(new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList,
+            FlatStyle = FlatStyle.Flat, BackColor = panel, ForeColor = paper }, 28, 449, 451, 32);
+        restore = ActionButton("Restaurar versión", 493, 443, 215, false);
+        play.Click += delegate { DialogResult = DialogResult.OK; };
+        check.Click += async delegate { await Search(null); };
+        local.Click += async delegate {
+            using (var dialog = new OpenFileDialog { Filter = "Índice de Caelum|" + Updates.IndexName,
+                     Title = "Abrir una actualización local de confianza", RestoreDirectory = true })
+                if (dialog.ShowDialog(this) == DialogResult.OK) await Search(dialog.FileName);
+        };
+        cancel.Click += delegate {
+            if (work == null) Home();
+            else { cancel.Enabled = false; work.Cancel(); status.Text = "Cancelando…"; }
+        };
+        install.Click += async delegate {
+            string message = plan.LocalDirectory == null ? "" :
+                "Este paquete puede contener programas. Instalalo solo si confiás en su origen.\n\n";
+            message += "Se guardará una copia de la versión actual y de Datos en Respaldos.\n\n¿Actualizar a " +
+                plan.Index.version + "?";
+            if (Confirm(message)) await Run(() => { updates.Install(plan); return null; }, "Actualización completada");
+        };
+        restore.Click += async delegate {
+            string previous = (string)backups.SelectedValue;
+            if (Confirm("¿Restaurar " + backups.Text + "?\n\nSe conservarán tus datos actuales. Algunas partidas recientes podrían requerir una versión posterior."))
+                await Run(() => { updates.Restore(previous); return null; }, "Versión restaurada");
+        };
+        FormClosing += delegate(object sender, FormClosingEventArgs e) {
+            if (work != null) { e.Cancel = true; cancel.PerformClick(); }
+        };
+        Home();
+    }
+
+    T Place<T>(T control, int x, int y, int width, int height) where T : Control
+    {
+        control.SetBounds(x, y, width, height);
+        Controls.Add(control);
+        return control;
+    }
+
+    Label Caption(string text, int x, int y, int width, int height, Color color)
+    {
+        return Place(new Label { Text = text, ForeColor = color, UseMnemonic = false }, x, y, width, height);
+    }
+
+    Button ActionButton(string text, int x, int y, int width, bool primary)
+    {
+        var button = new Button { Text = text, BackColor = primary ? gold : panel, FlatStyle = FlatStyle.Flat,
+            ForeColor = primary ? BackColor : paper, Cursor = Cursors.Hand, Font = new Font("Segoe UI Semibold", 10) };
+        button.FlatAppearance.BorderSize = 0;
+        return Place(button, x, y, width, 42);
+    }
+
+    bool Confirm(string message)
+    {
+        return MessageBox.Show(this, message, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                               MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+    }
+
+    void Home()
+    {
+        edition.Text = "EDICIÓN PORTABLE     /     VERSIÓN " + updates.Current;
+        title.Text = "Todo listo para jugar";
+        details.Text = "Podés jugar sin conexión con el motor preparado. Buscá nuevas versiones en GitHub o abrí un índice local de confianza.\r\n\r\nAntes de actualizar, el lanzador guarda una copia del juego y de tus datos.";
+        status.Text = "Todavía no se buscaron actualizaciones.";
+        plan = null;
+        var items = updates.Backups().ToArray();
+        backups.DataSource = null;
+        backups.Items.Clear();
+        if (items.Length > 0)
+        {
+            backups.DisplayMember = "Value";
+            backups.ValueMember = "Key";
+            backups.DataSource = items;
+        }
+        else { backups.Items.Add("Sin versiones anteriores"); backups.SelectedIndex = 0; }
+        restore.Enabled = backups.Enabled = items.Length > 0;
+        play.Enabled = check.Enabled = local.Enabled = check.Visible = true;
+        install.Visible = cancel.Visible = progress.Visible = false;
+        AcceptButton = play;
+    }
+
+    Task Search(string file)
+    {
+        return Run(() => file == null ? updates.Online() : updates.Local(file),
+                   "No hay una versión posterior disponible");
+    }
+
+    static string Amount(long bytes)
+    {
+        return bytes < 1024 * 1024 ? (bytes / 1024.0).ToString("N1") + " KB" :
+                                     (bytes / 1048576.0).ToString("N1") + " MB";
+    }
+
+    async Task Run(Func<UpdatePlan> job, string success)
+    {
+        work = new CancellationTokenSource();
+        updates.Token = work.Token;
+        play.Enabled = local.Enabled = check.Enabled = restore.Enabled = backups.Enabled = false;
+        cancel.Visible = cancel.Enabled = progress.Visible = true;
+        install.Visible = false;
+        check.Visible = true;
+        title.Text = "Comprobando archivos";
+        status.Text = "Preparando la operación…";
+        progress.Style = ProgressBarStyle.Marquee;
+        var current = work;
+        updates.Status = (label, done, total) => BeginInvoke((Action)delegate {
+            if (work != current || current.IsCancellationRequested) return;
+            progress.Style = total == 0 ? ProgressBarStyle.Marquee : ProgressBarStyle.Continuous;
+            progress.Value = total == 0 ? 0 : (int)(done * 100 / total);
+            status.Text = label + (total == 0 ? "" : "   ·   " + progress.Value + " %");
+        });
+        try
+        {
+            var result = await Task.Run(job);
+            Home();
+            if (result == null) { title.Text = success; status.Text = "Versión instalada   " + updates.Current; return; }
+            plan = result;
+            title.Text = "Versión disponible   " + plan.Index.version;
+            details.Text = String.IsNullOrWhiteSpace(plan.Notes) ? "Sin notas de publicación." :
+                plan.Notes.Replace("\r\n", "\n").Replace("\n", "\r\n");
+            status.Text = (plan.LocalDirectory == null ? "Descarga" : "Archivos locales") + "   " +
+                Amount(plan.Bytes) + "   ·   " + plan.Needed.Count + " archivos nuevos o modificados";
+            play.Enabled = true;
+            check.Visible = false;
+            install.Visible = cancel.Visible = cancel.Enabled = true;
+            restore.Enabled = backups.Enabled = local.Enabled = false;
+        }
+        catch (Exception error)
+        {
+            Home();
+            title.Text = work.IsCancellationRequested ? "Operación cancelada" : "No se pudo completar la operación";
+            if (!work.IsCancellationRequested)
+                details.Text = (error is WebException ? "Revisá tu conexión o intentá más tarde.\r\n\r\n" : "") + error.Message;
+            status.Text = "Versión instalada   " + updates.Current;
+        }
+        finally
+        {
+            updates.Status = delegate {};
+            work.Dispose();
+            work = null;
+        }
+    }
+}
