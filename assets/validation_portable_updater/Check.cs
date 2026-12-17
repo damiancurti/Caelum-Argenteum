@@ -75,7 +75,8 @@ static class Check
                 var real = u.Local(index);
                 Console.WriteLine("{0} -> {1}, transferred {2} bytes: {3}",
                                   before, real.Index.version, real.Bytes, String.Join(", ", real.Needed));
-                Assert(!real.Needed.Any(n => n.EndsWith("pk3")), "identical native packages reused");
+                Assert(!real.Needed.Contains("caelum_appearance.pk3") && !real.Needed.Contains("caelum_art.pk3"),
+                       "identical art packages reused");
                 u.Install(real);
                 Assert(u.Current == real.Index.version, "real update");
                 u.Restore(u.Backups().First().Key);

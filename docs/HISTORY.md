@@ -16,9 +16,11 @@ GitHub downloads, rejection of unsafe, corrupt or partial inputs, cancellation,
 process exclusion, interruption between renames, snapshot retention and
 reversal of a rollback. An initial real-package check exposed platform-specific
 checksum ordering. Validation now compares every exact line independently of
-order. Updating a 5.18.78 copy to 5.18.79 from local assets transferred only
-25,365,346 bytes across three inventory files. All three native packages were
-reused. Restoring 5.18.78 kept the save and both snapshots byte-identical.
+order. A preliminary packaging-only comparison reused all three native
+packages. Project validation then required the two runtime diagnostic
+labels to match the new version. The final update from 5.18.78 replaces
+the game IPK3 and inventory files, reusing both unchanged graphics packages.
+Restoring 5.18.78 kept the save and both snapshots byte-identical.
 
 A fresh ZIP extraction passed checksum verification, local launcher compilation
 and isolated GZDoom 4.14.2 startup, MAP01 save and reload on Windows 11. The

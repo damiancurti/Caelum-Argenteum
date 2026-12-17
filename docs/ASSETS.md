@@ -4,7 +4,7 @@ Documentation version: **5.18.79** - 2026-12-17.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
-The [portable launcher icon](../assets/portable/Caelum%20Argenteum.ico)
+The [portable launcher](../assets/portable/) icon
 uses the original Sol de Mayo and moon artwork generated with OpenAI
 ImageGen for the author's portable export on 2026-12-17. The icon contains
 ten transparent PNG sizes from 16 to 256 pixels. It supplies the Windows
