@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+The [wardrobe table](../assets/source/art/town_1060/wardrobes.txt) lists three proposals in A/B/C order for each of eight shop categories and six other roles. `python assets/generators/generate_town_figures.py --check` verifies the 42 original fitted IQM attachments, palette textures, registration and lookup data. The script uses the existing project-owned player skeleton and IQM writer. The original face, hair, shirt, boot, hand, trouser, weapon and motion resources stay shared. The occupational details include wheat ears, sheaths, cartridge loops, jewel settings, pauldrons, stars, books, measuring tape, keys and a prize medallion. Moon variants preserve the caster's features. No external artwork was imported.
+
+Run `python assets/validation_town_figures/review.py --engine PATH_TO_GZDOOM --game PATH_TO_IPK3` with the current standalone build. Left and right select the role. R spins the models, V steps the angle, Z alternates the triptych with single figures, F changes profiles and H toggles captions. Use `--mode capture` for the 126 reference views or `--mode check` for the isolated actor, motion and save probes. The script uses a separate configuration, save folder and silent engine startup.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 

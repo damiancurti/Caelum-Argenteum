@@ -1,10 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+The author requested multiple 3D alternatives for remaining sprite roles using the modular player as the reference. The provisional 42 designs cover eight actual trades, witnesses, rental and arena services, two spirit roles and three lunar signs. The generator reproduced the assets byte for byte. A GZDoom 4.14.2 sweep found 151 distinct service bodies on 71 maps. Both cities retained their original counts and matched shop categories after reload. Separate spirit and Moon probes exercised idle, pain and death. The review stage produced front, oblique and rear views of all 42 proposals. CA1060-01 remains pending.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 
-The author requested removal of every exposed atlas cot. The service generator had matched the common Spanish heading for inhabitants and refuges. Explicit site records retain the original map bytes for hub saves. A local load check retires only the surveyed placements. The generator matched the published atlas byte for byte on an LF checkout. GZDoom 4.14.2 checks in all 69 witness maps found six covered cots, zero of the 59 exposed cots, 77 witnesses and six workbenches. A 5.18.79 CAAT05 save loaded without the exposed cot. Occupied legacy saves and author check CA1059-01 remain pending.
+The author requested removal of every exposed atlas cot. The service generator had matched the common Spanish heading for inhabitants and refuges. Explicit site records retain the original map bytes for hub saves. A local load check retires only the surveyed placements. The generator matched the published atlas byte for byte on an LF checkout. GZDoom 4.14.2 checks in all 69 witness maps found six covered cots, zero of the 59 exposed cots, 77 witnesses and six workbenches. A 5.18.79 CAAT05 save loaded without the exposed cot. On December 20 the occupied 5.18.79 save also retained its sleeper and cot until the get-up animation completed, then retired the cot. Author check CA1059-01 remains pending.
 
 ## 5.18.79 - Windows portable updates (#1057)
 

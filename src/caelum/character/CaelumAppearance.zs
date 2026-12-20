@@ -166,6 +166,7 @@ class CaelumAppearance : Object play
 #include "caelum/character/CaelumPlayerMotion.zs"
 #include "caelum/data/CaelumHeldPoses.zs"
 #include "caelum/character/CaelumFamilyModels.zs"
+#include "caelum/character/CaelumTownFigure.zs"
 #include "caelum/character/CaelumWornEquipment.zs"
 
 #include "caelum/character/CaelumGestureSpriteBody.zs"

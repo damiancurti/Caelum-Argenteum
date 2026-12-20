@@ -2,6 +2,13 @@
 // La sesión sólo proyecta filas; nunca usa los stocks personales de Palomo.
 class CaelumCityMerchant : Actor
 {
+    CaelumTownFigure TownFigure;
+    override void Tick()
+    {
+        Super.Tick();
+        if(TownFigure==null && !bDestroyed)TownFigure=CaelumTownFigure.Attach(self,Category,ShopIdentity);
+    }
+
     int ShopIdentity, Category, Revision, WalletCopper;
     int CatalogueRevision,CatalogueCursor;
     int LandImportRevision,LandImportCursor;

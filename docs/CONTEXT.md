@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+5.18.81/#1060 town wardrobes and Tarot models pending.
 
 Pending 5.18.80/#1059 outdoor cots, 5.18.79/#1057 updater.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.

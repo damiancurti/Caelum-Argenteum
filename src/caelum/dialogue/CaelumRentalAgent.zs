@@ -1,9 +1,11 @@
 // Perfil físico civil reutilizado del comerciante; no posee una tienda ni facción.
 class CaelumRentalAgent : Actor
 {
+    CaelumTownFigure TownFigure;
     override void Tick()
     {
         Super.Tick();
+        if(TownFigure==null && !bDestroyed)TownFigure=CaelumTownFigure.Attach(self,CaelumTownWardrobe.RENTAL,0);
         // Al volver, Used debe sincronizar la pista del guardia y resolver
         // otra vez las opciones del personaje; no reutilizar el nodo anterior.
         // Una charla abierta, incluso cargada, conserva su pagina actual.

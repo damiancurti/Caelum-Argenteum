@@ -10,3 +10,9 @@ CA1059-01 | 5.18.80 | #1059 | Atlas rest sites
 With the updated build visit CAAT05 by the witness at (-6208, 9749) and CAAT37
 at (-2311, -9175). The market should have no cot. The covered bed in the mines
 should still offer rest. Keep a separate copy of any earlier save used for review.
+
+CA1060-01 | 5.18.81 | #1060 | Wardrobes and remaining character models
+With models enabled, compare the three columns in the local gallery for each
+of the 14 roles. Report any preferred letters by role. In the updated build
+check a shop and a witness from both sides, then use the service. Expect garments
+to follow the body, one head per character and the original interaction.

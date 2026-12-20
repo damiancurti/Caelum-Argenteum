@@ -1,0 +1,127 @@
+Model CaelumTownFigure
+{
+    Path "models/caelum/rig"
+    CorrectPixelStretch
+    ModelsAreAttachments
+    DontCullBackFaces
+    NoInterpolation
+    Model 0 "players/b0_shirt.iqm"
+    Model 1 "players/b0_shirt.iqm"
+    Model 2 "players/b0_shirt.iqm"
+    Model 3 "players/b0_shirt.iqm"
+    Model 4 "players/b0_shirt.iqm"
+    Model 5 "players/b0_shirt.iqm"
+    Model 6 "players/b0_shirt.iqm"
+    Model 7 "players/b0_shirt.iqm"
+    Model 8 "players/b0_shirt.iqm"
+    Animation 0 "motion.iqm"
+    FrameIndex J5AM A 1 0
+    FrameIndex J5AM A 2 0
+    FrameIndex J5AM A 3 0
+    FrameIndex J5AM A 4 0
+    FrameIndex J5AM A 5 0
+    FrameIndex J5AM A 6 0
+    FrameIndex J5AM A 7 0
+    FrameIndex J5AM A 8 0
+    FrameIndex J5AM A 0 0
+    FrameIndex J5AM B 0 1
+    FrameIndex J5AM C 0 2
+    FrameIndex J5AM D 0 3
+    FrameIndex J5AM E 0 4
+    FrameIndex J5AM F 0 5
+    FrameIndex J5AM G 0 6
+    FrameIndex J5AM H 0 7
+    FrameIndex J5AM I 0 8
+    FrameIndex J5AM J 0 9
+    FrameIndex J5AM K 0 10
+    FrameIndex J5AM L 0 11
+    FrameIndex J5AM M 0 12
+    FrameIndex J5AM N 0 13
+    FrameIndex J5AM O 0 14
+    FrameIndex J5AM P 0 15
+    FrameIndex J5AM Q 0 16
+    FrameIndex J5AM R 0 17
+    FrameIndex J5AM S 0 18
+    FrameIndex J5AM T 0 19
+    FrameIndex J5AM U 0 20
+    FrameIndex J5AM V 0 21
+    FrameIndex J5AM W 0 22
+    FrameIndex J5AM X 0 23
+    FrameIndex J5AM Y 0 24
+    FrameIndex J5AM Z 0 25
+    FrameIndex J5BM A 0 26
+    FrameIndex J5BM B 0 27
+    FrameIndex J5BM C 0 28
+    FrameIndex J5BM D 0 29
+    FrameIndex J5BM E 0 30
+    FrameIndex J5BM F 0 31
+    FrameIndex J5BM G 0 32
+    FrameIndex J5BM H 0 33
+    FrameIndex J5BM I 0 34
+    FrameIndex J5BM J 0 35
+    FrameIndex J5BM K 0 36
+    FrameIndex J5BM L 0 37
+    FrameIndex J5BM M 0 38
+    FrameIndex J5BM N 0 39
+    FrameIndex J5BM O 0 40
+    FrameIndex J5BM P 0 41
+    FrameIndex J5BM Q 0 42
+    FrameIndex J5BM R 0 43
+    FrameIndex J5BM S 0 44
+    FrameIndex J5BM T 0 45
+    FrameIndex J5BM U 0 46
+    FrameIndex J5BM V 0 47
+    FrameIndex J5BM W 0 48
+    FrameIndex J5BM X 0 49
+    FrameIndex J5BM Y 0 50
+    FrameIndex J5BM Z 0 51
+    FrameIndex J5CM A 0 52
+    FrameIndex J5CM B 0 53
+    FrameIndex J5CM C 0 54
+    FrameIndex J5CM D 0 55
+    FrameIndex J5CM E 0 56
+    FrameIndex J5CM F 0 57
+    FrameIndex J5CM G 0 58
+    FrameIndex J5CM H 0 59
+    FrameIndex J5CM I 0 60
+    FrameIndex J5CM J 0 61
+    FrameIndex J5CM K 0 62
+    FrameIndex J5CM L 0 63
+    FrameIndex J5CM M 0 64
+    FrameIndex J5CM N 0 65
+    FrameIndex J5CM O 0 66
+    FrameIndex J5CM P 0 67
+    FrameIndex J5CM Q 0 68
+    FrameIndex J5CM R 0 69
+    FrameIndex J5CM S 0 70
+    FrameIndex J5CM T 0 71
+    FrameIndex J5CM U 0 72
+    FrameIndex J5CM V 0 73
+    FrameIndex J5CM W 0 74
+    FrameIndex J5CM X 0 75
+    FrameIndex J5CM Y 0 76
+    FrameIndex J5CM Z 0 77
+    FrameIndex J5DM A 0 78
+    FrameIndex J5DM B 0 79
+    FrameIndex J5DM C 0 80
+    FrameIndex J5DM D 0 81
+    FrameIndex J5DM E 0 82
+    FrameIndex J5DM F 0 83
+    FrameIndex J5DM G 0 84
+    FrameIndex J5DM H 0 85
+    FrameIndex J5DM I 0 86
+    FrameIndex J5DM J 0 87
+    FrameIndex J5DM K 0 88
+    FrameIndex J5DM L 0 89
+    FrameIndex J5DM M 0 90
+    FrameIndex J5DM N 0 91
+    FrameIndex J5DM O 0 92
+    FrameIndex J5DM P 0 93
+    FrameIndex J5DM Q 0 94
+    FrameIndex J5DM R 0 95
+    FrameIndex J5DM S 0 96
+    FrameIndex J5DM T 0 97
+    FrameIndex J5DM U 0 98
+    FrameIndex J5DM V 0 99
+    FrameIndex J5DM W 0 100
+}
