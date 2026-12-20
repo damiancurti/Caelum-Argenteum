@@ -2,13 +2,8 @@
 
 Documentation version: **5.18.80** - 2026-12-20.
 
-5.18.80/#1059 removes the exposed atlas cots on entry and restore. Author review pending.
-
-5.18.79/#1057 portable updater pending. 5.18.62–78 accepted (#1054 player motion/fabric).
-
-5.18.55–61 accepted 2026-12-01. Visuals/inventory/sieges in HISTORY.
-
-5.18.49–54 accepted 2026-11-30: equipment, Spanish deck, Argentine games. Six checks in HISTORY.
+Pending 5.18.80/#1059 outdoor cots, 5.18.79/#1057 updater.
+Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 Integration: validation_v5_17_123/integration-decision.json.
 #1012 siege below target. LegacyMap02Revision5 retained.
