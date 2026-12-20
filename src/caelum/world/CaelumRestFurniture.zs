@@ -183,6 +183,7 @@ class CaelumRestChair : CaelumRestFurniture
 
 class CaelumRestBed : CaelumRestFurniture
 {
+    transient bool RetireWhenFree;
     // El cabecero común queda al lado de la cabeza; lujo conserva su pose.
     override double PoseAngle(){return GetClassName()=='CaelumRestBed'?Angle:Super.PoseAngle();}
     override void Tick()
@@ -190,7 +191,7 @@ class CaelumRestBed : CaelumRestFurniture
         Super.Tick();
         // MAP02 conserva geometría y zonas seguras. Un ocupante guardado
         // termina su descanso antes de retirar la cama, sin recolocarlo.
-        if (level.MapName == "MAP02" && Occupant == null) Destroy();
+        if ((RetireWhenFree || level.MapName == "MAP02") && Occupant == null) Destroy();
     }
     override int RestMode() { return CaelumRestRules.MODE_SLEEP; }
     override int ComfortFactor() { return 4; }

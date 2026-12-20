@@ -297,6 +297,28 @@ class CaelumAtlasHubEvents : EventHandler
 // También se activa al restaurar una partida de una versión anterior.
 class CaelumAtlasHabitatEvents : StaticEventHandler
 {
+    // Conserva el TEXTMAP de los guardados. Al cargar se consulta sólo el punto
+    // del marcador histórico, nunca las camas que haya instalado el jugador.
+    static void RetireOutdoorCot(int sheet)
+    {
+        int id=CaelumAtlasLayoutData.RetiredCotWitness(sheet);
+        if(id==0)return;
+        let witness=ActorIterator.Create(id,"CaelumAtlasWitness").Next();
+        if(witness==null)return;
+        vector3 point=witness.Pos-(128,96,0);
+        let shape=GetDefaultByType("CaelumRestBed");
+        let nearby=BlockThingsIterator.CreateFromPos(point.X,point.Y,point.Z,shape.Height,shape.Radius,false);
+        while(nearby.Next())
+        {
+            let bed=CaelumRestBed(nearby.thing);
+            if(bed==null || bed.GetClassName()!='CaelumRestBed' || bed.PackedItem!=null
+                || bed.TrialSlot!=0 || bed.Pos.XY!=point.XY)continue;
+            bed.RetireWhenFree=true;
+            if(bed.Occupant==null)bed.Destroy();
+            return;
+        }
+    }
+
     override void WorldLoaded(WorldEvent e)
     {
         // Un guardado anterior puede mantener al jugador quieto sobre un sector
@@ -314,6 +336,7 @@ class CaelumAtlasHabitatEvents : StaticEventHandler
             }
         }
         let site=CaelumAtlasSite.Journal();
+        if(site!=null)RetireOutdoorCot(site.args[0]);
         CaelumDomesticAnimalRoster.Install();
         if(site!=null && site.PlantingRevision<1)
         {

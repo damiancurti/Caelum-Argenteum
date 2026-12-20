@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
+
+## 5.18.80 - Sheltered atlas cots (#1059)
+
+The atlas generator uses explicit sheet and witness pairs in `assets/campaign/ATLAS_FIELD_DATA.json` for the 65 historic cot markers. The generator preserves the original TEXTMAPs and generates `RetiredCotWitness`. Descriptive headings no longer request beds. Run `python assets/generators/generate_atlas_layouts.py --check` with Shapely 2.1.2 on an LF checkout.
 
 ## 5.18.79 - Windows portable updates (#1057)
 

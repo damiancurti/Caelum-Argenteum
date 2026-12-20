@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
+
+## 5.18.80 - Sheltered atlas cots (#1059)
+
+The 59 outdoor atlas cots retire on entry or restore. A restored occupant can finish resting before the cot disappears. CAAT37, CAAT38, CAAT66, CAAT68, CAAT70 and CAAT71 keep their sheltered cots. The journal resolves at most one witness TID and one local block query per affected map load. Only the ordinary fixed cot at the surveyed offset qualifies. Portable beds, trial furniture, workshops and residential interiors retain their existing rules.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

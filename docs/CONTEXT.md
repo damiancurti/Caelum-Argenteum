@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
+
+5.18.80/#1059 removes the exposed atlas cots on entry and restore. Author review pending.
 
 5.18.79/#1057 portable updater pending. 5.18.62–78 accepted (#1054 player motion/fabric).
 

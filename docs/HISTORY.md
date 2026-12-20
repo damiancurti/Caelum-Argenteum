@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
+
+## 5.18.80 - Sheltered atlas cots (#1059)
+
+The author requested removal of every exposed atlas cot. The service generator had matched the common Spanish heading for inhabitants and refuges. Explicit site records retain the original map bytes for hub saves. A local load check retires only the surveyed placements. The generator matched the published atlas byte for byte on an LF checkout. GZDoom 4.14.2 checks in all 69 witness maps found six covered cots, zero of the 59 exposed cots, 77 witnesses and six workbenches. A 5.18.79 CAAT05 save loaded without the exposed cot. Occupied legacy saves and author check CA1059-01 remain pending.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
