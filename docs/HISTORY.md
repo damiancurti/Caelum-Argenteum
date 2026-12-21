@@ -1,10 +1,22 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+The author requested multiple 3D alternatives for remaining sprite roles using the modular player as the reference. The 42 designs cover eight actual trades, witnesses, rental and arena services, two spirit roles and three lunar signs. The generator reproduced the assets byte for byte. A GZDoom 4.14.2 sweep found 151 distinct service bodies on 71 maps. Both cities retained their original counts and matched shop categories after reload. Separate spirit and Moon probes exercised idle, pain and death. The review stage produced front, oblique and rear views of all 42 proposals.
+
+On 2026-12-21 the author requested a joint viewing room and sign samples. The isolated GZDoom 4.14.2 hall captured the complete room, each of the 14 groups and the three styles on one trio. A second build reproduced the same hall package byte for byte. The map and signs remain outside the game package.
+
+On 2026-12-21 the author approved the other models and requested changes to Armorer A, Arena B, the arcane necklaces and the shoulder bags including Palomo's. The isolated GZDoom 4.14.2 review covered 13 three-angle displays and the restored hall. The 30 unaffected wardrobe meshes and all wardrobe textures matched the previous revision byte for byte. The revised 12 outfits and Palomo regenerated deterministically. Palomo retained 59 finite poses and his frame bindings. Rebuilding the original resident before editing already introduced a maximum one-unit MD3 quantization difference (1/64 model unit) on some head coordinates. That revision retained the existing head design.
+
+Later on 2026-12-21 the author requested a more natural pigeon profile, matte skin and clothes, and less bulk at the shoulders of the ponchos. The final resident has a new head and rest-space textures. Its body, hand and bag meshes retained identical vertex positions in all 59 frames. The four affected shawl meshes changed while the other 38 garments matched the prior revision byte for byte. Two independent builds reproduced the resident. GZDoom 4.14.2 captured the head from three directions, clothes, hand, four garments and full hall. The gallery was refreshed with 12 individual outfit views.
+
+On 2026-12-21 the author confirmed CA1060-01 (5.18.81, #1060) as part of the group acceptance following the final Palomo and poncho review. No individual sign style was selected.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 
-The author requested removal of every exposed atlas cot. The service generator had matched the common Spanish heading for inhabitants and refuges. Explicit site records retain the original map bytes for hub saves. A local load check retires only the surveyed placements. The generator matched the published atlas byte for byte on an LF checkout. GZDoom 4.14.2 checks in all 69 witness maps found six covered cots, zero of the 59 exposed cots, 77 witnesses and six workbenches. A 5.18.79 CAAT05 save loaded without the exposed cot. Occupied legacy saves and author check CA1059-01 remain pending.
+The author requested removal of every exposed atlas cot. The service generator had matched the common Spanish heading for inhabitants and refuges. Explicit site records retain the original map bytes for hub saves. A local load check retires only the surveyed placements. The generator matched the published atlas byte for byte on an LF checkout. GZDoom 4.14.2 checks in all 69 witness maps found six covered cots, zero of the 59 exposed cots, 77 witnesses and six workbenches. A 5.18.79 CAAT05 save loaded without the exposed cot. On December 20 the occupied 5.18.79 save also retained its sleeper and cot until the get-up animation completed, then retired the cot. On 2026-12-21 the author confirmed CA1059-01 (5.18.80, #1059) as part of the group acceptance, with no separate report for each site.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
@@ -30,7 +42,9 @@ A fresh ZIP extraction passed checksum verification, local launcher compilation
 and isolated GZDoom 4.14.2 startup, MAP01 save and reload on Windows 11. The
 independent build contained 60,846 members and excluded five test maps.
 The public repository returned no stable releases. Downloading an actual
-published game update remains unverified. CA1057-01 awaits author review.
+published game update remains unverified. On 2026-12-21 the author confirmed
+CA1057-01 (5.18.79, #1057) as part of the group acceptance, without a
+separate step-by-step report. This covers the launcher only.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

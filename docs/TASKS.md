@@ -1,14 +1,18 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+CA1060-01 was accepted on 2026-12-21 after the Palomo and poncho revisions. Keep the sign variants in the review hall and retain the service and older saved shop checks.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 
-CA1059-01 awaits the author's check of open and covered rest points. Preserve original map checksums on future atlas updates.
+CA1059-01 was accepted on 2026-12-21. Preserve original map checksums on future atlas updates.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
-CA1057-01 awaits author review. The first live update requires a separate
+CA1057-01 was accepted on 2026-12-21. The first live update requires a separate
 approved publication with all assets described in the [release instructions](../README.md#windows-portable-updates).
 Test a future stable publication against the preceding installed version
 before declaring the public channel verified.

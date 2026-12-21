@@ -1,16 +1,17 @@
 """Build the mansion cast from the modular sculpts, with their own regalia and native pose banks."""
 from functools import lru_cache
 import json
-from math import cos, exp, pi, sin
 import re
 import numpy as np
 from PIL import ImageColor
 from scipy.spatial import cKDTree
 
 from character_mesh_frames import ROOT, Surface, encode, read_model
-from sculpted_character_art import Sculpt, inset_eye, paint, surfaces
+from sculpted_character_art import Sculpt, paint, surfaces, shaded_uv
+from palomo_art import materials, pigeon, rest_uv
 from generate_player_action_motion import pose, turn
 from generate_prisoner_sprites import SOURCE_PREFIXES
+from shoulder_strap import strap_sections
 
 SRC = ROOT / 'src'
 OUT = SRC / 'models/caelum/residents'
@@ -55,29 +56,27 @@ class Attachment:
         return np.array(result)
 
 
-def pigeon(m):
-    ring=[(137,0,4.4,4.7),(145,0,6.8,6.5),(151,1,8.2,8.1),
-          (156,1,9.2,9),(161,1,9.6,9.1),(165,0,8.4,8.6),(169,-1,5.7,6.4),(170,-1,2.4,3.4)]
-    def facial(a,z):
-        cx,rx,ry=[np.interp(z,[p[0] for p in ring],[p[i] for p in ring]) for i in (1,2,3)]
-        recess=1.6*exp(-((abs(a)-.88)/.27)**4-((z-161)/1.9)**4)
-        return np.array((cx+(rx-recess)*cos(a),(ry-recess)*sin(a),z))
-    angles=np.linspace(-pi,pi,100,endpoint=False)
-    m.rings('head','skin',[[facial(a,z) for a in angles] for z in np.unique([*np.arange(157,165,.5),*[p[0] for p in ring]])])
-    for side in (-1,1):
-        def rim(u,v):
-            a=side*(.88+u*.235)
-            return facial(a,161+v*1.58)
-        def lens(u,v):
-            a=side*(.88+u*.235)
-            return rim(u,v)+np.array((cos(a),sin(a),0))*.18
-        inset_eye(m,lens,rim,np.array((.64,.77*side,0)),'cheek','iris','brass')
-        m.patch('head','furshade',[(7,4*side,150),(-1,7*side,154),(-3,6*side,145),(1,5*side,140)],(4,6.5*side,148))
-    m.sweep('head','nose',[(8,0,158,3.7,2.4),(13,0,157,3.3,2.1),(17,0,154.7,.4,.54)])
-    m.sweep('head','horn',[(8,0,155.8,2.8,1.4),(12,0,155.3,2.2,.8),(16.8,0,154.65,.24,.22)])
-    m.loft('head','dark',[(165,0,0,13,14),(166,0,0,15.2,14.8),(167,0,0,14.7,14.2)],26)
-    m.loft('head','dark',[(166,0,0,9.1,10),(169,0,0,9.5,10.5),(182,-.7,0,10.4,11),(183,-.7,0,9.9,10.8)],24)
-    m.loft('head','seam',[(167,0,0,9.7,10.7),(170.3,0,0,9.9,10.95)],24)
+def messenger_bag(m):
+    # Both ends run into the leather gussets. Palomo wears the bag on his
+    # left, so the strap travels over his right shoulder and across the back.
+    route = [
+        (12,16,95,1,.6,0),(12.8,14,100,1,.4,0),(14,9,107,1,.2,0),
+        (15.9,4,114,1,0,0),(17.4,-3,121,1,0,0),(16.4,-9,128,1,-.15,0),
+        (14.2,-13,133,1,-.2,.45),(8.6,-14,136,1,-.2,1),
+        (4.3,-15,138.75,.5,-.25,1),(0,-15.4,139.8,0,-.25,1),
+        (-5.2,-15,139.4,-.6,-.25,1),(-10.2,-14,136,-1,-.25,.65),
+        (-13.6,-11,131,-1,-.3,.1),(-14.8,-6,126,-1,0,0),
+        (-13.1,-1,120,-1,0,0),(-11.1,5,113,-1,.2,0),
+        (-10.2,11,106,-1,.4,0),(-8.8,16,101,-.7,1,0),
+        (-5.2,19,98,-.35,1,0),(0,21.3,96,0,1,0),(4,22,94,0,1,0)
+    ]
+    m.rings('torso','leather',strap_sections(route,4.7,1.6))
+    m.loft('torso','leather',[(81,6.6,20,5,4.8),(83,6.6,20,7.2,6.5),
+                               (95,6.6,20,7.2,6.5),(97,6.6,20,6,5.7)],16,.43)
+    m.loft('torso','seam',[(90,6.6,20,7.6,6.9),(96,6.6,20,7.5,6.9),
+                            (97,6.6,20,6.1,6.1)],16,.42)
+    m.oval('torso','brass',(14.3,20,91),(1,1.6,1.6))
+    m.oval('torso','brass',(17.2,-9,128),(.75,1.15,1.15))
 
 
 def wardrobe(template):
@@ -122,8 +121,7 @@ def wardrobe(template):
             for z in (102,111,120):
                 m.oval('torso','brass',(15.7,1,z),(1.1,.9,.9))
             if template=='Palomo':
-                m.sweep('torso','leather',[(10,-15,137,2,1),(17,-5,122,2,1.2),(16,5,111,2,1.2),(13,15,99,2,1.1)])
-                m.oval('torso','leather',(6,19,90),(6,3.1,7))
+                messenger_bag(m)
                 m.oval('torso','metal',(12,12,133),(1.6,3,3))
     return m
 
@@ -149,7 +147,8 @@ def build(row):
     meshes=[]
     def attach(raw,part):
         for s in raw:
-            s=Surface(s.positions,s.faces,s.uv,shader)
+            uv=rest_uv(s) if template=='Palomo' and part!='head' else s.uv
+            s=Surface(s.positions,s.faces,uv,shader)
             meshes.append(extended(s,part,template=='Palomo'))
     for slot in ('shirt','trousers','boots','belt','hands'):
         attach(player(body+'_'+slot),body+'_'+slot)
@@ -163,7 +162,8 @@ def build(row):
         parts=[piece for piece in outfit.parts if piece.joint==joint]
         if not parts: continue
         transform=skull.rigid if joint=='head' else torso.fit
-        attach(surfaces(parts,shader,lambda piece:transform(piece.vertices)),
+        mapping=(lambda piece:piece.uv) if template=='Palomo' else shaded_uv
+        attach(surfaces(parts,shader,lambda piece:transform(piece.vertices),mapping),
                'head' if joint=='head' else ('a1_coat' if joint=='sleeve' else 'coat'))
     skin,haircolor,coat,sash,trim,pants=map(ImageColor.getrgb,colors)
     def shade(rgb,k):return tuple(min(255,round(n*k)) for n in rgb)
@@ -172,9 +172,9 @@ def build(row):
                  cloth=coat,seam=shade(coat,.78),sash=sash,pants=pants,trim=trim,
                  metal=trim if template=='Rulo' else (160,162,157),fur=skin,
                  furshade=shade(skin,.69),furcream=shade(skin,1.28))
-    if template=='Palomo':palette.update(iris=(216,153,51),nose=(54,54,50),horn=(119,110,91),dark=(36,35,39))
     filename=name.lower()
-    (OUT/(filename+'.png')).write_bytes(paint(palette))
+    texture=materials(palette) if template=='Palomo' else paint(palette)
+    (OUT/(filename+'.png')).write_bytes(texture)
     (OUT/(filename+'.md3')).write_bytes(encode(filename,meshes))
 
 

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+The merchant's catalogue category selects the wardrobe family. The shop identity and atlas witness data provide stable choices without drawing gameplay randomness. The rental agent and arena organizer use provisional first choices. A separate non-interacting body shares player motion and keeps the owner's original sprites available to renderers with models disabled. The two spirit roles use their own costumes. The Moon double follows the copied profile and weapon. Death images finish the projected animation. No shop records, prices, powers, reach, collision sizes or conversations change.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 

@@ -41,9 +41,12 @@ class CaelumTarotExampleSpirit : CaelumTarotSpirit
             self,null,false,0,CaelumMajorArcanaData.SPIRIT_CONVERSATION);
         return HasConversation() && StartConversation(user,true,true);
     }
+    CaelumTownFigure TownFigure;
     override void Tick()
     {
         Super.Tick();
+        if(TownFigure==null && !bDestroyed)TownFigure=CaelumTownFigure.Attach(self,
+            self is 'CaelumHuntInformativeSpirit'?CaelumTownWardrobe.GUIDE:CaelumTownWardrobe.SPIRIT,0);
         // Retirar el nodo cerrado obliga a comprobar de nuevo la carta de quien usa.
         if(!bInConversation && HasConversation())
             Level.ExecuteSpecial(CaelumConstants.GZDOOM_THING_SET_CONVERSATION_SPECIAL,self,null,false,0,0);

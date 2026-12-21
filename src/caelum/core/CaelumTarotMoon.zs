@@ -25,6 +25,7 @@ class CaelumMoonHead : CaelumLayeredHead
     }
     void PoseHead(Actor body,CaelumCharacterProfile look,bool gloves,int pose)
     {
+        RenderHidden|=2;
         bInvisible=body.bInvisible;
         if(bInvisible){if(HairLayer!=null)HairLayer.bInvisible=true;return;}
         Angle=body.Angle;Scale=body.Scale;
@@ -47,6 +48,7 @@ class CaelumMoonHead : CaelumLayeredHead
 // La imagen termina el gesto mientras el clon libera su vínculo y equipo al morir.
 class CaelumMoonDeathImage : Actor
 {
+    CaelumTownFigure TownFigure;
     CaelumCharacterProfile Look;
     CaelumMoonHead Head;
     bool Gloves;
@@ -57,6 +59,7 @@ class CaelumMoonDeathImage : Actor
         VisualPose=CaelumAppearance.PoseFor(CurState.Sprite,CurState.Frame);
         Sprite=CaelumAppearance.SpriteFor(Look.Race,Look.Sex,Look.BeastForm,Look.SkinTone,VisualPose,Gloves);
         Frame=VisualPose%26;
+        if(TownFigure==null)TownFigure=CaelumTownFigure.Attach(self,CaelumTownWardrobe.MOON,Look.Face);
         if(Head!=null)Head.UpdateVisual();
     }
     override void Tick(){Super.Tick();if(!bDestroyed)PoseBody();}
@@ -79,6 +82,7 @@ class CaelumMoonState : Inventory
 
 class CaelumTarotClone : CaelumFolkloreCombatActor
 {
+    CaelumTownFigure TownFigure;
     int Revision,RemainingTics,VisualPose,LastMotionTic;
     CaelumMoonState Binding;
     CaelumPlayer Caster;
@@ -205,6 +209,7 @@ class CaelumTarotClone : CaelumFolkloreCombatActor
         }
         sprite=CaelumAppearance.SpriteFor(Look.Race,Look.Sex,Look.BeastForm,Look.SkinTone,VisualPose,Gloves);
         frame=VisualPose%26;Scale=CaelumAppearance.ScaleFor(Look.Race,Look.Sex,Look.BeastForm,Height,Gloves);
+        if(TownFigure==null)TownFigure=CaelumTownFigure.Attach(self,CaelumTownWardrobe.MOON,Look.Face);
         if(Head!=null)Head.UpdateVisual();
     }
     void AdvanceEffect()

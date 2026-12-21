@@ -1,6 +1,20 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.80** - 2026-12-20.
+Documentation version: **5.18.81** - 2026-12-20.
+
+## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
+
+The [wardrobe table](../assets/source/art/town_1060/wardrobes.txt) lists three proposals in A/B/C order for each of eight shop categories and six other roles. `python assets/generators/generate_town_figures.py --check` verifies the 42 original fitted IQM attachments, palette textures, registration and lookup data. The script uses the existing project-owned player skeleton and IQM writer. The original face, hair, shirt, boot, hand, trouser, weapon and motion resources stay shared. The occupational details include wheat ears, sheaths, cartridge loops, jewel settings, pauldrons, stars, books, measuring tape, keys and a prize medallion. Moon variants preserve the caster's features. No external artwork was imported.
+
+Run `python assets/validation_town_figures/review.py --engine PATH_TO_GZDOOM --game PATH_TO_IPK3` with the current standalone build. Left and right select the role. R spins the models, V steps the angle, Z alternates the triptych with single figures, F changes profiles and H toggles captions. Use `--mode capture` for the 126 reference views or `--mode check` for the isolated actor, motion and save probes. The script uses a separate configuration, save folder and silent engine startup.
+
+For the joint review, run `python assets/validation_town_figures/hall.py --engine PATH_TO_GZDOOM --game PATH_TO_IPK3 --mode view`. The separate CAOFICIO stage places all 42 figures on three tiers. G restores the room, the left and right arrows visit the 14 groups and Z steps through portraits and the trio. R, V and F work as in the original stage. H toggles the key guide. M compares the three signs from left to right. Keys 1, 2 and 3 select Filete porteño, Nogal y bronce and Luna de plata for the hall. Key 0 hides the signs. The plaques identify each role, letter and garment or motif. They use original procedural artwork and the project's DejaVu Serif fonts. The sample signage is confined to this review. The default `--mode check` captures all groups and exercises the controls on a private desktop.
+
+The revised fittings replace the front steel bands on Armorer A and Arena B with buttoned cloth doublets, retaining the pauldrons and the arena medallion. The three arcane amulets close at the nape. Seven shoulder bags or book carriers (three witnesses, three booksellers and Guide C) now have full straps, as does Palomo's separate resident mesh. `shoulder_strap.py` supplies the same beveled leather cross section to both generators. The resident retains his original 59 poses.
+
+The [Palomo sculpt and material generator](../assets/generators/palomo_art.py) builds a rounded rock dove skull with a feathered throat, separate bill and cere, and curved lateral eyes. It anchors diffuse detail to the rest mesh, including individual finger seams. The samples come from the project's [feather and skin study](../assets/source/art/creature_surfaces_1044/STUDY.json) and [textile study](../assets/source/art/character_clothing_1046/STUDY.json). Build the residents before running `refine_model_materials.py`, which carries the completed Palomo atlas into the filtered layer without another highlight pass. All four shawls and ponchos have a sloped shoulder line and retain the diagonal border and fringe.
+
+In the hall, C starts a focused review of 15 models and P goes straight to Palomo. From Palomo the next four stops show the ponchos and shawl. T cycles between clothing, a close hand view and the portrait on Palomo. Use `--mode plumage` for these captures. Each stop shows front, profile and rear views of the same figure. The arrows step through the revisions, Z examines each view and G restores the full cast. `--mode fittings` captures the sequence using the packaged meshes. The hall's Palomo stand uses the resident frame table without running quest logic.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 

@@ -211,6 +211,13 @@ class CaelumArenaRingFrame : Actor
 
 class CaelumArenaOrganizer : Actor
 {
+    CaelumTownFigure TownFigure;
+    override void Tick()
+    {
+        Super.Tick();
+        if(TownFigure==null && !bDestroyed)TownFigure=CaelumTownFigure.Attach(self,CaelumTownWardrobe.ARENA,0);
+    }
+
     override bool Used(Actor activator)
     {
         let user=CaelumPlayer(activator);

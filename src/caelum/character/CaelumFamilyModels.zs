@@ -3,7 +3,12 @@ class CaelumFamilyModels : Object play
 {
     static void BindSlot(CaelumPlayer body,int slot,String mesh,String skin,bool visible=true,String pose="")
     {
-        String bank=body.VisualActionBank?"actions":"players";
+        SetPiece(body,slot,mesh,skin,body.VisualActionBank,body.VisualMotionBank,visible,pose);
+    }
+
+    static void SetPiece(Actor body,int slot,String mesh,String skin,bool actionBank,bool motionBank,bool visible,String pose)
+    {
+        String bank=actionBank?"actions":"players";
         String folder=pose==""?"models/caelum/"..bank:"models/caelum/held/"..bank.."/"..pose;
         bool portrait=slot==5 && (skin.Left(6)=="head0_" || skin.Left(6)=="head1_");
         bool exposed=skin=="hskin0.png" || skin=="hskin1.png" || skin=="hskin2.png";
@@ -11,10 +16,10 @@ class CaelumFamilyModels : Object play
         String skins=portrait || exposed?"models/caelum/portraits/players":"models/caelum/players";
         // La tela usa las coordenadas de reposo también en los gestos.
         bool cloth=slot<5 && skin.Left(5)!="hskin";
-        if(body.VisualMotionBank || (body.VisualActionBank && cloth))
+        if(motionBank || (actionBank && cloth))
         {
             folder.Replace("models/caelum/","models/caelum/rig/");
-            if(body.VisualMotionBank)mesh.Replace(".md3",".iqm");
+            if(motionBank)mesh.Replace(".md3",".iqm");
             if(cloth)skins="models/caelum/rig";
         }
         body.A_ChangeModel('None',slot,folder,Name(mesh),slot,skins,Name(skin),visible?0:CMDL_HIDEMODEL);

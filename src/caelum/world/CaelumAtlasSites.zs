@@ -231,6 +231,13 @@ class CaelumAtlasSeal : CaelumAtlasSite
 
 class CaelumAtlasWitness : CaelumAtlasSite
 {
+    CaelumTownFigure TownFigure;
+    override void Tick()
+    {
+        Super.Tick();
+        if(TownFigure==null && !bDestroyed)TownFigure=CaelumTownFigure.Attach(self,CaelumTownWardrobe.WITNESS,(args[0]<<8)+args[2]);
+    }
+
     Default { Scale 0.45; }
     States { Spawn: DOID A -1; Stop; }
 }

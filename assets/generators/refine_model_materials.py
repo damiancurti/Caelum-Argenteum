@@ -301,6 +301,11 @@ def generate(check=False):
     declarations = []
     for source, family, cells in groups():
         target = OUTPUT / source.relative_to(SRC)
+        if source == MODELS / "residents/palomo.png":
+            # His resident atlas already carries the feather and textile detail.
+            output(target,source.read_bytes(),check)
+            count += 1
+            continue
         face = source.parent == MODELS / "players" and source.name.startswith("head")
         if face and not source.name.startswith(("head0_", "head1_")):
             from species_portraits import texture
