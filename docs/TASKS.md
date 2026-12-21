@@ -12,10 +12,11 @@ CA1059-01 was accepted on 2026-12-21. Preserve original map checksums on future 
 
 ## 5.18.79 - Windows portable updates (#1057)
 
-CA1057-01 was accepted on 2026-12-21. The first live update requires a separate
-approved publication with all assets described in the [release instructions](../README.md#windows-portable-updates).
-Test a future stable publication against the preceding installed version
-before declaring the public channel verified.
+CA1057-01 was accepted on 2026-12-21. Under #1063 the author approved the
+5.18.81 public update and automatic publication of future approved versions.
+Use the [release instructions](../README.md#preparing-a-portable-publication)
+to check the hosted update against the preceding installed version and
+record the result in the release PR.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

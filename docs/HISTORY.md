@@ -2,6 +2,20 @@
 
 Documentation version: **5.18.81** - 2026-12-20.
 
+## 5.18.81 - Portable publication (#1063)
+
+On 2026-12-21 the author authorized public distribution of the accepted
+5.18.81 game and automatic publication of subsequent approved versions.
+The existing launcher checks the latest stable GitHub Release on request.
+The empty channel had correctly offered no update. The new workflow checks
+the version, author queue and current main commit, then verifies the complete
+draft before promotion. Publication preserves the game version and the
+existing launcher protocol. The first Windows check used a fresh copy of
+the original 5.18.79 ZIP. The local update installed 5.18.81, preserved test
+settings and save data, and restored 5.18.79. Six offline publication tests
+covered the gate, ordering, conflicts and upload checks. The release PR
+records the hosted result separately from these local checks.
+
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 
 The author requested multiple 3D alternatives for remaining sprite roles using the modular player as the reference. The 42 designs cover eight actual trades, witnesses, rental and arena services, two spirit roles and three lunar signs. The generator reproduced the assets byte for byte. A GZDoom 4.14.2 sweep found 151 distinct service bodies on 71 maps. Both cities retained their original counts and matched shop categories after reload. Separate spirit and Moon probes exercised idle, pain and death. The review stage produced front, oblique and rear views of all 42 proposals.
