@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.81** - 2026-12-20.
 
-Accepted on 2026-12-21 for 5.18.79 through 5.18.81 (#1057 updater, #1059 cots, #1060 models).
+5.18.79–81 accepted (#1057/59/60). #1063 publishes approved versions on merge.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
 Integration: validation_v5_17_123/integration-decision.json.

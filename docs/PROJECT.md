@@ -10,9 +10,12 @@ SHA-256 verification covers the release inventory and every assembled game
 file. Downloads are limited to files whose hashes changed. A new directory
 is staged on the same volume, with recoverable renames, a previous game
 tree and a separate player snapshot. Restoring a verified game never rolls
-back player data automatically. This delivery changes packaging only. A
-merge does not publish a release. The launcher and pinned external runtimes
-are outside the game update scope.
+back player data automatically. Since #1063, a merged PR on main triggers
+publication of a newer approved version through a verified draft. The
+[publication procedure](../README.md#preparing-a-portable-publication)
+covers retries and review gates. The player still chooses when to check
+and install. The launcher and pinned external runtimes are outside the game
+update scope.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 

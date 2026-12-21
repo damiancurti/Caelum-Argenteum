@@ -12,7 +12,7 @@ Merchants now dress for their actual shop category. Atlas witnesses, the rental 
 
 The atlas now keeps the six sheltered rest sites and retires the 59 outdoor cots. Existing hub saves retain their original maps.
 
-The [Windows portable launcher](#windows-portable-updates) supports offline play, verified updates from GitHub Releases and local rollback. The first public download still requires a published release.
+The [Windows portable launcher](#windows-portable-updates) supports offline play, verified updates from GitHub Releases and local rollback. Approved versions are published through the [portable workflow](.github/workflows/portable.yml).
 
 Open [Animaciones.cmd](assets/validation_player_motion/Animaciones.cmd) from a Windows checkout to review the player models in GZDoom. Press **3** for the shared sequences and **5** to compare with Domingo. **A/D** selects a movement, **F2/F3** switches body and **B** toggles armor. The [viewer guide](docs/ASSETS.md#51878---modular-player-motion-and-clothing-1054) describes the different sections and the clothing now used in play.
 
@@ -4723,8 +4723,8 @@ Use **Buscar actualizaciones** to check the latest stable publication of
 Review its notes and transfer size. Choose **Actualizar juego** and confirm.
 **Desde archivo** accepts a trusted local copy of the update index with
 its assets alongside it. Local files can contain programs. Their checksums
-detect corruption but cannot authenticate their publisher. Playing offline
-does not trigger an update check.
+detect corruption but cannot authenticate their publisher. Publication is automatic. Checking and installing remain player actions.
+Playing offline does not trigger an update check.
 
 Allow free space for a complete new game tree plus a copy of player data.
 **Respaldos** retains earlier game folders and snapshots of **Datos**.
@@ -4743,15 +4743,27 @@ directory for each run. Add `--zip` for a complete first-install ZIP and SHA-256
 python build_portable.py --release build/independent-review --output build/portable --zip
 ```
 
-For a reviewed update, use the exact release tag `v<version>` and attach **every**
-file directly inside `build/portable/actualizacion` to one GitHub Release. Keep
-the generated filenames and add player-facing notes. Check all assets in a
-draft before publishing it as the latest stable release. The launcher uses
-GitHub's SHA-256 digests for the index and each file. The builder rejects
-individual assets at or above GitHub's 2 GiB limit. Host the full ZIP separately
-if needed. A merge alone never publishes a game update. Launcher, engine or
-protocol changes require a separate portable refresh. Keep tokens out of
-the portable folder. The project does not automatically upload artifacts.
+For each approved version set the usual release markers and, optionally, add
+Spanish player notes keyed by version in [release-notes.json](assets/portable/release-notes.json).
+The [workflow](.github/workflows/portable.yml) runs after a PR merges into
+`main`. It skips existing or older versions and versions with outstanding
+author checks in `pending_test.txt`. A later acceptance merge can therefore
+publish the approved game without another version bump.
+
+The job builds the audited independent game from the current main commit.
+It stages the exact contents of `portable/actualizacion` in a GitHub draft
+tagged `v<version>`. It checks every hosted name, size and SHA-256 digest
+against the build before publishing as latest stable. Only the hosted job
+uses hard links for the immutable staging files. Each asset must stay under
+2 GiB. The full initial ZIP is separate. Changes to the launcher, protocol
+or engine require a separate portable refresh.
+
+Check **Actions → Publish portable update** for the publication result. To
+retry a failed upload, use **Run workflow** on the same `main` commit. The job
+resumes a matching draft and never overwrites an existing file. A conflicting
+tag, damaged asset or draft from another commit requires maintainer review.
+Check the public release from the previous portable version, including
+backup and restore. Keep tokens out of the portable folder.
 
 Run `python assets/validation_portable_updater/check.py build/updater-check`
 on Windows with a fresh destination for isolated update and recovery checks.

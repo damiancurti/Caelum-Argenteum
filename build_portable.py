@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -79,7 +80,7 @@ def write_zip(output, source, index):
     print(archive)
 
 
-def build(release, output, portable):
+def build(release, output, portable, *, link_assets=False):
     if output.exists() or any(output.is_relative_to(p) for p in (ROOT / "src", ROOT / "assets", release)):
         raise ValueError("Use a fresh output folder outside assets, src and the release")
     index = inventory(release)
@@ -87,8 +88,13 @@ def build(release, output, portable):
     folder.mkdir(parents=True)
     for row in index["files"]:
         target = folder / row["path"].replace("/", "--")
-        with (release / row["path"]).open("rb") as src, target.open("xb") as dest:
-            shutil.copyfileobj(src, dest, 1024 * 1024)
+        source = release / row["path"]
+        if link_assets:
+            # Both folders are immutable and share a filesystem in the release job.
+            os.link(source, target)
+        else:
+            with source.open("rb") as src, target.open("xb") as dest:
+                shutil.copyfileobj(src, dest, 1024 * 1024)
         if digest(target) != row["sha256"]:
             raise ValueError(f"Transfer error preparing {target}")
     # Write the index last. An interrupted export must never look complete.
@@ -103,5 +109,6 @@ if __name__ == "__main__":
     cli.add_argument("--release", required=True, type=Path, help="Fresh build_release.py directory")
     cli.add_argument("--output", required=True, type=Path, help="New export directory")
     cli.add_argument("--zip", action="store_true", help="Also create the complete portable ZIP")
+    cli.add_argument("--link-assets", action="store_true", help="Hard-link files from an immutable build on the same volume")
     args = cli.parse_args()
-    build(args.release.resolve(strict=True), args.output.resolve(), args.zip)
+    build(args.release.resolve(strict=True), args.output.resolve(), args.zip, link_assets=args.link_assets)

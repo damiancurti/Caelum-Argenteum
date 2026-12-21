@@ -1,0 +1,67 @@
+name: Publish portable update
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-stable
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'damiancurti/Caelum-Argenteum' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /assets/generators/*.py
+            /assets/portable/release-notes.json
+            /assets/validation_portable_updater/*.py
+
+      - name: Check publication rules and version
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3.12 -m unittest assets.validation_portable_updater.test_publication
+          python3.12 publish_portable.py
+
+      - name: Build the independent game and launcher inventory
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          git sparse-checkout add --stdin <<'INPUTS'
+          /src/
+          /docs/ASSETS.md
+          /assets/**/*.json
+          !/assets/validation*/**
+          /assets/validation_v5_17_125/evidence/audio-index.json
+          /assets/validation_5856/PROVENANCE.json
+          /assets/source/art/standalone_467/
+          /assets/source/spanish_cards/baraja.png
+          /assets/campaign/*.zip
+          /assets/profiles/verification.zs
+          INPUTS
+          df -h .
+          python3.12 build_release.py --output build/independent
+          python3.12 build_portable.py --release build/independent --output build/portable --link-assets
+
+      - name: Verify the complete draft before promotion
+        if: steps.check.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3.12 publish_portable.py --publish build
