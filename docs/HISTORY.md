@@ -1,6 +1,32 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.78** - 2026-12-13.
+Documentation version: **5.18.79** - 2026-12-17.
+
+## 5.18.79 - Windows portable updates (#1057)
+
+The author requested release checks, notes, selective downloads, integrity
+verification, backups and rollback after the original 5.18.78 portable export.
+The Windows launcher now checks stable GitHub releases on request. It also
+accepts a trusted local update directory. The builder creates per-file assets
+and an optional first-install ZIP. It neither publishes a release nor includes
+a commercial IWAD or engine executable. See the [portable instructions](../README.md#windows-portable-updates).
+
+On 2026-12-17 the isolated Windows suite passed 18 checks, including simulated
+GitHub downloads, rejection of unsafe, corrupt or partial inputs, cancellation,
+process exclusion, interruption between renames, snapshot retention and
+reversal of a rollback. An initial real-package check exposed platform-specific
+checksum ordering. Validation now compares every exact line independently of
+order. A preliminary packaging-only comparison reused all three native
+packages. Project validation then required the two runtime diagnostic
+labels to match the new version. The final update from 5.18.78 replaces
+the game IPK3 and inventory files, reusing both unchanged graphics packages.
+Restoring 5.18.78 kept the save and both snapshots byte-identical.
+
+A fresh ZIP extraction passed checksum verification, local launcher compilation
+and isolated GZDoom 4.14.2 startup, MAP01 save and reload on Windows 11. The
+independent build contained 60,846 members and excluded five test maps.
+The public repository returned no stable releases. Downloading an actual
+published game update remains unverified. CA1057-01 awaits author review.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 
