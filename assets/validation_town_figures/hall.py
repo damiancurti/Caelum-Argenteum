@@ -19,6 +19,8 @@ SPAN, PITCH, RISE, SETBACK = 64, 168, 84, 14
 EDGE = 544
 LINE_BASE = 3100
 ROOM = "CAOFICIO"
+# Exhibit priority follows the requested changes. -1 is the separate resident mesh.
+FITTINGS = (12, 31, 15, 16, 17, 24, 25, 26, 18, 19, 20, 38, -1)
 
 
 def geometry():
@@ -124,6 +126,15 @@ def package(destination):
                 textures.append(
                     f"Texture HB{style}{idx:02},512,672 {{ XScale 8 YScale 8 Patch HCWALL,0,0 Patch {name},0,24 }}"
                 )
+            patch(f"HPAL{style}", plaque(style, 0, 0, palomo=True))
+            textures.append(
+                f"Texture HB{style}42,512,672 {{ XScale 8 YScale 8 Patch HCWALL,0,0 Patch HPAL{style},0,24 }}"
+            )
+        # Reuse the actual resident's scale and frame table without spawning
+        # a story actor or running its AI in the review room.
+        resident = (ROOT / "src/caelum/data/resident_models.modeldef").read_text("utf8")
+        palomo = resident.split("Model CaelumPalomo", 1)[1].split("}", 1)[0]
+        put("MODELDEF", "Model HallPalomo" + palomo + "}\n")
         patch("HCSHAD", shadow())
         textures.append(
             "Sprite HQLYA0,256,128 { XScale 6 YScale 6 Offset 128,64 Patch HCSHAD,0,0 }"
@@ -144,6 +155,9 @@ def package(destination):
                 ", ".join(json.dumps(s, ensure_ascii=False) for s in items),
             )
         code = code.replace("@BASE@", str(LINE_BASE))
+        code = code.replace("@FITS@", ",".join(map(str, FITTINGS))).replace(
+            "@TOTAL@", str(len(FITTINGS))
+        )
         put("ZSCRIPT", (HERE / "screening.zs").read_text("utf8") + "\n" + code)
 
 
@@ -152,7 +166,9 @@ def main():
     cli.add_argument("--engine", type=Path, required=True)
     cli.add_argument("--game", type=Path, required=True)
     cli.add_argument("--overlay", type=Path)
-    cli.add_argument("--mode", choices=["check", "build", "view"], default="check")
+    cli.add_argument(
+        "--mode", choices=["check", "build", "view", "fittings"], default="check"
+    )
     cli.add_argument("--output", type=Path)
     args = cli.parse_args()
     out = (args.output or ROOT / "build/town-hall" / str(time.time_ns())).resolve()
@@ -175,6 +191,8 @@ def main():
         "f": "face",
         "h": "help",
         "m": "style 4",
+        "c": "fit",
+        "p": "palomo",
         **{str(i): "style " + str(i) for i in range(4)},
     }
     commands = [
@@ -187,6 +205,24 @@ def main():
         *(f'bind {key} "netevent hall_{action}"' for key, action in actions.items()),
     ]
     shots = []
+    if args.mode == "fittings":
+        commands.extend(["wait 98", "netevent hall_fit", "netevent hall_help"])
+        for n, idx in enumerate(FITTINGS):
+            if n:
+                commands.append("netevent hall_next")
+            name = f"Fit{idx}" if idx >= 0 else "Palomo"
+            shots.append(name)
+            commands.extend(["wait 34", f"screenshot {name}.png", "wait 10"])
+        for name, actions in [
+            ("Costado", ["close", "close"]),
+            ("Perfil", ["prev", "close", "close"]),
+            ("Broche", ["next", "next", "next", "next", "close", "close", "close"]),
+            ("Regreso", ["all", "help"]),
+        ]:
+            commands.extend("netevent hall_" + a for a in actions)
+            commands.extend(["wait 35", f"screenshot {name}.png", "wait 10"])
+            shots.append(name)
+        commands.append("quit")
     if args.mode == "check":
 
         def shot(name, *actions):
@@ -257,6 +293,12 @@ def main():
     if result:
         raise RuntimeError(f"Native review failed, see {log}")
     report = log.read_text("utf8", errors="replace")
+    if args.mode == "fittings":
+        for idx in FITTINGS:
+            assert f"HALL fitting={idx} end" in report
+        assert "HALL group=0 cut=0" in report.split("HALL fitting=-1 end")[-1]
+        assert all((out / f"{name}.png").stat().st_size > 0 for name in shots)
+        return 0
     for item in [
         "figures=42 faces=1",
         "group=1 cut=1",

@@ -10,10 +10,35 @@ class ExhibitionShadow : Actor
     States { Spawn: HQLY A -1; Stop; }
 }
 
+class HallPalomo : Actor
+{
+    Default { +NOGRAVITY +NOINTERACTION Scale 0.3125; }
+    States { Spawn: PAID AB 12; Loop; }
+}
+
 class ExhibitionHall : EventHandler
 {
     Actor eye;
     Actor stands[42];
+    Actor birds[3];
+    int fitting;
+    const FITCOUNT=@TOTAL@;
+
+    int LookIndex()
+    {
+        static const int fittings[]={@FITS@};
+        return fitting?fittings[fitting-1]:0;
+    }
+
+    void Fit(int number)
+    {
+        fitting=number;
+        turn=0;
+        spin=false;
+        DressAll();
+        Focus(number?0:-1);
+        if(number)Console.Printf("HALL fitting=%d end",LookIndex());
+    }
     CaelumTownFigure castList[42];
     int group, pick, turn, faceSet, placard;
     bool spin, hideHelp;
@@ -39,6 +64,14 @@ class ExhibitionHall : EventHandler
                 stands[i].Angle=270;
                 castList[i]=CaelumTownFigure.Attach(stands[i],CaelumTownWardrobe.WITNESS,cut);
             }
+            if(i<3)
+            {
+                bool bird=fitting && LookIndex()<0;
+                if(bird && !birds[i])birds[i]=Actor.Spawn('HallPalomo',Seat(i),NO_REPLACE);
+                if(birds[i])birds[i].bInvisible=!bird;
+                stands[i].bInvisible=bird;
+                if(fitting && !bird){role=LookIndex()/3;cut=LookIndex()%3;}
+            }
             let fig=castList[i];
             fig.Wardrobe=role;
             if(role==CaelumTownWardrobe.MOON)
@@ -63,7 +96,8 @@ class ExhibitionHall : EventHandler
             int center=group*3+(pick?pick-1:1);
             bool edge=group>=0 && Abs(i-center)==(pick?1:2);
             int design=style==3?i%3:style;
-            String label=(style<0 || edge)?"HPANEL":String.Format("HB%d%02d",design,i);
+            int id=fitting && i<3?(LookIndex()<0?42:LookIndex()):i;
+            String label=(style<0 || edge)?"HPANEL":String.Format("HB%d%02d",design,id);
             let pic=TexMan.CheckForTexture(label,TexMan.Type_Wall);
             if(!pic.IsValid())continue;
             level.lines[index].sidedef[0].SetTexture(Side.bottom,pic);
@@ -86,7 +120,8 @@ class ExhibitionHall : EventHandler
         else
         {
             vector3 center=Seat(group*3+(pick?pick-1:1));
-            eye.SetOrigin(center+(0,pick?-73:-135,pick?54:35),false);
+            if(fitting && pick)eye.SetOrigin(center+(0,-62,34),false);
+            else eye.SetOrigin(center+(0,pick?-73:-135,pick?54:35),false);
             eye.Pitch=0;
         }
         eye.ClearInterpolation();
@@ -102,13 +137,23 @@ class ExhibitionHall : EventHandler
         {
             bool featured=group>=0 && !pick && i/3==group;
             stands[i].Angle=(featured?stands[i].AngleTo(eye):270)+turn;
+            if(fitting && i<3)
+            {
+                // El morral de Palomo cae del otro lado.
+                stands[i].Angle+=(LookIndex()<0?-90:90)*i;
+                if(birds[i])birds[i].Angle=stands[i].Angle;
+            }
         }
     }
 
     override void NetworkProcess(ConsoleEvent e)
     {
         if(!eye || level.MapName!="CAOFICIO")return;
-        if(e.Name=='hall_all')Focus(-1);
+        if(e.Name=='hall_fit')Fit(1);
+        else if(e.Name=='hall_palomo')Fit(FITCOUNT);
+        else if(e.Name=='hall_all')Fit(0);
+        else if(e.Name=='hall_next' && fitting)Fit(fitting%FITCOUNT+1);
+        else if(e.Name=='hall_prev' && fitting)Fit(fitting==1?FITCOUNT:fitting-1);
         else if(e.Name=='hall_next')Focus((group+1)%14);
         else if(e.Name=='hall_prev')Focus(group<=0?13:group-1);
         else if(e.Name=='hall_close')Focus(Max(group,0),(pick+1)%4);
@@ -126,6 +171,7 @@ class ExhibitionHall : EventHandler
         static const String styles[]={"Sin carteles",@STYLES@,"Tres estilos"};
         String title=group<0?"42 FIGURAS":String.Format("%02d / 14   %s",group+1,titles[group]);
         String caption=String.Format("%s  |  %s  |  Flechas  grupo   Z  zoom   G  sala   1-3  cartel   M  comparar   H  ayuda",title,styles[placard+1]);
+        if(fitting)caption=String.Format("%02d / %d  |  Frente     Perfil     Espalda  |  Flechas  modelo    Z  detalle    G  sala    H  ayuda",fitting,FITCOUNT);
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(caption)/2,344,caption,
             DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
     }

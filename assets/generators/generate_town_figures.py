@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 from player_iqm import encode_iqm
+from shoulder_strap import strap_sections
 
 ROOT = Path(__file__).resolve().parents[2]
 RIG = ROOT / "src/models/caelum/rig"
@@ -111,17 +112,20 @@ class Garment:
         folds=0,
         swing=0,
         count=32,
+        raised_shoulder=False,
     ):
         rows = []
         for j, (z, a, b) in enumerate(rings):
             line = []
             for t in np.linspace(-arc, arc, count + 1):
                 gather = folds * cos(14 * t) * (1 - j / (len(rings) - 1))
+                # Lift the low shoulder under a diagonal load without moving the fringe.
+                lift = 3.4 * max(0, -sin(t)) ** 2 if raised_shoulder and j >= 2 else 0
                 line.append(
                     (
                         center[0] + (a + gather) * cos(t),
                         center[1] + (b + gather) * sin(t),
-                        z + swing * sin(t + 0.5),
+                        z + swing * sin(t + 0.5) + lift,
                     )
                 )
             rows.append(line)
@@ -242,7 +246,7 @@ def hat(g, kind):
     g.bead(GOLD, (11, -8, 165.5), (1, 1.4, 1.4), "head")
 
 
-def tailoring(g, cut):
+def tailoring(g, cut, detail):
     # Profiles follow the two human shirt meshes at the belt, ribs and neck.
     g.wrap(
         WOOL,
@@ -276,7 +280,7 @@ def tailoring(g, cut):
     g.wrap(SILK, [(134, 14, 16), (137, 16, 18), (141, 11, 13), (143, 9, 10)], swing=1.2)
     if cut not in ("shawl", "mantle"):
         g.bead(SILK, (15.5, 2, 137), (2.7, 3, 2.7))
-    if cut in ("apron", "smock", "coat", "gown", "mantle", "jerkin", "brigandine"):
+    if cut in ("apron", "smock", "coat", "gown", "mantle", "jerkin", "doublet"):
         apron = cut == "apron"
         bottom = {
             "gown": 26,
@@ -285,7 +289,7 @@ def tailoring(g, cut):
             "coat": 51,
             "mantle": 41,
             "jerkin": 83,
-            "brigandine": 80,
+            "doublet": 80,
         }[cut]
         width = 1.04 if apron else pi
         flare = (96 - bottom) / 9
@@ -331,17 +335,19 @@ def tailoring(g, cut):
             )
     if cut in ("shawl", "mantle"):
         swing = 6 if cut == "shawl" else 2
+        strapped = cut == "shawl" and detail in ("ledger", "satchel")
         g.wrap(
             WOOL,
             [
                 (109, 21, 35.6),
                 (117, 21.6, 36),
-                (132, 19, 32),
-                (139, 13, 22),
+                (132, 19, 34.6 if strapped else 32),
+                (139, 13, 27 if strapped else 22),
                 (143, 10, 14),
             ],
             swing=swing,
             folds=1.5,
+            raised_shoulder=strapped,
         )
         for z, c, h in [(109, TRIM, 3.8), (113, LINEN, 1.3), (116, SILK, 2)]:
             g.wrap(c, [(z, 23, 37), (z + h, 23, 37)], swing=swing)
@@ -371,15 +377,12 @@ def tailoring(g, cut):
             ],
         )
         g.bead(GOLD, (19.4, 0, 130), (0.9, 1.3, 1.35))
-    if cut == "brigandine":
-        for z in [109, 116, 123, 130]:
-            g.wrap(STEEL, [(z - 4, 20, 27), (z + 2, 19, 26.5)], arc=1.1)
-            for s in (-1, 1):
-                g.bead(GOLD, (14, s * 19, z), (0.95, 1.1, 1.1))
-    if cut in ("brigandine", "jerkin"):
+    if cut == "doublet":
+        doublet(g)
+    if cut in ("doublet", "jerkin"):
         for side in [-1, 1]:
             g.bead(
-                STEEL if cut == "brigandine" else LEATHER,
+                STEEL if cut == "doublet" else LEATHER,
                 (-1, 23 * side, 130),
                 (12, 12, 8),
                 "armL" if side > 0 else "armR",
@@ -387,8 +390,164 @@ def tailoring(g, cut):
             )
 
 
+def doublet(g):
+    # A fitted, piped front leaves the cloth visible between the shoulder guards.
+    for s in (-1, 1):
+        seam = [
+            (14, s * 6, 103),
+            (14.6, s * 6, 112),
+            (18, s * 6, 124),
+            (17.8, s * 8, 130),
+            (15.8, s * 11, 134),
+            (12.1, s * 13, 138),
+        ]
+        g.cord(TRIM, seam, 1.1)
+        g.cord(LINING, [(x + 0.65, y - s * 1.3, z) for x, y, z in seam], 0.72)
+        for x, y, z in (seam[0], seam[1], seam[2], seam[3], seam[4]):
+            g.bead(GOLD, (x + 1, y, z + 0.7), (0.63, 1, 1))
+        # Scalloped fabric at the margin of the existing pauldrons.
+        g.patch(
+            LINING,
+            [
+                [(13, s * 15, 124), (11, s * 20, 128)],
+                [(16, s * 11, 132), (10, s * 20, 133)],
+                [(10, s * 13, 138), (5, s * 19, 138)],
+            ],
+        )
+
+
+def satchel_strap(g, poncho):
+    # Coordinates are paired with surface normals. The two ends enter
+    # opposite corners of the flap, including on the wider draped poncho.
+    front = [
+        (14, -19, 94, 1, -0.4, 0),
+        (12.9, -16, 99, 1, -0.5, 0),
+        (12, -13, 104, 1, -0.5, 0),
+        (14, -9, 111, 1, -0.3, 0),
+        (17.1, -4, 118, 1, 0, 0),
+        (19.6, 1, 124, 1, 0, 0),
+        (19.4, 6, 130, 1, 0, 0.25),
+        (16, 10, 135, 1, 0.3, 0.55),
+        (11.3, 14, 138.6, 1, 0.4, 1),
+    ]
+    back = [
+        (-10, 14, 139, -1, 0.3, 1),
+        (-14.4, 12, 136, -1, 0.3, 0.4),
+        (-17.7, 8, 131, -1, 0.18, 0.18),
+        (-18.9, 3, 125, -1, 0, 0),
+        (-17.4, -2, 119, -1, 0, 0),
+        (-15.1, -7, 113, -1, -0.2, 0),
+        (-13.1, -12, 107, -1, -0.45, 0),
+        (-11.3, -17, 101, -1, -0.65, 0),
+    ]
+    if poncho:
+        front = [
+            front[0],
+            front[1],
+            (15.7, -13, 105, 1, -0.4, 0),
+            (21.9, -10, 110, 1, -0.3, 0),
+            (23.6, -5, 117, 1, 0, 0),
+            (23.3, 1, 123, 1, 0, 0),
+            (21.4, 6, 130, 1, 0.1, 0.4),
+            (19.6, 10, 136, 1, 0.25, 0.6),
+            (16, 14, 140, 1, 0.35, 1),
+        ]
+        back = [
+            (-12.7, 14, 138, -1, 0.4, 1),
+            (-18, 12, 133, -1, 0.3, 0.4),
+            (-20.7, 8, 129, -1, 0.2, 0),
+            (-22, 3, 123, -1, 0, 0),
+            (-23.5, -2, 117, -1, 0, 0),
+            (-23.4, -7, 111, -1, -0.2, 0),
+            (-22.1, -12, 106, -1, -0.4, 0),
+            (-18.5, -17, 102, -1, -0.55, 0),
+        ]
+    top = 148.6 if poncho else 141.1
+    shoulder = [
+        (7.5, 15.5, top - 1, 0.45, 0.16, 1),
+        (1, 16, top, 0, 0.1, 1),
+        (-5, 15.6, top - (2.8 if poncho else 0.85), -0.5, 0.22, 1),
+    ]
+    hip = [
+        (-8, -21, 98, -0.7, -1, 0),
+        (-2, -24.6, 96, 0, -1, 0),
+        (5.4, -25.2, 94, 0, -1, 0),
+    ]
+    loops = strap_sections(front + shoulder + back + hip, 5.1, 1.65)
+    g.patch(LEATHER, np.concatenate([loops, loops[:, :1]], axis=1))
+    for edge in (0, 7):
+        g.cord(TRIM, loops[:, edge], 0.33, sides=5)
+    for x, y, z, *_ in (front[1], front[5]):
+        g.bead(GOLD, (x + 0.96, y, z), (0.7, 1, 1))
+
+
+def necklace(g, cut):
+    # The mantle rides higher on the left. Both ends meet at the same clasp.
+    if cut == "mantle":
+        front = [
+            (23.2, 0, 120),
+            (23, 3, 121),
+            (22.3, 5.4, 125),
+            (21, 7.1, 129),
+            (19.7, 8.3, 133),
+            (17.6, 9, 136),
+            (14.7, 9.4, 139),
+        ]
+    elif cut == "doublet":
+        front = [
+            (18.8, 0, 120),
+            (19, 3, 121),
+            (20, 6, 125),
+            (19.5, 8, 129),
+            (18, 10, 133),
+            (15.4, 10, 136),
+            (12.9, 9, 138.5),
+        ]
+    else:
+        front = [
+            (18.6, 0, 120),
+            (18.4, 3, 121),
+            (18.15, 5.4, 125),
+            (18.05, 7.1, 129),
+            (16.5, 8.4, 133),
+            (14.9, 9, 136),
+            (12.7, 9, 138.5),
+        ]
+
+    def side(s):
+        path = [(x, s * y, z) for x, y, z in front]
+        if cut == "mantle":
+            path.extend(
+                [
+                    (11, s * 9.8, 141.8 + s * 1.1),
+                    (6.3, s * 11.3, 143.9 + s * 1.7),
+                    (0, s * 13.6, 143.5 + s * 1.6),
+                    (-6.6, s * 11.3, 142.7 + s * 1.15),
+                ]
+            )
+        else:
+            path.extend(
+                [
+                    (9.5, s * 9.6, 140.9 + s * 0.55),
+                    (5.7, s * 10.45, 142.1 + s * 0.9),
+                    (0, s * 10.3, 143 + s * 0.96),
+                    (-5.9, s * 9.9, 142.1 + s * 0.9),
+                ]
+            )
+        return path + [
+            (-9.3, s * 7.7, 140.8 + s * 0.55),
+            (-11.3, s * 4.5, 139.8 + s * 0.38),
+            (-12.35, 0, 139.15),
+        ]
+
+    route = side(1) + side(-1)[-2::-1]
+    g.cord(GOLD, route, 0.76, sides=8)
+    g.bead(GOLD, (-12.35, 0, 139.15), (1.1, 1.65, 1))
+    g.bead(GOLD, front[0], (1.05, 1.3, 1.42))
+
+
 def accessories(g, cut, detail):
-    pad = 4 if cut in ("mantle", "shawl", "brigandine") else 0
+    pad = 4 if cut in ("mantle", "shawl") else 0
     if detail == "grains":
         for i in (-1, 0, 1):
             y = -10 + 3 * i
@@ -400,7 +559,9 @@ def accessories(g, cut, detail):
                     (0.6, 0.85, 1.5),
                 )
         g.bead(SILK, (19 + pad, -10, 115), (1, 3, 1))
-    if detail in ("satchel", "knife", "rounds", "ledger"):
+    if detail in ("satchel", "ledger"):
+        satchel_strap(g, cut == "shawl")
+    if detail in ("knife", "rounds"):
         for j in (-1, 1):
             g.cord(
                 LEATHER,
@@ -423,25 +584,29 @@ def accessories(g, cut, detail):
             g.cord(GOLD, [(15, -16, 103), (15, -5, 103)], 1.25)
             g.cord(TRIM, [(15, -11, 104), (16, -8, 117)], 2.1)
             g.bead(GOLD, (16, -8, 117), (2.5, 2.6, 1.9))
-        if detail in ("satchel", "ledger"):
-            g.solid(LEATHER, (9, -21, 87), (11, 15, 19))
-            if detail == "ledger":
-                g.solid(LINEN, (9, -21, 96), (8, 13, 5))
-                g.solid(WOOL, (13, -21, 95), (2, 14, 8))
-                g.solid(GOLD, (14.8, -21, 92), (1, 14, 1))
-            g.solid(TRIM, (15, -21, 91), (2, 15.5, 7))
-            g.bead(GOLD, (16.4, -21, 88), (1, 1.7, 1.7))
-    if detail in ("jewels", "star", "badge", "keys"):
+    if detail in ("satchel", "ledger"):
+        g.solid(LEATHER, (9, -21, 87), (11, 15, 19))
+        if detail == "ledger":
+            g.solid(LINEN, (9, -21, 96), (8, 13, 5))
+            g.solid(WOOL, (13, -21, 95), (2, 14, 8))
+            g.solid(GOLD, (14.8, -21, 92), (1, 14, 1))
+        g.solid(TRIM, (15, -21, 91), (2, 15.5, 7))
+        g.bead(GOLD, (16.4, -21, 88), (1, 1.7, 1.7))
+    if detail in ("jewels", "star", "amulet", "badge", "keys"):
         x = 19 + pad
-        for line in range(3 if detail == "jewels" else 1):
-            g.cord(
-                GOLD,
-                [
-                    (x - 4 * t * t, 15 * t, 120 + line * 3 + 15 * t * t)
-                    for t in np.linspace(-1, 1, 19)
-                ],
-                0.7,
-            )
+        if detail == "amulet" or cut == "doublet":
+            necklace(g, cut)
+            x = 23.5 if cut == "mantle" else 17.7
+        else:
+            for line in range(3 if detail == "jewels" else 1):
+                g.cord(
+                    GOLD,
+                    [
+                        (x - 4 * t * t, 15 * t, 120 + line * 3 + 15 * t * t)
+                        for t in np.linspace(-1, 1, 19)
+                    ],
+                    0.7,
+                )
         if detail == "keys":
             g.ring(GOLD, x, 0, 117, 3, 0.85)
             for y in (-3, 0, 3):
@@ -449,12 +614,13 @@ def accessories(g, cut, detail):
                 g.solid(GOLD, (x, y + 1, 104 + y), (1.5, 2.7, 2.6))
         else:
             r = 5 if detail == "badge" else 4
-            if detail == "star":
+            if detail in ("star", "amulet"):
+                slope = 0 if detail == "star" else (-0.08 if cut == "mantle" else 0.23)
                 g.cord(
                     GOLD,
                     [
                         (
-                            x,
+                            x + slope * (6 if i % 2 == 0 else 2.7) * cos(i * pi / 6),
                             (6 if i % 2 == 0 else 2.7) * sin(i * pi / 6),
                             117 + (6 if i % 2 == 0 else 2.7) * cos(i * pi / 6),
                         )
@@ -488,7 +654,7 @@ def accessories(g, cut, detail):
                 g.solid(
                     LEATHER, (x + 1.45, s * 9, z), (0.5, 2.2 if i % 3 == 0 else 1, 0.6)
                 )
-    if detail == "plates":
+    if detail == "plates" and cut != "doublet":
         for s in (-1, 1):
             g.bead(STEEL, (12, s * 14, 130), (4, 7, 6))
             g.bead(GOLD, (16, s * 14, 130), (1, 1.8, 1.8))
@@ -570,7 +736,7 @@ def generate(check):
         if detail == "moon":
             moon(g, cut)
         else:
-            tailoring(g, cut)
+            tailoring(g, cut, detail)
             hat(g, headgear)
             accessories(g, cut, detail)
             if role in ("spirit", "guide"):

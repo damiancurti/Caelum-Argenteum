@@ -11,6 +11,7 @@ from character_mesh_frames import ROOT, Surface, encode, read_model
 from sculpted_character_art import Sculpt, inset_eye, paint, surfaces
 from generate_player_action_motion import pose, turn
 from generate_prisoner_sprites import SOURCE_PREFIXES
+from shoulder_strap import strap_sections
 
 SRC = ROOT / 'src'
 OUT = SRC / 'models/caelum/residents'
@@ -80,6 +81,29 @@ def pigeon(m):
     m.loft('head','seam',[(167,0,0,9.7,10.7),(170.3,0,0,9.9,10.95)],24)
 
 
+def messenger_bag(m):
+    # Both ends run into the leather gussets. Palomo wears the bag on his
+    # left, so the strap travels over his right shoulder and across the back.
+    route = [
+        (12,16,95,1,.6,0),(12.8,14,100,1,.4,0),(14,9,107,1,.2,0),
+        (15.9,4,114,1,0,0),(17.4,-3,121,1,0,0),(16.4,-9,128,1,-.15,0),
+        (14.2,-13,133,1,-.2,.45),(8.6,-14,136,1,-.2,1),
+        (4.3,-15,138.75,.5,-.25,1),(0,-15.4,139.8,0,-.25,1),
+        (-5.2,-15,139.4,-.6,-.25,1),(-10.2,-14,136,-1,-.25,.65),
+        (-13.6,-11,131,-1,-.3,.1),(-14.8,-6,126,-1,0,0),
+        (-13.1,-1,120,-1,0,0),(-11.1,5,113,-1,.2,0),
+        (-10.2,11,106,-1,.4,0),(-8.8,16,101,-.7,1,0),
+        (-5.2,19,98,-.35,1,0),(0,21.3,96,0,1,0),(4,22,94,0,1,0)
+    ]
+    m.rings('torso','leather',strap_sections(route,4.7,1.6))
+    m.loft('torso','leather',[(81,6.6,20,5,4.8),(83,6.6,20,7.2,6.5),
+                               (95,6.6,20,7.2,6.5),(97,6.6,20,6,5.7)],16,.43)
+    m.loft('torso','seam',[(90,6.6,20,7.6,6.9),(96,6.6,20,7.5,6.9),
+                            (97,6.6,20,6.1,6.1)],16,.42)
+    m.oval('torso','brass',(14.3,20,91),(1,1.6,1.6))
+    m.oval('torso','brass',(17.2,-9,128),(.75,1.15,1.15))
+
+
 def wardrobe(template):
     m=Sculpt()
     bear=template=='Rulo'
@@ -122,8 +146,7 @@ def wardrobe(template):
             for z in (102,111,120):
                 m.oval('torso','brass',(15.7,1,z),(1.1,.9,.9))
             if template=='Palomo':
-                m.sweep('torso','leather',[(10,-15,137,2,1),(17,-5,122,2,1.2),(16,5,111,2,1.2),(13,15,99,2,1.1)])
-                m.oval('torso','leather',(6,19,90),(6,3.1,7))
+                messenger_bag(m)
                 m.oval('torso','metal',(12,12,133),(1.6,3,3))
     return m
 

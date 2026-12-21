@@ -29,13 +29,13 @@ CUTS = [
     ["Cuero curtido", "Chaleco granate", "Coleto oscuro"],
     ["Abrigo de campaña", "Chaleco azul", "Coleto de suela"],
     ["Verde petróleo", "Vestido ciruela", "Levita violeta"],
-    ["Coraza laminada", "Delantal reforzado", "Coleto de armero"],
+    ["Jubón acolchado", "Delantal reforzado", "Coleto de armero"],
     ["Manto índigo", "Túnica de jade", "Levita bordó"],
     ["Levita azul tinta", "Chal de lana", "Chaleco oliva"],
     ["Chaleco de paño", "Delantal frambuesa", "Vestido añil"],
     ["Poncho colorado", "Blusón de camino", "Abrigo de viaje"],
     ["Levita azul", "Vestido berenjena", "Chaleco verde"],
-    ["Coleto colorado", "Coraza de placas", "Levita de gala"],
+    ["Coleto colorado", "Jubón de gala", "Levita de gala"],
     ["Manto celeste", "Túnica lila", "Poncho de agua"],
     ["Abrigo de noche", "Manto de salvia", "Morral violeta"],
     ["Media luna", "Diadema de rayos", "Eclipse doble"],
@@ -209,7 +209,7 @@ def blank(style):
     return panel, ink, trim, light, face
 
 
-def plaque(style, role, cut):
+def plaque(style, role, cut, palomo=False):
     stock, ink, trim, light, face = blank(style)
     panel = stock.copy()
     d = ImageDraw.Draw(panel)
@@ -222,12 +222,14 @@ def plaque(style, role, cut):
     else:
         disk(d, 86, 88, 49, "#291b12", light, 3)
         disk(d, 86, 88, 43, face, trim, 3)
-    text(d, (90, 87), "ABC"[cut], 65, 75, ink, True)
+    text(d, (90, 87), "P" if palomo else "ABC"[cut], 65, 75, ink, True)
     d.line((151, 42, 151, 134), fill=trim, width=2)
-    text(d, (313, 66), TITLES[role], 40, 308, ink, True)
+    text(d, (313, 66), "PALOMO" if palomo else TITLES[role], 40, 308, ink, True)
     d.line((200, 93, 427, 93), fill=trim, width=2)
     star(d, 313, 93, 7, light)
-    text(d, (313, 118), CUTS[role][cut], 26, 307, light)
+    text(
+        d, (313, 118), "Morral de viaje" if palomo else CUTS[role][cut], 26, 307, light
+    )
     return panel
 
 

@@ -11,12 +11,12 @@ guns     jerkin      cap      rounds    864531 493533  2d2522  d5b369 39433a
 jeweler  vest        none     jewels    2b5556 d8c8a1  183331  e6bb5e 9e3032
 jeweler  gown        none     jewels    643350 302939  a47141  f1c984 3b978b
 jeweler  coat        tall     jewels    37283c bbb89b  733827  d4ac5b 3f7872
-armorer  brigandine  cap      plates    515866 552620  372924  d3a557 863121
+armorer  doublet     cap      plates    515866 552620  372924  d3a557 863121
 armorer  apron       none     plates    563627 425366  986444  a2adb4 a03627
 armorer  jerkin      none     plates    66372a 313a40  394953  e6b666 926837
-arcane   mantle      none     star      3d3155 21263a  725687  d6b35b 58a9ba
-arcane   gown        brim     star      204842 262d3b  386f75  ddc69f 78dbce
-arcane   coat        tall     star      662839 433143  261e31  dcb167 a1c3da
+arcane   mantle      none     amulet    3d3155 21263a  725687  d6b35b 58a9ba
+arcane   gown        brim     amulet    204842 262d3b  386f75  ddc69f 78dbce
+arcane   coat        tall     amulet    662839 433143  261e31  dcb167 a1c3da
 books    coat        tall     ledger    333944 c5b088  673834  be984b 852b24
 books    shawl       none     ledger    5c3b29 345051  c19b6b  dfb468 803b27
 books    vest        none     ledger    3b4c3d d2c4a7  6c4b2e  d8b665 834d25
@@ -30,7 +30,7 @@ rental   coat        tall     keys      354154 b99868  302b27  f0c66c 823537
 rental   gown        none     keys      583448 7f4741  2d2430  ebc272 38625b
 rental   vest        cap      keys      324938 ccac7e  513736  d8a657 79442e
 arena    jerkin      brim     badge     7f2e25 33262c  382726  edba57 c79148
-arena    brigandine  none     badge     323a46 69262a  985433  e9b762 b33d2b
+arena    doublet     none     badge     323a46 69262a  985433  e9b762 b33d2b
 arena    coat        tall     badge     492131 242332  a44c36  eec278 b62621
 spirit   mantle      none     star      427887 273745  81c1bc  d1e9e0 c2f9ed
 spirit   gown        none     jewels    736184 333344  b19cb7  f4ebbd 92d5ed
