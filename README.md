@@ -8,11 +8,11 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.81.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Three art options per role are under review. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles or P to see Palomo and step through the four ponchos and shawls.
+Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Each role has three approved visual variants. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles or P to see Palomo and step through the four ponchos and shawls.
 
 The atlas now keeps the six sheltered rest sites and retires the 59 outdoor cots. Existing hub saves retain their original maps.
 
-The [Windows portable launcher](#windows-portable-updates) supports offline play, verified updates from GitHub Releases and local rollback. Author review is pending.
+The [Windows portable launcher](#windows-portable-updates) supports offline play, verified updates from GitHub Releases and local rollback. The first public download still requires a published release.
 
 Open [Animaciones.cmd](assets/validation_player_motion/Animaciones.cmd) from a Windows checkout to review the player models in GZDoom. Press **3** for the shared sequences and **5** to compare with Domingo. **A/D** selects a movement, **F2/F3** switches body and **B** toggles armor. The [viewer guide](docs/ASSETS.md#51878---modular-player-motion-and-clothing-1054) describes the different sections and the clothing now used in play.
 
