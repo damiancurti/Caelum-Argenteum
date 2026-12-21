@@ -4,7 +4,7 @@ Documentation version: **5.18.81** - 2026-12-20.
 
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 
-CA1060-01 awaits the author's A/B/C selection. Verify the counter view and the older saved shops as well as the comparison stage. The selection remains open.
+CA1060-01 awaits the author's A/B/C selection and review of the three sign designs. Verify the counter view and the older saved shops as well as the comparison stage. The selection remains open.
 
 ## 5.18.80 - Sheltered atlas cots (#1059)
 
