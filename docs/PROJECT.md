@@ -1,6 +1,6 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
 
 ## 5.18.79 - Windows portable updates (#1057)
 

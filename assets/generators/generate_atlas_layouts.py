@@ -23,6 +23,24 @@ FOLK={int(sheet):actor for sheet,actor in FIELD_DATA["folklore_encounters"].item
 BODIES={int(sheet):actor for sheet,actor in FIELD_DATA["existing_character_encounters"].items()}
 
 
+COTS = FIELD_DATA["atlas_cots"]
+
+
+def retired_cots():
+    # Each published sheet has at most one retired marker. Resolve it by TID
+    # so a restore does not require a furniture census or a changed TEXTMAP.
+    sites = COTS["retired"]
+    if len(dict(sites)) != len(sites) or any(pair in COTS["sheltered"] for pair in sites):
+        raise ValueError("Ambiguous atlas cot assignment")
+    lines = [" static int RetiredCotWitness(int sheet) {", "  switch(sheet) {"]
+    for index in sorted({idx for _, idx in sites}):
+        labels = [f"case {sheet}:" for sheet, idx in sites if idx == index]
+        for offset in range(0, len(labels), 8):
+            lines.append("   " + " ".join(labels[offset:offset+8]))
+        lines.append(f"    return {32000+index};")
+    return "\n".join(lines + ["  }", "  return 0;", " }", ""])
+
+
 def lump(n):
     return OUTSKIRTS.get(n,f"CAAT{n:02d}")
 
@@ -108,7 +126,8 @@ def features(plan,row,catalogue):
             roles=note.casefold()
             if any(word in roles for word in ("taller","astillero","carpinter","varadero")):
                 things.append((18004,x-4,y-3,90,(),0))
-            elif any(word in roles for word in ("refugio","casa de posta","campamento","parador","reparo de","posta de")):
+            # These historic markers preserve hub saves. A heading is never a bed request.
+            elif [n,i] in COTS["sheltered"] or [n,i] in COTS["retired"]:
                 things.append((30987,x-4,y-3,90,(),0))
             elif "telar" in roles:
                 things.append((18007,x-4,y-3,90,(),0))
@@ -187,7 +206,7 @@ def build(root,check):
     declarations.append('DoomEdNums { 31970 = CaelumAtlasSite\n 31971 = CaelumAtlasPassage\n 31972 = CaelumAtlasWitness\n 31973 = CaelumAtlasSeal\n 31974 = CaelumAtlasEncounter\n 31975 = CaelumAtlasRevisit\n 31976 = CaelumAtlasApparatus }\n')
     output("src/caelum/data/atlas_layouts.mapinfo",("\n".join(declarations)).encode())
     code='// Generado de las leyendas y las posiciones del atlas de trazados.\nclass CaelumAtlasLayoutData : Object {\n'
-    code+=restore_selector()
+    code+=restore_selector()+retired_cots()
     for fn,vals in [('Opponent',foes),('Title',titles),('BriefEnglish',briefs),('BriefSpanish',spanish)]:
         code+=f' static clearscope String {fn}(int sheet) {{ static const String values[] = {{{", ".join(vals)}}}; return sheet>=3 && sheet<=80?values[sheet-3]:""; }}\n'
     themes=FIELD_DATA["puzzle_indicators"]

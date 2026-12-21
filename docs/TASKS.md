@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.79** - 2026-12-17.
+Documentation version: **5.18.80** - 2026-12-20.
+
+## 5.18.80 - Sheltered atlas cots (#1059)
+
+CA1059-01 awaits the author's check of open and covered rest points. Preserve original map checksums on future atlas updates.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
