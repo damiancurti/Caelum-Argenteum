@@ -22,6 +22,7 @@ class ExhibitionHall : EventHandler
     Actor stands[42];
     Actor birds[3];
     int fitting;
+    int closeLevel;
     const FITCOUNT=@TOTAL@;
 
     int LookIndex()
@@ -33,6 +34,7 @@ class ExhibitionHall : EventHandler
     void Fit(int number)
     {
         fitting=number;
+        closeLevel=0;
         turn=0;
         spin=false;
         DressAll();
@@ -120,7 +122,10 @@ class ExhibitionHall : EventHandler
         else
         {
             vector3 center=Seat(group*3+(pick?pick-1:1));
-            if(fitting && pick)eye.SetOrigin(center+(0,-62,34),false);
+            if(fitting && pick && closeLevel==2)eye.SetOrigin(center+(-8.3,-14,21.2),false);
+            else if(fitting && pick && closeLevel==1)eye.SetOrigin(center+(0,-49,25),false);
+            else if(fitting && pick && LookIndex()<0)eye.SetOrigin(center+(0,-32,40),false);
+            else if(fitting && pick)eye.SetOrigin(center+(0,-62,34),false);
             else eye.SetOrigin(center+(0,pick?-73:-135,pick?54:35),false);
             eye.Pitch=0;
         }
@@ -150,7 +155,12 @@ class ExhibitionHall : EventHandler
     {
         if(!eye || level.MapName!="CAOFICIO")return;
         if(e.Name=='hall_fit')Fit(1);
-        else if(e.Name=='hall_palomo')Fit(FITCOUNT);
+        else if(e.Name=='hall_palomo')Fit(@BIRD@);
+        else if(e.Name=='hall_hands' && fitting)
+        {
+            closeLevel=(closeLevel+1)%(LookIndex()<0?3:2);
+            Focus(0,pick?pick:1);
+        }
         else if(e.Name=='hall_all')Fit(0);
         else if(e.Name=='hall_next' && fitting)Fit(fitting%FITCOUNT+1);
         else if(e.Name=='hall_prev' && fitting)Fit(fitting==1?FITCOUNT:fitting-1);
@@ -171,7 +181,7 @@ class ExhibitionHall : EventHandler
         static const String styles[]={"Sin carteles",@STYLES@,"Tres estilos"};
         String title=group<0?"42 FIGURAS":String.Format("%02d / 14   %s",group+1,titles[group]);
         String caption=String.Format("%s  |  %s  |  Flechas  grupo   Z  zoom   G  sala   1-3  cartel   M  comparar   H  ayuda",title,styles[placard+1]);
-        if(fitting)caption=String.Format("%02d / %d  |  Frente     Perfil     Espalda  |  Flechas  modelo    Z  detalle    G  sala    H  ayuda",fitting,FITCOUNT);
+        if(fitting)caption=String.Format("%02d / %d  |  Frente     Perfil     Espalda  |  Flechas  modelo   Z  detalle   T  manos   G  sala   H  ayuda",fitting,FITCOUNT);
         Screen.DrawText(SmallFont,Font.CR_GOLD,320-SmallFont.StringWidth(caption)/2,344,caption,
             DTA_VirtualWidth,640,DTA_VirtualHeight,360,DTA_KeepRatio,true);
     }

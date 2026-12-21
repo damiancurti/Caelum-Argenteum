@@ -8,7 +8,7 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.81.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Three art options per role are under review. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles and P to see Palomo's bag.
+Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Three art options per role are under review. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles or P to see Palomo and step through the four ponchos and shawls.
 
 The atlas now keeps the six sheltered rest sites and retires the 59 outdoor cots. Existing hub saves retain their original maps.
 

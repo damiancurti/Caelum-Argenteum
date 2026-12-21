@@ -20,7 +20,7 @@ EDGE = 544
 LINE_BASE = 3100
 ROOM = "CAOFICIO"
 # Exhibit priority follows the requested changes. -1 is the separate resident mesh.
-FITTINGS = (12, 31, 15, 16, 17, 24, 25, 26, 18, 19, 20, 38, -1)
+FITTINGS = (12, 31, 15, 16, 17, 25, 26, 18, 20, 38, -1, 1, 19, 24, 35)
 
 
 def geometry():
@@ -154,7 +154,9 @@ def package(destination):
                 "@" + key + "@",
                 ", ".join(json.dumps(s, ensure_ascii=False) for s in items),
             )
-        code = code.replace("@BASE@", str(LINE_BASE))
+        code = code.replace("@BASE@", str(LINE_BASE)).replace(
+            "@BIRD@", str(FITTINGS.index(-1) + 1)
+        )
         code = code.replace("@FITS@", ",".join(map(str, FITTINGS))).replace(
             "@TOTAL@", str(len(FITTINGS))
         )
@@ -167,7 +169,9 @@ def main():
     cli.add_argument("--game", type=Path, required=True)
     cli.add_argument("--overlay", type=Path)
     cli.add_argument(
-        "--mode", choices=["check", "build", "view", "fittings"], default="check"
+        "--mode",
+        choices=["check", "build", "view", "fittings", "plumage"],
+        default="check",
     )
     cli.add_argument("--output", type=Path)
     args = cli.parse_args()
@@ -193,6 +197,7 @@ def main():
         "m": "style 4",
         "c": "fit",
         "p": "palomo",
+        "t": "hands",
         **{str(i): "style " + str(i) for i in range(4)},
     }
     commands = [
@@ -205,6 +210,25 @@ def main():
         *(f'bind {key} "netevent hall_{action}"' for key, action in actions.items()),
     ]
     shots = []
+    if args.mode == "plumage":
+        commands.extend(["wait 93", "netevent hall_help"])
+        for name, actions in [
+            ("Palomo", ["palomo"]),
+            ("Frente", ["close"]),
+            ("Perfil", ["close"]),
+            ("Nuca", ["close"]),
+            ("Ropa", ["palomo", "hands"]),
+            ("Manos", ["hands"]),
+            ("Fit1", ["next"]),
+            ("Fit19", ["next"]),
+            ("Fit24", ["next"]),
+            ("Fit35", ["next"]),
+            ("General", ["all", "help"]),
+        ]:
+            commands.extend("netevent hall_" + a for a in actions)
+            commands.extend(["wait 34", f"screenshot {name}.png", "wait 10"])
+            shots.append(name)
+        commands.append("quit")
     if args.mode == "fittings":
         commands.extend(["wait 98", "netevent hall_fit", "netevent hall_help"])
         for n, idx in enumerate(FITTINGS):
@@ -214,9 +238,9 @@ def main():
             shots.append(name)
             commands.extend(["wait 34", f"screenshot {name}.png", "wait 10"])
         for name, actions in [
-            ("Costado", ["close", "close"]),
+            ("Costado", ["palomo", "close", "close"]),
             ("Perfil", ["prev", "close", "close"]),
-            ("Broche", ["next", "next", "next", "next", "close", "close", "close"]),
+            ("Broche", ["fit", "next", "next", "close", "close", "close"]),
             ("Regreso", ["all", "help"]),
         ]:
             commands.extend("netevent hall_" + a for a in actions)
@@ -293,8 +317,10 @@ def main():
     if result:
         raise RuntimeError(f"Native review failed, see {log}")
     report = log.read_text("utf8", errors="replace")
-    if args.mode == "fittings":
-        for idx in FITTINGS:
+    if args.mode in ("plumage", "fittings"):
+        for idx in (
+            FITTINGS if args.mode == "fittings" else FITTINGS[FITTINGS.index(-1) :]
+        ):
             assert f"HALL fitting={idx} end" in report
         assert "HALL group=0 cut=0" in report.split("HALL fitting=-1 end")[-1]
         assert all((out / f"{name}.png").stat().st_size > 0 for name in shots)

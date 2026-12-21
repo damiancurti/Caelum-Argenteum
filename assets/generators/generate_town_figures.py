@@ -112,20 +112,20 @@ class Garment:
         folds=0,
         swing=0,
         count=32,
-        raised_shoulder=False,
+        dropped_hem=False,
     ):
         rows = []
         for j, (z, a, b) in enumerate(rings):
             line = []
             for t in np.linspace(-arc, arc, count + 1):
                 gather = folds * cos(14 * t) * (1 - j / (len(rings) - 1))
-                # Lift the low shoulder under a diagonal load without moving the fringe.
-                lift = 3.4 * max(0, -sin(t)) ** 2 if raised_shoulder and j >= 2 else 0
+                # Let the hem hang diagonally while the collar stays level.
+                drape = min(1, max(0, (133 - z) / 16)) if dropped_hem else 1
                 line.append(
                     (
                         center[0] + (a + gather) * cos(t),
                         center[1] + (b + gather) * sin(t),
-                        z + swing * sin(t + 0.5) + lift,
+                        z + swing * sin(t + 0.5) * drape,
                     )
                 )
             rows.append(line)
@@ -246,7 +246,7 @@ def hat(g, kind):
     g.bead(GOLD, (11, -8, 165.5), (1, 1.4, 1.4), "head")
 
 
-def tailoring(g, cut, detail):
+def tailoring(g, cut):
     # Profiles follow the two human shirt meshes at the belt, ribs and neck.
     g.wrap(
         WOOL,
@@ -335,19 +335,32 @@ def tailoring(g, cut, detail):
             )
     if cut in ("shawl", "mantle"):
         swing = 6 if cut == "shawl" else 2
-        strapped = cut == "shawl" and detail in ("ledger", "satchel")
+        shawl = cut == "shawl"
+        # Follow the slope of both neutral shoulder meshes. Keep the sleeve
+        # inside the textile, with a narrower crown than the looser mantles.
+        upper = (
+            [
+                (125, 19.7, 33.3),
+                (130, 18.9, 32.1),
+                (134, 16.8, 27.8),
+                (137.4, 14.9, 21.7),
+                (140, 12.2, 16.5),
+                (142, 10.4, 12.6),
+                (143, 9.5, 10.4),
+            ]
+            if shawl
+            else [(132, 19, 32), (139, 13, 22), (143, 10, 14)]
+        )
         g.wrap(
             WOOL,
             [
                 (109, 21, 35.6),
                 (117, 21.6, 36),
-                (132, 19, 34.6 if strapped else 32),
-                (139, 13, 27 if strapped else 22),
-                (143, 10, 14),
+                *upper,
             ],
             swing=swing,
             folds=1.5,
-            raised_shoulder=strapped,
+            dropped_hem=shawl,
         )
         for z, c, h in [(109, TRIM, 3.8), (113, LINEN, 1.3), (116, SILK, 2)]:
             g.wrap(c, [(z, 23, 37), (z + h, 23, 37)], swing=swing)
@@ -448,9 +461,9 @@ def satchel_strap(g, poncho):
             (21.9, -10, 110, 1, -0.3, 0),
             (23.6, -5, 117, 1, 0, 0),
             (23.3, 1, 123, 1, 0, 0),
-            (21.4, 6, 130, 1, 0.1, 0.4),
-            (19.6, 10, 136, 1, 0.25, 0.6),
-            (16, 14, 140, 1, 0.35, 1),
+            (20.8, 6, 130, 1, 0.1, 0.4),
+            (16.6, 10, 136, 1, 0.25, 0.6),
+            (11, 14, 138.3, 1, 0.35, 1),
         ]
         back = [
             (-12.7, 14, 138, -1, 0.4, 1),
@@ -462,11 +475,11 @@ def satchel_strap(g, poncho):
             (-22.1, -12, 106, -1, -0.4, 0),
             (-18.5, -17, 102, -1, -0.55, 0),
         ]
-    top = 148.6 if poncho else 141.1
+    top = 141.6 if poncho else 141.1
     shoulder = [
         (7.5, 15.5, top - 1, 0.45, 0.16, 1),
         (1, 16, top, 0, 0.1, 1),
-        (-5, 15.6, top - (2.8 if poncho else 0.85), -0.5, 0.22, 1),
+        (-5, 15.6, top - 0.85, -0.5, 0.22, 1),
     ]
     hip = [
         (-8, -21, 98, -0.7, -1, 0),
@@ -736,7 +749,7 @@ def generate(check):
         if detail == "moon":
             moon(g, cut)
         else:
-            tailoring(g, cut, detail)
+            tailoring(g, cut)
             hat(g, headgear)
             accessories(g, cut, detail)
             if role in ("spirit", "guide"):

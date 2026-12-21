@@ -227,9 +227,7 @@ def plaque(style, role, cut, palomo=False):
     text(d, (313, 66), "PALOMO" if palomo else TITLES[role], 40, 308, ink, True)
     d.line((200, 93, 427, 93), fill=trim, width=2)
     star(d, 313, 93, 7, light)
-    text(
-        d, (313, 118), "Morral de viaje" if palomo else CUTS[role][cut], 26, 307, light
-    )
+    text(d, (313, 118), "Plumaje y paño" if palomo else CUTS[role][cut], 26, 307, light)
     return panel
 
 
