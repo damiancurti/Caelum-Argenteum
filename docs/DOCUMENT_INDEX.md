@@ -29,9 +29,9 @@ Read a selected inclusive line range from the original:
 python build_document_index.py read SYSTEMS.md 3643 3676
 ```
 
-## [ASSETS.md](ASSETS.md) - 101478 words
+## [ASSETS.md](ASSETS.md) - 101486 words
 
-SHA-256: `dff5620686e77f79a05dd0842fe1bef79e53f5c274ad84de2deaee795142ebe5`
+SHA-256: `88b41fab649e42ffa59a557e1551c81ca2c59cb1b357a76d2b3481fd4a47abff`
 
 - Lines 1-4 - [Caelum Argenteum — Audio and art](ASSETS.md#caelum-argenteum--audio-and-art) - context: -
 - Lines 5-8 - [Gazette type and shop plates (#1072)](ASSETS.md#gazette-type-and-shop-plates-1072) - context: Caelum Argenteum — Audio and art
@@ -3449,6 +3449,6 @@ SHA-256: `b319311b0b050dcde5a82fbf2b32718de5ddb200ae28ae437dbd5ff0fa82cda4`
 - Lines 6783-6795 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "dff5620686e77f79a05dd0842fe1bef79e53f5c274ad84de2deaee795142ebe5", "words": 101478}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "830a3a66b6fc11d06f292ae4e467131af50bb7afab6611b3b0a92490539054ec", "words": 334856}, {"path": "KNOWN_PITFALLS.md", "sha256": "e2f26aaadcbdced462f773fed5af381426239d28c15d6e14f63685ac1a422aed", "words": 72672}, {"path": "MAP01.txt", "sha256": "74a2d0f19c4db49677a77a1a38ccd482abc3d6622f854f673a65f5c7509fbe0a", "words": 43317}, {"path": "PROJECT.md", "sha256": "2df921e74ad75b6a5458886ad0242e471546d30acd8b1eea27a2b5b5f9c6634c", "words": 91906}, {"path": "SYSTEMS.md", "sha256": "980ebfd9a9218974c419cc837d946743e0ebf168e0179768343368ab09b6a322", "words": 179846}, {"path": "TASKS.md", "sha256": "b319311b0b050dcde5a82fbf2b32718de5ddb200ae28ae437dbd5ff0fa82cda4", "words": 55352}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "88b41fab649e42ffa59a557e1551c81ca2c59cb1b357a76d2b3481fd4a47abff", "words": 101486}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "830a3a66b6fc11d06f292ae4e467131af50bb7afab6611b3b0a92490539054ec", "words": 334856}, {"path": "KNOWN_PITFALLS.md", "sha256": "e2f26aaadcbdced462f773fed5af381426239d28c15d6e14f63685ac1a422aed", "words": 72672}, {"path": "MAP01.txt", "sha256": "74a2d0f19c4db49677a77a1a38ccd482abc3d6622f854f673a65f5c7509fbe0a", "words": 43317}, {"path": "PROJECT.md", "sha256": "2df921e74ad75b6a5458886ad0242e471546d30acd8b1eea27a2b5b5f9c6634c", "words": 91906}, {"path": "SYSTEMS.md", "sha256": "980ebfd9a9218974c419cc837d946743e0ebf168e0179768343368ab09b6a322", "words": 179846}, {"path": "TASKS.md", "sha256": "b319311b0b050dcde5a82fbf2b32718de5ddb200ae28ae437dbd5ff0fa82cda4", "words": 55352}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 
