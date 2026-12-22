@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `ea67d1dbdee22519c2c5eeca5fdc88fc018765cee12361784534149801201b6f`. Locations include every definition; the last one per language wins.
+SHA-256: `5deb9e230d4848142367a80731492680ddc5fb891fdc9378065598a7604565b0`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -120,6 +120,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_KEY | 4 | CA_KEY_ITEM_PROCESSING_MANUAL | CA_KEY_SILVER |
 | CA_KITCHEN | 11 | CA_KITCHEN_BEEF | CA_KITCHEN_VEGETABLES |
 | CA_LAYER | 4 | CA_LAYER_MENTAL | CA_LAYER_TECHNICAL |
+| CA_LEDGER | 12 | CA_LEDGER_EMPTY | CA_LEDGER_UNFLAG |
 | CA_LIBRARY | 4 | CA_LIBRARY_ALREADY_OWNED | CA_LIBRARY_HELP |
 | CA_LOAD | 3 | CA_LOAD_CAPACITY_EXCEEDED | CA_LOAD_OVERLOAD |
 | CA_LOADOUT | 65 | CA_LOADOUT_ACTION_0 | CA_LOADOUT_WEIGHT |

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.84** - 2026-12-21.
+Documentation version: **5.18.85** - 2026-12-21.
+
+## 5.18.85 - Personal inventory search and protected sales (#1074)
+
+Await author review of #1074 in the private test build.
 
 ## 5.18.84 - Differential downloads and repair (#1067)
 

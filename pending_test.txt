@@ -6,3 +6,6 @@ Use a separate copy of the refreshed portable. Check autonomous display of curre
 
 CA1067-01 | 5.18.84 | #1067 | Differential downloads and repair
 On an isolated refreshed portable client with a matching public version, choose Verificar y reparar, confirm a clean result, then alter a copy of PLAYER_GUIDE.txt and repeat. Expect only that file to be requested and player data to be kept. At the next release compare differential and full download sizes before confirming.
+
+CA1074-01 | 5.18.85 | #1074 | Personal inventory search and protected sales
+In Exploration open Search and compare. Search for a stack, mark it, select Favorites and reload a save. Compare two pieces of equipment and try selling the favorite in both city and Palomo trades. Expect the marked item to stay with its owner until explicitly unmarked.

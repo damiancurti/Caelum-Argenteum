@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.84** - 2026-12-21.
+Documentation version: **5.18.85** - 2026-12-21.
+
+## 5.18.85 - Personal inventory search and protected sales (#1074)
+
+Open Search and compare under Exploration to find items by name or number, filter by category and protect a favorite against sale. Private GZDoom 4.14.2 with two bread units returned one case-insensitive match. A repeated stale request did not reverse the favorite. The stack stayed at two and city sellability was false before and after reloading. Full trading sessions and co-op review remain pending.
 
 ## 5.18.84 - Differential downloads and repair (#1067)
 

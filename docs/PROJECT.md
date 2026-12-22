@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.84** - 2026-12-21.
+Documentation version: **5.18.85** - 2026-12-21.
+
+## 5.18.85 - Personal inventory search and protected sales (#1074)
+
+Search uses the local language and one inventory snapshot per request. Compare pictures, weight and condition against equipped items of the same kind and slot. Marking one stack protects the entire stack. Revision 1 starts empty on older characters. Both vendor paths recheck the actual object before sale. Filtering never changes prices or counts.
 
 ## 5.18.84 - Differential downloads and repair (#1067)
 

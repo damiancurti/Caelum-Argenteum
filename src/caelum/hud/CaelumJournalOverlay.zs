@@ -2929,6 +2929,8 @@ class CaelumJournalOverlay : EventHandler
         else if (e.Name == "ca_debug_cargo_trial") { CaelumScheduleTrial.Cargo(requestingPlayer); }
         else if(e.Name=="ca_mate_open")CaelumMateSession.OpenSelected(requestingPlayer);
         else if(e.Name=="ca_mate_action")CaelumMateSession.Act(requestingPlayer,e.Args[0]);
+        else if(e.Name=="ca_ledger_read")CaelumLedgerItem.ReadBag(requestingPlayer);
+        else if(e.Name=="ca_ledger_pick")CaelumLedgerItem.Pick(requestingPlayer,e.Args[0],e.Args[1],e.Args[2]);
         else if (e.Name == "ca_inventory_refresh")
         {
             requestingPlayer.RefreshFormalInventorySnapshot();

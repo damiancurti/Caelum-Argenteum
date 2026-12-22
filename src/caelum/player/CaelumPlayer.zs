@@ -380,6 +380,10 @@ class CaelumPlayer : DoomPlayer
 
     // Instantánea plana para la página formal del Diario. La interfaz sólo lee
     // valores simples; toda enumeración y toda mutación permanecen en play.
+    int FavoriteRevision;
+    Array<Inventory> FavoriteItems;
+    transient Array<CaelumLedgerItem> LedgerRows;
+    transient int LedgerSerial;
     int FormalInventoryFilter;
     int FormalInventorySelectionIndex;
     int FormalInventoryEntryCount;

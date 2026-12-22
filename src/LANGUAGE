@@ -9022,3 +9022,31 @@ CA_CHART_PLACES = "Lugares visitados";
 CA_CHART_STEP = "Tramo";
 CA_CHART_LANG = "es";
 CA_CHART_ARROWS = "Arriba y abajo para ver cada tramo";
+
+[enu default]
+CA_LEDGER_TITLE = "Search and compare";
+CA_LEDGER_FAV = "Favorites";
+CA_LEDGER_FIND = "Search";
+CA_LEDGER_FLAG = "Protect from sale";
+CA_LEDGER_UNFLAG = "Allow sale";
+CA_LEDGER_OPEN = "Show in bag";
+CA_LEDGER_NONE = "No matches";
+CA_LEDGER_ON = "Equipped";
+CA_LEDGER_OFF = "Selected";
+CA_LEDGER_EMPTY = "No matching equipment";
+CA_LEDGER_NOTE = "Weight and condition";
+CA_LEDGER_PACK = "All belongings";
+
+[es]
+CA_LEDGER_TITLE = "Buscar y comparar";
+CA_LEDGER_FAV = "Favoritos";
+CA_LEDGER_FIND = "Buscar";
+CA_LEDGER_FLAG = "Proteger de venta";
+CA_LEDGER_UNFLAG = "Permitir venta";
+CA_LEDGER_OPEN = "Ver en inventario";
+CA_LEDGER_NONE = "Sin coincidencias";
+CA_LEDGER_ON = "En uso";
+CA_LEDGER_OFF = "Selección";
+CA_LEDGER_EMPTY = "Sin equipo comparable";
+CA_LEDGER_NOTE = "Peso y estado";
+CA_LEDGER_PACK = "Todas las pertenencias";

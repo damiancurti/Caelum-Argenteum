@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.84** - 2026-12-21.
+Documentation version: **5.18.85** - 2026-12-21.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 
