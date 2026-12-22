@@ -8,6 +8,8 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.106.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
+On 2026-12-22 the author confirmed all 25 checks for 5.18.82–5.18.106. See [test history](docs/HISTORY.md) for the results and scope.
+
 The giant rat opens its mouth in idle and draws back before biting. The incisors close on contact. The patio can replay the motion and show individual samples.
 
 Port guards wear the player portrait under their caps. The sword follows the closed hand and the bent sleeve through the attack.

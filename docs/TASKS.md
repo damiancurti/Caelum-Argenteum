@@ -4,103 +4,103 @@ Documentation version: **5.18.106** - 2026-12-22.
 
 ## 5.18.106 - Articulate the giant rat bite at contact (#1111)
 
-Verify closure and recovery at normal speed and quarter speed with the author. See CA1111-01.
+CA1111-01 passed on 2026-12-22.
 
 ## 5.18.105 - Fit port guard portraits and sword grips (#1110)
 
-Await author review of the four faces and the hand position in CA1110-01.
+CA1110-01 passed on 2026-12-22.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 
-The author approved the rat fur. The remaining port uniform review includes the follow-up on face and grip in #1110.
+CA1107-01 passed on 2026-12-22.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 
-Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
+CA1106-01 passed on 2026-12-22. Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
 
 ## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
 
-Await author review of #1104 in the private test build.
+CA1104-01 passed on 2026-12-22.
 
 ## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
 
-Await author review of #1100 in the private test build.
+CA1100-01 passed on 2026-12-22.
 
 ## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
 
-Await author review of #1099 in the private test build.
+CA1099-01 passed on 2026-12-22.
 
 ## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
 
-Await author review of #1098 in the private test build.
+CA1098-01 passed on 2026-12-22.
 
 ## 5.18.98 - Period house silhouettes and street joinery (#1097)
 
-Await author review of #1097 in the private test build.
+CA1097-01 passed on 2026-12-22.
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 
-Await author review of skies and infernal vaults under #1095. Check the silhouettes and cloud speed from street level, then check the roof and horizon on each of the three infernal maps.
+CA1095-01 passed on 2026-12-22.
 
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 
-Await author review of #1093 in the private test build.
+CA1093-01 passed on 2026-12-22.
 
 ## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
 
-Await author review of #1090 in the private test build.
+CA1090-01 passed on 2026-12-22.
 
 ## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
 
-Await author review of #1089 in the private test build.
+CA1089-01 passed on 2026-12-22.
 
 ## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
 
-Pending additional regional street scenes, dress, architecture, encounters, music, shrines and authored legends. The gazette covers recorded events and existing plates only.
+CA1072-01 passed on 2026-12-22. Pending additional regional street scenes, dress, architecture, encounters, music, shrines and authored legends. The gazette covers recorded events and existing plates only.
 
 ## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
 
-Pending field review, cost checks, wind deformation, wet fabric shading, wear and stains, chimney smoke, decay flies and facial motion.
+CA1069-01 passed on 2026-12-22. Cost checks, wind deformation, wet fabric shading, wear and stains, chimney smoke, decay flies and facial motion remain open.
 
 ## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
 
-Pending contact, glove wear, visible soiling, impact listening, multiplayer and mixed damage review.
+CA1071-01 passed on 2026-12-22. Further work includes glove wear, visible soiling, multiplayer and mixed damage review.
 
 ## 5.18.90 - Local soundscapes and shelter transitions (#1070)
 
-Stereo listening, individual window occlusion and dense-scene channel budgets remain open.
+CA1070-01 passed on 2026-12-22. Individual window occlusion and dense-scene channel budgets remain open.
 
 ## 5.18.89 - Town gestures and wildlife idle motion (#1068)
 
-Further work includes seated and carrying civilians, deployed guard shifts, drinking and scratching, in-world hand contact and crowd cost review.
+CA1068-01 passed on 2026-12-22. Further work includes seated and carrying civilians, deployed guard shifts, drinking and scratching, in-world hand contact and crowd cost review.
 
 ## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
 
-No 60 FPS siege claim. Extended stability, resident memory, first-use and simulation ablations remain open.
+CA1075-01 passed on 2026-12-22. No 60 FPS siege claim. Extended stability, resident memory, first-use and simulation ablations remain open.
 
 ## 5.18.87 - Returning player summary and local diagnostics (#1073)
 
-The illustrated pages are available in play. Native engine loading screens and extended bilingual, remapping and accessibility review remain open.
+CA1073-01 passed on 2026-12-22. The illustrated pages are available in play. Native engine loading screens and extended bilingual, remapping and accessibility review remain open.
 
 ## 5.18.86 - Illustrated personal chronicle (#1076)
 
-Check two characters, authored encounters and bilingual legibility in the field.
+CA1076-01 passed on 2026-12-22. Retain per-character isolation and bilingual legibility in future chronicle changes.
 
 ## 5.18.85 - Personal inventory search and protected sales (#1074)
 
-Await author review of #1074 in the private test build.
+CA1074-01 passed on 2026-12-22. Keep the favorite and trade protections covered by regression checks.
 
 ## 5.18.84 - Differential downloads and repair (#1067)
 
-Review repair and full-download selection in a refreshed portable client. Live differential publication remains pending release approval.
+CA1067-01 passed on 2026-12-22. Verify the published update inventory after the release workflow completes.
 
 ## 5.18.83 - Portable launcher and backups (#1066)
 
-Review the refreshed launcher under CA1066-01. Distribute it via a new portable export after acceptance. A game-only update leaves earlier executables intact.
+CA1066-01 passed on 2026-12-22. The refreshed launcher is approved for the next portable export. A game update leaves earlier launcher executables intact.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 
-Review CA1065-01 and verify consent with multiple human-controlled players. Continue the independently tracked polish work in #1066 through #1076. Injured limping and limb-guarding animations were explicitly excluded by the author.
+CA1065-01 passed on 2026-12-22. Retain the existing cooperative travel safeguards and the approved off-map insets. Injured limping and limb-guarding animations remain excluded by the author.
 
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 
