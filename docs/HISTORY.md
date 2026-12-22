@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.89** - 2026-12-22.
+Documentation version: **5.18.90** - 2026-12-22.
+
+## 5.18.90 - Local soundscapes and shelter transitions (#1070)
+
+Adjust environmental audio under Comfort. Two local channels mix location, wind or rain with the existing shelter state. Native GZDoom 4.14.2 at 5 percent main volume confirmed one market channel, two peaceful port channels and one sewer channel. The volume control muted and restored them. CHANF_LOCAL failed to sustain a loop in the diagnostic. The final local listener check and loop flags worked. The final retry limit was verified in the sewer test.
 
 ## 5.18.89 - Town gestures and wildlife idle motion (#1068)
 

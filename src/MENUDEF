@@ -256,6 +256,7 @@ OptionMenu "CaelumGraphicsOptions"
 OptionMenu "CaelumComfortOptions"
 {
     Title "$CA_COMFORT_TITLE"
+    Slider "$CA_AUDIO_FIELD", "ca_ambience", 0, 1, 0.05, 2
     Option "$CA_RECAP_AUTO", "ca_resume_summary", "OnOff"
     Option "$CA_RECAP_DARK", "ca_conversation_contrast", "OnOff"
     Option "$CA_RECAP_SPEECH", "dlg_vgafont", "OnOff"

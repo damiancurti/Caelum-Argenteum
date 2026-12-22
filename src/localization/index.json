@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "LANGUAGE",
-  "sha256": "d5ad85b2e07019cda3c9badec4772e355765d006c92cd3a6881055cd9fd4e9d1",
+  "sha256": "e6856c3ee3972ba90b9d78f9ee76f2c856734f4663fd22068ca2dbdfac82b891",
   "entries": {
     "CA_ABILITY_USED_SUCCESSFULLY": {"enu":[[610,610]],"default":[[610,610]],"es":[[1305,1305]]},
     "CA_ABSENT_THEFT_FOUND": {"enu":[[7045,7045]],"default":[[7045,7045]],"es":[[7047,7047]]},
@@ -219,6 +219,7 @@
     "CA_ATTRIBUTE_RESILIENCE": {"enu":[[595,595]],"default":[[595,595]],"es":[[1290,1290]]},
     "CA_ATTRIBUTE_STRENGTH": {"enu":[[591,591]],"default":[[591,591]],"es":[[1286,1286]]},
     "CA_ATTRIBUTE_TOUGHNESS": {"enu":[[592,592]],"default":[[592,592]],"es":[[1287,1287]]},
+    "CA_AUDIO_FIELD": {"enu":[[9157,9157]],"default":[[9157,9157]],"es":[[9160,9160]]},
     "CA_AWAKEN_BOUND": {"enu":[[7617,7617]],"default":[[7617,7617]],"es":[[7628,7628]]},
     "CA_AWAKEN_DONE": {"enu":[[7618,7618]],"default":[[7618,7618]],"es":[[7629,7629]]},
     "CA_AWAKEN_EQUIPMENT_ONLY": {"enu":[[7615,7615]],"default":[[7615,7615]],"es":[[7626,7626]]},

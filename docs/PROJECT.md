@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.89** - 2026-12-22.
+Documentation version: **5.18.90** - 2026-12-22.
+
+## 5.18.90 - Local soundscapes and shelter transitions (#1070)
+
+Use existing licensed ambience and weather recordings. Loops fade toward shelter-dependent gains, yield to other cues and read one listener's weather state. The local mixer uses no global actor scan and does not issue AI noise.
 
 ## 5.18.89 - Town gestures and wildlife idle motion (#1068)
 

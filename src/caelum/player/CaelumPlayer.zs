@@ -7349,9 +7349,12 @@ class CaelumPlayer : DoomPlayer
     override bool CanTouchItem(Inventory item)
     {return health>0 && Super.CanTouchItem(item);}
 
+    transient CaelumSoundscape Soundscape;
     override void Tick()
     {
         if(ProfileDeparted || SessionIdentityPending)return;
+        if(Soundscape==null)Soundscape=new("CaelumSoundscape");
+        Soundscape.Step(self);
         UpdateNativeVoiceClass();
         if(CaelumTarotHunt.Held(self) || CaelumTarotHunt.HumanHunter(self)){Super.Tick();return;}
         if(CaelumSpirit.Active(self)){Super.Tick();CaelumTarotService.Advance(self);return;}

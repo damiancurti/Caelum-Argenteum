@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.89** - 2026-12-22.
+Documentation version: **5.18.90** - 2026-12-22.
+
+## 5.18.90 - Local soundscapes and shelter transitions (#1070)
+
+Stereo listening, individual window occlusion and dense-scene channel budgets remain open.
 
 ## 5.18.89 - Town gestures and wildlife idle motion (#1068)
 

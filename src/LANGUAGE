@@ -9152,3 +9152,9 @@ CA_LOOK_BAL = "Equilibrado";
 CA_LOOK_FULL = "Calidad";
 CA_LOOK_NOTE = "Iluminación, filtrado y suavizado";
 CA_LOOK_SAME = "Conserva la resolución, los actores y la simulación.";
+
+[enu default]
+CA_AUDIO_FIELD = "Environmental sounds";
+
+[es]
+CA_AUDIO_FIELD = "Sonidos ambientales";

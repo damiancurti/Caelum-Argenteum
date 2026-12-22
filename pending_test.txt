@@ -21,3 +21,6 @@ Open Graphics presets and compare all three settings from the same view. Verify 
 
 CA1068-01 | 5.18.89 | #1068 | Town gestures and wildlife idle motion
 Visit the trade hall and compare the three versions of each job. Examine the hammer, file, flask and purse at different angles. Watch Palomo at rest, then converse and return to play. Observe capybara, rhea and guanaco movement.
+
+CA1070-01 | 5.18.90 | #1070 | Local soundscapes and shelter transitions
+Listen in the mansion, sewers, port and countryside. Cross a doorway both ways and change the environmental sound slider. Check conversation, purchase and transition sounds while the mix returns.
