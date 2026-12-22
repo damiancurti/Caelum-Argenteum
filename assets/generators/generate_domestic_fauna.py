@@ -8,6 +8,7 @@ from pathlib import Path
 from PIL import ImageColor
 from campaign_atlas import ROOT
 import domestic_fauna_sculpt as artisan
+from wildlife_gait import letters, run_states
 from generate_atlas_wildlife import build_model
 
 SRC = ROOT/"src"
@@ -107,7 +108,7 @@ def make(geometry_only=False):
             raise ValueError(f"Coat changed the skeleton of {kind}")
         previous = kind
         (SKINS/skin).write_bytes(texture)
-        frames = "ABCDEFGHIJKL"
+        frames = letters(kind)
         if not geometry_only:
             for frame, letter in enumerate(frames):
                 parts = [(f"models/caelum/fauna/{filename}", f"models/caelum/fauna/{skin}", {}, frame, (1,1,1))]
@@ -130,6 +131,7 @@ def make(geometry_only=False):
         label = "CA_DOMESTIC_"+key.upper()
         for locale, value in (("es", es), ("enu default",en)):
             tags[locale].append(f'{label} = "{value}";')
+        running = "\n".join(run_states(kind, bank))
         actors.append(f'''class {actor} : CaelumDomesticAnimal
 {{
     Default {{ Radius {radius}; Height {math.ceil(maximum[2])}; RenderRadius {math.ceil(max(-minimum[0],maximum[0]))+4}; Tag "${label}"; }}
@@ -139,6 +141,7 @@ def make(geometry_only=False):
     {{
     Spawn: {bank} ABCD 8 {{ Observe(); }} Loop;
     Walk: {bank} EFGHIJKL 3 {{ Roam(); }} Loop;
+{running}
     }}
 }}
 ''')

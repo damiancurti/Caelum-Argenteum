@@ -27,7 +27,8 @@ después copiar toda la carpeta, incluido Motor, a tu otra computadora.
 
 ACTUALIZACIONES
 
-Abrí Caelum Argenteum.exe y elegí Buscar actualizaciones. Se consulta la
+El lanzador busca novedades al abrirse. Podés jugar sin esperar la respuesta.
+Elegí Buscar actualizaciones para ver el tamaño. Se consulta la
 última publicación estable del proyecto en GitHub. Revisá las novedades y
 el tamaño antes de elegir Actualizar juego. Conservá espacio suficiente
 para una copia completa del juego y otra de Datos.
@@ -41,7 +42,11 @@ En la parte inferior del lanzador podés elegir una copia y usar Restaurar
 versión. Respaldos conserva el juego anterior y una copia de tus datos.
 Restaurar mantiene las partidas y preferencias actuales. Si una partida
 necesita una versión más nueva, volvé a esa versión antes de abrirla.
-Las copias ocupan espacio y se conservan hasta que decidas retirarlas.
+Cada copia indica cuánto ocupa. Conservar 0 mantiene todas las versiones.
+Aplicá un límite para elegir cuántas conservar. Antes de retirar las copias
+más antiguas, el lanzador te pide confirmación. También podés seleccionar
+una copia y eliminar solo su carpeta Juego. El lanzador conserva todos los
+archivos de Datos, incluidas las partidas guardadas en cada respaldo.
 Una operación interrumpida puede dejar una carpeta Preparacion o
 Interrumpido. El lanzador recupera el juego al abrirse de nuevo.
 La lista SHA256SUMS de la raíz corresponde al ZIP original. Los archivos

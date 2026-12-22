@@ -24,11 +24,16 @@ def sha(blob):
 
 def generate(root=ROOT):
     from io import BytesIO
-    result = {}
+    if __package__:
+        from .gazette_type import generate as press
+    else:
+        from gazette_type import generate as press
+    result = press(root)
     font_root = root / 'src/fonts'
     aliases = {}
     for directory in sorted(font_root.iterdir()):
-        if directory.is_dir():
+        # The separate press renderer above verifies all glyphs in this family.
+        if directory.is_dir() and directory.name != "caelumpress":
             for family in FAMILIES:
                 if (directory / '0041.png').read_bytes() == (font_root / family / '0041.png').read_bytes():
                     aliases[directory.name] = family

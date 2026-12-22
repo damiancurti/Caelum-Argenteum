@@ -4783,6 +4783,17 @@ limits: assets/validation_v5_18_2 and the 5.18.2 HISTORY entry.
 
 2026-12-01, #1012, ENGINE-VERIFIED. A door can change sight between two calls in one simulation tic while both actors occupy the same coordinates. GZDoom 4.14.2 can consume random draws when it checks visibility to an invisible target. A scoped result may be reused only across a call chain that preserves geometry and the native random sequence. For linked environmental contacts the world timestamp can be shared, but concentrations must be read after settlement for each pair in transfer order. The native regressions include a moving door, seeded invisible targets, an exposure network and a reload. [Fixtures and results](../assets/validation_siege_followup)
 
+**#1075 / 5.18.88 follow-up (ENGINE-VERIFIED, 2026-12-22).** Compare
+`assets/validation_siege_stalls/preset_sessions.csv` and `preset_peace.csv`.
+Vulkan QueuePresent, 1280x720, Ryzen 9 5950X and RTX 3070 Ti. Replaying the
+same Barracas snapshot, the front and downward cameras both produced only
+8–9 intervals per 160 tics, even with troops hidden. At that sample size the
+reported p95 and p99 are the maximum. No reliable preset ranking follows.
+The view probe needs the actor spawn placement for MAP01 and MAP02.
+The fixed Barracas gate camera produces plausible but irrelevant timings
+there. The corrected landmark windows overlapped static validation, so
+use these as diagnostics and repeat them alone for acceptance.
+
 ## CA-KP-111 - A ground-facing view can increase large-map geometry work
 
 Status/evidence: CODE-VERIFIED engine cause and ENGINE-VERIFIED MAP06 symptom,
@@ -8435,6 +8446,10 @@ change to campaign autosave or a claim of author acceptance.
 ### GZDoom 4.14.2 Windows large art archives (#1007)
 
 Verified on Windows 11: a 2,983,536,633-byte rehearsal IPK3 passed every ZIP CRC and then stopped with `Corrupt zlib stream` during texture initialization. The same runtime and art reached MAP01 as two archives with IWADINFO Load. The development launcher passes both absolute paths to GZDoom. With a separate working directory, GAMEINFO Load in a development PWAD failed to locate the adjacent art file. Keep both files in the same directory. Test archive resolution in the engine after packaging. A successful ZIP check alone did not reproduce that engine read.
+
+### Restored single skies after a MAPINFO change (#1095)
+
+Verified in isolated GZDoom 4.14.2 on Windows 11. A newly entered double-sky map had level flags 5. The same outdoor layout saved under 5.18.96 restored flags 1 and two CABASKY references. Changing the two textures alone left black behind the foreground. The native double-sky flag is persisted per map. On the affected layouts, use the identical sky references as a compatibility signal and give that map only the opaque scrolling sky. Retain distinct foreground and weather names on new entries. Test an old save, a second save and reload, and a new two-layer save. Keep user saves untouched.
 
 ### Creator anchor and sprite registration follow-up (#1031)
 

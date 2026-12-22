@@ -49,7 +49,10 @@ sealed class UpdatePlan
     public Inventory Index;
     public string Notes, LocalDirectory, Previous;
     public HashSet<string> Needed = new HashSet<string>();
-    public long Bytes { get { return Index.files.Where(f => Needed.Contains(f.path)).Sum(f => f.bytes); } }
+    public bool Repair;
+    public Dictionary<string, PublishedAsset> Patches = new Dictionary<string, PublishedAsset>();
+    public long Bytes { get { return Index.files.Where(f => Needed.Contains(f.path)).Sum(f =>
+        Patches.ContainsKey(f.path) ? Patches[f.path].size : f.bytes); } }
 }
 
 class Updates
@@ -165,6 +168,32 @@ class Updates
 
     public string Current { get { return Installed(game).version; } }
 
+    public string LocalReport()
+    {
+        // Only fixed labels and numeric observations. Never read logs, settings or saved games.
+        var info = Installed(game);
+        var report = new System.Text.StringBuilder("Caelum Argenteum\r\n");
+        report.AppendLine("Juego " + info.version);
+        report.AppendLine("Windows " + Environment.OSVersion.Version);
+        report.AppendLine("64 bits " + (Environment.Is64BitOperatingSystem ? "sí" : "no"));
+        report.AppendLine("Procesadores lógicos " + Environment.ProcessorCount);
+        string engine = Path.Combine(root, "Motor", "gzdoom.exe");
+        if (File.Exists(engine))
+        {
+            var v = System.Diagnostics.FileVersionInfo.GetVersionInfo(engine);
+            report.AppendFormat("Motor {0}.{1}.{2}\r\n", v.FileMajorPart, v.FileMinorPart, v.FileBuildPart);
+        }
+        else report.AppendLine("Motor pendiente");
+        foreach (var name in Required)
+        {
+            var row = info.files.First(f => f.path == name);
+            string file = Path.Combine(game, name);
+            report.AppendFormat("{0}    {1} / {2} bytes\r\n", name, File.Exists(file) ? new FileInfo(file).Length : 0, row.bytes);
+        }
+        report.AppendLine("El tamaño no verifica el contenido. Para eso usá Verificar y reparar.");
+        return report.ToString();
+    }
+
     // Network locations are derived from the pinned public repository, never from a manifest URL.
     protected virtual void Fetch(string url, Action<Stream> read)
     {
@@ -215,14 +244,24 @@ class Updates
 
     static string Hex(byte[] value) { return BitConverter.ToString(value).Replace("-", "").ToLowerInvariant(); }
 
-    public UpdatePlan Online()
+    public Publication Latest()
     {
         byte[] raw = null;
         try { Fetch(Releases + "/latest", s => raw = Metadata(s)); }
         catch (WebException ex)
         {
             using (var response = ex.Response as HttpWebResponse)
+            {
+                if (response != null && ((int)response.StatusCode == 429 ||
+                    (response.StatusCode == HttpStatusCode.Forbidden && response.Headers["X-RateLimit-Remaining"] == "0")))
+                {
+                    long stamp;
+                    string retry = Int64.TryParse(response.Headers["X-RateLimit-Reset"], out stamp) && stamp > 0 && stamp < 253402300800L
+                        ? new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc).AddSeconds(stamp).ToLocalTime().AddMinutes(1).ToString("dd/MM HH:mm") : "más tarde";
+                    throw new IOException("GitHub limitó las consultas desde esta red. Volvé a intentar " + retry + ". Podés jugar sin conexión.");
+                }
                 if (response == null || response.StatusCode != HttpStatusCode.NotFound) throw;
+            }
             // Distinguish an empty public channel from an unavailable repository.
             Fetch(Releases + "?per_page=1", s => raw = Metadata(s));
             json.Deserialize<Publication[]>(Encoding.UTF8.GetString(raw));
@@ -231,8 +270,20 @@ class Updates
         var release = json.Deserialize<Publication>(Encoding.UTF8.GetString(raw));
         Require(!release.draft && !release.prerelease && release.assets != null &&
                 (release.tag_name ?? "").StartsWith("v"), "Versión de GitHub no compatible.");
+        Compare(release.tag_name.Substring(1), Current);
+        return release;
+    }
+
+    public UpdatePlan Online(bool repair = false, bool useDeltas = true)
+    {
+        var release = Latest();
+        if (release == null) return null;
+        byte[] raw = null;
         string version = release.tag_name.Substring(1);
-        if (Compare(version, Current) <= 0) return null;
+        int comparison = Compare(version, Current);
+        if (repair && comparison != 0)
+            throw new InvalidDataException("Solo se puede reparar la edición estable instalada. Buscá actualizaciones.");
+        if (comparison < 0 || (!repair && comparison == 0)) return null;
         var asset = release.assets.SingleOrDefault(f => f.name == IndexName);
         Require(asset != null && asset.size > 0 && asset.size <= MetadataLimit,
                 "La publicación todavía no incluye el índice de actualización.");
@@ -246,7 +297,22 @@ class Updates
         foreach (var row in index.files)
             Require(release.assets.Any(a => a.name == row.Asset && a.size == row.bytes &&
                     a.digest == "sha256:" + row.sha256), "Falta el archivo verificado " + row.Asset);
-        return Plan(index, release.body, null);
+        var plan = Plan(index, release.body, null, repair);
+        if (repair) return plan.Needed.Count > 0 ? plan : null;
+        if (useDeltas)
+        {
+            foreach (var old in Installed(game).files)
+            {
+                if (!plan.Needed.Contains(old.path) ||
+                    !(old.path == "caelum_argenteum.ipk3" || old.path == "caelum_art.pk3" || old.path == "caelum_appearance.pk3")) continue;
+                var row = index.files.Single(f => f.path == old.path);
+                var patch = release.assets.SingleOrDefault(a => a.name == "delta-v1-" + old.sha256 + "-" + row.Asset + ".bin");
+                if (patch != null && patch.size > 0 && patch.size < row.bytes &&
+                    Regex.IsMatch(patch.digest ?? "", @"^sha256:[a-f0-9]{64}\z") && Matches(game, old, 0, old.bytes))
+                    plan.Patches.Add(old.path, patch);
+            }
+        }
+        return plan;
     }
 
     public UpdatePlan Local(string file)
@@ -297,13 +363,13 @@ class Updates
             return Transfer(stream, null, row.bytes, "Verificando " + row.path, done, total) == row.sha256;
     }
 
-    UpdatePlan Plan(Inventory list, string notes, string local)
+    UpdatePlan Plan(Inventory list, string notes, string local, bool repair = false)
     {
         string previous = Current;
-        if (Compare(list.version, previous) <= 0) return null;
+        if (!repair && Compare(list.version, previous) <= 0) return null;
         // Reject redirected parents before looking up individual game files.
         Tree(game).Count();
-        var plan = new UpdatePlan { Index = list, Notes = notes, LocalDirectory = local, Previous = previous };
+        var plan = new UpdatePlan { Index = list, Notes = notes, LocalDirectory = local, Previous = previous, Repair = repair };
         long done = 0, total = list.files.Sum(f => f.bytes);
         foreach (GameFile row in list.files)
         {
@@ -371,10 +437,63 @@ class Updates
         finally { Recover(); }
     }
 
+    // Untrusted range instructions refer exclusively to the verified prior archive.
+    // Every read is bounded by the incoming patch and the final inventory sizes.
+    public void ApplyDelta(Stream remote, Stream old, Stream dest, PublishedAsset patch, GameFile row, long done, long total)
+    {
+        using (var patchSha = SHA256.Create())
+        using (var sha = SHA256.Create())
+        using (var input = new CryptoStream(remote, patchSha, CryptoStreamMode.Read))
+        using (var commands = new BinaryReader(input))
+        {
+            Require(commands.ReadUInt32() == 0x31444143, "Formato de parche incompatible.");
+            long remaining = patch.size - 4, written = 0;
+            byte[] buf = new byte[1024 * 1024];
+            while (remaining > 0)
+            {
+                Token.ThrowIfCancellationRequested();
+                Require(remaining >= 8, "Instrucción de parche incompleta.");
+                int offset = commands.ReadInt32(), length = commands.ReadInt32();
+                remaining -= 8;
+                Require(length > 0 && length <= row.bytes - written && offset >= -1,
+                        "Rango de parche inválido.");
+                Stream source;
+                if (offset == -1)
+                {
+                    Require(length <= remaining, "Contenido incompleto.");
+                    remaining -= length;
+                    source = input;
+                }
+                else
+                {
+                    Require((long)offset + length <= old.Length, "Referencia fuera del paquete.");
+                    old.Position = offset;
+                    source = old;
+                }
+                while (length > 0)
+                {
+                    Token.ThrowIfCancellationRequested();
+                    int chunk = source.Read(buf, 0, Math.Min(buf.Length, length));
+                    Require(chunk > 0, "Parche truncado.");
+                    dest.Write(buf, 0, chunk);
+                    sha.TransformBlock(buf, 0, chunk, buf, 0);
+                    written += chunk;
+                    length -= chunk;
+                    Status("Reconstruyendo " + row.path, done + written, total);
+                }
+            }
+            Require(input.ReadByte() == -1 && remaining == 0 && written == row.bytes,
+                    "Longitud de parche incorrecta.");
+            sha.TransformFinalBlock(buf, 0, 0);
+            Require("sha256:" + Hex(patchSha.Hash) == patch.digest && Hex(sha.Hash) == row.sha256,
+                    "El parche no coincide. Volvé a buscar sin descarga diferencial.");
+        }
+    }
+
     public void Install(UpdatePlan plan)
     {
         Validate(plan.Index, true);
-        Require(Current == plan.Previous && Compare(plan.Index.version, Current) > 0,
+        Require(Current == plan.Previous && (plan.Repair ? plan.Index.version == Current : Compare(plan.Index.version, Current) > 0),
                 "La versión local cambió. Volvé a buscar actualizaciones.");
         long total = plan.Index.files.Sum(f => f.bytes), done = 0;
         Space(total);
@@ -395,7 +514,16 @@ class Updates
                     string hash = Transfer(source, dest, row.bytes, label, done, total);
                     Require(hash == row.sha256, "SHA-256 incorrecto para " + row.path);
                 };
-                if (online) Fetch(Downloads + plan.Index.version + "/" + row.Asset, copy);
+                PublishedAsset patch;
+                if (online && plan.Patches.TryGetValue(row.path, out patch))
+                {
+                    string prior = Path.Combine(game, row.path);
+                    Ordinary(prior);
+                    using (var old = File.OpenRead(prior))
+                        Fetch(Downloads + plan.Index.version + "/" + patch.name,
+                              stream => ApplyDelta(stream, old, dest, patch, row, done, total));
+                }
+                else if (online) Fetch(Downloads + plan.Index.version + "/" + row.Asset, copy);
                 else
                 {
                     string from = changed ? Path.Combine(plan.LocalDirectory, row.Asset) : Path.Combine(game, row.path);
@@ -415,6 +543,70 @@ class Updates
         Activate(stage);
     }
 
+    string Preference(string name)
+    {
+        string path = Path.Combine(root, name);
+        if (!File.Exists(path)) return "";
+        Ordinary(path);
+        return File.ReadAllText(path).Trim();
+    }
+
+    const string KeepFile = "Respaldos-limite.txt";
+    public int Keep
+    {
+        get
+        {
+            int count;
+            try { if (Int32.TryParse(Preference(KeepFile), out count) && count > 0) return count; }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            catch (InvalidDataException) { }
+            return 0;
+        }
+        set
+        {
+            Require(value >= 0, "Límite incorrecto.");
+            string path = Path.Combine(root, KeepFile);
+            if (File.Exists(path)) Ordinary(path);
+            File.WriteAllText(path, value.ToString());
+        }
+    }
+
+    public string[] Excess()
+    {
+        int keep = Keep;
+        return keep == 0 ? new string[0] : Backups().Keys.OrderByDescending(
+            s => Directory.GetCreationTimeUtc(Path.GetDirectoryName(s))).Skip(keep).ToArray();
+    }
+
+    public long BackupSize(string folder)
+    {
+        Ordinary(folder);
+        return Tree(folder).Sum(f => new FileInfo(f).Length);
+    }
+
+    public void CheckRemoval(string folder)
+    {
+        Require(Backups().ContainsKey(folder) && folder != game && Path.GetFileName(folder) == "Juego",
+                "El respaldo ya no está disponible.");
+        string parent = Path.GetDirectoryName(folder);
+        Require(Path.GetDirectoryName(parent) == history &&
+                Regex.IsMatch(Path.GetFileName(parent), @"^\d{8}-\d{6}-\d{7}-[0-9a-f]{32}\z"),
+                "Esta carpeta no es un respaldo del lanzador.");
+        Ordinary(history); Ordinary(parent); Ordinary(folder);
+        var known = new HashSet<string>(Installed(folder).files.Select(f => Path.Combine(folder, f.path.Replace('/', Path.DirectorySeparatorChar))),
+                                       StringComparer.OrdinalIgnoreCase);
+        foreach (string name in new[] { "SHA256SUMS.txt", "DELIVERY.json", IconName }) known.Add(Path.Combine(folder, name));
+        Require(Tree(folder).All(file => known.Contains(file)), "Hay archivos personales o desconocidos en la copia. Revisala manualmente.");
+    }
+
+    // Called only after an explicit confirmation in the UI. Preserve Datos, even in old snapshots.
+    public void Retire(string folder)
+    {
+        CheckRemoval(folder);
+        Directory.Delete(folder, true);
+    }
+
     public Dictionary<string, string> Backups()
     {
         var result = new Dictionary<string, string>();
@@ -428,8 +620,9 @@ class Updates
             {
                 string date = Directory.GetCreationTime(folder).ToString("dd/MM/yyyy HH:mm:ss");
                 // A damaged backup must not disable offline play or the rest of the history.
-                try { result.Add(previous, Installed(previous).version + "   ·   " + date); }
+                try { result.Add(previous, Installed(previous).version + "   ·   " + date + "   ·   " + (BackupSize(previous) / 1073741824.0).ToString("N2") + " GiB"); }
                 catch (IOException) { continue; }
+                catch (UnauthorizedAccessException) { continue; }
                 catch (InvalidDataException) { continue; }
                 catch (ArgumentException) { continue; }
                 catch (InvalidOperationException) { continue; }

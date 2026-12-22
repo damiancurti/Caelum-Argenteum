@@ -17,6 +17,18 @@ Model CaelumWildCapybara
     FrameIndex ACPY J 0 9
     FrameIndex ACPY K 0 10
     FrameIndex ACPY L 0 11
+    FrameIndex ACPY M 0 12
+    FrameIndex ACPY N 0 13
+    FrameIndex ACPY O 0 14
+    FrameIndex ACPY P 0 15
+    FrameIndex ACPY Q 0 16
+    FrameIndex ACPY R 0 17
+    FrameIndex ACPY S 0 18
+    FrameIndex ACPY T 0 19
+    FrameIndex ACPY U 0 20
+    FrameIndex ACPY V 0 21
+    FrameIndex ACPY W 0 22
+    FrameIndex ACPY X 0 23
 }
 
 Model CaelumWildRhea
@@ -38,6 +50,18 @@ Model CaelumWildRhea
     FrameIndex ARHE J 0 9
     FrameIndex ARHE K 0 10
     FrameIndex ARHE L 0 11
+    FrameIndex ARHE M 0 12
+    FrameIndex ARHE N 0 13
+    FrameIndex ARHE O 0 14
+    FrameIndex ARHE P 0 15
+    FrameIndex ARHE Q 0 16
+    FrameIndex ARHE R 0 17
+    FrameIndex ARHE S 0 18
+    FrameIndex ARHE T 0 19
+    FrameIndex ARHE U 0 20
+    FrameIndex ARHE V 0 21
+    FrameIndex ARHE W 0 22
+    FrameIndex ARHE X 0 23
 }
 
 Model CaelumWildGuanaco
@@ -59,5 +83,17 @@ Model CaelumWildGuanaco
     FrameIndex AGUA J 0 9
     FrameIndex AGUA K 0 10
     FrameIndex AGUA L 0 11
+    FrameIndex AGUA M 0 12
+    FrameIndex AGUA N 0 13
+    FrameIndex AGUA O 0 14
+    FrameIndex AGUA P 0 15
+    FrameIndex AGUA Q 0 16
+    FrameIndex AGUA R 0 17
+    FrameIndex AGUA S 0 18
+    FrameIndex AGUA T 0 19
+    FrameIndex AGUA U 0 20
+    FrameIndex AGUA V 0 21
+    FrameIndex AGUA W 0 22
+    FrameIndex AGUA X 0 23
 }
 
