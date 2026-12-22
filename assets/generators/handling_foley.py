@@ -1,4 +1,6 @@
 """Synthesize original armor strike cues for #1071. No sample inputs."""
+import hashlib
+import json
 import math
 import struct
 import wave
@@ -32,7 +34,15 @@ def strike(modes, decay, noise):
 
 if __name__ == "__main__":
     OUTPUT.mkdir(exist_ok=True, parents=True)
+    rows = []
     for name, *params in MATERIALS:
         with wave.open(str(OUTPUT / (name + ".wav")), "wb") as stream:
             stream.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
             stream.writeframes(strike(*params))
+        wav = OUTPUT / (name + ".wav")
+        rows.append({"path": wav.relative_to(OUTPUT.parents[2]).as_posix(),
+                     "sha256": hashlib.sha256(wav.read_bytes()).hexdigest(),
+                     "bytes": wav.stat().st_size, "aliases": ["caelum/impact/" + name],
+                     "credit_records": ["assets/generators/handling_foley.py"]})
+    index = Path(__file__).resolve().parents[1] / "distribution/handling_audio.json"
+    index.write_bytes((json.dumps({"issue": 1071, "assets": rows}, indent=2) + "\n").encode())
