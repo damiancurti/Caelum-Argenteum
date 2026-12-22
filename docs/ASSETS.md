@@ -1,6 +1,70 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.89** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## Houses (#1097)
+
+Run `python assets/generators/period_houses.py --check` against the installed campaign geometry. The author requested six variants per style. The wall atlas uses original built-in image_gen artwork and the prompt in `assets/source/art/period/walls.json`. House profiles in `houses.json` combine limewash, brick, tiles, boards, cornices, shutters, glazed transoms, chimney caps and parapets. The period OBJ models and bindings replace the appearance of the #454 facade only at runtime. Retain the original installation sources and shared gameplay geometry. Run this generator after rebuilding an urban map. No historical claim is made about specific addresses.
+
+## Nature (#1098)
+
+Use `python assets/generators/period_nature.py --check` to verify six profiles per tree species and rock family. The original image_gen atlases under `src/graphics/ca_period` have corresponding prompt records in `assets/source/art/period`. Curved intersecting cutouts carry the leaf clusters. The trunks, branches, stone strata and outcrops use geometry. Existing environment specs still own biological identities and sizes.
+
+## Vehicles (#1099)
+
+Run `python assets/generators/period_transport.py` after any older travel, atlas, ram or siege generator and repeat with `--check`. It applies the period bindings and retains the original OBJ files used by derivatives including the tarot chariot. The material sources are #1097–1098 and a new original image_gen sailcloth with the prompt in `assets/source/art/period/sailcloth.json`. Both ram scales use the same fitted models.
+
+## Shop boards (#1100)
+
+The two sheets in `src/graphics/ca_period/signs_*.png` are original built-in image_gen illustrations. Their prompts are preserved under `assets/source/art/period`. Painted lettering, scrolling ornament, hand tools and books identify each shop. These boards are period interpretations. Run `python assets/generators/period_signs.py --check` to compare the eight sprite definitions against the saved sheets and names in `HOUSE_HUBS.json`. Earlier sign sources remain archived in place. The isolated `assets/validation_period_scenery/review.py` helper builds a private gallery and review profile. Load its gallery.pk3 with the game, review.ini and review.cfg on CAPATIO for the lineup or MAP03 for street positions. The number keys select groups, arrows cycle rows, Z steps through individual variants, X restores the group, R turns a model and V drops to street level at the houses.
+
+## Shrubs (#1104)
+
+The new shared shrub uses the approved narrow olive leaves, pale stems and the dimensions from SYSTEMS 4.33.0m. Its visual profiles in `assets/source/art/period/shrubs.json` control spread, branching, asymmetry and the leaf mix. The original image_gen foliage cutouts use the prompt recorded in `sprays.json`. Check with `python assets/generators/period_shrubs.py --check`. The former geometry remains available as a fallback. The project catalogues the cardón with its environment trees and the introduced plane among the urban species. The regional models reflect game categories, not a list of exclusively native trees.
+
+## Shop architecture (#1106)
+
+Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
+
+## Port uniforms and giant rat surfaces (#1107)
+
+Run `python assets/generators/port_materials.py` after the original troop, creature and attack generators. Repeat with `--check`. The registered MD3 derivatives keep the original topology and poses, replacing only the UV data. The rat uses the original sculpt coordinates with a split dye cell for the ears and tail. The guards have a separate garment and skin chart. Their upper material atlas reuses the player weave from #1046. Weapon and shield UV regions and dyes are retained with a weathered surface pass. The added study uses original built-in image_gen artwork and the prompt in `assets/source/art/period/portstudy.json`. Four uniform skins and all fourteen rat skins use the detail passes in hardware. See SPRITE_ART_DIRECTION for the shared brief. In the private review helper press F1 for guards, F2 for rats, 0 for shrubs and 1–8 for the preceding groups.
+
+## Port guard portraits and sword grip (#1110)
+
+Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
+
+## Giant rat bite (#1111)
+
+The #1111 mouth replaces the earlier chin and idle-only lower teeth in the active rat poses. `assets/source/art/period/rat_bite.json` holds the local sculpture and per-sample openings. `rat_bite.py` reconstructs the moving skull orientation, hinges the mandible and lower incisors from that space and keeps the palate attached to the snout. A flexible inner cheek seals the throat. Regenerate with `python assets/generators/port_materials.py` and verify with `--check`. F2 replays the attack in the private patio. Z centers on the snout and a second press replays the attack at quarter speed. The pause between repetitions only applies to the preview.
+
+## Regional horizons (#1095)
+
+The fixed panorama and weather layer use GZDoom's native double sky. The source files in `src/graphics/ca_horizon/` are unmodified built-in image_gen results. The prompt and reference record is [origins.json](../assets/source/art/horizons_1095/origins.json). The original port, Pampas, Andes and northwest sheet is preserved beside it. The alpha cutouts also cover forest, Atlantic shores, glaciers, the aerial city, sierras, dry woodland, Patagonian steppe and river delta. Mirrored extensions close the cylinders. After author review the Pampas, jungle, dry woodland and delta tree bands use half the original angular scale on both axes. Their ground band extends below the horizon. The weather sheet provides cirrus, cumulus, rain and sunset. The engine supplies the tint variants.
+
+[scenery.json](../assets/source/art/horizons_1095/scenery.json) owns the visual mapping, crops, tints and art thresholds. The fixed wind speed avoids minute-to-minute phase changes in native absolute-time scrolling. It does not model wind direction or gust speed. The existing breath, print and dust option retains its original scope. Run `python assets/generators/regional_horizons.py` after editing the bindings, then `python assets/validation_regional_horizons/check.py`. Generating atlas and transport maps independently reuses the same sky declarations. No campaign WAD was replaced.
+
+CAHELROK uses the existing CXROCTAL rock at two scales. The previous flat in the enclosed maps, CXPLAHIE, depicts a riveted metal plate. CAHELFL uses the original fire panorama. Hardware materials continue the horizon into the distance below the vault. Software rendering retains the rock and perimeter textures without the shader projection. The three maps keep their actual geometry. The moon, stellar sky, Limbo and enclosed destinations keep their own treatment.
+
+The non-shipping review profile comes from `assets/validation_regional_horizons/review.py`. In a fresh profile load horizons.pk3 after the game and execute review.cfg. Use keys 1–8 for clear, wind, rain, night, snow, sunset, night rain and still cumulus. Key 0 resumes the campaign sky. The controls only change the preview. F1 and F2 load the market and Andes. F3 through F5 load the three infernal destinations. Keep test profiles separate from player saves.
+
+## Greater Buenos Aires inset (#1093)
+
+The AMBA enlargement fills the space between the Caelith and Malvinas plates. The compass rose moves to the Argentine Sea. The riverfront, Riachuelo, bridge and street hatching are original schematic artwork. The four local pins share a north-up projection from the existing south/west coordinates. The national locator uses the same center at country scale. Other mainland symbols use separate display positions adjusted to fit the coast and border. The crossing follows the two linked bank markers. The display schema in `assets/campaign/travel_chart.json` is now revision 2. No saved data changed.
+
+Run `python assets/validation_travel_chart/check_positions.py` to verify land, river, scale and frame boundaries. In an isolated chart profile, `event qa_pins` exercises the mouse targets and AMBA keyboard traversal.
+
+## Town tools and necklaces (#1089)
+
+The smith uses the single-handed edge grip, sleeve and curled fingers. The haft, striking face and peen use the same hand joint. The gesture source controls wrist pitch independently of the elbow. The wardrobe catalogue no longer equips a file, flask or purse. Neck ornaments share a continuous path with a clasp behind the neck. The taller wool collar on the guide's sage mantle follows the shoulder and leaves room for the chain. Regenerate with `python assets/generators/generate_town_figures.py` and verify with `--check`.
+
+## Gazette type and shop plates (#1072)
+
+The gazette uses the existing eight Barracas signs and sun. assets/generators/gazette_type.py rasterizes original unoutlined letterforms from the licensed DejaVu Serif Bold source in assets/source/ui/typography_465. src/licenses/DejaVu-copyright.txt remains bundled. The character repertoire follows CaelumSmall.
+
+## Armor contact (#1071)
+
+Original sound synthesis in assets/generators/handling_foley.py produces the mono WAV files in src/sounds/caelum/handling. Three decaying resonators and seeded noise profiles distinguish cloth, leather and plated material classes. No recordings or external samples are used.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 
@@ -264,10 +328,12 @@ The bay coat, dark mane and tack follow the existing transport paintings. The st
 
 
 ## Native wildlife of the atlas
+
+The three wildlife exporters share `assets/generators/wildlife_gait.py` (#1090). All 19 mobile terrestrial profiles preserve the first twelve MD3 frames and append M through X. Forelegs and hind legs pivot at separate joints, with a lead foot and two suspension phases. Ground birds alternate feet. Head and jaw share the neck correction. The domestic baker supplies eight directions per pose and coat. Use `python assets/validation_native_wildlife/gaits.py` to check the state bindings and contact cycle. Use `python assets/validation_domestic_fauna/check.py` for the domestic poses, mouth, sprite sheets and homes. The optional `gaits.zs` gallery is separate from the game.
 The domestic series in `assets/campaign/DOMESTIC_FAUNA.json` adds three dog silhouettes (village dog, greyhound and mastiff), two cats (short-haired and Angora), three pigeons (rock, pouter and fantail) and four livestock profiles (ewe, ram, cow and pig). Each dog, cat and pigeon profile has two coat or plumage palettes. The original mesh generator sculpts eye sockets, toes or cloven hooves, mouth surfaces and breed-specific features. The shared exporter articulates the head, jaw and limbs. Run `python assets/generators/generate_domestic_fauna.py` to rebuild the meshes, skin atlases, runtime classes and eight-facing sprite sheets. Gallery stations 13–32 show the shipped models and skins. Page Up and Page Down select adjacent animals. J and K fix the closed and open mouth.
 
 
-Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, a locally authored texture and twelve matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
+Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, twelve running poses, a locally authored texture and twenty-four matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
 
 
 ## Regional planting along the atlas
@@ -515,7 +581,7 @@ controller usability, legibility and final attribution remain CA465-UI-01.
 
 The author approved retaining current prologue assignments and keeping the
 19 future tracks reserved. assets/validation_v5_17_125 contains the reproducible
-audit, native probe/runner and bounded evidence. The current inventory has 131
+audit, native probe/runner and bounded evidence. The #464 inventory documented 131
 recordings; each index entry records a hash, aliases, literal consumer locators
 and existing credit/provenance references. A reference is not a new rights grant;
 the independent-distribution permission audit remains #466.
@@ -11139,11 +11205,11 @@ third party is not rewritten when reorganizing documents.
 
 ## Physical audio inventory
 
-The fully audited project contains 131 runtime files: 120 OGG, 2 MP3 and 9 WAV, including the
+The project contains 134 runtime audio files. The 120 OGG, 2 MP3 and 12 WAV files include the three synthesized armor cues from #1071, the
 issue #31 pain cues, dialogue-opening cue and three new map-music tracks. `assets/audio_stock`
 preserves 26 source/backup files outside `src`: 10 pack-05 backups and 16 issue-#31
 music/sound masters. Issue #89 preserves four more audio originals under
-assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 131-file runtime count above, together with the original Ciudad track assigned in #416.
+assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 134-file runtime count above, together with the original Ciudad track assigned in #416.
 A copy by another name does not imply
 another recording: menu_move and menu_select continue to share content. 14 native
 interface/interruptors aliases also do not add files.

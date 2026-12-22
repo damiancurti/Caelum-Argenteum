@@ -9152,3 +9152,73 @@ CA_LOOK_BAL = "Equilibrado";
 CA_LOOK_FULL = "Calidad";
 CA_LOOK_NOTE = "Iluminación, filtrado y suavizado";
 CA_LOOK_SAME = "Conserva la resolución, los actores y la simulación.";
+
+[enu default]
+CA_AUDIO_FIELD = "Environmental sounds";
+
+[es]
+CA_AUDIO_FIELD = "Sonidos ambientales";
+
+[enu default]
+CA_INSPECT_TITLE = "Inspect weapon";
+CA_INSPECT_DAMAGE = "Base damage";
+CA_INSPECT_LOAD = "Weight";
+CA_INSPECT_STATE = "Condition";
+CA_INSPECT_DIRT = "Contamination";
+CA_INSPECT_RATE = "Attack time";
+CA_INSPECT_NOTE = "No weapon in hand";
+CA_INSPECT_HELP = "Esc    ·    Return";
+CA_INSPECT_MAG = "Loaded";
+CA_INSPECT_HAND = "Hands";
+CA_INSPECT_GRIP = "With gloves";
+CA_INSPECT_BARE = "Bare";
+
+[es]
+CA_INSPECT_TITLE = "Inspeccionar arma";
+CA_INSPECT_DAMAGE = "Daño base";
+CA_INSPECT_LOAD = "Peso";
+CA_INSPECT_STATE = "Estado";
+CA_INSPECT_DIRT = "Contaminación";
+CA_INSPECT_RATE = "Tiempo de ataque";
+CA_INSPECT_NOTE = "Sin arma en la mano";
+CA_INSPECT_HELP = "Esc    ·    Volver";
+CA_INSPECT_MAG = "En recámara";
+CA_INSPECT_HAND = "Manos";
+CA_INSPECT_GRIP = "Con guantes";
+CA_INSPECT_BARE = "Descubiertas";
+
+[enu default]
+CA_WEATHER_ART = "Breath, tracks and dust";
+
+[es]
+CA_WEATHER_ART = "Aliento, huellas y polvo";
+
+[enu default]
+CA_GAZETTE_TITLE = "The traveller’s gazette";
+CA_GAZETTE_PORT = "REPORT FROM BARRACAS";
+CA_GAZETTE_NOREPORT = "No dispatch has reached this journal.";
+CA_GAZETTE_HEAD = "ROADS AND PASSAGES";
+CA_GAZETTE_EMPTY = "No adjoining stop has been visited yet.";
+CA_GAZETTE_DAY = "Local edition";
+CA_GAZETTE_ADS = "TRADE DIRECTORY";
+CA_GAZETTE_NOTE = "Signs of Barracas. Availability depends on the shopkeeper and stock.";
+CA_GAZETTE_WAIT = "Civilian services are suspended.";
+CA_GAZETTE_HELP = "Left / right    Change sign       ·       Enter    Travel chart       ·       Esc    Return";
+CA_GAZETTE_LOST = "Recorded merchant deaths";
+CA_GAZETTE_NOADS = "The directory is added after visiting Barracas.";
+CA_GAZETTE_OBS = "The siege is under way.";
+
+[es]
+CA_GAZETTE_TITLE = "Gaceta del viajero";
+CA_GAZETTE_PORT = "PARTE DE BARRACAS";
+CA_GAZETTE_NOREPORT = "Sin partes recibidos en el diario.";
+CA_GAZETTE_HEAD = "CAMINOS Y PASOS";
+CA_GAZETTE_EMPTY = "Todavía no visitaste ninguna posta vecina.";
+CA_GAZETTE_DAY = "Edición local";
+CA_GAZETTE_ADS = "GUÍA DE OFICIOS";
+CA_GAZETTE_NOTE = "Letreros de Barracas. La atención depende del comerciante y las existencias.";
+CA_GAZETTE_WAIT = "La atención al público está suspendida.";
+CA_GAZETTE_HELP = "Izq. / der.    Cambiar letrero      ·      Enter    Carta de viajes      ·      Esc    Volver";
+CA_GAZETTE_LOST = "Comerciantes fallecidos registrados";
+CA_GAZETTE_NOADS = "La guía se incorpora al visitar Barracas.";
+CA_GAZETTE_OBS = "El asedio está en curso.";

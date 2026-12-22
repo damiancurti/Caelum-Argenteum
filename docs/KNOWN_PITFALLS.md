@@ -8447,6 +8447,10 @@ change to campaign autosave or a claim of author acceptance.
 
 Verified on Windows 11: a 2,983,536,633-byte rehearsal IPK3 passed every ZIP CRC and then stopped with `Corrupt zlib stream` during texture initialization. The same runtime and art reached MAP01 as two archives with IWADINFO Load. The development launcher passes both absolute paths to GZDoom. With a separate working directory, GAMEINFO Load in a development PWAD failed to locate the adjacent art file. Keep both files in the same directory. Test archive resolution in the engine after packaging. A successful ZIP check alone did not reproduce that engine read.
 
+### Restored single skies after a MAPINFO change (#1095)
+
+Verified in isolated GZDoom 4.14.2 on Windows 11. A newly entered double-sky map had level flags 5. The same outdoor layout saved under 5.18.96 restored flags 1 and two CABASKY references. Changing the two textures alone left black behind the foreground. The native double-sky flag is persisted per map. On the affected layouts, use the identical sky references as a compatibility signal and give that map only the opaque scrolling sky. Retain distinct foreground and weather names on new entries. Test an old save, a second save and reload, and a new two-layer save. Keep user saves untouched.
+
 ### Creator anchor and sprite registration follow-up (#1031)
 
 Verified in isolated GZDoom 4.14.2 sessions on Windows 11. A neck point stored in model space must be projected relative to the same floor origin, rotation and scale as the body. A legacy two-dimensional displacement left the head near the feet. Check the turned walking figure as well as the standing portrait. Use the shirt as a depth mask so the neck ends inside the collar.

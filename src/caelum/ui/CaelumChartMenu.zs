@@ -46,11 +46,23 @@ class CaelumChartMenu : ListMenu
         if(ScaleFactor<=0)return true;
         double u=(x-LeftEdge)/ScaleFactor,v=(y-TopEdge)/ScaleFactor;
         int hit=-1;double closest=18*18;
+        double dx=u-CaelumChartData.AMBA_X,dy=v-CaelumChartData.AMBA_Y;
+        bool locator=dx*dx+dy*dy<=CaelumChartData.AMBA_RADIUS*CaelumChartData.AMBA_RADIUS;
+        int firstLocal=-1;
         for(int n=1;n<=CaelumAtlasData.COUNT;n++)
         {
+            if(locator)
+            {
+                // El círculo recorre el detalle. Cada punto del recuadro sigue siendo seleccionable.
+                if(!CaelumChartData.Metropolitan(n))continue;
+                if(firstLocal<0)firstLocal=n;
+                if(n>Selected){hit=n;break;}
+                continue;
+            }
             double a=u-CaelumChartData.LongitudeX(n),b=v-CaelumChartData.LatitudeY(n);
             if(a*a+b*b<closest){closest=a*a+b*b;hit=n;}
         }
+        if(locator && hit<0)hit=firstLocal;
         if(u>=1110 && u<=1535 && v>=699 && v<=779)hit=0;
         if(type==MOUSE_Click)Press=hit;
         if(type==MOUSE_Release && hit==Press)
@@ -72,12 +84,37 @@ class CaelumChartMenu : ListMenu
         Screen.Dim(color,1.0,int(LeftEdge+(x-radius)*ScaleFactor),int(TopEdge+(y-radius)*ScaleFactor),
             Max(1,int(2*radius*ScaleFactor)),Max(1,int(2*radius*ScaleFactor)));
     }
+    void DottedLine(double x,double y,double endX,double endY,int color)
+    {
+        double dx=endX-x,dy=endY-y;
+        int steps=Max(1,int(Sqrt(dx*dx+dy*dy)/9));
+        for(int k=1;k<steps;k++)MapMark(x+dx*k/steps,y+dy*k/steps,2.3,color);
+    }
     void PathLine(int a,int b,int color)
     {
         double x=CaelumChartData.LongitudeX(a),y=CaelumChartData.LatitudeY(a);
-        double dx=CaelumChartData.LongitudeX(b)-x,dy=CaelumChartData.LatitudeY(b)-y;
-        int steps=Max(1,int(Sqrt(dx*dx+dy*dy)/9));
-        for(int k=1;k<steps;k++)MapMark(x+dx*k/steps,y+dy*k/steps,2.3,color);
+        double u=CaelumChartData.LongitudeX(b),v=CaelumChartData.LatitudeY(b);
+        bool localA=CaelumChartData.Metropolitan(a)!=0;
+        bool localB=CaelumChartData.Metropolitan(b)!=0;
+        if(localA!=localB)
+        {
+            // La ruta nacional llega al círculo. Los tramos internos se dibujan en el detalle.
+            double cx=CaelumChartData.AMBA_X,cy=CaelumChartData.AMBA_Y;
+            DottedLine(localA?u:x,localA?v:y,cx,cy,color);
+            MapMark(cx,cy,4,color);
+        }
+        else if(Min(x,u)>=CaelumChartData.AMBA_LEFT && Max(x,u)<=CaelumChartData.AMBA_RIGHT
+            && Min(y,v)<CaelumChartData.AMBA_TOP && Max(y,v)>CaelumChartData.AMBA_BOTTOM)
+        {
+            // El enlace entre otros recuadros pasa por el margen, sin cruzar el AMBA.
+            double lane=CaelumChartData.AMBA_LANE;
+            double nearY=y<v?CaelumChartData.AMBA_TOP:CaelumChartData.AMBA_BOTTOM;
+            double farY=y<v?CaelumChartData.AMBA_BOTTOM:CaelumChartData.AMBA_TOP;
+            DottedLine(x,y,lane,nearY,color);
+            DottedLine(lane,nearY,lane,farY,color);
+            DottedLine(lane,farY,u,v,color);
+        }
+        else DottedLine(x,y,u,v,color);
     }
     static int Ink(int flag){return flag==1?0x225889:flag==2?0x9D271C:0x483121;}
     static String OwnerLabel(int flag){return L(flag==1?"UNIT":flag==2?"ZUPAY":"UNKNOWN");}

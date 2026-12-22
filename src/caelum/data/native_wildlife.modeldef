@@ -17,6 +17,18 @@ Model CaelumWildManedWolf
     FrameIndex AGWZ J 0 9
     FrameIndex AGWZ K 0 10
     FrameIndex AGWZ L 0 11
+    FrameIndex AGWZ M 0 12
+    FrameIndex AGWZ N 0 13
+    FrameIndex AGWZ O 0 14
+    FrameIndex AGWZ P 0 15
+    FrameIndex AGWZ Q 0 16
+    FrameIndex AGWZ R 0 17
+    FrameIndex AGWZ S 0 18
+    FrameIndex AGWZ T 0 19
+    FrameIndex AGWZ U 0 20
+    FrameIndex AGWZ V 0 21
+    FrameIndex AGWZ W 0 22
+    FrameIndex AGWZ X 0 23
 }
 
 Model CaelumWildCaiman
@@ -59,6 +71,18 @@ Model CaelumWildHornero
     FrameIndex AHOR J 0 9
     FrameIndex AHOR K 0 10
     FrameIndex AHOR L 0 11
+    FrameIndex AHOR M 0 12
+    FrameIndex AHOR N 0 13
+    FrameIndex AHOR O 0 14
+    FrameIndex AHOR P 0 15
+    FrameIndex AHOR Q 0 16
+    FrameIndex AHOR R 0 17
+    FrameIndex AHOR S 0 18
+    FrameIndex AHOR T 0 19
+    FrameIndex AHOR U 0 20
+    FrameIndex AHOR V 0 21
+    FrameIndex AHOR W 0 22
+    FrameIndex AHOR X 0 23
 }
 
 Model CaelumWildPuma
@@ -80,6 +104,18 @@ Model CaelumWildPuma
     FrameIndex APUM J 0 9
     FrameIndex APUM K 0 10
     FrameIndex APUM L 0 11
+    FrameIndex APUM M 0 12
+    FrameIndex APUM N 0 13
+    FrameIndex APUM O 0 14
+    FrameIndex APUM P 0 15
+    FrameIndex APUM Q 0 16
+    FrameIndex APUM R 0 17
+    FrameIndex APUM S 0 18
+    FrameIndex APUM T 0 19
+    FrameIndex APUM U 0 20
+    FrameIndex APUM V 0 21
+    FrameIndex APUM W 0 22
+    FrameIndex APUM X 0 23
 }
 
 Model CaelumWildJaguar
@@ -101,6 +137,18 @@ Model CaelumWildJaguar
     FrameIndex AJAG J 0 9
     FrameIndex AJAG K 0 10
     FrameIndex AJAG L 0 11
+    FrameIndex AJAG M 0 12
+    FrameIndex AJAG N 0 13
+    FrameIndex AJAG O 0 14
+    FrameIndex AJAG P 0 15
+    FrameIndex AJAG Q 0 16
+    FrameIndex AJAG R 0 17
+    FrameIndex AJAG S 0 18
+    FrameIndex AJAG T 0 19
+    FrameIndex AJAG U 0 20
+    FrameIndex AJAG V 0 21
+    FrameIndex AJAG W 0 22
+    FrameIndex AJAG X 0 23
 }
 
 Model CaelumWildCondor
