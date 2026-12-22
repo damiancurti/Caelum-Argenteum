@@ -1,6 +1,72 @@
-# Caelum Argenteum - Sprite art direction
+# Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.98** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## Current 3D art direction (#1107, 2026-12-22)
+
+The author approved the direction of the recent scenery and asked for the
+same level of material realism on shopfronts, port guards and giant rats.
+Use the playable characters, the bestiary and the regional streets as the
+visual references. In normal hardware rendering, build characters, animals,
+buildings, transport and substantial props in three dimensions. Let the
+silhouette, volume, animation and contact with the world carry the form.
+A material supplies the surface. A full-body billboard cannot substitute
+for those views. Keep sprite artwork for supported fallbacks, interface
+graphics, deliberate painted signs and other planar details.
+
+### People, creatures and materials
+
+- Check facial proportions in profile. Model the nose, brows, ears and the
+  slight relief of the eyes within the sockets. Carry the same skin across
+  the neck, nape, ears and hands. Keep the range of adult faces, distinct
+  hairstyles, hairlines and readable strands. The creator must show the same
+  appearance and scale as the assembled character.
+- Match the size and direction of fibres to each surface. Use wool and linen
+  folds at garment scale, finer threads on close inspection, worn leather,
+  wood grain along handles and restrained patina on brass. Reject repeated
+  sawtooth highlights, bright plastic skin and mirrored seams across a face.
+  Preserve the established guard coat, trousers, cap and face identities.
+  On defenders keep the adult portrait UVs, eyelids and nose geometry intact.
+  Fit the cap to the tucked head and move the fingers, sword and cuff together.
+- Follow the anatomy with animal hair and feathers. Separate guard hairs,
+  muzzle fur, bare ears, whiskers and nose. Do not overlay duplicate spots
+  or rings on an already patterned coat. Keep surface coordinates attached
+  through walking, chewing, attacks and falls. A lighting ramp stored in a
+  UV channel must be separated from the surface coordinates before adding
+  detailed fibres. Check a moving subject from multiple camera angles.
+  For biting animals, anchor the lower teeth and tongue to the jaw and keep
+  the palate and upper incisors on the skull. Inspect the silhouette in
+  profile and the throat from the front. Check closure on the damage event.
+- Keep a relaxed grip on the handle and check both hands on two-handed
+  weapons. Fit gauntlets around hands. Retain the approved contact points
+  and joint motion of moving machines, weapons, shields and clothing.
+
+### Streets and landscapes
+
+Use nineteenth-century Argentine references for the climate, street and
+materials. Match houses and shops to the skyline, with limewash, brick,
+shutters, transoms, cornices and roofs fitted to the parcel. Use hand-painted
+trade lettering, timber frames and restrained ornament. Frame the entrance
+so the board remains legible and the counter remains reachable. Leave doors,
+windows, yards, native collision and interaction points usable.
+
+Keep distant trees below the scale of hills. Distinguish local species and
+rock types by structure, branching and weathering. Use the approved six
+forms per tree species, stone type, house family and shared shrub. Support
+transparent leaf sprays with woody geometry. Check vegetation from above,
+from the side and against bright and dark skies. Follow the catalogue for
+regional plant identities, including introduced urban specimens.
+
+### Review and delivery
+
+Compare the previous and proposed surface on the same pose at the same
+distance and lighting. Inspect close detail, ordinary play distance and
+a moving or rotated model in GZDoom 4.14.2. Check a real street or encounter
+as well as the isolated gallery. Verify that the materials stay aligned
+and that old saves acquire the intended presentation once. Record which
+rendering mode was tested. Keep the original art, prompt or attribution,
+editable mesh source and deterministic generator in the provenance chain
+described in ASSETS. Keep manual acceptance separate from build checks.
 
 ## Folklore model reference handoff for #453 (2026-11-12)
 
@@ -108,10 +174,11 @@ wardrobe assignments. CA387-01 passed on 2026-10-21 for the implemented object v
 
 The setting is independent dark fantasy inspired by nineteenth-century Argentina.
 Characters should belong to that setting through practical clothing, materials
-and restrained presentation. Existing project-owned sprites establish a painted,
-pixel-oriented game style: readable silhouettes, modeled volumes and material
-shading that remains legible at the actual game size. Do not switch an isolated
-asset to glossy modern 3D, anime, comic outlines or photographic portraiture.
+and restrained presentation. The existing painted sprites guide silhouette and value grouping for
+software and interface artwork. In hardware views use modeled volume and
+realistic surfaces with restrained contrast at normal play distance. Keep
+the whole scene coherent. Avoid an isolated glossy finish, comic outlines
+or photographic portraits pasted over a sculpt.
 
 Use consistent, soft lighting for reusable modules. A head and its body must not
 appear lit from opposite directions; avoid dramatic cast shadows that presume a
@@ -232,7 +299,7 @@ art while preparing a candidate variant.
 
 ## Views and poses
 
-World characters use eight consistent directions. The order for new turnaround
+World models turn continuously. Directional sprite fallbacks use eight consistent directions. The order for new turnaround
 briefs is front, front-left 45 degrees, left profile, rear-left 135 degrees,
 back, rear-right 225 degrees, right profile, front-right 315 degrees. Match the
 actual native rotation registration before packaging; an atlas label alone is

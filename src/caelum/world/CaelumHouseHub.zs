@@ -64,6 +64,8 @@ class CaelumHouseHubEvents : EventHandler
     }
     bool Prepared;
     int StreetArtRevision;
+    int ShopArtRevision;
+    int NatureArtRevision;
     transient bool BathroomReady;
     transient bool MarketReady;
     int NextPrepareTic;

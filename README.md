@@ -6,7 +6,25 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.98.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.106.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+On 2026-12-22 the author confirmed all 25 checks for 5.18.82–5.18.106. See [test history](docs/HISTORY.md) for the results and scope.
+
+The giant rat opens its mouth in idle and draws back before biting. The incisors close on contact. The patio can replay the motion and show individual samples.
+
+Port guards wear the player portrait under their caps. The sword follows the closed hand and the bent sleeve through the attack.
+
+The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture.
+
+All 64 Barracas shopfronts now use the same plaster, brick, limestone, cornices and timber as the houses. The new canopies frame the existing trade signs.
+
+Six olive-leaved shrub profiles now appear on the original fiber nodes and their decorative counterparts. The regional catalogue keeps the urban plane, a tree introduced to Argentina.
+
+The eight shop boards in Barracas al Sud use painted lettering, gold borders and individual trade emblems inspired by late nineteenth-century Argentina.
+
+The wagon has a stitched canvas roof and iron-shod wheels. The train, sailing merchant and two ram sizes now use rebuilt models with individual fittings.
+
+Each of the 21 tree species and five rock types now has six site-stable silhouettes, combining branched crowns, roots, bark or exposed layers and fragments.
 
 The residential streets now use six facade designs in each of three families. The roofs, shutters, masonry and timber details follow the new Argentine panoramas.
 

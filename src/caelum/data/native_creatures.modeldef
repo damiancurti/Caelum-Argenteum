@@ -561,7 +561,7 @@ Model CaelumZupayColossus
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "rat_idle_jaw.md3"
+    Model 0 "woven_rat_idle_jaw.md3"
     Skin 0 "ratga.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -574,7 +574,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratga.md3"
+    Model 0 "woven_ratga.md3"
     Skin 0 "ratga.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -584,7 +584,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgb.md3"
+    Model 0 "woven_ratgb.md3"
     Skin 0 "ratgb.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -594,7 +594,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgc.md3"
+    Model 0 "woven_ratgc.md3"
     Skin 0 "ratgc.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -604,7 +604,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgd.md3"
+    Model 0 "woven_ratgd.md3"
     Skin 0 "ratgd.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -614,7 +614,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratge.md3"
+    Model 0 "woven_ratge.md3"
     Skin 0 "ratge.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -624,7 +624,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgf.md3"
+    Model 0 "woven_ratgf.md3"
     Skin 0 "ratgf.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -634,7 +634,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgg.md3"
+    Model 0 "woven_ratgg.md3"
     Skin 0 "ratgg.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -644,7 +644,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgh.md3"
+    Model 0 "woven_ratgh.md3"
     Skin 0 "ratgh.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -654,7 +654,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgi.md3"
+    Model 0 "woven_ratgi.md3"
     Skin 0 "ratgi.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -664,7 +664,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgj.md3"
+    Model 0 "woven_ratgj.md3"
     Skin 0 "ratgj.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -674,7 +674,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgk.md3"
+    Model 0 "woven_ratgk.md3"
     Skin 0 "ratgk.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -684,7 +684,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgl.md3"
+    Model 0 "woven_ratgl.md3"
     Skin 0 "ratgl.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -694,7 +694,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "ratgm.md3"
+    Model 0 "woven_ratgm.md3"
     Skin 0 "ratgm.png"
     CorrectPixelStretch
     DontCullBackFaces
@@ -704,7 +704,7 @@ Model CaelumGiantRat
 Model CaelumGiantRat
 {
     Path "models/caelum/creatures/rat"
-    Model 0 "slrta.md3"
+    Model 0 "woven_slrta.md3"
     Skin 0 "slrta.png"
     CorrectPixelStretch
     DontCullBackFaces
