@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `3fdec87d5f10ee608525927e6d7f35e425d70456db325f28695704b89db396fc`. Locations include every definition; the last one per language wins.
+SHA-256: `22714a8a07dc02ea7b3982862dbac21841ea9f9e31e3d66365633b36b16bf336`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -102,6 +102,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_FOUNTAIN | 1 | CA_FOUNTAIN_HINT | CA_FOUNTAIN_HINT |
 | CA_FURNITURE | 4 | CA_FURNITURE_CISTERN | CA_FURNITURE_WARDROBE |
 | CA_GATHERING | 1 | CA_GATHERING_EXTRACTED | CA_GATHERING_EXTRACTED |
+| CA_GAZETTE | 13 | CA_GAZETTE_ADS | CA_GAZETTE_WAIT |
 | CA_GIANT | 1 | CA_GIANT_RAT_NAME | CA_GIANT_RAT_NAME |
 | CA_GUARD | 5 | CA_GUARD_CAPTAIN_ANSWER | CA_GUARD_CAPTAIN_REPEAT_RESPONSE |
 | CA_HAZARD | 2 | CA_HAZARD_RELEASED | CA_HAZARD_SWITCH |
@@ -242,7 +243,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_VULNERABILITY | 7 | CA_VULNERABILITY_ARMORED | CA_VULNERABILITY_WEAK |
 | CA_WATER | 31 | CA_WATER_ACCEPT | CA_WATER_UNKNOWN |
 | CA_WEAPON | 56 | CA_WEAPON_AIR_COST | CA_WEAPON_TYPE_WAR_AXE |
-| CA_WEATHER | 19 | CA_WEATHER_CALM | CA_WEATHER_WIND_VALUE |
+| CA_WEATHER | 20 | CA_WEATHER_ART | CA_WEATHER_WIND_VALUE |
 | CA_WEEK | 7 | CA_WEEK_0 | CA_WEEK_6 |
 | CA_WILD | 9 | CA_WILD_CAIMAN | CA_WILD_RHEA |
 | CA_WORLD | 21 | CA_WORLD_CLOCK_LIMBO | CA_WORLD_VISITED |

@@ -1,6 +1,68 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.91** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## 5.18.106 - Articulate the giant rat bite at contact (#1111)
+
+The author approved all 25 checks for 5.18.82 through 5.18.106 on 2026-12-22 and requested integration. The accepted scope includes travel, portable updates, presentation, regional scenery, port guards and the rat bite. See HISTORY for the individual checks.
+
+The hardware idle, stride, bite and melee pose share a jaw hinge in skull space. The eight combat poses keep the existing RABT order, six preparation tics and eight recovery tics at normal speed. Frame E closes on the existing hit. The controller, damage, thermal scaling, save data, fallback sprites and fur textures are unchanged.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Port defenders retain four saved appearance indices and both wardrobe paths. The detailed head, hands and sword use their own textures in the same 35 animation slots. Rifle hands use the established two-handed pose. The shield, damage, state timing and software sprites are unchanged.
+
+## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
+
+Hardware materials follow the same bind-pose coordinates through the existing troop and rat frames. Updated references cover both guard equipment sets, the idle jaw, movement, bite, rest and falls. The software sprites, body vertices, animation samples, AI, faction and combat rules remain unchanged.
+
+## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
+
+The six town finishes are fitted to the 63 standard shop parcels. The larger civic parcel keeps its courtyard. Jambs follow the sides of the 256-unit opening, leaving the passage free. Installation uses the existing non-interactive street actors on MAP03 only, with an additive per-level shop art revision. No changes to shop indices, merchant logic, doors, collision or WAD bytes.
+
+## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
+
+Fiber bushes retain the same estimated mass, resource reserves, scale, position, eligibility and collision. Their decorative relatives stay separate. A second nature revision replaces saved appearances of these two types once. No flower, crop or tree resource rules changed. The private patio uses the zero key for shrubs.
+
+## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
+
+The 64 Barracas storefronts keep the existing category selector, offsets, world size, merchant association and placement. Original artwork replaces the eight CSSG frames through the existing TEXTURES include. The private gallery is outside the game package and stores review saves separately.
+
+## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
+
+Travel actors keep their original boarding regions and rules. The atlas and the passenger service share the same train model. Both ram sizes use the existing frame, moving head and unit-length suspension transforms. The three preview poses follow the existing siege data. No damage, crew, timing or costs changed.
+
+## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
+
+The visual selector uses six stable location variants for environment tree and rock model keys. It leaves other vegetation and chest choices intact. An additive per-map revision reapplies these appearances once to typed props on previously marked saves. Collision, harvesting, age and size classes are unchanged.
+
+## 5.18.98 - Period house silhouettes and street joinery (#1097)
+
+Existing Barracas facades receive six stable location-based appearances. The capital and atlas use meshes fitted offline to the actual map contours. An additive per-map street art revision installs the non-interactive pieces once on existing and new maps. No collision, entrances, furniture, interior maps, use logic or WAD bytes changed. Roof profiles are visual only. Town, river and rural designs each have six variants. Irregular footprints use a parapet.
+
+## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
+
+#1095 covers 61 outdoor atlas sheets, both city cores, Mar del Plata and the existing transport corridor. The author requested rain clouds, movement in wind, a stone roof and fire on all sides throughout the Inferno. Visual review remains open.
+
+## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
+
+The AMBA circle cycles through the four regional destinations. Local legs stay within the enlargement. Routes to the Pampas use the national locator. Transits between distant plates bypass the inset. Marker positions and the compass change only on the chart. The campaign coordinates, 160 travel links, climate assignments and distances are unchanged.
+
+## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
+
+When Observe already selects a retreat, an animal with a Run state uses it. Four physical steps span twelve tics, preserving the walk's step interval, distance, random draws and roaming radius. The other animals continue to swim or fly as before. No new save fields are required.
+
+## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
+
+The wardrobe assigns the hammer and grip together. The existing equipped weapon takes precedence. Clothing and hand changes preserve occupations, interaction and saved identities.
+
+## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
+
+Each issue of the gazette takes its date from the civil clock. It prints observed Barracas events for players who know the port, recorded merchant losses, restrictions, visited neighboring stops and approved signs. The guide is independent of merchant stock and respects closures.
+
+## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
+
+The local player samples existing weather and body data. Visible vapor depends on breathable freezing air, drip frequency on measured wetness, dust on roof and wind shelter. Alternating short-lived marks require wet soft ground or a polar snow flat. Local particles have no collision, gameplay randomness, world actor or saved state.
 
 ## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
 
