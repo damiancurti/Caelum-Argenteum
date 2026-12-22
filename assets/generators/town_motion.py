@@ -6,6 +6,8 @@ import json
 import numpy as np
 from scipy.spatial.transform import Rotation
 from player_iqm import encode_iqm
+from held_weapon_geometry import geometry
+from held_pose_rig import bend as grip_chain
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets/source/art/town_1060/gestures.json"
@@ -33,6 +35,11 @@ def clips(joints):
     matrices = list(mat[:first])
     offsets = list(original[:first,:,:3])
     for key, spec in design["poses"].items():
+        prop = design["tools"].get(key)
+        if prop:
+            # Match the player's closed fist and bent sleeve in their bind pose.
+            arm = grip_chain("players", prop["grip"], -1, 1, False)
+            shoulder, hinge, wrist = (p[0] for _, p, _ in arm)
         for n in range(count):
             # Periodic cosine interpolation keeps every seam at rest.
             t = n * (len(spec)-1) / count
@@ -48,13 +55,23 @@ def clips(joints):
                     r[idx] = axis_rotation @ r[idx]
                     v[idx] = axis_rotation @ (v[idx]-center)+center
             for tag, side, extension, flexion, inward in [('R',-1,lift,bend,turn), ('L',1,other,elbow,hand)]:
+                if tag == 'R' and prop:
+                    chain = ['singlearmR','singleforeR','singlehandR']
+                    angles = prop["wrist_pitch"]
+                    angle = angles[int(t)]*(1-mix)+angles[int(t)+1]*mix
+                    rotate(chain[2:], wrist, 'y', -angle)
+                    rotate(chain[1:], hinge, 'y', -flexion)
+                    rotate(chain, shoulder, 'y', -extension)
+                    rotate(chain, shoulder, 'z', inward)
+                    continue
                 chain = ['arm'+tag, 'fore'+tag, 'hand'+tag]
                 rotate(chain[1:], (1,side*27,108), 'y', -flexion)
                 rotate(chain, (0,side*19.4,131), 'y', -extension)
                 rotate(chain, (0,side*19.4,131), 'z', -side*inward)
             rotate(['head','neck'], (0,0,138), 'y', pitch)
             rotate(['head','neck'], (0,0,138), 'z', yaw)
-            rotate(['head','neck','chest','spine','armR','foreR','handR','armL','foreL','handL'], (0,0,88), 'y', lean)
+            rotate(['head','neck','chest','spine','armR','foreR','handR','armL','foreL','handL',
+                    'singlearmR','singleforeR','singlehandR'], (0,0,88), 'y', lean)
             matrices.append(r)
             offsets.append(v)
     bank = np.array(matrices), np.array(offsets)
@@ -66,9 +83,24 @@ def tool(model, slot):
     g = model()
     j = "handR"
     if slot == "hammer":
-        g.cord(5, [(6,-28,72),(10,-28,105)], 1.5, j, 10)
-        g.solid(6, (10,-28,104), (6,16,6), j)
-        g.cord(3, [(5.8,-28,72),(6,-28,75)], 1.8, j, 10)
+        spec = json.loads(SOURCE.read_bytes())["tools"][slot]
+        axes, _, palms, _ = geometry(spec["grip"])
+        j = "singlehandR"
+        butt, eye = spec["butt"], spec["eye"]
+        radius = spec["radius"]
+        # Work in palm coordinates. The long axis passes through the finger curl.
+        g.cord(5, [(butt,0,0),(eye+3.3,0,0)], radius, j, 14)
+        g.bead(5,(butt,0,0),(1.4,1.85,1.85),j)
+        for position in [butt+1.8,7.6,eye-3.9]:
+            g.cord(3 if position>10 else 2,[(position-.37,0,0),(position+.37,0,0)],radius+.16,j,12)
+        # A square striking face, chamfered cheeks and a tapered cross peen.
+        corners=[(-.75,-1),(.75,-1),(1,-.75),(1,.75),(.75,1),(-.75,1),(-1,.75),(-1,-.75),(-.75,-1)]
+        rings=[(-9,0,0),(-9,2.9,2.9),(-8.5,3.3,3.3),(-6,3.3,3.3),
+               (-4,2.8,2.8),(2.8,3.4,3.2),(7.6,1.2,3.2),(8,.85,3),(8,0,0)]
+        g.patch(6,[[(eye+a*x,b*y,z) for x,y in corners] for z,a,b in rings],j)
+        g.cord(5,[(eye+2.9,0,0),(eye+3.5,0,0)],radius,j,12)
+        g.bead(5,(eye+3.5,0,0),(.24,radius,radius),j)
+        g.xyz = np.asarray(g.xyz) @ axes.T + palms[0]
     elif slot == "flask":
         g.bead(4, (6,-28,75), (5,5,6), j)
         g.cord(3, [(6,-28,78),(7,-28,89)], 2, j, 10)

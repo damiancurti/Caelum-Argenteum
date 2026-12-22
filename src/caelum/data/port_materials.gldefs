@@ -1,0 +1,99 @@
+// #1107. Fibras, piel y pelaje sobre las coordenadas de cada modelo.
+material texture "models/caelum/troops/uniform0.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture hardwareTex "graphics/ca_period/surfaces.png"
+    shader "shaders/caelum/port_uniform.fp"
+}
+material texture "models/caelum/troops/uniform1.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture hardwareTex "graphics/ca_period/surfaces.png"
+    shader "shaders/caelum/port_uniform.fp"
+}
+material texture "models/caelum/troops/uniform2.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture hardwareTex "graphics/ca_period/surfaces.png"
+    shader "shaders/caelum/port_uniform.fp"
+}
+material texture "models/caelum/troops/uniform3.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture hardwareTex "graphics/ca_period/surfaces.png"
+    shader "shaders/caelum/port_uniform.fp"
+}
+material texture "models/caelum/creatures/rat/ratga.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgb.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgc.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgd.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratge.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgf.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgg.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgh.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgi.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgj.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgk.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgl.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/ratgm.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}
+material texture "models/caelum/creatures/rat/slrta.png"
+{
+    texture studyTex "graphics/ca_period/portstudy.png"
+    shader "shaders/caelum/rat_fur.fp"
+}

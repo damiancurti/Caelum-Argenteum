@@ -2074,7 +2074,7 @@ class CaelumJournalOverlay : EventHandler
             String.Format(StringTable.Localize(trialDate ? "CA_WEATHER_CAMPAIGN" : "CA_WEATHER_LOCAL", false),
                 StringTable.Localize(CaelumWeatherRules.RegionKey(weather.Region), false),
                 sample.AirTemperatureC, sample.RelativeHumidityPercent));
-        String wind = sample.WindSpeedKmh < 0.05 ? StringTable.Localize("CA_WEATHER_CALM", false)
+        String wind = sample.WindSpeedKmh < CaelumWeatherRules.CALM_KMH ? StringTable.Localize("CA_WEATHER_CALM", false)
             : String.Format(StringTable.Localize("CA_WEATHER_WIND_VALUE", false), sample.WindSpeedKmh,
                 StringTable.Localize(CaelumWeatherRules.WindKey(sample.WindFromDegrees), false));
         DrawTextLine(SmallFont, Font.CR_CYAN, 48, 188,

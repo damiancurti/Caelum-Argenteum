@@ -29,9 +29,14 @@ class CaelumTownWardrobe : Object
         switch(Gesture(role))
         {
             case 0: return "hammer.iqm";
-            case 1: return "file.iqm";
-            case 2: return "flask.iqm";
-            case 3: return "purse.iqm";
+            default: return "";
+        }
+    }
+    static String ToolGrip(int role)
+    {
+        switch(Gesture(role))
+        {
+            case 0: return "edge";
             default: return "";
         }
     }
