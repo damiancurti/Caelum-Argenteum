@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.83** - 2026-12-21.
+Documentation version: **5.18.84** - 2026-12-21.
+
+## 5.18.84 - Differential downloads and repair (#1067)
+
+Added optional CAD1 archive differences to the stable publication workflow. Eight Python tests and the isolated Windows regression suite passed. With a local feed and real 5.18.81 → 5.18.82 packages, the Windows client fetched 35,707,279 instead of 1,928,783,861 payload bytes, verified the installation, repaired only a deliberately modified guide and verified it again. A separate 5.18.79 → 81 art reconstruction used 16,634,843 bytes. No live release was created.
 
 ## 5.18.83 - Portable launcher and backups (#1066)
 

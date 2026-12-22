@@ -38,7 +38,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3.12 -m unittest assets.validation_portable_updater.test_publication
+          python3.12 -m unittest assets.validation_portable_updater.test_publication assets.validation_portable_updater.test_delta
           python3.12 publish_portable.py
 
       - name: Build the independent game and launcher inventory
@@ -64,4 +64,4 @@ jobs:
         if: steps.check.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3.12 publish_portable.py --publish build
+        run: python3.12 publish_portable.py --publish build --deltas

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.83** - 2026-12-21.
+Documentation version: **5.18.84** - 2026-12-21.
+
+## 5.18.84 - Differential downloads and repair (#1067)
+
+Review repair and full-download selection in a refreshed portable client. Live differential publication remains pending release approval.
 
 ## 5.18.83 - Portable launcher and backups (#1066)
 

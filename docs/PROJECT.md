@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.83** - 2026-12-21.
+Documentation version: **5.18.84** - 2026-12-21.
+
+## 5.18.84 - Differential downloads and repair (#1067)
+
+Keep full GitHub assets and the legacy index. For changed archives the publisher also offers a smaller verified copy/literal stream keyed by the previous file digest when useful. Windows verifies the patch and the reconstructed game before activation. Repair requires the public version to match the local release.
 
 ## 5.18.83 - Portable launcher and backups (#1066)
 
