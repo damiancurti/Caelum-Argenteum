@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.105** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## 5.18.106 - Articulate the giant rat bite at contact (#1111)
+
+The giant rat opens its mouth in idle and draws back before biting. The incisors close on contact. The patio can replay the motion and show individual samples. The author accepted the fur in #1107 and requested clearer jaw motion. The old idle jaw could appear detached and the separate attack did not fully close at contact. Project validation passed for 5.18.106. All six affected MD3s passed deterministic regeneration and package comparison. Positions outside the mouth and teeth match the original animation. GZDoom 4.14.2 showed the front and side of the mouth. In an isolated MAP02 test, the probe supplied contact with a damageable practice target. All three damage events fell on the transition from D to E. The first timing probe duplicated a QA event handler. A corrected probe confirmed the eight samples at normal and quarter speed over repeated playback. Manual review is pending.
 
 ## 5.18.105 - Fit port guard portraits and sword grips (#1110)
 
@@ -8,7 +12,7 @@ Port guards wear the player portrait under their caps. The sword follows the clo
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 
-The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture. GZDoom 4.14.2 showed the earlier and current diffuse treatments side by side. The initial material pass exposed lighting values in the V coordinate. Restoring surface coordinates removed the strong stripes on the coat and rat. The guard blade and rifle poses and several rat poses were checked in isolation. No siege frame-rate or software-renderer acceptance is claimed. Full project validation passed for 5.18.104. Verified that the 24 derived MD3 files retain all non-UV bytes across 306 frames. Saw three native defenders in CAH001 and native sewer rats in MAP02. On reload a previous Barracas save gained the same 64 shops exactly once, retaining 160 residences. The author liked the rat surface and requested a follow-up on the jaw motion. Guard face and sword grip revision requested in #1110.
+The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture. GZDoom 4.14.2 showed the earlier and current diffuse treatments side by side. The initial material pass exposed lighting values in the V coordinate. Restoring surface coordinates removed the strong stripes on the coat and rat. The guard blade and rifle poses and several rat poses were checked in isolation. No siege frame-rate or software-renderer acceptance is claimed. Full project validation passed for 5.18.104. Verified that the 24 derived MD3 files retain all non-UV bytes across 306 frames. Saw three native defenders in CAH001 and native sewer rats in MAP02. On reload a previous Barracas save gained the same 64 shops exactly once, retaining 160 residences. On 2026-12-22 the author approved the fur portion of CA1107-01 (5.18.104, #1107) and requested a follow-up on jaw motion. The combined check stays open for the guards. Guard face and sword grip revision requested in #1110.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 

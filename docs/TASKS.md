@@ -1,14 +1,18 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.105** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## 5.18.106 - Articulate the giant rat bite at contact (#1111)
+
+Verify closure and recovery at normal speed and quarter speed with the author. See CA1111-01.
 
 ## 5.18.105 - Fit port guard portraits and sword grips (#1110)
 
-Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
+Await author review of the four faces and the hand position in CA1110-01.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 
-Run `python assets/generators/port_materials.py` after the original troop, creature and attack generators. Repeat with `--check`. The registered MD3 derivatives keep the original topology and poses, replacing only the UV data. The rat uses the original sculpt coordinates with a split dye cell for the ears and tail. The guards have a separate garment and skin chart. Their upper material atlas reuses the player weave from #1046. The weapon and shield regions remain unchanged. The added study uses original built-in image_gen artwork and the prompt in `assets/source/art/period/portstudy.json`. Four uniform skins and all fourteen rat skins use the detail passes in hardware. See SPRITE_ART_DIRECTION for the shared brief. In the private review helper press F1 for guards, F2 for rats, 0 for shrubs and 1–8 for the preceding groups.
+The author approved the rat fur. The remaining port uniform review includes the follow-up on face and grip in #1110.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 

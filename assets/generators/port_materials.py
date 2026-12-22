@@ -11,6 +11,7 @@ from character_mesh_frames import Surface, encode, read_model
 from generate_port_troops import DESIGN, assemble, equipment_stems
 from port_troop_rifle import posed_body
 from generate_native_creatures import rodent
+import rat_bite
 from period_mesh import SRC, emit
 
 CHECK='--check' in sys.argv
@@ -111,9 +112,12 @@ def map_models():
         assert len(surfaces)==1
         uv=surfaces[0].uv
         rat_uv(uv,parts)
-        surface=struct.unpack_from('<I',data,100)[0]
-        offset=surface+struct.unpack_from('<I',data,surface+96)[0]
-        data[offset:offset+uv.nbytes]=uv.astype('<f4').tobytes()
+        if src.stem in rat_bite.DESIGN['angles']:
+            data=rat_bite.articulate(src.stem,surfaces[0],parts)
+        else:
+            surface=struct.unpack_from('<I',data,100)[0]
+            offset=surface+struct.unpack_from('<I',data,surface+96)[0]
+            data[offset:offset+uv.nbytes]=uv.astype('<f4').tobytes()
         target=src.with_name('woven_'+src.name)
         if CHECK:assert target.read_bytes()==data,target
         else:target.write_bytes(data)

@@ -65,7 +65,10 @@ CA1106-01 | 5.18.103 | #1106 | Open storefronts for the commercial streets of Ba
 Use the private Barracas street preview. Cycle through a main street, a narrow street and the municipal courtyard using the arrows. Walk in and out of an open shop. Check sign visibility, the counter and the merchant interaction.
 
 CA1107-01 | 5.18.104 | #1107 | Realistic port uniforms, rat fur and 3D art guidance
-In the private patio press F1 for the port guards and F2 for giant rats. Compare the old material at left with the current one at right. Use the arrows for faces, equipment or poses, Z for a close view, R to turn and X to compare again. Inspect an active guard in Barracas and a moving rat in the sewers. Check the skin, wool, fur direction and the absence of painted stripes.
+In the private patio press F1 for port guards. Compare the earlier material on the left with the current one on the right. Check skin, wool and the absence of painted stripes on an active guard in Barracas. The rat fur is approved. See CA1111-01 for the separate bite test.
 
 CA1110-01 | 5.18.105 | #1110 | Fit port guard portraits and sword grips
 In the private patio press F1. Compare the original and current guard. Press Z for the face, Z again for the grip and R to turn. Use the arrows to check four identities in both loadouts and five sword poses. Verify the hand stays on the handle, the eyes sit inside the sockets and the same face appears in town.
+
+CA1111-01 | 5.18.106 | #1111 | Articulate the giant rat bite at contact
+Press F2 in the private patio for the looping comparison. Press Z to center on the mouth, then Z again for quarter speed. Press R to turn. Use arrows to step through the eight attack poses, then idle. Check a rat in MAP02. Look for a connected chin, an open mouth before the lunge, closure on contact and recovery with the same fur.
