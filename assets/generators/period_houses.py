@@ -198,7 +198,6 @@ def build():
     models=0
     def binding(cls,obj):
         bindings.append(f'Model {cls} {{ Path "{FOLDER}" Model 0 "{obj}.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }}')
-    binding("CA454Facade31800","town0")
     sample=HOUSE["house_size"]
     y=(HOUSE["entrance"][1]+HOUSE["entrance"][3]-sample[1])/2
     for style in ('town','river','rural'):
