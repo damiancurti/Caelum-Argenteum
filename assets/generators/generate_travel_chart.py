@@ -21,6 +21,27 @@ POINTS = DATA["points"]
 assert len(POINTS) == 80 and all(p["sheet"] == r["numero"] and p["label"] == r["titulo"]
                                  for p, r in zip(POINTS, ROWS))
 COASTS = json.loads((SOURCES / "chart_coasts.json").read_bytes())["coasts"]
+AMBA = DATA["amba"]
+
+
+def geo(x, y):
+    return (568 + (x + 64) * 20, 91 + (-y - 21) * 20.7)
+
+
+def pin(point):
+    """A local equirectangular projection keeps both axes at one ground scale."""
+    if point.get("inset") != "amba":
+        return tuple(point["pin"])
+    lat, lon = point["south_west"]
+    south, west = AMBA["center_south_west"]
+    x, y = AMBA["center_xy"]
+    k = AMBA["pixels_per_degree"]
+    return round(x + (west - lon) * k * math.cos(math.radians(south))), round(y + (lat - south) * k)
+
+
+def locator():
+    south, west = AMBA["center_south_west"]
+    return tuple(round(v) for v in geo(-west, -south))
 
 
 def distance(a, b):
@@ -61,8 +82,15 @@ def table():
                     f"        static const {kind} values[] = {{{text}}};",
                     f"        int i = {key}; return i >= 0 && i < {len(values)} ? values[i] : {fallback};", "    }"])
 
-    column("LongitudeX", "int", [p["pin"][0] for p in POINTS])
-    column("LatitudeY", "int", [p["pin"][1] for p in POINTS])
+    x, y = locator()
+    left, top, right, bottom = AMBA["frame"]
+    for key, value in (("X", x), ("Y", y), ("RADIUS", AMBA["locator_radius"]),
+                       ("LEFT", left), ("TOP", top), ("RIGHT", right),
+                       ("BOTTOM", bottom), ("LANE", AMBA["margin_lane"])):
+        out.append(f"    const AMBA_{key} = {value};")
+    column("Metropolitan", "int", [int(p.get("inset") == "amba") for p in POINTS])
+    column("LongitudeX", "int", [pin(p)[0] for p in POINTS])
+    column("LatitudeY", "int", [pin(p)[1] for p in POINTS])
     column("Title", "String", [r["titulo"] for r in ROWS], fallback='""')
     column("Region", "String", [r["region"] for r in ROWS], fallback='""')
     column("Climate", "int", climate, fallback="-1")
@@ -72,6 +100,69 @@ def table():
                             for a,b,_ in edges], "sheet")
     column("Ship", "int", [int(sorted([a,b]) in DATA["sea_legs"]) for a,b,_ in edges], "sheet")
     return ("\n".join(out) + "\n}\n").encode()
+
+
+def metropolitan(d, frame, label, ink, oak, paper, gilt):
+    """Connect the national locator to a separate, north-up riverfront detail."""
+    x, y = locator()
+    radius = AMBA["locator_radius"]
+    left, top, right, bottom = AMBA["frame"]
+    headline = top + AMBA["header_height"]
+    carmine = "#853828"
+    for corner in (top + 7, bottom - 7):
+        # Join opposing sides of the ring without crossing the two leader lines.
+        angle = math.atan2(corner - y, left - x)
+        start = (x + radius * math.cos(angle), y + radius * math.sin(angle))
+        d.line([start, (left, corner)], carmine, 2)
+    for r, color, weight in [(radius + 2, paper, 3), (radius, carmine, 3), (radius - 4, oak, 1)]:
+        d.ellipse((x-r, y-r, x+r, y+r), outline=color, width=weight)
+    d.ellipse((x-3, y-3, x+3, y+3), fill=carmine)
+
+    frame(left, top, right, bottom, ink, "#f2dba6")
+    # The engraved grid and paths sit behind the river and the live travel layer.
+    for i in range(1, 24):
+        xx = left + i * 10
+        d.line((xx, headline, xx + 20, 450 - 0.12 * (xx - left)), "#ddbe88")
+    for yy in range(353, 463, 10):
+        d.line((left+6, yy, right-6, yy-39), "#ddbe88")
+    for path in [[(750, 424), (824, 400), (902, 367), (935, 364)],
+                 [(760, 346), (818, 377), (840, 379), (902, 367)],
+                 [(768, 530), (812, 490), (872, 447), (904, 368)],
+                 [(882, 531), (917, 485), (901, 367)],
+                 [(1010, 529), (949, 497), (918, 485), (881, 472), (755, 508)]]:
+        d.line(path, "#b39160", 3)
+        d.line(path, "#f9e5b3")
+    water = "#acc6b9"
+    river = "#527e7c"
+    bank = [tuple(pt) for pt in AMBA["shore"]]
+    d.polygon(bank + [(right-5, headline)], water)
+    for yy in range(headline+4, 476, 6):
+        east = next((a[0] + (b[0]-a[0]) * (yy-a[1]) / (b[1]-a[1])
+                     for a, b in zip(bank, bank[1:]) if a[1] <= yy < b[1]), right)
+        for xx in range(int(east)+5, right-16, 18):
+            d.line((xx, yy, xx+10, yy), "#90afa4")
+    d.line(bank, ink, 2)
+    d.line([(a+4,b-2) for a,b in bank[:-1]], river)
+    channel = [tuple(pt) for pt in AMBA["riachuelo"]]
+    d.line(channel, river, 7, joint="curve")
+    d.line(channel, water, 4, joint="curve")
+    # Bind the bridge to the live route between the two sides of the Riachuelo.
+    south, north = [pin(p) for p in POINTS if p.get("crossing")]
+    bridge = [tuple(round(s + (n-s)*t) for s, n in zip(south, north)) for t in (.25, .42)]
+    d.line(bridge, ink, 7)
+    d.line(bridge, "#eed099", 4)
+    d.rectangle((left+4,top+4,right-4,headline), "#234a43", ink, 2)
+    d.line((left+10,headline-4,right-10,headline-4), gilt)
+    label((left+right)//2, top+20, AMBA["heading"], 16, "#ffe4a7", True)
+    for yy, text in [(346, "RÍO DE"), (363, "LA PLATA")]:
+        label(978, yy, text, 13, "#385f60", True)
+    label(801, 447, "Riachuelo", 13, river, True, halo=1)
+    for point in POINTS:
+        if point.get("inset") == "amba":
+            px, py = pin(point)
+            dx, dy = point["offset"]
+            label(px+dx, py+dy, point["caption"], 13, ink, True, halo=1)
+    frame(left, top, right, bottom, ink)
 
 
 def background():
@@ -110,8 +201,6 @@ def background():
         d.line((x,38,x,860),"#d8bd86")
     for y in range(38,860,73):
         d.line((36,y,1064,y),"#d8bd86")
-    def geo(x,y):
-        return (568+(x+64)*20,91+(-y-21)*20.7)
     def paint(country,transform,fill,edge):
         for ring in COASTS[country]:
             poly=[transform(x,y) for x,y in ring]
@@ -131,16 +220,15 @@ def background():
         d.line([(gx-size,gy+size),(gx,gy),(gx+size,gy+size)],"#9e7849")
         for k in range(1,size,3):
             d.line((gx+k,gy+k,gx+k-4,gy+size),"#b08854")
-    for chain in [[(705,170),(673,214),(662,250),(644,295),(655,335),(708,379)],
-                  [(756,205),(723,264),(708,317),(720,363)],
+    for chain in [[(758,182),(746,211),(720,226),(690,226),(675,219),(657,252),(641,294),(636,334),(644,349),(677,369)],
+                  [(740,228),(718,253),(699,275),(687,312),(688,337),(680,354),(689,363)],
                   [(423,503),(475,481),(498,476),(560,484),(595,507)],
                   [(404,582),(480,572),(501,587),(565,565)]]:
         d.line(chain,"#557a77",2)
     for x,y,txt in [(594,111,"PUNA"),(607,251,"CHACO"),(493,385,"CUYO"),(561,282,"CÓRDOBA"),
                     (599,432,"PAMPA"),(778,267,"LITORAL"),(475,606,"PATAGONIA"),(524,832,"TIERRA DEL FUEGO"),
-                    (765,417,"Buenos Aires"),(768,443,"Barracas al Sud"),(406,369,"Mendoza"),
-                    (535,195,"Salta"),(707,487,"MAR  ARGENTINO")]:
-        label(x,y,txt,14 if x!=707 else 16,oak if txt.isupper() else ink,not txt.isupper(),halo=1)
+                    (406,369,"Mendoza"),(535,195,"Salta"),(692,672,"MAR  ARGENTINO")]:
+        label(x,y,txt,14 if x!=692 else 16,oak if txt.isupper() else ink,not txt.isupper(),halo=1)
     for y in [33,856]:
         d.rectangle((26,y-7,1066,y+9),fill=paper)
     for x in (37,1056):
@@ -176,7 +264,8 @@ def background():
     paint("FLK",lambda x,y:(925+(x+59.5)*48,650+(-y-51.8)*49),"#aeb289",ink)
     paint("FLK",geo,"#b6a979",ink)
     paint("ATA",lambda x,y:(932+(x+61)*4,776+(-y-61)*6),"#fbf1cd","#697d80")
-    rose(909,404,83)
+    rose(692,571,62)
+    metropolitan(d, frame, label, ink, oak, paper, gilt)
     label(192,741,"•   80  LÁMINAS   •",16,oak,True)
     for i in range(7):
         d.rectangle((83+i*31,773,114+i*31,782),fill=ink if i%2==0 else paper,outline=ink)

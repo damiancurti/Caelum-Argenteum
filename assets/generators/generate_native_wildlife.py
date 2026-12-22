@@ -8,6 +8,7 @@ from shapely.geometry import Point
 from atlas_ecology import DATA, Habitat, inputs, vegetation, write_placements
 from atlas_water import DATA as WATER
 from campaign_atlas import ROOT, destinations
+from wildlife_gait import letters, run_states
 from generate_atlas_wildlife import WILDLIFE, build_model, spots_for
 
 DATASET=json.loads((ROOT/'assets/campaign/ATLAS_NATIVE_FAUNA.json').read_bytes())['species']
@@ -78,11 +79,12 @@ def main():
         name=kind.lower();sprite=info['sprite']
         (dest/(name+'.md3')).write_bytes(data);(dest/(name+'.png')).write_bytes(skin)
         bindings.extend([f'Model CaelumWild{kind}','{','    Path "models/caelum/fauna"',f'    Model 0 "{name}.md3"',f'    Skin 0 "{name}.png"','    CorrectPixelStretch','    DontCullBackFaces'])
-        bindings.extend(f'    FrameIndex {sprite} {chr(65+i)} 0 {i}' for i in range(12));bindings.extend(['}',''])
+        bindings.extend(f'    FrameIndex {sprite} {letter} 0 {i}' for i, letter in enumerate(letters(kind)));bindings.extend(['}',''])
         parent={'Caiman':'CaelumSwimmingWildlife','Condor':'CaelumSoaringWildlife'}.get(kind,'CaelumAtlasWildlife')
         actors.extend([f'class CaelumWild{kind} : {parent}','{',f'    Default {{ Radius {info["radius"]}; Height {info["height"]}; Tag "$CA_WILD_{kind.upper()}"; }}',
             f'    override double Stride() {{ return {info["step"]}; }}',f'    override double RangeFromHome() {{ return {info["range"]}; }}','    States','    {',
-            f'    Spawn: {sprite} ABCD 8 {{ Observe(); }} Loop;',f'    Walk: {sprite} EFGHIJKL 3 {{ Roam(); }} Loop;','    }','}',''])
+            f'    Spawn: {sprite} ABCD 8 {{ Observe(); }} Loop;',f'    Walk: {sprite} EFGHIJKL 3 {{ Roam(); }} Loop;',
+            *run_states(kind, sprite),'    }','}',''])
     for name,lines in [('native_wildlife.modeldef',bindings),('CaelumNativeWildlifeSpecies.zs',actors)]:
         (SRC/'caelum/data'/name).write_bytes(('\n'.join(lines).rstrip()+'\n').encode())
     spots=plan_additions()
