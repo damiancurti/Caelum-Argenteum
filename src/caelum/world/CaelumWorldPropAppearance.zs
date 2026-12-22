@@ -7,7 +7,7 @@ class CaelumWorldArtRevision : Actor
 
 class CaelumWorldPropAppearance : StaticEventHandler
 {
-    static int SiteForm(Vector3 point)
+    static int SiteForm(Vector3 point,int count=3)
     {
         // Zona, piso y posición dan un resultado reproducible aun en casas apiladas.
         int x=int(Floor(point.X/8)), y=int(Floor(point.Y/8)), z=int(Floor(point.Z/8));
@@ -15,7 +15,7 @@ class CaelumWorldPropAppearance : StaticEventHandler
         int mapSalt=0;
         for(int i=0;i<int(map.Length());i++)mapSalt=(mapSalt*31+map.ByteAt(i))&65535;
         int h=(x*73856093)^(y*19349663)^(z*83492791)^mapSalt;
-        return ((h^(h>>11))&0x7fffffff)%3;
+        return ((h^(h>>11))&0x7fffffff)%count;
     }
 
     static void ApplyForm(Actor item,String key,int form)
@@ -27,6 +27,12 @@ class CaelumWorldPropAppearance : StaticEventHandler
     static void Apply(Actor item)
     {
         if(item==null)return;
+        if(item is 'CA454Facade31800')
+        {
+            int look=SiteForm(item.Pos,6);
+            item.A_ChangeModel('None',0,"models/caelum/architecture/period",Name(String.Format("town%d.obj",look)));
+            return;
+        }
         String key=CaelumWorldPropForms.ModelKey(item.GetClassName());
         if(key.Length()==0)return;
         if(item is 'CaelumStashChestVisual')
@@ -53,6 +59,19 @@ class CaelumWorldPropAppearance : StaticEventHandler
 
     override void WorldLoaded(WorldEvent event)
     {
+        // Una sola instalación por mapa, incluido un mapa anterior restaurado.
+        let hubEvents=CaelumHouseHubEvents(EventHandler.Find("CaelumHouseHubEvents"));
+        if(hubEvents!=null && hubEvents.StreetArtRevision<1)
+        {
+            if(event.IsSaveGame || event.IsReopen)
+            {
+                let facades=ThinkerIterator.Create("CA454Facade31800");
+                Actor facade;
+                while((facade=Actor(facades.Next()))!=null)Apply(facade);
+            }
+            CaelumStreetArchitecture.Place();
+            hubEvents.StreetArtRevision=1;
+        }
         let marks=ThinkerIterator.Create("CaelumWorldArtRevision");
         if(marks.Next()!=null)return;
         if(event.IsSaveGame || event.IsReopen)

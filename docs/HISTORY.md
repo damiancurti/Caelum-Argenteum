@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.97** - 2026-12-22.
+Documentation version: **5.18.98** - 2026-12-22.
+
+## 5.18.98 - Period house silhouettes and street joinery (#1097)
+
+The residential streets now use six facade designs in each of three families. The roofs, shutters, masonry and timber details follow the new Argentine panoramas. The generator fitted 2,327 plots in 1,327 groups in addition to the existing Barracas actors. In GZDoom 4.14.2 the camera initially exposed a wall above some roofs. Correcting for the renderer pixel aspect aligned the new cornices. Native use entered UH27000 from CAAT27 and returned. Checked two Barracas street positions, Mendoza and a forest village. No crowded siege performance claim.
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 

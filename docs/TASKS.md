@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.97** - 2026-12-22.
+Documentation version: **5.18.98** - 2026-12-22.
+
+## 5.18.98 - Period house silhouettes and street joinery (#1097)
+
+Await author review of #1097 in the private test build.
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 

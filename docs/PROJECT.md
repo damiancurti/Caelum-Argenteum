@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.97** - 2026-12-22.
+Documentation version: **5.18.98** - 2026-12-22.
+
+## 5.18.98 - Period house silhouettes and street joinery (#1097)
+
+Existing Barracas facades receive six stable location-based appearances. The capital and atlas use meshes fitted offline to the actual map contours. An additive per-map street art revision installs the non-interactive pieces once on existing and new maps. No collision, entrances, furniture, interior maps, use logic or WAD bytes changed. Roof profiles are visual only. Town, river and rural designs each have six variants. Irregular footprints use a parapet.
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 
