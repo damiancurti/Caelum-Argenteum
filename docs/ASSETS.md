@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.105** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -29,6 +29,10 @@ Run `python assets/generators/period_shops.py --check` after the Barracas instal
 ## Port uniforms and giant rat surfaces (#1107)
 
 Run `python assets/generators/port_materials.py` after the original troop, creature and attack generators. Repeat with `--check`. The registered MD3 derivatives keep the original topology and poses, replacing only the UV data. The rat uses the original sculpt coordinates with a split dye cell for the ears and tail. The guards have a separate garment and skin chart. Their upper material atlas reuses the player weave from #1046. Weapon and shield UV regions and dyes are retained with a weathered surface pass. The added study uses original built-in image_gen artwork and the prompt in `assets/source/art/period/portstudy.json`. Four uniform skins and all fourteen rat skins use the detail passes in hardware. See SPRITE_ART_DIRECTION for the shared brief. In the private review helper press F1 for guards, F2 for rats, 0 for shrubs and 1–8 for the preceding groups.
+
+## Port guard portraits and sword grip (#1110)
+
+Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
 
 ## Regional horizons (#1095)
 

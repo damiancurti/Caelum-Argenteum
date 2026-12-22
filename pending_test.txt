@@ -66,3 +66,6 @@ Use the private Barracas street preview. Cycle through a main street, a narrow s
 
 CA1107-01 | 5.18.104 | #1107 | Realistic port uniforms, rat fur and 3D art guidance
 In the private patio press F1 for the port guards and F2 for giant rats. Compare the old material at left with the current one at right. Use the arrows for faces, equipment or poses, Z for a close view, R to turn and X to compare again. Inspect an active guard in Barracas and a moving rat in the sewers. Check the skin, wool, fur direction and the absence of painted stripes.
+
+CA1110-01 | 5.18.105 | #1110 | Fit port guard portraits and sword grips
+In the private patio press F1. Compare the original and current guard. Press Z for the face, Z again for the grip and R to turn. Use the arrows to check four identities in both loadouts and five sword poses. Verify the hand stays on the handle, the eyes sit inside the sockets and the same face appears in town.

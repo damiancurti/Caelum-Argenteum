@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.105** - 2026-12-22.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Port guards wear the player portrait under their caps. The sword follows the closed hand and the bent sleeve through the attack. The eight exports use the original 33 pose indices and the two interpolated fall samples. The deterministic check passed. Compared all eight exports with the player heads, sword and gripping hands across their shared poses and checked both binding sets. GZDoom 4.14.2 showed all four faces, the grip in profile, both loadouts and attack samples in isolation. Three port defenders appeared in CAH001. The detailed surfaces cost more vertices and draw calls per visible guard. Siege performance remains unmeasured.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 

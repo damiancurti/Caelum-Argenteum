@@ -51,12 +51,12 @@ def catalogue():
 
 
 def figures():
-    # Both sides share the production meshes. The left points at an unbound
-    # copy of the original diffuse image and the right uses the game material.
+    # Show the original pose and diffuse image beside the current game model.
     root=HERE.parents[1]/'src/models/caelum'
     groups=[
         [('troops',f'uniform{i}_{weapon}',f'uniform{i}',pose)
-         for i in range(4) for weapon,pose in [('blade',0),('rifle',18)]],
+         for i in range(4) for weapon,pose in [('blade',0),('rifle',18)]]
+        +[('troops','uniform0_blade','uniform0',pose) for pose in (9,31,10,32,11)],
         [('creatures/rat',stem,skin,frame) for stem,skin,frame in
          [('rat_idle_jaw','ratga',0),('rat_idle_jaw','ratga',2),('ratgb','ratgb',0),
           ('ratgd','ratgd',0),('ratge','ratge',0),('slrta','slrta',0),('ratgm','ratgm',0)]],
@@ -75,8 +75,9 @@ def figures():
                 cls=f'{prefix}{category}Test{j}'
                 classes.append(f'class {cls} : PeriodPiece {{}}')
                 mesh=stem if prefix=='Before' else 'woven_'+stem
+                binding='' if prefix=='After' and category==10 else f'Skin 0 "{texture}" '
                 models.append(f'Model {cls} {{ Path "models/caelum/{folder}" Model 0 "{mesh}.md3" '
-                              f'Skin 0 "{texture}" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 {pose} }}')
+                              f'{binding}Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 {pose} }}')
             calls.append(f'if(page=={j})Compare(user,"Before{category}Test{j}","After{category}Test{j}");')
         calls.append('}')
     return aliases,'\n'.join(classes),'\n'.join(models),'\n'.join(calls)

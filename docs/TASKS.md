@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.105** - 2026-12-22.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 

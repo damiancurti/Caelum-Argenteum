@@ -1,6 +1,6 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.105** - 2026-12-22.
 
 ## Current 3D art direction (#1107, 2026-12-22)
 
@@ -26,6 +26,8 @@ graphics, deliberate painted signs and other planar details.
   wood grain along handles and restrained patina on brass. Reject repeated
   sawtooth highlights, bright plastic skin and mirrored seams across a face.
   Preserve the established guard coat, trousers, cap and face identities.
+  On defenders keep the adult portrait UVs, eyelids and nose geometry intact.
+  Fit the cap to the tucked head and move the fingers, sword and cuff together.
 - Follow the anatomy with animal hair and feathers. Separate guard hairs,
   muzzle fur, bare ears, whiskers and nose. Do not overlay duplicate spots
   or rings on an already patterned coat. Keep surface coordinates attached

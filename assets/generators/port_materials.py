@@ -1,9 +1,15 @@
 """Bind the approved garment weave and stable UV details to port troops and rats."""
+import json
+from pathlib import Path
+import re
 import struct
 import sys
 
 import numpy as np
-from character_mesh_frames import read_model
+from PIL import ImageColor
+from character_mesh_frames import Surface, encode, read_model
+from generate_port_troops import DESIGN, assemble, equipment_stems
+from port_troop_rifle import posed_body
 from generate_native_creatures import rodent
 from period_mesh import SRC, emit
 
@@ -52,19 +58,59 @@ def uniform_uv(uv,points):
             uv[mask]=(cells[mask]+.04+.92*chart)/8
 
 
+def player_part(stem,skin,rifle=False):
+    """Keep authored UVs, socket detail and handle contact in all player poses."""
+    parts=read_model((SRC/'models/caelum'/f'{stem}.md3').read_bytes())
+    assert (SRC/skin).is_file(),skin
+    if rifle:
+        parts=[posed_body(s,'hands',np.sign(s.positions[0,:,1])) for s in parts]
+    positions=np.concatenate([s.positions for s in parts],axis=1)
+    assert len(positions)==33
+    offsets=np.cumsum([0]+[len(s.uv) for s in parts[:-1]])
+    faces=np.concatenate([s.faces+n for s,n in zip(parts,offsets,strict=True)])
+    # The guard's final two indices interpolate successive stages of the fall.
+    extra=(positions[13:15]+positions[14:16])*.5
+    return Surface(np.concatenate((positions,extra)),faces,np.concatenate([s.uv for s in parts]),skin)
+
+
+def guards():
+    # Keep the saved face ID. Match the existing guard's skin to the nearest
+    # available human tone, using the same selection for the hands and head.
+    tones=np.array(json.loads(Path(__file__).with_name('appearance_catalog.json').read_bytes())['skin_tones'])
+    blade=equipment_stems('uniform')[0]
+    sword=player_part('held/players/'+blade,f'models/caelum/players/gear/{blade}.png')
+    for face,(skin,_) in enumerate(DESIGN['faces']):
+        tone=np.argmin(np.sum((tones-ImageColor.getrgb(skin))**2,axis=1))
+        head=player_part(f'portraits/players/tuck/head0_{face}',
+                         f'models/caelum/portraits/players/head0_{face}_{tone}.png')
+        skin_path=f'models/caelum/portraits/players/hskin{tone}.png'
+        hands=player_part('held/players/edge/b0_hands',skin_path)
+        support=player_part('players/b0_hands',skin_path,rifle=True)
+        meshes,_=assemble('uniform',face,portrait=True)
+        for stem,body in meshes.items():
+            uniform_uv(body.uv,body.positions[0])
+            layers=[body,head]
+            if stem.endswith('_blade'):layers.extend([hands,sword])
+            else:layers.append(support)
+            yield stem+'.md3',encode(stem,layers)
+
+
 def map_models():
     parts=rodent()
     names=set()
-    files=sorted((SRC/TROOPS).glob('uniform*.md3'))
-    files+=sorted((SRC/RATS).glob('rat*.md3'))
+    for name,data in guards():
+        target=SRC/TROOPS/('woven_'+name)
+        if CHECK:assert target.read_bytes()==data,target
+        else:target.write_bytes(data)
+        names.add(name)
+    files=sorted((SRC/RATS).glob('rat*.md3'))
     files+=[SRC/RATS/'slrta.md3',SRC/'models/caelum/enemy_attacks/rat.md3']
     for src in files:
         data=bytearray(src.read_bytes())
         surfaces=read_model(bytes(data))
         assert len(surfaces)==1
         uv=surfaces[0].uv
-        if src.parent.name=='troops':uniform_uv(uv,surfaces[0].positions[0])
-        else:rat_uv(uv,parts)
+        rat_uv(uv,parts)
         surface=struct.unpack_from('<I',data,100)[0]
         offset=surface+struct.unpack_from('<I',data,surface+96)[0]
         data[offset:offset+uv.nbytes]=uv.astype('<f4').tobytes()
@@ -81,10 +127,12 @@ def map_models():
             new=f'"woven_{name}"'.encode()
             if old in b:b=b.replace(old,new)
             if new in b:registered.add(name)
+        # A model-wide skin would also paint cloth across the face and blade.
+        b=re.sub(rb'(Model 0 "woven_uniform([0-3])_(?:blade|rifle)\.md3"\r?\n)    Skin 0 "uniform\2\.png"\r?\n',rb'\1',b)
         if CHECK:assert p.read_bytes()==b,p
         else:p.write_bytes(b)
     assert registered==names
-    print(len(names),'UV layouts. Original poses and triangles retained.')
+    print(len(names),'material and pose variants.')
 
 
 def uniform():

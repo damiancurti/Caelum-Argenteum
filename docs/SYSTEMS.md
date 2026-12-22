@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.105** - 2026-12-22.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Port defenders retain four saved appearance indices and both wardrobe paths. The detailed head, hands and sword use their own textures in the same 35 animation slots. Rifle hands use the established two-handed pose. The shield, damage, state timing and software sprites are unchanged.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 
