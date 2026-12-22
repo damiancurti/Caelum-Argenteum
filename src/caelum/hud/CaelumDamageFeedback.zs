@@ -95,8 +95,34 @@ class CaelumScreenFeedback : Object ui
     static void Damage(CaelumPlayer user,double fraction)
     {
         double alpha=CaelumDamageFeedback.FlashAlpha(user,fraction);
-        if(alpha>0)Screen.Dim(CaelumDamageFeedback.Tint(user.DamageVFXKind),alpha,
-            0,0,Screen.GetWidth(),Screen.GetHeight());
+        if(alpha>0)
+        {
+            int w=Screen.GetWidth(),h=Screen.GetHeight();
+            Color tint=CaelumDamageFeedback.Tint(user.DamageVFXKind);
+            bool localized=user.HitStart>0 && user.HitWorld==level.MapName &&
+                user.HitStart==user.DamageVFXTic+1 && user.DamageVFXKind<0;
+            if(!localized || user.HitRegion==CaelumConstants.ARMOR_SLOT_BODY)
+                Screen.Dim(tint,alpha,0,0,w,h);
+            else
+            {
+                // El máximo del destello no cambia. Se atenúan las otras zonas.
+                for(int i=0;i<12;i++)
+                {
+                    double ramp=(i+0.5)/12.;
+                    if(user.HitRegion==CaelumConstants.ARMOR_SLOT_HANDS)
+                    {
+                        int x0=w*i/12,x1=w*(i+1)/12;
+                        Screen.Dim(tint,alpha*Abs(2*ramp-1),x0,0,x1-x0,h);
+                    }
+                    else
+                    {
+                        int y0=h*i/12,y1=h*(i+1)/12;
+                        Screen.Dim(tint,alpha*(user.HitRegion==CaelumConstants.ARMOR_SLOT_HEAD?1-ramp:ramp),
+                            0,y0,w,y1-y0);
+                    }
+                }
+            }
+        }
         double ratio=double(Max(0,user.health))/Max(1,user.CaelumMaximumHealth);
         if(user.health>0 && ratio<=CaelumConstants.HEALTH_WOUNDED_THRESHOLD)
         {

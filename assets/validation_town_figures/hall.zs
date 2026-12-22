@@ -13,7 +13,7 @@ class ExhibitionShadow : Actor
 class HallPalomo : Actor
 {
     Default { +NOGRAVITY +NOINTERACTION Scale 0.3125; }
-    States { Spawn: PAID AB 12; Loop; }
+    States { Spawn: PAID CDEFGHIJKLMNOPQR 4; PAID ABABABAB 16; Loop; }
 }
 
 class ExhibitionHall : EventHandler

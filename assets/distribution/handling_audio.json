@@ -1,0 +1,38 @@
+{
+  "issue": 1071,
+  "assets": [
+    {
+      "path": "sounds/caelum/handling/plate.wav",
+      "sha256": "b74511cf407cdf37fbf4ebec42f793e1fcfae894fcea138b99803fcc5cd61e4b",
+      "bytes": 70692,
+      "aliases": [
+        "caelum/impact/plate"
+      ],
+      "credit_records": [
+        "assets/generators/handling_foley.py"
+      ]
+    },
+    {
+      "path": "sounds/caelum/handling/hide.wav",
+      "sha256": "ff83d199a47b7223e143d711dff8f026c3accabd5fd45030f8b848988f16b522",
+      "bytes": 36558,
+      "aliases": [
+        "caelum/impact/hide"
+      ],
+      "credit_records": [
+        "assets/generators/handling_foley.py"
+      ]
+    },
+    {
+      "path": "sounds/caelum/handling/cloth.wav",
+      "sha256": "451c6850c31f9e00d174fa78a4f72de2db8cc7d19a4a522438c7b5f9c3a0b18d",
+      "bytes": 28620,
+      "aliases": [
+        "caelum/impact/cloth"
+      ],
+      "credit_records": [
+        "assets/generators/handling_foley.py"
+      ]
+    }
+  ]
+}

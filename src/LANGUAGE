@@ -9050,3 +9050,175 @@ CA_LEDGER_OFF = "Selección";
 CA_LEDGER_EMPTY = "Sin equipo comparable";
 CA_LEDGER_NOTE = "Peso y estado";
 CA_LEDGER_PACK = "Todas las pertenencias";
+
+[enu default]
+CA_LIFE_TITLE = "Personal chronicle";
+CA_LIFE_CH0 = "The traveller";
+CA_LIFE_CH1 = "Land and paths";
+CA_LIFE_CH2 = "Acquaintances";
+CA_LIFE_CH3 = "Decisions and rewards";
+CA_LIFE_CH4 = "Encounters and losses";
+CA_LIFE_CH5 = "Allegiances";
+CA_LIFE_CH6 = "Reminiscences";
+CA_LIFE_TODAY = "Days elapsed";
+CA_LIFE_REGISTER = "Places visited";
+CA_LIFE_OWN = "Health";
+CA_LIFE_TITLE2 = "Tarot cards";
+CA_LIFE_CHANGES = "Changes of appearance";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victory";
+CA_LIFE_LOSE = "Defeat";
+CA_LIFE_FREE = "Recovered";
+CA_LIFE_RUN = "Under observation";
+CA_LIFE_REWARD = "Reward received";
+CA_LIFE_NONE = "No entry yet";
+CA_LIFE_LOSS = "Deaths attributed to you";
+CA_LIFE_MEMBER = "Member";
+CA_LIFE_MARGIN = "Left / right   ·   Chapters       Up / down   ·   Read";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Day";
+CA_LIFE_KNOW = "Encounters";
+CA_LIFE_UNNAMED = "Unidentified";
+
+[es]
+CA_LIFE_TITLE = "Crónica personal";
+CA_LIFE_CH0 = "El viajero";
+CA_LIFE_CH1 = "Tierras y caminos";
+CA_LIFE_CH2 = "Personas conocidas";
+CA_LIFE_CH3 = "Decisiones y recompensas";
+CA_LIFE_CH4 = "Encuentros y pérdidas";
+CA_LIFE_CH5 = "Lealtades";
+CA_LIFE_CH6 = "Recuerdos";
+CA_LIFE_TODAY = "Días transcurridos";
+CA_LIFE_REGISTER = "Lugares visitados";
+CA_LIFE_OWN = "Salud";
+CA_LIFE_TITLE2 = "Cartas del Tarot";
+CA_LIFE_CHANGES = "Cambios de aspecto";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victoria";
+CA_LIFE_LOSE = "Derrota";
+CA_LIFE_FREE = "Recuperada";
+CA_LIFE_RUN = "En curso";
+CA_LIFE_REWARD = "Recompensa recibida";
+CA_LIFE_NONE = "Sin anotaciones todavía";
+CA_LIFE_LOSS = "Muertes atribuidas a vos";
+CA_LIFE_MEMBER = "Miembro";
+CA_LIFE_MARGIN = "Izq. / der.   ·   Capítulos       Arriba / abajo   ·   Leer";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Día";
+CA_LIFE_KNOW = "Encuentros";
+CA_LIFE_UNNAMED = "Sin identificar";
+
+[enu default]
+CA_LIFE_CH7 = "Former portraits";
+
+[es]
+CA_LIFE_CH7 = "Retratos anteriores";
+
+[enu default]
+CA_RECAP_TITLE = "Journey so far";
+CA_RECAP_AUTO = "Show a summary after loading";
+CA_RECAP_DARK = "High contrast dialogue background";
+CA_RECAP_SPEECH = "Alternate subtitle font";
+CA_RECAP_TIPS = "Field advice";
+CA_RECAP_MORE = "Enter   ·   Advice and controls";
+CA_RECAP_REST = "No active assignment recorded";
+CA_RECAP_RES = "Health %d   ·   Hunger %.0f   ·   Thirst %.0f   ·   Sleep %.0f";
+CA_RECAP_GUIDE = "Explore the travel chart and personal chronicle from the Exploration menu.";
+
+[es]
+CA_RECAP_TITLE = "Resumen del viaje";
+CA_RECAP_AUTO = "Mostrar resumen al cargar";
+CA_RECAP_DARK = "Fondo oscuro en los diálogos";
+CA_RECAP_SPEECH = "Tipografía alternativa de subtítulos";
+CA_RECAP_TIPS = "Consejos de viaje";
+CA_RECAP_MORE = "Enter   ·   Consejos y controles";
+CA_RECAP_REST = "Sin encargos activos registrados";
+CA_RECAP_RES = "Salud %d   ·   Hambre %.0f   ·   Sed %.0f   ·   Sueño %.0f";
+CA_RECAP_GUIDE = "Abrí la carta de viajes y la crónica personal desde el menú Explorar.";
+
+[enu default]
+CA_LOOK_TITLE = "Graphics presets";
+CA_LOOK_FAST = "Performance";
+CA_LOOK_BAL = "Balanced";
+CA_LOOK_FULL = "Quality";
+CA_LOOK_NOTE = "Lighting, filtering and antialiasing";
+CA_LOOK_SAME = "Preserves resolution, actors and gameplay.";
+
+[es]
+CA_LOOK_TITLE = "Perfiles gráficos";
+CA_LOOK_FAST = "Rendimiento";
+CA_LOOK_BAL = "Equilibrado";
+CA_LOOK_FULL = "Calidad";
+CA_LOOK_NOTE = "Iluminación, filtrado y suavizado";
+CA_LOOK_SAME = "Conserva la resolución, los actores y la simulación.";
+
+[enu default]
+CA_AUDIO_FIELD = "Environmental sounds";
+
+[es]
+CA_AUDIO_FIELD = "Sonidos ambientales";
+
+[enu default]
+CA_INSPECT_TITLE = "Inspect weapon";
+CA_INSPECT_DAMAGE = "Base damage";
+CA_INSPECT_LOAD = "Weight";
+CA_INSPECT_STATE = "Condition";
+CA_INSPECT_DIRT = "Contamination";
+CA_INSPECT_RATE = "Attack time";
+CA_INSPECT_NOTE = "No weapon in hand";
+CA_INSPECT_HELP = "Esc    ·    Return";
+CA_INSPECT_MAG = "Loaded";
+CA_INSPECT_HAND = "Hands";
+CA_INSPECT_GRIP = "With gloves";
+CA_INSPECT_BARE = "Bare";
+
+[es]
+CA_INSPECT_TITLE = "Inspeccionar arma";
+CA_INSPECT_DAMAGE = "Daño base";
+CA_INSPECT_LOAD = "Peso";
+CA_INSPECT_STATE = "Estado";
+CA_INSPECT_DIRT = "Contaminación";
+CA_INSPECT_RATE = "Tiempo de ataque";
+CA_INSPECT_NOTE = "Sin arma en la mano";
+CA_INSPECT_HELP = "Esc    ·    Volver";
+CA_INSPECT_MAG = "En recámara";
+CA_INSPECT_HAND = "Manos";
+CA_INSPECT_GRIP = "Con guantes";
+CA_INSPECT_BARE = "Descubiertas";
+
+[enu default]
+CA_WEATHER_ART = "Breath, tracks and dust";
+
+[es]
+CA_WEATHER_ART = "Aliento, huellas y polvo";
+
+[enu default]
+CA_GAZETTE_TITLE = "The traveller’s gazette";
+CA_GAZETTE_PORT = "REPORT FROM BARRACAS";
+CA_GAZETTE_NOREPORT = "No dispatch has reached this journal.";
+CA_GAZETTE_HEAD = "ROADS AND PASSAGES";
+CA_GAZETTE_EMPTY = "No adjoining stop has been visited yet.";
+CA_GAZETTE_DAY = "Local edition";
+CA_GAZETTE_ADS = "TRADE DIRECTORY";
+CA_GAZETTE_NOTE = "Signs of Barracas. Availability depends on the shopkeeper and stock.";
+CA_GAZETTE_WAIT = "Civilian services are suspended.";
+CA_GAZETTE_HELP = "Left / right    Change sign       ·       Enter    Travel chart       ·       Esc    Return";
+CA_GAZETTE_LOST = "Recorded merchant deaths";
+CA_GAZETTE_NOADS = "The directory is added after visiting Barracas.";
+CA_GAZETTE_OBS = "The siege is under way.";
+
+[es]
+CA_GAZETTE_TITLE = "Gaceta del viajero";
+CA_GAZETTE_PORT = "PARTE DE BARRACAS";
+CA_GAZETTE_NOREPORT = "Sin partes recibidos en el diario.";
+CA_GAZETTE_HEAD = "CAMINOS Y PASOS";
+CA_GAZETTE_EMPTY = "Todavía no visitaste ninguna posta vecina.";
+CA_GAZETTE_DAY = "Edición local";
+CA_GAZETTE_ADS = "GUÍA DE OFICIOS";
+CA_GAZETTE_NOTE = "Letreros de Barracas. La atención depende del comerciante y las existencias.";
+CA_GAZETTE_WAIT = "La atención al público está suspendida.";
+CA_GAZETTE_HELP = "Izq. / der.    Cambiar letrero      ·      Enter    Carta de viajes      ·      Esc    Volver";
+CA_GAZETTE_LOST = "Comerciantes fallecidos registrados";
+CA_GAZETTE_NOADS = "La guía se incorpora al visitar Barracas.";
+CA_GAZETTE_OBS = "El asedio está en curso.";

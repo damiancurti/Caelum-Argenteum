@@ -1189,6 +1189,22 @@ Model CaelumPalomo
     FrameIndex PLDF B 0 13
     FrameIndex PLDF C 0 33
     FrameIndex PLDF D 0 14
+    FrameIndex PAID C 0 59
+    FrameIndex PAID D 0 60
+    FrameIndex PAID E 0 61
+    FrameIndex PAID F 0 62
+    FrameIndex PAID G 0 63
+    FrameIndex PAID H 0 64
+    FrameIndex PAID I 0 65
+    FrameIndex PAID J 0 66
+    FrameIndex PAID K 0 67
+    FrameIndex PAID L 0 68
+    FrameIndex PAID M 0 69
+    FrameIndex PAID N 0 70
+    FrameIndex PAID O 0 71
+    FrameIndex PAID P 0 72
+    FrameIndex PAID Q 0 73
+    FrameIndex PAID R 0 74
     FrameIndex PLLF A 0 35
     FrameIndex PLLF B 0 36
     FrameIndex PLLF C 0 37
@@ -1239,6 +1255,22 @@ Model CaelumStandalonePlayer
     FrameIndex PLDF B 0 13
     FrameIndex PLDF C 0 33
     FrameIndex PLDF D 0 14
+    FrameIndex PAID C 0 59
+    FrameIndex PAID D 0 60
+    FrameIndex PAID E 0 61
+    FrameIndex PAID F 0 62
+    FrameIndex PAID G 0 63
+    FrameIndex PAID H 0 64
+    FrameIndex PAID I 0 65
+    FrameIndex PAID J 0 66
+    FrameIndex PAID K 0 67
+    FrameIndex PAID L 0 68
+    FrameIndex PAID M 0 69
+    FrameIndex PAID N 0 70
+    FrameIndex PAID O 0 71
+    FrameIndex PAID P 0 72
+    FrameIndex PAID Q 0 73
+    FrameIndex PAID R 0 74
     FrameIndex PLLF A 0 35
     FrameIndex PLLF B 0 36
     FrameIndex PLLF C 0 37
@@ -1289,6 +1321,22 @@ Model CaelumHuntPalomo
     FrameIndex PLDF B 0 13
     FrameIndex PLDF C 0 33
     FrameIndex PLDF D 0 14
+    FrameIndex PAID C 0 59
+    FrameIndex PAID D 0 60
+    FrameIndex PAID E 0 61
+    FrameIndex PAID F 0 62
+    FrameIndex PAID G 0 63
+    FrameIndex PAID H 0 64
+    FrameIndex PAID I 0 65
+    FrameIndex PAID J 0 66
+    FrameIndex PAID K 0 67
+    FrameIndex PAID L 0 68
+    FrameIndex PAID M 0 69
+    FrameIndex PAID N 0 70
+    FrameIndex PAID O 0 71
+    FrameIndex PAID P 0 72
+    FrameIndex PAID Q 0 73
+    FrameIndex PAID R 0 74
     FrameIndex PLLF A 0 35
     FrameIndex PLLF B 0 36
     FrameIndex PLLF C 0 37

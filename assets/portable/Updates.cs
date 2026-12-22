@@ -168,6 +168,32 @@ class Updates
 
     public string Current { get { return Installed(game).version; } }
 
+    public string LocalReport()
+    {
+        // Only fixed labels and numeric observations. Never read logs, settings or saved games.
+        var info = Installed(game);
+        var report = new System.Text.StringBuilder("Caelum Argenteum\r\n");
+        report.AppendLine("Juego " + info.version);
+        report.AppendLine("Windows " + Environment.OSVersion.Version);
+        report.AppendLine("64 bits " + (Environment.Is64BitOperatingSystem ? "sí" : "no"));
+        report.AppendLine("Procesadores lógicos " + Environment.ProcessorCount);
+        string engine = Path.Combine(root, "Motor", "gzdoom.exe");
+        if (File.Exists(engine))
+        {
+            var v = System.Diagnostics.FileVersionInfo.GetVersionInfo(engine);
+            report.AppendFormat("Motor {0}.{1}.{2}\r\n", v.FileMajorPart, v.FileMinorPart, v.FileBuildPart);
+        }
+        else report.AppendLine("Motor pendiente");
+        foreach (var name in Required)
+        {
+            var row = info.files.First(f => f.path == name);
+            string file = Path.Combine(game, name);
+            report.AppendFormat("{0}    {1} / {2} bytes\r\n", name, File.Exists(file) ? new FileInfo(file).Length : 0, row.bytes);
+        }
+        report.AppendLine("El tamaño no verifica el contenido. Para eso usá Verificar y reparar.");
+        return report.ToString();
+    }
+
     // Network locations are derived from the pinned public repository, never from a manifest URL.
     protected virtual void Fetch(string url, Action<Stream> read)
     {

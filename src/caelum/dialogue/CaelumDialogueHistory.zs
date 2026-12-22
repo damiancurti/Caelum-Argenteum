@@ -76,6 +76,13 @@ class CaelumHistoryConversationMenu : ConversationMenu
         else if(!SocialPageReady)SendSocialPageRequest(user);
     }
     override void Ticker(){UpdateSocialPage();Super.Ticker();}
+    override bool DrawBackdrop()
+    {
+        bool dim=Super.DrawBackdrop();
+        let setting=CVar.GetCVar("ca_conversation_contrast",players[consoleplayer]);
+        if(setting!=null && setting.GetBool())Screen.Dim(0x080706,.93,0,0,Screen.GetWidth(),Screen.GetHeight());
+        return dim;
+    }
     override void Drawer(){if(SocialPageReady)Super.Drawer();}
     override void FormatSpeakerMessage()
     {

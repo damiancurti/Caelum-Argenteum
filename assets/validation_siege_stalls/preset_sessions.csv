@@ -1,0 +1,15 @@
+session,step,census,mode,frames_overlay,skin_overlay,intervals,fps,p95_ms,p99_ms,max_ms,over_40_ms,tics_s,end_health,end_x_sum,end_y_sum,both_markers_match
+window01,1,1590,control,original,original,8,1.7,621.28,621.28,621.28,8,29.0,1421137,-24899172.74,-17284925.98,True
+window01,2,1590,ca_view_fast,original,original,9,1.7,623.6,623.6,623.6,9,28.81,1421137,-24899172.74,-17284925.98,True
+window01,3,1590,ca_view_balanced,original,original,8,1.62,651.08,651.08,651.08,8,27.65,1421137,-24899172.74,-17284925.98,True
+window01,4,1590,ca_view_quality,original,original,8,1.69,625.34,625.34,625.34,8,28.94,1421137,-24899172.74,-17284925.98,True
+window02,1,1590,control,original,original,8,1.73,647.5,647.5,647.5,8,29.45,1421137,-24899172.74,-17284925.98,True
+window02,2,1590,ca_view_quality,original,original,9,1.67,652.85,652.85,652.85,9,28.24,1421137,-24899172.74,-17284925.98,True
+window02,3,1590,ca_view_balanced,original,original,8,1.74,640.87,640.87,640.87,8,29.82,1421137,-24899172.74,-17284925.98,True
+window02,4,1590,ca_view_fast,original,original,8,1.72,627.3,627.3,627.3,8,29.41,1421137,-24899172.74,-17284925.98,True
+window02,5,1590,control,original,original,8,1.73,636.67,636.67,636.67,8,29.06,1421137,-24899172.74,-17284925.98,True
+window03,1,1590,control,original,original,8,1.75,635.26,635.26,635.26,8,29.84,1421137,-24899172.74,-17284925.98,True
+window03,2,1590,hide_army,original,original,9,1.74,622.7,622.7,622.7,9,29.57,1421137,-24899172.74,-17284925.98,True
+window03,3,1590,models,original,original,8,1.72,698.67,698.67,698.67,8,29.31,1421137,-24899172.74,-17284925.98,True
+window03,4,1590,things,original,original,9,1.86,551.24,551.24,551.24,9,31.48,1421137,-24899172.74,-17284925.98,True
+window03,5,1590,control,original,original,8,1.63,657.18,657.18,657.18,8,27.87,1421137,-24899172.74,-17284925.98,True

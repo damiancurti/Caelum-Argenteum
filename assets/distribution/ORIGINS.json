@@ -5,6 +5,7 @@
   "authority": "Recorded source/credit notices and the author's supplied project materials. This catalogue does not create a new third-party grant or convert author-reported provenance into independent ownership verification.",
   "project_notice": "LICENSE.md",
   "source_catalogue": "docs/ASSETS.md",
+  "synthesized_audio_catalogue": "assets/distribution/handling_audio.json",
   "audio_catalogue": "assets/validation_v5_17_125/evidence/audio-index.json",
   "decisions": {
     "project-source": {
@@ -55,10 +56,12 @@
       ]
     },
     "source-specific-audio": {
-      "origin": "131 author-selected runtime recordings; individual aliases, source/credit locators and byte hashes are retained by #464",
+      "origin": "131 author-selected recordings documented under #464 and three original synthesized armor contacts under #1071",
       "permission": "Source-specific CC0, CC BY, Pixabay Content License or documented author/creator permission as recorded in the linked notices; no blanket relicensing",
       "references": [
         "assets/validation_v5_17_125/evidence/audio-index.json",
+        "assets/distribution/handling_audio.json",
+        "assets/generators/handling_foley.py",
         "src/licenses/AUDIO_CREDITS.md",
         "src/licenses/AUDIO_PACK_04_CREDITS.md",
         "src/licenses/AUDIO_ISSUE_31_CREDITS.md",

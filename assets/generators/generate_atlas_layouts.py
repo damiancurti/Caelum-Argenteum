@@ -12,6 +12,7 @@ from atlas_spatial_nodes import restore_selector
 from atlas_waymarks import signs
 from atlas_machinery import resources as machinery
 from campaign_atlas import ROOT, destinations
+from regional_horizons import skies
 from read_campaign_plans import read
 
 OUTSKIRTS = {3: "CABARRAS", 4: "CABAPLAN"}
@@ -194,8 +195,7 @@ def build(root,check):
         output(f"src/maps/{name}.wad",data)
         manifest[name]=dict(sheet=n,page=plan["page"],metres=[plan["width"],plan["height"]],
                             sha256=hashlib.sha256(data).hexdigest(),**counts)
-        sky=FIELD_DATA["night_skies"].get(str(n),"CABASKY")
-        declarations.append(f'map {name} {quote(row["titulo"])}\n{{\n cluster = 434\n nointermission\n UnFreezeSinglePlayerConversations\n sky1 = "{sky}", 0\n}}\n')
+        declarations.append(f'map {name} {quote(row["titulo"])}\n{{\n cluster = 434\n nointermission\n UnFreezeSinglePlayerConversations\n {skies(n)}\n}}\n')
         scripts.append(f"case {n}: {{ static const String notes[] = {{{', '.join(map(quote,annotations))}}}; return idx>=0 && idx<notes.Size()?notes[idx]:\"\"; }}")
         foes.append(quote(foe))
         titles.append(quote(row["titulo"]))
