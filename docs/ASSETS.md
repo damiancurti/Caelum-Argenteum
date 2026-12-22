@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.99** - 2026-12-22.
+Documentation version: **5.18.100** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -9,6 +9,10 @@ Run `python assets/generators/period_houses.py --check` against the installed ca
 ## Nature (#1098)
 
 Use `python assets/generators/period_nature.py --check` to verify six profiles per tree species and rock family. The original image_gen atlases under `src/graphics/ca_period` have corresponding prompt records in `assets/source/art/period`. Curved intersecting cutouts carry the leaf clusters. The trunks, branches, stone strata and outcrops use geometry. Existing environment specs still own biological identities and sizes.
+
+## Vehicles (#1099)
+
+Run `python assets/generators/period_transport.py` after any older travel, atlas, ram or siege generator and repeat with `--check`. It applies the period bindings and retains the original OBJ files used by derivatives including the tarot chariot. The material sources are #1097–1098 and a new original image_gen sailcloth with the prompt in `assets/source/art/period/sailcloth.json`. Both ram scales use the same fitted models.
 
 ## Regional horizons (#1095)
 

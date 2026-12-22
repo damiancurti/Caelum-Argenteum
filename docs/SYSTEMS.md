@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.99** - 2026-12-22.
+Documentation version: **5.18.100** - 2026-12-22.
+
+## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
+
+Travel actors keep their original boarding regions and rules. The atlas and the passenger service share the same train model. Both ram sizes use the existing frame, moving head and unit-length suspension transforms. The three preview poses follow the existing siege data. No damage, crew, timing or costs changed.
 
 ## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
 

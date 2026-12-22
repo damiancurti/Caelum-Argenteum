@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.99** - 2026-12-22.
+Documentation version: **5.18.100** - 2026-12-22.
+
+## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
+
+The wagon has a stitched canvas roof and iron-shod wheels. The train, sailing merchant and two ram sizes now use rebuilt models with individual fittings. The nine OBJ files and ten bindings pass deterministic regeneration. GZDoom 4.14.2 displayed the original travel actors and both assembled ram sizes with four suspension rods each in an isolated scene. Inspected the three ram poses separately. The wagon spans 82 units and the train bounds match its previous model. Boarding and combat are still pending author review.
 
 ## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
 

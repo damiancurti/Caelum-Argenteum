@@ -51,3 +51,6 @@ Prerequisite: private game build with models enabled. Visit Barracas, Mendoza, t
 
 CA1098-01 | 5.18.99 | #1098 | Six regional tree and rock silhouettes per species and stone
 With models enabled, compare three trees of the same species at different sites, a flowering tree, stone clusters and the same site after reloading. Look for visible leaf rectangles, misplaced roots and unsuitable silhouettes.
+
+CA1099-01 | 5.18.100 | #1099 | Period wagon, steam train, sailing merchant and battering rams
+In the private build with models enabled, inspect the wagon, train and merchant from both sides and try boarding. Compare both ram sizes at rest and during a strike. Check the axle positions, boarding markers and head alignment.
