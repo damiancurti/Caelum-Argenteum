@@ -13,7 +13,7 @@
     "src/graphics/caelum/icons/materials/ca_material_steel_ingot.png": "353901f4271eaa64e05628b638e2eb3bf799b9f4dcf0bf729e55e46634f9d99a",
     "src/graphics/caelum/icons/materials/ca_material_silver_ingot.png": "d8a652358b9d98322b70e5eb5987a0af3d366e3d352bedb07d301007a5a3d340",
     "src/graphics/caelum/icons/materials/ca_material_gold_ingot.png": "bc95b522850d0ea81d0c059742f102ef9e5c20f015450a1043fbe7a89840268e",
-    "assets/source/art/inventory_models_647/documents/DESIGN.json": "cb0e8e3900178aae149f60976995d499e2999445e2163e2408e1e5ff1d834243",
+    "assets/source/art/inventory_models_647/documents/DESIGN.json": "ace914f4985e04d6e2c5f64c971d93e61464adeb3c23fb7ef527e7a03e242904",
     "src/caelum/core/CaelumConstants.zs": "b3a1b5cd772f6cfbf83c898ae1340cba79c71fd7b82ac9b9d5d85a0eff91c3a2",
     "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
     "src/TEXTURES": "33538360f05ff3ff021f14b811e6d1085f9131086332c91ee39a39dfc6cba41a"
