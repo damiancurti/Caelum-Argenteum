@@ -57,7 +57,8 @@ def figures():
         [('troops',f'uniform{i}_{weapon}',f'uniform{i}',pose)
          for i in range(4) for weapon,pose in [('blade',0),('rifle',18)]]
         +[('troops','uniform0_blade','uniform0',pose) for pose in (9,31,10,32,11)],
-        [('creatures/rat',stem,skin,frame) for stem,skin,frame in
+        [('enemy_attacks','rat','ratga',pose) for pose in [None,*range(8)]]
+        +[('creatures/rat',stem,skin,frame) for stem,skin,frame in
          [('rat_idle_jaw','ratga',0),('rat_idle_jaw','ratga',2),('ratgb','ratgb',0),
           ('ratgd','ratgd',0),('ratge','ratge',0),('slrta','slrta',0),('ratgm','ratgm',0)]],
     ]
@@ -70,14 +71,26 @@ def figures():
         calls.append(f'if(category=={category}) {{ page=(page+{count})%{count};')
         for j,(folder,stem,skin,pose) in enumerate(items):
             old='prior_'+skin+'.png'
-            aliases[f'models/caelum/{folder}/{old}']=(root/folder/(skin+'.png')).read_bytes()
+            source='creatures/rat' if folder=='enemy_attacks' else folder
+            aliases[f'models/caelum/{folder}/{old}']=(root/source/(skin+'.png')).read_bytes()
             for prefix,texture in [('Before',old),('After',skin+'.png')]:
                 cls=f'{prefix}{category}Test{j}'
-                classes.append(f'class {cls} : PeriodPiece {{}}')
+                motion=''
+                if pose is None:
+                    # Six ticks of preparation and eight of recovery, then a
+                    # short pause at rest for the private comparison only.
+                    def replay(speed):
+                        steps=' '.join(f'RABT {key} {ticks*speed};'
+                                       for key,ticks in zip('ABCDEFGH',(2,1,2,1,2,2,2,2),strict=True))
+                        return steps+' RABT H 35; Loop;'
+                    motion='States { Spawn: '+replay(1)+' SlowBite: '+replay(4)+' }'
+                    frames=' '.join(f'FrameIndex RABT {key} 0 {i}' for i,key in enumerate('ABCDEFGH'))
+                else:frames=f'FrameIndex CDLS A 0 {pose}'
+                classes.append(f'class {cls} : PeriodPiece {{ {motion} }}')
                 mesh=stem if prefix=='Before' else 'woven_'+stem
-                binding='' if prefix=='After' and category==10 else f'Skin 0 "{texture}" '
+                binding='' if prefix=='After' and (category==10 or folder=='enemy_attacks') else f'Skin 0 "{texture}" '
                 models.append(f'Model {cls} {{ Path "models/caelum/{folder}" Model 0 "{mesh}.md3" '
-                              f'{binding}Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 {pose} }}')
+                              f'{binding}Scale 1 1 1 CorrectPixelStretch DontCullBackFaces {frames} }}')
             calls.append(f'if(page=={j})Compare(user,"Before{category}Test{j}","After{category}Test{j}");')
         calls.append('}')
     return aliases,'\n'.join(classes),'\n'.join(models),'\n'.join(calls)

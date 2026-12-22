@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.105** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -33,6 +33,10 @@ Run `python assets/generators/port_materials.py` after the original troop, creat
 ## Port guard portraits and sword grip (#1110)
 
 Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
+
+## Giant rat bite (#1111)
+
+The #1111 mouth replaces the earlier chin and idle-only lower teeth in the active rat poses. `assets/source/art/period/rat_bite.json` holds the local sculpture and per-sample openings. `rat_bite.py` reconstructs the moving skull orientation, hinges the mandible and lower incisors from that space and keeps the palate attached to the snout. A flexible inner cheek seals the throat. Regenerate with `python assets/generators/port_materials.py` and verify with `--check`. F2 replays the attack in the private patio. Z centers on the snout and a second press replays the attack at quarter speed. The pause between repetitions only applies to the preview.
 
 ## Regional horizons (#1095)
 
