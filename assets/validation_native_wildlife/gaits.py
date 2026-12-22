@@ -22,7 +22,8 @@ def prepare(out):
              "v": "qa_turn", "f": "qa_freeze", "h": "qa_help", "rightarrow": "qa_next",
              "leftarrow": "qa_prev"}
     commands = [f'bind {key} "netevent {event}"' for key, event in binds.items()]
-    commands.extend(["screenblocks 12", "crosshair 0", "r_drawplayersprites false",
+    commands.extend(["show_messages false", "con_notifytime 0", "screenblocks 12", "crosshair 0",
+                     "r_drawplayersprites false",
                      "netevent qa_show_fauna", "wait 4", "+lookdown", "wait 4", "-lookdown"])
     return "; ".join(commands)
 
