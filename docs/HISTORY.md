@@ -1,94 +1,156 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.103** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## 5.18.106 - Articulate the giant rat bite at contact (#1111)
+
+The giant rat opens its mouth in idle and draws back before biting. The incisors close on contact. The patio can replay the motion and show individual samples. The author accepted the fur in #1107 and requested clearer jaw motion. The old idle jaw could appear detached and the separate attack did not fully close at contact. Project validation passed for 5.18.106. All six affected MD3s passed deterministic regeneration and package comparison. Positions outside the mouth and teeth match the original animation. GZDoom 4.14.2 showed the front and side of the mouth. In an isolated MAP02 test, the probe supplied contact with a damageable practice target. All three damage events fell on the transition from D to E. The first timing probe duplicated a QA event handler. A corrected probe confirmed the eight samples at normal and quarter speed over repeated playback. Manual review is pending.
+
+On 2026-12-22 the author confirmed that CA1111-01 (5.18.106, #1111) passed in the combined 5.18.106 review.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Port guards wear the player portrait under their caps. The sword follows the closed hand and the bent sleeve through the attack. The eight exports use the original 33 pose indices and the two interpolated fall samples. The deterministic check passed. Compared all eight exports with the player heads, sword and gripping hands across their shared poses and checked both binding sets. GZDoom 4.14.2 showed all four faces, the grip in profile, both loadouts and attack samples in isolation. Three port defenders appeared in CAH001. The detailed surfaces cost more vertices and draw calls per visible guard. Siege performance remains unmeasured.
+
+On 2026-12-22 the author confirmed that CA1110-01 (5.18.105, #1110) passed in the combined 5.18.106 review.
+
+## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
+
+The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture. GZDoom 4.14.2 showed the earlier and current diffuse treatments side by side. The initial material pass exposed lighting values in the V coordinate. Restoring surface coordinates removed the strong stripes on the coat and rat. The guard blade and rifle poses and several rat poses were checked in isolation. No siege frame-rate or software-renderer acceptance is claimed. Full project validation passed for 5.18.104. Verified that the 24 derived MD3 files retain all non-UV bytes across 306 frames. Saw three native defenders in CAH001 and native sewer rats in MAP02. On reload a previous Barracas save gained the same 64 shops exactly once, retaining 160 residences. On 2026-12-22 the author approved the fur portion of CA1107-01 (5.18.104, #1107) and requested a follow-up on jaw motion. The combined check stays open for the guards. Guard face and sword grip revision requested in #1110.
+
+On 2026-12-22 the author confirmed that CA1107-01 (5.18.104, #1107) passed in the combined 5.18.106 review. This completes the earlier partial approval after the face and grip revision in #1110.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 
 All 64 Barracas shopfronts now use the same plaster, brick, limestone, cornices and timber as the houses. The new canopies frame the existing trade signs. The generator matched each of the 64 sign anchors in the installed UDMF to the reviewed parcels. GZDoom 4.14.2 reached all 64 preview camera positions with valid placement after adapting to narrow streets. Observed 64 shop meshes in the save and returned to the last street on reload. Interaction and aesthetic acceptance remain pending.
 
+On 2026-12-22 the author confirmed that CA1106-01 (5.18.103, #1106) passed in the combined 5.18.106 review.
+
 ## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
 
 Six olive-leaved shrub profiles now appear on the original fiber nodes and their decorative counterparts. The regional catalogue keeps the urban plane, a tree introduced to Argentina. Six distinct meshes passed deterministic regeneration. The first native gallery run displayed the complete row and every individual profile. The initial project-wide check of 5.18.101 found that the sky include had changed the inventory source digests and a replacement facade include conflicted with the Barracas installer. The #1095 records now account for the single appended include. The #1097 fix keeps the original binding and applies the matching vertical scale to the new mesh per actor. Follow-up checks covered the dependent documents, locks, books and ingot records. All affected source checks now pass individually. MAP01 saved and restored the same six profiles across 20 original fiber sources and 24 separate decorative shrubs. On 2026-12-22 the author liked the preceding scenery and asked to extend its style to shops. Individual interaction tests remain open.
+
+On 2026-12-22 the author confirmed that CA1104-01 (5.18.102, #1104) passed in the combined 5.18.106 review.
 
 ## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
 
 The eight shop boards in Barracas al Sud use painted lettering, gold borders and individual trade emblems inspired by late nineteenth-century Argentina. Whole-board and individual GZDoom 4.14.2 views showed all eight original category labels and their accents. Checked eight street positions in MAP03 and confirmed the city could save and reload. As an integration check for #1097–1098, a pre-change 5.18.97 Mendoza save acquired 34 building groups and 95 nature model assignments. A second save and reload retained the identical model list.
 
+On 2026-12-22 the author confirmed that CA1100-01 (5.18.101, #1100) passed in the combined 5.18.106 review.
+
 ## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
 
 The wagon has a stitched canvas roof and iron-shod wheels. The train, sailing merchant and two ram sizes now use rebuilt models with individual fittings. The nine OBJ files and ten bindings pass deterministic regeneration. GZDoom 4.14.2 displayed the original travel actors and both assembled ram sizes with four suspension rods each in an isolated scene. Inspected the three ram poses separately. The wagon spans 82 units and the train bounds match its previous model. Boarding and combat are still pending author review.
+
+On 2026-12-22 the author confirmed that CA1099-01 (5.18.100, #1099) passed in the combined 5.18.106 review.
 
 ## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
 
 Each of the 21 tree species and five rock types now has six site-stable silhouettes, combining branched crowns, roots, bark or exposed layers and fragments. Verified that all 26 keys match 156 distinct deterministic outputs. Native GZDoom 4.14.2 comparisons covered ombú, ceibo, granite and basalt. The first city run exposed resource plants inheriting a tree base. Restricting the selector by model key fixed it. Barracas loaded and saved then reloaded without missing models. Older-save migration and dense forest frame times remain unmeasured.
 
+On 2026-12-22 the author confirmed that CA1098-01 (5.18.99, #1098) passed in the combined 5.18.106 review.
+
 ## 5.18.98 - Period house silhouettes and street joinery (#1097)
 
 The residential streets now use six facade designs in each of three families. The roofs, shutters, masonry and timber details follow the new Argentine panoramas. The generator fitted 2,327 plots in 1,327 groups in addition to the existing Barracas actors. In GZDoom 4.14.2 the camera initially exposed a wall above some roofs. Correcting for the renderer pixel aspect aligned the new cornices. Native use entered UH27000 from CAAT27 and returned. Checked two Barracas street positions, Mendoza and a forest village. No crowded siege performance claim.
+
+On 2026-12-22 the author confirmed that CA1097-01 (5.18.98, #1097) passed in the combined 5.18.106 review.
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 
 #1095 introduces twelve regional foregrounds with a separate weather layer. Rain and wind now affect the background. The author requested rock above all three infernal maps, with fire at the horizon. Static checks covered all 80 sheets, both city cores and 66 corridor maps. Isolated GZDoom 4.14.2 trials compared still and moving clouds, tested a simulated rainfall event on the coast, and checked the fire and roof from several angles. A 5.18.96 market save initially exposed a black sky behind the city. Its corrected single-layer weather display survived another save and reload. A 5.18.96 Threshold save loaded with rock and fire. A new Pampas save retained both layers. The author liked the backgrounds but identified oversized trees. Reduced the apparent size of all four tree bands at the same release. Native views of the Delta, jungle, Pampas and Chaco were checked. On the final review profile, frames 50 tics apart showed changes over two channel levels in 78.44% of the sampled cloud area in wind and none in calm. The sampled roofs varied by at most one level and the road was unchanged. Clearing the preview returned the market to its sampled weather. Author review is pending.
 
+On 2026-12-22 the author confirmed that CA1095-01 (5.18.97, #1095) passed in the combined 5.18.106 review.
+
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 
 The travel chart circles Greater Buenos Aires and enlarges its four destinations beside the national map. Click a point directly or click the circle to cycle through them. The deterministic chart check and geographic bounds passed. GZDoom 4.14.2 registered all 80 click targets and all four circle and arrow selections. Isolated previews covered local travel, the route to the Posta and the blocked crossing to Barracas.
+
+On 2026-12-22 the author confirmed that CA1093-01 (5.18.96, #1093) passed in the combined 5.18.106 review.
 
 ## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
 
 When approached, terrestrial animals now run with a distinct gait. They can still walk and chew, graze or peck at rest. Two bakes produced identical assets. All 19 terrestrial meshes retained their previous 12 poses, UVs and faces. Checks covered 27 class bindings, 480 domestic sheets and 3,840 directions. In a private GZDoom 4.14.2 session all nine trios entered Run through Observe. Samples recorded movement, rest and walking.
 
+On 2026-12-22 the author confirmed that CA1090-01 (5.18.95, #1090) passed in the combined 5.18.106 review.
+
 ## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
 
 The smith grips the hammer with curled fingers. The remaining town gestures leave the hands free of loose tools. Pendants now wrap around the nape. The deterministic generator check passed on 42 looks. A private GZDoom 4.14.2 hall loaded 42 figures and 42 signs. Seven captures covered the hammer stroke and the guide from both sides of the collar.
+
+On 2026-12-22 the author confirmed that CA1089-01 (5.18.94, #1089) passed in the combined 5.18.106 review.
 
 ## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
 
 Explore includes a period gazette with local roads, a campaign report and eight illustrated shop signs. Enter opens the chart. GZDoom 4.14.2 CAAT05 news03 displayed the occupation report, date, two visited roads and the store plate. Reviewed a capture using the new unoutlined press type.
 
+On 2026-12-22 the author confirmed that CA1072-01 (5.18.93, #1072) passed in the combined 5.18.106 review.
+
 ## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
 
 A comfort toggle controls local cold breath, wet clothing drips, temporary foot marks and dust. GZDoom 4.14.2 ran the isolated CAAT05 weather03 particle comparison. The demonstration places both surface samples with the same lighting and grants no items or weather changes.
+
+On 2026-12-22 the author confirmed that CA1069-01 (5.18.92, #1069) passed in the combined 5.18.106 review.
 
 ## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
 
 Explore now includes weapon inspection, with contact cues, directional feedback and first-person handling adjustments. Native GZDoom 4.14.2, CAAT05 gun02. The independent shotgun fixture reported 12000 condition and drew the inspection sheet. No playback or multiplayer acceptance inferred.
 
+On 2026-12-22 the author confirmed that CA1071-01 (5.18.91, #1071) passed in the combined 5.18.106 review.
+
 ## 5.18.90 - Local soundscapes and shelter transitions (#1070)
 
 Adjust environmental audio under Comfort. Two local channels mix location, wind or rain with the existing shelter state. Native GZDoom 4.14.2 at 5 percent main volume confirmed one market channel, two peaceful port channels and one sewer channel. The volume control muted and restored them. CHANF_LOCAL failed to sustain a loop in the diagnostic. The final local listener check and loop flags worked. The final retry limit was verified in the sewer test.
+
+On 2026-12-22 the author confirmed that CA1070-01 (5.18.90, #1070) passed in the combined 5.18.106 review.
 
 ## 5.18.89 - Town gestures and wildlife idle motion (#1068)
 
 Visit the tradespeople to see individual hand movements and carried tools. Palomo now tilts his head and preens between conversations. The deterministic town check passed. Private GZDoom 4.14.2 exercised 42 looks and 14 groups twice. All eight Palomo surfaces matched the first 59 source positions. A broad validator reported stale shared actor digests. Mandinga and Zupay source bodies were verified unchanged and dependent provenance was refreshed. Full validation will be rerun.
 
+On 2026-12-22 the author confirmed that CA1068-01 (5.18.89, #1068) passed in the combined 5.18.106 review.
+
 ## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
 
 Options now offers Performance, Balanced and Quality. These are opt-in changes to lighting, filtering and antialiasing. Native Vulkan, 1280x720, Ryzen 9 5950X and RTX 3070 Ti. The approved nominal 1000 vs 600 deployment registered 988 attackers, 601 defenders and 12 machines. Gate and ground windows showed 1.62–1.74 FPS across presets, p95 and p99 up to 652.85 ms and 27.65–29.82 tics/s. Hiding troops or disabling models alone did not restore 60 FPS. See preset_sessions.csv. Peaceful gate front/ground averaged 103.805/73.031 FPS. Corrected mansion and sewer spawn windows averaged 49.64/117.851 FPS during static validation. See preset_peace.csv for tails.
+
+On 2026-12-22 the author confirmed that CA1075-01 (5.18.88, #1075) passed in the combined 5.18.106 review. This confirms the preset review and makes no new siege frame-rate claim.
 
 ## 5.18.87 - Returning player summary and local diagnostics (#1073)
 
 Loading a save shows a short, optional summary. Exploration offers an illustrated refresher. Comfort options include dialogue contrast and the engine subtitle font. The refreshed launcher can preview and save a local report. Private GZDoom 4.14.2 save/load and illustrated menu captures passed. The launcher passed 26 Windows checks including the report allowlist test.
 
+On 2026-12-22 the author confirmed that CA1073-01 (5.18.87, #1073) passed in the combined 5.18.106 review.
+
 ## 5.18.86 - Illustrated personal chronicle (#1076)
 
 Read Personal chronicle under Exploration. Its eight chapters include current and prior portraits, visited places, known people, choices, encounters, affiliations and recorded conversations. Private GZDoom 4.14.2 rendered all eight chapters after a save/load cycle with an isolated fixture. The 80 visits, one prior portrait, death and dialogue entry were fixture data. Earlier conversations without a saved key cannot be reconstructed.
+
+On 2026-12-22 the author confirmed that CA1076-01 (5.18.86, #1076) passed in the combined 5.18.106 review.
 
 ## 5.18.85 - Personal inventory search and protected sales (#1074)
 
 Open Search and compare under Exploration to find items by name or number, filter by category and protect a favorite against sale. Private GZDoom 4.14.2 with two bread units returned one case-insensitive match. A repeated stale request did not reverse the favorite. The stack stayed at two and city sellability was false before and after reloading. Full trading sessions and co-op review remain pending.
 
+On 2026-12-22 the author confirmed that CA1074-01 (5.18.85, #1074) passed in the combined 5.18.106 review.
+
 ## 5.18.84 - Differential downloads and repair (#1067)
 
 Added optional CAD1 archive differences to the stable publication workflow. Eight Python tests and the isolated Windows regression suite passed. With a local feed and real 5.18.81 → 5.18.82 packages, the Windows client fetched 35,707,279 instead of 1,928,783,861 payload bytes, verified the installation, repaired only a deliberately modified guide and verified it again. A separate 5.18.79 → 81 art reconstruction used 16,634,843 bytes. No live release was created.
+
+On 2026-12-22 the author confirmed that CA1067-01 (5.18.84, #1067) passed in the combined 5.18.106 review. Publication of the live differential assets is a separate release step.
 
 ## 5.18.83 - Portable launcher and backups (#1066)
 
 The author chose to retain all game backups by default and to let the player choose a limit. The launcher now checks the news at startup while preserving offline launch. A limited GitHub reply shows the retry time. The player's guide now derives its version from the build and identifies the three required game archives. An isolated Windows fixture passed 25 checks including count persistence, backup size, active game protection, unknown file rejection and the existing update and restore cases. The review did not remove any user backup.
 
+On 2026-12-22 the author confirmed that CA1066-01 (5.18.83, #1066) passed in the combined 5.18.106 review.
+
 ## 5.18.82 - Argentine travel chart (#1065)
 
 The author approved approximate placement of fictional locations, geographic estimates, unchanged special passages and a visited-only travel policy. In isolated GZDoom 4.14.2 tests a fresh character could not visit an unknown sheet. Cancellation and a revoked visit spent nothing. The trip from sheet 5 to 6 completed and survived a reload. Occupied Barracas blocked travel. The passage to 79 required the navigation pass, then spent zero travel tics. The normal vote showed the real plan. The fixtures provide simulated visits for review only. A real multiplayer session and author review remain separate checks.
+
+On 2026-12-22 the author confirmed that CA1065-01 (5.18.82, #1065) passed in the combined 5.18.106 review.
 
 ## 5.18.81 - Portable publication (#1063)
 
