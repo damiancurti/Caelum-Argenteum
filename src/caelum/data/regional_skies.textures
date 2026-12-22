@@ -1,0 +1,1175 @@
+Texture "CCCLEAR", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -6
+    Patch "graphics/ca_horizon/weather.png", 836, -6
+    {
+        FlipX
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -6
+}
+
+Texture "CCFAIR", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -320
+    Patch "graphics/ca_horizon/weather.png", 836, -320
+    {
+        FlipX
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -320
+}
+
+Texture "CCRAIN", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -634
+    Patch "graphics/ca_horizon/weather.png", 836, -634
+    {
+        FlipX
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -634
+}
+
+Texture "CCSNOW", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -634
+    {
+        Blend "e6 ec ed", 0.50
+    }
+    Patch "graphics/ca_horizon/weather.png", 836, -634
+    {
+        FlipX
+        Blend "e6 ec ed", 0.50
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -634
+    {
+        Blend "e6 ec ed", 0.50
+    }
+}
+
+Texture "CCDUSK", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -946
+    Patch "graphics/ca_horizon/weather.png", 836, -946
+    {
+        FlipX
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -946
+}
+
+Texture "CCNIGHT", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -320
+    {
+        Blend "07 11 25", 0.85
+    }
+    Patch "graphics/ca_horizon/weather.png", 836, -320
+    {
+        FlipX
+        Blend "07 11 25", 0.85
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -320
+    {
+        Blend "07 11 25", 0.85
+    }
+}
+
+Texture "CCDARK", 2508, 298
+{
+    XScale 2.449218750
+    YScale 1.164062500
+    Patch "graphics/ca_horizon/weather.png", -418, -634
+    {
+        Blend "0c 12 22", 0.6
+    }
+    Patch "graphics/ca_horizon/weather.png", 836, -634
+    {
+        FlipX
+        Blend "0c 12 22", 0.6
+    }
+    Patch "graphics/ca_horizon/weather.png", 2090, -634
+    {
+        Blend "0c 12 22", 0.6
+    }
+}
+
+Graphic "CHBAND01", 1254, 257 { Patch "graphics/ca_horizon/inland.png", 0, -6 }
+Texture "CAH01D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND01", -627, 573
+    Patch "CHBAND01", 627, 573
+    {
+        FlipX
+    }
+    Patch "CHBAND01", 1881, 573
+}
+
+Texture "CAH01R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND01", -627, 573
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND01", 627, 573
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND01", 1881, 573
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH01S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND01", -627, 573
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND01", 627, 573
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND01", 1881, 573
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH01T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND01", -627, 573
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND01", 627, 573
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND01", 1881, 573
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH01N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND01", -627, 573
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND01", 627, 573
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND01", 1881, 573
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND02", 1254, 264 { Patch "graphics/ca_horizon/inland.png", 0, -324 }
+Texture "CAH02D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND02", -627, 566
+    Patch "CHBAND02", 627, 566
+    {
+        FlipX
+    }
+    Patch "CHBAND02", 1881, 566
+}
+
+Texture "CAH02R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND02", -627, 566
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND02", 627, 566
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND02", 1881, 566
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH02S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND02", -627, 566
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND02", 627, 566
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND02", 1881, 566
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH02T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND02", -627, 566
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND02", 627, 566
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND02", 1881, 566
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH02N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND02", -627, 566
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND02", 627, 566
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND02", 1881, 566
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND03", 1254, 257 { Patch "graphics/ca_horizon/inland.png", 0, -638 }
+Texture "CAH03D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND03", -627, 573
+    Patch "CHBAND03", 627, 573
+    {
+        FlipX
+    }
+    Patch "CHBAND03", 1881, 573
+}
+
+Texture "CAH03R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND03", -627, 573
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND03", 627, 573
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND03", 1881, 573
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH03S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND03", -627, 573
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND03", 627, 573
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND03", 1881, 573
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH03T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND03", -627, 573
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND03", 627, 573
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND03", 1881, 573
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH03N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND03", -627, 573
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND03", 627, 573
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND03", 1881, 573
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND04", 1254, 255 { Patch "graphics/ca_horizon/inland.png", 0, -952 }
+Texture "CAH04D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND04", -627, 575
+    Patch "CHBAND04", 627, 575
+    {
+        FlipX
+    }
+    Patch "CHBAND04", 1881, 575
+}
+
+Texture "CAH04R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND04", -627, 575
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND04", 627, 575
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND04", 1881, 575
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH04S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND04", -627, 575
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND04", 627, 575
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND04", 1881, 575
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH04T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND04", -627, 575
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND04", 627, 575
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND04", 1881, 575
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH04N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND04", -627, 575
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND04", 627, 575
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND04", 1881, 575
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND05", 1254, 265 { Patch "graphics/ca_horizon/coast.png", 0, -9 }
+Texture "CAH05D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND05", -627, 565
+    Patch "CHBAND05", 627, 565
+    {
+        FlipX
+    }
+    Patch "CHBAND05", 1881, 565
+}
+
+Texture "CAH05R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND05", -627, 565
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND05", 627, 565
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND05", 1881, 565
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH05S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND05", -627, 565
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND05", 627, 565
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND05", 1881, 565
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH05T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND05", -627, 565
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND05", 627, 565
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND05", 1881, 565
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH05N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND05", -627, 565
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND05", 627, 565
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND05", 1881, 565
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND06", 1254, 281 { Patch "graphics/ca_horizon/coast.png", 0, -331 }
+Texture "CAH06D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND06", -627, 549
+    Patch "CHBAND06", 627, 549
+    {
+        FlipX
+    }
+    Patch "CHBAND06", 1881, 549
+}
+
+Texture "CAH06R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND06", -627, 549
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND06", 627, 549
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND06", 1881, 549
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH06S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND06", -627, 549
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND06", 627, 549
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND06", 1881, 549
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH06T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND06", -627, 549
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND06", 627, 549
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND06", 1881, 549
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH06N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND06", -627, 549
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND06", 627, 549
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND06", 1881, 549
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND07", 1254, 284 { Patch "graphics/ca_horizon/coast.png", 0, -645 }
+Texture "CAH07D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND07", -627, 546
+    Patch "CHBAND07", 627, 546
+    {
+        FlipX
+    }
+    Patch "CHBAND07", 1881, 546
+}
+
+Texture "CAH07R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND07", -627, 546
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND07", 627, 546
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND07", 1881, 546
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH07S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND07", -627, 546
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND07", 627, 546
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND07", 1881, 546
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH07T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND07", -627, 546
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND07", 627, 546
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND07", 1881, 546
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH07N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND07", -627, 546
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND07", 627, 546
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND07", 1881, 546
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND08", 1254, 251 { Patch "graphics/ca_horizon/coast.png", 0, -953 }
+Texture "CAH08D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND08", -627, 579
+    Patch "CHBAND08", 627, 579
+    {
+        FlipX
+    }
+    Patch "CHBAND08", 1881, 579
+}
+
+Texture "CAH08R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND08", -627, 579
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND08", 627, 579
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND08", 1881, 579
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH08S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND08", -627, 579
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND08", 627, 579
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND08", 1881, 579
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH08T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND08", -627, 579
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND08", 627, 579
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND08", 1881, 579
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH08N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND08", -627, 579
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND08", 627, 579
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND08", 1881, 579
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND09", 1254, 250 { Patch "graphics/ca_horizon/rural.png", 0, -7 }
+Texture "CAH09D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND09", -627, 580
+    Patch "CHBAND09", 627, 580
+    {
+        FlipX
+    }
+    Patch "CHBAND09", 1881, 580
+}
+
+Texture "CAH09R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND09", -627, 580
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND09", 627, 580
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND09", 1881, 580
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH09S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND09", -627, 580
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND09", 627, 580
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND09", 1881, 580
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH09T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND09", -627, 580
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND09", 627, 580
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND09", 1881, 580
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH09N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND09", -627, 580
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND09", 627, 580
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND09", 1881, 580
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND10", 1254, 262 { Patch "graphics/ca_horizon/rural.png", 0, -330 }
+Texture "CAH10D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND10", -627, 568
+    Patch "CHBAND10", 627, 568
+    {
+        FlipX
+    }
+    Patch "CHBAND10", 1881, 568
+}
+
+Texture "CAH10R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND10", -627, 568
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND10", 627, 568
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND10", 1881, 568
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH10S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND10", -627, 568
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND10", 627, 568
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND10", 1881, 568
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH10T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND10", -627, 568
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND10", 627, 568
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND10", 1881, 568
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH10N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND10", -627, 568
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND10", 627, 568
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND10", 1881, 568
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND11", 1254, 251 { Patch "graphics/ca_horizon/rural.png", 0, -644 }
+Texture "CAH11D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND11", -627, 579
+    Patch "CHBAND11", 627, 579
+    {
+        FlipX
+    }
+    Patch "CHBAND11", 1881, 579
+}
+
+Texture "CAH11R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND11", -627, 579
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND11", 627, 579
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND11", 1881, 579
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH11S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND11", -627, 579
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND11", 627, 579
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND11", 1881, 579
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH11T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND11", -627, 579
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND11", 627, 579
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND11", 1881, 579
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH11N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND11", -627, 579
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND11", 627, 579
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND11", 1881, 579
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Graphic "CHBAND12", 1254, 259 { Patch "graphics/ca_horizon/rural.png", 0, -971 }
+Texture "CAH12D", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND12", -627, 571
+    Patch "CHBAND12", 627, 571
+    {
+        FlipX
+    }
+    Patch "CHBAND12", 1881, 571
+}
+
+Texture "CAH12R", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND12", -627, 571
+    {
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND12", 627, 571
+    {
+        FlipX
+        Blend "30 3c 48", 0.48
+    }
+    Patch "CHBAND12", 1881, 571
+    {
+        Blend "30 3c 48", 0.48
+    }
+}
+
+Texture "CAH12S", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND12", -627, 571
+    {
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND12", 627, 571
+    {
+        FlipX
+        Blend "d5 dc e2", 0.45
+    }
+    Patch "CHBAND12", 1881, 571
+    {
+        Blend "d5 dc e2", 0.45
+    }
+}
+
+Texture "CAH12T", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND12", -627, 571
+    {
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND12", 627, 571
+    {
+        FlipX
+        Blend "8b 51 4a", 0.34
+    }
+    Patch "CHBAND12", 1881, 571
+    {
+        Blend "8b 51 4a", 0.34
+    }
+}
+
+Texture "CAH12N", 2508, 1024
+{
+    XScale 4.898437500
+    YScale 4.000000000
+    Patch "CHBAND12", -627, 571
+    {
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND12", 627, 571
+    {
+        FlipX
+        Blend "0b 12 22", 0.87
+    }
+    Patch "CHBAND12", 1881, 571
+    {
+        Blend "0b 12 22", 0.87
+    }
+}
+
+Texture "CAHELFL", 2172, 724 { Patch "graphics/ca_horizon/fire.png", 0, 0 }
+Flat "CAHELROK", 256, 256 { XScale 1 YScale 1 WorldPanning Patch "graphics/ca_atlas/CXROCTAL.png", 0, 0 }

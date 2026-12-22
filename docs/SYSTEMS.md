@@ -1,6 +1,14 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.96** - 2026-12-22.
+Documentation version: **5.18.97** - 2026-12-22.
+
+## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
+
+The shared campaign clock selects the exterior view once per weather sample. The outdoor station takes priority, including when a character takes shelter. Where no station exists, the visual forecast uses the travel chart region or the established coastal corridor climate, with the same seed, date and minute. Sheets 30 and 73–77 have no chart climate. In the absence of a local sample they keep their regional daylight sky. These fallbacks do not supply gameplay weather. No new actors, population queries, clock rules or weather rolls are involved.
+
+The render layers follow the local solar hours, cloud cover and precipitation. Precipitation at or below freezing uses the pale snow variant during daylight. Night rain uses dark storm clouds. The native second layer scrolls at one fixed visual speed unless the journal reports calm. The skyline remains still. A map saved with a single sky uses just the opaque weather layer, including after another save. This preserves its native flags without editing the save. The first visit to a new outdoor map enables the full pair.
+
+The Threshold, Caldera and Tribunal use a rock ceiling and a surrounding fire material. The controller changes the ceiling surfaces and four perimeter sides at load time, clearing the exterior Line_Horizon where present. Heights and blocking boundaries stay in place. The panorama adds no heat, damage, lighting actors or fire hazards. See ASSETS for renderer and compatibility limits.
 
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 

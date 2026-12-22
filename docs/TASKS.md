@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.96** - 2026-12-22.
+Documentation version: **5.18.97** - 2026-12-22.
+
+## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
+
+Await author review of skies and infernal vaults under #1095. Check the silhouettes and cloud speed from street level, then check the roof and horizon on each of the three infernal maps.
 
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 

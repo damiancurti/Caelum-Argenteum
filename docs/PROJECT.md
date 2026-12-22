@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.96** - 2026-12-22.
+Documentation version: **5.18.97** - 2026-12-22.
+
+## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
+
+#1095 covers 61 outdoor atlas sheets, both city cores, Mar del Plata and the existing transport corridor. The author requested rain clouds, movement in wind, a stone roof and fire on all sides throughout the Inferno. Visual review remains open.
 
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 

@@ -1,3 +1,15 @@
+// #1095. El fuego queda en el perímetro, debajo de la bóveda de roca.
+material flat "CAHELROK"
+{
+    texture flames "graphics/ca_horizon/fire.png"
+    shader "shaders/caelum/hell_vault.fp"
+}
+
+material texture "CAHELFL"
+{
+    shader "shaders/caelum/hell_perimeter.fp"
+}
+
 // #251: material compartido por la nube de habilidad y el futuro clima.
 material texture "models/caelum/weather/rain_cloud_palette.png"
 {

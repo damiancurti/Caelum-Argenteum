@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.96** - 2026-12-22.
+Documentation version: **5.18.97** - 2026-12-22.
+
+## Regional horizons (#1095)
+
+The fixed panorama and weather layer use GZDoom's native double sky. The source files in `src/graphics/ca_horizon/` are unmodified built-in image_gen results. The prompt and reference record is [origins.json](../assets/source/art/horizons_1095/origins.json). The original port, Pampas, Andes and northwest sheet is preserved beside it. The alpha cutouts also cover forest, Atlantic shores, glaciers, the aerial city, sierras, dry woodland, Patagonian steppe and river delta. Mirrored extensions close the cylinders. The weather sheet provides cirrus, cumulus, rain and sunset. The engine supplies the tint variants.
+
+[scenery.json](../assets/source/art/horizons_1095/scenery.json) owns the visual mapping, crops, tints and art thresholds. The fixed wind speed avoids minute-to-minute phase changes in native absolute-time scrolling. It does not model wind direction or gust speed. The existing breath, print and dust option retains its original scope. Run `python assets/generators/regional_horizons.py` after editing the bindings, then `python assets/validation_regional_horizons/check.py`. Generating atlas and transport maps independently reuses the same sky declarations. No campaign WAD was replaced.
+
+CAHELROK uses the existing CXROCTAL rock at two scales. The previous flat in the enclosed maps, CXPLAHIE, depicts a riveted metal plate. CAHELFL uses the original fire panorama. Hardware materials continue the horizon into the distance below the vault. Software rendering retains the rock and perimeter textures without the shader projection. The three maps keep their actual geometry. The moon, stellar sky, Limbo and enclosed destinations keep their own treatment.
+
+The non-shipping review profile comes from `assets/validation_regional_horizons/review.py`. In a fresh profile load horizons.pk3 after the game and execute review.cfg. Use keys 1–8 for clear, wind, rain, night, snow, sunset, night rain and still cumulus. Key 0 resumes the campaign sky. The controls only change the preview. F1 and F2 load the market and Andes. F3 through F5 load the three infernal destinations. Keep test profiles separate from player saves.
 
 ## Greater Buenos Aires inset (#1093)
 

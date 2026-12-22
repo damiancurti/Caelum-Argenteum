@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.96** - 2026-12-22.
+Documentation version: **5.18.97** - 2026-12-22.
+
+## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
+
+#1095 introduces twelve regional foregrounds with a separate weather layer. Rain and wind now affect the background. The author requested rock above all three infernal maps, with fire at the horizon. Static checks covered all 80 sheets, both city cores and 66 corridor maps. Isolated GZDoom 4.14.2 trials compared still and moving clouds, tested a simulated rainfall event on the coast, and checked the fire and roof from several angles. A 5.18.96 market save initially exposed a black sky behind the city. Its corrected single-layer weather display survived another save and reload. A 5.18.96 Threshold save loaded with rock and fire. A new Pampas save retained both layers. On the final review profile, frames 50 tics apart showed changes over two channel levels in 78.44% of the sampled cloud area in wind and none in calm. The sampled roofs varied by at most one level and the road was unchanged. Clearing the preview returned the market to its sampled weather. Author review is pending.
 
 ## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
 
