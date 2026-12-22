@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.100** - 2026-12-22.
+Documentation version: **5.18.101** - 2026-12-22.
+
+## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
+
+The 64 Barracas storefronts keep the existing category selector, offsets, world size, merchant association and placement. Original artwork replaces the eight CSSG frames through the existing TEXTURES include. The private gallery is outside the game package and stores review saves separately.
 
 ## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
 

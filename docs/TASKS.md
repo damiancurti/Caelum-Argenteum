@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.100** - 2026-12-22.
+Documentation version: **5.18.101** - 2026-12-22.
+
+## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
+
+Await author review of #1100 in the private test build.
 
 ## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
 

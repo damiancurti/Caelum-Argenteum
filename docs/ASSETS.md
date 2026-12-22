@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.100** - 2026-12-22.
+Documentation version: **5.18.101** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -13,6 +13,10 @@ Use `python assets/generators/period_nature.py --check` to verify six profiles p
 ## Vehicles (#1099)
 
 Run `python assets/generators/period_transport.py` after any older travel, atlas, ram or siege generator and repeat with `--check`. It applies the period bindings and retains the original OBJ files used by derivatives including the tarot chariot. The material sources are #1097–1098 and a new original image_gen sailcloth with the prompt in `assets/source/art/period/sailcloth.json`. Both ram scales use the same fitted models.
+
+## Shop boards (#1100)
+
+The two sheets in `src/graphics/ca_period/signs_*.png` are original built-in image_gen illustrations. Their prompts are preserved under `assets/source/art/period`. Painted lettering, scrolling ornament, hand tools and books identify each shop. These boards are period interpretations. Run `python assets/generators/period_signs.py --check` to compare the eight sprite definitions against the saved sheets and names in `HOUSE_HUBS.json`. Earlier sign sources remain archived in place. The isolated `assets/validation_period_scenery/review.py` helper builds a private gallery and review profile. Load its gallery.pk3 with the game, review.ini and review.cfg on CAPATIO for the lineup or MAP03 for street positions. The number keys select groups, arrows cycle rows, Z steps through individual variants, X restores the group, R turns a model and V drops to street level at the houses.
 
 ## Regional horizons (#1095)
 

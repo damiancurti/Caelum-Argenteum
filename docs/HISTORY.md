@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.100** - 2026-12-22.
+Documentation version: **5.18.101** - 2026-12-22.
+
+## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
+
+The eight shop boards in Barracas al Sud use painted lettering, gold borders and individual trade emblems inspired by late nineteenth-century Argentina. Whole-board and individual GZDoom 4.14.2 views showed all eight original category labels and their accents. Checked eight street positions in MAP03 and confirmed the city could save and reload. As an integration check for #1097–1098, a pre-change 5.18.97 Mendoza save acquired 34 building groups and 95 nature model assignments. A second save and reload retained the identical model list.
 
 ## 5.18.100 - Period wagon, steam train, sailing merchant and battering rams (#1099)
 
