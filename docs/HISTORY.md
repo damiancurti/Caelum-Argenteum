@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.88** - 2026-12-22.
+Documentation version: **5.18.89** - 2026-12-22.
+
+## 5.18.89 - Town gestures and wildlife idle motion (#1068)
+
+Visit the tradespeople to see individual hand movements and carried tools. Palomo now tilts his head and preens between conversations. The deterministic town check passed. Private GZDoom 4.14.2 exercised 42 looks and 14 groups twice. All eight Palomo surfaces matched the first 59 source positions. A broad validator reported stale shared actor digests. Mandinga and Zupay source bodies were verified unchanged and dependent provenance was refreshed. Full validation will be rerun.
 
 ## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
 

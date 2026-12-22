@@ -760,13 +760,22 @@ def generate(check):
             emit(OUT / f"sleeve{i}.png", swatches(colors, sleeve=True))
     # Reuse the player's motion reference and sample numbering. Only idle,
     # walking, running, attacks, pain and death are needed by these actors.
+    from town_motion import clips, tool
+    motion, design = clips(JOINTS)
+    emit(OUT / "work.iqm", motion)
+    actions = list(design["poses"])
+    props = actions[:4]
+    for slot in props:
+        emit(OUT / (slot + ".iqm"), tool(Garment, slot))
+    end = design["first"] + design["samples"] * len(actions)
     base = (ROOT / "src/caelum/data/player_motion.modeldef").read_text("utf8")
+    base = base.replace('Animation 0 "motion.iqm"', 'Animation 0 "town/work.iqm"')
     lines = ["Model CaelumTownFigure", "{"]
     for line in base.splitlines()[2:]:
         tokens = line.split()
         if not tokens or tokens[0] == "}":
             continue
-        if tokens[0] == "FrameIndex" and tokens[3] == "0" and int(tokens[4]) >= 101:
+        if tokens[0] == "FrameIndex" and tokens[3] == "0" and int(tokens[4]) >= end:
             break
         if tokens[0] == "Model" and int(tokens[1]) > 8:
             continue
@@ -785,6 +794,26 @@ def generate(check):
     ]
     for idx, name in enumerate(kinds):
         registry.append(f"    const {name.upper()}={idx};")
+    assert len(kinds) == len(design["mapping"])
+    mapping = ", ".join(str(actions.index(a) if a else -1) for a in design["mapping"])
+    registry += [
+        f'    const FIRST={design["first"]};',
+        f'    const SAMPLES={design["samples"]};',
+        f'    const HOLD={design["tics"]};',
+        "    static int Gesture(int role)",
+        "    {",
+        f"        static const int poses[]={{{mapping}}};",
+        f"        return role<0 || role>={len(kinds)}?-1:poses[role];",
+        "    }",
+        "    static String Prop(int role)",
+        "    {",
+        "        switch(Gesture(role))",
+        "        {",
+        *[f'            case {i}: return "{name}.iqm";' for i,name in enumerate(props)],
+        '            default: return "";',
+        "        }",
+        "    }",
+    ]
     caps = ", ".join(str(int(r[2] != "none")) for r in rows)
     registry += [
         "    static bool Hat(int style)",

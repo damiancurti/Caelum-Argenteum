@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.88** - 2026-12-22.
+Documentation version: **5.18.89** - 2026-12-22.
+
+## 5.18.89 - Town gestures and wildlife idle motion (#1068)
+
+Six non-combat town gestures reuse the joint layout of playable characters. Work props follow the right palm, and conversation, movement and combat take priority. Palomo adds 16 head samples after the original 59. Three atlas species use their existing rest timings. The resident generator now supports --palomo-only to avoid unrelated historical mesh drift.
 
 ## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
 

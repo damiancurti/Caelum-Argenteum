@@ -18,3 +18,6 @@ Load a character with a tracked objective, verify the return summary, then turn 
 
 CA1075-01 | 5.18.88 | #1075 | Optional graphics presets and measured siege windows
 Open Graphics presets and compare all three settings from the same view. Verify room visibility, clothing details and combat readability. Restore your preferred settings afterwards.
+
+CA1068-01 | 5.18.89 | #1068 | Town gestures and wildlife idle motion
+Visit the trade hall and compare the three versions of each job. Examine the hammer, file, flask and purse at different angles. Watch Palomo at rest, then converse and return to play. Observe capybara, rhea and guanaco movement.

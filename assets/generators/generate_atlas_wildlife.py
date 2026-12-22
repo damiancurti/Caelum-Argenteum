@@ -255,6 +255,21 @@ def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
                 draw.polygon(screen,fill=tuple(round(c*light) for c in palette[int(color)])+(255,))
             meta=PngImagePlugin.PngInfo();meta.add(b"grAb",struct.pack(">ii",left,78))
             canvas.save(sprite_dir/((species["sprite"] if species else SPRITES[kind])+chr(65+i)+"0.png"),pnginfo=meta)
+    # The four existing rest samples keep their durations. A capybara smells the
+    # ground, a rhea pecks and a guanaco looks around. Bind jaw and skull together.
+    if species is None and kind in ("Capybara", "Rhea", "Guanaco"):
+        ox, oz = {"Capybara": (13, 20), "Rhea": (6, 36), "Guanaco": (12, 39)}[kind]
+        turns = {"Capybara": [(0,0),(-.22,.06),(-.35,-.08),(-.17,0)],
+                 "Rhea": [(0,0),(-.18,.12),(-.42,.08),(-.09,0)],
+                 "Guanaco": [(0,0),(.04,.25),(.07,.07),(-.1,-.19)]}
+        for n, (dip, yaw) in enumerate(turns[kind]):
+            for i, part in enumerate(mesh.parts):
+                if part not in ("head", "jaw"):
+                    continue
+                x, y, z = frames[n][i]
+                x, z = rotate(x, z, ox, oz, dip)
+                x, y = rotate(x, y, ox, 0, yaw)
+                frames[n][i] = (x, y, max(.1,z))
     name=kind.lower()
     binary,_,_=md3(mesh,frames,{"fur":f"models/caelum/fauna/{name}.png"})
     # The reusable exporter labels its original pilot. Name this model correctly.

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.88** - 2026-12-22.
+Documentation version: **5.18.89** - 2026-12-22.
+
+## 5.18.89 - Town gestures and wildlife idle motion (#1068)
+
+Further work includes seated and carrying civilians, deployed guard shifts, drinking and scratching, in-world hand contact and crowd cost review.
 
 ## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
 
