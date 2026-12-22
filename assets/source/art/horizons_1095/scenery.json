@@ -149,6 +149,9 @@
   "cloud_cover": 0.5,
   "wind_scroll": 0.0035,
   "twilight_hours": 0.65,
+  "tree_layers": [2, 5, 10, 12],
+  "tree_distance_scale": 2,
+  "tree_ground_margin": 10,
   "land_height": 1024,
   "land_baseline": 818
 }

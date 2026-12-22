@@ -34,10 +34,10 @@ def skies(sheet, indent=" "):
     return ("\n" + indent).join([f'sky1 = "CAH{view:02d}D", 0', 'sky2 = "CCFAIR", 0', 'doublesky'])
 
 
-def layer(name, source, start, tint, land=False):
+def layer(name, source, start, tint, land=False, distance=1):
     width = ART["width"]
-    height = ART["land_height" if land else "height"]
-    span = 512 if land else 1024
+    height = ART["land_height" if land else "height"] * distance
+    span = 512 / distance if land else 1024
     phase = width // 2 if land else width // 3
     # A reflected second half closes the cylinder without an exposed vertical seam.
     out = [f'Texture "{name}", {width*2}, {height}', '{',
@@ -59,7 +59,10 @@ def bindings():
     for i, (source, start, ground) in enumerate(ART["layers"], 1):
         patch = f"CHBAND{i:02d}"
         lines.append(f'Graphic "{patch}", {ART["width"]}, {ground+12} {{ Patch "graphics/ca_horizon/{source}.png", 0, {-start} }}')
-        lines.extend(layer(f'CAH{i:02d}'+key, patch, ground-ART["land_baseline"], tint, True)
+        # Keep the ground at the same elevation while reducing both angular dimensions.
+        distance = ART["tree_distance_scale"] if i in ART["tree_layers"] else 1
+        anchor = ART["land_baseline"] * distance + (distance - 1) * ART["tree_ground_margin"]
+        lines.extend(layer(f'CAH{i:02d}'+key, patch, ground-anchor, tint, True, distance)
                      for key, tint in ART["light"].items())
     lines.append('Texture "CAHELFL", 2172, 724 { Patch "graphics/ca_horizon/fire.png", 0, 0 }')
     lines.append('Flat "CAHELROK", 256, 256 { XScale 1 YScale 1 WorldPanning Patch "graphics/ca_atlas/CXROCTAL.png", 0, 0 }')
