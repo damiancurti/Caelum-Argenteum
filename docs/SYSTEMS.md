@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.91** - 2026-12-22.
+Documentation version: **5.18.92** - 2026-12-22.
+
+## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
+
+The local player samples existing weather and body data. Visible vapor depends on breathable freezing air, drip frequency on measured wetness, dust on roof and wind shelter. Alternating short-lived marks require wet soft ground or a polar snow flat. Local particles have no collision, gameplay randomness, world actor or saved state.
 
 ## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
 

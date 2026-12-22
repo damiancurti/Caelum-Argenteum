@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.91.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.92.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+A comfort toggle controls local cold breath, wet clothing drips, temporary foot marks and dust.
 
 Explore now includes weapon inspection, with contact cues, directional feedback and first-person handling adjustments.
 

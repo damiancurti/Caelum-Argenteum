@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.91** - 2026-12-22.
+Documentation version: **5.18.92** - 2026-12-22.
 
 ## Armor contact (#1071)
 

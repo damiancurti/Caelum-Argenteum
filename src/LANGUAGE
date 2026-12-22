@@ -9186,3 +9186,9 @@ CA_INSPECT_MAG = "En recámara";
 CA_INSPECT_HAND = "Manos";
 CA_INSPECT_GRIP = "Con guantes";
 CA_INSPECT_BARE = "Descubiertas";
+
+[enu default]
+CA_WEATHER_ART = "Breath, tracks and dust";
+
+[es]
+CA_WEATHER_ART = "Aliento, huellas y polvo";

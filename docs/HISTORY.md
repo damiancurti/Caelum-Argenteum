@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.91** - 2026-12-22.
+Documentation version: **5.18.92** - 2026-12-22.
+
+## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
+
+A comfort toggle controls local cold breath, wet clothing drips, temporary foot marks and dust. GZDoom 4.14.2 ran the isolated CAAT05 weather03 particle comparison. The demonstration places both surface samples with the same lighting and grants no items or weather changes.
 
 ## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
 

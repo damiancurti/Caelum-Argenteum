@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "LANGUAGE",
-  "sha256": "3fdec87d5f10ee608525927e6d7f35e425d70456db325f28695704b89db396fc",
+  "sha256": "cda212c1217a7f034f2cd8ced845992721373605397b27c4c440d7ce9e944b1d",
   "entries": {
     "CA_ABILITY_USED_SUCCESSFULLY": {"enu":[[610,610]],"default":[[610,610]],"es":[[1305,1305]]},
     "CA_ABSENT_THEFT_FOUND": {"enu":[[7045,7045]],"default":[[7045,7045]],"es":[[7047,7047]]},
@@ -3980,6 +3980,7 @@
     "CA_WEAPON_TYPE_SWORD": {"enu":[[867,867]],"default":[[867,867]],"es":[[1562,1562]]},
     "CA_WEAPON_TYPE_UTILITY_STAFF": {"enu":[[5512,5512]],"default":[[5512,5512]],"es":[[5515,5515]]},
     "CA_WEAPON_TYPE_WAR_AXE": {"enu":[[878,878]],"default":[[878,878]],"es":[[1573,1573]]},
+    "CA_WEATHER_ART": {"enu":[[9191,9191]],"default":[[9191,9191]],"es":[[9194,9194]]},
     "CA_WEATHER_CALM": {"enu":[[4256,4256]],"default":[[4256,4256]],"es":[[4277,4277]]},
     "CA_WEATHER_CAMPAIGN": {"enu":[[4253,4253]],"default":[[4253,4253]],"es":[[4274,4274]]},
     "CA_WEATHER_E": {"enu":[[4265,4265]],"default":[[4265,4265]],"es":[[4286,4286]]},

@@ -7371,6 +7371,7 @@ class CaelumPlayer : DoomPlayer
     {return health>0 && Super.CanTouchItem(item);}
 
     transient CaelumSoundscape Soundscape;
+    transient CaelumWeatherVisuals ExposureArt;
     override void Tick()
     {
         if(ProfileDeparted || SessionIdentityPending)return;
@@ -7386,6 +7387,11 @@ class CaelumPlayer : DoomPlayer
         CaelumRacialAbilityRules.Guard(self);
         CaelumDamageFeedback.EnsureRevision(self);
         CaelumBreathing.UpdateSound(self);
+        if(consoleplayer>=0 && players[consoleplayer].mo==self)
+        {
+            if(ExposureArt==null)ExposureArt=new("CaelumWeatherVisuals");
+            ExposureArt.Step(self);
+        }
         CaelumCarbineWorld.Restore(self);
         CaelumTarotDeckRules.EnsureLegacy(self);
         EnsureCurrentAttributeBalance();

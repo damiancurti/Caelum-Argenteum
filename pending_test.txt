@@ -27,3 +27,6 @@ Listen in the mansion, sewers, port and countryside. Cross a doorway both ways a
 
 CA1071-01 | 5.18.91 | #1071 | Inspect equipment and localize first-person impact feedback
 Inspect a shotgun and gloves in Explore, fire both guns and reload. Take localized hits in cloth, leather and metal and absorb a strike. Check timing, contact, sound and readability.
+
+CA1069-01 | 5.18.92 | #1069 | Render cold breath, droplets, soft-ground tracks and sheltered dust
+Enable the comfort option, walk on wet grass, polar snow and dry wood, go indoors and underwater and disable the option. Check cold exhalation and compare both sole samples in the private scene.

@@ -1,6 +1,6 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.91** - 2026-12-22.
+Documentation version: **5.18.92** - 2026-12-22.
 
 5.18.82/#1065 chart review pending.
 5.18.79–81 accepted (#1057/59/60). #1063 publishes approved versions on merge.
