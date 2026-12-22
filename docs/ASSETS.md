@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.95** - 2026-12-22.
+Documentation version: **5.18.96** - 2026-12-22.
+
+## Greater Buenos Aires inset (#1093)
+
+The AMBA enlargement fills the space between the Caelith and Malvinas plates. The compass rose moves to the Argentine Sea. The riverfront, Riachuelo, bridge and street hatching are original schematic artwork. The four local pins share a north-up projection from the existing south/west coordinates. The national locator uses the same center at country scale. Other mainland symbols use separate display positions adjusted to fit the coast and border. The crossing follows the two linked bank markers. The display schema in `assets/campaign/travel_chart.json` is now revision 2. No saved data changed.
+
+Run `python assets/validation_travel_chart/check_positions.py` to verify land, river, scale and frame boundaries. In an isolated chart profile, `event qa_pins` exercises the mouse targets and AMBA keyboard traversal.
 
 ## Town tools and necklaces (#1089)
 

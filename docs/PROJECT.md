@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.95** - 2026-12-22.
+Documentation version: **5.18.96** - 2026-12-22.
+
+## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
+
+The AMBA circle cycles through the four regional destinations. Local legs stay within the enlargement. Routes to the Pampas use the national locator. Transits between distant plates bypass the inset. Marker positions and the compass change only on the chart. The campaign coordinates, 160 travel links, climate assignments and distances are unchanged.
 
 ## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
 

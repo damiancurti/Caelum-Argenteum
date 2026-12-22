@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.95** - 2026-12-22.
+Documentation version: **5.18.96** - 2026-12-22.
+
+## 5.18.96 - Separate Greater Buenos Aires on the travel chart (#1093)
+
+The travel chart circles Greater Buenos Aires and enlarges its four destinations beside the national map. Click a point directly or click the circle to cycle through them. The deterministic chart check and geographic bounds passed. GZDoom 4.14.2 registered all 80 click targets and all four circle and arrow selections. Isolated previews covered local travel, the route to the Posta and the blocked crossing to Barracas.
 
 ## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
 
