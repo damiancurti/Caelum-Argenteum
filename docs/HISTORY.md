@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.94** - 2026-12-22.
+Documentation version: **5.18.95** - 2026-12-22.
+
+## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
+
+When approached, terrestrial animals now run with a distinct gait. They can still walk and chew, graze or peck at rest. Two bakes produced identical assets. All 19 terrestrial meshes retained their previous 12 poses, UVs and faces. Checks covered 27 class bindings, 480 domestic sheets and 3,840 directions. In a private GZDoom 4.14.2 session all nine trios entered Run through Observe. Samples recorded movement, rest and walking.
 
 ## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
 

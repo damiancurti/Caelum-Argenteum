@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.94** - 2026-12-22.
+Documentation version: **5.18.95** - 2026-12-22.
 
 ## Town tools and necklaces (#1089)
 
@@ -276,10 +276,12 @@ The bay coat, dark mane and tack follow the existing transport paintings. The st
 
 
 ## Native wildlife of the atlas
+
+The three wildlife exporters share `assets/generators/wildlife_gait.py` (#1090). All 19 mobile terrestrial profiles preserve the first twelve MD3 frames and append M through X. Forelegs and hind legs pivot at separate joints, with a lead foot and two suspension phases. Ground birds alternate feet. Head and jaw share the neck correction. The domestic baker supplies eight directions per pose and coat. Use `python assets/validation_native_wildlife/gaits.py` to check the state bindings and contact cycle. Use `python assets/validation_domestic_fauna/check.py` for the domestic poses, mouth, sprite sheets and homes. The optional `gaits.zs` gallery is separate from the game.
 The domestic series in `assets/campaign/DOMESTIC_FAUNA.json` adds three dog silhouettes (village dog, greyhound and mastiff), two cats (short-haired and Angora), three pigeons (rock, pouter and fantail) and four livestock profiles (ewe, ram, cow and pig). Each dog, cat and pigeon profile has two coat or plumage palettes. The original mesh generator sculpts eye sockets, toes or cloven hooves, mouth surfaces and breed-specific features. The shared exporter articulates the head, jaw and limbs. Run `python assets/generators/generate_domestic_fauna.py` to rebuild the meshes, skin atlases, runtime classes and eight-facing sprite sheets. Gallery stations 13–32 show the shipped models and skins. Page Up and Page Down select adjacent animals. J and K fix the closed and open mouth.
 
 
-Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, a locally authored texture and twelve matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
+Three original procedural meshes depict Hydrochoerus hydrochaeris (capybara), Rhea americana (greater rhea), and Lama guanicoe (guanaco). Each has four idle poses, eight walking poses, twelve running poses, a locally authored texture and twenty-four matching fallback sprites. Their environmental actors retain their home and local movements in the hub save. The habitat catalogue places six animals per map across 25 terrestrial destinations. The animals have no combat or loot role.
 
 
 ## Regional planting along the atlas

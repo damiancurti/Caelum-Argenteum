@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.94** - 2026-12-22.
+Documentation version: **5.18.95** - 2026-12-22.
+
+## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
+
+When Observe already selects a retreat, an animal with a Run state uses it. Four physical steps span twelve tics, preserving the walk's step interval, distance, random draws and roaming radius. The other animals continue to swim or fly as before. No new save fields are required.
 
 ## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
 

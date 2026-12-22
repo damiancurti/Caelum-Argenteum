@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.94** - 2026-12-22.
+Documentation version: **5.18.95** - 2026-12-22.
+
+## 5.18.95 - Animate running for terrestrial wildlife and domestic animals (#1090)
+
+Await author review of #1090 in the private test build.
 
 ## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
 
