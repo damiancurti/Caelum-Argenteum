@@ -62,6 +62,12 @@ class CaelumInteractiveFolkloreActor : CaelumFolkloreCombatActor abstract
     }
 }
 
+class CaelumPalomoIdle : Object
+{
+    const GESTURE=16;
+    const CYCLE=48;
+}
+
 class CaelumPalomo : CaelumInteractiveFolkloreActor
 {
     override bool IsTarotDeity(){return true;}
@@ -283,6 +289,11 @@ class CaelumPalomo : CaelumInteractiveFolkloreActor
         bool moving = Vel.X * Vel.X + Vel.Y * Vel.Y > 0.01;
         State wanted = !moving ? idleVisual : MerchantReturningHome ? runVisual : walkVisual;
         if (!InStateSequence(CurState, wanted)) SetState(wanted);
+        if(!moving && InStateSequence(CurState,idleVisual))
+        {
+            int gesture=(level.time/4)%CaelumPalomoIdle.CYCLE;
+            Frame=gesture<CaelumPalomoIdle.GESTURE?2+gesture:CurState.Frame;
+        }
     }
 
     override void Tick()

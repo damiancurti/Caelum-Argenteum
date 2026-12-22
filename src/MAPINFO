@@ -126,7 +126,9 @@ map MAP03 "$CA_MAP06_NAME"
 {
     UnFreezeSinglePlayerConversations
     music = "CA_MUS04_PORT"
-    sky1 = "CABASKY", 0
+    sky1 = "CAH01D", 0
+    sky2 = "CCFAIR", 0
+    doublesky
     nointermission
     cluster = 434
 }
@@ -135,7 +137,9 @@ map TCOAST "$CA_MAP07_NAME"
 {
     UnFreezeSinglePlayerConversations
     music = "CA_MUS05_COAST"
-    sky1 = "CABASKY", 0
+    sky1 = "CAH06D", 0
+    sky2 = "CCFAIR", 0
+    doublesky
     nointermission
     cluster = 434
 }

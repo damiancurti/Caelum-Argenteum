@@ -107,7 +107,7 @@ class CaelumFirstPersonShield : Object play
         restart=restart || handChanged;
         // Al cargar un bloqueo sostenido, reconstruye I directamente: no repite H.
         String poseRole = blocking && (!Initialized || missing || handChanged) ? "Hold" : role;
-        vector2 position = blocking ? (160,100) : (82 + baseView.x,45 + lower);
+        vector2 position = blocking ? (160,100+CaelumHandlingData.Deflection(user)) : (82 + baseView.x,45 + lower);
         Place(user, BODY_LAYER, Pose(Family(item.ItemType), poseRole), position, restart);
         String handRole=blocking && handChanged?"Hold":poseRole;
         Place(user, HAND_LAYER, CaelumAppearanceHands.Resolve(user,"Shield_"..handRole,
