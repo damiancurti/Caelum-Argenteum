@@ -70,6 +70,10 @@ static class Check
             string folder = Path.GetFullPath(args[2]);
             string index = Path.Combine(folder, Updates.IndexName);
             string before = u.Current;
+            string report = u.LocalReport();
+            Assert(report.Contains(before) && report.Contains("caelum_argenteum.ipk3")
+                   && !report.Contains(root) && !report.Contains("latest.log") && !report.Contains("gzdoom.ini"),
+                   "local report contains only portable observations");
             if (args[0] == "delta")
             {
                 var channel = new Feed(root, folder);

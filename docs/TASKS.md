@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.86** - 2026-12-21.
+Documentation version: **5.18.87** - 2026-12-21.
+
+## 5.18.87 - Returning player summary and local diagnostics (#1073)
+
+The illustrated pages are available in play. Native engine loading screens and extended bilingual, remapping and accessibility review remain open.
 
 ## 5.18.86 - Illustrated personal chronicle (#1076)
 

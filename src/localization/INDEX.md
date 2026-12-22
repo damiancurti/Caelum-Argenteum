@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `e475bad48bcb30ceb344f29598e544ac19f65879eac44b92eb6e67191de08ed8`. Locations include every definition; the last one per language wins.
+SHA-256: `3ff04fcaa2eb02fcec5b8437d4f6ea96629e2f9fae4c644b9ba2f9a73bbfa50c`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -178,6 +178,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_RACIAL | 2 | CA_RACIAL_ANIMA | CA_RACIAL_UNAVAILABLE |
 | CA_RALLY | 1 | CA_RALLY_CAST | CA_RALLY_CAST |
 | CA_READING | 1 | CA_READING_DESK | CA_READING_DESK |
+| CA_RECAP | 9 | CA_RECAP_AUTO | CA_RECAP_TITLE |
 | CA_RECIPE | 18 | CA_RECIPE_CANCEL | CA_RECIPE_UNREAD |
 | CA_REDEMPTION | 1 | CA_REDEMPTION_CAST | CA_REDEMPTION_CAST |
 | CA_REGION | 1 | CA_REGION_PREPARING | CA_REGION_PREPARING |

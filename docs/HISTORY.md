@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.86** - 2026-12-21.
+Documentation version: **5.18.87** - 2026-12-21.
+
+## 5.18.87 - Returning player summary and local diagnostics (#1073)
+
+Loading a save shows a short, optional summary. Exploration offers an illustrated refresher. Comfort options include dialogue contrast and the engine subtitle font. The refreshed launcher can preview and save a local report. Private GZDoom 4.14.2 save/load and illustrated menu captures passed. The launcher passed 26 Windows checks including the report allowlist test.
 
 ## 5.18.86 - Illustrated personal chronicle (#1076)
 

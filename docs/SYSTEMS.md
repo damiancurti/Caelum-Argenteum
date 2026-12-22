@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.86** - 2026-12-21.
+Documentation version: **5.18.87** - 2026-12-21.
+
+## 5.18.87 - Returning player summary and local diagnostics (#1073)
+
+The return card uses the notification duration and displays the current location, tracked or active quest and personal reserves. Read the existing prologue and binding-aware guidance in Exploration. Conversation recall uses the chronicle. Diagnostics list only validated release, basic system and engine numbers and required package sizes. They never copy logs, settings or saves, and require a separate confirmation to write a local file.
 
 ## 5.18.86 - Illustrated personal chronicle (#1076)
 

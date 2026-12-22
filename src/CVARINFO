@@ -100,6 +100,8 @@ user int ca_calendar_detail = 0;
 
 // Cada entrada conserva su propia vida restante en segundos.
 user float ca_notification_seconds = 8.0;
+user bool ca_resume_summary = true;
+user bool ca_conversation_contrast = false;
 
 // Filtros locales del diario; no son progreso guardado.
 user int ca_journal_quest_kind = 0;

@@ -9114,3 +9114,25 @@ CA_LIFE_CH7 = "Former portraits";
 
 [es]
 CA_LIFE_CH7 = "Retratos anteriores";
+
+[enu default]
+CA_RECAP_TITLE = "Journey so far";
+CA_RECAP_AUTO = "Show a summary after loading";
+CA_RECAP_DARK = "High contrast dialogue background";
+CA_RECAP_SPEECH = "Alternate subtitle font";
+CA_RECAP_TIPS = "Field advice";
+CA_RECAP_MORE = "Enter   ·   Advice and controls";
+CA_RECAP_REST = "No active assignment recorded";
+CA_RECAP_RES = "Health %d   ·   Hunger %.0f   ·   Thirst %.0f   ·   Sleep %.0f";
+CA_RECAP_GUIDE = "Explore the travel chart and personal chronicle from the Exploration menu.";
+
+[es]
+CA_RECAP_TITLE = "Resumen del viaje";
+CA_RECAP_AUTO = "Mostrar resumen al cargar";
+CA_RECAP_DARK = "Fondo oscuro en los diálogos";
+CA_RECAP_SPEECH = "Tipografía alternativa de subtítulos";
+CA_RECAP_TIPS = "Consejos de viaje";
+CA_RECAP_MORE = "Enter   ·   Consejos y controles";
+CA_RECAP_REST = "Sin encargos activos registrados";
+CA_RECAP_RES = "Salud %d   ·   Hambre %.0f   ·   Sed %.0f   ·   Sueño %.0f";
+CA_RECAP_GUIDE = "Abrí la carta de viajes y la crónica personal desde el menú Explorar.";
