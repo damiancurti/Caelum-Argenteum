@@ -778,6 +778,13 @@ class CaelumDebugOverlay : EventHandler
         // the reliable owner for ordinary player kills, including LineAttack.
         // Inflictor remains a fallback for actors without a combat target.
         Actor killOwner = GetRecordedDamageOwner(dead);
+        // El blanco de una criatura no demuestra quién la mató. Sólo se anotan daños atribuidos.
+        let author=CaelumPlayer(killOwner);
+        if(author!=null && author!=dead && !(dead is 'PlayerPawn') && (dead.bIsMonster || dead is 'CaelumAtlasWildlife' || dead is 'CaelumAnchoredResident'))
+        {
+            let personal=CaelumChartRoute.Record(author);
+            if(personal!=null)personal.RecordChronicleDeath(dead);
+        }
         if (killOwner == null)
         {
             killOwner = dead.Target;

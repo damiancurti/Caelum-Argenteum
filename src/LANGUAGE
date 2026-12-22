@@ -9050,3 +9050,67 @@ CA_LEDGER_OFF = "Selección";
 CA_LEDGER_EMPTY = "Sin equipo comparable";
 CA_LEDGER_NOTE = "Peso y estado";
 CA_LEDGER_PACK = "Todas las pertenencias";
+
+[enu default]
+CA_LIFE_TITLE = "Personal chronicle";
+CA_LIFE_CH0 = "The traveller";
+CA_LIFE_CH1 = "Land and paths";
+CA_LIFE_CH2 = "Acquaintances";
+CA_LIFE_CH3 = "Decisions and rewards";
+CA_LIFE_CH4 = "Encounters and losses";
+CA_LIFE_CH5 = "Allegiances";
+CA_LIFE_CH6 = "Reminiscences";
+CA_LIFE_TODAY = "Days elapsed";
+CA_LIFE_REGISTER = "Places visited";
+CA_LIFE_OWN = "Health";
+CA_LIFE_TITLE2 = "Tarot cards";
+CA_LIFE_CHANGES = "Changes of appearance";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victory";
+CA_LIFE_LOSE = "Defeat";
+CA_LIFE_FREE = "Recovered";
+CA_LIFE_RUN = "Under observation";
+CA_LIFE_REWARD = "Reward received";
+CA_LIFE_NONE = "No entry yet";
+CA_LIFE_LOSS = "Deaths attributed to you";
+CA_LIFE_MEMBER = "Member";
+CA_LIFE_MARGIN = "Left / right   ·   Chapters       Up / down   ·   Read";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Day";
+CA_LIFE_KNOW = "Encounters";
+CA_LIFE_UNNAMED = "Unidentified";
+
+[es]
+CA_LIFE_TITLE = "Crónica personal";
+CA_LIFE_CH0 = "El viajero";
+CA_LIFE_CH1 = "Tierras y caminos";
+CA_LIFE_CH2 = "Personas conocidas";
+CA_LIFE_CH3 = "Decisiones y recompensas";
+CA_LIFE_CH4 = "Encuentros y pérdidas";
+CA_LIFE_CH5 = "Lealtades";
+CA_LIFE_CH6 = "Recuerdos";
+CA_LIFE_TODAY = "Días transcurridos";
+CA_LIFE_REGISTER = "Lugares visitados";
+CA_LIFE_OWN = "Salud";
+CA_LIFE_TITLE2 = "Cartas del Tarot";
+CA_LIFE_CHANGES = "Cambios de aspecto";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victoria";
+CA_LIFE_LOSE = "Derrota";
+CA_LIFE_FREE = "Recuperada";
+CA_LIFE_RUN = "En curso";
+CA_LIFE_REWARD = "Recompensa recibida";
+CA_LIFE_NONE = "Sin anotaciones todavía";
+CA_LIFE_LOSS = "Muertes atribuidas a vos";
+CA_LIFE_MEMBER = "Miembro";
+CA_LIFE_MARGIN = "Izq. / der.   ·   Capítulos       Arriba / abajo   ·   Leer";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Día";
+CA_LIFE_KNOW = "Encuentros";
+CA_LIFE_UNNAMED = "Sin identificar";
+
+[enu default]
+CA_LIFE_CH7 = "Former portraits";
+
+[es]
+CA_LIFE_CH7 = "Retratos anteriores";

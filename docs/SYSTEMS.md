@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.85** - 2026-12-21.
+Documentation version: **5.18.86** - 2026-12-21.
+
+## 5.18.86 - Illustrated personal chronicle (#1076)
+
+The journal reads local saved knowledge. Previous portraits are kept on committed edits. New death counts use the recorded player damage owner, exclude player victims and never infer responsibility from a monster target. Revision 1 starts with no invented prior portraits or casualties. Barracas requires a visit and an observed battle. Honors use recorded quest rewards.
 
 ## 5.18.85 - Personal inventory search and protected sales (#1074)
 

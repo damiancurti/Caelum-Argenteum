@@ -17,7 +17,7 @@ class CaelumExplorationNavigation : Object ui
     }
     static bool IsShortcut(String command)
     {
-        return command~=="ca_ledger" || command~=="ca_chart" || command~=="ca_exploration" || command~=="ca_inventory_open" || command~=="ca_world_open"
+        return command~=="ca_ledger" || command~=="ca_life" || command~=="ca_chart" || command~=="ca_exploration" || command~=="ca_inventory_open" || command~=="ca_world_open"
             || command~=="ca_keys_open" || command~=="ca_missions_open"
             || command~=="showpop 1" || command~=="showpop 2" || command~=="showpop 3";
     }
@@ -60,6 +60,8 @@ class CaelumExplorationNavigation : Object ui
     {
         if(command~=="ca_ledger")
         {if(Available() && CaelumLedgerMenu(Menu.GetCurrentMenu())==null)Menu.SetMenu("CaelumLedgerMenu");return true;}
+        if(command~=="ca_life")
+        {if(Available() && CaelumLifeMenu(Menu.GetCurrentMenu())==null)Menu.SetMenu("CaelumLifeMenu");return true;}
         if(command~=="ca_chart")
         {if(Available() && CaelumChartMenu(Menu.GetCurrentMenu())==null)Menu.SetMenu("CaelumChartMenu");return true;}
         if(command~=="ca_exploration")

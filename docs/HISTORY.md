@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.85** - 2026-12-21.
+Documentation version: **5.18.86** - 2026-12-21.
+
+## 5.18.86 - Illustrated personal chronicle (#1076)
+
+Read Personal chronicle under Exploration. Its eight chapters include current and prior portraits, visited places, known people, choices, encounters, affiliations and recorded conversations. Private GZDoom 4.14.2 rendered all eight chapters after a save/load cycle with an isolated fixture. The 80 visits, one prior portrait, death and dialogue entry were fixture data. Earlier conversations without a saved key cannot be reconstructed.
 
 ## 5.18.85 - Personal inventory search and protected sales (#1074)
 

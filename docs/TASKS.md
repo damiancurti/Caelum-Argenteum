@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.85** - 2026-12-21.
+Documentation version: **5.18.86** - 2026-12-21.
+
+## 5.18.86 - Illustrated personal chronicle (#1076)
+
+Check two characters, authored encounters and bilingual legibility in the field.
 
 ## 5.18.85 - Personal inventory search and protected sales (#1074)
 
