@@ -63,3 +63,6 @@ Use the private gallery. Select shrubs with 0 inside the patio. Compare the full
 
 CA1106-01 | 5.18.103 | #1106 | Open storefronts for the commercial streets of Barracas
 Use the private Barracas street preview. Cycle through a main street, a narrow street and the municipal courtyard using the arrows. Walk in and out of an open shop. Check sign visibility, the counter and the merchant interaction.
+
+CA1107-01 | 5.18.104 | #1107 | Realistic port uniforms, rat fur and 3D art guidance
+In the private patio press F1 for the port guards and F2 for giant rats. Compare the old material at left with the current one at right. Use the arrows for faces, equipment or poses, Z for a close view, R to turn and X to compare again. Inspect an active guard in Barracas and a moving rat in the sewers. Check the skin, wool, fur direction and the absence of painted stripes.

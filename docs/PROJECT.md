@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.103** - 2026-12-22.
+Documentation version: **5.18.104** - 2026-12-22.
+
+## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
+
+Hardware materials follow the same bind-pose coordinates through the existing troop and rat frames. Updated references cover both guard equipment sets, the idle jaw, movement, bite, rest and falls. The software sprites, body vertices, animation samples, AI, faction and combat rules remain unchanged.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 

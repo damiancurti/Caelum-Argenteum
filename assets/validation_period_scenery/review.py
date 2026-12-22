@@ -50,14 +50,50 @@ def catalogue():
         yield '}'
 
 
+def figures():
+    # Both sides share the production meshes. The left points at an unbound
+    # copy of the original diffuse image and the right uses the game material.
+    root=HERE.parents[1]/'src/models/caelum'
+    groups=[
+        [('troops',f'uniform{i}_{weapon}',f'uniform{i}',pose)
+         for i in range(4) for weapon,pose in [('blade',0),('rifle',18)]],
+        [('creatures/rat',stem,skin,frame) for stem,skin,frame in
+         [('rat_idle_jaw','ratga',0),('rat_idle_jaw','ratga',2),('ratgb','ratgb',0),
+          ('ratgd','ratgd',0),('ratge','ratge',0),('slrta','slrta',0),('ratgm','ratgm',0)]],
+    ]
+    aliases={}
+    classes=[]
+    models=[]
+    calls=[]
+    for category,items in enumerate(groups,10):
+        count=len(items)
+        calls.append(f'if(category=={category}) {{ page=(page+{count})%{count};')
+        for j,(folder,stem,skin,pose) in enumerate(items):
+            old='prior_'+skin+'.png'
+            aliases[f'models/caelum/{folder}/{old}']=(root/folder/(skin+'.png')).read_bytes()
+            for prefix,texture in [('Before',old),('After',skin+'.png')]:
+                cls=f'{prefix}{category}Test{j}'
+                classes.append(f'class {cls} : PeriodPiece {{}}')
+                mesh=stem if prefix=='Before' else 'woven_'+stem
+                models.append(f'Model {cls} {{ Path "models/caelum/{folder}" Model 0 "{mesh}.md3" '
+                              f'Skin 0 "{texture}" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 {pose} }}')
+            calls.append(f'if(page=={j})Compare(user,"Before{category}Test{j}","After{category}Test{j}");')
+        calls.append('}')
+    return aliases,'\n'.join(classes),'\n'.join(models),'\n'.join(calls)
+
+
 def prepare(out, initial=8):
     out=Path(out)
     out.mkdir(parents=True,exist_ok=False)
     code=(HERE/'viewer.zs').read_text('utf8').replace('// GENERATED','\n'.join(catalogue()))
+    aliases,classes,models,commands=figures()
+    code=code.replace('// FIGURES',commands)+'\n'+classes+'\n'
     with ZipFile(out/'gallery.pk3','w') as archive:
+        for path,blob in aliases.items():
+            archive.writestr(ZipInfo(path),blob)
         for file,data in [('ZSCRIPT',code),('MAPS/CAPATIO.WAD',room()),
              ('MAPINFO','GameInfo { AddEventHandlers="PeriodQA" }\nmap CAPATIO "Patio de muestras" { sky1="CAH02D",0 sky2="CCFAIR",0 doublesky music="" }\n'),
-             ('MODELDEF','Model PeriodPiece { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }\n')]:
+             ('MODELDEF','Model PeriodPiece { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }\n'+models+'\n')]:
             archive.writestr(ZipInfo(file),data)
     (out/'review.ini').write_text(
         '[GlobalSettings]\nsnd_mastervolume=0.05\ni_soundinbackground=true\n'
@@ -65,7 +101,7 @@ def prepare(out, initial=8):
         'vid_activeinbackground=true\nvid_lowerinbackground=false\nvid_maxfps=60\n'
         'language=es\nr_models=true\n',encoding='ascii')
     cfg=['vid_maxfps 60','crosshair 0','screenblocks 12','r_drawplayersprites false','con_notifytime 3']
-    for i,key in enumerate(list('12345678')+['rightarrow','leftarrow','z','x','r','v','0'],1):
+    for i,key in enumerate(list('12345678')+['rightarrow','leftarrow','z','x','r','v','0','F1','F2'],1):
         cfg.append(f'bind {key} "netevent qa_show {i}"')
     cfg.append(f'wait 70;netevent qa_show {initial}')
     (out/'review.cfg').write_text('\n'.join(cfg)+'\n',encoding='ascii')

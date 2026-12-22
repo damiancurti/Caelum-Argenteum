@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.103** - 2026-12-22.
+Documentation version: **5.18.104** - 2026-12-22.
+
+## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
+
+The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture. GZDoom 4.14.2 showed the earlier and current diffuse treatments side by side. The initial material pass exposed lighting values in the V coordinate. Restoring surface coordinates removed the strong stripes on the coat and rat. The guard blade and rifle poses and several rat poses were checked in isolation. No siege frame-rate or software-renderer acceptance is claimed. Full project validation passed for 5.18.104. Verified that the 24 derived MD3 files retain all non-UV bytes across 306 frames. Saw three native defenders in CAH001 and native sewer rats in MAP02. On reload a previous Barracas save gained the same 64 shops exactly once, retaining 160 residences. The author liked the rat surface and requested a follow-up on the jaw motion. Guard face and sword grip revision requested in #1110.
 
 ## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
 

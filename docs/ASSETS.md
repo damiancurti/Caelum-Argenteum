@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.103** - 2026-12-22.
+Documentation version: **5.18.104** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -25,6 +25,10 @@ The new shared shrub uses the approved narrow olive leaves, pale stems and the d
 ## Shop architecture (#1106)
 
 Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
+
+## Port uniforms and giant rat surfaces (#1107)
+
+Run `python assets/generators/port_materials.py` after the original troop, creature and attack generators. Repeat with `--check`. The registered MD3 derivatives keep the original topology and poses, replacing only the UV data. The rat uses the original sculpt coordinates with a split dye cell for the ears and tail. The guards have a separate garment and skin chart. Their upper material atlas reuses the player weave from #1046. Weapon and shield UV regions and dyes are retained with a weathered surface pass. The added study uses original built-in image_gen artwork and the prompt in `assets/source/art/period/portstudy.json`. Four uniform skins and all fourteen rat skins use the detail passes in hardware. See SPRITE_ART_DIRECTION for the shared brief. In the private review helper press F1 for guards, F2 for rats, 0 for shrubs and 1–8 for the preceding groups.
 
 ## Regional horizons (#1095)
 

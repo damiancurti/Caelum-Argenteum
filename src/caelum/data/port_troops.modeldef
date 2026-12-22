@@ -1,7 +1,7 @@
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform0_blade.md3"
+    Model 0 "woven_uniform0_blade.md3"
     Skin 0 "uniform0.png"
     Scale 0.809195 0.809195 0.809195
     CorrectPixelStretch
@@ -41,7 +41,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform0_rifle.md3"
+    Model 0 "woven_uniform0_rifle.md3"
     Skin 0 "uniform0.png"
     Scale 0.809195 0.809195 0.809195
     CorrectPixelStretch
@@ -64,7 +64,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform0_blade.md3"
+    Model 0 "woven_uniform0_blade.md3"
     Skin 0 "uniform0.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -86,7 +86,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform0_rifle.md3"
+    Model 0 "woven_uniform0_rifle.md3"
     Skin 0 "uniform0.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -104,7 +104,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform1_blade.md3"
+    Model 0 "woven_uniform1_blade.md3"
     Skin 0 "uniform1.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -126,7 +126,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform1_rifle.md3"
+    Model 0 "woven_uniform1_rifle.md3"
     Skin 0 "uniform1.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -144,7 +144,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform2_blade.md3"
+    Model 0 "woven_uniform2_blade.md3"
     Skin 0 "uniform2.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -166,7 +166,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform2_rifle.md3"
+    Model 0 "woven_uniform2_rifle.md3"
     Skin 0 "uniform2.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -184,7 +184,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform3_blade.md3"
+    Model 0 "woven_uniform3_blade.md3"
     Skin 0 "uniform3.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch
@@ -206,7 +206,7 @@ Model CaelumPortDefender
 Model CaelumPortDefender
 {
     Path "models/caelum/troops"
-    Model 0 "uniform3_rifle.md3"
+    Model 0 "woven_uniform3_rifle.md3"
     Skin 0 "uniform3.png"
     Scale 0.977011 0.977011 0.977011
     CorrectPixelStretch

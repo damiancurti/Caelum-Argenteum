@@ -134,6 +134,31 @@ class PeriodQA : EventHandler
         Console.Printf("Sin vista libre para este arbusto.");
     }
 
+    void Compare(Actor user,class<Actor> original,class<Actor> updated)
+    {
+        bool rat=category==11;
+        double gap=rat?151:92;
+        bool closeup=selection>=0;
+        double angle=(rat?119:164)+rotation;
+        double distance=rat?(closeup?171:326):(closeup?89:201);
+        double bearing=closeup?0.:atan2(gap,distance);
+        if(!closeup)
+        {
+            pieces[0]=Actor.Spawn(original,(0,gap,0),NO_REPLACE);
+            pieces[0].Angle=angle+bearing;
+        }
+        pieces[1]=Actor.Spawn(updated,(0,closeup?0:-gap,0),NO_REPLACE);
+        pieces[1].Angle=angle-bearing;
+        user.Vel=(0,0,0);
+        user.bNoGravity=true;
+        double height=rat?61:(closeup?136:91);
+        user.SetOrigin((-distance,0,height-42),false);
+        user.Angle=0;
+        user.Pitch=rat?6:0;
+        user.ClearInterpolation();
+        Console.Printf("%s %d  %s",rat?"Rata":"Guardia",page+1,closeup?"Actual":"Antes / Actual");
+    }
+
     override void NetworkProcess(ConsoleEvent e)
     {
         if(e.Name!="qa_show")return;
@@ -161,9 +186,9 @@ class PeriodQA : EventHandler
             if(pieces[i])pieces[i].Destroy();
             pieces[i]=null;
         }
-        if((cmd>=1 && cmd<=8) || cmd==15)
+        if((cmd>=1 && cmd<=8) || (cmd>=15 && cmd<=17))
         {
-            category=cmd==15?9:cmd;
+            category=cmd>=15?cmd-6:cmd;
             selection=-1;
             page=0;
             rotation=0;
@@ -178,5 +203,6 @@ class PeriodQA : EventHandler
         if(cmd==12)selection=-1;
         if(cmd==13)rotation+=30;
         // GENERATED
+        // FIGURES
     }
 }
