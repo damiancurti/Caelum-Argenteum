@@ -30,6 +30,7 @@ class CaelumWorldPropAppearance : StaticEventHandler
         if(item is 'CA454Facade31800')
         {
             int look=SiteForm(item.Pos,6);
+            item.Scale=(1,1.2);
             item.A_ChangeModel('None',0,"models/caelum/architecture/period",Name(String.Format("town%d.obj",look)));
             return;
         }
@@ -61,7 +62,7 @@ class CaelumWorldPropAppearance : StaticEventHandler
     {
         // Una sola instalación por mapa, incluido un mapa anterior restaurado.
         let hubEvents=CaelumHouseHubEvents(EventHandler.Find("CaelumHouseHubEvents"));
-        if(hubEvents!=null && hubEvents.StreetArtRevision<1)
+        if(hubEvents!=null && hubEvents.StreetArtRevision<2)
         {
             if(event.IsSaveGame || event.IsReopen)
             {
@@ -69,8 +70,8 @@ class CaelumWorldPropAppearance : StaticEventHandler
                 Actor facade;
                 while((facade=Actor(facades.Next()))!=null)Apply(facade);
             }
-            CaelumStreetArchitecture.Place();
-            hubEvents.StreetArtRevision=1;
+            if(hubEvents.StreetArtRevision<1)CaelumStreetArchitecture.Place();
+            hubEvents.StreetArtRevision=2;
         }
         let marks=ThinkerIterator.Create("CaelumWorldArtRevision");
         if(marks.Next()!=null)return;
