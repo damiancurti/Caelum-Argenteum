@@ -16,6 +16,7 @@ class CaelumAtlasWildlife : Actor
     void Observe()
     {
         if(Rest>0){Rest--;return;}
+        bool fleeing=false;
         Angle+=WildlifeRoll(-60,60);
         for(int p=0;p<MAXPLAYERS;p++)
         {
@@ -24,11 +25,14 @@ class CaelumAtlasWildlife : Actor
             if(away.Length()>0 && away.Length()<RangeFromHome())
             {
                 Angle=VectorAngle(away.X,away.Y);
+                fleeing=true;
                 break;
             }
         }
         Steps=WildlifeRoll(12,36);
-        SetStateLabel("Walk");
+        // La huida usa el mismo paso físico. Solo cambia el ciclo de apoyo de las patas.
+        if(fleeing && FindState("Run")!=null)SetStateLabel("Run");
+        else SetStateLabel("Walk");
     }
     void Roam()
     {

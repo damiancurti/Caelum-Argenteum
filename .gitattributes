@@ -1742,3 +1742,7 @@ src/caelum/data/equipment_surface_response.gldefs text eol=lf
 /assets/portable/*.sha256 -text
 /assets/portable/*.cmd text eol=crlf
 /build_portable.py text eol=lf
+
+# Deterministic travel tables and unoutlined press glyph metrics.
+src/caelum/data/CaelumChartData.zs text eol=lf
+src/fonts/caelumpress/font.inf text eol=lf

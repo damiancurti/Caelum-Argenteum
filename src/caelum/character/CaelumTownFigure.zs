@@ -39,12 +39,13 @@ class CaelumTownFigure : Actor
         bool hat=CaelumTownWardrobe.Hat(Style);
         String base=String.Format("b%d",id);
         String cloth=base..".png";
-        String grip=CaelumWornEquipment.Grip(weapon);
+        String prop=weapon>0?"":CaelumTownWardrobe.Prop(Wardrobe);
+        String grip=weapon>0?CaelumWornEquipment.Grip(weapon):CaelumTownWardrobe.ToolGrip(Wardrobe);
         int item=weapon>0?(weapon-1)/3:-1;
         bool fists=item==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS;
         if(Wardrobe==CaelumTownWardrobe.MOON)
             Piece(0,base.."_shirt.md3",cloth,true,CaelumWornEquipment.Sleeve(grip));
-        else A_ChangeModel('None',0,"models/caelum/rig/players",Name(base.."_shirt.iqm"),0,
+        else A_ChangeModel('None',0,prop==""?"models/caelum/rig/players":"models/caelum/rig/held/players/single",Name(base.."_shirt.iqm"),0,
             "models/caelum/rig/town",Name(String.Format("sleeve%d.png",Style)));
         Piece(1,base.."_trousers.md3",cloth);
         Piece(2,base.."_belt.md3",cloth,Wardrobe==CaelumTownWardrobe.MOON);
@@ -76,7 +77,11 @@ class CaelumTownFigure : Actor
             String folder=grip!=""?"models/caelum/rig/held/players":"models/caelum/rig/players/gear";
             A_ChangeModel('None',8,folder,Name(mesh..".iqm"),8,"models/caelum/players/gear",Name(finish..".png"));
         }
-        else A_ChangeModel('None',8,path,Name(coat..".iqm"),8,path,Name(coat..".png"),CMDL_HIDEMODEL);
+        else
+        {
+            if(prop!="")A_ChangeModel('None',8,path,Name(prop),8,path,Name(coat..".png"));
+            else A_ChangeModel('None',8,path,Name(coat..".iqm"),8,path,Name(coat..".png"),CMDL_HIDEMODEL);
+        }
         Dressed=true;
     }
 
@@ -134,6 +139,14 @@ class CaelumTownFigure : Actor
             if(attack>0)return CaelumDomingoPilotFrames.FrameFor(attack,level.time-StartedAttack);
             if(pose==2 || pose==3 || pose==19 || pose==20 || (pose==23 && moon.Vel.XY.Length()>0.01))
                 return CaelumPlayerMotion.Cycle(CaelumDomingoPilotFrames.WALK);
+        }
+        int poseId=CaelumTownWardrobe.Gesture(Wardrobe);
+        if(poseId>=0 && Master.health>0 && !Master.bInConversation && Master.Vel.XY.Length()<1
+           && WeaponKey<=0 && Wardrobe!=CaelumTownWardrobe.SPIRIT)
+        {
+            int cycle=CaelumTownWardrobe.SAMPLES*CaelumTownWardrobe.HOLD;
+            int age=(level.time+Abs(IdentitySeed)%cycle+(Style%CaelumTownWardrobe.CUTS)*cycle/CaelumTownWardrobe.CUTS)%cycle;
+            return CaelumTownWardrobe.FIRST+poseId*CaelumTownWardrobe.SAMPLES+age/CaelumTownWardrobe.HOLD;
         }
         int idle=CaelumDomingoPilotFrames.IDLEBREATHING;
         return CaelumDomingoPilotFrames.FrameFor(idle,(level.time+IdentitySeed)%CaelumDomingoPilotFrames.Duration(idle));
