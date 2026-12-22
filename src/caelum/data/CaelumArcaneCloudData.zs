@@ -2,7 +2,7 @@
 class CaelumArcaneCloudData : Object
 {
     const REVISION=1;
-    // Carreta actual: ca_covered_cart.obj X=[-41,41], MODELDEF Scale=1.
+    // Carreta actual: period_covered_cart.obj X=[-41,41], MODELDEF Scale=1.
     const BASE_WIDTH=82.0;
     const SPEED_FACTOR=2.0;
     const RAIN_RECOVERY_RATIO=0.01;

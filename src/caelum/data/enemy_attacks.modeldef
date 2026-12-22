@@ -1372,7 +1372,7 @@ Model CaelumMandinga
 Model CaelumGiantRat
 {
     Path "models/caelum/enemy_attacks"
-    Model 0 "rat.md3"
+    Model 0 "woven_rat.md3"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex RABT A 0 0

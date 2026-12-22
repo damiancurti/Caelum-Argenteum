@@ -18,7 +18,8 @@ sealed class LauncherWindow : Form
     readonly TextBox details;
     readonly Button play, check, install, local, restore, cancel;
     readonly ComboBox backups;
-    readonly Button retire, saveLimit;
+    readonly Button retire, saveLimit, repair;
+    readonly CheckBox differential;
     readonly NumericUpDown limit;
     readonly CancellationTokenSource bulletin = new CancellationTokenSource();
     string pendingCheck;
@@ -38,7 +39,7 @@ sealed class LauncherWindow : Form
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        ClientSize = new Size(736, 565);
+        ClientSize = new Size(736, 671);
 
         using (var seal = new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
                 "Juego", "Caelum Argenteum.ico"), 96, 96))
@@ -86,6 +87,29 @@ sealed class LauncherWindow : Form
             }
             catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }
         };
+        differential = Place(new CheckBox { Text = "Usar descargas diferenciales", Checked = true,
+            ForeColor = paper, BackColor = BackColor }, 28, 556, 360, 36);
+        repair = ActionButton("Verificar y reparar", 421, 553, 287, false);
+        repair.Click += async delegate {
+            await Run(() => updates.Online(true), "Archivos del juego verificados");
+        };
+        var report = ActionButton("Informe local…", 421, 610, 287, false);
+        Place(new Label { Text = "Datos técnicos sin partidas ni registros", ForeColor = muted }, 28, 621, 391, 28);
+        report.Click += delegate {
+            try
+            {
+                string text = updates.LocalReport();
+                if (MessageBox.Show(this, text + "\r\n¿Guardar el informe en este equipo? No se envía nada.",
+                    "Informe local", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                using (var dialog = new SaveFileDialog { Filter = "Texto|*.txt", FileName = "Caelum-informe.txt" })
+                {
+                    if (dialog.ShowDialog(this) == DialogResult.OK)
+                        using (var stream = new FileStream(dialog.FileName, FileMode.CreateNew, FileAccess.Write))
+                        using (var writer = new StreamWriter(stream, System.Text.Encoding.UTF8)) writer.Write(text);
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }
+        };
         Shown += async delegate { await CheckOnStart(); };
         FormClosed += delegate { bulletin.Cancel(); };
         play.Click += delegate { DialogResult = DialogResult.OK; };
@@ -102,9 +126,10 @@ sealed class LauncherWindow : Form
         install.Click += async delegate {
             string message = plan.LocalDirectory == null ? "" :
                 "Este paquete puede contener programas. Instalalo solo si confiás en su origen.\n\n";
-            message += "Se guardará una copia de la versión actual y de Datos en Respaldos.\n\n¿Actualizar a " +
+            if (plan.Repair) message += "¿Reparar los archivos modificados o faltantes? Se conservarán tus datos y se guardará una copia.";
+            else message += "Se guardará una copia de la versión actual y de Datos en Respaldos.\n\n¿Actualizar a " +
                 plan.Index.version + "?";
-            if (Confirm(message)) await Run(() => { updates.Install(plan); return null; }, "Actualización completada");
+            if (Confirm(message)) await Run(() => { updates.Install(plan); return null; }, plan.Repair ? "Reparación completada" : "Actualización completada");
         };
         restore.Click += async delegate {
             string previous = (string)backups.SelectedValue;
@@ -206,7 +231,8 @@ sealed class LauncherWindow : Form
         }
         else { backups.Items.Add("Sin versiones anteriores"); backups.SelectedIndex = 0; }
         restore.Enabled = backups.Enabled = retire.Enabled = items.Length > 0;
-        saveLimit.Enabled = limit.Enabled = true;
+        repair.Enabled = differential.Enabled = saveLimit.Enabled = limit.Enabled = true;
+        install.Text = "Actualizar juego";
         play.Enabled = check.Enabled = local.Enabled = check.Visible = true;
         install.Visible = cancel.Visible = progress.Visible = false;
         AcceptButton = play;
@@ -214,7 +240,8 @@ sealed class LauncherWindow : Form
 
     Task Search(string file)
     {
-        return Run(() => file == null ? updates.Online() : updates.Local(file),
+        bool useDeltas = differential.Checked;
+        return Run(() => file == null ? updates.Online(false, useDeltas) : updates.Local(file),
                    "No hay una versión posterior disponible");
     }
 
@@ -231,7 +258,7 @@ sealed class LauncherWindow : Form
         bulletin.Cancel();
         work = new CancellationTokenSource();
         updates.Token = work.Token;
-        retire.Enabled = saveLimit.Enabled = limit.Enabled = false;
+        repair.Enabled = differential.Enabled = retire.Enabled = saveLimit.Enabled = limit.Enabled = false;
         play.Enabled = local.Enabled = check.Enabled = restore.Enabled = backups.Enabled = false;
         cancel.Visible = cancel.Enabled = progress.Visible = true;
         install.Visible = false;
@@ -258,12 +285,16 @@ sealed class LauncherWindow : Form
                 return;
             }
             plan = result;
-            title.Text = "Versión disponible   " + plan.Index.version;
+            title.Text = (plan.Repair ? "Reparar versión   " : "Versión disponible   ") + plan.Index.version;
+            if (plan.Repair) install.Text = "Reparar juego";
             details.Text = String.IsNullOrWhiteSpace(plan.Notes) ? "Sin notas de publicación." :
                 plan.Notes.Replace("\r\n", "\n").Replace("\n", "\r\n");
             status.Text = (plan.LocalDirectory == null ? "Descarga" : "Archivos locales") + "   " +
                 Amount(plan.Bytes) + "   ·   " + plan.Needed.Count + " archivos nuevos o modificados";
+            if (plan.Repair) details.Text = "Archivos dañados o faltantes:\r\n" + String.Join("\r\n", plan.Needed);
+            if (plan.Patches.Count != 0) details.AppendText("\r\n\r\nDescarga diferencial: " + String.Join(", ", plan.Patches.Keys));
             play.Enabled = true;
+            repair.Enabled = differential.Enabled = false;
             check.Visible = false;
             install.Visible = cancel.Visible = cancel.Enabled = true;
             retire.Enabled = limit.Enabled = saveLimit.Enabled = false;

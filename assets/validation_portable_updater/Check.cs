@@ -70,6 +70,29 @@ static class Check
             string folder = Path.GetFullPath(args[2]);
             string index = Path.Combine(folder, Updates.IndexName);
             string before = u.Current;
+            string report = u.LocalReport();
+            Assert(report.Contains(before) && report.Contains("caelum_argenteum.ipk3")
+                   && !report.Contains(root) && !report.Contains("latest.log") && !report.Contains("gzdoom.ini"),
+                   "local report contains only portable observations");
+            if (args[0] == "delta")
+            {
+                var channel = new Feed(root, folder);
+                var diff = channel.Online();
+                Assert(diff != null && diff.Patches.Count > 0, "selected differential download");
+                var full = channel.Online(false, false);
+                Assert(full.Patches.Count == 0 && full.Bytes > diff.Bytes, "full fallback available");
+                Console.WriteLine("delta transfer {0} vs {1} bytes", diff.Bytes, full.Bytes);
+                channel.Install(diff);
+                Assert(channel.Current == diff.Index.version, "patched version installed");
+                Assert(channel.Online(true) == null, "verified matching installation");
+                var guide = Path.Combine(game, "PLAYER_GUIDE.txt");
+                File.AppendAllText(guide, "test damage");
+                var fix = channel.Online(true);
+                Assert(fix != null && fix.Repair && fix.Needed.SetEquals(new[] {"PLAYER_GUIDE.txt"}), "isolated single-file repair");
+                channel.Install(fix);
+                Assert(channel.Online(true) == null && channel.Current == diff.Index.version, "repair verified");
+                return 0;
+            }
             if (args[0] == "real")
             {
                 var real = u.Local(index);

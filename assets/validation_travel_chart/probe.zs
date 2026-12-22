@@ -10,6 +10,39 @@ class ChartQA : EventHandler
             if(current!=null)current.Propose();
             return;
         }
+        if(e.Name=="qa_pins")
+        {
+            let menu=CaelumChartMenu(Menu.GetCurrentMenu());
+            if(menu==null || menu.ScaleFactor<=0){Console.Printf("ChartQA FAIL chart not open");return;}
+            int previous=menu.Selected;
+            int count=0;
+            for(int i=1;i<=CaelumAtlasData.COUNT;i++)
+            {
+                int x=int(menu.LeftEdge+CaelumChartData.LongitudeX(i)*menu.ScaleFactor);
+                int y=int(menu.TopEdge+CaelumChartData.LatitudeY(i)*menu.ScaleFactor);
+                menu.MouseEvent(Menu.MOUSE_Click,x,y);
+                menu.MouseEvent(Menu.MOUSE_Release,x,y);
+                if(menu.Selected!=i)Console.Printf("ChartQA FAIL click %d selected %d",i,menu.Selected);
+                else count++;
+            }
+            int cx=int(menu.LeftEdge+CaelumChartData.AMBA_X*menu.ScaleFactor);
+            int cy=int(menu.TopEdge+CaelumChartData.AMBA_Y*menu.ScaleFactor);
+            int local=0;
+            for(int n=1;n<=CaelumAtlasData.COUNT;n++)
+            {
+                if(!CaelumChartData.Metropolitan(n))continue;
+                menu.MouseEvent(Menu.MOUSE_Click,cx,cy);
+                menu.MouseEvent(Menu.MOUSE_Release,cx,cy);
+                if(menu.Selected!=n)Console.Printf("ChartQA FAIL AMBA circle %d selected %d",n,menu.Selected);
+                menu.MenuEvent(Menu.MKEY_Right,false);
+                menu.MenuEvent(Menu.MKEY_Left,false);
+                if(menu.Selected!=n)Console.Printf("ChartQA FAIL keys %d",n);
+                local++;
+            }
+            menu.SelectPlace(previous);
+            Console.Printf("ChartQA pin hits=%d AMBA=%d",count,local);
+            return;
+        }
         if(e.Name!="qa_pick")return;
         let chart=CaelumChartMenu(Menu.GetCurrentMenu());
         if(chart!=null && e.Args[0]>0 && e.Args[0]<=80)chart.SelectPlace(e.Args[0]);
