@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.81** - 2026-12-20.
+Documentation version: **5.18.82** - 2026-12-21.
+
+## 5.18.82 - Argentine travel chart (#1065)
+
+Review CA1065-01 and verify consent with multiple human-controlled players. Continue the independently tracked polish work in #1066 through #1076. Injured limping and limb-guarding animations were explicitly excluded by the author.
 
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 

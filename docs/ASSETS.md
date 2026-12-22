@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.81** - 2026-12-20.
+Documentation version: **5.18.82** - 2026-12-21.
+
+## 5.18.82 - Argentine travel chart (#1065)
+
+[Chart inputs](../assets/campaign/travel_chart.json) store the authorized illustrative positions separately from the enlarged display markers. [Coastlines](../assets/campaign/chart_coasts.json) are cropped and simplified exterior rings from Natural Earth 1:50m, version 5.1.2, public domain. The input records source and hash. This is a stylized game chart, not a historical boundary survey. The original ornaments use the project's licensed DejaVu Serif. [The generator](../assets/generators/generate_travel_chart.py) builds the parchment, insets and ZScript lookup tables deterministically. Use `--check` to verify both outputs. The test profile and simulated visits in [the review utility](../assets/validation_travel_chart/review.py) stay outside the distribution.
 
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 

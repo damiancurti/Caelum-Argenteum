@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.81.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.82.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+Open **Explore → Campaign chart** or bind `ca_chart` (G on fresh controls) to inspect the 80 destinations. Click a point or use Left and Right, then inspect legs with Up and Down. Enter requests a cost preview. Only the separate vote commits a trip. See the [travel rules](docs/SYSTEMS.md#51882---argentine-travel-chart-1065).
 
 Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Each role has three approved visual variants. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles or P to see Palomo and step through the four ponchos and shawls.
 

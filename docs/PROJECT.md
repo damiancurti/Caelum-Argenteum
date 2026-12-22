@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.81** - 2026-12-20.
+Documentation version: **5.18.82** - 2026-12-21.
+
+## 5.18.82 - Argentine travel chart (#1065)
+
+The campaign chart follows the existing 80 sheets and 30 regions. The author selected visited destinations only, real control or explicitly unconfirmed ownership, approximate geographic distances at game speeds, and the original restrictions and timing for special passages. These changes are under review. The earlier stable portable remains available until acceptance.
 
 ## 5.18.79 - Windows portable updates (#1057)
 

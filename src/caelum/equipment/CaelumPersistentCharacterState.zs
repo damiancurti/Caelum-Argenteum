@@ -126,6 +126,9 @@ class CaelumPersistentCharacterState : Inventory
     bool WorldConnectionKnown[CaelumWorldCatalogue.CONNECTION_CAPACITY];
     bool WorldConnectionTraversed[CaelumWorldCatalogue.CONNECTION_CAPACITY];
     int WorldPendingConnection;
+    int ChartRevision;
+    String ChartObservedMap;
+    bool ChartVisits[CaelumAtlasData.COUNT], ChartPass;
     // #235: selección personal independiente del progreso de cada misión.
     int QuestTrackingRevision;
     bool QuestTracked[CaelumConstants.QUEST_CAPACITY];

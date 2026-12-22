@@ -1,7 +1,9 @@
 // Una salida pertenece a la sesión. Ningún consentimiento cobra ni cambia mapa.
 class CaelumCooperativeTravel : Inventory
 {
-    enum TravelKind { JOURNEY, HOUSE, BOARD, DISEMBARK, RESUME, ABANDON, TUTORIAL, LIMBO, LIMBO_RETURN, ARENA, ARENA_RETURN, ATLAS }
+    enum TravelKind { JOURNEY, HOUSE, BOARD, DISEMBARK, RESUME, ABANDON, TUTORIAL, LIMBO, LIMBO_RETURN, ARENA, ARENA_RETURN, ATLAS, CHART }
+    double ChartKm;
+    int ChartTarget, ChartSteps, ChartEdges[81];
     enum Operation { ACCEPT, CANCEL }
     CaelumPlayer Members[MAXPLAYERS];
     CaelumJourneyPlan Plans[MAXPLAYERS];
@@ -152,27 +154,29 @@ class CaelumCooperativeTravel : Inventory
     {
         if(IsTransport()){bool okay,changed;[okay,changed]=CaelumCooperativeTransport.Prepare(self,compare);return okay,changed;}
         if(Kind==TUTORIAL)return CaelumCooperativeReturn.Prepare(self),false;
-        if(Kind!=JOURNEY)return true,false;
+        if(Kind!=JOURNEY && Kind!=CHART)return true,false;
+        double distance=Kind==CHART?ChartKm:CaelumJourneyRules.DistanceKm(Connection);
+        int sheet=Kind==CHART?ChartTarget:0;
         double speed=0;bool lovers=false;
         for(int i=0;i<MAXPLAYERS;i++)if((AliveMask&(1<<i))!=0)
         {
-            let member=Members[i];if(!CaelumTravelService.CanDepart(member,Connection))return false,false;
+            let member=Members[i];if(Kind==CHART?!CaelumChartTravel.Check(self,member):!CaelumTravelService.CanDepart(member,Connection))return false,false;
             lovers=lovers || CaelumLoversJourney.Equipped(member);
-            if(CaelumJourneyRules.DistanceKm(Connection)<=0)continue;
+            if(distance<=0)continue;
             String reason=CaelumJourneyRules.BlockReason(member);
             if(reason!=""){CaelumNotifications.Notify(member,StringTable.Localize(reason,false));return false,false;}
             double current=CaelumJourneyRules.SpeedForMode(member,Mode);
             if(current<=0)return false,false;
             speed=speed<=0?current:Min(speed,current);
         }
-        if(CaelumJourneyRules.DistanceKm(Connection)<=0){Elapsed=0;return true,false;}
+        if(distance<=0){Elapsed=0;return true,false;}
         // Sólo ocho modelos como máximo, calculados al proponer/confirmar, nunca por tic.
         CaelumJourneyPlan fresh[MAXPLAYERS];int elapsed=2147483647;bool failed=false;
         for(int i=0;i<MAXPLAYERS;i++)if((AliveMask&(1<<i))!=0)
         {
             fresh[i]=CaelumJourneyPlan(Actor.Spawn('CaelumJourneyPlan',Members[i].Pos,NO_REPLACE));
             if(fresh[i]==null){failed=true;break;}
-            bool okay=lovers?fresh[i].Parameters(Members[i],Connection,Mode,speed):fresh[i].Calculate(Members[i],Connection,Mode,speed);
+            bool okay=lovers?fresh[i].Parameters(Members[i],Connection,Mode,speed,sheet,distance):fresh[i].Calculate(Members[i],Connection,Mode,speed,0,sheet,distance);
             if(!okay){failed=true;break;}
             if(!lovers)elapsed=Min(elapsed,fresh[i].Available.ElapsedTics);
         }
@@ -186,7 +190,7 @@ class CaelumCooperativeTravel : Inventory
             if(!failed)for(int i=0;i<MAXPLAYERS;i++)if(fresh[i]!=null)elapsed=Min(elapsed,fresh[i].Available.ElapsedTics);
         }
         if(!failed && !lovers)for(int i=0;i<MAXPLAYERS;i++)if(fresh[i]!=null && fresh[i].Available.ElapsedTics!=elapsed)
-            if(!fresh[i].Calculate(Members[i],Connection,Mode,speed,elapsed)){failed=true;break;}
+            if(!fresh[i].Calculate(Members[i],Connection,Mode,speed,elapsed,sheet,distance)){failed=true;break;}
         if(failed){for(int i=0;i<MAXPLAYERS;i++)if(fresh[i]!=null)fresh[i].Destroy();return false,false;}
         bool changed=false;Interrupted=false;
         for(int i=0;i<MAXPLAYERS;i++)
@@ -195,6 +199,7 @@ class CaelumCooperativeTravel : Inventory
             if(Plans[i]!=null)Plans[i].Destroy();Plans[i]=fresh[i];
             if(fresh[i]!=null && fresh[i].Available.Health<=0)Interrupted=true;
         }
+        if(Kind==CHART && Interrupted){ReleasePlans();return false,false;}
         Pace=speed;self.Elapsed=elapsed;return true,changed;
     }
     bool Request(CaelumPlayer user,int operation,int expected)
@@ -286,6 +291,7 @@ class CaelumCooperativeTravel : Inventory
         {
             let member=Members[i];CaelumTransportTrip.CloseActivities(member);
             if(Kind==HOUSE){member.PendingTravelWipe=CaelumConstants.TRAVEL_WIPE_HOUSE_DOOR;continue;}
+            if(Kind==CHART)continue;
             let journey=CaelumJourneyState.Get(member,true);journey.Sequence=Min(journey.Sequence,2147483646)+1;
             journey.ConnectionId=Connection;journey.TravelMode=Mode;journey.RecordDepartureTime(member);
             journey.Status=Interrupted?CaelumJourneyState.STATUS_INTERRUPTED:CaelumJourneyState.STATUS_DEPARTED;

@@ -15,6 +15,13 @@ class CaelumCooperativeTravelEvents : StaticEventHandler
             let user=CaelumPlayerAuthority.FromNetworkPlayer(e.Player,true);
             let pending=CaelumJusticeTransit.View();if(user!=null && pending!=null)pending.Cancel();return;
         }
+        if(e.Name=="ca_chart_propose")
+        {
+            let traveler=CaelumPlayerAuthority.FromNetworkPlayer(e.Player);
+            if(traveler!=null && !CaelumChartTravel.Propose(traveler,e.Args[0],e.Args[1]))
+                CaelumAtlasSite.Say(traveler,"CA_CHART_UNSAFE");
+            return;
+        }
         if(e.Name!="ca_cooperative_travel")return;
         let user=CaelumPlayerAuthority.FromNetworkPlayer(e.Player,true);
         let vote=CaelumCooperativeTravel.View(user);
@@ -63,6 +70,7 @@ class CaelumCooperativeTravelMenu : ListMenu
             :vote.Kind==CaelumCooperativeTravel.LIMBO_RETURN?L("CA_FOOL_JOURNEY_RETURN")
             :vote.Kind==CaelumCooperativeTravel.TUTORIAL?L("CA_COOP_RETURN_DESTINATION")
             :vote.Kind==CaelumCooperativeTravel.ATLAS && vote.AtlasPortal!=null?vote.AtlasPortal.TargetName()
+            :vote.Kind==CaelumCooperativeTravel.CHART?CaelumChartData.Title(vote.ChartTarget)
             :vote.Kind==CaelumCooperativeTravel.HOUSE?L("CA_COOP_TRAVEL_HOUSE")
             :L(CaelumWorldCatalogue.ConnectionNameKey(vote.Connection));
         if(vote.Kind==CaelumCooperativeTravel.DISEMBARK)

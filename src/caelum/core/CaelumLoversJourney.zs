@@ -78,8 +78,8 @@ class CaelumLoversJourney : Object play
             let row=Rows[i];let user=CaelumPlayer(row.Body);let plan=row.Plan;
             row.Model=new('CaelumJourneyModel');row.Model.Capture(user,needed);
             row.Model.Lovers=self;row.Model.LoversIndex=i;row.Thermal=new('CaelumThermalJourney');
-            int region=CaelumWeatherRules.RegionForLocation(CaelumWorldCatalogue.ConnectionDestination(plan.ConnectionId));
-            if(!row.Thermal.Begin(user,plan.TravelMode,plan.TotalTics(),plan.SpeedKmh,region,row.Model,limitTics))
+            int region=plan.ForecastRegion();
+            if(!row.Thermal.Begin(user,plan.TravelMode,plan.TotalTics(),plan.SpeedKmh,region,row.Model,limitTics,plan.ChartSheet>0))
             {CaelumNotifications.Notify(user,StringTable.Localize(row.Thermal.Failure,false));return false;}
             if(needed)plan.Needed=row.Model;else {plan.Available=row.Model;plan.ThermalForecast=row.Thermal;}
         }

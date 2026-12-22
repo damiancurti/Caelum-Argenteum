@@ -1,6 +1,7 @@
 // Native defaults load before existing INI bindings.
 bind Tab "ca_journal_toggle"
 bind M "togglemap"
+bind G "ca_chart"
 bind B "+user2"
 bind R "+reload"
 bind F "+zoom"

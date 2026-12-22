@@ -97,6 +97,14 @@ class CaelumAtlasSite : Actor
         if(sheet==52 && (journal.Seen&((1<<SIDE_A)|(1<<SIDE_B)))!=((1<<SIDE_A)|(1<<SIDE_B)))
         {Say(user,"CA_ATLAS_TRIBUNAL");return false;}
         journal.Resolved=true;
+        if(sheet==78)
+        {
+            for(int slot=0;slot<MAXPLAYERS;slot++)if(playeringame[slot])
+            {
+                let rec=CaelumChartRoute.Record(CaelumPlayer(players[slot].mo));
+                if(rec!=null && rec.ChartVisits[77])rec.ChartPass=true;
+            }
+        }
         CaelumAtlasApparatus.ActivateAt(0);
         Floor_LowerToLowest(9370,8);
         Say(user,sheet==52?"CA_ATLAS_BANISH":"CA_ATLAS_RESOLVED");

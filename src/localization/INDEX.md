@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `7f32a9324a8b8e59fd8c93d9e8977479ee3f8b5a0e96231e135f151ef4fdccd9`. Locations include every definition; the last one per language wins.
+SHA-256: `ea67d1dbdee22519c2c5eeca5fdc88fc018765cee12361784534149801201b6f`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -46,6 +46,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_CARD | 20 | CA_CARD_ACCEPTED | CA_CARD_WITH_FLOR |
 | CA_CAST | 4 | CA_CAST_STATE_COMPLETED | CA_CAST_STATE_PREPARING |
 | CA_CHARACTER | 10 | CA_CHARACTER_EVASION | CA_CHARACTER_THERMAL |
+| CA_CHART | 34 | CA_CHART_ARROWS | CA_CHART_ZUPAY |
 | CA_CHEMISTRY | 27 | CA_CHEMISTRY_ALCOHOL | CA_CHEMISTRY_WATER |
 | CA_CHEST | 11 | CA_CHEST_MATERIAL_ADAPTIVE | CA_CHEST_TUTORIAL_PLAN |
 | CA_CISTERN | 1 | CA_CISTERN_HINT | CA_CISTERN_HINT |

@@ -1,0 +1,919 @@
+{
+  "schema": 1,
+  "coordinates": "Illustrative south/west degrees for fictional sites. Great-circle estimates. Pins are separate, in 1600 x 900 chart space.",
+  "special": "Edges with null coordinates represent the original instantaneous passages. Keep story and pass checks.",
+  "sea_legs": [
+    [
+      59,
+      60
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      64
+    ]
+  ],
+  "points": [
+    {
+      "sheet": 1,
+      "label": "La mansión del Limbo",
+      "south_west": null,
+      "pin": [
+        115,
+        291
+      ]
+    },
+    {
+      "sheet": 2,
+      "label": "Las cuatro aguas",
+      "south_west": null,
+      "pin": [
+        176,
+        291
+      ]
+    },
+    {
+      "sheet": 3,
+      "label": "Barracas al Sud",
+      "south_west": [
+        34.659,
+        58.365
+      ],
+      "pin": [
+        703,
+        395
+      ]
+    },
+    {
+      "sheet": 4,
+      "label": "La ciudad al otro lado del puente",
+      "south_west": [
+        34.608,
+        58.373
+      ],
+      "pin": [
+        723,
+        370
+      ]
+    },
+    {
+      "sheet": 5,
+      "label": "Mercado de los patios",
+      "south_west": [
+        34.613,
+        58.401
+      ],
+      "pin": [
+        698,
+        364
+      ]
+    },
+    {
+      "sheet": 6,
+      "label": "Los varaderos de la vuelta",
+      "south_west": [
+        34.63,
+        58.353
+      ],
+      "pin": [
+        743,
+        388
+      ]
+    },
+    {
+      "sheet": 7,
+      "label": "Posta de las dos huellas",
+      "south_west": [
+        34.65,
+        59.43
+      ],
+      "pin": [
+        683,
+        393
+      ]
+    },
+    {
+      "sheet": 8,
+      "label": "El corral de las mangas",
+      "south_west": [
+        34.72,
+        59.63
+      ],
+      "pin": [
+        668,
+        383
+      ]
+    },
+    {
+      "sheet": 9,
+      "label": "Tambo de la cañada",
+      "south_west": [
+        34.81,
+        60.02
+      ],
+      "pin": [
+        654,
+        398
+      ]
+    },
+    {
+      "sheet": 10,
+      "label": "La pulpería del ombú",
+      "south_west": [
+        34.93,
+        60.17
+      ],
+      "pin": [
+        638,
+        386
+      ]
+    },
+    {
+      "sheet": 11,
+      "label": "Los caminos de la sal",
+      "south_west": [
+        35.33,
+        61.55
+      ],
+      "pin": [
+        620,
+        404
+      ]
+    },
+    {
+      "sheet": 12,
+      "label": "El molino de Ronnie",
+      "south_west": [
+        35.4,
+        61.67
+      ],
+      "pin": [
+        605,
+        387
+      ]
+    },
+    {
+      "sheet": 13,
+      "label": "Guardia del espinal",
+      "south_west": [
+        33.9,
+        63.09
+      ],
+      "pin": [
+        591,
+        360
+      ]
+    },
+    {
+      "sheet": 14,
+      "label": "El camino de las sierras",
+      "south_west": [
+        32.32,
+        64.32
+      ],
+      "pin": [
+        559,
+        332
+      ]
+    },
+    {
+      "sheet": 15,
+      "label": "Córdoba de los patios",
+      "south_west": [
+        31.42,
+        64.19
+      ],
+      "pin": [
+        568,
+        303
+      ]
+    },
+    {
+      "sheet": 16,
+      "label": "La quebrada del arroyo",
+      "south_west": [
+        31.5,
+        64.36
+      ],
+      "pin": [
+        541,
+        312
+      ]
+    },
+    {
+      "sheet": 17,
+      "label": "La cantera de Argento",
+      "south_west": [
+        31.52,
+        64.45
+      ],
+      "pin": [
+        522,
+        298
+      ]
+    },
+    {
+      "sheet": 18,
+      "label": "La capilla de la cuesta",
+      "south_west": [
+        31.55,
+        64.52
+      ],
+      "pin": [
+        534,
+        278
+      ]
+    },
+    {
+      "sheet": 19,
+      "label": "Las islas del Paraná",
+      "south_west": [
+        32.93,
+        60.63
+      ],
+      "pin": [
+        640,
+        331
+      ]
+    },
+    {
+      "sheet": 20,
+      "label": "El terraplén anegado",
+      "south_west": [
+        32.15,
+        60.4
+      ],
+      "pin": [
+        662,
+        317
+      ]
+    },
+    {
+      "sheet": 21,
+      "label": "Los ojos de agua de Caella",
+      "south_west": [
+        31.37,
+        58.01
+      ],
+      "pin": [
+        697,
+        302
+      ]
+    },
+    {
+      "sheet": 22,
+      "label": "Las cuchillas de los malezales",
+      "south_west": [
+        30.1,
+        57.97
+      ],
+      "pin": [
+        703,
+        275
+      ]
+    },
+    {
+      "sheet": 23,
+      "label": "El taller de las compuertas",
+      "south_west": [
+        29.94,
+        58.42
+      ],
+      "pin": [
+        679,
+        271
+      ]
+    },
+    {
+      "sheet": 24,
+      "label": "Los juncales del Iberá",
+      "south_west": [
+        28.54,
+        57.16
+      ],
+      "pin": [
+        718,
+        247
+      ]
+    },
+    {
+      "sheet": 25,
+      "label": "La capilla del albardón",
+      "south_west": [
+        28.02,
+        58.85
+      ],
+      "pin": [
+        683,
+        238
+      ]
+    },
+    {
+      "sheet": 26,
+      "label": "El cruce de las tres banderas",
+      "south_west": [
+        27.47,
+        58.84
+      ],
+      "pin": [
+        695,
+        219
+      ]
+    },
+    {
+      "sheet": 27,
+      "label": "Mendoza de las acequias",
+      "south_west": [
+        32.89,
+        68.84
+      ],
+      "pin": [
+        475,
+        337
+      ]
+    },
+    {
+      "sheet": 28,
+      "label": "El viñedo de los turnos",
+      "south_west": [
+        33.01,
+        68.88
+      ],
+      "pin": [
+        489,
+        352
+      ]
+    },
+    {
+      "sheet": 29,
+      "label": "El monte de las jarillas",
+      "south_west": [
+        33.13,
+        69.08
+      ],
+      "pin": [
+        466,
+        362
+      ]
+    },
+    {
+      "sheet": 30,
+      "label": "Las galerías del deshielo",
+      "south_west": null,
+      "pin": [
+        238,
+        291
+      ]
+    },
+    {
+      "sheet": 31,
+      "label": "Las dos postas de arrieros",
+      "south_west": [
+        32.82,
+        69.58
+      ],
+      "pin": [
+        453,
+        344
+      ]
+    },
+    {
+      "sheet": 32,
+      "label": "El paso del cordón blanco",
+      "south_west": [
+        32.81,
+        69.94
+      ],
+      "pin": [
+        446,
+        324
+      ]
+    },
+    {
+      "sheet": 33,
+      "label": "El pueblo de la quebrada",
+      "south_west": [
+        23.58,
+        65.39
+      ],
+      "pin": [
+        545,
+        134
+      ]
+    },
+    {
+      "sheet": 34,
+      "label": "Los abanicos del desierto",
+      "south_west": [
+        24.25,
+        65.46
+      ],
+      "pin": [
+        562,
+        151
+      ]
+    },
+    {
+      "sheet": 35,
+      "label": "El espejo del salar",
+      "south_west": [
+        23.61,
+        66.03
+      ],
+      "pin": [
+        524,
+        145
+      ]
+    },
+    {
+      "sheet": 36,
+      "label": "El Tren del Cielo",
+      "south_west": [
+        24.22,
+        66.32
+      ],
+      "pin": [
+        515,
+        167
+      ]
+    },
+    {
+      "sheet": 37,
+      "label": "Las minas de la Pachamama",
+      "south_west": null,
+      "pin": [
+        115,
+        343
+      ]
+    },
+    {
+      "sheet": 38,
+      "label": "El nivel de las vetas ciegas",
+      "south_west": null,
+      "pin": [
+        176,
+        343
+      ]
+    },
+    {
+      "sheet": 39,
+      "label": "El anfiteatro de las Yungas",
+      "south_west": [
+        23.75,
+        64.84
+      ],
+      "pin": [
+        577,
+        132
+      ]
+    },
+    {
+      "sheet": 40,
+      "label": "La Salamanca de las dos bocas",
+      "south_west": null,
+      "pin": [
+        238,
+        343
+      ]
+    },
+    {
+      "sheet": 41,
+      "label": "El quebrachal de las marcas",
+      "south_west": [
+        25.82,
+        62.13
+      ],
+      "pin": [
+        606,
+        180
+      ]
+    },
+    {
+      "sheet": 42,
+      "label": "La laguna de la media luna",
+      "south_west": [
+        25.96,
+        61.87
+      ],
+      "pin": [
+        629,
+        198
+      ]
+    },
+    {
+      "sheet": 43,
+      "label": "Los hornos del obraje",
+      "south_west": [
+        26.34,
+        60.45
+      ],
+      "pin": [
+        648,
+        211
+      ]
+    },
+    {
+      "sheet": 44,
+      "label": "Las pasarelas del bañado",
+      "south_west": [
+        26.48,
+        59.53
+      ],
+      "pin": [
+        667,
+        194
+      ]
+    },
+    {
+      "sheet": 45,
+      "label": "La picada de tierra colorada",
+      "south_west": [
+        27.35,
+        55.9
+      ],
+      "pin": [
+        754,
+        224
+      ]
+    },
+    {
+      "sheet": 46,
+      "label": "Los saltos de la bruma",
+      "south_west": [
+        25.69,
+        54.44
+      ],
+      "pin": [
+        784,
+        178
+      ]
+    },
+    {
+      "sheet": 47,
+      "label": "El yerbal de la sombra",
+      "south_west": [
+        26.12,
+        54.61
+      ],
+      "pin": [
+        777,
+        205
+      ]
+    },
+    {
+      "sheet": 48,
+      "label": "Los patios de piedra roja",
+      "south_west": [
+        27.26,
+        55.53
+      ],
+      "pin": [
+        746,
+        198
+      ]
+    },
+    {
+      "sheet": 49,
+      "label": "La barranca de la triple raíz",
+      "south_west": [
+        25.59,
+        54.59
+      ],
+      "pin": [
+        757,
+        173
+      ]
+    },
+    {
+      "sheet": 50,
+      "label": "El umbral de las costras",
+      "south_west": null,
+      "pin": [
+        111,
+        478
+      ]
+    },
+    {
+      "sheet": 51,
+      "label": "La caldera de Zupay",
+      "south_west": null,
+      "pin": [
+        175,
+        478
+      ]
+    },
+    {
+      "sheet": 52,
+      "label": "El tribunal de las brasas",
+      "south_west": null,
+      "pin": [
+        239,
+        478
+      ]
+    },
+    {
+      "sheet": 53,
+      "label": "El cañadón del viento",
+      "south_west": [
+        42.76,
+        65.03
+      ],
+      "pin": [
+        560,
+        535
+      ]
+    },
+    {
+      "sheet": 54,
+      "label": "El telégrafo de la meseta",
+      "south_west": [
+        43.25,
+        65.31
+      ],
+      "pin": [
+        544,
+        560
+      ]
+    },
+    {
+      "sheet": 55,
+      "label": "El paraje del Nahuel Huapi",
+      "south_west": [
+        41.13,
+        71.31
+      ],
+      "pin": [
+        425,
+        511
+      ]
+    },
+    {
+      "sheet": 56,
+      "label": "Los mallines de la cordillera",
+      "south_west": [
+        41.37,
+        71.51
+      ],
+      "pin": [
+        437,
+        532
+      ]
+    },
+    {
+      "sheet": 57,
+      "label": "El llano de la turba",
+      "south_west": [
+        51.61,
+        69.21
+      ],
+      "pin": [
+        475,
+        729
+      ]
+    },
+    {
+      "sheet": 58,
+      "label": "Los canales de Tierra del Fuego",
+      "south_west": [
+        54.81,
+        68.31
+      ],
+      "pin": [
+        483,
+        796
+      ]
+    },
+    {
+      "sheet": 59,
+      "label": "El bosque de los castillos de viento",
+      "south_west": [
+        54.73,
+        67.85
+      ],
+      "pin": [
+        514,
+        788
+      ]
+    },
+    {
+      "sheet": 60,
+      "label": "Malvinas, la bahía de dos puntas",
+      "south_west": [
+        51.7,
+        57.86
+      ],
+      "pin": [
+        966,
+        646
+      ]
+    },
+    {
+      "sheet": 61,
+      "label": "Los ríos de piedra",
+      "south_west": [
+        51.74,
+        58.19
+      ],
+      "pin": [
+        914,
+        645
+      ]
+    },
+    {
+      "sheet": 62,
+      "label": "Los acantilados de la costa",
+      "south_west": [
+        49.31,
+        67.72
+      ],
+      "pin": [
+        500,
+        680
+      ]
+    },
+    {
+      "sheet": 63,
+      "label": "La travesía del Mar Argentino",
+      "south_west": [
+        55.8,
+        64.3
+      ],
+      "pin": [
+        599,
+        787
+      ]
+    },
+    {
+      "sheet": 64,
+      "label": "La bahía de los témpanos",
+      "south_west": [
+        62.24,
+        58.67
+      ],
+      "pin": [
+        857,
+        786
+      ]
+    },
+    {
+      "sheet": 65,
+      "label": "La grieta de las sombras azules",
+      "south_west": [
+        62.35,
+        58.95
+      ],
+      "pin": [
+        903,
+        804
+      ]
+    },
+    {
+      "sheet": 66,
+      "label": "El observatorio bajo la escarcha",
+      "south_west": [
+        63.4,
+        56.99
+      ],
+      "pin": [
+        966,
+        776
+      ]
+    },
+    {
+      "sheet": 67,
+      "label": "La boca bajo el hielo",
+      "south_west": [
+        63.48,
+        57.07
+      ],
+      "pin": [
+        998,
+        803
+      ]
+    },
+    {
+      "sheet": 68,
+      "label": "El talud de las sondas",
+      "south_west": null,
+      "pin": [
+        851,
+        231
+      ]
+    },
+    {
+      "sheet": 69,
+      "label": "La fosa de las campanas",
+      "south_west": null,
+      "pin": [
+        888,
+        243
+      ]
+    },
+    {
+      "sheet": 70,
+      "label": "La ciudad Caelith sumergida",
+      "south_west": null,
+      "pin": [
+        925,
+        231
+      ]
+    },
+    {
+      "sheet": 71,
+      "label": "El jardín de las mareas cautivas",
+      "south_west": null,
+      "pin": [
+        962,
+        243
+      ]
+    },
+    {
+      "sheet": 72,
+      "label": "Los astilleros de profundidad",
+      "south_west": null,
+      "pin": [
+        997,
+        231
+      ]
+    },
+    {
+      "sheet": 73,
+      "label": "La escala de los dirigibles",
+      "south_west": null,
+      "pin": [
+        840,
+        133
+      ]
+    },
+    {
+      "sheet": 74,
+      "label": "La ciudad Caelith en el aire",
+      "south_west": null,
+      "pin": [
+        874,
+        119
+      ]
+    },
+    {
+      "sheet": 75,
+      "label": "Los huertos suspendidos",
+      "south_west": null,
+      "pin": [
+        905,
+        132
+      ]
+    },
+    {
+      "sheet": 76,
+      "label": "El archivo de la Dispersión",
+      "south_west": null,
+      "pin": [
+        938,
+        119
+      ]
+    },
+    {
+      "sheet": 77,
+      "label": "La dársena de la última nave",
+      "south_west": null,
+      "pin": [
+        971,
+        132
+      ]
+    },
+    {
+      "sheet": 78,
+      "label": "El embarcadero del cielo nocturno",
+      "south_west": null,
+      "pin": [
+        1004,
+        119
+      ]
+    },
+    {
+      "sheet": 79,
+      "label": "La Luna, el cráter de El Mundo",
+      "south_west": null,
+      "pin": [
+        130,
+        631
+      ]
+    },
+    {
+      "sheet": 80,
+      "label": "La Luna, el palacio de Selene",
+      "south_west": null,
+      "pin": [
+        222,
+        631
+      ]
+    }
+  ]
+}

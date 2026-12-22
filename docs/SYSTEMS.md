@@ -1,6 +1,14 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.81** - 2026-12-20.
+Documentation version: **5.18.82** - 2026-12-21.
+
+## 5.18.82 - Argentine travel chart (#1065)
+
+The chart is accessible through Explore or the configurable G shortcut. It is separate from the local automap. Each character records visited sheets in revision 1 of the chart inventory fields. Older saves import only explicit prologue and city visits plus the occupied sheet. No unseen locations are credited. The city cores share their regional sheet with the outer districts. Chart arrivals use the recorded outer-district entrances. The story-controlled opening retains its physical exits.
+
+The route search runs on selection and on authoritative confirmation. It uses the existing gates, including side links, and prefers a route through known, passable sheets. The panel shows distance, approximate time at nominal marching speed, special passages, the selected leg and the first obstruction. A blocked or unknown leg is not a shortcut. Barracas reflects recorded occupation and recovery. Other holdings stay unconfirmed unless the campaign has established them. The lunar pass remains compulsory. No journey can grant the pass.
+
+Great-circle estimates come from editable regional reference points. The game uses the existing march, rest and ship rules. A mixed sea and land itinerary needs a separate confirmation at the transfer point. For terrain without climate markers, chart forecasts use the nearest station in the existing meteorological catalogue. The real group preview accounts for the slowest participant, available supplies and survival effects. Rejection, a changed route or a fatal prediction cannot commit travel. The vote rechecks each living participant before spending and advances the common clock once. Physical passage controls are unchanged.
 
 ## 5.18.81 - Trade wardrobes and animated townspeople (#1060)
 

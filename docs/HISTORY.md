@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.81** - 2026-12-20.
+Documentation version: **5.18.82** - 2026-12-21.
+
+## 5.18.82 - Argentine travel chart (#1065)
+
+The author approved approximate placement of fictional locations, geographic estimates, unchanged special passages and a visited-only travel policy. In isolated GZDoom 4.14.2 tests a fresh character could not visit an unknown sheet. Cancellation and a revoked visit spent nothing. The trip from sheet 5 to 6 completed and survived a reload. Occupied Barracas blocked travel. The passage to 79 required the navigation pass, then spent zero travel tics. The normal vote showed the real plan. The fixtures provide simulated visits for review only. A real multiplayer session and author review remain separate checks.
 
 ## 5.18.81 - Portable publication (#1063)
 
