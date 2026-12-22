@@ -39,7 +39,8 @@ def catalogue():
         [('Velero',vehicles,'period_merchant_ship',1,0,380,157,-15)],
         [(label,'models/caelum/siege','period_siege_ram_',3,225,145,40,78)
          for label in ('Ariete','Ariete grande')],
-        [('Barracas','','',8,270,166,47)]]
+        [('Barracas','','',8,270,166,47)],
+        [('Arbustos',NATURE,'land_resources_fiber_bush_',COUNT,89,87,23)]]
     for i,items in enumerate(data,1):
         n=len(items)
         yield f'if(category=={i}) {{ page=(page+{n})%{n};'
@@ -64,7 +65,7 @@ def prepare(out, initial=8):
         'vid_activeinbackground=true\nvid_lowerinbackground=false\nvid_maxfps=60\n'
         'language=es\nr_models=true\n',encoding='ascii')
     cfg=['vid_maxfps 60','crosshair 0','screenblocks 12','r_drawplayersprites false','con_notifytime 3']
-    for i,key in enumerate(list('12345678')+['rightarrow','leftarrow','z','x','r','v'],1):
+    for i,key in enumerate(list('12345678')+['rightarrow','leftarrow','z','x','r','v','0'],1):
         cfg.append(f'bind {key} "netevent qa_show {i}"')
     cfg.append(f'wait 70;netevent qa_show {initial}')
     (out/'review.cfg').write_text('\n'.join(cfg)+'\n',encoding='ascii')

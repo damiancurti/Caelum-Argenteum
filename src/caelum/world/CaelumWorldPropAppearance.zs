@@ -20,7 +20,7 @@ class CaelumWorldPropAppearance : StaticEventHandler
 
     static void ApplyForm(Actor item,String key,int form)
     {
-        if(key.Length()!=0 && (form!=0 || key=="land_resources_fiber_bush"))
+        if(key.Length()!=0 && form!=0)
             item.A_ChangeModel('None',0,"models/caelum/world/forms",Name(String.Format("%s_%d.obj",key,form)));
     }
 
@@ -36,7 +36,7 @@ class CaelumWorldPropAppearance : StaticEventHandler
         }
         String key=CaelumWorldPropForms.ModelKey(item.GetClassName());
         if(key.Length()==0)return;
-        if(key.Left(20)=="environment_ca_tree_" || key.Left(20)=="environment_ca_rock_")
+        if(key.Left(20)=="environment_ca_tree_" || key.Left(20)=="environment_ca_rock_" || key=="land_resources_fiber_bush")
         {
             item.A_ChangeModel('None',0,"models/caelum/world/natural",Name(String.Format("%s_%d.obj",key,SiteForm(item.Pos,6))));
             return;
@@ -80,18 +80,29 @@ class CaelumWorldPropAppearance : StaticEventHandler
         }
         let marks=ThinkerIterator.Create("CaelumWorldArtRevision");
         bool existing=marks.Next()!=null;
-        if(hubEvents!=null && hubEvents.NatureArtRevision<1)
+        if(hubEvents!=null && hubEvents.NatureArtRevision<2)
         {
             // Sólo en mapas anteriores ya migrados, una vez por nivel.
             if(existing && (event.IsSaveGame || event.IsReopen))
             {
-                let trees=ThinkerIterator.Create("CaelumTreeEnvironmentProp");
-                let rocks=ThinkerIterator.Create("CaelumRockEnvironmentProp");
                 Actor prop;
-                while((prop=Actor(trees.Next()))!=null)Apply(prop);
-                while((prop=Actor(rocks.Next()))!=null)Apply(prop);
+                if(hubEvents.NatureArtRevision<1)
+                {
+                    // La fibra ya deriva de árbol. La primera migración la incluye.
+                    let trees=ThinkerIterator.Create("CaelumTreeEnvironmentProp");
+                    let rocks=ThinkerIterator.Create("CaelumRockEnvironmentProp");
+                    while((prop=Actor(trees.Next()))!=null)Apply(prop);
+                    while((prop=Actor(rocks.Next()))!=null)Apply(prop);
+                }
+                else
+                {
+                    let fiber=ThinkerIterator.Create("CaelumFiberBush");
+                    while((prop=Actor(fiber.Next()))!=null)Apply(prop);
+                }
+                let garden=ThinkerIterator.Create("CaelumMansionSceneryShrub");
+                while((prop=Actor(garden.Next()))!=null)Apply(prop);
             }
-            hubEvents.NatureArtRevision=1;
+            hubEvents.NatureArtRevision=2;
         }
         if(existing)return;
         if(event.IsSaveGame || event.IsReopen)

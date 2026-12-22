@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.101** - 2026-12-22.
+Documentation version: **5.18.102** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -17,6 +17,10 @@ Run `python assets/generators/period_transport.py` after any older travel, atlas
 ## Shop boards (#1100)
 
 The two sheets in `src/graphics/ca_period/signs_*.png` are original built-in image_gen illustrations. Their prompts are preserved under `assets/source/art/period`. Painted lettering, scrolling ornament, hand tools and books identify each shop. These boards are period interpretations. Run `python assets/generators/period_signs.py --check` to compare the eight sprite definitions against the saved sheets and names in `HOUSE_HUBS.json`. Earlier sign sources remain archived in place. The isolated `assets/validation_period_scenery/review.py` helper builds a private gallery and review profile. Load its gallery.pk3 with the game, review.ini and review.cfg on CAPATIO for the lineup or MAP03 for street positions. The number keys select groups, arrows cycle rows, Z steps through individual variants, X restores the group, R turns a model and V drops to street level at the houses.
+
+## Shrubs (#1104)
+
+The new shared shrub uses the approved narrow olive leaves, pale stems and the dimensions from SYSTEMS 4.33.0m. Its visual profiles in `assets/source/art/period/shrubs.json` control spread, branching, asymmetry and the leaf mix. The original image_gen foliage cutouts use the prompt recorded in `sprays.json`. Check with `python assets/generators/period_shrubs.py --check`. The former geometry remains available as a fallback. The project catalogues the cardón with its environment trees and the introduced plane among the urban species. The regional models reflect game categories, not a list of exclusively native trees.
 
 ## Regional horizons (#1095)
 

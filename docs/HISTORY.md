@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.101** - 2026-12-22.
+Documentation version: **5.18.102** - 2026-12-22.
+
+## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
+
+Six olive-leaved shrub profiles now appear on the original fiber nodes and their decorative counterparts. The regional catalogue keeps the urban plane, a tree introduced to Argentina. Six distinct meshes passed deterministic regeneration. The first native gallery run displayed the complete row and every individual profile. The initial project-wide check of 5.18.101 found that the sky include had changed the inventory source digests and a replacement facade include conflicted with the Barracas installer. The #1095 records now account for the single appended include. The #1097 fix keeps the original binding and applies the matching vertical scale to the new mesh per actor. Follow-up checks covered the dependent documents, locks, books and ingot records. All affected source checks now pass individually. MAP01 saved and restored the same six profiles across 20 original fiber sources and 24 separate decorative shrubs. On 2026-12-22 the author liked the preceding scenery and asked to extend its style to shops. Individual interaction tests remain open.
 
 ## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
 

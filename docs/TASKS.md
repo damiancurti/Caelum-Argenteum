@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.101** - 2026-12-22.
+Documentation version: **5.18.102** - 2026-12-22.
+
+## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
+
+Await author review of #1104 in the private test build.
 
 ## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
 

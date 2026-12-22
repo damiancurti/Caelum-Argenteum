@@ -8,7 +8,7 @@ class PeriodPiece : Actor
 
 class PeriodQA : EventHandler
 {
-    int category, page, selection, rotation, shopIndex;
+    int category, page, selection, rotation, shopIndex, gardenIndex;
     Actor pieces[8];
 
     void View(Actor user, double distance, double target, double heading)
@@ -49,7 +49,7 @@ class PeriodQA : EventHandler
             {
                 let obj=Actor.Spawn("PeriodPiece",(0,y,category==6?32.:0.),NO_REPLACE);
                 String suffix="";
-                if(category<=3)suffix=String.Format("%d",index);
+                if(category<=3 || category==9)suffix=String.Format("%d",index);
                 if(category==7)suffix=index==0?"ready":index==1?"strike":"recovery";
                 obj.Angle=heading+rotation;
                 if(category==3)obj.Scale=(1,1.2);
@@ -80,12 +80,58 @@ class PeriodQA : EventHandler
         Console.Printf("Barracas  %d  [%d]  z=%.1f  a=%.1f",which+1,sign.frame,sign.Pos.Z,a);
     }
 
+    override void WorldTick()
+    {
+        // The private garden preview starts outdoors, beyond the opening dialogue.
+        if(level.MapName=="MAP01" && level.Time==3)
+        {
+            let user=CaelumPlayer(players[0].mo);
+            if(user)user.RecordMainM00UnknownVoiceHeard();
+        }
+    }
+
+    void Garden(Actor user, int cmd)
+    {
+        Array<Actor> shrubs;
+        Actor bush;
+        let plants=ThinkerIterator.Create("CaelumFiberBush");
+        while((bush=Actor(plants.Next()))!=null)shrubs.Push(bush);
+        int nodes=shrubs.Size();
+        let scenery=ThinkerIterator.Create("CaelumMansionSceneryShrub");
+        while((bush=Actor(scenery.Next()))!=null)shrubs.Push(bush);
+        int total=shrubs.Size();
+        if(!total)return;
+        int delta=cmd==10?-1:cmd==9?1:0;
+        if(cmd==11 && total>nodes)gardenIndex=nodes;
+        else gardenIndex=(gardenIndex+total+delta)%total;
+        bush=shrubs[gardenIndex];
+        Vector3 start=user.Pos;
+        for(int i=0;i<12;i++)
+        {
+            double a=bush.Angle+i*30;
+            user.SetOrigin(bush.Pos+(cos(a)*98,sin(a)*98,0),false);
+            user.FindFloorCeiling();
+            if(user.TestMobjLocation() && user.CheckSight(bush))
+            {
+                user.Vel=(0,0,0);
+                user.Angle=a+180;
+                user.Pitch=12;
+                user.ClearInterpolation();
+                Console.Printf("%s  %d / %d  (%d + %d)",gardenIndex<nodes?"Fibra":"Jardin",gardenIndex+1,total,nodes,total-nodes);
+                return;
+            }
+        }
+        user.SetOrigin(start,false);
+        Console.Printf("Sin vista libre para este arbusto.");
+    }
+
     override void NetworkProcess(ConsoleEvent e)
     {
         if(e.Name!="qa_show")return;
         let user=players[e.Player].mo;
         if(!user)return;
         int cmd=e.Args[0];
+        if(level.MapName=="MAP01"){Garden(user,cmd);return;}
         if(level.MapName=="MAP03")
         {
             shopIndex=cmd==9?(shopIndex+1)%64:cmd==10?(shopIndex+63)%64:0;
@@ -106,9 +152,9 @@ class PeriodQA : EventHandler
             if(pieces[i])pieces[i].Destroy();
             pieces[i]=null;
         }
-        if(cmd>=1 && cmd<=8)
+        if((cmd>=1 && cmd<=8) || cmd==15)
         {
-            category=cmd;
+            category=cmd==15?9:cmd;
             selection=-1;
             page=0;
             rotation=0;

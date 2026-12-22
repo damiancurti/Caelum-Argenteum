@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.101** - 2026-12-22.
+Documentation version: **5.18.102** - 2026-12-22.
+
+## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
+
+Fiber bushes retain the same estimated mass, resource reserves, scale, position, eligibility and collision. Their decorative relatives stay separate. A second nature revision replaces saved appearances of these two types once. No flower, crop or tree resource rules changed. The private patio uses the zero key for shrubs.
 
 ## 5.18.101 - Painted trade signs for Barracas al Sud (#1100)
 

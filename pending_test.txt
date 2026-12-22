@@ -57,3 +57,6 @@ In the private build with models enabled, inspect the wagon, train and merchant 
 
 CA1100-01 | 5.18.101 | #1100 | Painted trade signs for Barracas al Sud
 Open the isolated period scenery review with models enabled. Check all eight shop boards with Z and X. Enter MAP03 through the Barracas option, then use the left and right arrows to compare the lettering, height, readability and trade symbols over the actual doorways.
+
+CA1104-01 | 5.18.102 | #1104 | Six fiber shrub forms for the mansion garden and exterior
+Use the private gallery. Select shrubs with 0 inside the patio. Compare the full row and the individual silhouettes with Z and R. In MAP01 check that garden bushes still yield fiber, decorative bushes remain scenery and the footprints look right after reloading.
