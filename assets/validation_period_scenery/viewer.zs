@@ -139,8 +139,9 @@ class PeriodQA : EventHandler
         bool rat=category==11;
         double gap=rat?151:92;
         bool closeup=selection>=0;
-        double angle=(rat?119:164)+rotation;
-        double distance=rat?(closeup?171:326):(closeup?89:201);
+        bool grip=!rat && selection%2==1;
+        double angle=(rat?119:(grip?226:164))+rotation;
+        double distance=rat?(closeup?103:326):(closeup?(grip?86:75):223);
         double bearing=closeup?0.:atan2(gap,distance);
         if(!closeup)
         {
@@ -149,14 +150,20 @@ class PeriodQA : EventHandler
         }
         pieces[1]=Actor.Spawn(updated,(0,closeup?0:-gap,0),NO_REPLACE);
         pieces[1].Angle=angle-bearing;
+        bool slow=rat && page==0 && closeup && selection%2==1;
+        if(slow)pieces[1].SetStateLabel("SlowBite");
         user.Vel=(0,0,0);
         user.bNoGravity=true;
-        double height=rat?61:(closeup?136:91);
-        user.SetOrigin((-distance,0,height-42),false);
+        double height=rat?(closeup?43:61):(closeup?(grip?93:147):91);
+        double focus=rat && closeup?103:0;
+        user.SetOrigin((-distance+focus*cos(angle),focus*sin(angle),height-42),false);
         user.Angle=0;
-        user.Pitch=rat?6:0;
+        user.Pitch=rat && !closeup?6:0;
         user.ClearInterpolation();
-        Console.Printf("%s %d  %s",rat?"Rata":"Guardia",page+1,closeup?"Actual":"Antes / Actual");
+        if(rat && page<=8)
+            Console.Printf("Mordida  %s  %s",page==0?(slow?"x 0.25":"x 1"):String.Format("%d / 8",page),
+                closeup?"Actual":"Antes / Actual");
+        else Console.Printf("%s %d  %s",rat?"Rata":"Guardia",rat?page-8:page+1,closeup?"Actual":"Antes / Actual");
     }
 
     override void NetworkProcess(ConsoleEvent e)

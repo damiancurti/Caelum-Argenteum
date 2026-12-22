@@ -1,6 +1,16 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.104** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
+
+## 5.18.106 - Articulate the giant rat bite at contact (#1111)
+
+The author approved all 25 checks for 5.18.82 through 5.18.106 on 2026-12-22 and requested integration. The accepted scope includes travel, portable updates, presentation, regional scenery, port guards and the rat bite. See HISTORY for the individual checks.
+
+The hardware idle, stride, bite and melee pose share a jaw hinge in skull space. The eight combat poses keep the existing RABT order, six preparation tics and eight recovery tics at normal speed. Frame E closes on the existing hit. The controller, damage, thermal scaling, save data, fallback sprites and fur textures are unchanged.
+
+## 5.18.105 - Fit port guard portraits and sword grips (#1110)
+
+Port defenders retain four saved appearance indices and both wardrobe paths. The detailed head, hands and sword use their own textures in the same 35 animation slots. Rifle hands use the established two-handed pose. The shield, damage, state timing and software sprites are unchanged.
 
 ## 5.18.104 - Realistic port uniforms, rat fur and 3D art guidance (#1107)
 
