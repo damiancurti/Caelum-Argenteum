@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.102** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -21,6 +21,22 @@ The two sheets in `src/graphics/ca_period/signs_*.png` are original built-in ima
 ## Shrubs (#1104)
 
 The new shared shrub uses the approved narrow olive leaves, pale stems and the dimensions from SYSTEMS 4.33.0m. Its visual profiles in `assets/source/art/period/shrubs.json` control spread, branching, asymmetry and the leaf mix. The original image_gen foliage cutouts use the prompt recorded in `sprays.json`. Check with `python assets/generators/period_shrubs.py --check`. The former geometry remains available as a fallback. The project catalogues the cardón with its environment trees and the introduced plane among the urban species. The regional models reflect game categories, not a list of exclusively native trees.
+
+## Shop architecture (#1106)
+
+Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
+
+## Port uniforms and giant rat surfaces (#1107)
+
+Run `python assets/generators/port_materials.py` after the original troop, creature and attack generators. Repeat with `--check`. The registered MD3 derivatives keep the original topology and poses, replacing only the UV data. The rat uses the original sculpt coordinates with a split dye cell for the ears and tail. The guards have a separate garment and skin chart. Their upper material atlas reuses the player weave from #1046. Weapon and shield UV regions and dyes are retained with a weathered surface pass. The added study uses original built-in image_gen artwork and the prompt in `assets/source/art/period/portstudy.json`. Four uniform skins and all fourteen rat skins use the detail passes in hardware. See SPRITE_ART_DIRECTION for the shared brief. In the private review helper press F1 for guards, F2 for rats, 0 for shrubs and 1–8 for the preceding groups.
+
+## Port guard portraits and sword grip (#1110)
+
+Run `python assets/generators/port_materials.py` and repeat with `--check`. For the port uniform, this supersedes the UV-only pass from #1107. The exporter now joins the existing player cap-compatible adult head and portrait UVs with the uniform. It selects the closest existing human tone from the saved face palette. Keep the sword, hand and sleeve in the same held pose and leave their material bindings on the appropriate mesh surfaces. A single MODELDEF skin would paint the uniform over them. Inspect the frontal and profile views as well as the attack in the patio.
+
+## Giant rat bite (#1111)
+
+The #1111 mouth replaces the earlier chin and idle-only lower teeth in the active rat poses. `assets/source/art/period/rat_bite.json` holds the local sculpture and per-sample openings. `rat_bite.py` reconstructs the moving skull orientation, hinges the mandible and lower incisors from that space and keeps the palate attached to the snout. A flexible inner cheek seals the throat. Regenerate with `python assets/generators/port_materials.py` and verify with `--check`. F2 replays the attack in the private patio. Z centers on the snout and a second press replays the attack at quarter speed. The pause between repetitions only applies to the preview.
 
 ## Regional horizons (#1095)
 
