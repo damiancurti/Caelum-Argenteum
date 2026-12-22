@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.90** - 2026-12-22.
+Documentation version: **5.18.91** - 2026-12-22.
+
+## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
+
+Pending contact, glove wear, visible soiling, impact listening, multiplayer and mixed damage review.
 
 ## 5.18.90 - Local soundscapes and shelter transitions (#1070)
 

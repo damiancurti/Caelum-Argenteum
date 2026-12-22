@@ -563,6 +563,10 @@ class CaelumPlayer : DoomPlayer
     bool LastShieldWithinCoverage;
     double LastShieldAbsorbedDamage;
     int LastShieldHealthDamage;
+    transient int ParryStart,HitRegion,HitStart;
+    transient String HitWorld;
+    transient String ParryMap;
+    transient double ParryForce;
     bool LastShieldBlockedAttack;
     int LastShieldDurabilityLoss;
     double LastShieldDurabilityChancePercent;
@@ -6820,6 +6824,8 @@ class CaelumPlayer : DoomPlayer
         );
         if (LastShieldAbsorbedDamage > 0.0)
         {
+            ParryMap=level.MapName;ParryStart=level.time+1;
+            ParryForce=Clamp(LastShieldAbsorbedDamage/Max(1.,incomingDamage),0.,1.);
             double blockAdrenaline =
                 CaelumConstants.ADRENALINE_GAIN_ON_SHIELD_BLOCK;
             if (!IsGiantGauntletsBlockSource()
@@ -6938,6 +6944,21 @@ class CaelumPlayer : DoomPlayer
             0,
             int(postToughnessDamage + 0.5)
         );
+
+        // La procedencia anatómica sólo es válida para este golpe físico.
+        if(!magical && incomingDamage>0)
+        {
+            if(LastArmorHealthDamage>0)
+            {HitRegion=slot;HitStart=level.time+1;HitWorld=level.MapName;}
+            let struckPiece=CaelumThermalBody.EquippedPiece(self,slot);
+            if(struckPiece!=null && LastArmorAbsorbedDamage>0)
+            {
+                int surface=CaelumThermalData.MaterialForArmor(struckPiece.ItemType);
+                Sound cue=surface==CaelumThermalData.METAL_CLOTH?"caelum/impact/plate":
+                    surface==CaelumThermalData.LEATHER?"caelum/impact/hide":"caelum/impact/cloth";
+                A_StartSound(cue,CHAN_AUTO,0,CaelumHandlingData.CONTACT_VOLUME);
+            }
+        }
 
         // El cuerpo absorbe su parte sin desgastar la pieza equipada.
         double eligibleDamage = (postAnatomyDamage

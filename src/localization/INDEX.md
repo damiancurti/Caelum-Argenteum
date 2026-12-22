@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `e6856c3ee3972ba90b9d78f9ee76f2c856734f4663fd22068ca2dbdfac82b891`. Locations include every definition; the last one per language wins.
+SHA-256: `3fdec87d5f10ee608525927e6d7f35e425d70456db325f28695704b89db396fc`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -114,6 +114,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_HUNT | 42 | CA_HUNT_AI_PALOMO | CA_HUNT_WAIT_RESCUE |
 | CA_HYGIENE | 6 | CA_HYGIENE_CANCELLED | CA_HYGIENE_SODA |
 | CA_IDENTITY | 2 | CA_IDENTITY_CREATOR_OWNER | CA_IDENTITY_NETWORK_NAME |
+| CA_INSPECT | 12 | CA_INSPECT_BARE | CA_INSPECT_TITLE |
 | CA_INTRO | 9 | CA_INTRO_AWAKENING | CA_INTRO_WELCOME |
 | CA_JOURNAL | 44 | CA_JOURNAL_CHARACTER | CA_JOURNAL_WORLD_PENDING |
 | CA_JOURNEY | 36 | CA_JOURNEY_ARRIVED | CA_JOURNEY_WATER_LINE |

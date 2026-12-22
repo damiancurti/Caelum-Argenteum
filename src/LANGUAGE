@@ -9158,3 +9158,31 @@ CA_AUDIO_FIELD = "Environmental sounds";
 
 [es]
 CA_AUDIO_FIELD = "Sonidos ambientales";
+
+[enu default]
+CA_INSPECT_TITLE = "Inspect weapon";
+CA_INSPECT_DAMAGE = "Base damage";
+CA_INSPECT_LOAD = "Weight";
+CA_INSPECT_STATE = "Condition";
+CA_INSPECT_DIRT = "Contamination";
+CA_INSPECT_RATE = "Attack time";
+CA_INSPECT_NOTE = "No weapon in hand";
+CA_INSPECT_HELP = "Esc    ·    Return";
+CA_INSPECT_MAG = "Loaded";
+CA_INSPECT_HAND = "Hands";
+CA_INSPECT_GRIP = "With gloves";
+CA_INSPECT_BARE = "Bare";
+
+[es]
+CA_INSPECT_TITLE = "Inspeccionar arma";
+CA_INSPECT_DAMAGE = "Daño base";
+CA_INSPECT_LOAD = "Peso";
+CA_INSPECT_STATE = "Estado";
+CA_INSPECT_DIRT = "Contaminación";
+CA_INSPECT_RATE = "Tiempo de ataque";
+CA_INSPECT_NOTE = "Sin arma en la mano";
+CA_INSPECT_HELP = "Esc    ·    Volver";
+CA_INSPECT_MAG = "En recámara";
+CA_INSPECT_HAND = "Manos";
+CA_INSPECT_GRIP = "Con guantes";
+CA_INSPECT_BARE = "Descubiertas";

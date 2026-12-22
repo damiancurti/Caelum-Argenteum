@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.90** - 2026-12-22.
+Documentation version: **5.18.91** - 2026-12-22.
+
+## Armor contact (#1071)
+
+Original sound synthesis in assets/generators/handling_foley.py produces the mono WAV files in src/sounds/caelum/handling. Three decaying resonators and seeded noise profiles distinguish cloth, leather and plated material classes. No recordings or external samples are used.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 

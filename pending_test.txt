@@ -24,3 +24,6 @@ Visit the trade hall and compare the three versions of each job. Examine the ham
 
 CA1070-01 | 5.18.90 | #1070 | Local soundscapes and shelter transitions
 Listen in the mansion, sewers, port and countryside. Cross a doorway both ways and change the environmental sound slider. Check conversation, purchase and transition sounds while the mix returns.
+
+CA1071-01 | 5.18.91 | #1071 | Inspect equipment and localize first-person impact feedback
+Inspect a shotgun and gloves in Explore, fire both guns and reload. Take localized hits in cloth, leather and metal and absorb a strike. Check timing, contact, sound and readability.

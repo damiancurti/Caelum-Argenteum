@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.90** - 2026-12-22.
+Documentation version: **5.18.91** - 2026-12-22.
+
+## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
+
+Explore now includes weapon inspection, with contact cues, directional feedback and first-person handling adjustments. Native GZDoom 4.14.2, CAAT05 gun02. The independent shotgun fixture reported 12000 condition and drew the inspection sheet. No playback or multiplayer acceptance inferred.
 
 ## 5.18.90 - Local soundscapes and shelter transitions (#1070)
 

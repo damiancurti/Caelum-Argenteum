@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.90** - 2026-12-22.
+Documentation version: **5.18.91** - 2026-12-22.
+
+## 5.18.91 - Inspect equipment and localize first-person impact feedback (#1071)
+
+Inspection reads equipped damage, weight, condition, contamination where recorded and attack time. Existing weapon clocks drive composite recoil and reload displacement. Absorbed blows displace the block layers. A physical strike on worn armor uses its thermal material for an original cue. Player flash intensity tapers away from the affected zone. Excludes wounded limping and limb guarding.
 
 ## 5.18.90 - Local soundscapes and shelter transitions (#1070)
 
