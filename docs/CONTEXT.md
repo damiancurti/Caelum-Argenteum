@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.101** - 2026-12-22.
+Documentation version: **5.18.106** - 2026-12-22.
 
-5.18.82–101/#1065–1076,#1089–1090,#1093,#1095,#1097–1100 review pending.
+5.18.82–106 accepted on 2026-12-22. All 25 author checks are recorded in HISTORY. The release workflow publishes the approved game on merge.
 5.18.79–81 accepted (#1057/59/60). #1063 publishes approved versions on merge.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
