@@ -1,8 +1,16 @@
-Sprite CSSGA0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG00.png",0,0 }
-Sprite CSSGB0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG01.png",0,0 }
-Sprite CSSGC0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG02.png",0,0 }
-Sprite CSSGD0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG03.png",0,0 }
-Sprite CSSGE0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG04.png",0,0 }
-Sprite CSSGF0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG05.png",0,0 }
-Sprite CSSGG0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG06.png",0,0 }
-Sprite CSSGH0, 1024, 256 { Offset 512,256 Patch "graphics/caelum/shop_signs/CASG07.png",0,0 }
+// ALMACÉN
+Sprite CSSGA0, 1254, 312 { XScale 1.22460938 YScale 1.21875000 Offset 627,312 Patch "graphics/ca_period/signs_a.png",0,-1 }
+// ARMAS BLANCAS
+Sprite CSSGB0, 1254, 311 { XScale 1.22460938 YScale 1.21484375 Offset 627,311 Patch "graphics/ca_period/signs_a.png",0,-315 }
+// ARMAS Y MUNICIONES
+Sprite CSSGC0, 1254, 311 { XScale 1.22460938 YScale 1.21484375 Offset 627,311 Patch "graphics/ca_period/signs_a.png",0,-628 }
+// JOYERÍA
+Sprite CSSGD0, 1254, 312 { XScale 1.22460938 YScale 1.21875000 Offset 627,312 Patch "graphics/ca_period/signs_a.png",0,-941 }
+// ARMERÍA
+Sprite CSSGE0, 1254, 312 { XScale 1.22460938 YScale 1.21875000 Offset 627,312 Patch "graphics/ca_period/signs_b.png",0,-1 }
+// ARTES ARCANAS
+Sprite CSSGF0, 1254, 311 { XScale 1.22460938 YScale 1.21484375 Offset 627,311 Patch "graphics/ca_period/signs_b.png",0,-315 }
+// BIBLIOTECA
+Sprite CSSGG0, 1254, 311 { XScale 1.22460938 YScale 1.21484375 Offset 627,311 Patch "graphics/ca_period/signs_b.png",0,-628 }
+// SASTRERÍA
+Sprite CSSGH0, 1254, 312 { XScale 1.22460938 YScale 1.21875000 Offset 627,312 Patch "graphics/ca_period/signs_b.png",0,-941 }
