@@ -519,7 +519,7 @@ controller usability, legibility and final attribution remain CA465-UI-01.
 
 The author approved retaining current prologue assignments and keeping the
 19 future tracks reserved. assets/validation_v5_17_125 contains the reproducible
-audit, native probe/runner and bounded evidence. The current inventory has 131
+audit, native probe/runner and bounded evidence. The #464 inventory documented 131
 recordings; each index entry records a hash, aliases, literal consumer locators
 and existing credit/provenance references. A reference is not a new rights grant;
 the independent-distribution permission audit remains #466.
@@ -11143,11 +11143,11 @@ third party is not rewritten when reorganizing documents.
 
 ## Physical audio inventory
 
-The fully audited project contains 131 runtime files: 120 OGG, 2 MP3 and 9 WAV, including the
+The project contains 134 runtime audio files. The 120 OGG, 2 MP3 and 12 WAV files include the three synthesized armor cues from #1071, the
 issue #31 pain cues, dialogue-opening cue and three new map-music tracks. `assets/audio_stock`
 preserves 26 source/backup files outside `src`: 10 pack-05 backups and 16 issue-#31
 music/sound masters. Issue #89 preserves four more audio originals under
-assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 131-file runtime count above, together with the original Ciudad track assigned in #416.
+assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 134-file runtime count above, together with the original Ciudad track assigned in #416.
 A copy by another name does not imply
 another recording: menu_move and menu_select continue to share content. 14 native
 interface/interruptors aliases also do not add files.
