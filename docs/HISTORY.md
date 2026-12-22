@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.93** - 2026-12-22.
+Documentation version: **5.18.94** - 2026-12-22.
+
+## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
+
+The smith grips the hammer with curled fingers. The remaining town gestures leave the hands free of loose tools. Pendants now wrap around the nape. The deterministic generator check passed on 42 looks. A private GZDoom 4.14.2 hall loaded 42 figures and 42 signs. Seven captures covered the hammer stroke and the guide from both sides of the collar.
 
 ## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
 

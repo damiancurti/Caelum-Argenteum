@@ -349,7 +349,13 @@ def tailoring(g, cut):
                 (143, 9.5, 10.4),
             ]
             if shawl
-            else [(132, 19, 32), (139, 13, 22), (143, 10, 14)]
+            else [
+                (132, 19, 32),
+                (136, 17.8, 26),
+                (138, 16.5, 22),
+                (141, 12.3, 17),
+                (143, 10, 14),
+            ]
         )
         g.wrap(
             WOOL,
@@ -504,7 +510,7 @@ def necklace(g, cut):
             (21, 7.1, 129),
             (19.7, 8.3, 133),
             (17.6, 9, 136),
-            (14.7, 9.4, 139),
+            (16.2, 9.4, 139),
         ]
     elif cut == "doublet":
         front = [
@@ -532,12 +538,17 @@ def necklace(g, cut):
         if cut == "mantle":
             path.extend(
                 [
-                    (11, s * 9.8, 141.8 + s * 1.1),
+                    (12.5, s * 9.8, 141.8 + s * 1.1),
                     (6.3, s * 11.3, 143.9 + s * 1.7),
                     (0, s * 13.6, 143.5 + s * 1.6),
-                    (-6.6, s * 11.3, 142.7 + s * 1.15),
+                    (-7.6, s * 11.3, 142.7 + s * 1.15),
                 ]
             )
+            return path + [
+                (-11.2, s * 8, 141.7 + s * 1.15),
+                (-13.35, s * 4.5, 140.9 + s * 0.55),
+                (-14, 0, 140),
+            ]
         else:
             path.extend(
                 [
@@ -555,7 +566,7 @@ def necklace(g, cut):
 
     route = side(1) + side(-1)[-2::-1]
     g.cord(GOLD, route, 0.76, sides=8)
-    g.bead(GOLD, (-12.35, 0, 139.15), (1.1, 1.65, 1))
+    g.bead(GOLD, route[len(route) // 2], (1.1, 1.65, 1))
     g.bead(GOLD, front[0], (1.05, 1.3, 1.42))
 
 
@@ -606,21 +617,18 @@ def accessories(g, cut, detail):
         g.solid(TRIM, (15, -21, 91), (2, 15.5, 7))
         g.bead(GOLD, (16.4, -21, 88), (1, 1.7, 1.7))
     if detail in ("jewels", "star", "amulet", "badge", "keys"):
-        x = 19 + pad
-        if detail == "amulet" or cut == "doublet":
-            necklace(g, cut)
-            x = 23.5 if cut == "mantle" else 17.7
-        else:
-            for line in range(3 if detail == "jewels" else 1):
-                g.cord(
-                    GOLD,
-                    [
-                        (x - 4 * t * t, 15 * t, 120 + line * 3 + 15 * t * t)
-                        for t in np.linspace(-1, 1, 19)
-                    ],
-                    0.7,
-                )
+        # Route every pendant to the same closed clasp, including the guide's keys.
+        necklace(g, cut)
+        x = 23.5 if cut == "mantle" else (
+            17.7 if detail == "amulet" or cut == "doublet" else 18.6
+        )
+        if detail == "jewels":
+            # Two secondary swags terminate on the main chain, never in mid-air.
+            for left, right, center in [(5.4, 125, 123), (7.1, 129, 126)]:
+                g.cord(GOLD, [(18.95 - .85*t*t, left*t, center+(right-center)*t*t)
+                              for t in np.linspace(-1,1,17)], .49)
         if detail == "keys":
+            g.cord(GOLD, [(x, 0, 120.5), (x, 0, 119.5)], 0.83)
             g.ring(GOLD, x, 0, 117, 3, 0.85)
             for y in (-3, 0, 3):
                 g.cord(GOLD, [(x, 0, 115), (x, y, 111), (x, y, 103 + y)], 0.75)
@@ -764,7 +772,7 @@ def generate(check):
     motion, design = clips(JOINTS)
     emit(OUT / "work.iqm", motion)
     actions = list(design["poses"])
-    props = actions[:4]
+    props = design["tools"]
     for slot in props:
         emit(OUT / (slot + ".iqm"), tool(Garment, slot))
     end = design["first"] + design["samples"] * len(actions)
@@ -809,7 +817,17 @@ def generate(check):
         "    {",
         "        switch(Gesture(role))",
         "        {",
-        *[f'            case {i}: return "{name}.iqm";' for i,name in enumerate(props)],
+        *[f'            case {i}: return "{name}.iqm";' for i,name in enumerate(actions) if name in props],
+        '            default: return "";',
+        "        }",
+        "    }",
+    ]
+    registry += [
+        "    static String ToolGrip(int role)",
+        "    {",
+        "        switch(Gesture(role))",
+        "        {",
+        *[f'            case {actions.index(name)}: return "{meta["grip"]}";' for name,meta in props.items()],
         '            default: return "";',
         "        }",
         "    }",

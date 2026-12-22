@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.93** - 2026-12-22.
+Documentation version: **5.18.94** - 2026-12-22.
+
+## 5.18.94 - Fit the smith hammer and close the sage mantle necklace (#1089)
+
+The wardrobe assigns the hammer and grip together. The existing equipped weapon takes precedence. Clothing and hand changes preserve occupations, interaction and saved identities.
 
 ## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
 

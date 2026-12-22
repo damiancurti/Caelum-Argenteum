@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.93** - 2026-12-22.
+Documentation version: **5.18.94** - 2026-12-22.
+
+## Town tools and necklaces (#1089)
+
+The smith uses the single-handed edge grip, sleeve and curled fingers. The haft, striking face and peen use the same hand joint. The gesture source controls wrist pitch independently of the elbow. The wardrobe catalogue no longer equips a file, flask or purse. Neck ornaments share a continuous path with a clasp behind the neck. The taller wool collar on the guide's sage mantle follows the shoulder and leaves room for the chain. Regenerate with `python assets/generators/generate_town_figures.py` and verify with `--check`.
 
 ## Gazette type and shop plates (#1072)
 
