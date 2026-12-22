@@ -1,4 +1,3 @@
-Model CA454Facade31800 { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }
 Model CAStreet1024 { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }
 Model CAStreet2048 { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }
 Model CAStreet4096 { Path "models/caelum/architecture/period" Model 0 "town0.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }
