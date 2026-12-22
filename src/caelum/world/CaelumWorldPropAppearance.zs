@@ -67,6 +67,11 @@ class CaelumWorldPropAppearance : StaticEventHandler
     {
         // Una sola instalación por mapa, incluido un mapa anterior restaurado.
         let hubEvents=CaelumHouseHubEvents(EventHandler.Find("CaelumHouseHubEvents"));
+        if(level.MapName=="MAP03" && hubEvents!=null && hubEvents.ShopArtRevision<1)
+        {
+            CaelumShopArchitecture.Place();
+            hubEvents.ShopArtRevision=1;
+        }
         if(hubEvents!=null && hubEvents.StreetArtRevision<2)
         {
             if(event.IsSaveGame || event.IsReopen)

@@ -60,3 +60,6 @@ Open the isolated period scenery review with models enabled. Check all eight sho
 
 CA1104-01 | 5.18.102 | #1104 | Six fiber shrub forms for the mansion garden and exterior
 Use the private gallery. Select shrubs with 0 inside the patio. Compare the full row and the individual silhouettes with Z and R. In MAP01 check that garden bushes still yield fiber, decorative bushes remain scenery and the footprints look right after reloading.
+
+CA1106-01 | 5.18.103 | #1106 | Open storefronts for the commercial streets of Barracas
+Use the private Barracas street preview. Cycle through a main street, a narrow street and the municipal courtyard using the arrows. Walk in and out of an open shop. Check sign visibility, the counter and the merchant interaction.

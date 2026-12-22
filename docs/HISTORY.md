@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.102** - 2026-12-22.
+Documentation version: **5.18.103** - 2026-12-22.
+
+## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
+
+All 64 Barracas shopfronts now use the same plaster, brick, limestone, cornices and timber as the houses. The new canopies frame the existing trade signs. The generator matched each of the 64 sign anchors in the installed UDMF to the reviewed parcels. GZDoom 4.14.2 reached all 64 preview camera positions with valid placement after adapting to narrow streets. Observed 64 shop meshes in the save and returned to the last street on reload. Interaction and aesthetic acceptance remain pending.
 
 ## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
 

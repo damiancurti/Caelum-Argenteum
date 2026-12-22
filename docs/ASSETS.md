@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.102** - 2026-12-22.
+Documentation version: **5.18.103** - 2026-12-22.
 
 ## Houses (#1097)
 
@@ -21,6 +21,10 @@ The two sheets in `src/graphics/ca_period/signs_*.png` are original built-in ima
 ## Shrubs (#1104)
 
 The new shared shrub uses the approved narrow olive leaves, pale stems and the dimensions from SYSTEMS 4.33.0m. Its visual profiles in `assets/source/art/period/shrubs.json` control spread, branching, asymmetry and the leaf mix. The original image_gen foliage cutouts use the prompt recorded in `sprays.json`. Check with `python assets/generators/period_shrubs.py --check`. The former geometry remains available as a fallback. The project catalogues the cardón with its environment trees and the introduced plane among the urban species. The regional models reflect game categories, not a list of exclusively native trees.
+
+## Shop architecture (#1106)
+
+Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
 
 ## Regional horizons (#1095)
 

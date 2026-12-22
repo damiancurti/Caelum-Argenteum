@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.102** - 2026-12-22.
+Documentation version: **5.18.103** - 2026-12-22.
+
+## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
+
+The six town finishes are fitted to the 63 standard shop parcels. The larger civic parcel keeps its courtyard. Jambs follow the sides of the 256-unit opening, leaving the passage free. Installation uses the existing non-interactive street actors on MAP03 only, with an additive per-level shop art revision. No changes to shop indices, merchant logic, doors, collision or WAD bytes.
 
 ## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
 

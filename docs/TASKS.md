@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.102** - 2026-12-22.
+Documentation version: **5.18.103** - 2026-12-22.
+
+## 5.18.103 - Open storefronts for the commercial streets of Barracas (#1106)
+
+Run `python assets/generators/period_shops.py --check` after the Barracas installation and period house pass. The generator uses the reviewed grid, lot bounds, angle and window data. Glazed lights on solid masonry, carpentry returns, interior dado rails, iron stays, a canopy and a painted board distinguish the shop from the adjoining homes. No new third-party materials.
 
 ## 5.18.102 - Six fiber shrub forms for the mansion garden and exterior (#1104)
 

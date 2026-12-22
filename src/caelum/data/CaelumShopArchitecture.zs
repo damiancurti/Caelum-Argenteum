@@ -1,0 +1,78 @@
+// Fachadas de los comercios, generadas a partir de los solares de Barracas.
+class CaelumShopArchitecture : Object play
+{
+    static void Add(class<Actor> kind,int x,int y,int facing,Name modelName)
+    {
+        let wall=Actor.Spawn(kind,(x,y,0),NO_REPLACE);
+        if(wall==null)return;
+        wall.Angle=facing;
+        wall.A_ChangeModel('None',0,"models/caelum/architecture/shops",modelName);
+    }
+    static void Place()
+    {
+        Add("CAStreet2048",-17312,-1440,0,"civic.obj");
+        Add("CAStreet1024",-9728,4032,270,"shop1.obj");
+        Add("CAStreet1024",-8064,-3968,90,"shop2.obj");
+        Add("CAStreet1024",-14336,3776,270,"shop3.obj");
+        Add("CAStreet1024",-9728,5056,90,"shop4.obj");
+        Add("CAStreet1024",-17152,2688,180,"shop5.obj");
+        Add("CAStreet1024",-4864,-1472,0,"shop0.obj");
+        Add("CAStreet1024",-14336,2752,270,"shop1.obj");
+        Add("CAStreet1024",-8384,11648,90,"shop2.obj");
+        Add("CAStreet1024",-7296,-5312,180,"shop3.obj");
+        Add("CAStreet1024",-10624,4032,90,"shop4.obj");
+        Add("CAStreet1024",-8576,12864,270,"shop5.obj");
+        Add("CAStreet1024",-13440,3776,90,"shop0.obj");
+        Add("CAStreet1024",-10624,3008,270,"shop1.obj");
+        Add("CAStreet1024",-8960,9216,0,"shop2.obj");
+        Add("CAStreet1024",-9856,1728,180,"shop3.obj");
+        Add("CAStreet1024",-13440,2752,90,"shop4.obj");
+        Add("CAStreet1024",-9344,14272,180,"shop5.obj");
+        Add("CAStreet1024",-7488,11648,90,"shop0.obj");
+        Add("CAStreet1024",-15360,1216,180,"shop1.obj");
+        Add("CAStreet1024",-8128,7360,90,"shop2.obj");
+        Add("CAStreet1024",-7680,12672,270,"shop3.obj");
+        Add("CAStreet1024",-8320,13824,0,"shop4.obj");
+        Add("CAStreet1024",-8960,8320,180,"shop5.obj");
+        Add("CAStreet1024",-11520,4672,90,"shop0.obj");
+        Add("CAStreet1024",-8000,8960,270,"shop1.obj");
+        Add("CAStreet1024",-7360,13696,90,"shop2.obj");
+        Add("CAStreet1024",-15168,320,180,"shop3.obj");
+        Add("CAStreet1024",-7104,8960,90,"shop4.obj");
+        Add("CAStreet1024",-3840,-6528,180,"shop5.obj");
+        Add("CAStreet1024",-6464,13184,90,"shop0.obj");
+        Add("CAStreet1024",-14912,-576,180,"shop1.obj");
+        Add("CAStreet1024",-19840,8064,90,"shop2.obj");
+        Add("CAStreet1024",-5568,13184,270,"shop3.obj");
+        Add("CAStreet1024",-11968,-4224,90,"shop4.obj");
+        Add("CAStreet1024",-21312,6528,180,"shop5.obj");
+        Add("CAStreet1024",-19776,9024,0,"shop0.obj");
+        Add("CAStreet1024",-14720,-1536,270,"shop1.obj");
+        Add("CAStreet1024",-17088,13056,0,"shop2.obj");
+        Add("CAStreet1024",-22272,6528,270,"shop3.obj");
+        Add("CAStreet1024",-2048,7360,0,"shop4.obj");
+        Add("CAStreet1024",0,-768,270,"shop5.obj");
+        Add("CAStreet1024",0,256,90,"shop0.obj");
+        Add("CAStreet1024",-22464,8128,270,"shop1.obj");
+        Add("CAStreet1024",-3008,11648,90,"shop2.obj");
+        Add("CAStreet1024",-14272,-4096,270,"shop3.obj");
+        Add("CAStreet1024",-192,4288,0,"shop4.obj");
+        Add("CAStreet1024",-21248,-1728,180,"shop5.obj");
+        Add("CAStreet1024",-10368,-10240,90,"shop0.obj");
+        Add("CAStreet1024",-15296,-3840,180,"shop1.obj");
+        Add("CAStreet1024",-2112,11648,90,"shop2.obj");
+        Add("CAStreet1024",-21312,-2688,270,"shop3.obj");
+        Add("CAStreet1024",-1536,10240,90,"shop4.obj");
+        Add("CAStreet1024",-15296,-6848,270,"shop5.obj");
+        Add("CAStreet1024",-23872,10112,90,"shop0.obj");
+        Add("CAStreet1024",-21376,-3712,270,"shop1.obj");
+        Add("CAStreet1024",-19840,-4544,90,"shop2.obj");
+        Add("CAStreet1024",-6912,-12864,270,"shop3.obj");
+        Add("CAStreet1024",-23744,-1920,90,"shop4.obj");
+        Add("CAStreet1024",-23744,11136,270,"shop5.obj");
+        Add("CAStreet1024",-20864,13504,0,"shop0.obj");
+        Add("CAStreet1024",-25920,7616,180,"shop1.obj");
+        Add("CAStreet1024",-26560,5504,90,"shop2.obj");
+        Add("CAStreet1024",-21824,13568,270,"shop3.obj");
+    }
+}

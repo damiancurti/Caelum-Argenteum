@@ -63,7 +63,7 @@ class PeriodQA : EventHandler
         else Console.Printf("%s  %d / %d",label,first+1,count);
     }
 
-    void Shop(Actor user, int which)
+    void Shop(Actor user, int which, bool closeup)
     {
         let it=ThinkerIterator.Create("CaelumShopSign");
         Actor sign;
@@ -73,9 +73,18 @@ class PeriodQA : EventHandler
             if(!sign){shopIndex=0;return;}
         }
         double a=sign.Angle;
-        user.SetOrigin((sign.Pos.X+cos(a)*275,sign.Pos.Y+sin(a)*275,0),false);
+        double distance=0;
+        for(int j=0;j<5;j++)
+        {
+            distance=j==0 && !closeup?421:j<2?275:j==2?162:j==3?100:75;
+            user.SetOrigin((sign.Pos.X+cos(a)*distance,sign.Pos.Y+sin(a)*distance,0),false);
+            user.FindFloorCeiling();
+            if(user.FloorZ<=0 && user.TestMobjLocation() && user.CheckSight(sign))break;
+        }
+        user.Vel=(0,0,0);
+        Console.Printf("Vista %.0f fit=%d",distance,user.TestMobjLocation());
         user.Angle=a+180;
-        user.Pitch=-atan2(sign.Pos.Z+32-42,275);
+        user.Pitch=-atan2(sign.Pos.Z+32-42,distance);
         user.ClearInterpolation();
         Console.Printf("Barracas  %d  [%d]  z=%.1f  a=%.1f",which+1,sign.frame,sign.Pos.Z,a);
     }
@@ -134,8 +143,8 @@ class PeriodQA : EventHandler
         if(level.MapName=="MAP01"){Garden(user,cmd);return;}
         if(level.MapName=="MAP03")
         {
-            shopIndex=cmd==9?(shopIndex+1)%64:cmd==10?(shopIndex+63)%64:0;
-            Shop(user,shopIndex);
+            if(cmd==9 || cmd==10)shopIndex=(shopIndex+(cmd==9?1:63))%64;
+            Shop(user,shopIndex,cmd==11);
             return;
         }
         if(level.MapName!="CAPATIO")return;
