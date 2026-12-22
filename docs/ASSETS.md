@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.106** - 2026-12-22.
+Documentation version: **5.18.107** - 2026-12-22.
+
+## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
+
+The Windows launcher embeds the existing Sol de Mayo and moon icon, GZDoom 4.14.2 and Python 3.12.10 file digests, and the official GitHub update inventories for 5.18.81 and 5.18.106. These two JSON files were checked against the corresponding release asset digests. Python file digests use the verified official embeddable ZIP with the isolated python312._pth configured for Juego. No runtime binaries, game archives or commercial IWADs are embedded. See the Windows portable instructions in README.
 
 ## Houses (#1097)
 

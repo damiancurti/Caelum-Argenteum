@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.106.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.107.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+The [Windows launcher](#windows-portable-updates) starts from a single executable. It installs the stable game, prepares both runtimes and checks for unexpected content before playing.
 
 On 2026-12-22 the author confirmed all 25 checks for 5.18.82–5.18.106. See [test history](docs/HISTORY.md) for the results and scope.
 
@@ -4761,42 +4763,42 @@ diagnostic evidence, never an engine or commercial IWAD.
 
 ## Windows portable updates
 
-Extract the entire Windows x64 ZIP to a writable NTFS or exFAT folder.
-Run **Jugar.cmd** once. Windows 11 builds the launcher locally with its
-.NET Framework compiler. Open **Caelum Argenteum.exe** and choose **Jugar**.
-On first use the launcher checks an existing GZDoom 4.14.2 installation or
-offers the verified official download. A local copy of the official engine
-ZIP also works. Only profile and multiplayer tools need the separate Python
-runtime. Neither runtime ships in this ZIP.
+Copy **Caelum Argenteum.exe** into its own writable NTFS or exFAT folder
+and double-click it. Windows 11 x64 includes the required .NET Framework.
+The first launch downloads the stable game and prepares the official
+GZDoom 4.14.2 and Python 3.12.10 runtimes. An existing verified engine or
+the pinned official runtime ZIPs can supply those files. Only the launcher
+is needed for distribution. Each installation expands beside the executable.
+The older full ZIP can still build the executable locally with **Jugar.cmd**.
 
-To upgrade the 5.18.78 portable, close the game and keep the original
-folder. Extract the new portable separately, then copy the entire old
-**Datos** folder into the new folder. The original executable predates
-the updater. Retain the old version until you have checked your saves.
+The launcher checks for updates automatically. It uses verified differential
+files where available and backs up the active game and **Datos** before
+replacement. Leave room for the complete new game and a player snapshot.
+Reopen after an interruption to reuse complete first-install files. **Respaldos**
+retains all previous versions by default. A positive limit proposes cleanup
+with confirmation. Restoring an official backup keeps current saves. A new
+online startup will check for the latest version again.
 
-On first display the refreshed launcher checks public news without blocking
-offline play. **Conservar** defaults to zero, keeping all versions. A positive
-limit proposes cleanup when applied or after a successful installation or
-restore. **Eliminar copia elegida** selects a single backup. Each cleanup
-asks first, checks the folder inventory, and removes only the previous
-**Juego** folder. Existing **Datos** snapshots remain available.
+Select single player, profiles or multiplayer in the launcher. **Jugar**
+checks official game and runtime files again. Unexpected files in **Juego**,
+**Motor** or **Python**, loose mod packages in the root or **Datos**, and
+external startup entries block launch. Move the reported content outside
+the installation and choose **Verificar y reparar**. Keep saves in **Datos**.
+Only the three supported launch modes are accepted. Direct engine launches
+and independent multiplayer clients are outside this check.
 
-Use **Buscar actualizaciones** to check the latest stable publication of
-[this repository](https://github.com/damiancurti/Caelum-Argenteum/releases).
-Review its notes and transfer size. Choose **Actualizar juego** and confirm.
-**Desde archivo** accepts a trusted local copy of the update index with
-its assets alongside it. Local files can contain programs. Their checksums
-detect corruption but cannot authenticate their publisher. The startup bulletin only reads metadata. Downloading game files and
-installing them remain player actions. If GitHub limits requests, wait
-until the launcher’s displayed retry time or use the local index.
+The launcher can use the embedded inventories for 5.18.81 and 5.18.106.
+If the release API is limited on first use, it can fetch the newest pinned
+edition directly from the official release. For later releases the last
+verified inventory is protected by Windows for the current user. After
+moving an installation to a different account or PC, connect once to
+validate the release. **Desde archivo…** accepts local assets only when
+the index matches a verified official publication. Earlier executables
+do not update themselves. Share a clean copy of the new EXE separately.
 
-Allow free space for a complete new game tree plus a copy of player data.
-**Respaldos** retains earlier game folders and snapshots of **Datos**.
-Select a backup and **Restaurar versión** to roll back the game while keeping
-current player files. Saves may need a matching game version. After interruption
-reopen the launcher for recovery. Incomplete staging folders and old backups
-are retained for the owner to review. The ZIP root checksums describe the
-original export. The active inventory is always in **Juego**.
+To build only the launcher on Windows, run
+`python build_portable.py --launcher --output build/launcher` in a fresh
+output location. No independent game build is needed for this command.
 
 ### Preparing a portable publication
 

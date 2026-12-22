@@ -21,8 +21,8 @@ sealed class LauncherWindow : Form
     readonly Button retire, saveLimit, repair;
     readonly CheckBox differential;
     readonly NumericUpDown limit;
-    readonly CancellationTokenSource bulletin = new CancellationTokenSource();
-    string pendingCheck;
+    readonly ComboBox mode;
+    public string[] Arguments { get; private set; }
     readonly ProgressBar progress;
     CancellationTokenSource work;
     UpdatePlan plan;
@@ -41,8 +41,8 @@ sealed class LauncherWindow : Form
         MaximizeBox = false;
         ClientSize = new Size(736, 671);
 
-        using (var seal = new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
-                "Juego", "Caelum Argenteum.ico"), 96, 96))
+        using (var stream = new MemoryStream(Runtime.Resource("Caelum.ico")))
+        using (var seal = new Icon(stream, 96, 96))
             Place(new PictureBox { Image = Icon.FromHandle(seal.Handle).ToBitmap(), SizeMode = PictureBoxSizeMode.Zoom }, 23, 16, 88, 88);
         Place(new Label { Text = "Caelum Argenteum", Font = new Font("Georgia", 25, FontStyle.Bold),
             ForeColor = paper }, 123, 23, 564, 48);
@@ -90,11 +90,12 @@ sealed class LauncherWindow : Form
         differential = Place(new CheckBox { Text = "Usar descargas diferenciales", Checked = true,
             ForeColor = paper, BackColor = BackColor }, 28, 556, 360, 36);
         repair = ActionButton("Verificar y reparar", 421, 553, 287, false);
-        repair.Click += async delegate {
-            await Run(() => updates.Online(true), "Archivos del juego verificados");
-        };
+        repair.Click += async delegate { await CheckOnStart(); };
         var report = ActionButton("Informe local…", 421, 610, 287, false);
-        Place(new Label { Text = "Datos técnicos sin partidas ni registros", ForeColor = muted }, 28, 621, 391, 28);
+        mode = Place(new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList,
+            FlatStyle = FlatStyle.Flat, BackColor = panel, ForeColor = paper }, 28, 617, 360, 32);
+        mode.Items.AddRange(new object[] { "Partida individual", "Perfiles", "Multijugador" });
+        mode.SelectedIndex = 0;
         report.Click += delegate {
             try
             {
@@ -111,30 +112,37 @@ sealed class LauncherWindow : Form
             catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }
         };
         Shown += async delegate { await CheckOnStart(); };
-        FormClosed += delegate { bulletin.Cancel(); };
-        play.Click += delegate { DialogResult = DialogResult.OK; };
-        check.Click += async delegate { await Search(null); };
+        play.Click += async delegate {
+            int selected = mode.SelectedIndex;
+            if (await Run(() => { updates.VerifyForPlay(); return null; }, "Todo listo para jugar"))
+            {
+                Arguments = selected == 0 ? new string[0] :
+                    new[] { selected == 1 ? "--perfiles" : "--multijugador" };
+                DialogResult = DialogResult.OK;
+            }
+        };
+        check.Click += async delegate {
+            if (!updates.Ready) { await CheckOnStart(); return; }
+            bool useDeltas = differential.Checked;
+            await Run(() => updates.Online(false, useDeltas), "La versión está al día");
+        };
         local.Click += async delegate {
             using (var dialog = new OpenFileDialog { Filter = "Índice de Caelum|" + Updates.IndexName,
                      Title = "Abrir una actualización local de confianza", RestoreDirectory = true })
-                if (dialog.ShowDialog(this) == DialogResult.OK) await Search(dialog.FileName);
+                if (dialog.ShowDialog(this) == DialogResult.OK) await Run(() => updates.LocalOfficial(dialog.FileName), "No hay una versión posterior disponible");
         };
         cancel.Click += delegate {
             if (work == null) Home();
             else { cancel.Enabled = false; work.Cancel(); status.Text = "Cancelando…"; }
         };
         install.Click += async delegate {
-            string message = plan.LocalDirectory == null ? "" :
-                "Este paquete puede contener programas. Instalalo solo si confiás en su origen.\n\n";
-            if (plan.Repair) message += "¿Reparar los archivos modificados o faltantes? Se conservarán tus datos y se guardará una copia.";
-            else message += "Se guardará una copia de la versión actual y de Datos en Respaldos.\n\n¿Actualizar a " +
-                plan.Index.version + "?";
-            if (Confirm(message)) await Run(() => { updates.Install(plan); return null; }, plan.Repair ? "Reparación completada" : "Actualización completada");
+            string message = "¿Instalar la edición oficial " + plan.Index.version + " desde la carpeta elegida?";
+            if (Confirm(message)) await Run(() => { updates.Install(plan); updates.VerifyForPlay(); return null; }, "Actualización completada");
         };
         restore.Click += async delegate {
             string previous = (string)backups.SelectedValue;
             if (Confirm("¿Restaurar " + backups.Text + "?\n\nSe conservarán tus datos actuales. Algunas partidas recientes podrían requerir una versión posterior."))
-                await Run(() => { updates.Restore(previous); return null; }, "Versión restaurada");
+                await Run(() => { updates.RestoreOfficial(previous); return null; }, "Versión restaurada");
         };
         FormClosing += delegate(object sender, FormClosingEventArgs e) {
             if (work != null) { e.Cancel = true; cancel.PerformClick(); }
@@ -187,38 +195,29 @@ sealed class LauncherWindow : Form
         catch (Exception ex) { Home(); MessageBox.Show(this, ex.Message, Text); }
     }
 
-    // Only fetch the news on startup. The user can play without waiting for the network.
     async Task CheckOnStart()
     {
-        pendingCheck = updates.Current;
-        string editionAtStart = pendingCheck;
-        status.Text = "Consultando novedades… Podés jugar mientras tanto.";
-        try
-        {
-            var copy = new Updates(AppDomain.CurrentDomain.BaseDirectory) { Token = bulletin.Token };
-            var note = await Task.Run(() => copy.Latest());
-            if (IsDisposed || bulletin.IsCancellationRequested || pendingCheck != editionAtStart) return;
-            if (note == null) { status.Text = "Todavía no hay novedades publicadas."; return; }
-            string available = note.tag_name.Substring(1);
-            bool newer = Updates.Compare(available, editionAtStart) > 0;
-            title.Text = newer ? "Versión disponible   " + available : "Novedades de la versión " + available;
-            if (!String.IsNullOrWhiteSpace(note.body)) details.Text = note.body.Replace("\r\n","\n").Replace("\n","\r\n");
-            status.Text = newer ? "Elegí Buscar actualizaciones para revisar la descarga." : "Ya tenés la última versión disponible.";
-        }
-        catch (Exception ex)
-        {
-            if (IsDisposed || bulletin.IsCancellationRequested || pendingCheck != editionAtStart) return;
-            status.Text = "No se pudieron consultar las novedades. Podés jugar sin conexión.";
-            if (ex is IOException) details.Text = ex.Message;
-        }
+        bool delta = differential.Checked;
+        string before = updates.LocalVersion;
+        if (!await Run(() => { updates.Automatic(delta); return null; }, "Todo listo para jugar")) return;
+        title.Text = updates.Offline ? "Juego verificado sin conexión" : "Todo listo para jugar";
+        string note = (updates.Bulletin ?? "").Replace("\r\n", "\n");
+        int legacy = note.IndexOf("\n\nEn el lanzador, elegí", StringComparison.Ordinal);
+        details.Text = (legacy > 0 ? note.Substring(0, legacy) : note).Replace("\n", "\r\n");
+        status.Text = "Archivos oficiales verificados   ·   Versión " + updates.LocalVersion;
+        if (before != null && before != updates.LocalVersion) Cleanup(updates.Excess());
     }
 
     void Home()
     {
-        edition.Text = "EDICIÓN PORTABLE     /     VERSIÓN " + updates.Current;
-        title.Text = "Todo listo para jugar";
-        details.Text = "Podés jugar sin conexión con el motor preparado. Buscá nuevas versiones en GitHub o abrí un índice local de confianza.\r\n\r\nAntes de actualizar, el lanzador guarda una copia del juego y de tus datos.";
-        status.Text = "Todavía no se buscaron actualizaciones.";
+        string current = updates.LocalVersion;
+        edition.Text = current == null ? "EDICIÓN PORTABLE     /     PRIMER INICIO" :
+            "EDICIÓN PORTABLE     /     VERSIÓN " + current;
+        title.Text = updates.Ready ? "Todo listo para jugar" : "Preparando la edición oficial";
+        details.Text = "El lanzador descarga el juego y sus componentes en esta carpeta. " +
+            "Verifica los archivos oficiales y conserva tus partidas en Datos.\r\n\r\n" +
+            "Si detecta un mod, te mostrará su ubicación sin borrarlo.";
+        status.Text = "Revisando la instalación…";
         plan = null;
         var items = updates.Backups().ToArray();
         backups.DataSource = null;
@@ -233,16 +232,10 @@ sealed class LauncherWindow : Form
         restore.Enabled = backups.Enabled = retire.Enabled = items.Length > 0;
         repair.Enabled = differential.Enabled = saveLimit.Enabled = limit.Enabled = true;
         install.Text = "Actualizar juego";
-        play.Enabled = check.Enabled = local.Enabled = check.Visible = true;
+        check.Enabled = local.Enabled = check.Visible = true;
+        play.Enabled = mode.Enabled = updates.Ready;
         install.Visible = cancel.Visible = progress.Visible = false;
-        AcceptButton = play;
-    }
-
-    Task Search(string file)
-    {
-        bool useDeltas = differential.Checked;
-        return Run(() => file == null ? updates.Online(false, useDeltas) : updates.Local(file),
-                   "No hay una versión posterior disponible");
+        AcceptButton = updates.Ready ? play : check;
     }
 
     static string Amount(long bytes)
@@ -252,26 +245,28 @@ sealed class LauncherWindow : Form
                                      (bytes / 1048576.0).ToString("N1") + " MB";
     }
 
-    async Task Run(Func<UpdatePlan> job, string success)
+    async Task<bool> Run(Func<UpdatePlan> job, string success)
     {
-        pendingCheck = null;
-        bulletin.Cancel();
         work = new CancellationTokenSource();
         updates.Token = work.Token;
         repair.Enabled = differential.Enabled = retire.Enabled = saveLimit.Enabled = limit.Enabled = false;
-        play.Enabled = local.Enabled = check.Enabled = restore.Enabled = backups.Enabled = false;
+        mode.Enabled = play.Enabled = local.Enabled = check.Enabled = restore.Enabled = backups.Enabled = false;
         cancel.Visible = cancel.Enabled = progress.Visible = true;
         install.Visible = false;
         check.Visible = true;
-        title.Text = "Comprobando archivos";
+        title.Text = updates.LocalVersion == null ? "Instalando Caelum Argenteum" : "Comprobando archivos";
         status.Text = "Preparando la operación…";
         progress.Style = ProgressBarStyle.Marquee;
         var current = work;
         updates.Status = (label, done, total) => BeginInvoke((Action)delegate {
             if (work != current || current.IsCancellationRequested) return;
             progress.Style = total == 0 ? ProgressBarStyle.Marquee : ProgressBarStyle.Continuous;
-            progress.Value = total == 0 ? 0 : (int)(done * 100 / total);
-            status.Text = label + (total == 0 ? "" : "   ·   " + progress.Value + " %");
+            progress.Value = total == 0 ? 0 : (int)Math.Min(100, done * 100 / total);
+            if (label.StartsWith("Descargando ")) title.Text = "Descargando la edición oficial";
+            else if (label.StartsWith("Verificando ")) title.Text = "Verificando archivos oficiales";
+            else if (label.StartsWith("Reconstruyendo ")) title.Text = "Aplicando la actualización";
+            else if (total == 0) title.Text = "Preparando Caelum Argenteum";
+            status.Text = label + (total == 0 ? "" : "   ·   " + progress.Value + " %   ·   " + Amount(done) + " de " + Amount(total));
         });
         try
         {
@@ -280,9 +275,9 @@ sealed class LauncherWindow : Form
             if (result == null)
             {
                 title.Text = success;
-                status.Text = "Versión instalada   " + updates.Current;
+                status.Text = "Versión instalada   " + updates.LocalVersion;
                 if (success == "Actualización completada" || success == "Versión restaurada") Cleanup(updates.Excess());
-                return;
+                return true;
             }
             plan = result;
             title.Text = (plan.Repair ? "Reparar versión   " : "Versión disponible   ") + plan.Index.version;
@@ -293,20 +288,23 @@ sealed class LauncherWindow : Form
                 Amount(plan.Bytes) + "   ·   " + plan.Needed.Count + " archivos nuevos o modificados";
             if (plan.Repair) details.Text = "Archivos dañados o faltantes:\r\n" + String.Join("\r\n", plan.Needed);
             if (plan.Patches.Count != 0) details.AppendText("\r\n\r\nDescarga diferencial: " + String.Join(", ", plan.Patches.Keys));
-            play.Enabled = true;
+            play.Enabled = updates.Ready;
             repair.Enabled = differential.Enabled = false;
             check.Visible = false;
             install.Visible = cancel.Visible = cancel.Enabled = true;
             retire.Enabled = limit.Enabled = saveLimit.Enabled = false;
             restore.Enabled = backups.Enabled = local.Enabled = false;
+            return true;
         }
         catch (Exception error)
         {
             Home();
             title.Text = work.IsCancellationRequested ? "Operación cancelada" : "No se pudo completar la operación";
+            if (work.IsCancellationRequested) details.Text = "Podés volver a intentar la instalación. Se conservan los archivos completos de la descarga inicial.";
             if (!work.IsCancellationRequested)
                 details.Text = (error is WebException ? "Revisá tu conexión o intentá más tarde.\r\n\r\n" : "") + error.Message;
-            status.Text = "Versión instalada   " + updates.Current;
+            status.Text = "Revisá el aviso y elegí Verificar y reparar para volver a intentar.";
+            return false;
         }
         finally
         {

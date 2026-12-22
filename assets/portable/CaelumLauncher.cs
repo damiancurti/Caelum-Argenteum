@@ -14,8 +14,8 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Caelum Argenteum")]
 [assembly: AssemblyProduct("Caelum Argenteum")]
 [assembly: AssemblyDescription("Caelum Argenteum | Portable para Windows")]
-[assembly: AssemblyVersion("5.18.79.0")]
-[assembly: AssemblyFileVersion("5.18.79.0")]
+[assembly: AssemblyVersion("5.18.107.0")]
+[assembly: AssemblyFileVersion("5.18.107.0")]
 
 static class CaelumLauncher
 {
@@ -45,7 +45,7 @@ static class CaelumLauncher
     static void Require(string path)
     {
         if (!File.Exists(path)) throw new FileNotFoundException(
-            "Falta " + Path.GetFileName(path) + ". Extraé todo el ZIP en una carpeta nueva y conservá los subdirectorios.");
+            "Falta " + Path.GetFileName(path) + ". Volvé a abrir el lanzador para verificar la instalación.");
     }
 
     static string InitProfile(string ipk3, string data, string config)
@@ -73,6 +73,8 @@ static class CaelumLauncher
         {
             if (!Environment.Is64BitOperatingSystem)
                 throw new PlatformNotSupportedException("Se necesita Windows de 64 bits.");
+            if (!AllowedArguments(args))
+                throw new InvalidDataException("Este lanzador solo admite el juego oficial, los perfiles y el multijugador.");
             var updates = new Updates(Root);
             using (updates.Lock())
             {
@@ -82,8 +84,19 @@ static class CaelumLauncher
                     Application.EnableVisualStyles();
                     Application.SetCompatibleTextRenderingDefault(false);
                     using (var window = new LauncherWindow(updates))
+                    {
                         if (window.ShowDialog() != DialogResult.OK) return 0;
+                        args = window.Arguments;
+                    }
                 }
+                else
+                {
+                    updates.Automatic(true);
+                    updates.VerifyForPlay();
+                }
+                if (!updates.Ready || !AllowedArguments(args))
+                    throw new InvalidDataException("Verificá la instalación antes de jugar.");
+                updates.CheckOverrides();
                 return Launch(args);
             }
         }
@@ -96,6 +109,11 @@ static class CaelumLauncher
         }
     }
 
+    internal static bool AllowedArguments(string[] args)
+    {
+        return args.Length == 0 || (args.Length == 1 && (args[0] == "--perfiles" || args[0] == "--multijugador"));
+    }
+
     static int Launch(string[] args)
     {
         string engine = Path.Combine(Root, "Motor", "gzdoom.exe");
@@ -106,9 +124,7 @@ static class CaelumLauncher
         string shots = Path.Combine(data, "Capturas");
         string config = Path.Combine(data, "gzdoom.ini");
         string log = Path.Combine(data, "latest.log");
-        string engineDirectory = Path.GetDirectoryName(engine);
         Require(game);
-        Runtime.EnsureEngine(Root, engineDirectory);
         Require(engine);
         Require(Path.Combine(Root, "Motor", "gzdoom.pk3"));
         Require(Path.Combine(Root, "Juego", "caelum_art.pk3"));
@@ -119,7 +135,7 @@ static class CaelumLauncher
         Directory.CreateDirectory(shots);
         if (args.Length == 1 && (args[0] == "--perfiles" || args[0] == "--multijugador"))
         {
-            string python = Runtime.EnsurePython(Root);
+            string python = Path.Combine(Root, "Python", "python.exe");
             bool profiles = args[0] == "--perfiles";
             string toolFile = Path.Combine(Root, "Juego", profiles ? "caelum_session_menu.py" : "caelum_standalone.py");
             Require(toolFile);
@@ -143,18 +159,20 @@ static class CaelumLauncher
             + " -config gzdoom.ini -savedir Partidas -shotdir Capturas +logfile latest.log";
         if (!File.Exists(config))
             command += " +exec " + Quote(Path.GetFileName(InitProfile(game, data, config)));
-        foreach (string arg in args) command += " " + Quote(arg);
         ProcessStartInfo start = new ProcessStartInfo(engine, command);
         start.WorkingDirectory = data;
         start.UseShellExecute = false;
+        start.EnvironmentVariables.Remove("DOOMWADDIR");
+        start.EnvironmentVariables.Remove("DOOMWADPATH");
         using (Process gameProcess = Process.Start(start))
         {
             if (File.Exists(icon))
             {
                 try
                 {
-                    using (Icon large = new Icon(icon, 64, 64))
-                    using (Icon small = new Icon(icon, 16, 16))
+                    using (var input = new MemoryStream(Runtime.Resource("Caelum.ico")))
+                    using (Icon large = new Icon(input, 64, 64))
+                    using (Icon small = new Icon(large, 16, 16))
                     {
                         IntPtr last = IntPtr.Zero;
                         while (!gameProcess.WaitForExit(750))

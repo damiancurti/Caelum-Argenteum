@@ -55,7 +55,7 @@ sealed class UpdatePlan
         Patches.ContainsKey(f.path) ? Patches[f.path].size : f.bytes); } }
 }
 
-class Updates
+partial class Updates
 {
     public const string IndexName = "caelum-update-v1.json";
     const string Repo = "damiancurti/Caelum-Argenteum";
@@ -86,7 +86,7 @@ class Updates
         if (!valid) throw new InvalidDataException(message);
     }
 
-    static void Ordinary(string path)
+    internal static void Ordinary(string path)
     {
         Require((File.GetAttributes(path) & FileAttributes.ReparsePoint) == 0,
                 "No se admiten enlaces en esta operación. Revisá " + path);
@@ -203,7 +203,9 @@ class Updates
         {
             Token.ThrowIfCancellationRequested();
             Require(uri.Scheme == "https" && uri.IsDefaultPort && uri.UserInfo == "" &&
-                    (uri.Host == "api.github.com" || uri.Host == "github.com" || uri.Host.EndsWith(".githubusercontent.com", StringComparison.Ordinal)),
+                    (uri.Host == "api.github.com" || uri.Host == "github.com" ||
+                     uri.Host.EndsWith(".githubusercontent.com", StringComparison.Ordinal) ||
+                     uri.AbsoluteUri == Runtime.PythonUrl),
                     "Destino de descarga no autorizado.");
             var request = (HttpWebRequest)WebRequest.Create(uri);
             request.UserAgent = "Caelum-Argenteum-Portable";
@@ -270,36 +272,30 @@ class Updates
         var release = json.Deserialize<Publication>(Encoding.UTF8.GetString(raw));
         Require(!release.draft && !release.prerelease && release.assets != null &&
                 (release.tag_name ?? "").StartsWith("v"), "Versión de GitHub no compatible.");
-        Compare(release.tag_name.Substring(1), Current);
+        Compare(release.tag_name.Substring(1), release.tag_name.Substring(1));
         return release;
     }
 
     public UpdatePlan Online(bool repair = false, bool useDeltas = true)
     {
-        var release = Latest();
+        return Published(Latest(), repair, useDeltas, false);
+    }
+
+    UpdatePlan Published(Publication release, bool repair, bool useDeltas, bool automatic)
+    {
         if (release == null) return null;
-        byte[] raw = null;
         string version = release.tag_name.Substring(1);
-        int comparison = Compare(version, Current);
+        string current = LocalVersion;
+        int comparison = current == null ? 1 : Compare(version, current);
+        if (automatic) repair = comparison == 0;
         if (repair && comparison != 0)
             throw new InvalidDataException("Solo se puede reparar la edición estable instalada. Buscá actualizaciones.");
         if (comparison < 0 || (!repair && comparison == 0)) return null;
-        var asset = release.assets.SingleOrDefault(f => f.name == IndexName);
-        Require(asset != null && asset.size > 0 && asset.size <= MetadataLimit,
-                "La publicación todavía no incluye el índice de actualización.");
-        Fetch(Downloads + version + "/" + IndexName, s => raw = Metadata(s));
-        using (var sha = SHA256.Create())
-            Require(raw.Length == asset.size && asset.digest == "sha256:" + Hex(sha.ComputeHash(raw)),
-                    "El índice no coincide con la firma SHA-256 de GitHub.");
-        var index = json.Deserialize<Inventory>(Encoding.UTF8.GetString(raw));
-        Validate(index, true);
-        Require(index.version == version, "El índice pertenece a otra publicación.");
-        foreach (var row in index.files)
-            Require(release.assets.Any(a => a.name == row.Asset && a.size == row.bytes &&
-                    a.digest == "sha256:" + row.sha256), "Falta el archivo verificado " + row.Asset);
+        var index = OfficialIndex(release, version);
+        if (automatic) CheckGameFiles(index);
         var plan = Plan(index, release.body, null, repair);
         if (repair) return plan.Needed.Count > 0 ? plan : null;
-        if (useDeltas)
+        if (useDeltas && current != null)
         {
             foreach (var old in Installed(game).files)
             {
@@ -313,6 +309,28 @@ class Updates
             }
         }
         return plan;
+    }
+
+    Inventory OfficialIndex(Publication release, string version)
+    {
+        Require(release != null && !release.draft && !release.prerelease && release.tag_name == "v" + version,
+                "La edición no está publicada como estable.");
+        byte[] raw = null;
+        var asset = release.assets.SingleOrDefault(f => f.name == IndexName);
+        Require(asset != null && asset.size > 0 && asset.size <= MetadataLimit,
+                "La publicación todavía no incluye el índice de actualización.");
+        Fetch(Downloads + version + "/" + IndexName, s => raw = Metadata(s));
+        using (var sha = SHA256.Create())
+            Require(raw.Length == asset.size && asset.digest == "sha256:" + Hex(sha.ComputeHash(raw)),
+                    "El índice no coincide con la firma SHA-256 de GitHub.");
+        var index = json.Deserialize<Inventory>(Encoding.UTF8.GetString(raw));
+        Validate(index, true);
+        Require(index.version == version, "El índice pertenece a otra publicación.");
+        foreach (var row in index.files)
+            Require(release.assets.Any(a => a.name == row.Asset && a.size == row.bytes &&
+                    a.digest == "sha256:" + row.sha256), "Falta el archivo verificado " + row.Asset);
+        Remember(index, raw);
+        return index;
     }
 
     public UpdatePlan Local(string file)
@@ -365,10 +383,10 @@ class Updates
 
     UpdatePlan Plan(Inventory list, string notes, string local, bool repair = false)
     {
-        string previous = Current;
-        if (!repair && Compare(list.version, previous) <= 0) return null;
+        string previous = LocalVersion;
+        if (previous != null && !repair && Compare(list.version, previous) <= 0) return null;
         // Reject redirected parents before looking up individual game files.
-        Tree(game).Count();
+        if (Directory.Exists(game)) Tree(game).Count();
         var plan = new UpdatePlan { Index = list, Notes = notes, LocalDirectory = local, Previous = previous, Repair = repair };
         long done = 0, total = list.files.Sum(f => f.bytes);
         foreach (GameFile row in list.files)
@@ -411,6 +429,12 @@ class Updates
 
     void Activate(string staged)
     {
+        if (!Directory.Exists(game))
+        {
+            Token.ThrowIfCancellationRequested();
+            Directory.Move(staged, game);
+            return;
+        }
         string data = Path.Combine(root, "Datos");
         Directory.CreateDirectory(history);
         Ordinary(history);
@@ -493,15 +517,36 @@ class Updates
     public void Install(UpdatePlan plan)
     {
         Validate(plan.Index, true);
-        Require(Current == plan.Previous && (plan.Repair ? plan.Index.version == Current : Compare(plan.Index.version, Current) > 0),
+        string current = LocalVersion;
+        Require(current == plan.Previous && (current == null ||
+                (plan.Repair ? plan.Index.version == current : Compare(plan.Index.version, current) > 0)),
                 "La versión local cambió. Volvé a buscar actualizaciones.");
         long total = plan.Index.files.Sum(f => f.bytes), done = 0;
-        Space(total);
-        string stage = Path.Combine(root, "Preparacion-" + Id());
+        // Reuse complete, independently verified files after an interrupted
+        // first installation. Incomplete bytes never enter the active tree.
+        bool first = !Directory.Exists(game);
+        string stage = Path.Combine(root, "Preparacion-" + (first ? plan.Index.version : Id()));
         Directory.CreateDirectory(stage);
+        ExactFiles(stage, plan.Index.files.Select(f => f.path).Concat(new[] { IconName }));
+        var complete = new HashSet<string>();
+        if (first)
+            foreach (var row in plan.Index.files)
+            {
+                string partial = Path.Combine(stage, row.path);
+                if (!File.Exists(partial)) continue;
+                if (!Matches(stage, row, done, total))
+                    File.Move(partial, Path.Combine(root, "Interrumpido-" + Id() + ".part"));
+                else
+                {
+                    complete.Add(row.path);
+                    done += row.bytes;
+                }
+            }
+        Space(total - done);
         foreach (var row in plan.Index.files)
         {
             Token.ThrowIfCancellationRequested();
+            if (complete.Contains(row.path)) continue;
             string target = Path.Combine(stage, row.path);
             Directory.CreateDirectory(Path.GetDirectoryName(target));
             bool changed = plan.Needed.Contains(row.path);
@@ -534,12 +579,18 @@ class Updates
             }
             done += row.bytes;
         }
-        File.Copy(Path.Combine(game, IconName), Path.Combine(stage, IconName));
+        string seal = Path.Combine(stage, IconName);
+        if (File.Exists(seal)) File.Move(seal, Path.Combine(root, "Interrumpido-" + Id() + ".ico"));
+        byte[] icon = Runtime.Resource("Caelum.ico");
+        using (var stream = new FileStream(seal, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            stream.Write(icon, 0, icon.Length);
         var installed = Installed(stage);
         Require(installed.version == plan.Index.version && installed.files.Length + 2 == plan.Index.files.Length &&
                 installed.files.All(file => plan.Index.files.Any(row => row.path == file.path &&
                     row.bytes == file.bytes && row.sha256 == file.sha256)), "Los inventarios no coinciden.");
+        ExactFiles(stage, plan.Index.files.Select(f => f.path).Concat(new[] { IconName }));
         Verify(stage, false);
+        Token.ThrowIfCancellationRequested();
         Activate(stage);
     }
 

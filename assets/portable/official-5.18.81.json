@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "version": "5.18.81",
+  "files": [
+    {
+      "path": "DELIVERY.json",
+      "bytes": 4775,
+      "sha256": "a32a1b50b0ee985c73c90309b2451c19d81e004f922d6c493addd38df28e61ab"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 2398,
+      "sha256": "f79c3a6b2068d2c9fb62672551140cb79f68ee41b1ca98b19c0eb47ac12cc78c"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 25396897,
+      "sha256": "f6ce9bc1dae5d3eb695ed31c90dcea2845e39603aaccefd2fb939ee5c7632ca5"
+    },
+    {
+      "path": "ORIGINS.json",
+      "bytes": 6308,
+      "sha256": "fb22a0374be38e082b6bf5f5c591536ab8ff8184ca38f7b88ac98c4799261bfb"
+    },
+    {
+      "path": "PLAYER_GUIDE.txt",
+      "bytes": 6857,
+      "sha256": "e7da2f520a4bdfc5a33ee7b381e22406d400e51dfbe6327ee38d96d6085108d7"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 2670,
+      "sha256": "2de5dbca41986a1c171a27c01ac33e76f7a88d876949d439a69124f46025e1a7"
+    },
+    {
+      "path": "assets/campaign/atlas_dwellings_5_18_41.zip",
+      "bytes": 2864759,
+      "sha256": "fac64fb1b07b571cbbee45c2053d38be999fe7108c020c6c8bc0083a5486a602"
+    },
+    {
+      "path": "assets/campaign/atlas_layouts_5_18_22.zip",
+      "bytes": 2498269,
+      "sha256": "bc66547356c133c8c9f95a6ecb290f83be097594cff0c1c390cb7f11f1a15956"
+    },
+    {
+      "path": "assets/campaign/atlas_water_layouts_5_18_33.zip",
+      "bytes": 2558202,
+      "sha256": "624805217e412d52ce6e0e431e52bf2486c7a0ab5b9dd5672e639e0f0277ad0f"
+    },
+    {
+      "path": "assets/campaign/barracas_layout_5_18_30.zip",
+      "bytes": 65182,
+      "sha256": "08500da8427149752f5585abb3cfcc91fd5228fe2c49bf251c0abf861ac3e5c0"
+    },
+    {
+      "path": "assets/campaign/urban_layouts_5_18_28.zip",
+      "bytes": 2882171,
+      "sha256": "8dddc3125ea637c0ff94643a23f0976d6f19911663a19f0371fcb92604049f0c"
+    },
+    {
+      "path": "assets/campaign/urban_layouts_5_18_36.zip",
+      "bytes": 1629476,
+      "sha256": "fb278dc34826add4e51678cffb7507985273a978d814a19a6acbcb23ddcfc52a"
+    },
+    {
+      "path": "assets/profiles/personal-boundary.json",
+      "bytes": 3416,
+      "sha256": "10348605c4a22232004b1b481e73af4da3a9c57246741e3a503e45b9da3de4fa"
+    },
+    {
+      "path": "assets/profiles/session-menu.json",
+      "bytes": 4724,
+      "sha256": "babd1d2a1d00d19345f9cd8e13ae0c82827e792f938c884c2ddc8f55339f0a5d"
+    },
+    {
+      "path": "assets/profiles/verification.zs",
+      "bytes": 1621,
+      "sha256": "015e8e23c9e63390439c724415cacbbb1f124ba3a7c99cb1707dbd7bf0f827af"
+    },
+    {
+      "path": "atlas_save_compat.py",
+      "bytes": 3537,
+      "sha256": "13d539aeda009fe15243aaa21559d3a7efc0b7f7714c6d7dc8bd18534f01ffb9"
+    },
+    {
+      "path": "caelum_appearance.pk3",
+      "bytes": 1899603623,
+      "sha256": "009faf8566857649ee1246573f6d544397fd6f787211358c995f439cdb38756f"
+    },
+    {
+      "path": "caelum_argenteum.ipk3",
+      "bytes": 1901896943,
+      "sha256": "e4992a64191a6a94194b3cd3d38c6463726b6bc12c5c5f1271c98db1af289754"
+    },
+    {
+      "path": "caelum_art.pk3",
+      "bytes": 1773978382,
+      "sha256": "7e427cf7fccb7d7d9a3aa900ea03ddc500a7b2c04233d933ed7ab511cc328943"
+    },
+    {
+      "path": "caelum_campaigns.py",
+      "bytes": 30190,
+      "sha256": "8423b3c4c5e21514bf9d699f66ea0b60fb064cdd46786fa1e783085b373e4da6"
+    },
+    {
+      "path": "caelum_new_campaign.py",
+      "bytes": 6389,
+      "sha256": "99e6a694ebb5b0fd472e1f102911c07fc7e20a12fda0ebf478c07d6ef598a41f"
+    },
+    {
+      "path": "caelum_profile_graph.py",
+      "bytes": 26937,
+      "sha256": "57ddd7e56269e04bb21a23be0c3117df9572f473a6ea8d8122a53243872901fa"
+    },
+    {
+      "path": "caelum_profiles.py",
+      "bytes": 17242,
+      "sha256": "7c199d9e56b516b3c7fe100da6512b6ddce8404916c13332d0a66c9252a9f9d8"
+    },
+    {
+      "path": "caelum_session_menu.py",
+      "bytes": 7948,
+      "sha256": "72208c413b1235726d1bf4808cd98d7c917a181f841fc6159d74ed4d150017ad"
+    },
+    {
+      "path": "caelum_sessions.py",
+      "bytes": 25837,
+      "sha256": "55c2a42911a5fbc90d03b357835d65ecbf3eae1db267e1739b88f5bc20ec35ad"
+    },
+    {
+      "path": "caelum_standalone.py",
+      "bytes": 8738,
+      "sha256": "b1a1874c3486e38ab82126ed1e38a78d3bd2f6bef2ccf87a907d5dc368ea6e44"
+    },
+    {
+      "path": "caelum_transfer_verify.py",
+      "bytes": 9461,
+      "sha256": "7a68f53058ac9631a45f44db00f1030c47def756191888d31ae3d5cb2f93cf68"
+    },
+    {
+      "path": "migrate_arena_save.py",
+      "bytes": 2820,
+      "sha256": "c89c6583d3c32027204dd0ee89461b40c401fa13703907456f32fd83f0351900"
+    },
+    {
+      "path": "migrate_standalone_save.py",
+      "bytes": 5458,
+      "sha256": "1aed5b36624b331dcdf87a0c700d927c82029dbcc0eb9546f52108bdddc0d28e"
+    },
+    {
+      "path": "run_release.ps1",
+      "bytes": 5368,
+      "sha256": "f3be964c067f253a666989d5439d74126a5069ed1fcb7517e9c60165bdfe3758"
+    }
+  ]
+}

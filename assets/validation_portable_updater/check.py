@@ -1,15 +1,14 @@
 """Exercise the real Windows updater with a deterministic, isolated in-memory-size release."""
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PORTABLE = HERE.parent / "portable"
-COMPILER = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+sys.path.insert(0, str(HERE.parents[1]))
+from build_portable import SOURCES as PORTABLE, compile_launcher
 
 
 def write(file, obj):
@@ -51,13 +50,10 @@ def delivery(version, folder, flat=False):
     write(folder / "missing.json", dict(index, files=files[1:]))
 
 
-def run(output):
+def run(output, runtime_zips):
     output.mkdir(parents=True)
     binary = output / "Check.exe"
-    subprocess.run([COMPILER, "/nologo", "/codepage:65001", "/platform:x64", "/target:exe",
-                    "/reference:System.Web.Extensions.dll", "/reference:System.Windows.Forms.dll",
-                    "/reference:System.Drawing.dll", "/out:" + str(binary), HERE / "Check.cs",
-                    PORTABLE / "Updates.cs", PORTABLE / "LauncherWindow.cs"], check=True)
+    compile_launcher(binary, HERE / "Check.cs")
     root = output / "Prueba local con tilde á"
     data = root / "Datos"
     (data / "Partidas").mkdir(parents=True)
@@ -68,7 +64,16 @@ def run(output):
     delivery("5.18.78", root / "Juego")
     delivery("5.18.79", feed, True)
     subprocess.run([binary, "test", root, feed], check=True)
+    fresh = output / "Primera instalación"
+    fresh.mkdir()
+    subprocess.run([binary, "bootstrap", fresh, feed], check=True)
+    if runtime_zips:
+        first = output / "Empty official install"
+        first.mkdir()
+        for path in runtime_zips:
+            shutil.copyfile(path, feed / path.name)
+        subprocess.run([binary, "runtimes", first, feed], check=True)
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]).resolve())
+    run(Path(sys.argv[1]).resolve(), [Path(arg) for arg in sys.argv[2:]])

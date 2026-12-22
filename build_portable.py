@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 
@@ -13,8 +14,28 @@ from build_release import SUPPORT_FILES, ART_PACK, APPEARANCE, ROOT
 SOURCES = ROOT / "assets/portable"
 INDEX = "caelum-update-v1.json"
 TOOLS = ("CaelumLauncher.cs", "Runtime.cs", "Updates.cs", "LauncherWindow.cs",
-         "GZDoom.sha256", "Perfiles.cmd", "Multijugador.cmd")
+         "Integrity.cs", "GZDoom.sha256", "Python.sha256", "official-5.18.81.json",
+         "official-5.18.106.json", "Perfiles.cmd", "Multijugador.cmd")
 ICON = "Caelum Argenteum.ico"
+
+
+def compile_launcher(binary, check_source=None):
+    """Compile a single Win64 executable with no adjacent launcher dependencies."""
+    compiler = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+    if binary.exists():
+        raise FileExistsError(binary)
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    refs = ("System.IO.Compression", "System.IO.Compression.FileSystem", "System.Windows.Forms",
+            "System.Drawing", "System.Web.Extensions", "System.Security")
+    options = ["/target:winexe"] if check_source is None else ["/target:exe", "/main:Check"]
+    resources = [f"/resource:{SOURCES / ICON},Caelum.ico"]
+    resources.extend(f"/resource:{SOURCES / name},{name}" for name in TOOLS
+                     if name.endswith((".sha256", ".json")))
+    subprocess.run([compiler, "/nologo", *options, "/platform:x64", "/optimize+", "/codepage:65001",
+                    f"/out:{binary}", f"/win32icon:{SOURCES / ICON}",
+                    *(f"/reference:{lib}.dll" for lib in refs), *resources,
+                    *(SOURCES / name for name in TOOLS if name.endswith(".cs")),
+                    *([check_source] if check_source else [])], check=True)
 
 
 def digest(file):
@@ -106,9 +127,18 @@ def build(release, output, portable, *, link_assets=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--release", required=True, type=Path, help="Fresh build_release.py directory")
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--release", type=Path, help="Fresh build_release.py directory")
+    mode.add_argument("--launcher", action="store_true", help="Build just the self-installing Windows EXE")
     cli.add_argument("--output", required=True, type=Path, help="New export directory")
     cli.add_argument("--zip", action="store_true", help="Also create the complete portable ZIP")
     cli.add_argument("--link-assets", action="store_true", help="Hard-link files from an immutable build on the same volume")
     args = cli.parse_args()
-    build(args.release.resolve(strict=True), args.output.resolve(), args.zip, link_assets=args.link_assets)
+    if args.launcher:
+        if args.zip or args.link_assets:
+            cli.error("--launcher only needs --output")
+        exe = args.output.resolve() / "Caelum Argenteum.exe"
+        compile_launcher(exe)
+        print(exe)
+    else:
+        build(args.release.resolve(strict=True), args.output.resolve(), args.zip, link_assets=args.link_assets)

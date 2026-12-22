@@ -1,0 +1,2 @@
+CA1115-01 | 5.18.107 | #1115 | Single-file Windows launcher and official play checks
+On Windows x64, copy only Caelum Argenteum.exe into a new writable folder and open it online. Wait for setup, play and close normally, then reopen offline and verify a save is still available. With the game closed place a harmless empty file named test.pk4 in Juego. Reopen and verify that play is blocked and the file remains untouched. Move the file outside the installation and verify play is available again.

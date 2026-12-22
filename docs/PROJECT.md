@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.106** - 2026-12-22.
+Documentation version: **5.18.107** - 2026-12-22.
+
+## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
+
+The author requested one Windows executable that obtains the game and checks it automatically. The launcher uses the latest stable release, stages verified files beside itself and keeps player data separate. Official launch accepts only the shipped game and two established tool modes. It blocks extra game packages and external startup entries, preserves the offending files and reports their location. This supersedes the manual-only startup flow below. The launcher itself is distributed separately from game updates.
 
 ## 5.18.106 - Articulate the giant rat bite at contact (#1111)
 
@@ -102,7 +106,7 @@ The Windows launcher retrieves the release bulletin on startup. It can be closed
 
 ## 5.18.82 - Argentine travel chart (#1065)
 
-The campaign chart follows the existing 80 sheets and 30 regions. The author selected visited destinations only, real control or explicitly unconfirmed ownership, approximate geographic distances at game speeds, and the original restrictions and timing for special passages. These changes are under review. The earlier stable portable remains available until acceptance.
+The campaign chart follows the existing 80 sheets and 30 regions. The author selected visited destinations only, real control or explicitly unconfirmed ownership, approximate geographic distances at game speeds, and the original restrictions and timing for special passages. The author accepted the chart in the combined 5.18.106 review.
 
 ## 5.18.79 - Windows portable updates (#1057)
 
@@ -115,9 +119,9 @@ tree and a separate player snapshot. Restoring a verified game never rolls
 back player data automatically. Since #1063, a merged PR on main triggers
 publication of a newer approved version through a verified draft. The
 [publication procedure](../README.md#preparing-a-portable-publication)
-covers retries and review gates. The player still chooses when to check
-and install. The launcher and pinned external runtimes are outside the game
-update scope.
+covers retries and review gates. The original launcher offered manual checks. The #1115 launcher checks
+and installs on startup. The launcher and pinned external runtimes remain
+outside the game update scope.
 
 ## 5.18.78 - Modular player motion and clothing (#1054)
 
