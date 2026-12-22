@@ -1,0 +1,15 @@
+{
+  "issue": 1104,
+  "source": "Original visual profiles for the shared fiber bush. SYSTEMS 4.33.0m and the existing CaelumFiberBush define the physical dimensions. Spread, bending and color affect appearance only.",
+  "seed": 1104,
+  "width_mu": 70.4,
+  "height_mu": 48,
+  "profiles": [
+    {"shape":"rounded", "stems":15, "spread":0.85, "rim":0.78, "drift":[0,0], "sprays":[0,0,1,2]},
+    {"shape":"upright", "stems":12, "spread":0.53, "rim":0.94, "drift":[-0.04,0.08], "sprays":[0,1,1,3]},
+    {"shape":"spreading", "stems":16, "spread":1.02, "rim":0.56, "drift":[0.11,0], "sprays":[0,2,2,3]},
+    {"shape":"windblown", "stems":13, "spread":0.68, "rim":0.74, "drift":[0.18,0.56], "sprays":[0,0,2,3]},
+    {"shape":"twin stands", "stems":14, "spread":0.59, "rim":0.72, "drift":[0,0], "sprays":[1,2,3,3], "forked":true},
+    {"shape":"seed heads", "stems":11, "spread":0.89, "rim":0.91, "drift":[0,-0.16], "sprays":[1,3,3,3]}
+  ]
+}

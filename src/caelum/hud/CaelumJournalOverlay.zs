@@ -2074,7 +2074,7 @@ class CaelumJournalOverlay : EventHandler
             String.Format(StringTable.Localize(trialDate ? "CA_WEATHER_CAMPAIGN" : "CA_WEATHER_LOCAL", false),
                 StringTable.Localize(CaelumWeatherRules.RegionKey(weather.Region), false),
                 sample.AirTemperatureC, sample.RelativeHumidityPercent));
-        String wind = sample.WindSpeedKmh < 0.05 ? StringTable.Localize("CA_WEATHER_CALM", false)
+        String wind = sample.WindSpeedKmh < CaelumWeatherRules.CALM_KMH ? StringTable.Localize("CA_WEATHER_CALM", false)
             : String.Format(StringTable.Localize("CA_WEATHER_WIND_VALUE", false), sample.WindSpeedKmh,
                 StringTable.Localize(CaelumWeatherRules.WindKey(sample.WindFromDegrees), false));
         DrawTextLine(SmallFont, Font.CR_CYAN, 48, 188,
@@ -2929,6 +2929,8 @@ class CaelumJournalOverlay : EventHandler
         else if (e.Name == "ca_debug_cargo_trial") { CaelumScheduleTrial.Cargo(requestingPlayer); }
         else if(e.Name=="ca_mate_open")CaelumMateSession.OpenSelected(requestingPlayer);
         else if(e.Name=="ca_mate_action")CaelumMateSession.Act(requestingPlayer,e.Args[0]);
+        else if(e.Name=="ca_ledger_read")CaelumLedgerItem.ReadBag(requestingPlayer);
+        else if(e.Name=="ca_ledger_pick")CaelumLedgerItem.Pick(requestingPlayer,e.Args[0],e.Args[1],e.Args[2]);
         else if (e.Name == "ca_inventory_refresh")
         {
             requestingPlayer.RefreshFormalInventorySnapshot();

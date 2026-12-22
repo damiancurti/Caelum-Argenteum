@@ -67,6 +67,7 @@ class CaelumCharacterSettings : StaticEventHandler
         if(profile==null || profile.AppearanceEditSerial!=e.Args[2]
             || !CaelumAppearance.ValidPacked(e.Args[0],e.Args[1]))return;
         // Una sola escritura confirmada; cancelar sólo descarta el borrador UI.
+        CaelumFormerAppearance.Keep(user,profile);
         profile.SkinTone=e.Args[0];
         int packed=e.Args[1];
         if(profile.Race==CaelumConstants.RACE_BEAST_MAN)profile.BeastForm=packed%CaelumAppearance.FORM_COUNT;

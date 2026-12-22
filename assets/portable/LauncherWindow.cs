@@ -39,7 +39,7 @@ sealed class LauncherWindow : Form
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        ClientSize = new Size(736, 616);
+        ClientSize = new Size(736, 671);
 
         using (var seal = new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
                 "Juego", "Caelum Argenteum.ico"), 96, 96))
@@ -92,6 +92,23 @@ sealed class LauncherWindow : Form
         repair = ActionButton("Verificar y reparar", 421, 553, 287, false);
         repair.Click += async delegate {
             await Run(() => updates.Online(true), "Archivos del juego verificados");
+        };
+        var report = ActionButton("Informe local…", 421, 610, 287, false);
+        Place(new Label { Text = "Datos técnicos sin partidas ni registros", ForeColor = muted }, 28, 621, 391, 28);
+        report.Click += delegate {
+            try
+            {
+                string text = updates.LocalReport();
+                if (MessageBox.Show(this, text + "\r\n¿Guardar el informe en este equipo? No se envía nada.",
+                    "Informe local", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                using (var dialog = new SaveFileDialog { Filter = "Texto|*.txt", FileName = "Caelum-informe.txt" })
+                {
+                    if (dialog.ShowDialog(this) == DialogResult.OK)
+                        using (var stream = new FileStream(dialog.FileName, FileMode.CreateNew, FileAccess.Write))
+                        using (var writer = new StreamWriter(stream, System.Text.Encoding.UTF8)) writer.Write(text);
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }
         };
         Shown += async delegate { await CheckOnStart(); };
         FormClosed += delegate { bulletin.Cancel(); };

@@ -62,13 +62,13 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "cea39f0e958bffcf32c7c66c19b0230dca00a9d568a407fa2ff402dc604bf624",
+    "DESIGN.json": "7f703a7f289d3305bbcafe4fe8128a98826b7beeb53bcdd97835a78b3d7135be",
     "PROVENANCE.json": "11f065f722558861a5e39014c2c0464ad4994f4567c26f1cebcb635f426d27da"
   },
   "external_source_sha256": {
     "assets/generators/generate_inventory_document_models.py": "f62ccbf2f7812fc91efda5a0cf8fffb89e7fb239aaef72b659a564b80bea8541",
-    "assets/source/art/inventory_models_647/documents/DESIGN.json": "cb0e8e3900178aae149f60976995d499e2999445e2163e2408e1e5ff1d834243",
-    "assets/source/art/inventory_models_647/documents/EXPORT.json": "90867a573c394598958b8101e7b447edf869abb111954f6ba4f4d02cd92e9b45",
+    "assets/source/art/inventory_models_647/documents/DESIGN.json": "ace914f4985e04d6e2c5f64c971d93e61464adeb3c23fb7ef527e7a03e242904",
+    "assets/source/art/inventory_models_647/documents/EXPORT.json": "c8fdace417b92d9de5f46339433770a2e92ef4bc6533f561b433c83a6fb1d900",
     "assets/source/art/inventory_models_647/documents/PROVENANCE.json": "a394355d8dc359d1d82cf281b2d008a0ca3df7de64090c3c1e864c0deac7d071",
     "src/caelum/equipment/CaelumLocks.zs": "b668f203d786f9f892c4195f8c4d48a13255ee00328e58017c077997e3d17808",
     "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",

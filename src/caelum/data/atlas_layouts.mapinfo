@@ -3,7 +3,9 @@ map CABARRAS "Barracas al Sud"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH01D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CABAPLAN "La ciudad al otro lado del puente"
@@ -11,7 +13,9 @@ map CABAPLAN "La ciudad al otro lado del puente"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH01D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT05 "Mercado de los patios"
@@ -19,7 +23,9 @@ map CAAT05 "Mercado de los patios"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH01D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT06 "Los varaderos de la vuelta"
@@ -27,7 +33,9 @@ map CAAT06 "Los varaderos de la vuelta"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH01D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT07 "Posta de las dos huellas"
@@ -35,7 +43,9 @@ map CAAT07 "Posta de las dos huellas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT08 "El corral de las mangas"
@@ -43,7 +53,9 @@ map CAAT08 "El corral de las mangas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT09 "Tambo de la cañada"
@@ -51,7 +63,9 @@ map CAAT09 "Tambo de la cañada"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT10 "La pulpería del ombú"
@@ -59,7 +73,9 @@ map CAAT10 "La pulpería del ombú"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT11 "Los caminos de la sal"
@@ -67,7 +83,9 @@ map CAAT11 "Los caminos de la sal"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT12 "El molino de Ronnie"
@@ -75,7 +93,9 @@ map CAAT12 "El molino de Ronnie"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT13 "Guardia del espinal"
@@ -83,7 +103,9 @@ map CAAT13 "Guardia del espinal"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH10D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT14 "El camino de las sierras"
@@ -91,7 +113,9 @@ map CAAT14 "El camino de las sierras"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH09D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT15 "Córdoba de los patios"
@@ -99,7 +123,9 @@ map CAAT15 "Córdoba de los patios"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH09D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT16 "La quebrada del arroyo"
@@ -107,7 +133,9 @@ map CAAT16 "La quebrada del arroyo"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH09D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT17 "La cantera de Argento"
@@ -115,7 +143,9 @@ map CAAT17 "La cantera de Argento"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH09D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT18 "La capilla de la cuesta"
@@ -123,7 +153,9 @@ map CAAT18 "La capilla de la cuesta"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH09D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT19 "Las islas del Paraná"
@@ -131,7 +163,9 @@ map CAAT19 "Las islas del Paraná"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT20 "El terraplén anegado"
@@ -139,7 +173,9 @@ map CAAT20 "El terraplén anegado"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT21 "Los ojos de agua de Caella"
@@ -147,7 +183,9 @@ map CAAT21 "Los ojos de agua de Caella"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT22 "Las cuchillas de los malezales"
@@ -155,7 +193,9 @@ map CAAT22 "Las cuchillas de los malezales"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH02D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT23 "El taller de las compuertas"
@@ -163,7 +203,9 @@ map CAAT23 "El taller de las compuertas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT24 "Los juncales del Iberá"
@@ -171,7 +213,9 @@ map CAAT24 "Los juncales del Iberá"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT25 "La capilla del albardón"
@@ -179,7 +223,9 @@ map CAAT25 "La capilla del albardón"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT26 "El cruce de las tres banderas"
@@ -187,7 +233,9 @@ map CAAT26 "El cruce de las tres banderas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH12D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT27 "Mendoza de las acequias"
@@ -195,7 +243,9 @@ map CAAT27 "Mendoza de las acequias"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT28 "El viñedo de los turnos"
@@ -203,7 +253,9 @@ map CAAT28 "El viñedo de los turnos"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT29 "El monte de las jarillas"
@@ -211,7 +263,9 @@ map CAAT29 "El monte de las jarillas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT30 "Las galerías del deshielo"
@@ -219,7 +273,9 @@ map CAAT30 "Las galerías del deshielo"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT31 "Las dos postas de arrieros"
@@ -227,7 +283,9 @@ map CAAT31 "Las dos postas de arrieros"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT32 "El paso del cordón blanco"
@@ -235,7 +293,9 @@ map CAAT32 "El paso del cordón blanco"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT33 "El pueblo de la quebrada"
@@ -243,7 +303,9 @@ map CAAT33 "El pueblo de la quebrada"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH04D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT34 "Los abanicos del desierto"
@@ -251,7 +313,9 @@ map CAAT34 "Los abanicos del desierto"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH04D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT35 "El espejo del salar"
@@ -259,7 +323,9 @@ map CAAT35 "El espejo del salar"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH04D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT36 "El Tren del Cielo"
@@ -267,7 +333,9 @@ map CAAT36 "El Tren del Cielo"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH04D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT37 "Las minas de la Pachamama"
@@ -291,7 +359,9 @@ map CAAT39 "El anfiteatro de las Yungas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT40 "La Salamanca de las dos bocas"
@@ -307,7 +377,9 @@ map CAAT41 "El quebrachal de las marcas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH10D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT42 "La laguna de la media luna"
@@ -315,7 +387,9 @@ map CAAT42 "La laguna de la media luna"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH10D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT43 "Los hornos del obraje"
@@ -323,7 +397,9 @@ map CAAT43 "Los hornos del obraje"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH10D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT44 "Las pasarelas del bañado"
@@ -331,7 +407,9 @@ map CAAT44 "Las pasarelas del bañado"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH10D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT45 "La picada de tierra colorada"
@@ -339,7 +417,9 @@ map CAAT45 "La picada de tierra colorada"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT46 "Los saltos de la bruma"
@@ -347,7 +427,9 @@ map CAAT46 "Los saltos de la bruma"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT47 "El yerbal de la sombra"
@@ -355,7 +437,9 @@ map CAAT47 "El yerbal de la sombra"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT48 "Los patios de piedra roja"
@@ -363,7 +447,9 @@ map CAAT48 "Los patios de piedra roja"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT49 "La barranca de la triple raíz"
@@ -371,7 +457,9 @@ map CAAT49 "La barranca de la triple raíz"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH05D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT50 "El umbral de las costras"
@@ -403,7 +491,9 @@ map CAAT53 "El cañadón del viento"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH11D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT54 "El telégrafo de la meseta"
@@ -411,7 +501,9 @@ map CAAT54 "El telégrafo de la meseta"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH11D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT55 "El paraje del Nahuel Huapi"
@@ -419,7 +511,9 @@ map CAAT55 "El paraje del Nahuel Huapi"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT56 "Los mallines de la cordillera"
@@ -427,7 +521,9 @@ map CAAT56 "Los mallines de la cordillera"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH03D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT57 "El llano de la turba"
@@ -435,7 +531,9 @@ map CAAT57 "El llano de la turba"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH11D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT58 "Los canales de Tierra del Fuego"
@@ -443,7 +541,9 @@ map CAAT58 "Los canales de Tierra del Fuego"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT59 "El bosque de los castillos de viento"
@@ -451,7 +551,9 @@ map CAAT59 "El bosque de los castillos de viento"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT60 "Malvinas, la bahía de dos puntas"
@@ -459,7 +561,9 @@ map CAAT60 "Malvinas, la bahía de dos puntas"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT61 "Los ríos de piedra"
@@ -467,7 +571,9 @@ map CAAT61 "Los ríos de piedra"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT62 "Los acantilados de la costa"
@@ -475,7 +581,9 @@ map CAAT62 "Los acantilados de la costa"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT63 "La travesía del Mar Argentino"
@@ -483,7 +591,9 @@ map CAAT63 "La travesía del Mar Argentino"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH06D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT64 "La bahía de los témpanos"
@@ -491,7 +601,9 @@ map CAAT64 "La bahía de los témpanos"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH07D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT65 "La grieta de las sombras azules"
@@ -563,7 +675,9 @@ map CAAT73 "La escala de los dirigibles"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH08D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT74 "La ciudad Caelith en el aire"
@@ -571,7 +685,9 @@ map CAAT74 "La ciudad Caelith en el aire"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH08D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT75 "Los huertos suspendidos"
@@ -579,7 +695,9 @@ map CAAT75 "Los huertos suspendidos"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH08D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT76 "El archivo de la Dispersión"
@@ -587,7 +705,9 @@ map CAAT76 "El archivo de la Dispersión"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH08D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT77 "La dársena de la última nave"
@@ -595,7 +715,9 @@ map CAAT77 "La dársena de la última nave"
  cluster = 434
  nointermission
  UnFreezeSinglePlayerConversations
- sky1 = "CABASKY", 0
+ sky1 = "CAH08D", 0
+ sky2 = "CCFAIR", 0
+ doublesky
 }
 
 map CAAT78 "El embarcadero del cielo nocturno"
