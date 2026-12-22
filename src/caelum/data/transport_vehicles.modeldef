@@ -1,7 +1,7 @@
 Model CaelumSteamTrain
 {
     Path "models/caelum/vehicles"
-    Model 0 "ca_steam_train.obj"
+    Model 0 "period_steam_train.obj"
     Scale 1 1 1
     AngleOffset 90
     CorrectPixelStretch

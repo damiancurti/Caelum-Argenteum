@@ -27,21 +27,28 @@ class CaelumThermalJourney : Object play
     bool Sheltered,Sleeping;
     CaelumWeatherSample OriginSample,DestinationSample,Outside,Local;
 
-    bool Begin(CaelumPlayer user,int mode,int elapsedTics,double speedKmh,int destinationRegion=-1,CaelumJourneyModel supplies=null,int limitTics=0)
+    bool Begin(CaelumPlayer user,int mode,int elapsedTics,double speedKmh,int destinationRegion=-1,CaelumJourneyModel supplies=null,int limitTics=0,bool chart=false)
     {
         Result=CaelumThermalService.CaptureForecast(user);Failure="";WorstExposure=0;
         if(Result!=null)CaelumThermalSurface.Clear(Result);
         let weather=CaelumWeatherState.Get(user);let clock=CaelumWorldClock.Get(user);
         let calendar=CaelumCalendarState.Get(user);
         Serial=calendar!=null?calendar.DateSerial(clock):-1;
-        if(Result==null || weather==null || weather.Region<=0 || Serial<0)
+        int region=weather!=null?weather.Region:0;
+        if(chart && region<=0)
+        {
+            int origin=CaelumChartRoute.Here(level.MapName);
+            region=CaelumChartData.Climate(origin);
+            if(region<=0)region=destinationRegion;
+        }
+        if(Result==null || weather==null || region<=0 || Serial<0)
         {Failure="CA_JOURNEY_THERMAL_UNKNOWN";return false;}
-        if(destinationRegion==-1)destinationRegion=weather.Region;
+        if(destinationRegion==-1)destinationRegion=region;
         if(!CaelumClimateNormals.Valid(destinationRegion))
         {Failure="CA_JOURNEY_THERMAL_UNKNOWN";return false;}
         if(CaelumThermalRules.Severity(Result.Exposure,Result.Toughness)>0)
         {Failure=Result.Exposure<0?"CA_JOURNEY_COLD":"CA_JOURNEY_HEAT";return false;}
-        Traveler=user;self.Mode=mode;self.SpeedKmh=speedKmh;OriginRegion=weather.Region;
+        Traveler=user;self.Mode=mode;self.SpeedKmh=speedKmh;OriginRegion=region;
         self.DestinationRegion=destinationRegion;WeatherSeed=weather.Seed;
         Sheltered=mode==CaelumJourneyState.MODE_CART || mode==CaelumJourneyState.MODE_SHIP;
         Civil=calendar.CivilDayTics(clock);Hour=CaelumWorldClock.TicsPerHour();Day=CaelumWorldClock.TicsPerDay();
@@ -104,9 +111,9 @@ class CaelumThermalJourney : Object play
         }
         Elapsed+=step;return true;
     }
-    bool Forecast(CaelumPlayer user,int mode,int elapsedTics,double speedKmh,int destinationRegion=-1,CaelumJourneyModel supplies=null,int limitTics=0)
+    bool Forecast(CaelumPlayer user,int mode,int elapsedTics,double speedKmh,int destinationRegion=-1,CaelumJourneyModel supplies=null,int limitTics=0,bool chart=false)
     {
-        if(!Begin(user,mode,elapsedTics,speedKmh,destinationRegion,supplies,limitTics))return false;
+        if(!Begin(user,mode,elapsedTics,speedKmh,destinationRegion,supplies,limitTics,chart))return false;
         while(Elapsed<End && (supplies==null || supplies.Health>0))if(!Next(supplies))return false;
         return true;
     }

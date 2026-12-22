@@ -6,7 +6,59 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.81.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.106.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+On 2026-12-22 the author confirmed all 25 checks for 5.18.82–5.18.106. See [test history](docs/HISTORY.md) for the results and scope.
+
+The giant rat opens its mouth in idle and draws back before biting. The incisors close on contact. The patio can replay the motion and show individual samples.
+
+Port guards wear the player portrait under their caps. The sword follows the closed hand and the bent sleeve through the attack.
+
+The port guard uniforms share the player garment weave. Giant rats have directional fur, distinct muzzle hair, bare ears and ringed tails. The art guide now covers the 3D workflow, realistic surfaces and period architecture.
+
+All 64 Barracas shopfronts now use the same plaster, brick, limestone, cornices and timber as the houses. The new canopies frame the existing trade signs.
+
+Six olive-leaved shrub profiles now appear on the original fiber nodes and their decorative counterparts. The regional catalogue keeps the urban plane, a tree introduced to Argentina.
+
+The eight shop boards in Barracas al Sud use painted lettering, gold borders and individual trade emblems inspired by late nineteenth-century Argentina.
+
+The wagon has a stitched canvas roof and iron-shod wheels. The train, sailing merchant and two ram sizes now use rebuilt models with individual fittings.
+
+Each of the 21 tree species and five rock types now has six site-stable silhouettes, combining branched crowns, roots, bark or exposed layers and fragments.
+
+The residential streets now use six facade designs in each of three families. The roofs, shutters, masonry and timber details follow the new Argentine panoramas.
+
+Twelve landscapes now frame the outdoor atlas and the Buenos Aires travel corridor. Rain brings dark clouds, wind moves the clouds above a fixed skyline, and the three Inferno maps have rock overhead and fire all around. Previously saved single-sky maps retain moving weather without the new foreground. See [regional artwork and review controls](docs/ASSETS.md#regional-horizons-1095).
+
+The travel chart circles Greater Buenos Aires and enlarges its four destinations beside the national map. Click a point directly or click the circle to cycle through them.
+
+When approached, terrestrial animals now run with a distinct gait. They can still walk and chew, graze or peck at rest.
+
+The smith grips the hammer with curled fingers. The remaining town gestures leave the hands free of loose tools. Pendants now wrap around the nape.
+
+Explore includes a period gazette with local roads, a campaign report and eight illustrated shop signs. Enter opens the chart.
+
+A comfort toggle controls local cold breath, wet clothing drips, temporary foot marks and dust.
+
+Explore now includes weapon inspection, with contact cues, directional feedback and first-person handling adjustments.
+
+Adjust environmental audio under Comfort. Two local channels mix location, wind or rain with the existing shelter state.
+
+Visit the tradespeople to see individual hand movements and carried tools. Palomo now tilts his head and preens between conversations.
+
+Options now offers Performance, Balanced and Quality. These are opt-in changes to lighting, filtering and antialiasing.
+
+Loading a save shows a short, optional summary. Exploration offers an illustrated refresher. Comfort options include dialogue contrast and the engine subtitle font. The refreshed launcher can preview and save a local report.
+
+Read Personal chronicle under Exploration. Its eight chapters include current and prior portraits, visited places, known people, choices, encounters, affiliations and recorded conversations.
+
+Open Search and compare under Exploration to find items by name or number, filter by category and protect a favorite against sale.
+
+The new portable launcher can reconstruct archives from verified differences or use the full download. Repair checks against the matching public release. Existing launchers still receive full files.
+
+The refreshed Windows portable launcher checks release notes in the background, reports each game backup size and retains all copies until the player chooses a limit or removes one. See [portable updates](#windows-portable-updates).
+
+Open **Explore → Campaign chart** or bind `ca_chart` (G on fresh controls) to inspect the 80 destinations. Click a point or use Left and Right, then inspect legs with Up and Down. Enter requests a cost preview. Only the separate vote commits a trip. See the [travel rules](docs/SYSTEMS.md#51882---argentine-travel-chart-1065).
 
 Merchants now dress for their actual shop category. Atlas witnesses, the rental agent, arena organizer, Tarot spirits and Moon doubles use the playable 3D rig. Each role has three approved visual variants. The [review hall](docs/ASSETS.md#51881---trade-wardrobes-and-animated-townspeople-1060) shows all 42 figures with interchangeable signs. Press C to inspect the revised outfits from three angles or P to see Palomo and step through the four ponchos and shawls.
 
@@ -4579,9 +4631,13 @@ Long-term encounter/provision balance and unfinished 4.36 systems are developmen
 work in PROJECT/TASKS, not additional author checks for this patch.
 
 <!-- independent-player-guide:start -->
-Keep both game archives together when copying a release. Launch the IPK3 to load the matching art file automatically.
+## Caelum Argenteum - independent review beta
 
-## Caelum Argenteum 5.18.22 - independent review beta
+Keep all three game archives together. The IPK3 loads caelum_art.pk3 and
+caelum_appearance.pk3. For the Windows portable edition, use Jugar.cmd in
+the extracted folder. The launcher prepares the separate engine and stores
+saves and preferences under Datos. Follow LEEME.txt for portable instructions.
+The commands below apply to the separate independent build.
 
 This author-review beta contains the current MAP01-MAP03 prologue and existing
 campaign, cooperative, competitive and Trucazo systems. Later campaign locations,
@@ -4718,13 +4774,21 @@ folder. Extract the new portable separately, then copy the entire old
 **Datos** folder into the new folder. The original executable predates
 the updater. Retain the old version until you have checked your saves.
 
+On first display the refreshed launcher checks public news without blocking
+offline play. **Conservar** defaults to zero, keeping all versions. A positive
+limit proposes cleanup when applied or after a successful installation or
+restore. **Eliminar copia elegida** selects a single backup. Each cleanup
+asks first, checks the folder inventory, and removes only the previous
+**Juego** folder. Existing **Datos** snapshots remain available.
+
 Use **Buscar actualizaciones** to check the latest stable publication of
 [this repository](https://github.com/damiancurti/Caelum-Argenteum/releases).
 Review its notes and transfer size. Choose **Actualizar juego** and confirm.
 **Desde archivo** accepts a trusted local copy of the update index with
 its assets alongside it. Local files can contain programs. Their checksums
-detect corruption but cannot authenticate their publisher. Publication is automatic. Checking and installing remain player actions.
-Playing offline does not trigger an update check.
+detect corruption but cannot authenticate their publisher. The startup bulletin only reads metadata. Downloading game files and
+installing them remain player actions. If GitHub limits requests, wait
+until the launcher’s displayed retry time or use the local index.
 
 Allow free space for a complete new game tree plus a copy of player data.
 **Respaldos** retains earlier game folders and snapshots of **Datos**.

@@ -41,6 +41,7 @@ class CaelumWorldProgress : Object play
         }
         if (CaelumWorldCatalogue.IsLocation(locationId)) record.WorldLocationVisited[locationId] = true;
 
+        CaelumChartRoute.Observe(record);
         CaelumJourneyState.Update(user);
         int pending = record.WorldPendingConnection;
         if (pending != CaelumWorldCatalogue.CONNECTION_NONE)

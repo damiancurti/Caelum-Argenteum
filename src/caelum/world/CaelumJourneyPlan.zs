@@ -61,6 +61,15 @@ class CaelumJourneyRules : Object play
         return String.Format("%d d %02d h %02d min", minutes / 1440, (minutes / 60) % 24, minutes % 60);
     }
 
+    // El menú usa la marcha nominal. La votación muestra el coste simulado del grupo.
+    static clearscope double ChartPace(CaelumPlayer user)
+    {
+        if(user==null)return 0;
+        return gameinfo.normforwardmove[0]*CaelumConstants.GZDOOM_BASE_MOVEMENT
+            * Max(0.,user.EffectiveMovementPercent/100.)*user.Speed*Actor.ORIG_FRICTION_FACTOR
+            / (1.-Actor.ORIG_FRICTION)*TICRATE*3.6/MAP_UNITS_PER_METER;
+    }
+
     static double WalkingMUPerTic(CaelumPlayer user)
     {
         if (user == null || user.DerivedStats == null || user.IsPhysicallyImmobilized()) return 0;
@@ -349,6 +358,12 @@ class CaelumJourneyPlan : Inventory
     bool Open;
     int ConnectionId, TravelMode, PlannedWalkTics, PlannedSleepTics;
     double SpeedKmh;
+    int ChartSheet;
+    int ForecastRegion()
+    {
+        if(ChartSheet>0)return CaelumChartData.Climate(ChartSheet);
+        return CaelumWeatherRules.RegionForLocation(CaelumWorldCatalogue.ConnectionDestination(ConnectionId));
+    }
     String OriginMap;
     vector3 OriginPosition;
     CaelumJourneyModel Needed, Available;
@@ -373,11 +388,12 @@ class CaelumJourneyPlan : Inventory
         return plan;
     }
 
-    bool Parameters(CaelumPlayer user, int id, int mode, double sharedSpeed = 0)
+    bool Parameters(CaelumPlayer user, int id, int mode, double sharedSpeed = 0, int sheet = 0, double km = 0)
     {
-        if(!CaelumJourneyRules.ValidMode(id,mode))return false;
+        if(sheet==0 && !CaelumJourneyRules.ValidMode(id,mode))return false;
+        ChartSheet=sheet;
         double speed = sharedSpeed > 0 ? sharedSpeed : CaelumJourneyRules.SpeedForMode(user,mode);
-        double hours = speed > 0 ? CaelumJourneyRules.DistanceKm(id) / speed : 0;
+        double hours = speed > 0 ? (sheet>0?km:CaelumJourneyRules.DistanceKm(id)) / speed : 0;
         if (speed <= 0 || hours <= 0 || hours > CaelumJourneyRules.MAX_WALK_HOURS)
         { CaelumNotifications.Notify(user,StringTable.Localize("CA_JOURNEY_PACE", false)); return false; }
         ConnectionId = id; TravelMode = mode; SpeedKmh = speed; OriginMap = level.MapName;
@@ -387,9 +403,9 @@ class CaelumJourneyPlan : Inventory
             : CaelumJourneyRules.SleepCount(PlannedWalkTics) * 8 * CaelumWorldClock.TicsPerHour();
         return true;
     }
-    bool Calculate(CaelumPlayer user, int id, int mode, double sharedSpeed = 0, int limitTics = 0)
+    bool Calculate(CaelumPlayer user, int id, int mode, double sharedSpeed = 0, int limitTics = 0, int sheet = 0, double km = 0)
     {
-        if(!Parameters(user,id,mode,sharedSpeed))return false;
+        if(!Parameters(user,id,mode,sharedSpeed,sheet,km))return false;
         if(CaelumLoversJourney.Equipped(user))
         {
             let needed=new('CaelumLoversJourney');needed.Add(user,self);
@@ -399,13 +415,13 @@ class CaelumJourneyPlan : Inventory
         }
         ThermalForecast=new("CaelumThermalJourney");
         double speed=SpeedKmh;
-        int destinationRegion=CaelumWeatherRules.RegionForLocation(CaelumWorldCatalogue.ConnectionDestination(id));
+        int destinationRegion=ForecastRegion();
         Needed = new("CaelumJourneyModel"); Needed.Capture(user, true);
         let neededThermal=new("CaelumThermalJourney");
-        if(!neededThermal.Forecast(user,mode,TotalTics(),speed,destinationRegion,Needed,limitTics))
+        if(!neededThermal.Forecast(user,mode,TotalTics(),speed,destinationRegion,Needed,limitTics,sheet>0))
         {CaelumNotifications.Notify(user,StringTable.Localize(neededThermal.Failure,false));return false;}
         Available = new("CaelumJourneyModel"); Available.Capture(user, false);
-        if(!ThermalForecast.Forecast(user,mode,TotalTics(),speed,destinationRegion,Available,limitTics))
+        if(!ThermalForecast.Forecast(user,mode,TotalTics(),speed,destinationRegion,Available,limitTics,sheet>0))
         {CaelumNotifications.Notify(user,StringTable.Localize(ThermalForecast.Failure,false));return false;}
         return true;
     }

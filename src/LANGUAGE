@@ -8951,3 +8951,274 @@ CA_DOMESTIC_RAMBROWN = "carnero";
 CA_DOMESTIC_COWOVERO = "vaca overa";
 CA_DOMESTIC_PIGROSE = "cerdo";
 // END DOMESTIC ANIMALS
+
+[enu default]
+CA_CHART_TITLE = "Campaign chart";
+CA_CHART_ROUTE = "ITINERARY";
+CA_CHART_ORIGIN = "From";
+CA_CHART_LENGTH = "Estimated distance";
+CA_CHART_TIME = "Estimated time";
+CA_CHART_SEE = "Preview costs";
+CA_CHART_CLOSED = "Barracas is closed";
+CA_CHART_PASS = "Navigation pass required";
+CA_CHART_HERE = "You are here";
+CA_CHART_STORY = "Use the story passage";
+CA_CHART_UNSEEN = "Not visited";
+CA_CHART_OUT = "No accessible route";
+CA_CHART_TRANSFER = "Select a port to change mode";
+CA_CHART_UNSAFE = "The group cannot make this trip. Check supplies, visits and current actions.";
+CA_CHART_SPECIAL = "Special passage";
+CA_CHART_UNKNOWN = "Control unconfirmed";
+CA_CHART_UNIT = "Unitarians";
+CA_CHART_ZUPAY = "Occupation by Zupay";
+CA_CHART_KNOWN = "Visited";
+CA_CHART_HELP = "Arrows or click to choose a place";
+CA_CHART_HELP2 = "Enter to review   /   Esc to return";
+CA_CHART_LEGS = "Legs";
+CA_CHART_TOWN = "Destination";
+CA_CHART_MODE = "On foot";
+CA_CHART_SEA = "By sea";
+CA_CHART_STOPS = "Via";
+CA_CHART_LONG = "Trip too long. Choose a stop.";
+CA_CHART_KEY = "G  •  Travel chart";
+CA_CHART_GO = "Review and vote";
+CA_CHART_COST = "Confirm costs before travelling";
+CA_CHART_PLACES = "Places visited";
+CA_CHART_STEP = "Leg";
+CA_CHART_LANG = "en";
+CA_CHART_ARROWS = "Up / down to inspect each leg";
+[es]
+CA_CHART_TITLE = "Carta de viajes";
+CA_CHART_ROUTE = "ITINERARIO";
+CA_CHART_ORIGIN = "Desde";
+CA_CHART_LENGTH = "Distancia estimada";
+CA_CHART_TIME = "Tiempo estimado";
+CA_CHART_SEE = "Ver provisiones";
+CA_CHART_CLOSED = "Barracas está bloqueada";
+CA_CHART_PASS = "Falta el pase de navegación";
+CA_CHART_HERE = "Estás aquí";
+CA_CHART_STORY = "Usá el paso de la historia";
+CA_CHART_UNSEEN = "Sin visitar";
+CA_CHART_OUT = "Sin ruta accesible";
+CA_CHART_TRANSFER = "Elegí una escala para transbordar";
+CA_CHART_UNSAFE = "El grupo no puede viajar. Revisá provisiones, visitas y acciones en curso.";
+CA_CHART_SPECIAL = "Paso especial";
+CA_CHART_UNKNOWN = "Sin dominio confirmado";
+CA_CHART_UNIT = "Unitarios";
+CA_CHART_ZUPAY = "Ocupación de Zupay";
+CA_CHART_KNOWN = "Visitado";
+CA_CHART_HELP = "Flechas o clic para elegir lugar";
+CA_CHART_HELP2 = "Enter para revisar   /   Esc para salir";
+CA_CHART_LEGS = "Tramos";
+CA_CHART_TOWN = "Destino";
+CA_CHART_MODE = "A pie";
+CA_CHART_SEA = "Por mar";
+CA_CHART_STOPS = "Por";
+CA_CHART_LONG = "Trayecto largo. Elegí una escala.";
+CA_CHART_KEY = "G  •  Carta de viajes";
+CA_CHART_GO = "Revisar y votar";
+CA_CHART_COST = "Confirmá los gastos antes de partir";
+CA_CHART_PLACES = "Lugares visitados";
+CA_CHART_STEP = "Tramo";
+CA_CHART_LANG = "es";
+CA_CHART_ARROWS = "Arriba y abajo para ver cada tramo";
+
+[enu default]
+CA_LEDGER_TITLE = "Search and compare";
+CA_LEDGER_FAV = "Favorites";
+CA_LEDGER_FIND = "Search";
+CA_LEDGER_FLAG = "Protect from sale";
+CA_LEDGER_UNFLAG = "Allow sale";
+CA_LEDGER_OPEN = "Show in bag";
+CA_LEDGER_NONE = "No matches";
+CA_LEDGER_ON = "Equipped";
+CA_LEDGER_OFF = "Selected";
+CA_LEDGER_EMPTY = "No matching equipment";
+CA_LEDGER_NOTE = "Weight and condition";
+CA_LEDGER_PACK = "All belongings";
+
+[es]
+CA_LEDGER_TITLE = "Buscar y comparar";
+CA_LEDGER_FAV = "Favoritos";
+CA_LEDGER_FIND = "Buscar";
+CA_LEDGER_FLAG = "Proteger de venta";
+CA_LEDGER_UNFLAG = "Permitir venta";
+CA_LEDGER_OPEN = "Ver en inventario";
+CA_LEDGER_NONE = "Sin coincidencias";
+CA_LEDGER_ON = "En uso";
+CA_LEDGER_OFF = "Selección";
+CA_LEDGER_EMPTY = "Sin equipo comparable";
+CA_LEDGER_NOTE = "Peso y estado";
+CA_LEDGER_PACK = "Todas las pertenencias";
+
+[enu default]
+CA_LIFE_TITLE = "Personal chronicle";
+CA_LIFE_CH0 = "The traveller";
+CA_LIFE_CH1 = "Land and paths";
+CA_LIFE_CH2 = "Acquaintances";
+CA_LIFE_CH3 = "Decisions and rewards";
+CA_LIFE_CH4 = "Encounters and losses";
+CA_LIFE_CH5 = "Allegiances";
+CA_LIFE_CH6 = "Reminiscences";
+CA_LIFE_TODAY = "Days elapsed";
+CA_LIFE_REGISTER = "Places visited";
+CA_LIFE_OWN = "Health";
+CA_LIFE_TITLE2 = "Tarot cards";
+CA_LIFE_CHANGES = "Changes of appearance";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victory";
+CA_LIFE_LOSE = "Defeat";
+CA_LIFE_FREE = "Recovered";
+CA_LIFE_RUN = "Under observation";
+CA_LIFE_REWARD = "Reward received";
+CA_LIFE_NONE = "No entry yet";
+CA_LIFE_LOSS = "Deaths attributed to you";
+CA_LIFE_MEMBER = "Member";
+CA_LIFE_MARGIN = "Left / right   ·   Chapters       Up / down   ·   Read";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Day";
+CA_LIFE_KNOW = "Encounters";
+CA_LIFE_UNNAMED = "Unidentified";
+
+[es]
+CA_LIFE_TITLE = "Crónica personal";
+CA_LIFE_CH0 = "El viajero";
+CA_LIFE_CH1 = "Tierras y caminos";
+CA_LIFE_CH2 = "Personas conocidas";
+CA_LIFE_CH3 = "Decisiones y recompensas";
+CA_LIFE_CH4 = "Encuentros y pérdidas";
+CA_LIFE_CH5 = "Lealtades";
+CA_LIFE_CH6 = "Recuerdos";
+CA_LIFE_TODAY = "Días transcurridos";
+CA_LIFE_REGISTER = "Lugares visitados";
+CA_LIFE_OWN = "Salud";
+CA_LIFE_TITLE2 = "Cartas del Tarot";
+CA_LIFE_CHANGES = "Cambios de aspecto";
+CA_LIFE_SIEGE = "Barracas";
+CA_LIFE_WIN = "Victoria";
+CA_LIFE_LOSE = "Derrota";
+CA_LIFE_FREE = "Recuperada";
+CA_LIFE_RUN = "En curso";
+CA_LIFE_REWARD = "Recompensa recibida";
+CA_LIFE_NONE = "Sin anotaciones todavía";
+CA_LIFE_LOSS = "Muertes atribuidas a vos";
+CA_LIFE_MEMBER = "Miembro";
+CA_LIFE_MARGIN = "Izq. / der.   ·   Capítulos       Arriba / abajo   ·   Leer";
+CA_LIFE_FILE = "Folio";
+CA_LIFE_DAY = "Día";
+CA_LIFE_KNOW = "Encuentros";
+CA_LIFE_UNNAMED = "Sin identificar";
+
+[enu default]
+CA_LIFE_CH7 = "Former portraits";
+
+[es]
+CA_LIFE_CH7 = "Retratos anteriores";
+
+[enu default]
+CA_RECAP_TITLE = "Journey so far";
+CA_RECAP_AUTO = "Show a summary after loading";
+CA_RECAP_DARK = "High contrast dialogue background";
+CA_RECAP_SPEECH = "Alternate subtitle font";
+CA_RECAP_TIPS = "Field advice";
+CA_RECAP_MORE = "Enter   ·   Advice and controls";
+CA_RECAP_REST = "No active assignment recorded";
+CA_RECAP_RES = "Health %d   ·   Hunger %.0f   ·   Thirst %.0f   ·   Sleep %.0f";
+CA_RECAP_GUIDE = "Explore the travel chart and personal chronicle from the Exploration menu.";
+
+[es]
+CA_RECAP_TITLE = "Resumen del viaje";
+CA_RECAP_AUTO = "Mostrar resumen al cargar";
+CA_RECAP_DARK = "Fondo oscuro en los diálogos";
+CA_RECAP_SPEECH = "Tipografía alternativa de subtítulos";
+CA_RECAP_TIPS = "Consejos de viaje";
+CA_RECAP_MORE = "Enter   ·   Consejos y controles";
+CA_RECAP_REST = "Sin encargos activos registrados";
+CA_RECAP_RES = "Salud %d   ·   Hambre %.0f   ·   Sed %.0f   ·   Sueño %.0f";
+CA_RECAP_GUIDE = "Abrí la carta de viajes y la crónica personal desde el menú Explorar.";
+
+[enu default]
+CA_LOOK_TITLE = "Graphics presets";
+CA_LOOK_FAST = "Performance";
+CA_LOOK_BAL = "Balanced";
+CA_LOOK_FULL = "Quality";
+CA_LOOK_NOTE = "Lighting, filtering and antialiasing";
+CA_LOOK_SAME = "Preserves resolution, actors and gameplay.";
+
+[es]
+CA_LOOK_TITLE = "Perfiles gráficos";
+CA_LOOK_FAST = "Rendimiento";
+CA_LOOK_BAL = "Equilibrado";
+CA_LOOK_FULL = "Calidad";
+CA_LOOK_NOTE = "Iluminación, filtrado y suavizado";
+CA_LOOK_SAME = "Conserva la resolución, los actores y la simulación.";
+
+[enu default]
+CA_AUDIO_FIELD = "Environmental sounds";
+
+[es]
+CA_AUDIO_FIELD = "Sonidos ambientales";
+
+[enu default]
+CA_INSPECT_TITLE = "Inspect weapon";
+CA_INSPECT_DAMAGE = "Base damage";
+CA_INSPECT_LOAD = "Weight";
+CA_INSPECT_STATE = "Condition";
+CA_INSPECT_DIRT = "Contamination";
+CA_INSPECT_RATE = "Attack time";
+CA_INSPECT_NOTE = "No weapon in hand";
+CA_INSPECT_HELP = "Esc    ·    Return";
+CA_INSPECT_MAG = "Loaded";
+CA_INSPECT_HAND = "Hands";
+CA_INSPECT_GRIP = "With gloves";
+CA_INSPECT_BARE = "Bare";
+
+[es]
+CA_INSPECT_TITLE = "Inspeccionar arma";
+CA_INSPECT_DAMAGE = "Daño base";
+CA_INSPECT_LOAD = "Peso";
+CA_INSPECT_STATE = "Estado";
+CA_INSPECT_DIRT = "Contaminación";
+CA_INSPECT_RATE = "Tiempo de ataque";
+CA_INSPECT_NOTE = "Sin arma en la mano";
+CA_INSPECT_HELP = "Esc    ·    Volver";
+CA_INSPECT_MAG = "En recámara";
+CA_INSPECT_HAND = "Manos";
+CA_INSPECT_GRIP = "Con guantes";
+CA_INSPECT_BARE = "Descubiertas";
+
+[enu default]
+CA_WEATHER_ART = "Breath, tracks and dust";
+
+[es]
+CA_WEATHER_ART = "Aliento, huellas y polvo";
+
+[enu default]
+CA_GAZETTE_TITLE = "The traveller’s gazette";
+CA_GAZETTE_PORT = "REPORT FROM BARRACAS";
+CA_GAZETTE_NOREPORT = "No dispatch has reached this journal.";
+CA_GAZETTE_HEAD = "ROADS AND PASSAGES";
+CA_GAZETTE_EMPTY = "No adjoining stop has been visited yet.";
+CA_GAZETTE_DAY = "Local edition";
+CA_GAZETTE_ADS = "TRADE DIRECTORY";
+CA_GAZETTE_NOTE = "Signs of Barracas. Availability depends on the shopkeeper and stock.";
+CA_GAZETTE_WAIT = "Civilian services are suspended.";
+CA_GAZETTE_HELP = "Left / right    Change sign       ·       Enter    Travel chart       ·       Esc    Return";
+CA_GAZETTE_LOST = "Recorded merchant deaths";
+CA_GAZETTE_NOADS = "The directory is added after visiting Barracas.";
+CA_GAZETTE_OBS = "The siege is under way.";
+
+[es]
+CA_GAZETTE_TITLE = "Gaceta del viajero";
+CA_GAZETTE_PORT = "PARTE DE BARRACAS";
+CA_GAZETTE_NOREPORT = "Sin partes recibidos en el diario.";
+CA_GAZETTE_HEAD = "CAMINOS Y PASOS";
+CA_GAZETTE_EMPTY = "Todavía no visitaste ninguna posta vecina.";
+CA_GAZETTE_DAY = "Edición local";
+CA_GAZETTE_ADS = "GUÍA DE OFICIOS";
+CA_GAZETTE_NOTE = "Letreros de Barracas. La atención depende del comerciante y las existencias.";
+CA_GAZETTE_WAIT = "La atención al público está suspendida.";
+CA_GAZETTE_HELP = "Izq. / der.    Cambiar letrero      ·      Enter    Carta de viajes      ·      Esc    Volver";
+CA_GAZETTE_LOST = "Comerciantes fallecidos registrados";
+CA_GAZETTE_NOADS = "La guía se incorpora al visitar Barracas.";
+CA_GAZETTE_OBS = "El asedio está en curso.";

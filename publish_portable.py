@@ -118,12 +118,22 @@ def notes(version):
             "Los archivos adjuntos son para el actualizador de la edición portable.")
 
 
-def publish(version, release, folder):
+def publish(version, release, folder, *, deltas=False):
     expected = local_assets(release, folder)
     selected = plan(version)
     if not selected:
         return
     sha, draft = selected
+    additions = {}
+    if deltas:
+        from portable_delta import stage
+        stable = [r for r in api("releases?per_page=100") if not r["draft"] and not r["prerelease"]]
+        if stable:
+            previous = max(stable, key=lambda r: version_key(r["tag_name"][1:]))
+            additions = stage(REPO, previous, folder, expected)
+            for key, file in additions.items():
+                expected[key] = (file.stat().st_size, "sha256:" + digest(file))
+            check_main()
     tag = "v" + version
     if draft is None:
         draft = api("releases", tag_name=tag, target_commitish=sha, draft=True,
@@ -140,7 +150,7 @@ def publish(version, release, folder):
         print(f"Uploading {len(files)} assets for {tag}.", flush=True)
         # The CLI streams the large packages. Do not overwrite any existing asset.
         result = subprocess.run(["gh", "release", "upload", tag, "--repo", REPO,
-                                 *(str(folder / name) for name in files)])
+                                 *(str(additions.get(name, folder / name)) for name in files)])
         if result.returncode:
             time.sleep(5)
     staged = api(endpoint)
@@ -161,10 +171,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", type=Path, metavar="BUILD",
                         help="Publish BUILD/portable/actualizacion against BUILD/independent")
+    parser.add_argument("--deltas", action="store_true", help="Also publish verified deltas against the last stable archives.")
     args = parser.parse_args()
     current = candidate()
     if args.publish:
-        publish(current, args.publish / "independent", args.publish / "portable/actualizacion")
+        publish(current, args.publish / "independent", args.publish / "portable/actualizacion", deltas=args.deltas)
     else:
         selected = plan(current) is not None
         print(f"Release {current} eligible: {selected}")

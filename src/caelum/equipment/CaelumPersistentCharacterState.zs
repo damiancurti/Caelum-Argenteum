@@ -126,6 +126,21 @@ class CaelumPersistentCharacterState : Inventory
     bool WorldConnectionKnown[CaelumWorldCatalogue.CONNECTION_CAPACITY];
     bool WorldConnectionTraversed[CaelumWorldCatalogue.CONNECTION_CAPACITY];
     int WorldPendingConnection;
+    int ChronicleRevision;
+    Array<CaelumFormerAppearance> FormerLooks;
+    Array<Class<Actor> > ChronicleDeaths;
+    Array<int> ChronicleCounts;
+    void RecordChronicleDeath(Actor victim)
+    {
+        if(ChronicleRevision<1)ChronicleRevision=1;
+        int i=ChronicleDeaths.Find(victim.GetClass());
+        if(i==ChronicleDeaths.Size())
+        {ChronicleDeaths.Push(victim.GetClass());ChronicleCounts.Push(0);}
+        ChronicleCounts[i]++;
+    }
+    int ChartRevision;
+    String ChartObservedMap;
+    bool ChartVisits[CaelumAtlasData.COUNT], ChartPass;
     // #235: selección personal independiente del progreso de cada misión.
     int QuestTrackingRevision;
     bool QuestTracked[CaelumConstants.QUEST_CAPACITY];

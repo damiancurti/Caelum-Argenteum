@@ -215,7 +215,7 @@ class CaelumInventoryService : Object play
         Inventory existing = user.FindPalomoMerchantProduct(merchantItem);
         if (existing != null && existing.Owner != user) return false;
         if (selling && (existing == null || existing.Amount < quantity)) return false;
-        if (selling && !CaelumFoodInventory.CanSell(existing)) return false;
+        if (selling && (CaelumLedgerItem.IsMarked(user,existing) || !CaelumFoodInventory.CanSell(existing))) return false;
         if (!selling && existing != null && existing.Amount > existing.MaxAmount - quantity) return false;
         Inventory prepared = null;
         if (!selling && existing == null)
@@ -274,7 +274,7 @@ class CaelumInventoryService : Object play
         Actor owner = session.Selling ? Actor(user) : Actor(session.Vendor);
         Actor receiver = session.Selling ? Actor(session.Vendor) : Actor(user);
         if (item.Owner != owner || (receiving != null && receiving.Owner != receiver)) return null;
-        if(session.Selling && !CaelumFoodInventory.CanSell(item))return null;
+        if(session.Selling && (CaelumLedgerItem.IsMarked(user,item) || !CaelumFoodInventory.CanSell(item)))return null;
         if(companion!=null && (session.Selling || companion.Owner!=owner || companion.Amount!=1
             || CaelumCityTradeSession.Companion(item)!=companion))return null;
         Inventory split = null;
@@ -1405,7 +1405,7 @@ class CaelumInventoryService : Object play
         if (!CaelumPlayerAuthority.CanMutate(user)) return false;
         Inventory product = user.FindPalomoMerchantProduct(merchantItem);
         if (product == null || product.Amount < quantity) { return false; }
-        if(!CaelumFoodInventory.CanSell(product))return false;
+        if(CaelumLedgerItem.IsMarked(user,product) || !CaelumFoodInventory.CanSell(product))return false;
         CaelumFoodInventory.Remove(product,quantity);
         product.Amount -= quantity;
         if (product.Amount <= 0) { product.Destroy(); }
@@ -2501,7 +2501,7 @@ class CaelumInventoryService : Object play
         user.FormalInventoryRowFoodContamination[row]=-1;user.FormalInventoryRowFoodLots[row]=0;
     }
 
-    static void FillFormalInventoryRow(CaelumPlayer user, int row, Inventory entry)
+    static void FillFormalInventoryRow(CaelumPlayer user, int row, Inventory entry, bool catalogue=false)
     {
         if (!CaelumPlayerAuthority.CanMutate(user)) return;
         if (entry != null && entry.Owner != user) return;
@@ -2510,6 +2510,12 @@ class CaelumInventoryService : Object play
         int kind = user.GetFormalInventoryEntryKind(entry);
         user.FormalInventoryRowKind[row] = kind;
         user.FormalInventoryRowArtClass[row] = entry.GetClassName();
+        if(!catalogue)FillPerishableDetails(user,row,entry);
+        FillIdentity(user,row,entry,kind);
+    }
+
+    static void FillPerishableDetails(CaelumPlayer user,int row,Inventory entry)
+    {
         if(CaelumFoodInventory.IsFood(entry))
         {
             CaelumFoodInventory.Reconcile(entry);let lots=CaelumFoodInventory.GetLots(entry);
@@ -2527,6 +2533,10 @@ class CaelumInventoryService : Object play
         let water = CaelumWaterContainer(entry);
         if (water != null)
         { water.EnsureWaterQuality(); water.EnsureWaterTemperature(user); user.FormalInventoryRowWaterLiters[row] = water.WaterLiters; user.FormalInventoryRowWaterQuality[row] = water.WaterQuality; user.FormalInventoryRowWaterTemperature[row]=water.WaterTemperatureC; }
+    }
+
+    static void FillIdentity(CaelumPlayer user,int row,Inventory entry,int kind)
+    {
         user.FormalInventoryRowAmount[row] = Max(1, entry.Amount);
         user.FormalInventoryRowWeight[row] =
             user.GetFormalInventoryEntryWeight(entry);

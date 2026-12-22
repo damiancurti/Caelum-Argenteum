@@ -3,6 +3,26 @@
 // #31 mantiene CA_MUS02 en MAP01; #16 conserva CA_MUS01 al finalizar el puerto.
 class CaelumStoryIntermission : StaticEventHandler
 {
+    ui int Remaining;
+    ui String SummaryMap;
+    override void UiTick()
+    {
+        if(Remaining<=0)return;
+        if(gamestate!=GS_LEVEL || level.MapName!=SummaryMap){Remaining=0;return;}
+        if(Menu.GetCurrentMenu()==null)Remaining--;
+    }
+    override void RenderOverlay(RenderEvent e)
+    {
+        if(Remaining<=0 || gamestate!=GS_LEVEL || Menu.GetCurrentMenu()!=null || consoleplayer<0
+            || SummaryMap!=level.MapName || automapactive)return;
+        let user=CaelumExplorationNavigation.Subject();
+        if(user==null || user.health<=0 || !user.CharacterCreationComplete)return;
+        let view=CaelumLiveMenu.Journal();if(view==null)return;
+        view.DrawPanel(88,33,464,56);
+        view.DrawTextLine(view.SmallFont,Font.CR_GOLD,101,40,CaelumQuestTrackingView.FirstLine(view.SmallFont,CaelumRecapMenu.Location(),434));
+        view.DrawTextLine(view.SmallFont,Font.CR_WHITE,101,55,CaelumQuestTrackingView.FirstLine(view.SmallFont,CaelumRecapMenu.Objective(user),434));
+        view.DrawTextLine(view.SmallFont,Font.CR_TAN,101,70,CaelumQuestTrackingView.FirstLine(view.SmallFont,CaelumRecapMenu.Reserves(user),434));
+    }
     override void WorldLoaded(WorldEvent e)
     {
         if (e.IsSaveGame && consoleplayer >= 0)
@@ -12,6 +32,11 @@ class CaelumStoryIntermission : StaticEventHandler
     override void InterfaceProcess(ConsoleEvent e)
     {
         if (e.Name != "ca_intro_discard_loaded") return;
+        Remaining=0;
+        let resume=CVar.GetCVar("ca_resume_summary",players[consoleplayer]);
+        let duration=CVar.GetCVar("ca_notification_seconds",players[consoleplayer]);
+        if(resume!=null && resume.GetBool() && duration!=null)
+        {SummaryMap=level.MapName;Remaining=int(duration.GetFloat()*TICRATE);}
         // La carga por consola no cierra menús como lo hace LoadMenu. Sólo
         // descartamos esta cadena si contenía una introducción pendiente.
         Menu current = Menu.GetCurrentMenu();
@@ -64,7 +89,8 @@ class CaelumIntroductionMenu : ListMenu
             .. String.Format(CaelumNarrativeArtwork.L("CA_INTRO_TOOLS"),
                 BoundKeys("+attack"), BoundKeys("+altattack"), BoundKeys("+reload"),
                 BoundKeys("+zoom"), BoundKeys("ca_journal_toggle"), BoundKeys("ca_time_skip")) .. "\n\n"
-            .. CaelumNarrativeArtwork.L("CA_INTRO_SURVIVAL") .. "\n\n"
+            .. CaelumNarrativeArtwork.L("CA_INTRO_SURVIVAL") .. "\n"
+            .. CaelumNarrativeArtwork.L("CA_RECAP_GUIDE") .. "\n\n"
             .. CaelumNarrativeArtwork.L("CA_INTRO_AWAKENING");
     }
 

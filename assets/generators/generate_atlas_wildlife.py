@@ -15,6 +15,7 @@ from atlas_ecology import DATA, Habitat, inputs, vegetation, write_placements
 from campaign_atlas import ROOT, destinations
 from generate_nahuelito_model import Mesh, md3
 from animal_eye_socket import carve
+from wildlife_gait import letters, run_frames, run_states
 from native_wildlife_sculpt import MOUTH_COLORS, move_attachment, pose_native_anatomy, sculpt
 
 WILDLIFE = json.loads((ROOT / "assets/campaign/ATLAS_WILDLIFE.json").read_bytes())
@@ -205,6 +206,7 @@ def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
         return ox+(x-ox)*c-(z-oz)*s,oz+(x-ox)*s+(z-oz)*c
     posing=artisan.pose if artisan else pose_native_anatomy
     moving=artisan.move if artisan else move_attachment
+    pivot = species["pivot"] if species else {"Capybara": (13,20), "Rhea": (6,36), "Guanaco": (12,39)}[kind]
     frames=[]
     for frame in range(12):
         walking=frame>=4;phase=2*math.pi*((frame-4)/8 if walking else frame/4)
@@ -229,7 +231,7 @@ def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
                     x,z=rotate(x,z,kx,kz,bend)
                 x,z=rotate(x,z,hx,hz,wave*(.29 if kind!="Capybara" else .36))
             elif part in ("head","jaw"):
-                ox,oz=species["pivot"] if species else {"Capybara":(13,20),"Rhea":(6,36),"Guanaco":(12,39)}[kind]
+                ox,oz=pivot
                 x,z=rotate(x,z,ox,oz,math.sin(phase)*(.038 if walking else .065))
             if species:
                 x,y,z=moving(kind,part,x,y,z,phase,walking)
@@ -237,13 +239,16 @@ def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
                 z+=.4*math.sin(phase*(2 if walking else 1))
             points.append((x,y,max(.1,z)))
         frames.append(points)
+    frames.extend(run_frames(kind, mesh, joints, pivot, posing if species else None,
+                             moving if species else None, rotate))
     if sprite_dir is not None:
         sprite_dir.mkdir(parents=True,exist_ok=True)
-        left=48
-        if kind in ("Puma","Jaguar"):
-            # Keep the full trailing tail and preserve the same ground anchor in every frame.
-            left=max(left,2-math.floor(min(x*.95-y*.32 for pose in frames for x,y,z in pose)))
         for i,pose in enumerate(frames):
+            # Give the extended tail room without changing earlier sprite anchors.
+            if i in (0, 12):
+                left=48
+                if kind in ("Puma","Jaguar"):
+                    left=max(left,2-math.floor(min(x*.95-y*.32 for frame in frames[i:i+12] for x,y,z in frame)))
             canvas=Image.new("RGBA",(left+48,88))
             draw=ImageDraw.Draw(canvas)
             def depth(face):
@@ -255,6 +260,21 @@ def build_model(kind, sprite_dir=None, species=None, *, artisan=None):
                 draw.polygon(screen,fill=tuple(round(c*light) for c in palette[int(color)])+(255,))
             meta=PngImagePlugin.PngInfo();meta.add(b"grAb",struct.pack(">ii",left,78))
             canvas.save(sprite_dir/((species["sprite"] if species else SPRITES[kind])+chr(65+i)+"0.png"),pnginfo=meta)
+    # The four existing rest samples keep their durations. A capybara smells the
+    # ground, a rhea pecks and a guanaco looks around. Bind jaw and skull together.
+    if species is None and kind in ("Capybara", "Rhea", "Guanaco"):
+        ox, oz = pivot
+        turns = {"Capybara": [(0,0),(-.22,.06),(-.35,-.08),(-.17,0)],
+                 "Rhea": [(0,0),(-.18,.12),(-.42,.08),(-.09,0)],
+                 "Guanaco": [(0,0),(.04,.25),(.07,.07),(-.1,-.19)]}
+        for n, (dip, yaw) in enumerate(turns[kind]):
+            for i, part in enumerate(mesh.parts):
+                if part not in ("head", "jaw"):
+                    continue
+                x, y, z = frames[n][i]
+                x, z = rotate(x, z, ox, oz, dip)
+                x, y = rotate(x, y, ox, 0, yaw)
+                frames[n][i] = (x, y, max(.1,z))
     name=kind.lower()
     binary,_,_=md3(mesh,frames,{"fur":f"models/caelum/fauna/{name}.png"})
     # The reusable exporter labels its original pilot. Name this model correctly.
@@ -296,14 +316,15 @@ def main(models_only=False):
         name=kind.lower()
         bindings += [f"Model CaelumWild{kind}", "{", '    Path "models/caelum/fauna"',
                      f'    Model 0 "{name}.md3"',f'    Skin 0 "{name}.png"',"    CorrectPixelStretch","    DontCullBackFaces"]
-        bindings += [f"    FrameIndex {SPRITES[kind]} {chr(65+i)} 0 {i}" for i in range(12)]
+        bindings += [f"    FrameIndex {SPRITES[kind]} {letter} 0 {i}" for i, letter in enumerate(letters(kind))]
         bindings += ["}",""]
         actors += [f"class CaelumWild{kind} : CaelumAtlasWildlife", "{",
                    f'    Default {{ Radius {info["radius"]}; Height {info["height"]}; Tag "$CA_WILD_{kind.upper()}"; }}',
                    f'    override double Stride() {{ return {info["step"]}; }}',
                    f'    override double RangeFromHome() {{ return {info["range"]}; }}',
                    "    States", "    {",f"    Spawn: {SPRITES[kind]} ABCD 8 {{ Observe(); }} Loop;",
-                   f"    Walk: {SPRITES[kind]} EFGHIJKL 3 {{ Roam(); }} Loop;","    }","}",""]
+                   f"    Walk: {SPRITES[kind]} EFGHIJKL 3 {{ Roam(); }} Loop;",
+                   *run_states(kind, SPRITES[kind]),"    }","}",""]
         for row in destinations():
             if row["numero"] not in info["sheets"]:continue
             habitat=Habitat(plans[row["numero"]],row,catalogue)

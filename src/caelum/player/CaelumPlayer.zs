@@ -380,6 +380,10 @@ class CaelumPlayer : DoomPlayer
 
     // Instantánea plana para la página formal del Diario. La interfaz sólo lee
     // valores simples; toda enumeración y toda mutación permanecen en play.
+    int FavoriteRevision;
+    Array<Inventory> FavoriteItems;
+    transient Array<CaelumLedgerItem> LedgerRows;
+    transient int LedgerSerial;
     int FormalInventoryFilter;
     int FormalInventorySelectionIndex;
     int FormalInventoryEntryCount;
@@ -559,6 +563,10 @@ class CaelumPlayer : DoomPlayer
     bool LastShieldWithinCoverage;
     double LastShieldAbsorbedDamage;
     int LastShieldHealthDamage;
+    transient int ParryStart,HitRegion,HitStart;
+    transient String HitWorld;
+    transient String ParryMap;
+    transient double ParryForce;
     bool LastShieldBlockedAttack;
     int LastShieldDurabilityLoss;
     double LastShieldDurabilityChancePercent;
@@ -6816,6 +6824,8 @@ class CaelumPlayer : DoomPlayer
         );
         if (LastShieldAbsorbedDamage > 0.0)
         {
+            ParryMap=level.MapName;ParryStart=level.time+1;
+            ParryForce=Clamp(LastShieldAbsorbedDamage/Max(1.,incomingDamage),0.,1.);
             double blockAdrenaline =
                 CaelumConstants.ADRENALINE_GAIN_ON_SHIELD_BLOCK;
             if (!IsGiantGauntletsBlockSource()
@@ -6934,6 +6944,21 @@ class CaelumPlayer : DoomPlayer
             0,
             int(postToughnessDamage + 0.5)
         );
+
+        // La procedencia anatómica sólo es válida para este golpe físico.
+        if(!magical && incomingDamage>0)
+        {
+            if(LastArmorHealthDamage>0)
+            {HitRegion=slot;HitStart=level.time+1;HitWorld=level.MapName;}
+            let struckPiece=CaelumThermalBody.EquippedPiece(self,slot);
+            if(struckPiece!=null && LastArmorAbsorbedDamage>0)
+            {
+                int surface=CaelumThermalData.MaterialForArmor(struckPiece.ItemType);
+                Sound cue=surface==CaelumThermalData.METAL_CLOTH?"caelum/impact/plate":
+                    surface==CaelumThermalData.LEATHER?"caelum/impact/hide":"caelum/impact/cloth";
+                A_StartSound(cue,CHAN_AUTO,0,CaelumHandlingData.CONTACT_VOLUME);
+            }
+        }
 
         // El cuerpo absorbe su parte sin desgastar la pieza equipada.
         double eligibleDamage = (postAnatomyDamage
@@ -7345,9 +7370,13 @@ class CaelumPlayer : DoomPlayer
     override bool CanTouchItem(Inventory item)
     {return health>0 && Super.CanTouchItem(item);}
 
+    transient CaelumSoundscape Soundscape;
+    transient CaelumWeatherVisuals ExposureArt;
     override void Tick()
     {
         if(ProfileDeparted || SessionIdentityPending)return;
+        if(Soundscape==null)Soundscape=new("CaelumSoundscape");
+        Soundscape.Step(self);
         UpdateNativeVoiceClass();
         if(CaelumTarotHunt.Held(self) || CaelumTarotHunt.HumanHunter(self)){Super.Tick();return;}
         if(CaelumSpirit.Active(self)){Super.Tick();CaelumTarotService.Advance(self);return;}
@@ -7358,6 +7387,11 @@ class CaelumPlayer : DoomPlayer
         CaelumRacialAbilityRules.Guard(self);
         CaelumDamageFeedback.EnsureRevision(self);
         CaelumBreathing.UpdateSound(self);
+        if(consoleplayer>=0 && players[consoleplayer].mo==self)
+        {
+            if(ExposureArt==null)ExposureArt=new("CaelumWeatherVisuals");
+            ExposureArt.Step(self);
+        }
         CaelumCarbineWorld.Restore(self);
         CaelumTarotDeckRules.EnsureLegacy(self);
         EnsureCurrentAttributeBalance();

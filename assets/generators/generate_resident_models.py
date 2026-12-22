@@ -137,6 +137,16 @@ def extended(surface, part, dialogue):
                 if part.startswith('head'):
                     points=turn(points,(0,0,140),params[8]*intensity,'pitch')
                 extra.append(points)
+        # Keep head, eyes and beak rigid while the neck turns toward the shoulder.
+        for yaw, roll, dip in ((12,8,-3),(25,16,-5),(32,20,-4),(25,16,-5),(12,8,-3),
+                                (0,0,0),(-18,-6,-8),(-39,-10,-13),(-58,-9,-18),
+                                (-72,-6,-25),(-75,-6,-30),(-69,-7,-20),(-74,-6,-28),
+                                (-58,-9,-18),(-39,-10,-13),(-18,-6,-8)):
+            points = base[0]
+            if part == 'head':
+                for axis, angle in (('pitch',dip),('roll',roll),('yaw',yaw)):
+                    points=turn(points,(0,0,143),angle,axis)
+            extra.append(points)
     return Surface(np.concatenate((base,np.asarray(extra))),surface.faces,surface.uv,surface.shader)
 
 
@@ -188,6 +198,8 @@ def states(row):
     if template=='Palomo':
         bind('PARN','ABCD',[4,5,29,30]);bind(rest,'AB',[16,17]);bind(fight,'AD',[11,1])
         bind('PLDF','ABCD',[12,13,33,14])
+        first=35+len(EXPRESSIONS)*4
+        bind(idle,'CDEFGHIJKLMNOPQR',range(first,first+16))
         for i,s in enumerate(EXPRESSIONS):bind(s,'ABCD',range(35+4*i,39+4*i))
     else:
         bind(fight,'ACDEFGHIJKL',[0,9,31,10,11,12,13,33,14,34,15])
@@ -221,8 +233,15 @@ def register(row, cls):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
+    import argparse
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--palomo-only", action="store_true", help="Update only Palomo and his three model bindings.")
+    only = cli.parse_args().palomo_only
+    target = SRC / "caelum/data/resident_models.modeldef"
     blocks=[]
     for row in ROWS:
+        if only and row[0] != "Palomo":
+            continue
         name,template=row[:2]
         build(row)
         classes=['Caelum'+name]
@@ -234,7 +253,18 @@ def main():
         if name=='Palomo':classes.append('CaelumHuntPalomo')
         for cls in classes:blocks.append(register(row,cls))
         print(name,flush=True)
-    (SRC/'caelum/data/resident_models.modeldef').write_bytes(('\n\n'.join(blocks)+'\n').encode())
+    text = '\n\n'.join(blocks)+'\n'
+    if only:
+        text = target.read_text("utf8")
+        for block in blocks:
+            name = block.splitlines()[0]
+            pattern = re.escape(name) + r"\n\{[^}]*\}"
+            found = re.findall(pattern, text)
+            old = [item for item in found if 'Model 0 "palomo.md3"' in item]
+            if len(old) != 1:
+                raise ValueError("Ambiguous pigeon binding")
+            text = text.replace(old[0], block)
+    target.write_bytes(text.encode())
 
 
 if __name__=='__main__':

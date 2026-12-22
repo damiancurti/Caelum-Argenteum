@@ -175,6 +175,7 @@ class CaelumWorldClockTicker : StaticEventHandler
     CaelumConnectedWaterMap WaterMap;
     CaelumTarotWaterMap TarotWaterMap;
     Array<CaelumClimateRegion> ClimateMarkers;
+    CaelumScenery Scenery;
     // El handler ya existe en saves anteriores; su nueva implementación
     // alcanza también esos mapas sin depender de registrar otro handler.
     override void WorldLoaded(WorldEvent e)
@@ -187,6 +188,8 @@ class CaelumWorldClockTicker : StaticEventHandler
         CaelumTarotWaterMap.Initialize();
         // Un censo tipado por carga restaura marcadores de mapas/save antiguos.
         // El coste posterior es O(1) por consulta y altas/bajas por evento.
+        Scenery=new("CaelumScenery");
+        Scenery.Begin();
         ClimateMarkers.Clear();
         let it=ThinkerIterator.Create("CaelumClimateRegion");CaelumClimateRegion marker;
         while((marker=CaelumClimateRegion(it.Next()))!=null)ClimateMarkers.Push(marker);
@@ -295,7 +298,8 @@ class CaelumWorldClockTicker : StaticEventHandler
         clock.AdvanceOnMap(level.MapName);
         if(WaterMap!=null)WaterMap.Sync(clock);
         CaelumShopRestock.UpdateActive(user);
-        CaelumWeatherState.Sync(user, clock, calendar);
+        let weather=CaelumWeatherState.Sync(user, clock, calendar);
+        if(Scenery!=null)Scenery.Sync(weather);
         if(participants>1)
         {
             Mirror(user);

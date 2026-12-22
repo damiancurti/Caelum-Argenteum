@@ -64,7 +64,8 @@ def main():
     sprites=(DATA/"domestic_fauna.textures").read_text("utf8")
     scripts=(DATA/"CaelumDomesticSpecies.zs").read_text("utf8")
     views=re.findall(r'^Sprite "([^"]+)", (\d+), (\d+) \{ Offset (-?\d+), (-?\d+) XScale [\d.]+ YScale [\d.]+ Patch "([^"]+)", (-?\d+), 0 \}',sprites,re.M)
-    assert len(views)==len({s[0] for s in views})==1920
+    names={row[0] for row in views}
+    assert len(views)==len(names)==3840
     loaded_pages={}
     for name,w,h,ox,oy,path,offset in views:
         if path not in loaded_pages:
@@ -74,20 +75,25 @@ def main():
         left=-int(offset);w=int(w);h=int(h)
         assert left>=0 and left+w<=im.width and h<=im.height
         assert im.crop((left,0,left+w,h)).getchannel('A').getbbox(),name
-    assert len(loaded_pages)==240
+    assert len(loaded_pages)==480
     mesh_hashes={};skins={};identified=set()
     for kind,key,es,en,palette,skin,bank in entries():
         identified.add(key)
         assert f'Skin 0 "{skin}"' in bindings
         assert re.search(r"Model CaelumDomestic"+key+r"\s*\{[^}]+FrameIndex "+bank+r" L 0 11",bindings)
         assert f"Spawn: {bank} ABCD 8" in scripts and f"Walk: {bank} EFGHIJKL 3" in scripts
+        for i, letter in enumerate("MNOPQRSTUVWX", 12):
+            assert f"FrameIndex {bank} {letter} 0 {i}" in bindings
+            assert all(bank+letter+str(angle) in names for angle in range(1,9))
         model=SRC/f"models/caelum/fauna/{kind.lower()}.md3"
         skins[key]=sha256((model.parent/skin).read_bytes()).hexdigest()
         if kind in mesh_hashes:continue
         blob=model.read_bytes();mesh_hashes[kind]=sha256(blob).hexdigest()
         surfaces=read_model(blob)
         positions=np.concatenate([s.positions for s in surfaces],axis=1)
-        assert positions.shape[0]==12 and len({p.tobytes() for p in positions})>=10
+        assert positions.shape[0]==24 and len({p.tobytes() for p in positions[:12]})>=10
+        assert len({p.tobytes() for p in positions[12:]})==12
+        assert not {p.tobytes() for p in positions[:12]} & {p.tobytes() for p in positions[12:]}
         scale,pivot,hinge,*_=landmarks(kind)
         # Frame A and C have the same head rotation. Oral material belongs to
         # both the fixed palate and the swinging jaw; require both populations.

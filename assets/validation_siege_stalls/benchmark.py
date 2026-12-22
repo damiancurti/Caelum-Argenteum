@@ -51,6 +51,9 @@ for mode, filename, owner, method, value in [
     experiments[mode] = dict(
         methods=[["caelum/survival/" + filename + ".zs", owner, method, value]]
     )
+for preset in ("ca_view_fast", "ca_view_balanced", "ca_view_quality"):
+    experiments[preset] = {"commands": preset}
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("label")
 parser.add_argument("count", type=int, choices=[40, 190, 500, 1590])
@@ -81,6 +84,9 @@ parser.add_argument(
         "hide_rest",
         "lane_queries",
         "lights",
+        "ca_view_fast",
+        "ca_view_balanced",
+        "ca_view_quality",
         "models",
         "navigation_queue",
         "orders",
@@ -456,7 +462,7 @@ for i, mode in enumerate(tests, 1):
         commands += [
             "r_actorspriteshadow 1"
             if mode == "shadows"
-            else cmd.replace("false", "true"),
+            else "ca_view_balanced" if mode.startswith("ca_view_") else cmd.replace("false", "true"),
             "wait 3",
         ]
 if args.save:
