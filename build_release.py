@@ -95,6 +95,7 @@ def build(source,output,legacy_map02_revision5=False,legacy_map03_revision3=Fals
     readme=(ROOT/'README.md').read_text(encoding='utf8')
     version=re.search(r'Current release:\s*([0-9]+\.[0-9]+\.[0-9]+[a-z]?)',readme)[1]
     guide=readme.split('<!-- independent-player-guide:start -->',1)[1].split('<!-- independent-player-guide:end -->',1)[0].strip()+'\n'
+    guide=guide.replace("## Caelum Argenteum - independent review beta",f"## Caelum Argenteum {version} - independent review beta",1)
     manifest={'schema':1,'issue':469,'runtime_builder_origin_issue':467,'version':version,'engine':'GZDoom 4.14.2 installed separately','commercial_iwad_required':False,
         'variant':'legacy-'+'-'.join(variants) if variants else 'current',
         'game':'caelum_argenteum.ipk3','sha256':sha(target.read_bytes()),'bytes':target.stat().st_size,

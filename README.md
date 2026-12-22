@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.82.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.83.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+The refreshed Windows portable launcher checks release notes in the background, reports each game backup size and retains all copies until the player chooses a limit or removes one. See [portable updates](#windows-portable-updates).
 
 Open **Explore → Campaign chart** or bind `ca_chart` (G on fresh controls) to inspect the 80 destinations. Click a point or use Left and Right, then inspect legs with Up and Down. Enter requests a cost preview. Only the separate vote commits a trip. See the [travel rules](docs/SYSTEMS.md#51882---argentine-travel-chart-1065).
 
@@ -4581,9 +4583,13 @@ Long-term encounter/provision balance and unfinished 4.36 systems are developmen
 work in PROJECT/TASKS, not additional author checks for this patch.
 
 <!-- independent-player-guide:start -->
-Keep both game archives together when copying a release. Launch the IPK3 to load the matching art file automatically.
+## Caelum Argenteum - independent review beta
 
-## Caelum Argenteum 5.18.22 - independent review beta
+Keep all three game archives together. The IPK3 loads caelum_art.pk3 and
+caelum_appearance.pk3. For the Windows portable edition, use Jugar.cmd in
+the extracted folder. The launcher prepares the separate engine and stores
+saves and preferences under Datos. Follow LEEME.txt for portable instructions.
+The commands below apply to the separate independent build.
 
 This author-review beta contains the current MAP01-MAP03 prologue and existing
 campaign, cooperative, competitive and Trucazo systems. Later campaign locations,
@@ -4720,13 +4726,21 @@ folder. Extract the new portable separately, then copy the entire old
 **Datos** folder into the new folder. The original executable predates
 the updater. Retain the old version until you have checked your saves.
 
+On first display the refreshed launcher checks public news without blocking
+offline play. **Conservar** defaults to zero, keeping all versions. A positive
+limit proposes cleanup when applied or after a successful installation or
+restore. **Eliminar copia elegida** selects a single backup. Each cleanup
+asks first, checks the folder inventory, and removes only the previous
+**Juego** folder. Existing **Datos** snapshots remain available.
+
 Use **Buscar actualizaciones** to check the latest stable publication of
 [this repository](https://github.com/damiancurti/Caelum-Argenteum/releases).
 Review its notes and transfer size. Choose **Actualizar juego** and confirm.
 **Desde archivo** accepts a trusted local copy of the update index with
 its assets alongside it. Local files can contain programs. Their checksums
-detect corruption but cannot authenticate their publisher. Publication is automatic. Checking and installing remain player actions.
-Playing offline does not trigger an update check.
+detect corruption but cannot authenticate their publisher. The startup bulletin only reads metadata. Downloading game files and
+installing them remain player actions. If GitHub limits requests, wait
+until the launcher’s displayed retry time or use the local index.
 
 Allow free space for a complete new game tree plus a copy of player data.
 **Respaldos** retains earlier game folders and snapshots of **Datos**.

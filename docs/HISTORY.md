@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.82** - 2026-12-21.
+Documentation version: **5.18.83** - 2026-12-21.
+
+## 5.18.83 - Portable launcher and backups (#1066)
+
+The author chose to retain all game backups by default and to let the player choose a limit. The launcher now checks the news at startup while preserving offline launch. A limited GitHub reply shows the retry time. The player's guide now derives its version from the build and identifies the three required game archives. An isolated Windows fixture passed 25 checks including count persistence, backup size, active game protection, unknown file rejection and the existing update and restore cases. The review did not remove any user backup.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 

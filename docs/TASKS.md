@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.82** - 2026-12-21.
+Documentation version: **5.18.83** - 2026-12-21.
+
+## 5.18.83 - Portable launcher and backups (#1066)
+
+Review the refreshed launcher under CA1066-01. Distribute it via a new portable export after acceptance. A game-only update leaves earlier executables intact.
 
 ## 5.18.82 - Argentine travel chart (#1065)
 

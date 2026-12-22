@@ -18,6 +18,10 @@ sealed class LauncherWindow : Form
     readonly TextBox details;
     readonly Button play, check, install, local, restore, cancel;
     readonly ComboBox backups;
+    readonly Button retire, saveLimit;
+    readonly NumericUpDown limit;
+    readonly CancellationTokenSource bulletin = new CancellationTokenSource();
+    string pendingCheck;
     readonly ProgressBar progress;
     CancellationTokenSource work;
     UpdatePlan plan;
@@ -34,7 +38,7 @@ sealed class LauncherWindow : Form
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
-        ClientSize = new Size(736, 511);
+        ClientSize = new Size(736, 565);
 
         using (var seal = new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
                 "Juego", "Caelum Argenteum.ico"), 96, 96))
@@ -64,6 +68,26 @@ sealed class LauncherWindow : Form
         backups = Place(new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList,
             FlatStyle = FlatStyle.Flat, BackColor = panel, ForeColor = paper }, 28, 449, 451, 32);
         restore = ActionButton("Restaurar versión", 493, 443, 215, false);
+        Caption("Respaldos del juego    /    0 conserva todos", 28, 417, 560, 26, muted);
+        Caption("Conservar", 28, 508, 95, 29, muted);
+        limit = Place(new NumericUpDown { Minimum = 0, Maximum = Int32.MaxValue, Value = updates.Keep,
+            BackColor = panel, ForeColor = paper, BorderStyle = BorderStyle.FixedSingle }, 132, 507, 81, 30);
+        saveLimit = ActionButton("Aplicar límite", 227, 499, 180, false);
+        retire = ActionButton("Eliminar copia elegida", 421, 499, 287, false);
+        retire.Click += delegate {
+            if (backups.SelectedValue != null) Cleanup(new[] { (string)backups.SelectedValue });
+        };
+        saveLimit.Click += delegate {
+            try
+            {
+                updates.Keep = (int)limit.Value;
+                status.Text = updates.Keep == 0 ? "Se conservarán todos los respaldos." : "Se conservarán los últimos " + updates.Keep + " respaldos.";
+                Cleanup(updates.Excess());
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }
+        };
+        Shown += async delegate { await CheckOnStart(); };
+        FormClosed += delegate { bulletin.Cancel(); };
         play.Click += delegate { DialogResult = DialogResult.OK; };
         check.Click += async delegate { await Search(null); };
         local.Click += async delegate {
@@ -119,6 +143,51 @@ sealed class LauncherWindow : Form
                                MessageBoxDefaultButton.Button2) == DialogResult.Yes;
     }
 
+    void Cleanup(string[] folders)
+    {
+        if (folders.Length == 0) return;
+        try
+        {
+            var all = updates.Backups();
+            foreach (string folder in folders) updates.CheckRemoval(folder);
+            long bytes = folders.Sum(p => updates.BackupSize(p));
+            string names = String.Join("\r\n", folders.Take(6).Select(p => all[p]));
+            if (folders.Length > 6) names += "\r\n…";
+            if (!Confirm("¿Eliminar " + folders.Length + " copias del juego (" + Amount(bytes) + ")?\r\n\r\n" + names +
+                "\r\n\r\nSe conservarán el juego activo, tus datos y las copias de Datos. No se puede deshacer.")) return;
+            foreach (string folder in folders) updates.Retire(folder);
+            Home();
+            status.Text = "Espacio liberado   " + Amount(bytes);
+        }
+        catch (Exception ex) { Home(); MessageBox.Show(this, ex.Message, Text); }
+    }
+
+    // Only fetch the news on startup. The user can play without waiting for the network.
+    async Task CheckOnStart()
+    {
+        pendingCheck = updates.Current;
+        string editionAtStart = pendingCheck;
+        status.Text = "Consultando novedades… Podés jugar mientras tanto.";
+        try
+        {
+            var copy = new Updates(AppDomain.CurrentDomain.BaseDirectory) { Token = bulletin.Token };
+            var note = await Task.Run(() => copy.Latest());
+            if (IsDisposed || bulletin.IsCancellationRequested || pendingCheck != editionAtStart) return;
+            if (note == null) { status.Text = "Todavía no hay novedades publicadas."; return; }
+            string available = note.tag_name.Substring(1);
+            bool newer = Updates.Compare(available, editionAtStart) > 0;
+            title.Text = newer ? "Versión disponible   " + available : "Novedades de la versión " + available;
+            if (!String.IsNullOrWhiteSpace(note.body)) details.Text = note.body.Replace("\r\n","\n").Replace("\n","\r\n");
+            status.Text = newer ? "Elegí Buscar actualizaciones para revisar la descarga." : "Ya tenés la última versión disponible.";
+        }
+        catch (Exception ex)
+        {
+            if (IsDisposed || bulletin.IsCancellationRequested || pendingCheck != editionAtStart) return;
+            status.Text = "No se pudieron consultar las novedades. Podés jugar sin conexión.";
+            if (ex is IOException) details.Text = ex.Message;
+        }
+    }
+
     void Home()
     {
         edition.Text = "EDICIÓN PORTABLE     /     VERSIÓN " + updates.Current;
@@ -136,7 +205,8 @@ sealed class LauncherWindow : Form
             backups.DataSource = items;
         }
         else { backups.Items.Add("Sin versiones anteriores"); backups.SelectedIndex = 0; }
-        restore.Enabled = backups.Enabled = items.Length > 0;
+        restore.Enabled = backups.Enabled = retire.Enabled = items.Length > 0;
+        saveLimit.Enabled = limit.Enabled = true;
         play.Enabled = check.Enabled = local.Enabled = check.Visible = true;
         install.Visible = cancel.Visible = progress.Visible = false;
         AcceptButton = play;
@@ -150,14 +220,18 @@ sealed class LauncherWindow : Form
 
     static string Amount(long bytes)
     {
+        if (bytes >= 1073741824) return (bytes / 1073741824.0).ToString("N2") + " GiB";
         return bytes < 1024 * 1024 ? (bytes / 1024.0).ToString("N1") + " KB" :
                                      (bytes / 1048576.0).ToString("N1") + " MB";
     }
 
     async Task Run(Func<UpdatePlan> job, string success)
     {
+        pendingCheck = null;
+        bulletin.Cancel();
         work = new CancellationTokenSource();
         updates.Token = work.Token;
+        retire.Enabled = saveLimit.Enabled = limit.Enabled = false;
         play.Enabled = local.Enabled = check.Enabled = restore.Enabled = backups.Enabled = false;
         cancel.Visible = cancel.Enabled = progress.Visible = true;
         install.Visible = false;
@@ -176,7 +250,13 @@ sealed class LauncherWindow : Form
         {
             var result = await Task.Run(job);
             Home();
-            if (result == null) { title.Text = success; status.Text = "Versión instalada   " + updates.Current; return; }
+            if (result == null)
+            {
+                title.Text = success;
+                status.Text = "Versión instalada   " + updates.Current;
+                if (success == "Actualización completada" || success == "Versión restaurada") Cleanup(updates.Excess());
+                return;
+            }
             plan = result;
             title.Text = "Versión disponible   " + plan.Index.version;
             details.Text = String.IsNullOrWhiteSpace(plan.Notes) ? "Sin notas de publicación." :
@@ -186,6 +266,7 @@ sealed class LauncherWindow : Form
             play.Enabled = true;
             check.Visible = false;
             install.Visible = cancel.Visible = cancel.Enabled = true;
+            retire.Enabled = limit.Enabled = saveLimit.Enabled = false;
             restore.Enabled = backups.Enabled = local.Enabled = false;
         }
         catch (Exception error)

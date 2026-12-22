@@ -215,14 +215,24 @@ class Updates
 
     static string Hex(byte[] value) { return BitConverter.ToString(value).Replace("-", "").ToLowerInvariant(); }
 
-    public UpdatePlan Online()
+    public Publication Latest()
     {
         byte[] raw = null;
         try { Fetch(Releases + "/latest", s => raw = Metadata(s)); }
         catch (WebException ex)
         {
             using (var response = ex.Response as HttpWebResponse)
+            {
+                if (response != null && ((int)response.StatusCode == 429 ||
+                    (response.StatusCode == HttpStatusCode.Forbidden && response.Headers["X-RateLimit-Remaining"] == "0")))
+                {
+                    long stamp;
+                    string retry = Int64.TryParse(response.Headers["X-RateLimit-Reset"], out stamp) && stamp > 0 && stamp < 253402300800L
+                        ? new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc).AddSeconds(stamp).ToLocalTime().AddMinutes(1).ToString("dd/MM HH:mm") : "más tarde";
+                    throw new IOException("GitHub limitó las consultas desde esta red. Volvé a intentar " + retry + ". Podés jugar sin conexión.");
+                }
                 if (response == null || response.StatusCode != HttpStatusCode.NotFound) throw;
+            }
             // Distinguish an empty public channel from an unavailable repository.
             Fetch(Releases + "?per_page=1", s => raw = Metadata(s));
             json.Deserialize<Publication[]>(Encoding.UTF8.GetString(raw));
@@ -231,6 +241,15 @@ class Updates
         var release = json.Deserialize<Publication>(Encoding.UTF8.GetString(raw));
         Require(!release.draft && !release.prerelease && release.assets != null &&
                 (release.tag_name ?? "").StartsWith("v"), "Versión de GitHub no compatible.");
+        Compare(release.tag_name.Substring(1), Current);
+        return release;
+    }
+
+    public UpdatePlan Online()
+    {
+        var release = Latest();
+        if (release == null) return null;
+        byte[] raw = null;
         string version = release.tag_name.Substring(1);
         if (Compare(version, Current) <= 0) return null;
         var asset = release.assets.SingleOrDefault(f => f.name == IndexName);
@@ -415,6 +434,70 @@ class Updates
         Activate(stage);
     }
 
+    string Preference(string name)
+    {
+        string path = Path.Combine(root, name);
+        if (!File.Exists(path)) return "";
+        Ordinary(path);
+        return File.ReadAllText(path).Trim();
+    }
+
+    const string KeepFile = "Respaldos-limite.txt";
+    public int Keep
+    {
+        get
+        {
+            int count;
+            try { if (Int32.TryParse(Preference(KeepFile), out count) && count > 0) return count; }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            catch (InvalidDataException) { }
+            return 0;
+        }
+        set
+        {
+            Require(value >= 0, "Límite incorrecto.");
+            string path = Path.Combine(root, KeepFile);
+            if (File.Exists(path)) Ordinary(path);
+            File.WriteAllText(path, value.ToString());
+        }
+    }
+
+    public string[] Excess()
+    {
+        int keep = Keep;
+        return keep == 0 ? new string[0] : Backups().Keys.OrderByDescending(
+            s => Directory.GetCreationTimeUtc(Path.GetDirectoryName(s))).Skip(keep).ToArray();
+    }
+
+    public long BackupSize(string folder)
+    {
+        Ordinary(folder);
+        return Tree(folder).Sum(f => new FileInfo(f).Length);
+    }
+
+    public void CheckRemoval(string folder)
+    {
+        Require(Backups().ContainsKey(folder) && folder != game && Path.GetFileName(folder) == "Juego",
+                "El respaldo ya no está disponible.");
+        string parent = Path.GetDirectoryName(folder);
+        Require(Path.GetDirectoryName(parent) == history &&
+                Regex.IsMatch(Path.GetFileName(parent), @"^\d{8}-\d{6}-\d{7}-[0-9a-f]{32}\z"),
+                "Esta carpeta no es un respaldo del lanzador.");
+        Ordinary(history); Ordinary(parent); Ordinary(folder);
+        var known = new HashSet<string>(Installed(folder).files.Select(f => Path.Combine(folder, f.path.Replace('/', Path.DirectorySeparatorChar))),
+                                       StringComparer.OrdinalIgnoreCase);
+        foreach (string name in new[] { "SHA256SUMS.txt", "DELIVERY.json", IconName }) known.Add(Path.Combine(folder, name));
+        Require(Tree(folder).All(file => known.Contains(file)), "Hay archivos personales o desconocidos en la copia. Revisala manualmente.");
+    }
+
+    // Called only after an explicit confirmation in the UI. Preserve Datos, even in old snapshots.
+    public void Retire(string folder)
+    {
+        CheckRemoval(folder);
+        Directory.Delete(folder, true);
+    }
+
     public Dictionary<string, string> Backups()
     {
         var result = new Dictionary<string, string>();
@@ -428,8 +511,9 @@ class Updates
             {
                 string date = Directory.GetCreationTime(folder).ToString("dd/MM/yyyy HH:mm:ss");
                 // A damaged backup must not disable offline play or the rest of the history.
-                try { result.Add(previous, Installed(previous).version + "   ·   " + date); }
+                try { result.Add(previous, Installed(previous).version + "   ·   " + date + "   ·   " + (BackupSize(previous) / 1073741824.0).ToString("N2") + " GiB"); }
                 catch (IOException) { continue; }
+                catch (UnauthorizedAccessException) { continue; }
                 catch (InvalidDataException) { continue; }
                 catch (ArgumentException) { continue; }
                 catch (InvalidOperationException) { continue; }

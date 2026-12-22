@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.82** - 2026-12-21.
+Documentation version: **5.18.83** - 2026-12-21.
+
+## 5.18.83 - Portable launcher and backups (#1066)
+
+The Windows launcher retrieves the release bulletin on startup. It can be closed or used to play while news loads. Backup sizes cover only the game tree. The player may set a retention count or remove a selected old game after confirming. Existing snapshots of Datos remain intact. See [the portable controls](../README.md#windows-portable-updates).
 
 ## 5.18.82 - Argentine travel chart (#1065)
 

@@ -125,6 +125,15 @@ static class Check
                    File.ReadAllText(Path.Combine(Path.GetDirectoryName(backup), "Datos", "Partidas", "demo.zds")) == "old",
                    "independent player backup");
             File.WriteAllText(data, "new");
+            Assert(u.Keep == 0 && u.Excess().Length == 0, "keep all by default");
+            u.Keep = 1;
+            Assert(new Updates(root).Keep == 1 && u.Excess().Length == 0, "retain selected backup count");
+            Assert(u.BackupSize(backup) > 0, "backup size available");
+            Reject(() => u.CheckRemoval(game), "active game cannot be removed");
+            Reject(() => u.CheckRemoval(Path.GetDirectoryName(backup)), "backup parent cannot be removed");
+            u.CheckRemoval(backup);
+            Assert(Directory.Exists(backup), "validation never removes a backup");
+            u.Keep = 0;
             var previous = Path.Combine(backup, "caelum_art.pk3");
             byte[] original = File.ReadAllBytes(previous);
             File.WriteAllBytes(previous, new byte[original.Length]);
@@ -136,6 +145,9 @@ static class Check
                    File.ReadAllText(Path.Combine(root,"Datos","profiles.sqlite3")) == "db", "rollback preserves current data");
             u.Restore(u.Backups().Single().Key);
             Assert(u.Current == plan.Index.version, "undo rollback");
+            backup = u.Backups().Single().Key;
+            File.WriteAllText(Path.Combine(backup, "personal.txt"), "owned");
+            Reject(() => u.CheckRemoval(backup), "do not remove unrecognized files");
         }
         return 0;
     }
