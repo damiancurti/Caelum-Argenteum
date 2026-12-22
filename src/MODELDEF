@@ -3281,7 +3281,7 @@ Model CaelumDiningLargeCanteen
 Model CaelumCoveredCart
 {
     Path "models/caelum/vehicles"
-    Model 0 "ca_covered_cart.obj"
+    Model 0 "period_covered_cart.obj"
     Scale 1.0 1.0 1.0
     AngleOffset 90
     CorrectPixelStretch
@@ -3292,7 +3292,7 @@ Model CaelumCoveredCart
 Model CaelumMerchantShip
 {
     Path "models/caelum/vehicles"
-    Model 0 "ca_merchant_ship.obj"
+    Model 0 "period_merchant_ship.obj"
     Scale 1.0 1.0 1.0
     AngleOffset 90
     CorrectPixelStretch
@@ -3389,7 +3389,7 @@ Model CaelumSiegeCannon
 Model CaelumSiegeRam
 {
     Path "models/caelum/siege"
-    Model 0 "ca_siege_ram_ready.obj"
+    Model 0 "period_siege_ram_ready.obj"
     Scale 1.0 1.0 1.0
     CorrectPixelStretch
     DontCullBackFaces
@@ -3399,7 +3399,7 @@ Model CaelumSiegeRam
 Model CaelumSiegeRam
 {
     Path "models/caelum/siege"
-    Model 0 "ca_siege_ram_strike.obj"
+    Model 0 "period_siege_ram_strike.obj"
     Scale 1.0 1.0 1.0
     CorrectPixelStretch
     DontCullBackFaces
@@ -3409,7 +3409,7 @@ Model CaelumSiegeRam
 Model CaelumSiegeRam
 {
     Path "models/caelum/siege"
-    Model 0 "ca_siege_ram_recovery.obj"
+    Model 0 "period_siege_ram_recovery.obj"
     Scale 1.0 1.0 1.0
     CorrectPixelStretch
     DontCullBackFaces
@@ -3543,7 +3543,7 @@ Model CaelumSiegeGateArmored
 Model CaelumRamFrameVisual
 {
     Path "models/caelum/siege"
-    Model 0 "ca_ram_frame.obj"
+    Model 0 "period_ram_frame.obj"
     Scale 1 1 1
     CorrectPixelStretch
     DontCullBackFaces
@@ -3553,7 +3553,7 @@ Model CaelumRamFrameVisual
 Model CaelumRamHead
 {
     Path "models/caelum/siege"
-    Model 0 "ca_ram_moving.obj"
+    Model 0 "period_ram_moving.obj"
     Scale 1 1 1
     CorrectPixelStretch
     DontCullBackFaces
@@ -3563,7 +3563,7 @@ Model CaelumRamHead
 Model CaelumRamSuspension
 {
     Path "models/caelum/siege"
-    Model 0 "ca_ram_suspension.obj"
+    Model 0 "period_ram_suspension.obj"
     Scale 1 1 1
     CorrectPixelStretch
     DontCullBackFaces
