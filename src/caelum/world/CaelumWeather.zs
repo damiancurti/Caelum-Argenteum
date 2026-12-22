@@ -3,6 +3,7 @@
 class CaelumWeatherRules : Object
 {
     const REVISION=3;
+    const CALM_KMH=0.05;
     const PROFILE_NONE=0;
     const PROFILE_LIMBO=1;
     const PROFILE_SEWERS=2;
@@ -125,9 +126,11 @@ class CaelumWeatherSample : Object
     bool Available;
     double AirTemperatureC,RelativeHumidityPercent,WindSpeedKmh,WindFromDegrees,PrecipitationMmPerHour;
     double NormalMeanC,AnnualMeanC,GroundTemperatureC,CloudFraction;
+    transient double DawnHour,DuskHour;
 
     void Clear()
     {
+        DawnHour=0;DuskHour=0;
         Available=false;AirTemperatureC=0;RelativeHumidityPercent=0;WindSpeedKmh=0;
         WindFromDegrees=0;PrecipitationMmPerHour=0;NormalMeanC=0;AnnualMeanC=0;GroundTemperatureC=0;CloudFraction=0;
     }
@@ -176,7 +179,8 @@ class CaelumWeatherSample : Object
         double latitude=CaelumClimateNormals.LatitudeFor(region);
         double halfDay=ACos(Clamp(-Tan(latitude)*Tan(declination),-1.0,1.0))/15.0;
         double noon=12-(CaelumClimateNormals.LongitudeFor(region)+45)/15.0;
-        double dawn=noon-halfDay;double peak=noon+3;
+        DawnHour=noon-halfDay;DuskHour=noon+halfDay;
+        double dawn=DawnHour;double peak=noon+3;
         double elapsed=(hour-dawn+24)%24;
         double warming=peak-dawn;
         double cycle=elapsed<=warming?-Cos(180*elapsed/warming):Cos(180*(elapsed-warming)/(24-warming));
@@ -253,10 +257,10 @@ class CaelumWeatherState : Inventory
         if(weather==null && create)weather=CaelumWeatherState(user.GiveInventoryType("CaelumWeatherState"));
         return weather;
     }
-    static void Sync(CaelumPlayer user,CaelumWorldClock clock,CaelumCalendarState calendar)
+    static CaelumWeatherState Sync(CaelumPlayer user,CaelumWorldClock clock,CaelumCalendarState calendar)
     {
-        if(user==null || clock==null || calendar==null)return;
-        let weather=Get(user,true);if(weather==null)return;
+        if(user==null || clock==null || calendar==null)return null;
+        let weather=Get(user,true);if(weather==null)return null;
         if(weather.Seed==0)weather.Seed=Random[CaelumWeatherSeed](1,32748);
         int serial=calendar.DateSerial(clock);int civilTics=calendar.CivilDayTics(clock);
         int minute=civilTics<0?-1:civilTics/(CaelumWorldClock.TicsPerHour()/60);
@@ -311,6 +315,7 @@ class CaelumWeatherState : Inventory
             weather.Current.PrecipitationMmPerHour,weather.Shelter==CaelumWeatherRules.OPEN) : 0;
         weather.SourceMap=level.MapName;weather.LocationId=location;weather.Profile=profile;weather.Region=region;
         weather.SampleDate=serial;weather.SampleMinute=minute;weather.Revision=CaelumWeatherRules.REVISION;
+        return weather;
     }
     static void PrintSample(CaelumWeatherSample sample)
     {

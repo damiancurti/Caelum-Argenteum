@@ -34,7 +34,7 @@ def compact(s,cell,gear=False):
         mat=(uv[:,0]>.5).astype(int)+2*(uv[:,1]>.5).astype(int)
     else:
         mat=np.clip((uv[:,0]*8).astype(int),0,7)+8*np.clip((uv[:,1]*4).astype(int),0,3)
-    widths=np.full(len(points),cell)
+    widths=np.full(len(points),cell,dtype=float)
     if not gear:
         eye=np.isin(mat,[MATERIAL_IDS[k] for k in ('ivory','iris','pupil','glint','brow','lip')])
         widths[eye]=.85
@@ -99,6 +99,10 @@ def compact_parts(stem,cell,gear=False):
     return tuple(compact(s,cell,gear) for s in model(stem))
 
 
+def equipment_stems(role):
+    return ['w5_1' if role=='bandit' else 'w0_1','w2_1','s1']
+
+
 def bake(role,face):
     key=role+str(face)
     color,hair=[ImageColor.getrgb(v) for v in DESIGN['faces'][face]]
@@ -108,14 +112,26 @@ def bake(role,face):
                    hair=hair,hairlight=scaled(hair,1.13),brow=scaled(hair,.76))
     atlas=Image.new('RGB',(768,512))
     atlas.paste(Image.open(BytesIO(paint(palette))).resize((768,256)),(0,0))
-    blade='w5_1' if role=='bandit' else 'w0_1'
-    gear=[blade,'w2_1','s1']
+    gear=equipment_stems(role)
     for i,n in enumerate(gear):
         im=Image.open(PLAYERS/'gear'/(n+'.png')).convert('RGB').resize((256,256),Image.Resampling.LANCZOS)
         atlas.paste(im,(i*256,256))
     atlas.save(OUT/(key+'.png'),compress_level=9)
+    models,height=assemble(role,face)
+    for name,mesh in models.items():
+        (OUT/(name+'.md3')).write_bytes(encode(name,[mesh]))
+        print(name,len(mesh.uv),len(mesh.faces),flush=True)
+    return height
+
+
+def assemble(role,face,portrait=False):
+    """Share the cap, rifle, shield, uniform and body animation across both exports."""
+    key=role+str(face)
+    gear=equipment_stems(role)
+    models={}
     parts=[];rifle_body=[]
     for name,cell in [('b0_shirt',8.4),('b0_trousers',7.8),('b0_boots',6.7),('b0_belt',6),('b0_hands',3.5),(f'head0_{face}',4.5)]:
+        if portrait and (name.startswith('head') or name=='b0_hands'):continue
         if name in ('b0_shirt','b0_hands'):
             offset=0
             for source in model(name):
@@ -124,7 +140,9 @@ def bake(role,face):
                 rifle_body.append((compact(posed_body(source,name[3:],joints),cell),0))
                 offset+=count
         else:rifle_body.extend((s,0) for s in compact_parts(name,cell))
-        parts.extend((s,0) for s in compact_parts(name,cell))
+        if portrait and name=='b0_shirt':
+            parts.extend((s,0) for s in model('../held/players/single/b0_shirt'))
+        else:parts.extend((s,0) for s in compact_parts(name,cell))
     # Retain hair below the cap, using the existing tucked silhouette.
     hair_stem=('hair0_3' if role=='bandit' else f'tuck/hair0_{face%3}')
     accessories=[]
@@ -151,6 +169,7 @@ def bake(role,face):
         choice=1 if gun else 0
         equipment=[(s,choice+1) for s in compact_parts('gear/'+gear[choice],4.8,True)]
         if gun:equipment=[(compact(posed_gun(s,bore),4.8,True),2) for s in originals]
+        if portrait and not gun:equipment=[]
         if not gun and role!='bandit':
             equipment.extend((s,3) for s in compact_parts('gear/s1',8.8,True))
         name=key+('_rifle' if gun else '_blade')
@@ -158,9 +177,8 @@ def bake(role,face):
         # Preserve separate impact and settle on the native eight-state fall.
         poses=surf.positions
         surf.positions=np.concatenate((poses,[(poses[13]+poses[14])*.5,(poses[14]+poses[15])*.5]))
-        (OUT/(name+'.md3')).write_bytes(encode(name,[surf]))
-        print(name,len(surf.uv),len(surf.faces),flush=True)
-    return max(s.positions[0,:,2].max() for s,_ in parts)
+        models[name]=surf
+    return models,max(s.positions[0,:,2].max() for s,_ in parts)
 
 
 def base_frames():

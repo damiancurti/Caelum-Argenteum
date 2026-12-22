@@ -614,10 +614,24 @@ class CaelumFirstPersonView : Object play
             }
         }
 
+        if(!outgoing && !blocking && CaelumRangedRules.IsFirearm(kind))
+        {
+            if(reloading && user.RangedReloadTotalSeconds>0)
+            {
+                let reloadPose=CaelumHandlingData.Reload(Clamp(1.-user.RangedReloadRemainingSeconds/user.RangedReloadTotalSeconds,0.,1.));
+                dx=reloadPose.X;dy=reloadPose.Y;rotation=reloadPose.Z;
+            }
+            else if(attack)
+            {
+                let kick=CaelumHandlingData.Kick(kind,progress);
+                dy=kick.Y;rotation=kick.Z;
+            }
+        }
         if (user.WeaponChargeActive || user.WeaponChargedStateActive) { dy-=5; rotation-=3; }
         if (blocking)
         {
             dy += kind == CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS ? -12 : 18;
+            dy += CaelumHandlingData.Deflection(user);
             AttackLength=0;
         }
         double lower=Max(0.0,baseView.y-WEAPONTOP);

@@ -63,6 +63,9 @@ class CaelumHouseHubEvents : EventHandler
         if(session!=null)session.Act(e.Args[0]);
     }
     bool Prepared;
+    int StreetArtRevision;
+    int ShopArtRevision;
+    int NatureArtRevision;
     transient bool BathroomReady;
     transient bool MarketReady;
     int NextPrepareTic;
