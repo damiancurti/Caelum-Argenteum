@@ -435,11 +435,11 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "1f65d808a8b44d88cc4b9a0019f28eee0c6122adf6a7216a894e681063771c58",
+    "DESIGN.json": "f2489448f008b0ec4468f187559035395d2a617ad7ba94bab4e1ecb576945a2b",
     "PROVENANCE.json": "3cb700aded4431e12a470246f24b2b576cc61a92af782bf7a781312132e3a07f"
   },
   "external_source_sha256": {
-    "src/TEXTURES": "3bca7ec57039f40ef8987862a79abac7c64f768baab9c76713a53cfca720ae53",
+    "src/TEXTURES": "33538360f05ff3ff021f14b811e6d1085f9131086332c91ee39a39dfc6cba41a",
     "src/caelum/equipment/CaelumEquipmentPickups.zs": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
     "assets/generators/generate_inventory_articulated_weapons_models.py": "2dd9f7ddc4cf1ad708ee07b1e45d2d749934a1980125383b4e221f18a0a66efd",
     "assets/source/art/inventory_models_647/gloves/DESIGN.json": "4ce950958e5206041fc1e51d8557399ee412ca074d740ac47bc9a5e59ebe42ff",

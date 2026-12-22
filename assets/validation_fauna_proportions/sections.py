@@ -214,7 +214,11 @@ def inspect(package, gallery_file):
                     * np.asarray(scale)
                     * mult
                 )
-                assert len(positions) == 12
+                assert len(positions) == 24
+                run = positions[12:]
+                assert len({frame.tobytes() for frame in run}) == 12
+                item["run_lowest_feet_z"] = [round(float(p[:, 2].min()), 3) for p in run]
+                positions = positions[:12]
                 starts = positions[4]
                 terminal = starts[:, 0] < starts[:, 0].min() + 4
                 item["walk_tail_y_excursion"] = round(
