@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.98** - 2026-12-22.
+Documentation version: **5.18.99** - 2026-12-22.
+
+## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
+
+Each of the 21 tree species and five rock types now has six site-stable silhouettes, combining branched crowns, roots, bark or exposed layers and fragments. Verified that all 26 keys match 156 distinct deterministic outputs. Native GZDoom 4.14.2 comparisons covered ombú, ceibo, granite and basalt. The first city run exposed resource plants inheriting a tree base. Restricting the selector by model key fixed it. Barracas loaded and saved then reloaded without missing models. Older-save migration and dense forest frame times remain unmeasured.
 
 ## 5.18.98 - Period house silhouettes and street joinery (#1097)
 

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.98** - 2026-12-22.
+Documentation version: **5.18.99** - 2026-12-22.
+
+## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
+
+The visual selector uses six stable location variants for environment tree and rock model keys. It leaves other vegetation and chest choices intact. An additive per-map revision reapplies these appearances once to typed props on previously marked saves. Collision, harvesting, age and size classes are unchanged.
 
 ## 5.18.98 - Period house silhouettes and street joinery (#1097)
 

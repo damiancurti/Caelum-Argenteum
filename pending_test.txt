@@ -48,3 +48,6 @@ Prerequisite: open the isolated horizon review profile in the hardware renderer.
 
 CA1097-01 | 5.18.98 | #1097 | Period house silhouettes and street joinery
 Prerequisite: private game build with models enabled. Visit Barracas, Mendoza, the Delta and a Pampas house. Compare shutters, roofs and door heights with the skyline. Enter a house and return. Verify that the new appearance agrees with the period and that the threshold remains usable.
+
+CA1098-01 | 5.18.99 | #1098 | Six regional tree and rock silhouettes per species and stone
+With models enabled, compare three trees of the same species at different sites, a flowering tree, stone clusters and the same site after reloading. Look for visible leaf rectangles, misplaced roots and unsuitable silhouettes.

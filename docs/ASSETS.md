@@ -1,10 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.98** - 2026-12-22.
+Documentation version: **5.18.99** - 2026-12-22.
 
 ## Houses (#1097)
 
 Run `python assets/generators/period_houses.py --check` against the installed campaign geometry. The author requested six variants per style. The wall atlas uses original built-in image_gen artwork and the prompt in `assets/source/art/period/walls.json`. House profiles in `houses.json` combine limewash, brick, tiles, boards, cornices, shutters, glazed transoms, chimney caps and parapets. The period OBJ models and bindings replace the appearance of the #454 facade only at runtime. Retain the original installation sources and shared gameplay geometry. Run this generator after rebuilding an urban map. No historical claim is made about specific addresses.
+
+## Nature (#1098)
+
+Use `python assets/generators/period_nature.py --check` to verify six profiles per tree species and rock family. The original image_gen atlases under `src/graphics/ca_period` have corresponding prompt records in `assets/source/art/period`. Curved intersecting cutouts carry the leaf clusters. The trunks, branches, stone strata and outcrops use geometry. Existing environment specs still own biological identities and sizes.
 
 ## Regional horizons (#1095)
 

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.98** - 2026-12-22.
+Documentation version: **5.18.99** - 2026-12-22.
+
+## 5.18.99 - Six regional tree and rock silhouettes per species and stone (#1098)
+
+Await author review of #1098 in the private test build.
 
 ## 5.18.98 - Period house silhouettes and street joinery (#1097)
 
