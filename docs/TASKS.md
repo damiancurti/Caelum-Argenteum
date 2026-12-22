@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.92** - 2026-12-22.
+Documentation version: **5.18.93** - 2026-12-22.
+
+## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
+
+Pending additional regional street scenes, dress, architecture, encounters, music, shrines and authored legends. The gazette covers recorded events and existing plates only.
 
 ## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
 

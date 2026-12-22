@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.92** - 2026-12-22.
+Documentation version: **5.18.93** - 2026-12-22.
+
+## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
+
+Each issue of the gazette takes its date from the civil clock. It prints observed Barracas events for players who know the port, recorded merchant losses, restrictions, visited neighboring stops and approved signs. The guide is independent of merchant stock and respects closures.
 
 ## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
 

@@ -30,3 +30,6 @@ Inspect a shotgun and gloves in Explore, fire both guns and reload. Take localiz
 
 CA1069-01 | 5.18.92 | #1069 | Render cold breath, droplets, soft-ground tracks and sheltered dust
 Enable the comfort option, walk on wet grass, polar snow and dry wood, go indoors and underwater and disable the option. Check cold exhalation and compare both sole samples in the private scene.
+
+CA1072-01 | 5.18.93 | #1072 | Read dated local news and the Barracas trade directory
+Read the gazette in Explore before and after visiting Barracas. Compare the occupation sample with a victory, use left and right to read the eight signs and Enter to reach the travel chart.

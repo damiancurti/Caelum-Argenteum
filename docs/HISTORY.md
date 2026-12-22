@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.92** - 2026-12-22.
+Documentation version: **5.18.93** - 2026-12-22.
+
+## 5.18.93 - Read dated local news and the Barracas trade directory (#1072)
+
+Explore includes a period gazette with local roads, a campaign report and eight illustrated shop signs. Enter opens the chart. GZDoom 4.14.2 CAAT05 news03 displayed the occupation report, date, two visited roads and the store plate. Reviewed a capture using the new unoutlined press type.
 
 ## 5.18.92 - Render cold breath, droplets, soft-ground tracks and sheltered dust (#1069)
 

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.92** - 2026-12-22.
+Documentation version: **5.18.93** - 2026-12-22.
+
+## Gazette type and shop plates (#1072)
+
+The gazette uses the existing eight Barracas signs and sun. assets/generators/gazette_type.py rasterizes original unoutlined letterforms from the licensed DejaVu Serif Bold source in assets/source/ui/typography_465. src/licenses/DejaVu-copyright.txt remains bundled. The character repertoire follows CaelumSmall.
 
 ## Armor contact (#1071)
 
