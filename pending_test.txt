@@ -15,3 +15,6 @@ Open Personal chronicle on a returning character, confirm only known locations, 
 
 CA1073-01 | 5.18.87 | #1073 | Returning player summary and local diagnostics
 Load a character with a tracked objective, verify the return summary, then turn it off in Comfort. Open the illustrated summary, page through the controls after rebinding one and try dialogue contrast. Preview the launcher report and verify it has no personal data.
+
+CA1075-01 | 5.18.88 | #1075 | Optional graphics presets and measured siege windows
+Open Graphics presets and compare all three settings from the same view. Verify room visibility, clothing details and combat readability. Restore your preferred settings afterwards.

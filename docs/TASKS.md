@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.87** - 2026-12-21.
+Documentation version: **5.18.88** - 2026-12-22.
+
+## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
+
+No 60 FPS siege claim. Extended stability, resident memory, first-use and simulation ablations remain open.
 
 ## 5.18.87 - Returning player summary and local diagnostics (#1073)
 

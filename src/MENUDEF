@@ -240,6 +240,18 @@ ListMenu "CaelumNotificationMenu"
 AddOptionMenu "OptionsMenu"
 {
     Submenu "$CA_COMFORT_TITLE", "CaelumComfortOptions"
+    Submenu "$CA_LOOK_TITLE", "CaelumGraphicsOptions"
+}
+OptionMenu "CaelumGraphicsOptions"
+{
+    Title "$CA_LOOK_TITLE"
+    StaticText "$CA_LOOK_NOTE"
+    StaticText ""
+    Command "$CA_LOOK_FAST", "ca_view_fast"
+    Command "$CA_LOOK_BAL", "ca_view_balanced"
+    Command "$CA_LOOK_FULL", "ca_view_quality"
+    StaticText ""
+    StaticText "$CA_LOOK_SAME"
 }
 OptionMenu "CaelumComfortOptions"
 {

@@ -4783,6 +4783,17 @@ limits: assets/validation_v5_18_2 and the 5.18.2 HISTORY entry.
 
 2026-12-01, #1012, ENGINE-VERIFIED. A door can change sight between two calls in one simulation tic while both actors occupy the same coordinates. GZDoom 4.14.2 can consume random draws when it checks visibility to an invisible target. A scoped result may be reused only across a call chain that preserves geometry and the native random sequence. For linked environmental contacts the world timestamp can be shared, but concentrations must be read after settlement for each pair in transfer order. The native regressions include a moving door, seeded invisible targets, an exposure network and a reload. [Fixtures and results](../assets/validation_siege_followup)
 
+**#1075 / 5.18.88 follow-up (ENGINE-VERIFIED, 2026-12-22).** Compare
+`assets/validation_siege_stalls/preset_sessions.csv` and `preset_peace.csv`.
+Vulkan QueuePresent, 1280x720, Ryzen 9 5950X and RTX 3070 Ti. Replaying the
+same Barracas snapshot, the front and downward cameras both produced only
+8–9 intervals per 160 tics, even with troops hidden. At that sample size the
+reported p95 and p99 are the maximum. No reliable preset ranking follows.
+The view probe needs the actor spawn placement for MAP01 and MAP02.
+The fixed Barracas gate camera produces plausible but irrelevant timings
+there. The corrected landmark windows overlapped static validation, so
+use these as diagnostics and repeat them alone for acceptance.
+
 ## CA-KP-111 - A ground-facing view can increase large-map geometry work
 
 Status/evidence: CODE-VERIFIED engine cause and ENGINE-VERIFIED MAP06 symptom,

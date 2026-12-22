@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.87** - 2026-12-21.
+Documentation version: **5.18.88** - 2026-12-22.
+
+## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
+
+Performance disables dynamic lights and optional screen effects. Balanced restores default hardware lighting and 8x anisotropic filtering. Quality adds shadows, ambient occlusion, FXAA and 16x filtering. No actor, AI, visibility, collision or 500-body census rule changes.
 
 ## 5.18.87 - Returning player summary and local diagnostics (#1073)
 

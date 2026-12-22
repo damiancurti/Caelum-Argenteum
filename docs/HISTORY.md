@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.87** - 2026-12-21.
+Documentation version: **5.18.88** - 2026-12-22.
+
+## 5.18.88 - Optional graphics presets and measured siege windows (#1075)
+
+Options now offers Performance, Balanced and Quality. These are opt-in changes to lighting, filtering and antialiasing. Native Vulkan, 1280x720, Ryzen 9 5950X and RTX 3070 Ti. The approved nominal 1000 vs 600 deployment registered 988 attackers, 601 defenders and 12 machines. Gate and ground windows showed 1.62–1.74 FPS across presets, p95 and p99 up to 652.85 ms and 27.65–29.82 tics/s. Hiding troops or disabling models alone did not restore 60 FPS. See preset_sessions.csv. Peaceful gate front/ground averaged 103.805/73.031 FPS. Corrected mansion and sewer spawn windows averaged 49.64/117.851 FPS during static validation. See preset_peace.csv for tails.
 
 ## 5.18.87 - Returning player summary and local diagnostics (#1073)
 

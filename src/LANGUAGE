@@ -9136,3 +9136,19 @@ CA_RECAP_MORE = "Enter   ·   Consejos y controles";
 CA_RECAP_REST = "Sin encargos activos registrados";
 CA_RECAP_RES = "Salud %d   ·   Hambre %.0f   ·   Sed %.0f   ·   Sueño %.0f";
 CA_RECAP_GUIDE = "Abrí la carta de viajes y la crónica personal desde el menú Explorar.";
+
+[enu default]
+CA_LOOK_TITLE = "Graphics presets";
+CA_LOOK_FAST = "Performance";
+CA_LOOK_BAL = "Balanced";
+CA_LOOK_FULL = "Quality";
+CA_LOOK_NOTE = "Lighting, filtering and antialiasing";
+CA_LOOK_SAME = "Preserves resolution, actors and gameplay.";
+
+[es]
+CA_LOOK_TITLE = "Perfiles gráficos";
+CA_LOOK_FAST = "Rendimiento";
+CA_LOOK_BAL = "Equilibrado";
+CA_LOOK_FULL = "Calidad";
+CA_LOOK_NOTE = "Iluminación, filtrado y suavizado";
+CA_LOOK_SAME = "Conserva la resolución, los actores y la simulación.";

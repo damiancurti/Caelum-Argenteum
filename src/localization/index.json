@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "LANGUAGE",
-  "sha256": "3ff04fcaa2eb02fcec5b8437d4f6ea96629e2f9fae4c644b9ba2f9a73bbfa50c",
+  "sha256": "d5ad85b2e07019cda3c9badec4772e355765d006c92cd3a6881055cd9fd4e9d1",
   "entries": {
     "CA_ABILITY_USED_SUCCESSFULLY": {"enu":[[610,610]],"default":[[610,610]],"es":[[1305,1305]]},
     "CA_ABSENT_THEFT_FOUND": {"enu":[[7045,7045]],"default":[[7045,7045]],"es":[[7047,7047]]},
@@ -1760,6 +1760,12 @@
     "CA_LOCK_TEST_GRANTED": {"enu":[[849,849]],"default":[[849,849]],"es":[[1544,1544]]},
     "CA_LOCK_THEFT": {"enu":[[127,127]],"default":[[127,127]],"es":[[157,157]]},
     "CA_LOCK_TOGGLE": {"enu":[[126,126]],"default":[[126,126]],"es":[[156,156]]},
+    "CA_LOOK_BAL": {"enu":[[9143,9143]],"default":[[9143,9143]],"es":[[9151,9151]]},
+    "CA_LOOK_FAST": {"enu":[[9142,9142]],"default":[[9142,9142]],"es":[[9150,9150]]},
+    "CA_LOOK_FULL": {"enu":[[9144,9144]],"default":[[9144,9144]],"es":[[9152,9152]]},
+    "CA_LOOK_NOTE": {"enu":[[9145,9145]],"default":[[9145,9145]],"es":[[9153,9153]]},
+    "CA_LOOK_SAME": {"enu":[[9146,9146]],"default":[[9146,9146]],"es":[[9154,9154]]},
+    "CA_LOOK_TITLE": {"enu":[[9141,9141]],"default":[[9141,9141]],"es":[[9149,9149]]},
     "CA_LUCIDITY_STATE_DIZZY": {"enu":[[1143,1143]],"default":[[1143,1143]],"es":[[1838,1838]]},
     "CA_LUCIDITY_STATE_NORMAL": {"enu":[[1142,1142]],"default":[[1142,1142]],"es":[[1837,1837]]},
     "CA_LUCIDITY_STATE_STUNNED": {"enu":[[1144,1144]],"default":[[1144,1144]],"es":[[1839,1839]]},
