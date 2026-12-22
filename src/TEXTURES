@@ -5851,3 +5851,4 @@ Texture CAUWIND, 32, 184 { Patch "graphics/caelum/urban_window.png", 0, 0 }
 #include "caelum/data/equipment_illustrations.textures"
 #include "caelum/data/painted_players.textures"
 #include "caelum/data/grip_layers.textures"
+#include "caelum/data/regional_skies.textures"
