@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.106** - 2026-12-22.
+Documentation version: **5.18.107** - 2026-12-22.
+
+## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
+
+On startup the single-file launcher checks for a stable edition, installs missing files, applies updates and repairs changed files against the verified inventory. Before play it repeats integrity and override checks for the selected mode. Backup retention, manual rollback and the existing update format are preserved. A game launched independently of the launcher is outside this check. No save, balance or multiplayer protocol changes.
 
 ## 5.18.106 - Articulate the giant rat bite at contact (#1111)
 

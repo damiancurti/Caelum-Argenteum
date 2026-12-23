@@ -1,6 +1,6 @@
 CAELUM ARGENTEUM — STORY AND MAP01
 
-Documentation version: **5.18.106** - 2026-12-22.
+Documentation version: **5.18.107** - 2026-12-22.
 
 ## 5.17.125 - Verify retained prologue audio (#464)
 

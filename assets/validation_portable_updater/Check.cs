@@ -12,10 +12,12 @@ using System.Windows.Forms;
 sealed class Feed : Updates
 {
     readonly string source;
+    public bool Disconnected;
     public List<string> Requests = new List<string>();
     public Feed(string root, string source) : base(root) { this.source = source; }
     protected override void Fetch(string url, Action<Stream> read)
     {
+        if (Disconnected) throw new System.Net.WebException("Disconnected test");
         string name = Path.GetFileName(url);
         Requests.Add(name);
         using (var file = File.OpenRead(Path.Combine(source, name))) read(file);
@@ -61,14 +63,95 @@ static class Check
                     window.Opacity = 0;
                     window.ShowInTaskbar = false;
                     window.Show();
+                    var until = DateTime.UtcNow.AddSeconds(120);
+                    while (!u.Ready && DateTime.UtcNow < until)
+                    {
+                        Application.DoEvents();
+                        Thread.Sleep(20);
+                        if (window.Controls.OfType<Button>().Any(b => b.Text == "Buscar actualizaciones" && b.Enabled))
+                            break;
+                    }
                     Application.DoEvents();
                     window.DrawToBitmap(bitmap, new Rectangle(Point.Empty, window.Size));
                     bitmap.Save(args[2]);
+                    Assert(u.Ready, "window ready for play");
                 }
                 return 0;
             }
             string folder = Path.GetFullPath(args[2]);
             string index = Path.Combine(folder, Updates.IndexName);
+            if (args[0] == "runtimes")
+            {
+                var automatic = new Feed(root, folder);
+                automatic.Automatic(true);
+                Assert(automatic.Ready && File.Exists(Path.Combine(root,"Python","python.exe"))
+                    && File.Exists(Path.Combine(root,"Motor","gzdoom.exe")), "fresh install with pinned runtimes");
+                var disconnected = new Feed(root, folder) { Disconnected = true };
+                disconnected.Automatic(true);
+                Assert(disconnected.Ready && disconnected.Offline, "offline play verified");
+                string pkg = Path.Combine(game,"caelum_art.pk3");
+                File.WriteAllText(pkg,"fake");
+                Reject(() => disconnected.VerifyForPlay(), "same-size replacement blocked before play");
+                automatic.Requests.Clear();
+                automatic.Automatic(true);
+                Assert(automatic.Ready && File.ReadAllText(pkg) == "same"
+                    && automatic.Requests.Count == 3 && automatic.Requests.Contains("caelum_art.pk3"),
+                    "repair downloads only the damaged file");
+                string dll = Path.Combine(root,"Motor","zmusic.dll");
+                File.WriteAllText(dll,"damaged");
+                automatic.Automatic(true);
+                Assert(automatic.Ready && new FileInfo(dll).Length > 7 &&
+                    Directory.GetDirectories(root,"Motor-anterior-*").Length == 1, "damaged engine recovered with backup");
+                File.WriteAllText(Path.Combine(root,"Motor","autoexec.cfg"),"test");
+                Reject(() => automatic.VerifyForPlay(), "extra engine script blocked");
+                Assert(!automatic.Ready, "play disabled on detection");
+                return 0;
+            }
+            if (args[0] == "bootstrap")
+            {
+                var initial = new Feed(root, folder);
+                Assert(initial.LocalVersion == null, "starts without an installation");
+                var package = initial.Online();
+                Assert(package.Needed.Count == package.Index.files.Length, "fresh installation requests the complete release");
+                var stopEarly = new CancellationTokenSource();
+                initial.Token = stopEarly.Token;
+                initial.Status = (label, done, total) => { if (done > 0) stopEarly.Cancel(); };
+                try { initial.Install(package); throw new Exception("Interrupted installation activated"); }
+                catch (OperationCanceledException) { Assert(!Directory.Exists(game), "no partial installation"); }
+                initial.Token = CancellationToken.None;
+                initial.Status = delegate {};
+                initial.Requests.Clear();
+                initial.Install(package);
+                Assert(initial.Requests.Count < package.Index.files.Length, "verified files reused on retry");
+                Assert(u.Current == package.Index.version && u.Backups().Count == 0, "first verified install");
+                Assert(File.ReadAllBytes(Path.Combine(game, "Caelum Argenteum.ico"))
+                        .SequenceEqual(Runtime.Resource("Caelum.ico")), "embedded desktop icon");
+                Assert(CaelumLauncher.AllowedArguments(new string[0]) &&
+                       CaelumLauncher.AllowedArguments(new[] {"--perfiles"}) &&
+                       CaelumLauncher.AllowedArguments(new[] {"--multijugador"}) &&
+                       !CaelumLauncher.AllowedArguments(new[] {"-file", "other.pk3"}) &&
+                       !CaelumLauncher.AllowedArguments(new[] {"--perfiles", "+exec", "extra.cfg"}),
+                       "only official launch modes");
+                string dataDir = Path.Combine(root, "Datos");
+                Directory.CreateDirectory(dataDir);
+                string mod = Path.Combine(game, "additional.Pk4");
+                File.WriteAllText(mod, "preserve");
+                Reject(() => initial.Automatic(true), "unexpected package blocked");
+                Assert(File.ReadAllText(mod) == "preserve", "unknown content kept");
+                string outside = Path.Combine(root, "outside");
+                Directory.CreateDirectory(outside);
+                File.Move(mod, Path.Combine(outside, "extra.pk4"));
+                string settings = Path.Combine(dataDir, "gzdoom.ini");
+                File.WriteAllText(settings, "[Global.Autoload]\nPath=outside/extra.pk4");
+                Reject(() => u.CheckOverrides(), "config autoload blocked");
+                File.WriteAllText(settings, "[Caelum.AutoExec]\nPath=other.cfg");
+                Reject(() => u.CheckOverrides(), "automatic commands blocked");
+                File.WriteAllText(settings, "[GlobalSettings]\nlanguage=es\n[CaelumArgenteum.AutoExec]\nPath=$PROGDIR/autoexec.cfg");
+                u.CheckOverrides();
+                File.WriteAllText(Path.Combine(root, "extra.wad"), "extra");
+                Reject(() => u.CheckOverrides(), "loose WAD blocked");
+                return 0;
+            }
             string before = u.Current;
             string report = u.LocalReport();
             Assert(report.Contains(before) && report.Contains("caelum_argenteum.ipk3")
