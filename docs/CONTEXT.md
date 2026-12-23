@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.107** - 2026-12-22.
 
-5.18.107/#1115 launcher review pending.
+5.18.107/#1115 launcher accepted 2026-12-22.
 5.18.82–106 accepted 2026-12-22 (25 checks, HISTORY).
 5.18.79–81 accepted (#1057/59/60). #1063 auto-publishes approvals.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.

@@ -4763,7 +4763,8 @@ diagnostic evidence, never an engine or commercial IWAD.
 
 ## Windows portable updates
 
-Copy **Caelum Argenteum.exe** into its own writable NTFS or exFAT folder
+Download [Caelum-Argenteum.exe for Windows x64](https://github.com/damiancurti/Caelum-Argenteum/releases/download/v5.18.107/Caelum-Argenteum.exe).
+Place this file in its own writable NTFS or exFAT folder
 and double-click it. Windows 11 x64 includes the required .NET Framework.
 The first launch downloads the stable game and prepares the official
 GZDoom 4.14.2 and Python 3.12.10 runtimes. An existing verified engine or
@@ -4822,7 +4823,10 @@ tagged `v<version>`. It checks every hosted name, size and SHA-256 digest
 against the build before publishing as latest stable. Only the hosted job
 uses hard links for the immutable staging files. Each asset must stay under
 2 GiB. The full initial ZIP is separate. Changes to the launcher, protocol
-or engine require a separate portable refresh.
+or engine require a separate portable refresh. After the game publication
+succeeds, attach the tested **Caelum-Argenteum.exe** separately to that
+release and verify its public download against the tested SHA-256. Keep the
+EXE out of the game inventory and the automated draft.
 
 Check **Actions → Publish portable update** for the publication result. To
 retry a failed upload, use **Run workflow** on the same `main` commit. The job

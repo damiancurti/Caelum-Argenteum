@@ -4,7 +4,7 @@ Documentation version: **5.18.107** - 2026-12-22.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 
-The author requested one Windows executable that obtains the game and checks it automatically. The launcher uses the latest stable release, stages verified files beside itself and keeps player data separate. Official launch accepts only the shipped game and two established tool modes. It blocks extra game packages and external startup entries, preserves the offending files and reports their location. This supersedes the manual-only startup flow below. The launcher itself is distributed separately from game updates.
+The author requested one Windows executable that obtains the game and checks it automatically. The launcher uses the latest stable release, stages verified files beside itself and keeps player data separate. Official launch accepts only the shipped game and two established tool modes. It blocks extra game packages and external startup entries, preserves the offending files and reports their location. This supersedes the manual-only startup flow below. The author accepted CA1115-01 on 2026-12-22. The Windows executable is a separate download on the 5.18.107 release page. The game updater does not replace it.
 
 ## 5.18.106 - Articulate the giant rat bite at contact (#1111)
 

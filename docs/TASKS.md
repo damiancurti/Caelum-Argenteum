@@ -4,7 +4,7 @@ Documentation version: **5.18.107** - 2026-12-22.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 
-Await the author's check of the single-file Windows launcher. Keep the official publication and separate Windows launcher distribution distinct.
+The author accepted CA1115-01 on 2026-12-22. Distribute the verified EXE alongside the stable game update and keep it separate from the game inventory. Older launchers require a one-time manual replacement.
 
 ## 5.18.106 - Articulate the giant rat bite at contact (#1111)
 
