@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.110a** - 2026-12-24.
+Documentation version: **5.18.111** - 2026-12-24.
+
+## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
+
+CA1125-01 awaits author review on the Windows desktop. Check the icon, grouped windows and the process display.
 
 ## 5.18.110a - Agent production guides (#1123)
 

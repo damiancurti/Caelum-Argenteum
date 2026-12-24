@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.110a** - 2026-12-24.
+Documentation version: **5.18.111** - 2026-12-24.
+
+## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
+
+On 2026-12-24 the author requested the game's icon and process identity. Tested the single-file launcher build, offline upgrade, integrity repair, preservation and extra-file rejection on Windows. A separate native GZDoom 4.14.2 launch reported Caelum Argenteum for ProcessName, Description and the window title and exited cleanly. Manual shell and pin review remains open.
 
 ## 5.18.110a - Agent production guides (#1123)
 

@@ -14,8 +14,8 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Caelum Argenteum")]
 [assembly: AssemblyProduct("Caelum Argenteum")]
 [assembly: AssemblyDescription("Caelum Argenteum | Portable para Windows")]
-[assembly: AssemblyVersion("5.18.107.0")]
-[assembly: AssemblyFileVersion("5.18.107.0")]
+[assembly: AssemblyVersion("5.18.111.0")]
+[assembly: AssemblyFileVersion("5.18.111.0")]
 
 static class CaelumLauncher
 {
@@ -116,7 +116,7 @@ static class CaelumLauncher
 
     static int Launch(string[] args)
     {
-        string engine = Path.Combine(Root, "Motor", "gzdoom.exe");
+        string engine = Path.Combine(Root, "Motor", GameIdentity.FileName);
         string game = Path.Combine(Root, "Juego", "caelum_argenteum.ipk3");
         string icon = Path.Combine(Root, "Juego", "Caelum Argenteum.ico");
         string data = Path.Combine(Root, "Datos");

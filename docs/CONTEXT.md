@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.110a** - 2026-12-24.
+Documentation version: **5.18.111** - 2026-12-24.
+
+Windows identity #1125 is under review. The verified upstream engine remains available. Use the new launcher to create the separate game executable locally.
 
 #1123 documents the approved 3D checks and Suno single-master workflow.
 Start at AGENTS.md for the two production guides.

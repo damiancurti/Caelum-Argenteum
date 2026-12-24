@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.110a** - 2026-12-24.
+Documentation version: **5.18.111** - 2026-12-24.
+
+## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
+
+The Windows launcher embeds the Sol de Mayo and moon ICO. GameIdentity updates icon group 101 and the file description of a separate local game copy. It retains the upstream engine version, original filename, legal notices and GZDoom attribution. Keep the official archive and file manifests pinned. After a resource change, reproduce and verify the new local digest on Windows before changing the pin. The upstream executable and license archive remain intact.
 
 ## Suno enemy effects
 
