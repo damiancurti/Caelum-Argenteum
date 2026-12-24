@@ -14,5 +14,6 @@
   "5.18.116": "La flotación en el agua responde al material, la carga, el Aire y la salinidad. El mercante conserva sus amarres y su embarque habitual.",
   "5.18.117": "Medición del asedio de Barracas con 500 combatientes. Se mantienen los modelos habituales y la percepción por grupos.",
   "5.18.118": "Investigación del rendimiento en Barracas y verificación de viviendas urbanas. Los mapas de campaña y las reglas del juego se mantienen.",
-  "5.18.119": "Mejoras en el cálculo de rutas, respiración, altitud y abrigo durante asedios multitudinarios. El renderizador experimental de Barracas se prueba por separado."
+  "5.18.119": "Mejoras en el cálculo de rutas, respiración, altitud y abrigo durante asedios multitudinarios. El renderizador experimental de Barracas se prueba por separado.",
+  "5.18.120": "El asedio de Barracas ahora admite hasta 500 combatientes simultáneos, incluidos los jugadores. Las optimizaciones se activan a partir de 200 combatientes en el mapa."
 }

@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.119** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+On 2026-12-24 the author selected 500 simultaneous combatants and the existing #1141 split, with adjustment for cooperative players. The automatic #128 threshold moved from 500 to 200. These are separate decisions. No actor is removed to meet the new target. Existing saves and the cumulative reinforcement ledger remain usable.
+
+The [private Windows tests](../assets/validation_1143/results.csv) used GZDoom 4.14.2 with 5% audio and unpaused execution. The field census changed from 199 with dense work off to 200 with it on, including the renderer signal. The ordinary deployment reached 289, 389, 489 and then 500, with 312 attacking and 187 defending NPCs, one player and twelve separate hostile machines. The last wave accepted eleven and left 89 pending. Six accelerated opportunities in the same tic respected the cap. Reload retained 311 cumulative admissions and 6,289 unspent. At capacity a further request spent nothing. One forced loss per side yielded 498 followed by 500, exactly one new attacker and one new resident. An isolated summarized round also ran.
+
+An initial command-driven return issued ten tics after entering CAH000 did not complete. Repeating with 155 tics inside produced confirmed MAP03 reentry and a peak of 500 during continued fighting and replacement. No game door timing changed. In-engine arithmetic checks covered one to eight players and a synthetic over-limit balance. [Two local GZDoom peers](../assets/validation_1143/peers.json) then agreed at 21 checkpoints, including the transition at 200, the 311 / 187 / 2 split, the fall to 498 and return to 500. Both exited normally. This loopback run did not cover multiplayer travel or certify the frame-rate target. CA1143-01 awaits author review.
 
 ## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
 

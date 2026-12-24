@@ -1770,3 +1770,4 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/validation_1139/** text eol=lf
 /assets/validation_1141/** text eol=lf
 /assets/validation_1141/city-render.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+/assets/validation_1143/** text eol=lf

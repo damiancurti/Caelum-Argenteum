@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.119.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.120.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+Automatic optimizations now start at **200 living combatants** anywhere on the map. Barracas now admits up to **500 simultaneous combatants**, counting players and both armies. The solo allocation is 312 attackers, 187 defenders and one player. Waiting troops remain available to replace casualties. This is a gameplay limit, with no 60 FPS guarantee.
 
 The [Barracas comparison](assets/validation_1141/exact_clean.csv) covers 500 living combatants. The script changes work on GZDoom 4.14.2. The renderer and static mesh tiers require a separate private build. This revision does not establish 60 FPS or change the launcher.
 
@@ -2146,7 +2148,7 @@ See [research evidence and recommendation](assets/validation_5444/RESULTS.md).
 Production actor maintenance (#353) adopts the author's selected #318 changes:
 derived-statistics/carried-weight caches, redundant full-resource recovery skips,
 and staggered port attacker group targeting. They activate automatically at
-500 living combatants map-wide. Individual bodies, active recovery, physics and
+200 living combatants map-wide under #1143. Individual bodies, active recovery, physics and
 35-tic thermal updates remain. Target response changes deliberately; native
 attack visibility/range checks remain. See [evidence](assets/validation_5443/RESULTS.md).
 Author acceptance CA353-01 is complete; #354 remains a private research result.
@@ -3083,8 +3085,8 @@ closure; no author checks remain for this patch. Normal army AI and populations
 remain active; this feature does not claim a performance improvement.
 
 Issue [#128](https://github.com/damiancurti/Caelum-Argenteum/issues/128) brings
-high-density optimizations into normal gameplay at 500 living combatants
-across the map. Siege members follow their leader's target while retaining
+high-density optimizations into normal gameplay. The revised #1143 trigger
+is 200 living combatants across the map. Siege members follow their leader's target while retaining
 individual combat, movement, collision and resource updates. Candidate reuse,
 spatial guards and bounded/pruned cannon queries are selected; background group
 staggering is rejected after repeated measurements. Final late simulation

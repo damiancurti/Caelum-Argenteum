@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.119** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+[The admission checks](../assets/validation_1143/) use the #1141 engine inputs and the same private desktop runner. Run `python assets/validation_1143/run.py ENGINE GAME OUTPUT` with the #1135 review IPK3 and the existing native validation dependencies. Repeat with `--natural` for the original wave clock. The overlay uses the changed gameplay sources directly, with no diagnostic roster truncation. A private handler advances the calendar to the siege. The accelerated test also requests several reinforcement opportunities within a tic and forces two casualties after save/reload. The command-driven house round trip exercises the hub and absent battle. The group-size checks call the real slot calculation. Run `report.py OUTPUT TARGET_CSV` after both series. For the separate two-client test, `peers.py ENGINE GAME OUTPUT/start NEW_DIRECTORY` loads the same overlay on both peers, using the #937 local host and join setup.
 
 ## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
 

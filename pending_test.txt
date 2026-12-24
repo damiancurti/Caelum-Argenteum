@@ -6,3 +6,6 @@ Use the 5.18.116 build in the MAP01 pool. Drop wood and iron in deep water. Comp
 
 CA1141-01 | 5.18.119 | #1141 | Check Barracas visibility in the private siege build
 Use the isolated #1141 renderer with the city detail pack and the 500-combatant review checkpoint. Close the opening notice. Look down and turn at the gate, then approach homes and signs along the street. Compare ca_citymask 0 and ca_citymask 3 in the console at the same viewpoint. Confirm continuous walls and sky, intact doors, stable facade identity and readable nearby detail. Confirm that movement and collision still work at the entrances. Use only the private saves folder. Author confirmation pending.
+
+CA1143-01 | 5.18.120 | #1143 | Cooperative siege admissions
+Use the #1143 review build on two peers. Enter Barracas before the siege and remain on the map until both forces finish assembling. Compare the two clients while reinforcements arrive and after a casualty on each side. In a scene without additional combatants, expect up to 311 attacking and 187 defending NPCs plus the two live players. Check that leaving and returning together keeps the same residents and that neither peer gets duplicate reinforcements. Author confirmation pending.

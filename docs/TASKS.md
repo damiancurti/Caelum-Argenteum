@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.119** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+Two local peers passed the admission test. CA1143-01 awaits author review of cooperative play including hub travel. The siege limit is provisional. Do not infer 60 FPS from the admission tests. The #1141 renderer remains separate from the launcher.
 
 ## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
 

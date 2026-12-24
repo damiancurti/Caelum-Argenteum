@@ -1,12 +1,14 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.119** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+Barracas caps admissions at 500. Optimizations start at 200.
 
 #1141 tests siege caches and a separate urban renderer. CA1141-01 pending.
 
 Large-city houses use solid shells and separate maps. See #1139 for camera costs.
 
-The 500-combatant trial misses 60 FPS. Distance meshes remain diagnostic.
+500 remains below 60 FPS.
 
 Immersion uses material density, carried mass and remaining Air. CA1135-01 awaits review.
 
@@ -42,12 +44,12 @@ panel at the top; validation_5438:5runs/28checks, CA321-02 accepted Oct18.
 
 **5.4.29/#327:** campaign MAP01 -> MAP02 -> MAP03; city has 184-MU district/
 1024-MU exterior sky, original footprints and private CAH interiors. IDs remain. Normal siege:
-100/group/350tics,1000-living admission cap,6600 cumulative+Zupay,600 defenders.
+100/group/350tics,500 shared slots (#1143),6600 cumulative+Zupay,600 residents.
 Resurrection may exceed cap; new groups wait; victory stops reserves. Evidence
 validation_5429. Old catalogue recovery requires complete b9fd71ce runtime.
 **5.4.45/#357:** excludes route markers from breath;41 checks;20/20 saved
 artillery bodies resume. CA353-01 fully accepted Oct18, including group retest.
-**5.4.43/#353:** caches/resources/target100 automatic >=500; validation_5443.
+**5.4.43/#353:** caches/resources/target100 automatic >=200; validation_5443.
 **5.4.44/#354:** retain structural guards; inconsistent extra FPS benefit.
 validation_5444; thermal35 retained. **5.4.47/#361:** siege NPC/monster adrenaline;
 player/seals unchanged. validation_5447; CA361-01 accepted Oct18.
