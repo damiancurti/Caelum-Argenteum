@@ -69,7 +69,7 @@ def quantile(sorted_values, fraction):
     return sorted_values[math.ceil(fraction * len(sorted_values)) - 1]
 
 
-def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_order=None, render_commands="", after_commands="", allow_drift=False, observer=None, sound=False, map_name="MAP03", expected_resolution="1280 x 720", renderer_samples=False):
+def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_order=None, render_commands="", after_commands="", allow_drift=False, observer=None, sound=False, map_name="MAP03", expected_resolution="1280 x 720", renderer_samples=False, camera_captures=False):
     folder = output / f"{stage}-{case}-r{repeat}"
     if (folder / "summary.json").exists():
         data = json.loads((folder / "summary.json").read_bytes())
@@ -155,7 +155,13 @@ def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_
     if renderer_samples:
         if window < 250:
             raise ValueError("GZDoom bench requires five seconds in each view")
-        prefix += f'vid_fps 1; wait {begin}; ' + f'bench; wait {window+35}; '*len(order)
+        if camera_captures:
+            prefix += f'vid_fps 1; wait {begin-20}; '
+            for view in order:
+                prefix += f'screenshot view{view}.png; wait 20; bench; wait {window+15}; '
+            prefix += 'wait 20; '
+        else:
+            prefix += f'vid_fps 1; wait {begin}; ' + f'bench; wait {window+35}; '*len(order)
         commands.write_text(f'{prefix}wait 25; {finish}\n')
     else:
         commands.write_text(f'{prefix}wait {begin + len(order) * (window + 35) + 25}; {finish}\n')

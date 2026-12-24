@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.118** - 2026-12-24.
+Documentation version: **5.18.119** - 2026-12-24.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+[The review tools](../assets/validation_1141/) use the 5.18.116 game and the #1139 checkpoint. Run `detail.py GAME URBAN_PK3 DETAIL_CSV` on the IPK3. It derives 81 OBJ pairs from existing project art. The original, middle and distant sets contain 133,502, 88,438 and 69,450 triangles across the source catalog. The two reductions omit small disconnected parts, keeping surviving geometry, UVs and material references. The test distances beyond the bounds are 1,024 and 2,048 map units for props, 2,048 and 4,096 for architecture. See [the inventory](../assets/validation_1141/detail.csv). The private renderer reports 60 static bindings and six variants selected at spawn.
+
+Run `prepare_renderer.py ARCHIVES NEW_DIRECTORY MOTOR` with the #435 archive set and a clean GZDoom 4.14.2 runtime. It checks the existing archive hashes and applies the #435 timer prerequisite and [city patch](../assets/validation_1141/city-render.patch) to a separate source tree. No private binary, modified launcher manifest, replacement of the official engine or packaged test save is included. With the generated pack, mode 3 is automatic during eligible gameplay. For diagnostic comparisons `ca_citymask` selects neither path (0), visibility (1), mesh tiers (2) or both (3).
+
+Use `compare_city.py ENGINE GAME LAYER FIXTURES DETAIL OUTPUT MODE:REPEAT ... --capture` with the #1139 dependencies and a fresh output per series. The original series at commit `ebcc9656f` used full:1 base:1 view:1 lod:1 routes:1 state:1 ambient:1 logic:1 base:2 full:2. Add `--inspect` for the separate unobstructed series and `--official` with an absent detail path for the stock engine. Use `review.py OUTPUT REPORT_DIR --name SERIES` with the corresponding engine option, then `check_outcomes.py ROOT CSV` across stock and clean. Use `--pilot` when reading the three pilot series from this revision. The final stock order is base:1 logic:1 logic:2 base:2. The final private order is full:1 base:1 base:2 full:2. Both use `--inspect` and produce exact_stock and exact_clean reports. Add `--audit-wind` to a separate stock logic:1 run under audit. Then use `verify_wind.py GAME ROOT OUTPUT_JSON` with the JSON output path. The separate stock base:1 and logic:1 run with `--timers` feeds `costs.py OUTPUT CSV`. The exact-wind timer run reuses the previous base via `--control`. Timers are inclusive and excluded from the frame comparisons.
 
 ## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
 

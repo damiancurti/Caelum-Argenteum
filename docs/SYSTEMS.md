@@ -1,6 +1,14 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.118** - 2026-12-24.
+Documentation version: **5.18.119** - 2026-12-24.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+The existing #128 census enables dense simulation at 500 living combatants across the map, including offscreen actors. Approaching Barracas troops share immutable points per lane and type of march. Each unit owns its cursor, crew destination, collision and detours. A defender reuses its station and current immutable waypoint while the home ID and step match. No shared combat decision or movement result was added.
+
+Dense NPCs reuse the world clock reference and the most recent altitude conversion for identical Z within a tic. Completed adaptation needs no additional advance. Already silent breathing checks current Air and exposure before evaluating audio again. The ordinary path still handles activation, interrupted sounds and recovery. On Barracas the eight horizontal shelter rays ignore actors and test fixed map geometry. Query the live ranch first, then reuse the geometry result only for an exactly matching XYZ ray origin. The direct-mapped table is transient. A changed origin or slot collision computes all eight rays again. Players and other maps retain the ordinary trace path. Any future moving sector or polyobject in MAP03 needs invalidation or a fallback before changing the map. Clothing, fire, immersion, movement and exposure remain individual. These caches are transient. They require no save schema change.
+
+The optional review renderer reads a transient copy of the same census flag on the local player. Only the main MAP03 perspective is eligible. Side planes from the actual projection reject fully external bounded city objects and eligible wall columns. The wall test retains all space above the lowest floor, bypasses special lines and polyobjects, and requires the verified sector count and flat geometry. BSP traversal, the automap, living actors, collisions and residential entrances are unchanged. Large-city houses remain solid with separate interior maps. The stock engine ignores the flag.
 
 ## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
 

@@ -3,3 +3,6 @@ Requires GZDoom 4.14.2 and the #1133 review build. With dynamic lights enabled, 
 
 CA1135-01 | 5.18.116 | #1135 | Apply buoyancy to immersed bodies and verify merchant hull displacement
 Use the 5.18.116 build in the MAP01 pool. Drop wood and iron in deep water. Compare swimming with a light load and full Air against heavy equipment and low Air. Confirm that you can reach the surface, recover and leave by the steps. Save in the water and reload. Check boarding at the original Barracas dock. Author confirmation pending.
+
+CA1141-01 | 5.18.119 | #1141 | Check Barracas visibility in the private siege build
+Use the isolated #1141 renderer with the city detail pack and the 500-combatant review checkpoint. Close the opening notice. Look down and turn at the gate, then approach homes and signs along the street. Compare ca_citymask 0 and ca_citymask 3 in the console at the same viewpoint. Confirm continuous walls and sky, intact doors, stable facade identity and readable nearby detail. Confirm that movement and collision still work at the entrances. Use only the private saves folder. Author confirmation pending.

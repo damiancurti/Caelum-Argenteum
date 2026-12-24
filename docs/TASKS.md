@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.118** - 2026-12-24.
+Documentation version: **5.18.119** - 2026-12-24.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+Keep #1141 in draft. The exact wind cache passed a fresh trace audit, but both frame-time tails and the potential overhead of individual variants still need review. CA1141-01 awaits visual review. Keep the experimental renderer out of the launcher pending broader camera, lighting, moving-door, cooperative and save/reload coverage. Compare unobstructed repeated sessions under stable load before proposing a larger siege. The measurements do not establish 60 FPS or a new supported actor limit. No manual acceptance, merge or release is implied.
 
 ## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
 

@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.118** - 2026-12-24.
+Documentation version: **5.18.119** - 2026-12-24.
+
+#1141 tests siege caches and a separate urban renderer. CA1141-01 pending.
 
 Large-city houses use solid shells and separate maps. See #1139 for camera costs.
 
