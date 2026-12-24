@@ -30,6 +30,14 @@ class CaelumThermalShelter : Object play
         // UnderRoof reconoce el volumen geométrico del rancho de tres paredes;
         // sus colisiones son actores y por eso no aparecen como HitLine.
         if(CaelumThermalWorld.UnderRoof(body))return true;
+        let world=CaelumThermalWorld.Get();
+        if(world!=null && world.StreetWind && !(body is "CaelumPlayer"))
+            return world.WindAt(body);
+        return TraceWind(body);
+    }
+
+    static bool TraceWind(Actor body)
+    {
         Line walls[8];int count=0;
         double z=body.Pos.Z+body.Height*0.5;
         for(int direction=0;direction<CaelumThermalData.SHELTER_RAYS;direction++)
@@ -75,6 +83,24 @@ class CaelumThermalWorld : StaticEventHandler
     // La clave contiene todas las entradas de Ambient. Nunca se comparte
     // concentración, abrigo, lluvia acumulada ni reloj de un objeto.
     transient bool AmbientReady, DenseExposure;
+    // MAP03 sólo tiene líneas fijas. Las puertas son actores y los ocho
+    // trazados usan TRF_THRUACTORS. Los ranchos se comprueban antes en vivo.
+    // El índice sólo elige una ranura. Para acertar deben coincidir las tres
+    // coordenadas exactas del origen. Una colisión vuelve a trazar los rayos.
+    const WIND_SLOTS=CaelumConstants.SIEGE_COMBATANT_LIMIT*CaelumThermalData.SHELTER_RAYS;
+    transient bool StreetWind;
+    transient bool WindReady[WIND_SLOTS],WindResults[WIND_SLOTS];
+    transient vector3 WindOrigins[WIND_SLOTS];
+
+    bool WindAt(Actor body)
+    {
+        vector3 point=(body.Pos.X,body.Pos.Y,body.Pos.Z+body.Height*0.5);
+        int slot=Abs(int(point.X)*TICRATE+int(point.Y)+int(point.Z)*CaelumThermalData.SHELTER_RAYS)%WIND_SLOTS;
+        if(WindReady[slot] && WindOrigins[slot]==point)return WindResults[slot];
+        bool sheltered=CaelumThermalShelter.TraceWind(body);
+        WindReady[slot]=true;WindOrigins[slot]=point;WindResults[slot]=sheltered;
+        return sheltered;
+    }
     transient double AmbientReference,AmbientAir,AmbientHumidity,AmbientRain,AmbientValue;
     transient bool AmbientOpen;
     double ObjectAmbient(double reference,double air,double humidity,double rain,bool uncovered)
@@ -117,6 +143,8 @@ class CaelumThermalWorld : StaticEventHandler
         // Una lectura de los sectores al cargar identifica mapas con catálogo
         // térmico. No recorre actores ni agrega consultas por tic a mapas ajenos.
         HasThermalSurfaces=false;AmbientReady=false;DenseExposure=false;
+        StreetWind=false;
+        for(int slot=0;slot<WIND_SLOTS;slot++)WindReady[slot]=false;
         for(int i=0;i<level.Sectors.Size();i++)
             if(CaelumThermalSurfaceData.Valid(level.Sectors[i].GetUDMFInt('user_ca_thermal_surface')))
             {HasThermalSurfaces=true;break;}
@@ -170,6 +198,7 @@ class CaelumThermalWorld : StaticEventHandler
         ReferenceWeather=null;ReferenceClock=null;ReferenceCalendar=null;
         let population=CaelumPopulationState.Get();
         DenseExposure=population!=null && population.HighDensity;
+        StreetWind=DenseExposure && CaelumBarracasData.IsCurrent();
         if(level.maptime-FireSampleTic>=TICRATE || FireSampleTic>level.maptime)
         {
             FireSampleTic=level.maptime;

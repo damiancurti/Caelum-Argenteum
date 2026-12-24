@@ -29,7 +29,7 @@ def validate(root=ROOT):
         if actual!=expected:errors.append('Camp drop binding identity changed')
         if (root/'src/MODELDEF').read_text().count('#include "caelum/data/inventory_camp.modeldef"')!=1:errors.append('Expected one camp drop include')
         for key,item in config['variants'].items():
-            original=read_obj((root/item['source_obj']).read_bytes(),item.get('selected_materials'))
+            original=read_obj((root/item['source_obj']).read_bytes(),item.get('selected_materials'),item.get('selected_tile'))
             if item['extract']:
                 extracted=read_obj((root/'src'/item['runtime_model']).read_bytes())
                 if original!=extracted:errors.append('Selected original geometry/UVs changed: '+key)
