@@ -1,6 +1,32 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+The two limits are independent. The existing #128 census includes every living, shootable combat NPC and active player pawn on the map, including those outside the camera. `CaelumConstants.HIGH_DENSITY_COMBATANTS` now enables every existing high-density consumer at 200 and disables it below 200. This includes the signal to the optional #1141 renderer on MAP03. The wind lookup retains its tested capacity of one set of eight slots per siege seat. Historical observations at the old activation point remain measurements of those versions.
+
+`CaelumConstants.SIEGE_COMBATANT_LIMIT` sets a provisional 500-person admission ceiling for the Barracas siege. Subtract live players and other counted combatants, then use the approved #1141 trial split. Round 62.5% of the available seats for attackers and give the remainder to defenders. At one player the allocation is 312 attackers including the commander and 187 defenders including the subcaptain. With two players it is 311 and 187. Crews count as people. The machines themselves use their existing objective and ownership rules. The original per-side equipment checks do not grant additional combatant seats.
+
+The regular census derives each side's numbers without a second actor pass. Successful admissions consume a shared balance immediately. Pending formation members, blocked door exits, manual reserve requests and deployments summarized while away use the same limits. Away simulation rebuilds its transient balance from participating rows on entry and reuses the existing round-closing pass. Ordinary deployment keeps the 100-member group size and 350-tic clock, the 6,600 cumulative reinforcement ledger, 600 resident identities and existing victory conditions. Partial groups stay pending until placement is possible. The limit governs new admissions. Older saves above it, revivals or joining players never cause forced removals. Reinforcements wait for vacancies. No save schema change.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+The #128 census, revised by #1143, enables dense simulation at 200 living combatants across the map, including offscreen actors. Approaching Barracas troops share immutable points per lane and type of march. Each unit owns its cursor, crew destination, collision and detours. A defender reuses its station and current immutable waypoint while the home ID and step match. No shared combat decision or movement result was added.
+
+Dense NPCs reuse the world clock reference and the most recent altitude conversion for identical Z within a tic. Completed adaptation needs no additional advance. Already silent breathing checks current Air and exposure before evaluating audio again. The ordinary path still handles activation, interrupted sounds and recovery. On Barracas the eight horizontal shelter rays ignore actors and test fixed map geometry. Query the live ranch first, then reuse the geometry result only for an exactly matching XYZ ray origin. The direct-mapped table is transient. A changed origin or slot collision computes all eight rays again. Players and other maps retain the ordinary trace path. Any future moving sector or polyobject in MAP03 needs invalidation or a fallback before changing the map. Clothing, fire, immersion, movement and exposure remain individual. These caches are transient. They require no save schema change.
+
+The optional review renderer reads a transient copy of the same census flag on the local player. Only the main MAP03 perspective is eligible. Side planes from the actual projection reject fully external bounded city objects and eligible wall columns. The wall test retains all space above the lowest floor, bypasses special lines and polyobjects, and requires the verified sector count and flat geometry. BSP traversal, the automap, living actors, collisions and residential entrances are unchanged. Large-city houses remain solid with separate interior maps. The stock engine ignores the flag.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+The author specifies solid residential buildings in large cities. Use at the entrance takes the player to the corresponding interior map and the exit returns to the same street address. Keep per-house hub state, property checks, arrival positions and cooperative travel. In low-load areas a fully modeled interior on the same map with functional doors is permitted. There is no new numeric cutoff for that design choice. Shops, factories and construction sites are distinct from private dwellings. Preserve working services when evaluating their geometry.
+
+The population threshold still counts living combatants across the entire map including offscreen actors. The rendering tests do not change reaction timing, collision, resources, lighting, squad observation or simulation frequency.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+In the #1136 comparison, production group perception remains distinct from visual detail selection. The #1042 tier script runs only in a private probe. Production keeps the existing model bindings. The actor census and simulation rules remain unchanged. This round introduces no camera-dependent gameplay, save field, army limit or renderer switch.
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 
@@ -156,7 +182,7 @@ The rest system still controls sitting, lying down, getting up, eating and drink
 
 ## 5.18.72 - Shared observation in port sieges (#1042)
 
-At the existing map-wide threshold of 500 living combatants the port army uses its existing command rosters. The leader and up to two other capable members search for threats. The author selected one observer per flank. The extreme lateral formation slots take the posts. In a single file the two available longitudinal extremes cover the column. A member cannot fill both posts. Layout and command changes, loss of a scout and phased reviews refresh those assignments. An isolated soldier without a group still looks for threats.
+At the map-wide threshold of 200 living combatants (#1143) the port army uses its existing command rosters. The leader and up to two other capable members search for threats. The author selected one observer per flank. The extreme lateral formation slots take the posts. In a single file the two available longitudinal extremes cover the column. A member cannot fill both posts. Layout and command changes, loss of a scout and phased reviews refresh those assignments. An isolated soldier without a group still looks for threats.
 
 The existing 100-tic group target and local candidate cache remain. A recent sighting can suggest a subject for another member to check for up to 15 tics. It supplies neither a position through a wall nor an order. Each recipient applies its own sight, recognition, hostility and command rules. A private memory or a target already under observation continues to be evaluated on decision pulses. Incoming damage, enemy collisions and delivered reports flag the next decision for immediate attention. Footsteps can still set an investigation point. They do not trigger a new group search for every listener.
 
@@ -168,7 +194,7 @@ Native gate and vehicle parts can reuse cylinder areas and unchanged pair geomet
 
 ## 5.18.71 - NPC thermal deadlines after loading (#1040)
 
-On a map without thermal surfaces, rebuilding a transient coefficient cache respects the NPC's saved update deadline. A missing cache alone does not close an exposure interval early. Real and world time still accrue from the previous sample, including queued energy. Due, explicitly forced and thermal-surface updates retain their prior paths. New NPCs and map changes keep the existing phase allocator. This is a save continuity correction at all populations. It adds no saved field, changes no environmental rate and does not redistribute previously synchronized deadlines. The separate high-density AI rule remains at 500 living combatants.
+On a map without thermal surfaces, rebuilding a transient coefficient cache respects the NPC's saved update deadline. A missing cache alone does not close an exposure interval early. Real and world time still accrue from the previous sample, including queued energy. Due, explicitly forced and thermal-surface updates retain their prior paths. New NPCs and map changes keep the existing phase allocator. This is a save continuity correction at all populations. It adds no saved field, changes no environmental rate and does not redistribute previously synchronized deadlines. The separate high-density AI rule now activates at 200 living combatants (#1143).
 
 ## 5.18.69 - Stored activity and campaign state (#1036)
 
@@ -977,7 +1003,7 @@ The author approved four gates: north reinforced, south wooden, east reinforced
 and west armored, retaining existing resistance profiles. Attackers arrive from
 the south and divide into south/east/west fronts; north serves the bridge.
 Six original rams remain, one active and one reserve per assault front. Retain
-the 1000-living-attacker cap, 6600 cumulative reinforcement ledger and 600 defenders.
+the 6600 cumulative reinforcement ledger and 600 resident identities. The former 1000-living-attacker cap is historical. #1143 sets the combined field limit.
 Of 36 installed defensive cannons, 12 are active: four towers, four south-wall,
 two east-wall and two west-wall guns. There are 72 operators and 528 guards;
 guard identities retain 14 per first 12 posts and15 per last 24. No combat statistic,
@@ -11847,6 +11873,8 @@ action proxies are game calibration, distinct from those physical sources.
 
 ## Staged siege reinforcement test (#132)
 
+Historical MAP06 experiment. See #1143 for the current MAP03 admission limit and #128 activation threshold.
+
 The author requests a separate playable MAP06 performance experiment. The
 accepted full army remains the default. Set server CVar
 `ca_test_siege_reinforcements true` **before a fresh MAP06**; false reproduces the
@@ -11907,14 +11935,14 @@ and is not promised to open in the old package.
 
 ## Automatic high-density AI (#128)
 
-Author decision, 2026-10-07: activate the applicable normal AI optimizations
-at **500 living combatants in the entire map**, including those offscreen.
+On 2026-12-24 the author revised the 2026-10-07 activation rule under #1143.
+Enable the applicable optimizations at **200 living combatants in the entire map**, including those offscreen.
 `CaelumPopulationState` counts living, shootable `CaelumCombatActor` NPCs and
 active players' living, shootable pawns. Projectiles, props, helpers, corpses
 and inactive/non-player pawn copies do not contribute. The existing map event
 handler refreshes this derived snapshot before thinkers each simulation tic;
 spawn, death, removal, revival and shootability changes appear by the next tic.
-Exactly 500 enables it; 499 disables it. Camera movement does not affect it.
+Exactly 200 enables it and 199 disables it. Camera movement does not affect it.
 
 The mode is automatic, with no player setting or diagnostic CVar. Existing
 siege command groups still contain at most 100 members, use the authored

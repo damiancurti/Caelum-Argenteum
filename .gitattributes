@@ -1766,3 +1766,8 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/caelum/data/CaelumHullData.zs text eol=lf
 /assets/generators/merchant_displacement.py text eol=lf
 /assets/validation_1135/** text eol=lf
+/assets/validation_1136/** text eol=lf
+/assets/validation_1139/** text eol=lf
+/assets/validation_1141/** text eol=lf
+/assets/validation_1141/city-render.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+/assets/validation_1143/** text eol=lf

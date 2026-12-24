@@ -137,6 +137,8 @@ class CaelumSiegeReinforcements : Object play
 
     void Admit(CaelumPortSiege port)
     {
+        let slots=port.AdmissionSlots();
+        if(CaelumHouseHub.IsCity(port) && (slots==null || slots.Available(true)==0))return;
         if(Pending==0)
         {
             // Una partida anterior sobre el limite conserva todos sus actores.
@@ -146,6 +148,9 @@ class CaelumSiegeReinforcements : Object play
             for(int i=0;i<CaelumReinforcementData.GROUP_SIZE;i++)Placed[i]=i>=Pending;
         }
         for(int i=0;i<CaelumReinforcementData.GROUP_SIZE;i++)
-            if(!Placed[i] && Living<CaelumReinforcementData.LIVING_CAP)Place(port,i);
+        {
+            if(Living>=CaelumReinforcementData.LIVING_CAP || (slots!=null && slots.Available(true)==0))break;
+            if(!Placed[i] && Place(port,i) && slots!=null)slots.Raiders++;
+        }
     }
 }
