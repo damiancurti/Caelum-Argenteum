@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.117** - 2026-12-24.
+Documentation version: **5.18.118** - 2026-12-24.
+
+Large-city houses use solid shells and separate maps. See #1139 for camera costs.
 
 The 500-combatant trial misses 60 FPS. Distance meshes remain diagnostic.
 

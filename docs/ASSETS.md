@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.117** - 2026-12-24.
+Documentation version: **5.18.118** - 2026-12-24.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+[The packaged map audit](../assets/validation_1139/homes.json) compares each MAP03 house plot against sector polygons, checks both portal directions and the exterior return start, then checks all urban hub pairs, the raised facade point behind each door and cooperative start clearance. It found 160 filled residential plots and 160 CAH destinations in Barracas, plus 1,842 UH destinations across 53 other maps in cluster 434. The urban probe samples behind each entrance. Only the Barracas check covers each complete plot. Ground-level space remains in all 64 shop plots, 24 factories and 40 construction plots. The generator assigns signs and factory stations separately.
+
+Diagnostic assets live in [validation_1139](../assets/validation_1139/). Run homes.py with an IPK3 and an output JSON path. Run probe.py with the engine, game, Vulkan layer directory, fixture root containing 500/mature.zds, fresh output folder and mode:repeat pairs from views.csv. Run report.py on that folder and an evidence directory. Run partition.py with the game and a separate fresh output folder before blocks.py, which takes the same five paths as probe.py with that partition folder as output and layout:case:repeat arguments. Run block_report.py on that folder and an evidence directory. The partition overlay copies untagged sector properties to disconnected components without moving vertices, lines or things. Keep its separate save and generated WAD private. No new production art or launcher assets.
 
 ## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
 

@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.117** - 2026-12-24.
+Documentation version: **5.18.118** - 2026-12-24.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+The author specifies solid residential buildings in large cities. Use at the entrance takes the player to the corresponding interior map and the exit returns to the same street address. Keep per-house hub state, property checks, arrival positions and cooperative travel. In low-load areas a fully modeled interior on the same map with functional doors is permitted. There is no new numeric cutoff for that design choice. Shops, factories and construction sites are distinct from private dwellings. Preserve working services when evaluating their geometry.
+
+The population threshold still counts living combatants across the entire map including offscreen actors. The rendering tests do not change reaction timing, collision, resources, lighting, squad observation or simulation frequency.
 
 ## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
 

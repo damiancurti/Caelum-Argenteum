@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-293 - Check the angular clipper and sector boundaries before changing model detail
+
+Status/evidence: ENGINE-VERIFIED, #1139 / 5.18.118, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-24. See the [camera sweeps](../assets/validation_1139/views.csv) and [isolated map comparison](../assets/validation_1139/blocks.csv).
+
+At the same Barracas gate with a 500-body census, sweeping down and back produced 838 wall entries at 0°, 2,984 at 40° and 3,544 at 41°, 42°, 46°, 47° and 89°. Hardware pitch uses [pixel stretch](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/r_utility.cpp#L1190-L1196). At 1.2 the 46° internal cutoff corresponds to about 40.8° of camera pitch. The [normal hardware frustum](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/hwrenderer/scene/hw_drawinfo.cpp#L386-L405) widens before this cutoff and then admits all directions horizontally. This does not disable every occlusion test. Never force a narrow horizontal wedge when the camera can see behind it.
+
+[RenderThings](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/hwrenderer/scene/hw_bsp.cpp#L569-L615) walks a sector's render list and deduplicates actors. Disconnected polygons can share a sector. Check the actual list and flat vertex counts with native bench. Its sprite counter includes models and is neither a living-actor census nor a count of visible pixels. A change in these counters alone cannot establish a frame-time gain. Recheck camera positions, draw coverage, collision, lighting and save compatibility before considering a sector rewrite. Never open a retained save against renumbered geometry.
+
 ## CA-KP-292 - Time the shared actor tick separately from screen presentation
 
 Status/evidence: ENGINE-VERIFIED, #1136 / 5.18.117, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-24. See [phase timing](../assets/validation_1136/costs.csv) and [matched presentation controls](../assets/validation_1136/ablation.csv).

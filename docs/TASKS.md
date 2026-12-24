@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.117** - 2026-12-24.
+Documentation version: **5.18.118** - 2026-12-24.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+Keep production maps and the existing census. Prioritize a conservative visibility test that respects walls, sector height, portals and models extending beyond their origins. Compare matched frame-time tails, actor placement and image coverage. Further script work should isolate repeated movement planning and reuse stable equipment and altitude inputs. Keep individual movement validity, dynamic obstruction, water, fire, damage and breath transitions. Thermal sampling already staggers by actor. Formation refresh already shares a per-tic result and a leader trail. If the first MAP03 arrival miss recurs, trace the input and capture acknowledgement together before changing door timing. No manual acceptance or release is implied.
 
 ## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
 
