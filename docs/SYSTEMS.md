@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.109** - 2026-12-24.
+Documentation version: **5.18.110** - 2026-12-24.
+
+## 5.18.110 - Character materials (#1121)
+
+The refreshed art uses the existing actor classes, states, frame indices, scales, collision, saved fields and equipment types. Hand and sleeve placement follows the corresponding player grip. Voice channels and attack timing are unchanged. Model registration happens at load time with no new per-tic work or save migration.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 

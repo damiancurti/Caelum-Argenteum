@@ -1,0 +1,5 @@
+CA1121-01 | 5.18.110 | #1121 | Character materials
+Requires GZDoom 4.14.2 with hardware rendering and the 5.18.110 IPK3 beside both matching art packs.
+Run python assets/validation_1121/terminal.py --game <ipk3> --engine <gzdoom.exe>.
+Use Up/Down to compare all seven. Enter cycles body, face, clothing and ordinary distance. Left/Right or T turns both figures. Space cycles idle, walk and attack. R resets the view.
+Check the revised models on the right for natural skin and fur, seated eyes, hair, fingers, sleeve alignment, cloth folds and subdued metal. Check the same look during play. Report any unwanted changes by character and view. Author confirmation pending.

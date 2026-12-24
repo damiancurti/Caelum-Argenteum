@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.109.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.110.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+The [cast gallery](assets/validation_1121/terminal.py) compares Mandinga, both road bandits, Rulo, Caella, Argento and Ronnie with their previous appearances. The material review is pending.
 
 The [regional listening room](assets/validation_1119/terminal.py) presents 133 new effects across 15 Buenos Aires and Pampas profiles. The author accepted the listening check on 2026-12-24. The current public launcher update remains 5.18.108.
 

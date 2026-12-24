@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.109** - 2026-12-24.
+Documentation version: **5.18.110** - 2026-12-24.
+
+## 5.18.110 - Character materials (#1121)
+
+Seven character presentations now use the project's dedicated portrait and material surfaces. CA1121-01 awaits author review. The audio approval for CA1119-01 stands. The public launcher channel remains on 5.18.108.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 

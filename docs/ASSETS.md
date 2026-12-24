@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.109** - 2026-12-24.
+Documentation version: **5.18.110** - 2026-12-24.
+
+## 5.18.110 - Character materials (#1121)
+
+The [cast exporter](../assets/generators/cast_materials.py) binds the [wardrobe selection](../assets/source/art/cast_1121/design.json) to 32 native MD3 files. Run it after regenerating the resident, native creature, enemy attack, port troop or painted figure banks. Run it again with `--check` for a byte comparison with the [output ledger](../assets/source/art/cast_1121/outputs.json). The retained models, #1046 weave, #1048 [portrait and hand study](../assets/source/art/demon_detail_1048/STUDY.json), #1107 materials, player modules, weapon grips and registered atlas sources remain the editable references. The new material files reuse original image bytes.
+
+The four residents and both road bandits use separate model surfaces for the clothing, face, hair or fur, hands and equipment. The bandits keep face 0 and hairstyle 3. Rulo uses the bear portrait, Caella the adult goblin profile, Argento the human wrap and Ronnie the Caelith wrap with his lilac dye. The raised cheek and brow pieces on Caella follow her skull. Use the held player pose with the same weapon and skin on the resident weapon slot. Mandinga carries bind-space landmarks on 25 body poses and the 16-frame melee model. The original study's hand polarity, palm, knuckles and expression now move with the mesh. Keep the raised eyes separate from the portrait. See the [comparison room](../assets/validation_1121/terminal.py).
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 

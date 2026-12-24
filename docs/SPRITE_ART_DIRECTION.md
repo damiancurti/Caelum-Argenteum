@@ -1,6 +1,10 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.109** - 2026-12-24.
+Documentation version: **5.18.110** - 2026-12-24.
+
+## 5.18.110 - Character materials (#1121)
+
+For Mandinga, the road bandits and the mansion cast, use the current 3D standard below across idle, movement and combat. Attach facial detail to the skull and digit detail to the hands. Verify both sides of the head, including the nape and projecting ears. Keep Caella's cheek pieces against her face, Ronnie's lilac skin, Rulo's bear coat and Argento's silver hair. Match each sleeve to its weapon hand. Recheck the normal and painted sprite bindings after regeneration.
 
 ## Current 3D art direction (#1107, 2026-12-22)
 
