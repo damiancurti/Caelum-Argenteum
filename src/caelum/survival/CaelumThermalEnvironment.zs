@@ -75,6 +75,29 @@ class CaelumThermalWorld : StaticEventHandler
     // La clave contiene todas las entradas de Ambient. Nunca se comparte
     // concentración, abrigo, lluvia acumulada ni reloj de un objeto.
     transient bool AmbientReady, DenseExposure;
+    // Sólo MAP03 de geometría fija. Un bloque sin tres líneas no puede formar
+    // los tres planos que exige WindBlocked. Se comparte la prueba negativa,
+    // nunca el abrigo del actor, el agua, el fuego ni la velocidad relativa.
+    transient bool StreetWind;
+    transient int WindKeyX[TICRATE],WindKeyY[TICRATE];
+    transient bool WindReady[TICRATE],WindOpen[TICRATE];
+
+    bool OpenWindCell(Actor body)
+    {
+        if(!StreetWind || !DenseExposure || Ranches.Size()!=0 || body is "CaelumPlayer")return false;
+        double size=CaelumThermalData.SHELTER_RANGE_MU;
+        int x=int(Floor(body.Pos.X/size)),y=int(Floor(body.Pos.Y/size));
+        int slot=Abs(x+TICRATE*y+y)%TICRATE;
+        if(WindReady[slot] && WindKeyX[slot]==x && WindKeyY[slot]==y)return WindOpen[slot];
+        // El cuadrado centrado en el primer cuerpo cubre la celda completa y
+        // el radio de los ocho rayos, incluso si está justo en una esquina.
+        let lines=BlockLinesIterator.Create(body,2*size);
+        int count=0;
+        while(count<3 && lines.Next())count++;
+        WindReady[slot]=true;WindKeyX[slot]=x;WindKeyY[slot]=y;
+        WindOpen[slot]=count<3;
+        return WindOpen[slot];
+    }
     transient double AmbientReference,AmbientAir,AmbientHumidity,AmbientRain,AmbientValue;
     transient bool AmbientOpen;
     double ObjectAmbient(double reference,double air,double humidity,double rain,bool uncovered)
@@ -117,6 +140,8 @@ class CaelumThermalWorld : StaticEventHandler
         // Una lectura de los sectores al cargar identifica mapas con catálogo
         // térmico. No recorre actores ni agrega consultas por tic a mapas ajenos.
         HasThermalSurfaces=false;AmbientReady=false;DenseExposure=false;
+        StreetWind=false;
+        for(int slot=0;slot<TICRATE;slot++)WindReady[slot]=false;
         for(int i=0;i<level.Sectors.Size();i++)
             if(CaelumThermalSurfaceData.Valid(level.Sectors[i].GetUDMFInt('user_ca_thermal_surface')))
             {HasThermalSurfaces=true;break;}
@@ -170,6 +195,7 @@ class CaelumThermalWorld : StaticEventHandler
         ReferenceWeather=null;ReferenceClock=null;ReferenceCalendar=null;
         let population=CaelumPopulationState.Get();
         DenseExposure=population!=null && population.HighDensity;
+        StreetWind=DenseExposure && CaelumBarracasData.IsCurrent();
         if(level.maptime-FireSampleTic>=TICRATE || FireSampleTic>level.maptime)
         {
             FireSampleTic=level.maptime;
@@ -270,7 +296,7 @@ class CaelumThermalEnvironment : Object play
         if(weather==null || weather.Outside==null || !weather.Outside.Available)
         {thermal.Available=false;return false;}
         thermal.Roof=CaelumThermalShelter.Roof(body);
-        thermal.WindSheltered=CaelumThermalShelter.WindBlocked(body);
+        thermal.WindSheltered=(world==null || !world.OpenWindCell(body)) && CaelumThermalShelter.WindBlocked(body);
         int shelter=ClimateShelter(weather.Profile,thermal.Roof,thermal.WindSheltered);
         CaelumWeatherSample local;
         if(world!=null)local=world.LocalSample(weather,shelter);
