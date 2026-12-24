@@ -2,19 +2,13 @@
 
 Documentation version: **5.18.120** - 2026-12-24.
 
-Barracas caps admissions at 500. Optimizations start at 200.
+On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 
-#1141 tests siege caches and a separate urban renderer. CA1141-01 pending.
+Barracas admits 500 combatants. Optimizations start at 200. Tests fell below 60 FPS at 500. The #1141 renderer stays private. Large-city houses use solid shells and separate maps.
 
-Large-city houses use solid shells and separate maps. See #1139 for camera costs.
+Immersion accounts for density, carried mass and Air. Exterior and local light affect sight and aim. The torch is map-only.
 
-500 remains below 60 FPS.
-
-Immersion uses material density, carried mass and remaining Air. CA1135-01 awaits review.
-
-#1133 synchronizes exterior light, nearby emitters, sight and aim. CA1133-01 awaits author review. The torch is available to map authors without inventory or crafting changes.
-
-The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine. Publication remains separate from acceptance.
+The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine.
 
 #1123 documents the approved 3D checks and Suno single-master workflow.
 Start at AGENTS.md for the two production guides.

@@ -16,9 +16,11 @@ The Barracas investigation found solid residential exteriors with separate inter
 
 5.18.117 records an isolated 500-combatant replay. The production formation logic is unchanged. The distance model trial still misses 60 FPS.
 
-5.18.116 adds buoyancy for immersed actors and items. The merchant ship remains moored. Its free-floating load test is separate from travel. CA1135-01 awaits author review.
+5.18.116 adds buoyancy for immersed actors and items. The merchant ship remains moored. Its free-floating load test is separate from travel.
 
-Outdoor light now follows the sun and weather. Darkness shortens sight and lowers physical and magical accuracy. A character's eyes adjust over 30 seconds and recover in five seconds after returning to light. The light spell, active fires and luminous creatures reveal nearby targets. See [SYSTEMS](docs/SYSTEMS.md) for the rules and [TASKS](docs/TASKS.md) for the remaining author check.
+Outdoor light now follows the sun and weather. Darkness shortens sight and lowers physical and magical accuracy. A character's eyes adjust over 30 seconds and recover in five seconds after returning to light. The light spell, active fires and luminous creatures reveal nearby targets. See [SYSTEMS](docs/SYSTEMS.md) for the rules.
+
+The author approved the lighting, buoyancy, private city visibility and cooperative siege checks on 2026-12-24. See [HISTORY](docs/HISTORY.md) for the test scope.
 
 Caelith architecture includes six aerial and six submerged house forms to the existing districts of CAAT70 through CAAT77.
 
@@ -32,7 +34,7 @@ Contributors can find the [3D review checks](docs/SPRITE_ART_DIRECTION.md#approv
 
 The [cast gallery](assets/validation_1121/terminal.py) compares Mandinga, both road bandits, Rulo, Caella, Argento and Ronnie with their previous appearances. The author approved all seven revised models on 2026-12-24.
 
-The [regional listening room](assets/validation_1119/terminal.py) presents 133 new effects across 15 Buenos Aires and Pampas profiles. The author accepted the listening check on 2026-12-24. The current public launcher update remains 5.18.108.
+The [regional listening room](assets/validation_1119/terminal.py) presents 133 new effects across 15 Buenos Aires and Pampas profiles. The author accepted the listening check on 2026-12-24.
 
 Mandinga now breathes, taunts, attacks and reacts with new positional sounds. The [listening test](assets/validation_1117/terminal.py) runs against a separate local build. The author approved the in-game listening test on 2026-12-23.
 
@@ -4791,7 +4793,7 @@ diagnostic evidence, never an engine or commercial IWAD.
 
 ## Windows portable updates
 
-Download [Caelum-Argenteum.exe for Windows x64](https://github.com/damiancurti/Caelum-Argenteum/releases/download/v5.18.107/Caelum-Argenteum.exe).
+Download [Caelum-Argenteum.exe for Windows x64](https://github.com/damiancurti/Caelum-Argenteum/releases/download/v5.18.120/Caelum-Argenteum.exe).
 Place this file in its own writable NTFS or exFAT folder
 and double-click it. Windows 11 x64 includes the required .NET Framework.
 The first launch downloads the stable game and prepares the official

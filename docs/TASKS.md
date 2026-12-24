@@ -4,11 +4,11 @@ Documentation version: **5.18.120** - 2026-12-24.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 
-Two local peers passed the admission test. CA1143-01 awaits author review of cooperative play including hub travel. The siege limit is provisional. Do not infer 60 FPS from the admission tests. The #1141 renderer remains separate from the launcher.
+Two local peers passed the admission test. The author confirmed CA1143-01 on 2026-12-24, including cooperative travel. The siege limit is provisional. Do not infer 60 FPS from the admission tests. The #1141 renderer remains separate from the launcher.
 
 ## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
 
-Keep #1141 in draft. The exact wind cache passed a fresh trace audit, but both frame-time tails and the potential overhead of individual variants still need review. CA1141-01 awaits visual review. Keep the experimental renderer out of the launcher pending broader camera, lighting, moving-door, cooperative and save/reload coverage. Compare unobstructed repeated sessions under stable load before proposing a larger siege. The measurements do not establish 60 FPS or a new supported actor limit. No manual acceptance, merge or release is implied.
+The author confirmed the private CA1141-01 visual check on 2026-12-24. The exact wind cache passed a fresh trace audit, but both frame-time tails and the potential overhead of individual variants still need review. Keep the experimental renderer out of the launcher pending broader camera, lighting, moving-door, cooperative and save/reload coverage. Compare unobstructed repeated sessions under stable load before proposing a larger siege. The measurements do not establish 60 FPS or a new supported actor limit.
 
 ## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
 
@@ -20,11 +20,11 @@ Prioritize the common combat tick, especially the thermal work and the altitude,
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 
-CA1135-01 awaits the author's assessment of swimming, submerged gear and the unchanged moored boarding point. Reproduce the separate Windows checks with python -B assets/validation_1135/check_pool.py ENGINE IPK3 NEW_OUTPUT_DIRECTORY.
+The author confirmed CA1135-01 on 2026-12-24 for swimming, submerged gear and the unchanged moored boarding point. Reproduce the separate Windows checks with python -B assets/validation_1135/check_pool.py ENGINE IPK3 NEW_OUTPUT_DIRECTORY.
 
 ## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
 
-CA1133-01 remains open for the author's visual and gameplay review of daylight, storm visibility, source placement and adaptation. No release is authorized.
+The author confirmed CA1133-01 on 2026-12-24 for daylight, storm visibility, source placement and adaptation.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 
