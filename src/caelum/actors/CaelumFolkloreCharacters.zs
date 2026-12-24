@@ -649,7 +649,7 @@ class CaelumMandinga : CaelumFolkloreCombatActor
             if (target == null && health > 0 && ForcedSleepTics <= 0
                 && CombatLucidityPhysicalStunRemaining <= 0 && !CaelumDiagnosticPassiveAI
                 && !CaelumMassAIScheduleActive && !IsActorPlayingSound(CHAN_BODY))
-                A_StartSound("caelum/enemies/mandinga/rest", CHAN_VOICE, CHANF_NOSTOP);
+                A_StartSound(CaelumRegionalVoice.Cue(self,"rest","caelum/enemies/mandinga/rest"), CHAN_VOICE, CHANF_NOSTOP);
             A_CaelumBudgetedLook();
         }
         MIID AA 10 A_CaelumBudgetedLook;

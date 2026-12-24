@@ -1,0 +1,45 @@
+{
+  "issue": 1119,
+  "version": "5.18.109",
+  "date": "2026-12-24",
+  "engine": "GZDoom 4.14.2 on Windows 11",
+  "fixture": "assets/validation_1119/terminal.py --check",
+  "inputs": 15,
+  "selected_cuts": 133,
+  "profiles": 15,
+  "checks_per_profile": [
+    "profile lookup",
+    "native active alias",
+    "player recognition",
+    "no repeated alert",
+    "attack release",
+    "pain",
+    "stun",
+    "death"
+  ],
+  "extra_checks": [
+    "carbine shot",
+    "automatic advance",
+    "previous wrap",
+    "next wrap"
+  ],
+  "total": 257,
+  "failures": 0,
+  "scope": "GZDoom 4.14.2 on Windows 11. OpenAL null driver at 5% master gain. Checked active channels and actual attack releases. MAP02 and MAP03 loaded and reached the startup checkpoint. Initial fixture syntax and UI scope errors were corrected. The guard attack trial required a hostile test target. An interim package correctly rejected input changes during the final listening edits. The independent build above was created afterwards. The review samples and clips in the public-source repository contain only the selected edits. Human listening remains pending.",
+  "author_check": "CA1119-01 pending",
+  "release_ipk3_sha256": "490a7946ffccdef1a28e96c0a02b535071dd64c305f6d1fe50727be911b93a7e",
+  "release_members": 63274,
+  "development_maps_excluded": 5,
+  "verified_delivery_files": 28,
+  "verified_cut_bytes": 11910812,
+  "source_comparison": "All selected WAVs rebuilt byte for byte from 15 master hashes. Verified the 133 final runtime files in the independent game and the separate local review folder.",
+  "isolated_runs": {
+    "regional_release_checks": 257,
+    "mandinga_release_regression_checks": 67,
+    "ordered_samples_in_private_source_build": 133,
+    "smoke_maps_without_room": [
+      "MAP02",
+      "MAP03"
+    ]
+  }
+}

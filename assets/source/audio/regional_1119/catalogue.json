@@ -1,0 +1,2268 @@
+{
+  "issue": 1119,
+  "source": "assets/source/audio/regional_1119/selection.json",
+  "editing": "Mono PCM 48 kHz. Original excerpts, DC removal, gain cap and fades.",
+  "assets": [
+    {
+      "path": "sounds/caelum/regional/rat/idle.wav",
+      "sha256": "2f34330b5d26717acf60928769e3236a149982022e2c43e614d119e23616d167",
+      "bytes": 62444,
+      "aliases": [
+        "caelum/regional/rat/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "idle",
+      "source_seconds": [
+        0.0,
+        0.65
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/watch.wav",
+      "sha256": "b952ed494df95e6012bb92021cb874e12a7aa575d8465da6512e682a93b0305b",
+      "bytes": 54764,
+      "aliases": [
+        "caelum/regional/rat/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "watch",
+      "source_seconds": [
+        3.08,
+        3.65
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/alert.wav",
+      "sha256": "936bb7a8be91cd4a15339ae8dfffd579256b8b2ba0d78aebd205476d639674db",
+      "bytes": 47084,
+      "aliases": [
+        "caelum/regional/rat/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "alert",
+      "source_seconds": [
+        0.91,
+        1.4
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/attack_1.wav",
+      "sha256": "3632a76020d150cfe3f9db692df8095973adbfae1bb672aed9043f72bd480733",
+      "bytes": 55724,
+      "aliases": [
+        "caelum/regional/rat/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "attack",
+      "source_seconds": [
+        17.44,
+        18.02
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/attack_2.wav",
+      "sha256": "5dcae0d01cb0acaa1dbd49bd2b0386115771276d9408a41e61bb05438f04d947",
+      "bytes": 44204,
+      "aliases": [
+        "caelum/regional/rat/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "attack",
+      "source_seconds": [
+        16.64,
+        17.1
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/pain_1.wav",
+      "sha256": "907069d7cff76874650702d71268ce28157134e399a81b150c05b651cd97e0d7",
+      "bytes": 51884,
+      "aliases": [
+        "caelum/regional/rat/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "pain",
+      "source_seconds": [
+        2.15,
+        2.69
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/pain_2.wav",
+      "sha256": "013af38a70d507fcaf3fbf2c20274cd8f9d148ba3e5a987a2ac241dc6c4e29f3",
+      "bytes": 45164,
+      "aliases": [
+        "caelum/regional/rat/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "pain",
+      "source_seconds": [
+        5.5,
+        5.97
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/stun.wav",
+      "sha256": "0fd77b28e5114773243d1b0d3e816ddc4b3109b75d9699c0ed6c5838e2dc2040",
+      "bytes": 38444,
+      "aliases": [
+        "caelum/regional/rat/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "stun",
+      "source_seconds": [
+        4.47,
+        4.87
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rat/death.wav",
+      "sha256": "b86e66928db24f4f29144dc3c77dfac355a4ff3a6fe6b02b14a5d5eb38d28238",
+      "bytes": 160364,
+      "aliases": [
+        "caelum/regional/rat/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rat",
+      "group": "death",
+      "source_seconds": [
+        7.84,
+        9.51
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/idle.wav",
+      "sha256": "c36b966852dfb4c39caf0a1472b447f49c3aa16648367443d3c158dd1ac74b89",
+      "bytes": 33644,
+      "aliases": [
+        "caelum/regional/llorona/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "idle",
+      "source_seconds": [
+        13.5,
+        13.85
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/watch.wav",
+      "sha256": "5f587b53c977a0c86b5720a5cd9233cb75e89bd7c9e8fe97838b0483fae8d880",
+      "bytes": 44204,
+      "aliases": [
+        "caelum/regional/llorona/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "watch",
+      "source_seconds": [
+        81.67,
+        82.13
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/alert.wav",
+      "sha256": "1a677f04c981855b4d1a339e8015cef65986bd2b7a69a56f9455391af089cf9b",
+      "bytes": 77804,
+      "aliases": [
+        "caelum/regional/llorona/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "alert",
+      "source_seconds": [
+        0.0,
+        0.81
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/attack_1.wav",
+      "sha256": "56379fc0f40c4ce53bd8f3f23715789c4b9fbd9ea4015685de601f65e4800491",
+      "bytes": 77804,
+      "aliases": [
+        "caelum/regional/llorona/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "attack",
+      "source_seconds": [
+        27.2,
+        28.01
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/attack_2.wav",
+      "sha256": "ef2bb8d69ed89b5e9d6eb2b61fb7024bd3a23bbd7c3640cb6ae8badaf92afb7d",
+      "bytes": 124844,
+      "aliases": [
+        "caelum/regional/llorona/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "attack",
+      "source_seconds": [
+        1.05,
+        2.35
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/pain_1.wav",
+      "sha256": "65a3bf087d9487c1007806154d1d65e9c3933ec824d500ff2141749afdbcefd4",
+      "bytes": 49964,
+      "aliases": [
+        "caelum/regional/llorona/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "pain",
+      "source_seconds": [
+        11.29,
+        11.81
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/pain_2.wav",
+      "sha256": "4977121ae8a1a169e6e675345258d704112570e4ccc0ea7addb8104fc5b694b7",
+      "bytes": 29804,
+      "aliases": [
+        "caelum/regional/llorona/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "pain",
+      "source_seconds": [
+        26.82,
+        27.13
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/stun.wav",
+      "sha256": "bbec9a044ef854eec2dc385f7b1fc03e0f16b7892322314a578d6136469ef803",
+      "bytes": 43244,
+      "aliases": [
+        "caelum/regional/llorona/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "stun",
+      "source_seconds": [
+        30.67,
+        31.12
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/llorona/death.wav",
+      "sha256": "c4efd6d0d01f1ff3376a73f07d9f3c515f1e9244bc0c32975968011b19c6a6f2",
+      "bytes": 184364,
+      "aliases": [
+        "caelum/regional/llorona/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "llorona",
+      "group": "death",
+      "source_seconds": [
+        8,
+        9.92
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/idle.wav",
+      "sha256": "b7a6b81c447f507b58ca9e16e0be04ee5d038b8f4fd1b60b1a0aba36b91d1935",
+      "bytes": 65324,
+      "aliases": [
+        "caelum/regional/lobizon/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "idle",
+      "source_seconds": [
+        20.72,
+        21.4
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/watch.wav",
+      "sha256": "cac5a58c3c4dc1d977b948c326a1aa00e4d27aea24546e0b32aab52463595bb3",
+      "bytes": 177644,
+      "aliases": [
+        "caelum/regional/lobizon/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "watch",
+      "source_seconds": [
+        4.2,
+        6.05
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/alert.wav",
+      "sha256": "8011a8c2e648d50ff217fde9d2d1bd873f667d1d67da463c8e57d74cae0c6a06",
+      "bytes": 98924,
+      "aliases": [
+        "caelum/regional/lobizon/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "alert",
+      "source_seconds": [
+        6.71,
+        7.74
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/attack_1.wav",
+      "sha256": "039b275358472df1f3c5d00fdcbdb1ebbcd86e9f3c436c11bbee108083659a2e",
+      "bytes": 112364,
+      "aliases": [
+        "caelum/regional/lobizon/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "attack",
+      "source_seconds": [
+        0.0,
+        1.17
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/attack_2.wav",
+      "sha256": "86280711ed6937929d6ac7c51bb626235c0a02c4acf36fb5215755f811fd6f53",
+      "bytes": 159404,
+      "aliases": [
+        "caelum/regional/lobizon/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "attack",
+      "source_seconds": [
+        79.0,
+        80.66
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/pain_1.wav",
+      "sha256": "10c9594d58910db37e803b4db720603d8573898bf675050c7b7916459b16b6d2",
+      "bytes": 67244,
+      "aliases": [
+        "caelum/regional/lobizon/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "pain",
+      "source_seconds": [
+        40.68,
+        41.38
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/pain_2.wav",
+      "sha256": "a810c228b6785810018c222911f1876f819df5365a06cf9aa1b8945ee77670dc",
+      "bytes": 75884,
+      "aliases": [
+        "caelum/regional/lobizon/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "pain",
+      "source_seconds": [
+        1.17,
+        1.96
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/stun.wav",
+      "sha256": "1b1ba758d34eedd16b7698df31cda09507f5dd3737c2e330ed38183a006d4f1a",
+      "bytes": 114284,
+      "aliases": [
+        "caelum/regional/lobizon/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "stun",
+      "source_seconds": [
+        7.97,
+        9.16
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/lobizon/death.wav",
+      "sha256": "f4f51ea0bb7649a7fc51c26630e1ae689b745098954077e5cef0decf6e9bacc1",
+      "bytes": 114284,
+      "aliases": [
+        "caelum/regional/lobizon/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "lobizon",
+      "group": "death",
+      "source_seconds": [
+        76.18,
+        77.37
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/idle.wav",
+      "sha256": "31b5faf074056ff1983975dcbf35e92cfbc6436768b071280265308f3b679400",
+      "bytes": 48044,
+      "aliases": [
+        "caelum/regional/basilisco/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "idle",
+      "source_seconds": [
+        8.55,
+        9.05
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/watch.wav",
+      "sha256": "93699e9c1c29148fc85e28efa829160e49513d758b365b5089fa0ec2d82ec396",
+      "bytes": 72044,
+      "aliases": [
+        "caelum/regional/basilisco/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "watch",
+      "source_seconds": [
+        42.08,
+        42.83
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/alert.wav",
+      "sha256": "656bd8217ecc5c321e21d2c20680a883a18347b5591d08bef0da0843d4201483",
+      "bytes": 71084,
+      "aliases": [
+        "caelum/regional/basilisco/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "alert",
+      "source_seconds": [
+        0.1,
+        0.84
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/attack_1.wav",
+      "sha256": "340fb6d255ca6a19d9f21cd7f01a394a12a5dd7a07ac20666e52d4da5482b50c",
+      "bytes": 130604,
+      "aliases": [
+        "caelum/regional/basilisco/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "attack",
+      "source_seconds": [
+        12.74,
+        14.1
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/attack_2.wav",
+      "sha256": "899925e927da4af5d5cc7de29d9eb4b4b302145d50fa1a0916c80c356fb2edad",
+      "bytes": 148844,
+      "aliases": [
+        "caelum/regional/basilisco/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "attack",
+      "source_seconds": [
+        45.75,
+        47.3
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/pain_1.wav",
+      "sha256": "4e6cb040048f6b24ace9f6e34fa7a0d0ef7aa7ec193eb319381f8131ce65630c",
+      "bytes": 26924,
+      "aliases": [
+        "caelum/regional/basilisco/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "pain",
+      "source_seconds": [
+        2.72,
+        3.0
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/pain_2.wav",
+      "sha256": "00f901c4123b839ed8069ec37b2992c43e9d91a1db75bb88983321e472e7261e",
+      "bytes": 19244,
+      "aliases": [
+        "caelum/regional/basilisco/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "pain",
+      "source_seconds": [
+        1.62,
+        1.82
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/stun.wav",
+      "sha256": "bb1f826f73ee35900b672bc59cbf45fca2b9afea5354c399da7548b26e1324b6",
+      "bytes": 58604,
+      "aliases": [
+        "caelum/regional/basilisco/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "stun",
+      "source_seconds": [
+        58.14,
+        58.75
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/basilisco/death.wav",
+      "sha256": "614d0b392f6688e8149e08f40f2bb063f5b904d6797ad95c560f486754d47846",
+      "bytes": 100844,
+      "aliases": [
+        "caelum/regional/basilisco/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "basilisco",
+      "group": "death",
+      "source_seconds": [
+        43.1,
+        44.15
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/idle.wav",
+      "sha256": "3bd44dfddc4b2ef3332e7108208acda4ebf8c8ae93a95ae1112b8ad38d7cf3f9",
+      "bytes": 122924,
+      "aliases": [
+        "caelum/regional/viuda/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "idle",
+      "source_seconds": [
+        70.01,
+        71.29
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/watch.wav",
+      "sha256": "6df759e275e70f2ed483c75b04e04beb71bb147c44b7246cdc4c773467b692b5",
+      "bytes": 48044,
+      "aliases": [
+        "caelum/regional/viuda/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "watch",
+      "source_seconds": [
+        71.3,
+        71.8
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/alert.wav",
+      "sha256": "07eab93de77a28299d7043f401e7d3dfc6c64c20117e002b0562c3fceec1c979",
+      "bytes": 81644,
+      "aliases": [
+        "caelum/regional/viuda/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "alert",
+      "source_seconds": [
+        0.08,
+        0.93
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/attack_1.wav",
+      "sha256": "b83f916c0e60336691c040876a289c0a331662495cec6bc9e78d8ce9926a3144",
+      "bytes": 69164,
+      "aliases": [
+        "caelum/regional/viuda/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "attack",
+      "source_seconds": [
+        48.76,
+        49.48
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/attack_2.wav",
+      "sha256": "7fb2046b8ea70c686ca6923aa6c3f7e89f7b8700362fad38f59290ae10b5ec3b",
+      "bytes": 91244,
+      "aliases": [
+        "caelum/regional/viuda/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "attack",
+      "source_seconds": [
+        99.18,
+        100.13
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/pain_1.wav",
+      "sha256": "cdf630b88ba507a1e034314f24707c1fb7a52b4f97a99075c48a94edc70ad6f5",
+      "bytes": 141164,
+      "aliases": [
+        "caelum/regional/viuda/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "pain",
+      "source_seconds": [
+        72.97,
+        74.44
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/pain_2.wav",
+      "sha256": "e14fbece981a854dd8a5408b3e102d8558e5ff18eed7b9c8f3b74143e8b76d61",
+      "bytes": 40364,
+      "aliases": [
+        "caelum/regional/viuda/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "pain",
+      "source_seconds": [
+        60.38,
+        60.8
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/stun.wav",
+      "sha256": "f72a815b6626d5806b3c25cbe32c599ad74354a9d11922fe583124a9649622dd",
+      "bytes": 83564,
+      "aliases": [
+        "caelum/regional/viuda/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "stun",
+      "source_seconds": [
+        11.33,
+        12.2
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/viuda/death.wav",
+      "sha256": "27b8a60d16406e36736c2b2ee3b09b483d51ef158686bbe24e188901817a8131",
+      "bytes": 122924,
+      "aliases": [
+        "caelum/regional/viuda/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "viuda",
+      "group": "death",
+      "source_seconds": [
+        1.33,
+        2.61
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/idle.wav",
+      "sha256": "95d6d911611986793069f52355ecbd58fd64e53e90d68eaa559947436ab25c85",
+      "bytes": 88364,
+      "aliases": [
+        "caelum/regional/light/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "idle",
+      "source_seconds": [
+        41.2,
+        42.12
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/watch.wav",
+      "sha256": "705a7f4ac5a2988976dba70884b9699c935e390fec2ee2c45c4e034b16a1d3b0",
+      "bytes": 25004,
+      "aliases": [
+        "caelum/regional/light/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "watch",
+      "source_seconds": [
+        43.32,
+        43.58
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/alert.wav",
+      "sha256": "02bb423c339111ce66e1656b1a7a01b70af35c4cf8b90e66ea2ed1e08e29fe99",
+      "bytes": 105644,
+      "aliases": [
+        "caelum/regional/light/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "alert",
+      "source_seconds": [
+        4.73,
+        5.83
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/attack_1.wav",
+      "sha256": "e29fecd13167d901542e83a382c2c1eb25206809a6be5b1f5b78b574a9c3155f",
+      "bytes": 125804,
+      "aliases": [
+        "caelum/regional/light/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "attack",
+      "source_seconds": [
+        44.92,
+        46.23
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/attack_2.wav",
+      "sha256": "952a308b33cad755231d041e415361f4fcf2622f00746b4a31e7834337b6912b",
+      "bytes": 119084,
+      "aliases": [
+        "caelum/regional/light/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "attack",
+      "source_seconds": [
+        56.38,
+        57.62
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/pain_1.wav",
+      "sha256": "3e61b18642649b418192a92c7efb77dad93c9cf5fa778845e76564f44690a6c8",
+      "bytes": 34604,
+      "aliases": [
+        "caelum/regional/light/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "pain",
+      "source_seconds": [
+        32.21,
+        32.57
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/pain_2.wav",
+      "sha256": "cd549140812d0eb41dc29d7d5d1bcffa54aab878adcc331ca1c7d875799ee05a",
+      "bytes": 25004,
+      "aliases": [
+        "caelum/regional/light/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "pain",
+      "source_seconds": [
+        32.81,
+        33.07
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/stun.wav",
+      "sha256": "086a4c6d665231427e799f2dbb8721fae9f847f950866a9f6bcac1c7b547a2fe",
+      "bytes": 87404,
+      "aliases": [
+        "caelum/regional/light/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "stun",
+      "source_seconds": [
+        21,
+        21.91
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/light/death.wav",
+      "sha256": "3193d50f3d62eed60d9174bb828917e8e13e54ed99d72fba6178d3b9afc54b19",
+      "bytes": 320684,
+      "aliases": [
+        "caelum/regional/light/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "light",
+      "group": "death",
+      "source_seconds": [
+        0.08,
+        3.42
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/idle.wav",
+      "sha256": "1031ed458fa0a97dda6aecd0b348cd141b238596b170b46890436996f97d24c2",
+      "bytes": 75884,
+      "aliases": [
+        "caelum/regional/witch/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "idle",
+      "source_seconds": [
+        9.56,
+        10.35
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/watch.wav",
+      "sha256": "cd708425535201816539fa9a986ef651b1ad8b6a9604e25edd06bc71c1f61b74",
+      "bytes": 64364,
+      "aliases": [
+        "caelum/regional/witch/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "watch",
+      "source_seconds": [
+        8.74,
+        9.41
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/alert.wav",
+      "sha256": "53ee8c8d946fa6e6f2d56bb815dfa0fd118f1c335263873a91887a5a255b91ae",
+      "bytes": 137324,
+      "aliases": [
+        "caelum/regional/witch/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "alert",
+      "source_seconds": [
+        1.16,
+        2.59
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/attack_1.wav",
+      "sha256": "65297b6df439653af2b21dfbfe9dcddd6a66438222bd03a04291d2e82fc53d81",
+      "bytes": 119084,
+      "aliases": [
+        "caelum/regional/witch/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "attack",
+      "source_seconds": [
+        4.15,
+        5.39
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/attack_2.wav",
+      "sha256": "8666708c65d2ed554f7efaf8a26ffcc3dbf7dddfa933497b326f5986b4fa58ff",
+      "bytes": 78764,
+      "aliases": [
+        "caelum/regional/witch/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "attack",
+      "source_seconds": [
+        0.05,
+        0.87
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/pain_1.wav",
+      "sha256": "225aa0d9146f046d3b877e4b6a23b3aa58f5487810e328b31a24884a5fd87725",
+      "bytes": 52844,
+      "aliases": [
+        "caelum/regional/witch/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "pain",
+      "source_seconds": [
+        5.41,
+        5.96
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/pain_2.wav",
+      "sha256": "c29f1a50e7d119a28dbf999fa652075911cf869145c52096459c849ea1a46141",
+      "bytes": 79724,
+      "aliases": [
+        "caelum/regional/witch/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "pain",
+      "source_seconds": [
+        107.1,
+        107.93
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/stun.wav",
+      "sha256": "af0d0a695d8efb50bebcb7e1d36eee463b7ffdefde48c07f5c4ea7a7d625148a",
+      "bytes": 52844,
+      "aliases": [
+        "caelum/regional/witch/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "stun",
+      "source_seconds": [
+        66.29,
+        66.84
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/witch/death.wav",
+      "sha256": "e0a2c5f70499f98aa7dcb474c84bc84223b8c27ae4da23b8e548a3d5b8b2e994",
+      "bytes": 103724,
+      "aliases": [
+        "caelum/regional/witch/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "witch",
+      "group": "death",
+      "source_seconds": [
+        10.78,
+        11.86
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/idle.wav",
+      "sha256": "9245c6e34de74478dc90f991e8d968a18afaf2fd0e6342436ff37a978127058a",
+      "bytes": 56684,
+      "aliases": [
+        "caelum/regional/warlock/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "idle",
+      "source_seconds": [
+        51.06,
+        51.65
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/watch.wav",
+      "sha256": "5f540cb00a6183e68f0fb6eebf395f5d6b37146b8a765c66dd0521c70d1f4993",
+      "bytes": 76844,
+      "aliases": [
+        "caelum/regional/warlock/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "watch",
+      "source_seconds": [
+        53.61,
+        54.41
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/alert.wav",
+      "sha256": "917e61fa02e7f20525a3a5ce98f11b56ffb5a68b9e9c9d4d51e0003de11ca5ab",
+      "bytes": 103724,
+      "aliases": [
+        "caelum/regional/warlock/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "alert",
+      "source_seconds": [
+        7.28,
+        8.36
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/attack_1.wav",
+      "sha256": "e94a60bac2065eff029f5771e26118e790d7a18379b7a1d36757ee5b412a719f",
+      "bytes": 93164,
+      "aliases": [
+        "caelum/regional/warlock/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "attack",
+      "source_seconds": [
+        10.91,
+        11.88
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/attack_2.wav",
+      "sha256": "107078a4d32de1b61652c3c7b7213fa2997f68d233b09434561e32dd76530718",
+      "bytes": 62444,
+      "aliases": [
+        "caelum/regional/warlock/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "attack",
+      "source_seconds": [
+        0,
+        0.65
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/pain_1.wav",
+      "sha256": "449f26e4c061a0012b928984f7b972dc9ae0b2ea232ff40d095db1cb4cda731b",
+      "bytes": 54764,
+      "aliases": [
+        "caelum/regional/warlock/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "pain",
+      "source_seconds": [
+        45.9,
+        46.47
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/pain_2.wav",
+      "sha256": "0c13efeae03505458a05f3fcca89e9687acd35c3ae4ecc7256c6ce3733cbca46",
+      "bytes": 85484,
+      "aliases": [
+        "caelum/regional/warlock/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "pain",
+      "source_seconds": [
+        33.19,
+        34.08
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/stun.wav",
+      "sha256": "efad1633e485a64450ee41b2a87cf47ee9630a4ee5aaf9ac6b733d3ea9ffcb6e",
+      "bytes": 65324,
+      "aliases": [
+        "caelum/regional/warlock/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "stun",
+      "source_seconds": [
+        50.32,
+        51.0
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/warlock/death.wav",
+      "sha256": "bff97a4017d96c00ffd06ce3812d14a7e525b82fd0a9f6e03c9a82a44cd7009c",
+      "bytes": 174764,
+      "aliases": [
+        "caelum/regional/warlock/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "warlock",
+      "group": "death",
+      "source_seconds": [
+        64.59,
+        66.41
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/idle.wav",
+      "sha256": "96660bb4dd54b9a1c9475f88b4e1d89e03fb962702ce90ae7286003711c5ec00",
+      "bytes": 145964,
+      "aliases": [
+        "caelum/regional/bull/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "idle",
+      "source_seconds": [
+        40.35,
+        41.87
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/watch.wav",
+      "sha256": "85754efd7deb58ab74c584da6798d17f8c0f76c0a2f34110c2e1eabdf5bd794d",
+      "bytes": 68204,
+      "aliases": [
+        "caelum/regional/bull/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "watch",
+      "source_seconds": [
+        25.95,
+        26.66
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/alert.wav",
+      "sha256": "9112a8e2246cf80977e90c482b1ea197ed00c6c554a80554f3a037612774f0ea",
+      "bytes": 292844,
+      "aliases": [
+        "caelum/regional/bull/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "alert",
+      "source_seconds": [
+        0.13,
+        3.18
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/attack.wav",
+      "sha256": "22e65edd19b69958021ba341472e61d80e1d52ff89bf5a5431f7bd1f561cdd18",
+      "bytes": 54764,
+      "aliases": [
+        "caelum/regional/bull/attack"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "attack",
+      "source_seconds": [
+        27.04,
+        27.61
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/pain.wav",
+      "sha256": "5eb5cc0f469bea894599e8fe6187033b2e3dd5687c0967615f1a5b7e7ce1b70f",
+      "bytes": 218924,
+      "aliases": [
+        "caelum/regional/bull/pain"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "pain",
+      "source_seconds": [
+        51.55,
+        53.83
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/stun.wav",
+      "sha256": "a3ad032d0e4a7525e660a506e64974d0a5c85728917578fcdaaca934b2c72c28",
+      "bytes": 50924,
+      "aliases": [
+        "caelum/regional/bull/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "stun",
+      "source_seconds": [
+        0.13,
+        0.66
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/bull/death.wav",
+      "sha256": "90282e5737a84aebf7e75cbc691153f398ac7f0ca08b4dd07af4000871921061",
+      "bytes": 225644,
+      "aliases": [
+        "caelum/regional/bull/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "bull",
+      "group": "death",
+      "source_seconds": [
+        70.88,
+        73.23
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/idle.wav",
+      "sha256": "3b70e2ec087ca1bdfe0c8d5e9fd68f088d8d59d14c17090d0bb19979790d1e97",
+      "bytes": 39404,
+      "aliases": [
+        "caelum/regional/outlaw/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "idle",
+      "source_seconds": [
+        53.72,
+        54.13
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/watch.wav",
+      "sha256": "f5fbf4fa3c8d19c4b653d18712003349e8240d4e060df9b54bc3869674c46deb",
+      "bytes": 41324,
+      "aliases": [
+        "caelum/regional/outlaw/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "watch",
+      "source_seconds": [
+        57.14,
+        57.57
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/alert.wav",
+      "sha256": "4a4911a573e422a560c790d0f2e03eccfddb9adce733235962a2079095c55ca4",
+      "bytes": 55724,
+      "aliases": [
+        "caelum/regional/outlaw/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "alert",
+      "source_seconds": [
+        0,
+        0.58
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/attack_1.wav",
+      "sha256": "34de962e2c4ac18364048d75b8d6f9a18c2e4bf724fa44cf3a6e1ec0345e3702",
+      "bytes": 27884,
+      "aliases": [
+        "caelum/regional/outlaw/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "attack",
+      "source_seconds": [
+        23.96,
+        24.25
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/attack_2.wav",
+      "sha256": "893f630e9911ec278f43164226a56d010bf6b9f6e1ac1cf53def1c9b0a426a0b",
+      "bytes": 62444,
+      "aliases": [
+        "caelum/regional/outlaw/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "attack",
+      "source_seconds": [
+        1.45,
+        2.1
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/pain_1.wav",
+      "sha256": "d8ce071129d0b5bfa6bffbf118ecda985f228c065bc07f403f598c02e19691ab",
+      "bytes": 34604,
+      "aliases": [
+        "caelum/regional/outlaw/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "pain",
+      "source_seconds": [
+        3.71,
+        4.07
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/pain_2.wav",
+      "sha256": "dd458e2f6dd1c6faff2beadf6f5f2493164ceef89f994f863c7d641793314de5",
+      "bytes": 39404,
+      "aliases": [
+        "caelum/regional/outlaw/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "pain",
+      "source_seconds": [
+        4.13,
+        4.54
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/stun.wav",
+      "sha256": "ae12d3d3269c0e28e09fcf87cb00465f651010457766b501b46a1fd30ab9931b",
+      "bytes": 41324,
+      "aliases": [
+        "caelum/regional/outlaw/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "stun",
+      "source_seconds": [
+        10.26,
+        10.69
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/outlaw/death.wav",
+      "sha256": "64f2a91909ca82f594a48d335cc8edae87f1a1b88461364d49ec01adf1ee70a7",
+      "bytes": 248684,
+      "aliases": [
+        "caelum/regional/outlaw/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "outlaw",
+      "group": "death",
+      "source_seconds": [
+        4.58,
+        7.17
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/idle.wav",
+      "sha256": "302a9a55bd92c3b410b0e0829401aae9e65d22dfd4748729bca121eb604cdff1",
+      "bytes": 52844,
+      "aliases": [
+        "caelum/regional/rifleman/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "idle",
+      "source_seconds": [
+        31.49,
+        32.04
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/watch.wav",
+      "sha256": "62f432aa0a5036174e38fe1bcb68ac149425db05a93bd7db230782ae37032dce",
+      "bytes": 38444,
+      "aliases": [
+        "caelum/regional/rifleman/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "watch",
+      "source_seconds": [
+        30.53,
+        30.93
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/alert.wav",
+      "sha256": "67f4eb545827ac3c18eb466cc46ea112040a8b33c224ff239609ad8d6319d541",
+      "bytes": 89324,
+      "aliases": [
+        "caelum/regional/rifleman/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "alert",
+      "source_seconds": [
+        0.0,
+        0.93
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/attack_1.wav",
+      "sha256": "ac35216ed788362c96cd436d156a2352eff12777be9d4f9693831cbca46aac2a",
+      "bytes": 82604,
+      "aliases": [
+        "caelum/regional/rifleman/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "attack",
+      "source_seconds": [
+        5.91,
+        6.77
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/attack_2.wav",
+      "sha256": "8fc1e48e4e4b2978479528e4e4b275319798527bb785958b47bead99f8248a30",
+      "bytes": 161324,
+      "aliases": [
+        "caelum/regional/rifleman/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "attack",
+      "source_seconds": [
+        7.7,
+        9.38
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/pain_1.wav",
+      "sha256": "69bf5b1f29e38ed1392e62fad32b1c70333672bc1c4501a7d46d217d3f3bfc35",
+      "bytes": 77804,
+      "aliases": [
+        "caelum/regional/rifleman/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "pain",
+      "source_seconds": [
+        4.77,
+        5.58
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/pain_2.wav",
+      "sha256": "85fb784dc6d368294d3c41442dc6b1c711a93d849a6efccf9da1e6726cb79b56",
+      "bytes": 41324,
+      "aliases": [
+        "caelum/regional/rifleman/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "pain",
+      "source_seconds": [
+        78.32,
+        78.75
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/stun.wav",
+      "sha256": "94a9dbf1a79aa50af620e4cdee6a2cc0b0afeceb0f5fee83d216eae136c360ff",
+      "bytes": 68204,
+      "aliases": [
+        "caelum/regional/rifleman/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "stun",
+      "source_seconds": [
+        40.34,
+        41.05
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/rifleman/death.wav",
+      "sha256": "5c7606138a983278e924bd446e93efa93c9f55e1164e2ff23deffa4ee198c372",
+      "bytes": 183404,
+      "aliases": [
+        "caelum/regional/rifleman/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "rifleman",
+      "group": "death",
+      "source_seconds": [
+        9.4,
+        11.31
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/idle.wav",
+      "sha256": "d5840a1791a310970a780365411e5e535ac924bab469645191c6475d16aa4343",
+      "bytes": 32684,
+      "aliases": [
+        "caelum/regional/guard/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "idle",
+      "source_seconds": [
+        15.58,
+        15.92
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/watch.wav",
+      "sha256": "d71955961c18d5b4d395c20ccfc7a675afd6c6e60b995c3f9d2ac26e1551571b",
+      "bytes": 28844,
+      "aliases": [
+        "caelum/regional/guard/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "watch",
+      "source_seconds": [
+        16.03,
+        16.33
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/alert.wav",
+      "sha256": "aed27f01cb9cebd1fe2a7ebb57e5967c66c924b89a5c1ccc8a3db2cc33ada581",
+      "bytes": 82604,
+      "aliases": [
+        "caelum/regional/guard/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "alert",
+      "source_seconds": [
+        14.66,
+        15.52
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/attack_1.wav",
+      "sha256": "b97600cebc56302ac719e3a4abce7cfbece0d335d64fa3ebf48a479bd5af77de",
+      "bytes": 52844,
+      "aliases": [
+        "caelum/regional/guard/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "attack",
+      "source_seconds": [
+        9.4,
+        9.95
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/attack_2.wav",
+      "sha256": "12ef3e434a2bde64f2dff53c98100dfdd5a115e61e0a0effb7b25d1008df7fd5",
+      "bytes": 76844,
+      "aliases": [
+        "caelum/regional/guard/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "attack",
+      "source_seconds": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/pain_1.wav",
+      "sha256": "dc53beb0fa742803792f49a482982678604674c3411f7d08cc7b23bef0174ca9",
+      "bytes": 79724,
+      "aliases": [
+        "caelum/regional/guard/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "pain",
+      "source_seconds": [
+        64.85,
+        65.68
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/pain_2.wav",
+      "sha256": "76b2c3f7f45b720eaa92459c74946be6d9ac495e3f31f4ddbe6826216593444f",
+      "bytes": 26924,
+      "aliases": [
+        "caelum/regional/guard/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "pain",
+      "source_seconds": [
+        40.1,
+        40.38
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/stun.wav",
+      "sha256": "c84541f317ba3c3cbe031f39e4fca527f8a6a274c725fa1268d43058e254797f",
+      "bytes": 38444,
+      "aliases": [
+        "caelum/regional/guard/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "stun",
+      "source_seconds": [
+        6.36,
+        6.76
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/guard/death.wav",
+      "sha256": "f790a73d64cdffb9d8842cdbc5478f4a4e53a8121e98de899f589c33069f1b16",
+      "bytes": 128684,
+      "aliases": [
+        "caelum/regional/guard/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "guard",
+      "group": "death",
+      "source_seconds": [
+        80.29,
+        81.63
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/idle.wav",
+      "sha256": "fdcf6674f06b2a6e83c65f6fc1b6cffb2e1205d63024128e1df385e93a8e9e55",
+      "bytes": 59564,
+      "aliases": [
+        "caelum/regional/solapa/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "idle",
+      "source_seconds": [
+        59.61,
+        60.23
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/watch.wav",
+      "sha256": "c308ad04c87f5e54681c60c67df08d2c66f19e2cb9654b160078345063935804",
+      "bytes": 62444,
+      "aliases": [
+        "caelum/regional/solapa/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "watch",
+      "source_seconds": [
+        60.41,
+        61.06
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/alert.wav",
+      "sha256": "7c2cf444d4531374973aa6282e7b9750aac061453d80647c5db08d592d645493",
+      "bytes": 100844,
+      "aliases": [
+        "caelum/regional/solapa/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "alert",
+      "source_seconds": [
+        0.0,
+        1.05
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/attack_1.wav",
+      "sha256": "7ba1cbb047c4ba6a1f04ea83e34b3bc5da5a6743485b130f752cb817d6bc5ac5",
+      "bytes": 73964,
+      "aliases": [
+        "caelum/regional/solapa/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "attack",
+      "source_seconds": [
+        11.03,
+        11.8
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/attack_2.wav",
+      "sha256": "8a970aab10f98704cab305055f19367e2e906a1141a2f5487c093fd6862929fe",
+      "bytes": 75884,
+      "aliases": [
+        "caelum/regional/solapa/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "attack",
+      "source_seconds": [
+        12.79,
+        13.58
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/pain_1.wav",
+      "sha256": "d3593a72b3ac131c6e540f0736a309ced92419f2ce6d9a97f74bc8288d0b1b1f",
+      "bytes": 38444,
+      "aliases": [
+        "caelum/regional/solapa/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "pain",
+      "source_seconds": [
+        2.5,
+        2.9
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/pain_2.wav",
+      "sha256": "a90ef6107151c71e8a9aab2e122898b634d41dcd31c7ff5b0d490d332a5b8d6e",
+      "bytes": 38444,
+      "aliases": [
+        "caelum/regional/solapa/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "pain",
+      "source_seconds": [
+        1.46,
+        1.86
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/stun.wav",
+      "sha256": "5e5fdc3901e7fd0c74f5f84f4783954edb68e91fd8fa70eab9e7738a4d9607c3",
+      "bytes": 76844,
+      "aliases": [
+        "caelum/regional/solapa/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "stun",
+      "source_seconds": [
+        62.11,
+        62.91
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/solapa/death.wav",
+      "sha256": "35675745c369656fb4dbd21b785fb6dda308ce19666b96138b2330f184621a1a",
+      "bytes": 327404,
+      "aliases": [
+        "caelum/regional/solapa/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "solapa",
+      "group": "death",
+      "source_seconds": [
+        6.72,
+        10.13
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/idle.wav",
+      "sha256": "aa4b87ace41a8b4e480883dbdc10dcaae37b87c876502d30ebda56ad4daafc39",
+      "bytes": 80684,
+      "aliases": [
+        "caelum/regional/tinboar/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "idle",
+      "source_seconds": [
+        54.72,
+        55.56
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/watch.wav",
+      "sha256": "7acff8e04e250e8ae61668a4f6099cd67ba8bde314c944a4366d14126b032f95",
+      "bytes": 45164,
+      "aliases": [
+        "caelum/regional/tinboar/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "watch",
+      "source_seconds": [
+        88.37,
+        88.84
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/alert.wav",
+      "sha256": "91598776269e3270069d8ea861c670c8cae22a9f50b94486b680180f451fb97e",
+      "bytes": 166124,
+      "aliases": [
+        "caelum/regional/tinboar/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "alert",
+      "source_seconds": [
+        0.13,
+        1.86
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/attack_1.wav",
+      "sha256": "bd5cc0f62b965da7dd1667e627ac826bdf45c0e7c2bae4bcfa6cdc002ea85642",
+      "bytes": 107564,
+      "aliases": [
+        "caelum/regional/tinboar/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "attack",
+      "source_seconds": [
+        25.38,
+        26.5
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/attack_2.wav",
+      "sha256": "a199ca481268357b43ff2be500f64f906ea7d52f79a965e4a66d8f1b888f5c46",
+      "bytes": 105644,
+      "aliases": [
+        "caelum/regional/tinboar/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "attack",
+      "source_seconds": [
+        56.19,
+        57.29
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/pain_1.wav",
+      "sha256": "d2069ddf4ff8fe3181eeca4b6aea241441b8d0dc99afe4cd403693f1579ef336",
+      "bytes": 96044,
+      "aliases": [
+        "caelum/regional/tinboar/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "pain",
+      "source_seconds": [
+        26.59,
+        27.59
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/pain_2.wav",
+      "sha256": "6732d91d3cfa8c6e087e3cfd57156b788518860a7f2190732fcddf19fb385152",
+      "bytes": 91244,
+      "aliases": [
+        "caelum/regional/tinboar/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "pain",
+      "source_seconds": [
+        91.75,
+        92.7
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/stun.wav",
+      "sha256": "2fdf6c5820fde224030f4378a5edd696053d3500d1cbee1dfad06b677a3d0168",
+      "bytes": 100844,
+      "aliases": [
+        "caelum/regional/tinboar/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "stun",
+      "source_seconds": [
+        58.81,
+        59.86
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/tinboar/death.wav",
+      "sha256": "82d2801a00486baef0f88a6da5447aabf1d1c125629a552b6086cd9386d00173",
+      "bytes": 177644,
+      "aliases": [
+        "caelum/regional/tinboar/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "tinboar",
+      "group": "death",
+      "source_seconds": [
+        99.66,
+        101.51
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/idle.wav",
+      "sha256": "c0336c86eaa4156988dc68ded4f7d394f50b238dd32aa74eebe46926228b17ba",
+      "bytes": 52844,
+      "aliases": [
+        "caelum/regional/pampayoj/idle"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "idle",
+      "source_seconds": [
+        90.2,
+        90.75
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/watch.wav",
+      "sha256": "e63d5b08ef2a6660108cc14cd77212ca013180ef00870d70c7119f0822fc7e98",
+      "bytes": 56684,
+      "aliases": [
+        "caelum/regional/pampayoj/watch"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "watch",
+      "source_seconds": [
+        91.4,
+        91.99
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/alert.wav",
+      "sha256": "2e07b94584d32de9f98f3842f19c6bd06780468c1106a9257643bca39d02d403",
+      "bytes": 182444,
+      "aliases": [
+        "caelum/regional/pampayoj/alert"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "alert",
+      "source_seconds": [
+        0.25,
+        2.15
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/attack_1.wav",
+      "sha256": "4b340c3afa0241e8decad972beee75b328a08a4acd53cf91136e93ff6f544e78",
+      "bytes": 166124,
+      "aliases": [
+        "caelum/regional/pampayoj/attack_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "attack",
+      "source_seconds": [
+        8,
+        9.73
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/attack_2.wav",
+      "sha256": "951089a9864db24f083cb0931425d07dfcde6c1b8cddb6c1e5591f45d5692b04",
+      "bytes": 82604,
+      "aliases": [
+        "caelum/regional/pampayoj/attack_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "attack",
+      "source_seconds": [
+        5.91,
+        6.77
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/pain_1.wav",
+      "sha256": "2fb10cbdabda90ca5e12cd69dcd234cd16835ca73234607c09aa410e39e6ec9d",
+      "bytes": 82604,
+      "aliases": [
+        "caelum/regional/pampayoj/pain_1"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "pain",
+      "source_seconds": [
+        92.28,
+        93.14
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/pain_2.wav",
+      "sha256": "eb9e40c3f3069d5412dc20b520d513db2102e209d7fe5e2349e4a2e6fcccfbf8",
+      "bytes": 25004,
+      "aliases": [
+        "caelum/regional/pampayoj/pain_2"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "pain",
+      "source_seconds": [
+        54.45,
+        54.71
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/stun.wav",
+      "sha256": "1647ad67b6ae7167cc7a9e659ff93ce7e0ccb771cf697ea1d39efaed743e7ce2",
+      "bytes": 57644,
+      "aliases": [
+        "caelum/regional/pampayoj/stun"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "stun",
+      "source_seconds": [
+        93.16,
+        93.76
+      ]
+    },
+    {
+      "path": "sounds/caelum/regional/pampayoj/death.wav",
+      "sha256": "5258d90c4a358c3e376b858154f0e15c7790718347f214b3b0928f3fbc4acad1",
+      "bytes": 231404,
+      "aliases": [
+        "caelum/regional/pampayoj/death"
+      ],
+      "credit_records": [
+        "licenses/REGIONAL_AUDIO_1119.txt"
+      ],
+      "profile": "pampayoj",
+      "group": "death",
+      "source_seconds": [
+        26.77,
+        29.18
+      ]
+    }
+  ]
+}

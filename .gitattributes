@@ -1746,3 +1746,28 @@ src/caelum/data/equipment_surface_response.gldefs text eol=lf
 # Deterministic travel tables and unoutlined press glyph metrics.
 src/caelum/data/CaelumChartData.zs text eol=lf
 src/fonts/caelumpress/font.inf text eol=lf
+
+# Stable bytes for the #1121 material ledger, native meshes and visual checks.
+/assets/source/art/cast_1121/*.json text eol=lf
+/assets/generators/cast_materials.py text eol=lf
+/assets/generators/cast_trim.glsl text eol=lf
+/assets/validation_1121/** text eol=lf
+/src/models/caelum/cast/** binary
+/src/shaders/caelum/cast_*.fp text eol=lf
+/src/caelum/data/cast_materials.gldefs text eol=lf
+
+# Reproduce the live wardrobe and folklore materials on Windows (#1126).
+/assets/generators/live_materials.py text eol=lf
+/src/caelum/data/live_materials.gldefs text eol=lf
+/src/caelum/data/matte_cloth.gldefs text eol=lf
+/src/shaders/caelum/matte_*.fp text eol=lf
+
+# Keep the measured displacement table byte-stable on Windows (#1135).
+/src/caelum/data/CaelumHullData.zs text eol=lf
+/assets/generators/merchant_displacement.py text eol=lf
+/assets/validation_1135/** text eol=lf
+/assets/validation_1136/** text eol=lf
+/assets/validation_1139/** text eol=lf
+/assets/validation_1141/** text eol=lf
+/assets/validation_1141/city-render.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+/assets/validation_1143/** text eol=lf

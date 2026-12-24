@@ -677,5 +677,7 @@ material texture "models/caelum/players/gear/a3_3_t3.png"
 // END WORN EQUIPMENT FINISHES #994
 #include "caelum/data/ground_equipment_tiers.gldefs"
 #include "caelum/data/equipment_surface_response.gldefs"
-#include "caelum/data/player_cloth.gldefs"
+#include "caelum/data/matte_cloth.gldefs"
 #include "caelum/data/port_materials.gldefs"
+#include "caelum/data/cast_materials.gldefs"
+#include "caelum/data/live_materials.gldefs"

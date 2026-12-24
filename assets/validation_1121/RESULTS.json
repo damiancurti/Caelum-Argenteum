@@ -1,0 +1,44 @@
+{
+  "issue": 1121,
+  "version": "5.18.110",
+  "date": "2026-12-24",
+  "engine": "GZDoom 4.14.2, Windows 11, NVIDIA GeForce RTX 3070 Ti, Vulkan, 1520 x 825",
+  "asset_basis": "Original project portraits, body and grip banks, period surface studies, weave #1046, #1048 expression and hand references. No additional model or sound provider.",
+  "ipk3_sha256": "35b591d8e495184370d56b233ab08f41696adb0fa477298741d8173a8fa1893b",
+  "checks": [
+    {
+      "test": "python -B assets/generators/cast_materials.py --check",
+      "result": "Byte comparison passed. 32 native models, 21 referenced MD3 skins. Check the output ledger in assets/source/art/cast_1121."
+    },
+    {
+      "test": "python -B assets/generators/port_materials.py --check",
+      "result": "Unchanged guards and rats passed. 24 variants, 4 uniform and 14 rat materials."
+    },
+    {
+      "test": "python -B validate_project.py",
+      "result": "Version 5.18.110, 319 audio entries, no errors."
+    },
+    {
+      "test": "python -B build_release.py --output build/1121-reviewed",
+      "result": "63,320 packaged entries. Five test maps excluded. The final package supersedes an intermediate build with older diagnostic strings."
+    },
+    {
+      "test": "python -B assets/validation_1121/check_package.py --old OLD --game GAME",
+      "result": "28 delivery hashes and all 251 frame slots checked. No changes to actor names, scale or state mappings."
+    },
+    {
+      "test": "python -B assets/validation_1121/mansion.py --old OLD --game GAME",
+      "result": "Isolated 5.18.109 MAP01 save loaded in 5.18.110. Tick stamp 135 survived. Rulo, Caella, Argento and Ronnie retained story anchoring. Two views per resident in each build. First probes corrected the save path for -savedir and replaced a WorldLoaded assumption with serialized evidence."
+    },
+    {
+      "test": "python -B assets/validation_1121/terminal.py --game GAME --check",
+      "result": "Seven pairs, 56 native captures. Reviewed full figures, portraits, side views, clothing, movement and attack examples. The gallery uses local comparison actors with real frame bindings. Check the campaign separately."
+    },
+    {
+      "test": "python -B assets/validation_1119/terminal.py --game GAME --check and equivalent #1117 fixture",
+      "result": "257 regional and 67 Mandinga assertions passed using OpenAL null output at 5%."
+    }
+  ],
+  "parameters": "OLD and GAME are the independent 5.18.109 and 5.18.110 IPK3 paths beside their own matching art and appearance packs. Native fixtures are private and outside the release.",
+  "author_check": "The author approved all seven revised models on 2026-12-24. CA1121-01 passed for 5.18.110, issue #1121. The regional audio approval is recorded separately under CA1119-01."
+}

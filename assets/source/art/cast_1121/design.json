@@ -1,0 +1,12 @@
+{
+  "issue": 1121,
+  "reference": "Resident wardrobe and player profile indices, port troop face 0, Mandinga studies #1046 and #1048. Keep the original weapon assignments and atlas dyes.",
+  "residents": {
+    "Rulo": {"tone": 2, "hair": null},
+    "Caella": {"tone": 0, "hair": 0},
+    "Argento": {"tone": 1, "hair": 5},
+    "Ronnie": {"tone": 2, "hair": 5}
+  },
+  "bandit": {"identity": 0, "face": 0, "tone": 0, "style": 3, "hair": 0},
+  "demon": {"identity": "mandinga", "reference": "miida", "study_height": 177}
+}

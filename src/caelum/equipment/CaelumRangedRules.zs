@@ -214,7 +214,7 @@ class CaelumCityCarbine : Object play
         owner.AttackResourceResume=owner.SeeState;
         if(!owner.HasAttackResource()){owner.WaitForAttackResource();return true;}
         owner.UpdateCombatHealthEffects();owner.UpdateActorOffensiveStatistics();
-        double accuracy=CaelumCombatAim.Accuracy(owner,false,true);
+        double accuracy=Max(1.,CaelumCombatAim.Accuracy(owner,false,true)*CaelumLighting.Accuracy(owner,victim));
         double minimum=CaelumCombatAim.CarbineMinimum(owner,Weapon.Tier,accuracy);
         double maximum=CaelumCombatAim.CarbineMaximum(owner,Weapon.Tier,accuracy);
         double spread=minimum+(maximum-minimum)*Random[CaelumCarbineSpread](0,100000)/100000.0;
@@ -238,6 +238,7 @@ class CaelumCityCarbine : Object play
         CaelumNoise.Emit(owner,CaelumNoiseData.FIREARM);
         CommitRound();NextShotTic=level.time+int(Ceil(owner.GetProfileWeaponDuration(Weapon.WeaponType)));
         owner.tics=Max(owner.tics,NextShotTic-level.time);
+        CaelumRegionalVoice.Attack(owner);
         owner.A_StartSound("caelum/weapons/carabine_fire",CHAN_WEAPON);return true;
     }
     void Wear(int damage)

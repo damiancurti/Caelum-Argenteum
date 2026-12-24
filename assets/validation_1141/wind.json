@@ -1,0 +1,19 @@
+{
+  "divergent_results": 0,
+  "map03_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+  "matched_npcs": 499,
+  "repeated_wind_checks": 91439,
+  "specials": {
+    "linedef": {
+      "0": 35973,
+      "9": 2394,
+      "160": 97
+    },
+    "sector": {
+      "0": 392
+    },
+    "thing": {
+      "0": 651
+    }
+  }
+}

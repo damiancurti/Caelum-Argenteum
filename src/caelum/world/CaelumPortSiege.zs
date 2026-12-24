@@ -119,6 +119,15 @@ class CaelumPortSiege : CaelumSiegeEncounter
         return living;
     }
 
+    CaelumSiegeSlots AdmissionSlots()
+    {
+        if(!CaelumHouseHub.IsCity(self))return null;
+        if(AbsentBattle!=null && AbsentBattle.Busy && AbsentBattle.AwaySlots!=null)
+            return AbsentBattle.AwaySlots;
+        let population=CaelumPopulationState.Get();
+        return population!=null ? population.SiegeSlots : null;
+    }
+
     void EnsureSubcaptain()
     {
         if(!SiegeStarted || SubcaptainCreated || level.time%CaelumPortData.COMMAND_UPDATE_TICS!=0)return;
@@ -128,12 +137,15 @@ class CaelumPortSiege : CaelumSiegeEncounter
             let user=CaelumPlayer(players[n].mo);if(user==null || user.health<=0)continue;
             let party=CaelumCompanionParty.Get(user);
             if(party!=null && party.Find(8)!=null){SubcaptainCreated=true;return;}
+            let slots=AdmissionSlots();
+            if(CaelumHouseHub.IsCity(self) && (slots==null || slots.Available(false)==0))return;
             if(LivingDefendingPopulation()>=CaelumFormationData.SIDE_CAPACITY)return;
             let defaults=GetDefaultByType("CaelumPlayer");
             let place=CaelumSummoning.FindPlace(user,user.Pos,CaelumConstants.PALOMO_MERCHANT_SESSION_DISTANCE,defaults.Radius,CaelumPortData.DEFENDER_HEIGHT);
             if(!place.Found)return;
             Subcaptain=CaelumCompanionSubcaptain(Spawn("CaelumCompanionSubcaptain",place.Point,NO_REPLACE));
             if(Subcaptain==null)return;
+            if(slots!=null)slots.Guards++;
             Subcaptain.Port=self;Subcaptain.Station=place.Point;Defenders.Push(Subcaptain);SubcaptainCreated=true;
             if(Director!=null)Director.RegisterDefender(Subcaptain);
             if(Military!=null)Military.Register(Subcaptain);
@@ -220,6 +232,9 @@ class CaelumPortSiege : CaelumSiegeEncounter
         bool city=CaelumCityData.Enabled();
         bool peaceful=city && !attackOnly;
         bool separateHomes=CaelumHouseHub.IsCity(self);
+        let slots=AdmissionSlots();
+        // Si no cabe el comandante, reintentar la apertura completa en otro tic.
+        if(!peaceful && separateHomes && (slots==null || slots.Available(true)==0))return;
         EnsureReinforcements(true);
         bool revised=CaelumBarracasData.IsCurrent();
         if(revised && !attackOnly)CaelumBarracasAssault.PrepareGates(self);
@@ -323,6 +338,7 @@ class CaelumPortSiege : CaelumSiegeEncounter
         if(separateHomes)CaelumHouseResidents.Get(true).BeginDeployment(self,civil);
         let commander=CaelumPortCommander(Spawn("CaelumPortCommander",CaelumPortData.BossPosition()));
         Boss=RegisterAttacker(commander);Boss.Lane=NearestLaneAt(commander.Pos);Boss.ExitNode=Exits[Boss.Lane];
+        if(slots!=null)slots.Raiders++;
         if(revised)CaelumBarracasMarch.Pending(Boss);
         if(Reinforcements.Enabled)Reinforcements.Tick(self);
         else { Reinforcements.Successful=Attackers.Size()-1;Reinforcements.RefreshLiving(self); }

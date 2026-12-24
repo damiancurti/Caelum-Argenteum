@@ -3,7 +3,7 @@
   "issue": 700,
   "status": "regional_art_candidate",
   "source_sha256": {
-    "INVENTORY.json": "3de9b333a7e8b210feee5b0768d256cdea12fe2dbd320e6cc24fa8508ef5a3d7",
+    "INVENTORY.json": "aa200d81ff35ab7825e4f38b0a39ba21a59a72f9603b55eae3b73eb2ce0021b1",
     "PROVENANCE.json": "0afccfc7bf3210f32d67d3fbb7c4cb66cee99b95aa3df240dbe2bab74aadf1c6",
     "cuyo_ground-v1.prompt.txt": "80515688b722735270f56950cd2b9395d68b866df426070728be5a872787c9f4"
   },

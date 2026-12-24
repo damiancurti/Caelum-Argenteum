@@ -256,7 +256,7 @@ class CaelumBull : CaelumCombatActor
     States
     {
     Spawn:
-        BUID A 10 A_CaelumBudgetedLook;
+        BUID A 10 A_CaelumRegionalLook;
         Goto IdleBreathing;
     See:
         TNT1 A 0 A_JumpIf(
