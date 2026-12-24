@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.112** - 2026-12-24.
+Documentation version: **5.18.113** - 2026-12-24.
+
+## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
+
+CA1127-01 awaits the author's in-world review of siege, household, camp and training art.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 

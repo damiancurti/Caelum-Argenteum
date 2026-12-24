@@ -261,7 +261,9 @@
     "models/caelum/world/alchemy_ingredients/cloth_shade1.png",
     "models/caelum/world/alchemy_ingredients/cloth_shade3.png",
     "models/caelum/world/alchemy_ingredients/cloth_shade4.png",
-    "models/caelum/world/alchemy_ingredients/cloth_shade5.png"
+    "models/caelum/world/alchemy_ingredients/cloth_shade5.png",
+    "graphics/ca_period/surfaces.png",
+    "graphics/ca_period/walls.png"
   ],
   "original_model_blocks": {
     "CaelumWardrobeClosedVisual": {
@@ -334,7 +336,7 @@
     }
   },
   "source_sha256": {
-    "assets/generators/generate_inventory_camp_models.py": "16242c3cced836233ec95ea92548489b9492c87990972a7244231c5ed1358a47",
+    "assets/generators/generate_inventory_camp_models.py": "e27cd1a7e127bdc4dd6d1358fb4fa1268608888a0c9823c85e7266650e012a19",
     "src/caelum/data/CaelumBasicRestData.zs": "7ffb937ccdad00054c9a5f4dc327864f83b2799e07ef6b84d4ccdc8517075858",
     "src/caelum/data/CaelumDecorData.zs": "ce4443c0391ee7545fbcf3941c8e57f5ece48a9a47c30fa2593f3faaf63ca25c",
     "src/caelum/data/CaelumDiningSetData.zs": "12ceb157f48799d489f384a47ff310820ce497b88ff433968b083809edf0a6f3",
@@ -353,29 +355,29 @@
     "src/caelum/equipment/CaelumStudyItems.zs": "9b8fa591d6a615cb0cd9b47f061ce65c4cacca97db2b8a19ba74c9943652eabf",
     "src/graphics/caelum/icons/furniture/wardrobe.png": "94258275a713bfc8e69707fbef888f70fc01fcb3084d8966e00747aae9f87258",
     "src/graphics/caelum/icons/kitchen_stations/cupboard.png": "be8fb29bdffbc48b8d929cb24307db899570c255ff72f51ef1d211c22168e64e",
-    "src/models/caelum/props/dining_sets/ca_dining_large.obj": "d9c12421766466b2e936102e560655852f2022d0919f06daac95fde1039d163a",
-    "src/models/caelum/props/dining_sets/ca_dining_normal.obj": "869ad86a09aa2e2c2743034505eab38c7966b46ee91271bfa1003e9272ac821a",
-    "src/models/caelum/props/dining_sets/ca_dining_small.obj": "50152e072aba1c3fd9ab18f9b54dcad265afb159945f09e3df0dd9aadfa36b5d",
-    "src/models/caelum/props/kitchen_fixtures/closed.obj": "1dc7c23127d125f0044d83b43e786a04d60f38f1ddcc2ebfec91ceb5881f8a8f",
-    "src/models/caelum/props/luxury/ca_luxury_bed.obj": "3eb6220fc85c6a6d01751c88a64027f618b05f1f42103cc389b2b25e10dd9284",
-    "src/models/caelum/props/luxury/ca_luxury_chair.obj": "06637f5ce0f01b8076e14eb99e61d8deef8f09118c7e14db1842ca93b102c346",
-    "src/models/caelum/props/luxury/ca_luxury_table.obj": "799650ec3a6234fe8b764535dbd4dc18dc517c2be6ef1bca9be261641d33e05a",
-    "src/models/caelum/props/ornamental/ca_botanical_statue.obj": "e5bd86fd058d3071192a3f20f867579a71d3f5c9249e7577b642127dd7b9df8a",
-    "src/models/caelum/props/ornamental/ca_large_river_painting.obj": "d7e010c8ea04f6a6c68edcd970d5fd938ac683a6a54c64971dd2cda289d5fbe3",
-    "src/models/caelum/props/ornamental/ca_river_painting.obj": "03f9d296e54f6c1351020992f8bc7b790a31ebc703cc123f8889f560737f8200",
+    "src/models/caelum/props/dining_sets/ca_dining_large.obj": "3915d0080203eda09d2aa84da12d06e6e921fbb9a1acf9edf3f68010bc5790ba",
+    "src/models/caelum/props/dining_sets/ca_dining_normal.obj": "f104df7cc6aa077efb9418a5289e5a9c4e7c5150600287c99d59cbdb10e8ab77",
+    "src/models/caelum/props/dining_sets/ca_dining_small.obj": "806bc343dcb49ee29ba290ca3e9ada750532a64c8a93dcc5c9218c62e02d20f3",
+    "src/models/caelum/props/kitchen_fixtures/closed.obj": "9c62892825403ba7686ff83224fd04070e6edee2f2c6d85728e434776c0f80b4",
+    "src/models/caelum/props/luxury/ca_luxury_bed.obj": "d67d4b35efe9ab37b350243a4b83cd1e532a23f9b21f537bfa452ba5a7246f97",
+    "src/models/caelum/props/luxury/ca_luxury_chair.obj": "2818cc4848000dd71bd891d53c834d69242179504489d88abc342f4696783a47",
+    "src/models/caelum/props/luxury/ca_luxury_table.obj": "555090d360de2af07d4fb822ff47a94c3b1e3ff7c55c3fc249413fa3031fdcff",
+    "src/models/caelum/props/ornamental/ca_botanical_statue.obj": "2956d7a213de97f6d507809c424dbb37985db9ea636a0a1dfdf7edf8cbed1f6a",
+    "src/models/caelum/props/ornamental/ca_large_river_painting.obj": "af64deccb1f8b8947467e491307412ac5d32bd183bb4b2f478de568ed16a02b6",
+    "src/models/caelum/props/ornamental/ca_river_painting.obj": "03d5c60b6268d1b719e3e1620faaf1f2415288f7f010a3f627668971dd458acc",
     "src/models/caelum/props/ornamental/carved_wood.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
     "src/models/caelum/props/ornamental/river_landscape.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
-    "src/models/caelum/props/rest/ca_rest_bed.obj": "c127d6a55d2a17eb64e5e6d6ae2bd2b24851b8c1c73c76f99600e5449ed272f5",
-    "src/models/caelum/props/rest/ca_rest_chair.obj": "a2531e42c20dc717dcbef74ec039cdb3f7cd01bcf2ae75eb1a1b61f3796f336b",
-    "src/models/caelum/props/sofas/ca_sofa_2.obj": "7c33ebd31ee58c580aa15721a4b651b8682cd39a33ecbe871c54114258163a46",
-    "src/models/caelum/props/sofas/ca_sofa_3.obj": "17092f40af4acdb6b724321e95b80aecd1ca58a2dcf1cc27a8015eb94c7abd0e",
+    "src/models/caelum/props/rest/ca_rest_bed.obj": "acade3c9484bf463a5dd0ea861e516daab6c41b168886f60a94a471a43175a2f",
+    "src/models/caelum/props/rest/ca_rest_chair.obj": "2460a8d1993b17f59d889fea6a45738c8edfc9780876cc12b3ba252dd7516d42",
+    "src/models/caelum/props/sofas/ca_sofa_2.obj": "fc4f5128ecb86401977b89f059955b68e7c5d8e375abbdac67ff13b81a0036ab",
+    "src/models/caelum/props/sofas/ca_sofa_3.obj": "b14c4c2dc0e31d9dd85c935d3befff07ff5d6d588c985c928b1e415dceeea62c",
     "src/models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "src/models/caelum/props/stash/ca_stash_lock.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
     "src/models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
     "src/models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
-    "src/models/caelum/props/study/ca_study_bookcase.obj": "ea953b494e234ee525cbc237d9b76922c95271cf6faa0fe99e31f36da372b9f4",
-    "src/models/caelum/props/study/ca_study_desk.obj": "85d07a7a7583440ef1de27fc73f0478f1753018cecbebdb323805d655744dc70",
-    "src/models/caelum/props/wardrobe/closed.obj": "e509ca5a2bbc5b3401b6e0aa60f5952ff5c85263f1cbb865a1d9499240af0951",
+    "src/models/caelum/props/study/ca_study_bookcase.obj": "20e68263522348b034aefb0ae8e732ee978c18f7898cf7f6a7e5188cf9196d6e",
+    "src/models/caelum/props/study/ca_study_desk.obj": "128c84513ecdedab29deb240af655eeb10a0c5fa676475589f49e9bb76c8209e",
+    "src/models/caelum/props/wardrobe/closed.obj": "4397f5359f82ee7c1d92e014e210a149e98b52d14feadec1172f54dc902a3dc9",
     "src/models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
     "src/models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
     "src/models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
@@ -394,6 +396,9 @@
     "src/sprites/caelum/rest_furniture/CSBKA0.png": "6bf85b8fe264f8e1012f4904db796c485bfe58254b48dfa7586986ba4130be86",
     "src/sprites/caelum/rest_furniture/CSDKA0.png": "89818f40b5bf3b8ccdf1ec64cc19d17857ed725177bebd19135e646e0613b0e2",
     "src/sprites/caelum/rest_furniture/CSF2A0.png": "031c2e16d2bd4ababe5c5564fca3041d4278e2d59afc7a67da43ef4bd335a073",
-    "src/sprites/caelum/rest_furniture/CSF3A0.png": "2fdbb6e23672c5ebc66700e4076797742a9412260458807be60060b633a18457"
-  }
+    "src/sprites/caelum/rest_furniture/CSF3A0.png": "2fdbb6e23672c5ebc66700e4076797742a9412260458807be60060b633a18457",
+    "src/graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8",
+    "src/graphics/ca_period/walls.png": "730713d2fe947e4dc341fafbfe59226c8e7f60b0e946a3768116ce9e52bc2ff1"
+  },
+  "period_revision": 1127
 }

@@ -7,10 +7,10 @@
   "height": 93.333333,
   "radius": 26.666667,
   "materials": {
-    "iron": "models/caelum/tarot/automaton/iron-painted-ramp.png",
-    "brass": "models/caelum/props/stations/ca_station_brass.png",
-    "dark": "models/caelum/props/stash/ca_stash_inside.png",
-    "wood": "models/caelum/props/stations/ca_station_wood.png"
+    "iron": "graphics/ca_period/surfaces.png",
+    "brass": "graphics/ca_period/surfaces.png",
+    "dark": "graphics/ca_period/surfaces.png",
+    "wood": "graphics/ca_period/surfaces.png"
   },
   "painted_shading": {"light_vector": [-0.5, 0.7, 0.4], "center_u": 0.52, "normal_span": 0.33, "face_span": 0.10},
   "geometry": {
@@ -27,8 +27,9 @@
     "shield_center": [27, 48, 10],
     "shield_width": 24,
     "shield_height": 52,
-    "mace_bottom": [-22, 20, 7],
-    "mace_top": [-22, 65, 7],
+    "mace_bottom": [-20, 20, 8],
+    "grip_pitch": 24,
+    "mace_top": [-20, 65, 8],
     "mace_head_radius": 8,
     "segments": 12,
     "joint_rings": 3,

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.112** - 2026-12-24.
+Documentation version: **5.18.113** - 2026-12-24.
+
+## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
+
+Run `python -B assets/generators/period_workshop.py --check` after the historical prop generators. The deterministic source archive under `assets/source/art/workshop_1127` retains 160 project meshes, including one unchanged canteen reference. The output ledger covers all forms, moving pieces and fire states. Meshes use the owned period atlases and the flame texture from #1126. Run the inventory camp and furniture generators with `--output <scratch> --install` after this step. Iron UV selection isolates only the pot and trivet. `generate_tarot_automaton.py --check` covers the 20-frame articulated automaton, including its opposing thumb and mace. No new media dependencies or gameplay rules.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 

@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.112** - 2026-12-24.
+Documentation version: **5.18.113** - 2026-12-24.
+
+Workshop review #1127 includes independent inventory exports and preserves the existing actor ownership, timing and collision.
 
 #1126 restores the two demon studies and matte clothing coverage, with new folklore effects. Native review is pending for CA1126-01.
 
