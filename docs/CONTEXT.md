@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.110** - 2026-12-24.
 
-CA1121-01 pending. CA1119-01 accepted. 5.18.108/#1117 published. 5.18.82–107 accepted 2026-12-22.
+CA1121-01 and CA1119-01 accepted 2026-12-24. 5.18.108/#1117 published. 5.18.82–107 accepted 2026-12-22.
 5.18.79–81 accepted (#1057/59/60). #1063 auto-publishes approvals.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).

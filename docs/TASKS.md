@@ -4,7 +4,7 @@ Documentation version: **5.18.110** - 2026-12-24.
 
 ## 5.18.110 - Character materials (#1121)
 
-Review CA1121-01 in [pending_test.txt](../pending_test.txt). The private gallery compares the original and revised bindings at the same distance and pose. Run `python assets/validation_1121/terminal.py --game <ipk3> --engine <gzdoom.exe> --check` for the automatic capture pass.
+The author approved all seven models in CA1121-01 on 2026-12-24. The private gallery compares the original and revised bindings at the same distance and pose. Run `python assets/validation_1121/terminal.py --game <ipk3> --engine <gzdoom.exe> --check` for the automatic capture pass.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 

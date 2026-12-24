@@ -4,7 +4,7 @@ Documentation version: **5.18.110** - 2026-12-24.
 
 ## 5.18.110 - Character materials (#1121)
 
-On 2026-12-24 the author approved the regional audio and identified mismatched surfaces on Mandinga, both road bandits, Rulo, Caella, Argento and Ronnie. Replaced the single-skin registrations, adapted the stationary demon studies to animation and aligned the hand and sleeve layers with the held weapons. The first gallery probe called GetSpriteIndex outside Actor scope. The corrected room runs in GZDoom 4.14.2. CA1121-01 remains pending.
+On 2026-12-24 the author approved the regional audio and identified mismatched surfaces on Mandinga, both road bandits, Rulo, Caella, Argento and Ronnie. Replaced the single-skin registrations, adapted the stationary demon studies to animation and aligned the hand and sleeve layers with the held weapons. The first gallery probe called GetSpriteIndex outside Actor scope. The corrected room runs in GZDoom 4.14.2. On 2026-12-24 the author confirmed that CA1121-01 (5.18.110, #1121) passed for all seven revised models. This visual approval is separate from the earlier CA1119-01 listening approval.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 
