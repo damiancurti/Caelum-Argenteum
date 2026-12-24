@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.113** - 2026-12-24.
+Documentation version: **5.18.114** - 2026-12-24.
+
+## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
+
+`python -B assets/generators/period_houses.py --check` with Shapely 2.1+ verifies all 1,327 district groups. The new styles in `assets/source/art/period/houses.json` reuse the owned wall and surface atlases. The pale pointed towers and lancets follow the airborne coast horizon. The lower, blue-green domes are an interpretation for the enclosed submerged maps. Roof triangles and lanterns follow each lot. No new lots, interaction actors or external art.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 

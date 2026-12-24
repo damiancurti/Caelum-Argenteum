@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.113** - 2026-12-24.
+Documentation version: **5.18.114** - 2026-12-24.
 
 ## 5.18.110 - Character materials (#1121)
 

@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.113** - 2026-12-24.
+Documentation version: **5.18.114** - 2026-12-24.
+
+Caelith street art in #1128 uses the existing regional plot groups, portals and save bindings. CA1128-01 is open.
 
 Workshop review #1127 includes independent inventory exports and preserves the existing actor ownership, timing and collision.
 

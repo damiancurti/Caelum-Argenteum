@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.113** - 2026-12-24.
+Documentation version: **5.18.114** - 2026-12-24.
+
+## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
+
+On 2026-12-24, generation reproduced 2,327 plots and the same five binding classes. The 83 affected district files cover 83 aerial and 59 submerged homes. Other districts and the existing placement and model bindings compare unchanged. GZDoom 4.14.2 captured six exterior viewpoints per main city, plus an interior and the return to each city. Native Use round trips through portal 0 reached the expected house and street spawn in both CAAT70 and CAAT74. These checks do not cover every doorway or replace author review.
+
+The combined review ran through 104 gallery sections and captured 20 images with 8,975 model files indexed, including legacy and component meshes. No missing catalogue material references were reported. A separate dark-room test with both live actors showed warm and cool illumination on the wall and floor. The Win32 window icon and both executable icons gave identical 32-pixel bitmaps. Windows taskbar grouping with existing pins and combat behavior remain for the author.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 
