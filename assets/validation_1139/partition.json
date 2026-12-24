@@ -1,0 +1,56 @@
+{
+  "after": 660,
+  "before": 392,
+  "groups": {
+    "0": {
+      "area": 439164928.0,
+      "components": 2,
+      "coordinates": 4304,
+      "things": {
+        "18004": 1,
+        "30987": 1
+      }
+    },
+    "25": {
+      "area": 288595968.0,
+      "components": 16,
+      "coordinates": 6682,
+      "things": {
+        "1": 1,
+        "18063": 1,
+        "30950": 1,
+        "30988": 1,
+        "30989": 1,
+        "30990": 1,
+        "30991": 1,
+        "31050": 1,
+        "31051": 1,
+        "31054": 1
+      }
+    },
+    "26": {
+      "area": 184475648.0,
+      "components": 28,
+      "coordinates": 15081,
+      "things": {
+        "1": 160,
+        "31052": 160,
+        "31054": 62
+      }
+    },
+    "28": {
+      "area": 196472832.0,
+      "components": 226,
+      "coordinates": 15986,
+      "things": {
+        "31800": 160
+      }
+    }
+  },
+  "original_sha256": "45bfdbba591b642fd9a2c8c991cd9e9913d9e4158f3e317913efbae0d3df98da",
+  "saves": {
+    "original": "39eb8ac868e6ce846da728c8a16346bc51e80e56f29d6bccd6a6d542e3c6876f",
+    "split": "35497fe4097c8fce72fcfcf3c0b7ef9ca7ee817fa6e74fea2e8fb8a8e9e3c843"
+  },
+  "variant_sha256": "2f6c3ce718b38823ed4a6cf781fd5f10ab4867b07b47f401fc27cff9a7fd28e4"
+}

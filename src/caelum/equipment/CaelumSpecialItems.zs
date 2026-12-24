@@ -34,6 +34,14 @@ class CaelumMagicBox : Inventory
 // en la clase y la ubicacion en la instancia, igual que el resto del sistema.
 class CaelumSpecialInventoryItem : Inventory
 {
+    mixin CaelumWaterMotion;
+
+    override void Tick()
+    {
+        if(WaterLevel>0 && Owner==null)FloatFromBottom();
+        Super.Tick();
+    }
+
     CaelumCompanionHistory CompanionHistory;
     CaelumContaminationState GenericContamination;
     bool InMagicBox;

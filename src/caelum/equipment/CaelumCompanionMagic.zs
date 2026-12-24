@@ -109,7 +109,7 @@ class CaelumCompanionMagic : Object play
         body.Angle=body.AngleTo(Recipient);
         vector3 aim=Recipient.Pos+(0,0,Recipient.Height/2)-body.Pos-(0,0,body.Height*CaelumAttackRules.NPC_MAGIC_LAUNCH_HEIGHT);
         body.Pitch=-VectorAngle(aim.XY.Length(),aim.Z);
-        double accuracy=CaelumCombatAim.Accuracy(body,true);
+        double accuracy=Max(1.,CaelumCombatAim.Accuracy(body,true)*CaelumLighting.Accuracy(body,Recipient));
         double minimum=Weapon.GetMinimumSpreadFor(type,body.CurrentCombatLucidity)*100/accuracy;
         double maximum=Weapon.GetMaximumSpreadFor(type,body.CurrentCombatLucidity)*100/accuracy;
         double chance=CaelumAttackRules.CriticalChance(Weapon.GetBaseCriticalChanceFor(type),

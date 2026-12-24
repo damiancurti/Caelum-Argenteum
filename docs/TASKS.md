@@ -1,18 +1,46 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.113** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+Two local peers passed the admission test. The author confirmed CA1143-01 on 2026-12-24, including cooperative travel. The siege limit is provisional. Do not infer 60 FPS from the admission tests. The #1141 renderer remains separate from the launcher.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+The author confirmed the private CA1141-01 visual check on 2026-12-24. The exact wind cache passed a fresh trace audit, but both frame-time tails and the potential overhead of individual variants still need review. Keep the experimental renderer out of the launcher pending broader camera, lighting, moving-door, cooperative and save/reload coverage. Compare unobstructed repeated sessions under stable load before proposing a larger siege. The measurements do not establish 60 FPS or a new supported actor limit.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+Keep production maps and the existing census. Prioritize a conservative visibility test that respects walls, sector height, portals and models extending beyond their origins. Compare matched frame-time tails, actor placement and image coverage. Further script work should isolate repeated movement planning and reuse stable equipment and altitude inputs. Keep individual movement validity, dynamic obstruction, water, fire, damage and breath transitions. Thermal sampling already staggers by actor. Formation refresh already shares a per-tic result and a leader trail. If the first MAP03 arrival miss recurs, trace the input and capture acknowledgement together before changing door timing. No manual acceptance or release is implied.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+Prioritize the common combat tick, especially the thermal work and the altitude, breathing and recovery checks. Split motion accounting from the scheduled thermal step before optimizing either. Also isolate city geometry and visible props at the ground camera. Retest sustained contact before drawing a capacity conclusion. Keep damage response, resources, collision, individual attacks, offscreen behavior and multiplayer viewpoints intact.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+The author confirmed CA1135-01 on 2026-12-24 for swimming, submerged gear and the unchanged moored boarding point. Reproduce the separate Windows checks with python -B assets/validation_1135/check_pool.py ENGINE IPK3 NEW_OUTPUT_DIRECTORY.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+The author confirmed CA1133-01 on 2026-12-24 for daylight, storm visibility, source placement and adaptation.
+
+## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
+
+CA1128-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 
-CA1127-01 awaits the author's in-world review of siege, household, camp and training art.
+CA1127-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 
-CA1126-01 requires review of live encounters and clothing in gameplay.
+CA1126-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 
-CA1125-01 awaits author review on the Windows desktop. Check the icon, grouped windows and the process display.
+CA1125-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.110a - Agent production guides (#1123)
 

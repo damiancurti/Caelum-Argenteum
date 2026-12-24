@@ -2,6 +2,14 @@
 // consumir una unidad y de crear o refrescar el efecto temporal asociado.
 class CaelumConsumableItem : PowerupGiver
 {
+    mixin CaelumWaterMotion;
+
+    override void Tick()
+    {
+        if(WaterLevel>0 && Owner==null)FloatFromBottom();
+        Super.Tick();
+    }
+
     CaelumCompanionHistory CompanionHistory;
     CaelumContaminationState ContaminationState;
     bool InMagicBox;

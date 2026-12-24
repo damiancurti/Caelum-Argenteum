@@ -4,6 +4,7 @@ class CaelumScenery : Object play
     int Sheet,View,LastDate,LastMinute,LastRegion,LastSeed;
     CaelumWeatherSample Forecast;
     bool SingleLayer;
+    CaelumSunlightMap Sunlight;
 
     void Begin()
     {
@@ -50,7 +51,7 @@ class CaelumScenery : Object play
 
     void Sync(CaelumWeatherState weather)
     {
-        if(View<=0)return;
+        if(View<0)return;
         if(weather==null || weather.SampleMinute<0 || weather.SampleDate<0)return;
         if(LastMinute==weather.SampleMinute && LastDate==weather.SampleDate
             && LastSeed==weather.Seed && LastRegion==weather.Region)return;
@@ -58,6 +59,7 @@ class CaelumScenery : Object play
         LastDate=weather.SampleDate;
         LastSeed=weather.Seed;
         LastRegion=weather.Region;
+        if(View==0 && LastRegion<=0)return;
         let sample=weather.Outside;
         // Sin estación explícita se consulta el pronóstico del mismo atlas, sin tocar la exposición.
         if(sample==null || !sample.Available || sample.DuskHour==sample.DawnHour)
@@ -70,11 +72,16 @@ class CaelumScenery : Object play
             sample=Forecast;
         }
         if(sample.Available)Display(sample,LastMinute/60.);
-        else SetLayers("D","FAIR",false);
+        else if(View>0)SetLayers("D","FAIR",false);
     }
 
     void Display(CaelumWeatherSample sample,double hour)
     {
+        if(sample.DuskHour>sample.DawnHour)
+        {
+            if(Sunlight==null)Sunlight=CaelumSunlightMap.Open();
+            if(Sunlight!=null)Sunlight.Apply(CaelumLightData.Daylight(sample,hour));
+        }
         if(View<=0)return;
         bool night=hour<sample.DawnHour || hour>sample.DuskHour;
         bool twilight=Min(Abs(hour-sample.DawnHour),Abs(hour-sample.DuskHour))<CaelumSceneryData.TWILIGHT;

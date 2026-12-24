@@ -1,0 +1,296 @@
+--- a/src/rendering/hwrenderer/scene/hw_bsp.cpp
++++ b/src/rendering/hwrenderer/scene/hw_bsp.cpp
+@@ -50,6 +50,95 @@
+ #include <immintrin.h>
+ #endif // ARCH_IA32
+ 
++// Caelum #1141. Compute side planes from the actual hardware matrices.
++// The ordinary BSP, portal traversal, automap and collision remain authoritative.
++CVAR(Int, ca_citymask, 3, CVAR_NOSAVE)
++CVAR(Bool, ca_cityreport, false, CVAR_NOSAVE)
++namespace
++{
++struct CityView
++{
++	int mode = 0;
++	int kept = 0, reduced = 0, rejected = 0;
++	double plane[4][4] = {};
++	double floor = 0;
++	bool walls = false;
++	void Start(HWDrawInfo *di)
++	{
++		mode = kept = reduced = rejected = 0;
++		if (!ca_citymask || di->outer || di->Viewpoint.IsOrtho() || di->Viewpoint.IsAllowedOoB()
++			|| di->Level != primaryLevel || di->Level->MapName.CompareNoCase("MAP03")) return;
++		auto pawn = players[consoleplayer].mo;
++		static FName active("CaCityDetail");
++		if (!pawn || !pawn->GetClass()->FindSymbol(active, true) || pawn->IntVar(active) != 1) return;
++		mode = ca_citymask;
++		if (!(mode & 1)) return;
++		for (int axis=0; axis<4; ++axis)
++		{
++			FVector4 pt(0,0,0,0), eye, clip;
++			pt[axis]=1;
++			di->VPUniforms.mViewMatrix.multMatrixPoint(&pt[0], &eye[0]);
++			di->VPUniforms.mProjectionMatrix.multMatrixPoint(&eye[0], &clip[0]);
++			plane[0][axis] = clip.W + clip.X;
++			plane[1][axis] = clip.W - clip.X;
++			plane[2][axis] = clip.W + clip.Y;
++			plane[3][axis] = clip.W - clip.Y;
++		}
++		// Only the verified flat, outdoor Barracas layout is eligible. Keep
++		// the complete half-space above the lowest sector, including sky.
++		walls = false;
++		if (di->Level->sectors.Size() != 392) return;
++		floor = 0;
++		for (auto &sector : di->Level->sectors)
++		{
++			if (sector.floorplane.isSlope() || sector.ceilingplane.isSlope()
++				|| sector.GetTexture(sector_t::floor)==skyflatnum || sector.heightsec) return;
++			floor = std::min(floor, sector.floorplane.Zat0());
++		}
++		walls=true;
++	}
++
++	bool Outside(const line_t *line) const
++	{
++		if (!(mode & 1) || !walls || line->special) return false;
++		for (auto &p : plane)
++		{
++			if (p[1]>0) continue;
++			const double intercept = p[1]*floor + p[3];
++			if (intercept + p[0]*line->v1->fX() + p[2]*line->v1->fY() < -1.0 &&
++				intercept + p[0]*line->v2->fX() + p[2]*line->v2->fY() < -1.0) return true;
++		}
++		return false;
++	}
++
++	bool Outside(const DVector3 &pos, double extent) const
++	{
++		if (!(mode & 1)) return false;
++		for (auto &p : plane)
++		{
++			double high = p[0]*pos.X + p[1]*pos.Z + p[2]*pos.Y + p[3]
++				+ extent*(fabs(p[0])+fabs(p[1])+fabs(p[2]));
++			if (high < -1.0) return true;
++		}
++		return false;
++	}
++};
++thread_local CityView city;
++}
++
++extern FSpriteModelFrame *CaCityTier(FSpriteModelFrame *, int, double, double &);
++bool CaCitySelect(FSpriteModelFrame *&frame, int actual, const DVector3 &pos, const DVector3 &view)
++{
++	if (!city.mode) return true;
++	double extent = 0;
++	auto selected = CaCityTier(frame, actual, (pos-view).LengthSquared(), extent);
++	if (extent == 0) return true;
++	if (city.Outside(pos, extent)) { ++city.rejected; return false; }
++	if ((city.mode & 2) && selected != frame) { frame = selected; ++city.reduced; }
++	else ++city.kept;
++	return true;
++}
++
+ CVAR(Bool, gl_multithread, true, CVAR_ARCHIVE | CVAR_GLOBALCONFIG)
+ 
+ EXTERN_CVAR(Float, r_actorspriteshadowdist)
+@@ -386,7 +475,7 @@
+ 	{
+ 		if (!ispoly) seg->linedef->validcount=validcount;
+ 
+-		if (gl_render_walls)
++		if (gl_render_walls && (ispoly || !city.Outside(seg->linedef)))
+ 		{
+ 			if (multithread)
+ 			{
+@@ -1011,6 +1100,7 @@
+ 
+ void HWDrawInfo::RenderBSP(void *node, bool drawpsprites)
+ {
++	city.Start(this);
+ 	ClearDitherTargets();
+ 	Bsp.Clock();
+ 
+@@ -1029,8 +1119,14 @@
+ 	if (multithread)
+ 	{
+ 		jobQueue.ReleaseAll();
++		// The worker prepares sprites. Transfer a read-only snapshot of
++		// this view and return only counters after the existing join.
++		CityView spriteView = city;
+ 		auto future = renderPool.push([&](int id) {
++			city = spriteView;
+ 			WorkerThread();
++			spriteView = city;
++			city.mode = 0;
+ 		});
+ 		if (Viewpoint.IsOrtho() && ((Level->flags3 & LEVEL3_NOFOGOFWAR) || !r_radarclipper)) RenderOrthoNoFog();
+ 		else RenderBSPNode(node);
+@@ -1039,6 +1135,9 @@
+ 		Bsp.Unclock();
+ 		MTWait.Clock();
+ 		future.wait();
++		city.kept += spriteView.kept;
++		city.reduced += spriteView.reduced;
++		city.rejected += spriteView.rejected;
+ 		MTWait.Unclock();
+ 	}
+ 	else
+@@ -1048,6 +1147,17 @@
+ 		Bsp.Unclock();
+ 	}
+ 
++	if (ca_cityreport && !outer && Level == primaryLevel)
++	{
++		static int last = -1;
++		if (last != Level->time && Level->time % TICRATE == 0)
++		{
++			last = Level->time;
++			Printf("CITY1141 %d %d %d %d %d\n", last, city.mode, city.kept, city.reduced, city.rejected);
++		}
++	}
++	city.mode=0;
++
+ 	// Make rendered targets set dither transparency flags on level geometry for next pass
+ 	// Can't do this inside DoSubsector() because both Trace() and P_CheckSight() affect 'validcount' global variable
+ 	for (int ii = 0; ii < MAXDITHERACTORS; ii++)
+--- a/src/rendering/hwrenderer/scene/hw_sprites.cpp
++++ b/src/rendering/hwrenderer/scene/hw_sprites.cpp
+@@ -853,6 +853,16 @@
+ 	}
+ 
+ 	modelframe = isPicnumOverride ? nullptr : FindModelFrame(thing, spritenum, thing->frame, !!(thing->flags & MF_DROPPED));
++	extern bool CaCitySelect(FSpriteModelFrame *&, int, const DVector3 &, const DVector3 &);
++	if (modelframe && !thruportal && !isSpriteShadow && sprscale.X == 1)
++	{
++		if (!thing->modelData && sprscale.Y == 1 && !CaCitySelect(modelframe, -1, thingpos, vp.Pos)) return;
++		if (thing->modelData && sprscale.Y <= 1.2 && sprscale.Y > 0 && thing->modelData->models.Size() == 1)
++		{
++			int actual = thing->modelData->models[0].modelID;
++			if (actual >= 0 && !CaCitySelect(modelframe, actual, thingpos, vp.Pos)) return;
++		}
++	}
+ 	modelframeflags = modelframe ? modelframe->getFlags(thing->modelData) : 0;
+ 
+ 	// Too close to the camera. This doesn't look good if it is a sprite.
+--- a/src/r_data/models.cpp
++++ b/src/r_data/models.cpp
+@@ -552,8 +552,17 @@
+ 	return boneData;
+ }
+ 
++#include <unordered_map>
++static std::unordered_map<const FSpriteModelFrame *, int> townOverrides;
++
+ static inline void RenderModelFrame(FModelRenderer *renderer, int i, const FSpriteModelFrame *smf, DActorModelData* modelData, const CalcModelFrameInfo &frameinfo, ModelDrawInfo &drawinfo, bool is_decoupled, double tic, FTranslationID translation, int &boneStartingPosition, bool &evaluatedSingle)
+ {
++	// Only these private copies override a static facade selected at spawn.
++	if (i==0 && modelData && !townOverrides.empty())
++	{
++		auto replacement=townOverrides.find(smf);
++		if (replacement!=townOverrides.end()) drawinfo.modelid=replacement->second;
++	}
+ 	FModel * mdl = Models[drawinfo.modelid];
+ 	auto tex = drawinfo.skinid.isValid() ? TexMan.GetGameTexture(drawinfo.skinid, true) : nullptr;
+ 	mdl->BuildVertexBuffer(renderer);
+@@ -617,6 +626,90 @@
+ //===========================================================================
+ 
+ void ParseModelDefLump(int Lump);
++
++// Each entry covers one static mesh with its original placement and materials.
++// This table is built once per resource initialization, never per actor.
++struct CityTier
++{
++	FSpriteModelFrame mid, far;
++	double extent, nearDistance, farDistance;
++};
++static std::unordered_map<FSpriteModelFrame *, CityTier> cityTiers;
++static std::unordered_map<int, CityTier> townTiers;
++static FSpriteModelFrame *townBase = nullptr;
++
++FSpriteModelFrame *CaCityTier(FSpriteModelFrame *frame, int actual, double distance2, double &extent)
++{
++	CityTier *choice;
++	if (actual >= 0)
++	{
++		if (frame != townBase) return frame;
++		auto it = townTiers.find(actual);
++		if (it == townTiers.end()) return frame;
++		choice = &it->second;
++	}
++	else
++	{
++		auto it = cityTiers.find(frame);
++		if (it == cityTiers.end()) return frame;
++		choice = &it->second;
++	}
++	auto &tier = *choice;
++	extent = tier.extent;
++	if (distance2 >= tier.farDistance*tier.farDistance) return &tier.far;
++	if (distance2 >= tier.nearDistance*tier.nearDistance) return &tier.mid;
++	return frame;
++}
++
++static void InitCityTiers()
++{
++	cityTiers.clear();
++	townBase = nullptr;
++	townTiers.clear();
++	townOverrides.clear();
++	int lump = fileSystem.CheckNumForFullName("caelum/data/citydetail.txt");
++	if (lump < 0) return;
++	FScanner sc(lump);
++	while (sc.GetString())
++	{
++		FString path = sc.String;
++		sc.MustGetString(); FString binding = sc.String;
++		bool town = binding != path;
++		sc.MustGetString(); FString mid = sc.String;
++		sc.MustGetString(); FString far = sc.String;
++		sc.MustGetFloat(); double radius = sc.Float;
++		sc.MustGetFloat(); double distance = sc.Float;
++		sc.MustGetFloat(); double limit = sc.Float;
++		if (radius <= 0 || distance <= 0 || limit < distance) continue;
++		for (auto &frame : SpriteModelFrames)
++		{
++			if (frame.isVoxel || frame.modelIDs.Size() == 0 || frame.modelframes.Size() == 0
++				|| frame.modelIDs[0] < 0 || frame.modelframes[0] != 0
++				|| frame.xscale != 1 || frame.yscale != 1 || frame.zscale != 1
++				|| frame.xoffset || frame.yoffset || frame.zoffset
++				|| Models[frame.modelIDs[0]]->mFileName.CompareNoCase(binding)) continue;
++			bool extra=false;
++			for (unsigned j=1; j<frame.modelIDs.Size(); ++j) if (frame.modelIDs[j]>=0) extra=true;
++			if (extra) continue;
++			int a = FindModel(nullptr, mid.GetChars(), true);
++			int b = FindModel(nullptr, far.GetChars(), true);
++			if (a<0 || b<0) continue;
++			int actual = town ? int(FindModel(nullptr, path.GetChars(), true)) : -1;
++			if (town && actual < 0) continue;
++			auto &out = town ? townTiers[actual] : cityTiers[&frame];
++			if (town)
++			{
++				townBase = &frame;
++				townOverrides[&out.mid] = a;
++				townOverrides[&out.far] = b;
++			}
++			out.mid=frame; out.far=frame;
++			out.mid.modelIDs[0]=a; out.far.modelIDs[0]=b;
++			out.extent=radius; out.nearDistance=distance+radius; out.farDistance=limit+radius;
++		}
++	}
++	Printf("Caelum city detail: %zu bindings, %zu variants\n", cityTiers.size(), townTiers.size());
++}
+ 
+ void InitModels()
+ {
+@@ -688,6 +781,7 @@
+ 		ParseModelDefLump(Lump);
+ 	}
+ 
++	InitCityTiers();
+ 	// create a hash table for quick access
+ 	SpriteModelHash.Resize(SpriteModelFrames.Size ());
+ 	memset(SpriteModelHash.Data(), 0xff, SpriteModelFrames.Size () * sizeof(int));
