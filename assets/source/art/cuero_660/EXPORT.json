@@ -11,9 +11,9 @@
     "assets/generators/generate_cuero_model.py": "4d02f514cccfeacf51f53b500ff01772acba1e61daabde38cec794fa0352f819",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "98a8b1b5d02fe76986bb55440e52998d0b10a540c2e305fab893ba209b7b2c9a",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "d1fe9b6dcf96cd2e03878f5a65474294267dedc846233b074c84ae29490bafe9",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
-    "assets/source/art/cuero_660/ANIMATION.json": "091926e191fd9b5db9fbf674017293c594baa4aa411e9ee4315afcfff2f84fca",
+    "assets/source/art/cuero_660/ANIMATION.json": "f65b86eabd90984f2b336b8ebd7657cb7d2d9148115af698751dfd6055f75297",
     "assets/generators/generate_cuero_combat_model.py": "2e6d9c05fd965ce39cac89fd3327d8f9fb8c88b2bd0a4bcb107e4f6ed0ad897b"
   },
   "inherited_defaults": {

@@ -789,7 +789,7 @@
     }
   },
   "source_sha256": {
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "98a8b1b5d02fe76986bb55440e52998d0b10a540c2e305fab893ba209b7b2c9a",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "d1fe9b6dcf96cd2e03878f5a65474294267dedc846233b074c84ae29490bafe9",
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/45_cachiru.png": "a4ffc47561bbf59ae27f9475df049c637f4d42b8cc472718adc3ab4c5a000932",
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/46_kakuy.png": "fbda2ce6d5b436375b731acd720aba64b97b8b3361c202260549e6109dd89c10",
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/58_kelenken.png": "98a879aa33fc48c044abf7fe00bf5d33ca9311aa774e032d8db881413fe59da2",
