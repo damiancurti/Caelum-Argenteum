@@ -753,8 +753,8 @@
     },
     {
       "path": "sounds/caelum/regional/viuda/death.wav",
-      "sha256": "85c8f36c12ce740b79d422b2aad26cdb8d4d016e094aeb7f8ab5e7ebe296cf8b",
-      "bytes": 144044,
+      "sha256": "27b8a60d16406e36736c2b2ee3b09b483d51ef158686bbe24e188901817a8131",
+      "bytes": 122924,
       "aliases": [
         "caelum/regional/viuda/death"
       ],
@@ -765,7 +765,7 @@
       "group": "death",
       "source_seconds": [
         1.33,
-        2.83
+        2.61
       ]
     },
     {
@@ -974,8 +974,8 @@
     },
     {
       "path": "sounds/caelum/regional/witch/attack_1.wav",
-      "sha256": "46c85556f519d6ae4ba1df2121ebbf87d63719cef8c4b0dea826e8c6f249259b",
-      "bytes": 150764,
+      "sha256": "65297b6df439653af2b21dfbfe9dcddd6a66438222bd03a04291d2e82fc53d81",
+      "bytes": 119084,
       "aliases": [
         "caelum/regional/witch/attack_1"
       ],
@@ -986,7 +986,7 @@
       "group": "attack",
       "source_seconds": [
         4.15,
-        5.72
+        5.39
       ]
     },
     {
@@ -1008,8 +1008,8 @@
     },
     {
       "path": "sounds/caelum/regional/witch/pain_1.wav",
-      "sha256": "85f556e629dd1450880178e78252ce202abd0585ae1d8934e4d21c0764111630",
-      "bytes": 22124,
+      "sha256": "225aa0d9146f046d3b877e4b6a23b3aa58f5487810e328b31a24884a5fd87725",
+      "bytes": 52844,
       "aliases": [
         "caelum/regional/witch/pain_1"
       ],
@@ -1019,14 +1019,14 @@
       "profile": "witch",
       "group": "pain",
       "source_seconds": [
-        5.97,
-        6.2
+        5.41,
+        5.96
       ]
     },
     {
       "path": "sounds/caelum/regional/witch/pain_2.wav",
-      "sha256": "36747a51b235d84a56a5791d368d8c095dd4fc24ae8655e73c2c0a03303c57b4",
-      "bytes": 41324,
+      "sha256": "c29f1a50e7d119a28dbf999fa652075911cf869145c52096459c849ea1a46141",
+      "bytes": 79724,
       "aliases": [
         "caelum/regional/witch/pain_2"
       ],
@@ -1036,8 +1036,8 @@
       "profile": "witch",
       "group": "pain",
       "source_seconds": [
-        70.92,
-        71.35
+        107.1,
+        107.93
       ]
     },
     {
@@ -1399,8 +1399,8 @@
     },
     {
       "path": "sounds/caelum/regional/outlaw/attack_1.wav",
-      "sha256": "331d3d52b8e95e8a6f868453101b18af10abcfb630544a6e8b16cc60bb910cac",
-      "bytes": 80684,
+      "sha256": "34de962e2c4ac18364048d75b8d6f9a18c2e4bf724fa44cf3a6e1ec0345e3702",
+      "bytes": 27884,
       "aliases": [
         "caelum/regional/outlaw/attack_1"
       ],
@@ -1410,8 +1410,8 @@
       "profile": "outlaw",
       "group": "attack",
       "source_seconds": [
-        32.68,
-        33.52
+        23.96,
+        24.25
       ]
     },
     {
@@ -1705,8 +1705,8 @@
     },
     {
       "path": "sounds/caelum/regional/guard/attack_1.wav",
-      "sha256": "10e0c783db50eb05370f32ad7d4ced4703dd1184d8445e504c76b95430de97a3",
-      "bytes": 72044,
+      "sha256": "b97600cebc56302ac719e3a4abce7cfbece0d335d64fa3ebf48a479bd5af77de",
+      "bytes": 52844,
       "aliases": [
         "caelum/regional/guard/attack_1"
       ],
@@ -1716,8 +1716,8 @@
       "profile": "guard",
       "group": "attack",
       "source_seconds": [
-        6.91,
-        7.66
+        9.4,
+        9.95
       ]
     },
     {
@@ -1739,8 +1739,8 @@
     },
     {
       "path": "sounds/caelum/regional/guard/pain_1.wav",
-      "sha256": "496d6fd1dbae98a1cfb652b45e20100dc4b68f49c79cd73ddd311bd27a0478d9",
-      "bytes": 62444,
+      "sha256": "dc53beb0fa742803792f49a482982678604674c3411f7d08cc7b23bef0174ca9",
+      "bytes": 79724,
       "aliases": [
         "caelum/regional/guard/pain_1"
       ],
@@ -1750,8 +1750,8 @@
       "profile": "guard",
       "group": "pain",
       "source_seconds": [
-        4.76,
-        5.41
+        64.85,
+        65.68
       ]
     },
     {
