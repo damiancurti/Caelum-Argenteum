@@ -29,9 +29,9 @@ Read a selected inclusive line range from the original:
 python build_document_index.py read SYSTEMS.md 3643 3676
 ```
 
-## [ASSETS.md](ASSETS.md) - 104481 words
+## [ASSETS.md](ASSETS.md) - 104501 words
 
-SHA-256: `6c448db50c47a1b9b888089a4967f628f2c8f3bc619c6c80efacc52642c76eaf`
+SHA-256: `fd4baa27aeff0855e0be536bfa95a8172cd085051933de452ce0f5215ac74a19`
 
 - Lines 1-4 - [Caelum Argenteum — Audio and art](ASSETS.md#caelum-argenteum--audio-and-art) - context: -
 - Lines 5-8 - `5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)` - context: Caelum Argenteum — Audio and art
@@ -573,9 +573,9 @@ SHA-256: `faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a`
 - Lines 476-543 - [Private 4.14.2 native candidate and presentation capture (#435)](GZDOOM_DEVELOPMENT.md#private-4142-native-candidate-and-presentation-capture-435) - context: GZDoom development guide — Caelum Argenteum
 - Lines 544-565 - [Repeating the Barracas subsystem comparison (#1010)](GZDOOM_DEVELOPMENT.md#repeating-the-barracas-subsystem-comparison-1010) - context: GZDoom development guide — Caelum Argenteum > Private 4.14.2 native candidate and presentation capture (#435)
 
-## [HISTORY.md](HISTORY.md) - 337748 words
+## [HISTORY.md](HISTORY.md) - 337761 words
 
-SHA-256: `aa39424a148ea03392196915b4039b941423666cde81de3cd4e20657575b83e9`
+SHA-256: `8bfc0a379c024dbead1fc77ff6d96a73e5e6859b6531d079d16206711b9f4e2b`
 
 - Lines 1-4 - [Caelum Argenteum — Consolidated history](HISTORY.md#caelum-argenteum--consolidated-history) - context: -
 - Lines 5-8 - `5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)` - context: Caelum Argenteum — Consolidated history
@@ -3548,6 +3548,6 @@ SHA-256: `0f1a58dfbbe90237b960edf474de0856e6927a9110c7fb944980b3eaac5d3565`
 - Lines 6864-6876 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "6c448db50c47a1b9b888089a4967f628f2c8f3bc619c6c80efacc52642c76eaf", "words": 104481}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "aa39424a148ea03392196915b4039b941423666cde81de3cd4e20657575b83e9", "words": 337748}, {"path": "KNOWN_PITFALLS.md", "sha256": "d9f15995e730428077fc963082c8f2c10c722697ac8deb736141737a6501544a", "words": 72779}, {"path": "MAP01.txt", "sha256": "7397280a000dda21532e43d800b7e1cb60cfa7754971b5aa6f33e326937ebf28", "words": 43317}, {"path": "PROJECT.md", "sha256": "6c89804a591c895107e4c0722a38de05650ccda351a190fba8b4e297c7d8ddbc", "words": 92951}, {"path": "SYSTEMS.md", "sha256": "fa447ff7d2e0cf387a1ffcce4374ba82e6de926b49c47d038036230c0760117a", "words": 181193}, {"path": "TASKS.md", "sha256": "0f1a58dfbbe90237b960edf474de0856e6927a9110c7fb944980b3eaac5d3565", "words": 55905}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "fd4baa27aeff0855e0be536bfa95a8172cd085051933de452ce0f5215ac74a19", "words": 104501}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "8bfc0a379c024dbead1fc77ff6d96a73e5e6859b6531d079d16206711b9f4e2b", "words": 337761}, {"path": "KNOWN_PITFALLS.md", "sha256": "d9f15995e730428077fc963082c8f2c10c722697ac8deb736141737a6501544a", "words": 72779}, {"path": "MAP01.txt", "sha256": "7397280a000dda21532e43d800b7e1cb60cfa7754971b5aa6f33e326937ebf28", "words": 43317}, {"path": "PROJECT.md", "sha256": "6c89804a591c895107e4c0722a38de05650ccda351a190fba8b4e297c7d8ddbc", "words": 92951}, {"path": "SYSTEMS.md", "sha256": "fa447ff7d2e0cf387a1ffcce4374ba82e6de926b49c47d038036230c0760117a", "words": 181193}, {"path": "TASKS.md", "sha256": "0f1a58dfbbe90237b960edf474de0856e6927a9110c7fb944980b3eaac5d3565", "words": 55905}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 
