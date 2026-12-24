@@ -1,13 +1,13 @@
 Model CaelumRulo
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "rulo.md3"
-    Skin 0 "rulo.png"
     Scale 0.934664 0.934664 0.934664
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w7_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w7_1.png"
     FrameIndex RUID A 0 0
     FrameIndex RUID A 1 0
@@ -61,14 +61,14 @@ Model CaelumRulo
 
 Model CaelumStandalonePlayer
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "rulo.md3"
-    Skin 0 "rulo.png"
     Scale 0.934664 0.934664 0.934664
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w7_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w7_1.png"
     FrameIndex RUID A 0 0
     FrameIndex RUID A 1 0
@@ -122,14 +122,14 @@ Model CaelumStandalonePlayer
 
 Model CaelumPassiveRulo
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "rulo.md3"
-    Skin 0 "rulo.png"
     Scale 0.934664 0.934664 0.934664
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w7_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w7_1.png"
     FrameIndex RUID A 0 0
     FrameIndex RUID A 1 0
@@ -183,14 +183,14 @@ Model CaelumPassiveRulo
 
 Model CaelumCaella
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "caella.md3"
-    Skin 0 "caella.png"
     Scale 0.711891 0.711891 0.711891
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w1_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w1_1.png"
     FrameIndex CAID A 0 0
     FrameIndex CAID A 1 0
@@ -244,14 +244,14 @@ Model CaelumCaella
 
 Model CaelumStandalonePlayer
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "caella.md3"
-    Skin 0 "caella.png"
     Scale 0.711891 0.711891 0.711891
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w1_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w1_1.png"
     FrameIndex CAID A 0 0
     FrameIndex CAID A 1 0
@@ -305,14 +305,14 @@ Model CaelumStandalonePlayer
 
 Model CaelumPassiveCaella
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "caella.md3"
-    Skin 0 "caella.png"
     Scale 0.711891 0.711891 0.711891
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w1_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w1_1.png"
     FrameIndex CAID A 0 0
     FrameIndex CAID A 1 0
@@ -366,14 +366,14 @@ Model CaelumPassiveCaella
 
 Model CaelumRonnie
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "ronnie.md3"
-    Skin 0 "ronnie.png"
     Scale 0.872721 0.872721 0.872721
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w0_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w0_1.png"
     FrameIndex ROID A 0 0
     FrameIndex ROID A 1 0
@@ -427,14 +427,14 @@ Model CaelumRonnie
 
 Model CaelumStandalonePlayer
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "ronnie.md3"
-    Skin 0 "ronnie.png"
     Scale 0.872721 0.872721 0.872721
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w0_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w0_1.png"
     FrameIndex ROID A 0 0
     FrameIndex ROID A 1 0
@@ -488,14 +488,14 @@ Model CaelumStandalonePlayer
 
 Model CaelumPassiveRonnie
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "ronnie.md3"
-    Skin 0 "ronnie.png"
     Scale 0.872721 0.872721 0.872721
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w0_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w0_1.png"
     FrameIndex ROID A 0 0
     FrameIndex ROID A 1 0
@@ -549,14 +549,14 @@ Model CaelumPassiveRonnie
 
 Model CaelumScheduledWorker
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "ronnie.md3"
-    Skin 0 "ronnie.png"
     Scale 0.872721 0.872721 0.872721
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w0_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w0_1.png"
     FrameIndex ROID A 0 0
     FrameIndex ROID A 1 0
@@ -610,14 +610,14 @@ Model CaelumScheduledWorker
 
 Model CaelumArgento
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "argento.md3"
-    Skin 0 "argento.png"
     Scale 0.883017 0.883017 0.883017
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w8_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w8_1.png"
     FrameIndex ARID A 0 0
     FrameIndex ARID A 1 0
@@ -671,14 +671,14 @@ Model CaelumArgento
 
 Model CaelumStandalonePlayer
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "argento.md3"
-    Skin 0 "argento.png"
     Scale 0.883017 0.883017 0.883017
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w8_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w8_1.png"
     FrameIndex ARID A 0 0
     FrameIndex ARID A 1 0
@@ -732,14 +732,14 @@ Model CaelumStandalonePlayer
 
 Model CaelumPassiveArgento
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "argento.md3"
-    Skin 0 "argento.png"
     Scale 0.883017 0.883017 0.883017
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w8_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w8_1.png"
     FrameIndex ARID A 0 0
     FrameIndex ARID A 1 0
@@ -793,14 +793,14 @@ Model CaelumPassiveArgento
 
 Model CaelumDiagnosticNonExplosiveShooter
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "argento.md3"
-    Skin 0 "argento.png"
     Scale 0.883017 0.883017 0.883017
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w8_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w8_1.png"
     FrameIndex ARID A 0 0
     FrameIndex ARID A 1 0
@@ -854,14 +854,14 @@ Model CaelumDiagnosticNonExplosiveShooter
 
 Model CaelumDiagnosticExplosiveShooter
 {
-    Path "models/caelum/residents"
+    Path "models/caelum/cast"
     Model 0 "argento.md3"
-    Skin 0 "argento.png"
     Scale 0.883017 0.883017 0.883017
     CorrectPixelStretch
     DontCullBackFaces
-    Path "models/caelum/players/gear"
+    Path "models/caelum/held/players"
     Model 1 "w8_1.md3"
+    Path "models/caelum/players/gear"
     Skin 1 "w8_1.png"
     FrameIndex ARID A 0 0
     FrameIndex ARID A 1 0

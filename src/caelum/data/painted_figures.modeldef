@@ -3699,9 +3699,8 @@ Model CaelumPortDefender {
     FrameIndex Z1O8 Q 0 28
 }
 Model CaelumTravelBandit {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_blade.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces
@@ -3737,9 +3736,8 @@ Model CaelumTravelBandit {
     FrameIndex Z1P3 Z 0 15
 }
 Model CaelumTravelBandit {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_rifle.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces
@@ -3758,9 +3756,8 @@ Model CaelumTravelBandit {
     FrameIndex Z1P0 E 0 26
 }
 Model CaelumTravelCarbineBandit {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_rifle.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces

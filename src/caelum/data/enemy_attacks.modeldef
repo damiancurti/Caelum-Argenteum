@@ -1347,7 +1347,7 @@ Model CaelumBestiary017
 
 Model CaelumMandinga
 {
-    Path "models/caelum/enemy_attacks"
+    Path "models/caelum/cast"
     Model 0 "mandinga.md3"
     CorrectPixelStretch
     DontCullBackFaces

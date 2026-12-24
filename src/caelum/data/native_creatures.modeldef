@@ -1,8 +1,7 @@
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "miida.md3"
-    Skin 0 "miida.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIID A 0 0
@@ -10,9 +9,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mdbra.md3"
-    Skin 0 "mdbra.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MDBR A 0 0
@@ -20,9 +18,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mdbrb.md3"
-    Skin 0 "mdbrb.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MDBR B 0 0
@@ -30,9 +27,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mdbrc.md3"
-    Skin 0 "mdbrc.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MDBR C 0 0
@@ -40,9 +36,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mdbrd.md3"
-    Skin 0 "mdbrd.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MDBR D 0 0
@@ -50,9 +45,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "miidb.md3"
-    Skin 0 "miidb.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIID B 0 0
@@ -60,9 +54,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mirna.md3"
-    Skin 0 "mirna.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIRN A 0 0
@@ -70,9 +63,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mirnb.md3"
-    Skin 0 "mirnb.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIRN B 0 0
@@ -80,9 +72,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mirnc.md3"
-    Skin 0 "mirnc.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIRN C 0 0
@@ -90,9 +81,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mirnd.md3"
-    Skin 0 "mirnd.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIRN D 0 0
@@ -100,9 +90,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "miwka.md3"
-    Skin 0 "miwka.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIWK A 0 0
@@ -110,9 +99,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "miwkb.md3"
-    Skin 0 "miwkb.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MIWK B 0 0
@@ -120,9 +108,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndga.md3"
-    Skin 0 "mndga.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG A 0 0
@@ -130,9 +117,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgb.md3"
-    Skin 0 "mndgb.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG B 0 0
@@ -140,9 +126,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgc.md3"
-    Skin 0 "mndgc.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG C 0 0
@@ -150,9 +135,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgd.md3"
-    Skin 0 "mndgd.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG D 0 0
@@ -160,9 +144,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndge.md3"
-    Skin 0 "mndge.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG E 0 0
@@ -170,9 +153,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgf.md3"
-    Skin 0 "mndgf.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG F 0 0
@@ -180,9 +162,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgg.md3"
-    Skin 0 "mndgg.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG G 0 0
@@ -190,9 +171,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgh.md3"
-    Skin 0 "mndgh.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG H 0 0
@@ -200,9 +180,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgi.md3"
-    Skin 0 "mndgi.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG I 0 0
@@ -210,9 +189,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgj.md3"
-    Skin 0 "mndgj.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG J 0 0
@@ -220,9 +198,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgk.md3"
-    Skin 0 "mndgk.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG K 0 0
@@ -230,9 +207,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "mndgl.md3"
-    Skin 0 "mndgl.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex MNDG L 0 0
@@ -240,9 +216,8 @@ Model CaelumMandinga
 
 Model CaelumMandinga
 {
-    Path "models/caelum/creatures/mandinga"
+    Path "models/caelum/cast"
     Model 0 "slmda.md3"
-    Skin 0 "slmda.png"
     CorrectPixelStretch
     DontCullBackFaces
     FrameIndex SLMD A 0 0
