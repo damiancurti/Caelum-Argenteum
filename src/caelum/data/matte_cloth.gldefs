@@ -1,0 +1,14 @@
+material texture "models/caelum/rig/b0.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b1.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b2.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b3.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b4.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_rustic.fp" }
+material texture "models/caelum/rig/b5.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_rustic.fp" }
+material texture "models/caelum/rig/b6.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b7.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b8.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b9.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b10.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b11.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b12.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }
+material texture "models/caelum/rig/b13.png" { texture weaveTex "models/caelum/rig/weave46.png" shader "shaders/caelum/matte_shirt.fp" }

@@ -1,0 +1,5 @@
+street,unit,wait_tics,instrumented,arrivals,interior,inside_x,inside_y,return_map,return_x,return_y,failure
+MAP03,0,145,0,0,,,,,,,arrival at MAP03 expected CAH000
+CABAPLAN,0,145,0,2,UH04000,-20469.000,-10697.000,CABAPLAN,-20432.000,-10606.000,
+MAP03,0,238,1,2,CAH000,-21088.000,-12416.000,MAP03,-1568.000,-4352.000,
+MAP03,0,145,0,2,CAH000,-21088.000,-12416.000,MAP03,-1568.000,-4352.000,

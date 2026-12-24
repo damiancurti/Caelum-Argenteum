@@ -1,6 +1,6 @@
 # AGENTS.md — Caelum Argenteum
 
-Documentation version: **5.18.109** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
 
 Startup guide for AI agents and human contributors. This file describes **how
 to work** on the project, not what balance or design it contains. Balance
@@ -37,8 +37,9 @@ are optional editing utilities; their outputs are already in `src/`.
 | Understand the project, premises, roadmap, status, and current validation | `docs/PROJECT.md` |
 | Game rules: controls, combat, crafting, economy, Box, survival, dialogue | `docs/SYSTEMS.md` |
 | Story, canon, MAP01 specification, and implementation boundaries | `docs/MAP01.txt` |
-| Audio, art, first-person views, attributions, and generators | `docs/ASSETS.md` |
-| Artistic brief before generating/editing sprites; faces, hair, palettes and visual review | `docs/SPRITE_ART_DIRECTION.md` |
+| Audio, art, first-person views, attributions and generators | `docs/ASSETS.md` |
+| Before preparing enemy effects in Suno, check prompts, recording coverage and the single WAV download per enemy | [ASSETS — Suno enemy effects](docs/ASSETS.md#suno-enemy-effects) |
+| Before changing models, materials, animation, creator previews or sprites, read the relevant art direction and review criteria | [SPRITE_ART_DIRECTION — 3D checks](docs/SPRITE_ART_DIRECTION.md#approved-3d-reference-checks) |
 | History of decisions and previous documents | `docs/HISTORY.md` |
 | Installation, build, and summarized status | `README.md` |
 | Quick summary before reading the rest | `docs/CONTEXT.md` |
@@ -141,7 +142,7 @@ Premises 11 to 20 were added on request by the author.
 
 The author requires accepted performance improvements to be integrated into
 normal gameplay and activated automatically when the entire map contains at
-least 500 living combatants, including offscreen bodies. Keep the threshold
+least 200 living combatants, including offscreen bodies. Keep the threshold
 definition in SYSTEMS and its shared runtime constant authoritative. Isolated
 diagnostic prototypes remain useful evidence; they are not a completed
 production delivery. Apply each optimization to the subsystem it supports;
@@ -155,8 +156,11 @@ On 2026-10-17, under #318, the author rejected the 6,000-simultaneous-attacker
 scale for the game and instructed that it never be tested again. Do not rerun
 the retired 6,000-attacker city or 6,000/1,000 flat stress cases. Preserve their
 historical evidence without treating old reproduction scripts as authorization.
-Current approved comparisons use peaceful scenes and 1,000 attackers against
-600 defenders. This is a diagnostic scope, not an invented production army cap.
+Under #1143 the author set a provisional siege admission ceiling of 500
+simultaneous living combatants across both sides including players. Keep
+offscreen fighters in the census and equipment outside it. Use peaceful scenes
+and sieges up to that ceiling for current comparisons. The previous 1,000 versus
+600 comparisons are historical. Preserve existing saves and unspent reserves.
 
 The author made performance a standing engineering priority on 2026-10-17
 (#318). Apply the measurement and large-map lessons in
@@ -176,7 +180,7 @@ emitter or recipient. Exceptions are narrow: document the correctness need,
 trigger/frequency, population bound, ownership and measured worst-case cost.
 Initialization, save migration and shared censuses are candidates for justified
 exceptions, not automatic exemptions. Review existing scans in affected code;
-preserve required offscreen behavior and the authoritative >=500 census rule.
+preserve required offscreen behavior and the authoritative >=200 census rule.
 Hiding actors from the renderer does not authorize ignoring their gameplay.
 
 ### Patch workflow

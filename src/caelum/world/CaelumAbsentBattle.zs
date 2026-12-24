@@ -647,6 +647,7 @@ class CaelumAbsentBattle : Object play
     void Capture(CaelumSiegeEncounter encounter,CaelumPlayer user,double at=-1)
     {
         if(Away || encounter==null || user==null)return;
+        AwaySlots=null;
         self.Encounter=encounter;SourceMap=level.MapName;Stamp=at>=0?at:CaelumContaminationAbsence.Clock(user,SourceMap);
         Weather.Clear();
         Observer=user;
@@ -818,8 +819,12 @@ class CaelumAbsentBattle : Object play
     {
         let port=CaelumPortSiege(Encounter);
         if(!ScheduleWaiting || port==null)return;
-        ScheduleWaiting=false;
+        RefreshSlots();
         if(!port.SiegeStarted)port.Deploy(true,ScheduledCivil);
+        // Si ya no cabía el comandante, la ciudad reintenta en Tick al volver.
+        // No dejar al cargador esperando indefinidamente la misma fecha.
+        ScheduleWaiting=false;
+        if(!port.SiegeStarted)return;
         // Spawn difiere PostBeginPlay; el resumen necesita el perfil real ya
         // inicializado. Las guardas impiden duplicarlo en el siguiente tic.
         for(int i=0;i<port.Attackers.Size();i++)
@@ -832,16 +837,44 @@ class CaelumAbsentBattle : Object play
         SimulationTime=Stamp;Fraction=0;
     }
 
+    // El resumen puede procesar muchas rondas dentro de un único tic de motor.
+    // La primera ronda reconstruye el saldo tras cargar o viajar. Las siguientes
+    // aprovechan el recorrido de cierre que ya actualiza cada fila participante.
+    transient CaelumSiegeSlots AwaySlots;
+    void RefreshSlots()
+    {
+        if(AwaySlots!=null)return;
+        let port=CaelumPortSiege(Encounter);
+        if(port==null || !CaelumHouseHub.IsCity(port))return;
+        AwaySlots=new("CaelumSiegeSlots");
+        ResetSlots();
+        for(int i=0;i<Rows.Size();i++)CountSlot(Rows[i]);
+    }
+    void ResetSlots()
+    {
+        if(AwaySlots==null)return;
+        let pop=CaelumPopulationState.Get();
+        AwaySlots.Reset(pop!=null && pop.SiegeSlots!=null ? pop.SiegeSlots.Outside : 0);
+    }
+    void CountSlot(CaelumAbsentCombatant row)
+    {
+        if(AwaySlots==null || !row.Alive())return;
+        if(row.Body is "CaelumPortDefender")AwaySlots.Guards++;
+        else AwaySlots.Raiders++;
+    }
+
     void DeployResidents(double seconds)
     {
         let port=CaelumPortSiege(Encounter);
         if(port==null || !port.SiegeStarted || !CaelumHouseHub.IsCity(port))return;
         let roster=CaelumHouseResidents.Get();if(roster==null || !roster.DeploymentPending)return;
+        if(port.BattleResolved()){roster.DeploymentPending=false;return;}
         DeploymentTicFraction+=seconds*TICRATE;
         int attempts=int(DeploymentTicFraction+0.000000001);
         DeploymentTicFraction=Max(0,DeploymentTicFraction-attempts);
         for(int i=0;i<attempts && roster.DeploymentPending;i++)
         {
+            if(AwaySlots!=null && AwaySlots.Available(false)==0)break;
             let body=roster.DeploymentOpportunity(port,SimulationTime,true);
             if(body==null)continue;
             let row=Add(body,true);
@@ -867,6 +900,7 @@ class CaelumAbsentBattle : Object play
 
     bool RebindResidents()
     {
+        AwaySlots=null;
         let roster=CaelumHouseResidents.Get();
         let port=CaelumPortSiege(Encounter);
         for(int i=0;i<Rows.Size();i++)
@@ -901,6 +935,7 @@ class CaelumAbsentBattle : Object play
 
     void Reanchor(CaelumSiegeEncounter encounter,CaelumPlayer user)
     {
+        AwaySlots=null;
         self.Encounter=encounter;Observer=user;
         let port=CaelumPortSiege(encounter);
         for(int i=0;i<Rows.Size();i++)

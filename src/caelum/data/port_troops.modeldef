@@ -213,9 +213,8 @@ Model CaelumPortDefender
 
 Model CaelumTravelBandit
 {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_blade.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces
@@ -253,9 +252,8 @@ Model CaelumTravelBandit
 
 Model CaelumTravelBandit
 {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_rifle.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces
@@ -276,9 +274,8 @@ Model CaelumTravelBandit
 
 Model CaelumTravelCarbineBandit
 {
-    Path "models/caelum/troops"
+    Path "models/caelum/cast"
     Model 0 "bandit0_rifle.md3"
-    Skin 0 "bandit0.png"
     Scale 0.812713 0.812713 0.812713
     CorrectPixelStretch
     DontCullBackFaces

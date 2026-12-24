@@ -6,14 +6,14 @@
   "variants": {
     "wardrobe": {
       "class_name": "CaelumWardrobeItem",
-      "vertices": 864,
-      "polygons": 216,
-      "triangles": 432,
+      "vertices": 1080,
+      "polygons": 360,
+      "triangles": 720,
       "parts": [
         {
           "source": "src/models/caelum/props/wardrobe/closed.obj",
           "vertex_start": 0,
-          "vertex_count": 864,
+          "vertex_count": 1080,
           "world_transform": [
             0,
             0,
@@ -61,14 +61,14 @@
     },
     "cupboard": {
       "class_name": "CaelumCupboardItem",
-      "vertices": 600,
-      "polygons": 150,
-      "triangles": 300,
+      "vertices": 816,
+      "polygons": 294,
+      "triangles": 588,
       "parts": [
         {
           "source": "src/models/caelum/props/kitchen_fixtures/closed.obj",
           "vertex_start": 0,
-          "vertex_count": 600,
+          "vertex_count": 816,
           "world_transform": [
             0,
             0,
@@ -116,14 +116,14 @@
     },
     "luxury_chair": {
       "class_name": "CaelumLuxuryChairItem",
-      "vertices": 3840,
-      "polygons": 1038,
-      "triangles": 1764,
+      "vertices": 1492,
+      "polygons": 842,
+      "triangles": 1620,
       "parts": [
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
           "vertex_start": 0,
-          "vertex_count": 3840,
+          "vertex_count": 1492,
           "world_transform": [
             0,
             0,
@@ -132,7 +132,7 @@
           ]
         }
       ],
-      "modeldef_scale": 37.80617678381257,
+      "modeldef_scale": 38.20927651273082,
       "reference_opaque_bounds": [
         193,
         58,
@@ -143,26 +143,26 @@
       "target_art_height": 1136.0,
       "source_obj_bounds": {
         "min": [
-          -11.184,
+          -11.24,
           0.0,
           -11.184
         ],
         "max": [
-          11.184,
-          30.048,
+          11.24,
+          29.731,
           11.184
         ]
       },
       "native_bounds": [
         {
           "min": [
-            -422.8242811501597,
-            -422.8242811501597,
+            -427.33254851838143,
+            -429.47226800309437,
             0.0
           ],
           "max": [
-            422.8242811501597,
-            422.8242811501597,
+            427.33254851838143,
+            429.47226800309437,
             1136.0
           ]
         }
@@ -171,14 +171,14 @@
     },
     "luxury_bed": {
       "class_name": "CaelumLuxuryBedItem",
-      "vertices": 4968,
-      "polygons": 1302,
-      "triangles": 2364,
+      "vertices": 5460,
+      "polygons": 1602,
+      "triangles": 2900,
       "parts": [
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_bed.obj",
           "vertex_start": 0,
-          "vertex_count": 4968,
+          "vertex_count": 5460,
           "world_transform": [
             0,
             0,
@@ -198,12 +198,12 @@
       "target_art_height": 1130.0,
       "source_obj_bounds": {
         "min": [
-          -27.84,
+          -28.025,
           0.0,
           -32.512
         ],
         "max": [
-          27.84,
+          28.025,
           68.288,
           32.512
         ]
@@ -212,12 +212,12 @@
         {
           "min": [
             -537.9943767572635,
-            -460.68416119962524,
+            -463.74546040299913,
             0.0
           ],
           "max": [
             537.9943767572635,
-            460.68416119962524,
+            463.74546040299913,
             1130.0
           ]
         }
@@ -226,14 +226,14 @@
     },
     "basic_chair": {
       "class_name": "CaelumBasicChairItem",
-      "vertices": 312,
-      "polygons": 78,
-      "triangles": 156,
+      "vertices": 1514,
+      "polygons": 836,
+      "triangles": 1560,
       "parts": [
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
           "vertex_start": 0,
-          "vertex_count": 312,
+          "vertex_count": 1514,
           "world_transform": [
             0,
             0,
@@ -242,7 +242,7 @@
           ]
         }
       ],
-      "modeldef_scale": 39.87926136363637,
+      "modeldef_scale": 40.442235666954765,
       "reference_opaque_bounds": [
         301,
         59,
@@ -253,26 +253,26 @@
       "target_art_height": 1123.0,
       "source_obj_bounds": {
         "min": [
-          -6.88,
+          -6.914,
           0.0,
           -7.04
         ],
         "max": [
-          6.88,
-          28.16,
+          6.914,
+          27.768,
           7.04
         ]
       },
       "native_bounds": [
         {
           "min": [
-            -280.75,
-            -274.3693181818182,
+            -284.71333909536156,
+            -279.6176174013252,
             0.0
           ],
           "max": [
-            280.75,
-            274.3693181818182,
+            284.71333909536156,
+            279.6176174013252,
             1123.0
           ]
         }
@@ -281,14 +281,14 @@
     },
     "basic_bed": {
       "class_name": "CaelumBasicBedItem",
-      "vertices": 888,
-      "polygons": 238,
-      "triangles": 412,
+      "vertices": 1348,
+      "polygons": 490,
+      "triangles": 852,
       "parts": [
         {
           "source": "src/models/caelum/props/rest/ca_rest_bed.obj",
           "vertex_start": 0,
-          "vertex_count": 888,
+          "vertex_count": 1348,
           "world_transform": [
             0,
             0,
@@ -308,12 +308,12 @@
       "target_art_height": 907.0,
       "source_obj_bounds": {
         "min": [
-          -16.7424,
+          -17.671,
           0.0,
           -31.496
         ],
         "max": [
-          16.7424,
+          17.671,
           21.76,
           31.496
         ]
@@ -322,12 +322,12 @@
         {
           "min": [
             -728.0,
-            -386.98460756921526,
+            -408.4483108966218,
             0.0
           ],
           "max": [
             728.0,
-            386.98460756921526,
+            408.4483108966218,
             502.96164592329194
           ]
         }
@@ -336,14 +336,14 @@
     },
     "sofa_two": {
       "class_name": "CaelumTwoSeatSofaItem",
-      "vertices": 816,
-      "polygons": 204,
-      "triangles": 408,
+      "vertices": 1576,
+      "polygons": 660,
+      "triangles": 1224,
       "parts": [
         {
           "source": "src/models/caelum/props/sofas/ca_sofa_2.obj",
           "vertex_start": 0,
-          "vertex_count": 816,
+          "vertex_count": 1576,
           "world_transform": [
             0,
             0,
@@ -391,14 +391,14 @@
     },
     "sofa_three": {
       "class_name": "CaelumThreeSeatSofaItem",
-      "vertices": 912,
-      "polygons": 228,
-      "triangles": 456,
+      "vertices": 1672,
+      "polygons": 684,
+      "triangles": 1272,
       "parts": [
         {
           "source": "src/models/caelum/props/sofas/ca_sofa_3.obj",
           "vertex_start": 0,
-          "vertex_count": 912,
+          "vertex_count": 1672,
           "world_transform": [
             0,
             0,
@@ -446,14 +446,14 @@
     },
     "desk": {
       "class_name": "CaelumDeskItem",
-      "vertices": 312,
-      "polygons": 78,
-      "triangles": 156,
+      "vertices": 676,
+      "polygons": 204,
+      "triangles": 408,
       "parts": [
         {
           "source": "src/models/caelum/props/study/ca_study_desk.obj",
           "vertex_start": 0,
-          "vertex_count": 312,
+          "vertex_count": 676,
           "world_transform": [
             0,
             0,
@@ -501,14 +501,14 @@
     },
     "bookcase": {
       "class_name": "CaelumBookcaseItem",
-      "vertices": 552,
-      "polygons": 138,
-      "triangles": 276,
+      "vertices": 2772,
+      "polygons": 804,
+      "triangles": 1608,
       "parts": [
         {
           "source": "src/models/caelum/props/study/ca_study_bookcase.obj",
           "vertex_start": 0,
-          "vertex_count": 552,
+          "vertex_count": 2772,
           "world_transform": [
             0,
             0,
@@ -535,13 +535,13 @@
         "max": [
           30.24,
           72.0,
-          10.0
+          10.7
         ]
       },
       "native_bounds": [
         {
           "min": [
-            -132.2751322751323,
+            -141.53439153439155,
             -400.0,
             0.0
           ],
@@ -556,14 +556,14 @@
     },
     "dining_small": {
       "class_name": "CaelumSmallDiningSetItem",
-      "vertices": 1016,
-      "polygons": 270,
-      "triangles": 476,
+      "vertices": 4048,
+      "polygons": 2274,
+      "triangles": 4324,
       "parts": [
         {
           "source": "src/models/caelum/props/dining_sets/ca_dining_small.obj",
           "vertex_start": 0,
-          "vertex_count": 392,
+          "vertex_count": 1020,
           "world_transform": [
             0,
             0,
@@ -573,8 +573,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 392,
-          "vertex_count": 312,
+          "vertex_start": 1020,
+          "vertex_count": 1514,
           "world_transform": [
             0,
             -33.64,
@@ -584,8 +584,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 704,
-          "vertex_count": 312,
+          "vertex_start": 2534,
+          "vertex_count": 1514,
           "world_transform": [
             0,
             33.64,
@@ -611,7 +611,7 @@
         ],
         "max": [
           40.68,
-          28.16,
+          27.768,
           16.64
         ]
       },
@@ -625,7 +625,7 @@
           "max": [
             293.6951819075713,
             718.0,
-            497.0226155358899
+            490.1038348082596
           ]
         }
       ],
@@ -633,14 +633,14 @@
     },
     "dining_normal": {
       "class_name": "CaelumNormalDiningSetItem",
-      "vertices": 3048,
-      "polygons": 810,
-      "triangles": 1428,
+      "vertices": 10104,
+      "polygons": 5618,
+      "triangles": 10564,
       "parts": [
         {
           "source": "src/models/caelum/props/dining_sets/ca_dining_normal.obj",
           "vertex_start": 0,
-          "vertex_count": 1176,
+          "vertex_count": 1020,
           "world_transform": [
             0,
             0,
@@ -650,8 +650,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1176,
-          "vertex_count": 312,
+          "vertex_start": 1020,
+          "vertex_count": 1514,
           "world_transform": [
             -13.616,
             -31.128,
@@ -661,8 +661,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1488,
-          "vertex_count": 312,
+          "vertex_start": 2534,
+          "vertex_count": 1514,
           "world_transform": [
             13.616,
             -31.128,
@@ -672,8 +672,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1800,
-          "vertex_count": 312,
+          "vertex_start": 4048,
+          "vertex_count": 1514,
           "world_transform": [
             -13.616,
             31.128,
@@ -683,8 +683,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2112,
-          "vertex_count": 312,
+          "vertex_start": 5562,
+          "vertex_count": 1514,
           "world_transform": [
             13.616,
             31.128,
@@ -694,8 +694,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2424,
-          "vertex_count": 312,
+          "vertex_start": 7076,
+          "vertex_count": 1514,
           "world_transform": [
             -44.232,
             0,
@@ -705,8 +705,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2736,
-          "vertex_count": 312,
+          "vertex_start": 8590,
+          "vertex_count": 1514,
           "world_transform": [
             44.232,
             0,
@@ -732,7 +732,7 @@
         ],
         "max": [
           38.168,
-          28.16,
+          27.768,
           51.272
         ]
       },
@@ -746,7 +746,7 @@
           "max": [
             629.0,
             468.2413793103448,
-            345.46419098143235
+            340.65517241379314
           ]
         }
       ],
@@ -754,14 +754,14 @@
     },
     "dining_large": {
       "class_name": "CaelumLargeDiningSetItem",
-      "vertices": 4920,
-      "polygons": 1278,
-      "triangles": 2364,
+      "vertices": 19260,
+      "polygons": 10652,
+      "triangles": 19960,
       "parts": [
         {
           "source": "src/models/caelum/props/dining_sets/ca_dining_large.obj",
           "vertex_start": 0,
-          "vertex_count": 1176,
+          "vertex_count": 1092,
           "world_transform": [
             0,
             0,
@@ -771,8 +771,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1176,
-          "vertex_count": 312,
+          "vertex_start": 1092,
+          "vertex_count": 1514,
           "world_transform": [
             -53.687153171999995,
             -30.52,
@@ -782,8 +782,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1488,
-          "vertex_count": 312,
+          "vertex_start": 2606,
+          "vertex_count": 1514,
           "world_transform": [
             -26.843576585999998,
             -30.52,
@@ -793,8 +793,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 1800,
-          "vertex_count": 312,
+          "vertex_start": 4120,
+          "vertex_count": 1514,
           "world_transform": [
             0.0,
             -30.52,
@@ -804,8 +804,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2112,
-          "vertex_count": 312,
+          "vertex_start": 5634,
+          "vertex_count": 1514,
           "world_transform": [
             26.843576585999998,
             -30.52,
@@ -815,8 +815,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2424,
-          "vertex_count": 312,
+          "vertex_start": 7148,
+          "vertex_count": 1514,
           "world_transform": [
             53.687153171999995,
             -30.52,
@@ -826,8 +826,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 2736,
-          "vertex_count": 312,
+          "vertex_start": 8662,
+          "vertex_count": 1514,
           "world_transform": [
             -53.687153171999995,
             30.52,
@@ -837,8 +837,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 3048,
-          "vertex_count": 312,
+          "vertex_start": 10176,
+          "vertex_count": 1514,
           "world_transform": [
             -26.843576585999998,
             30.52,
@@ -848,8 +848,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 3360,
-          "vertex_count": 312,
+          "vertex_start": 11690,
+          "vertex_count": 1514,
           "world_transform": [
             0.0,
             30.52,
@@ -859,8 +859,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 3672,
-          "vertex_count": 312,
+          "vertex_start": 13204,
+          "vertex_count": 1514,
           "world_transform": [
             26.843576585999998,
             30.52,
@@ -870,8 +870,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 3984,
-          "vertex_count": 312,
+          "vertex_start": 14718,
+          "vertex_count": 1514,
           "world_transform": [
             53.687153171999995,
             30.52,
@@ -881,8 +881,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 4296,
-          "vertex_count": 312,
+          "vertex_start": 16232,
+          "vertex_count": 1514,
           "world_transform": [
             -66.68,
             0,
@@ -892,8 +892,8 @@
         },
         {
           "source": "src/models/caelum/props/rest/ca_rest_chair.obj",
-          "vertex_start": 4608,
-          "vertex_count": 312,
+          "vertex_start": 17746,
+          "vertex_count": 1514,
           "world_transform": [
             66.68,
             0,
@@ -919,7 +919,7 @@
         ],
         "max": [
           37.56000000000001,
-          28.16,
+          27.768,
           73.72000000000001
         ]
       },
@@ -933,7 +933,7 @@
           "max": [
             683.5,
             348.2400976668475,
-            261.08735756918065
+            257.452902875746
           ]
         }
       ],
@@ -941,14 +941,14 @@
     },
     "dining_luxury": {
       "class_name": "CaelumLuxuryDiningSetItem",
-      "vertices": 28368,
-      "polygons": 7632,
-      "triangles": 13104,
+      "vertices": 10044,
+      "polygons": 5672,
+      "triangles": 10960,
       "parts": [
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_table.obj",
           "vertex_start": 0,
-          "vertex_count": 5328,
+          "vertex_count": 1092,
           "world_transform": [
             0,
             0,
@@ -958,8 +958,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 5328,
-          "vertex_count": 3840,
+          "vertex_start": 1092,
+          "vertex_count": 1492,
           "world_transform": [
             -33.272,
             -41.480000000000004,
@@ -969,8 +969,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 9168,
-          "vertex_count": 3840,
+          "vertex_start": 2584,
+          "vertex_count": 1492,
           "world_transform": [
             33.272,
             -41.480000000000004,
@@ -980,8 +980,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 13008,
-          "vertex_count": 3840,
+          "vertex_start": 4076,
+          "vertex_count": 1492,
           "world_transform": [
             -33.272,
             41.480000000000004,
@@ -991,8 +991,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 16848,
-          "vertex_count": 3840,
+          "vertex_start": 5568,
+          "vertex_count": 1492,
           "world_transform": [
             33.272,
             41.480000000000004,
@@ -1002,8 +1002,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 20688,
-          "vertex_count": 3840,
+          "vertex_start": 7060,
+          "vertex_count": 1492,
           "world_transform": [
             -83.544,
             0,
@@ -1013,8 +1013,8 @@
         },
         {
           "source": "src/models/caelum/props/luxury/ca_luxury_chair.obj",
-          "vertex_start": 24528,
-          "vertex_count": 3840,
+          "vertex_start": 8552,
+          "vertex_count": 1492,
           "world_transform": [
             83.544,
             0,
@@ -1034,13 +1034,13 @@
       "target_art_height": 926.0,
       "source_obj_bounds": {
         "min": [
-          -52.664,
+          -52.66400000000001,
           0.0,
           -94.728
         ],
         "max": [
           52.664,
-          30.048,
+          29.731,
           94.728
         ]
       },
@@ -1053,8 +1053,8 @@
           ],
           "max": [
             729.5,
-            405.5652816485094,
-            231.399543957436
+            405.5652816485095,
+            228.95832805506294
           ]
         }
       ],
@@ -1117,14 +1117,14 @@
     },
     "statue": {
       "class_name": "CaelumStatueItem",
-      "vertices": 11928,
-      "polygons": 2982,
-      "triangles": 5964,
+      "vertices": 8400,
+      "polygons": 2182,
+      "triangles": 4364,
       "parts": [
         {
           "source": "src/models/caelum/props/ornamental/ca_botanical_statue.obj",
           "vertex_start": 0,
-          "vertex_count": 11928,
+          "vertex_count": 8400,
           "world_transform": [
             0,
             0,
@@ -1150,7 +1150,7 @@
         ],
         "max": [
           5.6,
-          27.2,
+          26.207,
           5.6
         ]
       },
@@ -1164,7 +1164,7 @@
           "max": [
             205.0,
             205.0,
-            995.7142857142858
+            959.363392857143
           ]
         }
       ],
@@ -1227,11 +1227,11 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "4df2764ae31f031c9df8a9920e40f8efc0bd9e5b2543a310f6790166edb43c5e",
+    "DESIGN.json": "3688394b746122216eca6ddf2ca109de16a2145db8b1a2258068a2d2a46b6385",
     "PROVENANCE.json": "39a886e366437dfdc1bca9776d8e338046961e4acb2a26f552da8a3eef7e8663"
   },
   "external_source_sha256": {
-    "assets/generators/generate_inventory_camp_models.py": "16242c3cced836233ec95ea92548489b9492c87990972a7244231c5ed1358a47",
+    "assets/generators/generate_inventory_camp_models.py": "e27cd1a7e127bdc4dd6d1358fb4fa1268608888a0c9823c85e7266650e012a19",
     "src/caelum/data/CaelumBasicRestData.zs": "7ffb937ccdad00054c9a5f4dc327864f83b2799e07ef6b84d4ccdc8517075858",
     "src/caelum/data/CaelumDecorData.zs": "ce4443c0391ee7545fbcf3941c8e57f5ece48a9a47c30fa2593f3faaf63ca25c",
     "src/caelum/data/CaelumDiningSetData.zs": "12ceb157f48799d489f384a47ff310820ce497b88ff433968b083809edf0a6f3",
@@ -1250,29 +1250,29 @@
     "src/caelum/equipment/CaelumStudyItems.zs": "9b8fa591d6a615cb0cd9b47f061ce65c4cacca97db2b8a19ba74c9943652eabf",
     "src/graphics/caelum/icons/furniture/wardrobe.png": "94258275a713bfc8e69707fbef888f70fc01fcb3084d8966e00747aae9f87258",
     "src/graphics/caelum/icons/kitchen_stations/cupboard.png": "be8fb29bdffbc48b8d929cb24307db899570c255ff72f51ef1d211c22168e64e",
-    "src/models/caelum/props/dining_sets/ca_dining_large.obj": "d9c12421766466b2e936102e560655852f2022d0919f06daac95fde1039d163a",
-    "src/models/caelum/props/dining_sets/ca_dining_normal.obj": "869ad86a09aa2e2c2743034505eab38c7966b46ee91271bfa1003e9272ac821a",
-    "src/models/caelum/props/dining_sets/ca_dining_small.obj": "50152e072aba1c3fd9ab18f9b54dcad265afb159945f09e3df0dd9aadfa36b5d",
-    "src/models/caelum/props/kitchen_fixtures/closed.obj": "1dc7c23127d125f0044d83b43e786a04d60f38f1ddcc2ebfec91ceb5881f8a8f",
-    "src/models/caelum/props/luxury/ca_luxury_bed.obj": "3eb6220fc85c6a6d01751c88a64027f618b05f1f42103cc389b2b25e10dd9284",
-    "src/models/caelum/props/luxury/ca_luxury_chair.obj": "06637f5ce0f01b8076e14eb99e61d8deef8f09118c7e14db1842ca93b102c346",
-    "src/models/caelum/props/luxury/ca_luxury_table.obj": "799650ec3a6234fe8b764535dbd4dc18dc517c2be6ef1bca9be261641d33e05a",
-    "src/models/caelum/props/ornamental/ca_botanical_statue.obj": "e5bd86fd058d3071192a3f20f867579a71d3f5c9249e7577b642127dd7b9df8a",
-    "src/models/caelum/props/ornamental/ca_large_river_painting.obj": "d7e010c8ea04f6a6c68edcd970d5fd938ac683a6a54c64971dd2cda289d5fbe3",
-    "src/models/caelum/props/ornamental/ca_river_painting.obj": "03f9d296e54f6c1351020992f8bc7b790a31ebc703cc123f8889f560737f8200",
+    "src/models/caelum/props/dining_sets/ca_dining_large.obj": "3915d0080203eda09d2aa84da12d06e6e921fbb9a1acf9edf3f68010bc5790ba",
+    "src/models/caelum/props/dining_sets/ca_dining_normal.obj": "f104df7cc6aa077efb9418a5289e5a9c4e7c5150600287c99d59cbdb10e8ab77",
+    "src/models/caelum/props/dining_sets/ca_dining_small.obj": "806bc343dcb49ee29ba290ca3e9ada750532a64c8a93dcc5c9218c62e02d20f3",
+    "src/models/caelum/props/kitchen_fixtures/closed.obj": "9c62892825403ba7686ff83224fd04070e6edee2f2c6d85728e434776c0f80b4",
+    "src/models/caelum/props/luxury/ca_luxury_bed.obj": "d67d4b35efe9ab37b350243a4b83cd1e532a23f9b21f537bfa452ba5a7246f97",
+    "src/models/caelum/props/luxury/ca_luxury_chair.obj": "2818cc4848000dd71bd891d53c834d69242179504489d88abc342f4696783a47",
+    "src/models/caelum/props/luxury/ca_luxury_table.obj": "555090d360de2af07d4fb822ff47a94c3b1e3ff7c55c3fc249413fa3031fdcff",
+    "src/models/caelum/props/ornamental/ca_botanical_statue.obj": "2956d7a213de97f6d507809c424dbb37985db9ea636a0a1dfdf7edf8cbed1f6a",
+    "src/models/caelum/props/ornamental/ca_large_river_painting.obj": "af64deccb1f8b8947467e491307412ac5d32bd183bb4b2f478de568ed16a02b6",
+    "src/models/caelum/props/ornamental/ca_river_painting.obj": "03d5c60b6268d1b719e3e1620faaf1f2415288f7f010a3f627668971dd458acc",
     "src/models/caelum/props/ornamental/carved_wood.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
     "src/models/caelum/props/ornamental/river_landscape.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
-    "src/models/caelum/props/rest/ca_rest_bed.obj": "c127d6a55d2a17eb64e5e6d6ae2bd2b24851b8c1c73c76f99600e5449ed272f5",
-    "src/models/caelum/props/rest/ca_rest_chair.obj": "a2531e42c20dc717dcbef74ec039cdb3f7cd01bcf2ae75eb1a1b61f3796f336b",
-    "src/models/caelum/props/sofas/ca_sofa_2.obj": "7c33ebd31ee58c580aa15721a4b651b8682cd39a33ecbe871c54114258163a46",
-    "src/models/caelum/props/sofas/ca_sofa_3.obj": "17092f40af4acdb6b724321e95b80aecd1ca58a2dcf1cc27a8015eb94c7abd0e",
+    "src/models/caelum/props/rest/ca_rest_bed.obj": "acade3c9484bf463a5dd0ea861e516daab6c41b168886f60a94a471a43175a2f",
+    "src/models/caelum/props/rest/ca_rest_chair.obj": "2460a8d1993b17f59d889fea6a45738c8edfc9780876cc12b3ba252dd7516d42",
+    "src/models/caelum/props/sofas/ca_sofa_2.obj": "fc4f5128ecb86401977b89f059955b68e7c5d8e375abbdac67ff13b81a0036ab",
+    "src/models/caelum/props/sofas/ca_sofa_3.obj": "b14c4c2dc0e31d9dd85c935d3befff07ff5d6d588c985c928b1e415dceeea62c",
     "src/models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
     "src/models/caelum/props/stash/ca_stash_lock.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
     "src/models/caelum/props/stash/ca_stash_metal.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
     "src/models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
-    "src/models/caelum/props/study/ca_study_bookcase.obj": "ea953b494e234ee525cbc237d9b76922c95271cf6faa0fe99e31f36da372b9f4",
-    "src/models/caelum/props/study/ca_study_desk.obj": "85d07a7a7583440ef1de27fc73f0478f1753018cecbebdb323805d655744dc70",
-    "src/models/caelum/props/wardrobe/closed.obj": "e509ca5a2bbc5b3401b6e0aa60f5952ff5c85263f1cbb865a1d9499240af0951",
+    "src/models/caelum/props/study/ca_study_bookcase.obj": "20e68263522348b034aefb0ae8e732ee978c18f7898cf7f6a7e5188cf9196d6e",
+    "src/models/caelum/props/study/ca_study_desk.obj": "128c84513ecdedab29deb240af655eeb10a0c5fa676475589f49e9bb76c8209e",
+    "src/models/caelum/props/wardrobe/closed.obj": "4397f5359f82ee7c1d92e014e210a149e98b52d14feadec1172f54dc902a3dc9",
     "src/models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
     "src/models/caelum/world/alchemy_ingredients/cloth_shade1.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
     "src/models/caelum/world/alchemy_ingredients/cloth_shade3.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
@@ -1291,43 +1291,47 @@
     "src/sprites/caelum/rest_furniture/CSBKA0.png": "6bf85b8fe264f8e1012f4904db796c485bfe58254b48dfa7586986ba4130be86",
     "src/sprites/caelum/rest_furniture/CSDKA0.png": "89818f40b5bf3b8ccdf1ec64cc19d17857ed725177bebd19135e646e0613b0e2",
     "src/sprites/caelum/rest_furniture/CSF2A0.png": "031c2e16d2bd4ababe5c5564fca3041d4278e2d59afc7a67da43ef4bd335a073",
-    "src/sprites/caelum/rest_furniture/CSF3A0.png": "2fdbb6e23672c5ebc66700e4076797742a9412260458807be60060b633a18457"
+    "src/sprites/caelum/rest_furniture/CSF3A0.png": "2fdbb6e23672c5ebc66700e4076797742a9412260458807be60060b633a18457",
+    "src/graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8",
+    "src/graphics/ca_period/walls.png": "730713d2fe947e4dc341fafbfe59226c8e7f60b0e946a3768116ce9e52bc2ff1"
   },
   "generator_sha256": "66005fec12f3f171d04e306aa5b0132654fc92f5b40dfcd73f655cb28ff7bd9b",
   "sha256": {
-    "editable/materials/material_0.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
-    "editable/materials/material_1.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
-    "editable/materials/material_2.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "editable/materials/material_3.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
-    "editable/materials/material_4.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
-    "editable/materials/material_5.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
-    "editable/materials/material_6.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
-    "editable/materials/material_7.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
-    "editable/materials/material_8.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
-    "editable/materials/material_9.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
-    "editable/materials/material_10.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
-    "editable/furniture.mtl": "3fc85c2154bb6cb78748f6f3a40da393fdcbe9d071881be27f80b417beaa94d6",
-    "editable/wardrobe.obj": "2b3a0ed91e289e7406f9ac1da4588037a005e08c21831c4f71185d6581aad213",
-    "editable/cupboard.obj": "e7a48041d74ee074bb6b06f7a3656115834ee938db47a196142664204246ce79",
-    "editable/luxury_chair.obj": "f5d5781d3bb90d77cb4a2075357fcef95095d7393457ea619907f93e9c2ce30a",
-    "editable/luxury_bed.obj": "92f1f9661f7bdb749caa6e904c2ef5b57538bf036ae4b246ec70c0d704c28617",
-    "editable/basic_chair.obj": "fd4d9d6db7105b7cca1bb9d3a4d7d56878139a3dd38ca773caf98c65ac55fa66",
-    "editable/basic_bed.obj": "0660e42f4b703d6998641e1b5d90e5068f2263496839bb3f284b9f3bf61d6f40",
-    "editable/sofa_two.obj": "34ca620c3485ac6c45c582d08f3c45176966cc18609cb20ab4da5bce9030059f",
-    "editable/sofa_three.obj": "1e749cdb6ea829a73b3d1d61b573d47a03817486fe2de3fc7f69d12762aa32b5",
-    "editable/desk.obj": "25583a6db223643de041d6ae4b6f00329be537548f18b3a10d25e80465827382",
-    "editable/bookcase.obj": "abe9c825cc96733407ff3fb3c1ff13c904818ecb7c6fee298367fc8436ace803",
-    "models/caelum/inventory/furniture/dining_small.obj": "71f2422b57f44600c966c6255e3ec5ced75988500bd72dd52cd30ae1519215dc",
-    "editable/dining_small.obj": "835c4942c484e2f5a48d519bbd2cfcc04f927476f849102afcf9866416645ea2",
-    "models/caelum/inventory/furniture/dining_normal.obj": "059ec6504299f74a517678d03c31cc9cfabe32316e78763a5020fc6970046419",
-    "editable/dining_normal.obj": "5a049f2d3307e120d849b754a7781c470026fafb484590cdddd5eb9f182a4f91",
-    "models/caelum/inventory/furniture/dining_large.obj": "6a1a4a919e73206344deaaa2f2d89cab8359e2dd2a2a3a833556c873c01fb329",
-    "editable/dining_large.obj": "fc5799298f869eb100105fe3471beae911ba6833e517624c8a8157376358d31b",
-    "models/caelum/inventory/furniture/dining_luxury.obj": "3e3910d94122c1701f0324215ce41b57c91f11b06d8bf465051d175a28bb668c",
-    "editable/dining_luxury.obj": "f4560eb0b3144c157af37d805184feee46146835c28c5f6a4a12b463b59d2299",
-    "editable/painting.obj": "890e6d06f703d103c78d01443ee10d5aae7aec2502574658c5f6a3b0152a76ef",
-    "editable/statue.obj": "20971f677664a42ee1d0382b528e96ae882d8a06fd67e5cee2a1e0e88bafb4eb",
-    "editable/painting_large.obj": "52d1da09f4494d06ab712d5ac1fa2eadb88cf5615145f2f174951408408df70a",
-    "caelum/data/inventory_furniture.modeldef": "f17d0122200476e23d649ed2be856090a187c24ff6ed051af014f76a19eb78ce"
+    "editable/materials/material_0.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8",
+    "editable/materials/material_1.png": "730713d2fe947e4dc341fafbfe59226c8e7f60b0e946a3768116ce9e52bc2ff1",
+    "editable/materials/material_2.png": "467d97247a5f612e20bf15cdb539b26ff4eafaba48ce26a886c3c906e7f1f1b4",
+    "editable/materials/material_3.png": "d8b2c712ad38af0fbc1cbc8c770fc14f4520f71279698f3244237d3e822e3f67",
+    "editable/materials/material_4.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
+    "editable/materials/material_5.png": "b5b64919fd56f032ba18c3faab18bbb8be52d411cf7182492f0a056173811ca2",
+    "editable/materials/material_6.png": "12dcce7259db39be5b52583c63ec66f24240841b33ae70d985ca416bc158b9fe",
+    "editable/materials/material_7.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
+    "editable/materials/material_8.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
+    "editable/materials/material_9.png": "9e433d6eba81f235ff026b81dc780d433cfb7982f365925bd1c017e46bc26436",
+    "editable/materials/material_10.png": "e58a6a0221e8bf018015d2696a0dbd8f301cac57207614839cc84bcb94815b99",
+    "editable/materials/material_11.png": "7173f4d6eb8bd76c13a797cee334e3473cc5dd13d2995c912b837d16e4dc45d0",
+    "editable/materials/material_12.png": "4d0cab6ff2c30f15cb1bc8827464e9e6ad0266b001f0ebc880826e0fc002a29a",
+    "editable/furniture.mtl": "59d0f5ce48b830aaf4bad29edcd341ca229fbbf1283122419a3203169b939ced",
+    "editable/wardrobe.obj": "a65d337047be04dfc2ad53a0d648a05758653a8a5ffac8d3a5e3e8c4cf1ce7ba",
+    "editable/cupboard.obj": "37d0a3b1ba92e95efaf7fc5ac0b1dcf8c97c5111e0960097b5de4518fd96f84a",
+    "editable/luxury_chair.obj": "2ccbdcb4191c017f946baa01b1d9bff0f7fbb80c96bc192c98a5f6b74d318034",
+    "editable/luxury_bed.obj": "6d95d8986e1dc09e071c1c0f153cb6dc4881b635e73936aa6ec43703afd8c889",
+    "editable/basic_chair.obj": "2f3d1bc2734339471adf82c73ee72922c5a866f2a070bd45233cdc009500c0ab",
+    "editable/basic_bed.obj": "6d309e492f52f450641b70526e089eca7de5300cdcb46cf42ef1f7a37b428e20",
+    "editable/sofa_two.obj": "67e2c1c7b43069f44949ebf3f48037f0cc5428698e3377c03a2ff1ef78bef787",
+    "editable/sofa_three.obj": "c6ee447cc9aad9c431a2cc04b3aa08ba7d604d9b16c50db7ac38d81dead64cd2",
+    "editable/desk.obj": "c29e558de006c214d33a3e5d6823c6b1305d8b243e4687edd17ead6c7c8c20a4",
+    "editable/bookcase.obj": "8d0088559251dde04759a6bb4cf627d360a47f5c1f8a6e86cdfb69dd460c3b48",
+    "models/caelum/inventory/furniture/dining_small.obj": "5a799ec19b113bee8b53a20fad32ff17f471eecb6601105c3277aa75916cf7f9",
+    "editable/dining_small.obj": "a8d67f2ba7a543234dde1153d313246be6037e7a4f2f5889e68605fc43d30fdc",
+    "models/caelum/inventory/furniture/dining_normal.obj": "b8d29e449a9fd7bf224a3d789498ceeb182c7a87331eaf5aafbb92b03ee7aeb5",
+    "editable/dining_normal.obj": "be26ca2480a57e33d133b9bc4609e784bde0fefc1b13980a0f3336179453d712",
+    "models/caelum/inventory/furniture/dining_large.obj": "a496a27960bf55eee4ebc1861ea48db77ba6c372f9a3e9667457ca1455804484",
+    "editable/dining_large.obj": "0f2f90ab2dccdbca0c440bd625dfd6491a1fc84fc96b1dd1daea17a761d0b8de",
+    "models/caelum/inventory/furniture/dining_luxury.obj": "9c02abc6fdbb21a5f48336ee5308c8749379ee166fea2cfff13002ea8cecf215",
+    "editable/dining_luxury.obj": "b458e055647379f4c4c146b91b1ed6175fe6de57aa5ae922f0759f0a779dd641",
+    "editable/painting.obj": "eff59b11e185ab0090d50f5306fed12fc04bec5289fd60167a3cf7b5706c4511",
+    "editable/statue.obj": "409d76f8dd234df4f0a13ad86e32f230bdcc760e62eba9c28acbf6e6336aef38",
+    "editable/painting_large.obj": "af968206c21eb2592084d6146b41e58f1817095e1df20dd5ba63b582bf5f0bb2",
+    "caelum/data/inventory_furniture.modeldef": "a940895abd6702de416ee8e2ec36885d37c7aad1ee102f592004994d3628367b"
   }
 }

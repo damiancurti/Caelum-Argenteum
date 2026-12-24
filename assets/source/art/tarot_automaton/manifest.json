@@ -1,19 +1,19 @@
 {
-  "issue": 440,
+  "issue": 1127,
   "author": "Damián Curti",
-  "provenance": "Original project geometry. Unmodified owned station/stash textures and built-in image_gen iron swatch recorded in PROMPT.json. No third-party or development-IWAD art.",
-  "design_sha256": "33b3fa09d74f3440f8e68648c7a6ec9018bbfc5f30845da3196150f359a5e78f",
+  "provenance": "Original project geometry. Unmodified owned period atlas, surfaces.json. Original #440 source and dimensions retained. No third-party or development-IWAD art.",
+  "design_sha256": "eb406db6aba96d772ae2fa04641a8ac224800abd0ba5d10fd6974e7aadd54a61",
   "frames": [
     {
       "action": "inactive",
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.50991724929835
       ]
@@ -23,11 +23,11 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.333333
       ]
@@ -37,11 +37,11 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.333333
       ]
@@ -51,7 +51,7 @@
       "sample": 1,
       "min": [
         -25.40640268431052,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -65,7 +65,7 @@
       "sample": 2,
       "min": [
         -31.701319831919065,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -79,7 +79,7 @@
       "sample": 3,
       "min": [
         -25.40640268431052,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -93,11 +93,11 @@
       "sample": 4,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.333333
       ]
@@ -107,11 +107,11 @@
       "sample": 5,
       "min": [
         -25.406402684310518,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
-        24.028312691609834,
+        25.600106512162576,
         39.65,
         93.87429703179292
       ]
@@ -121,7 +121,7 @@
       "sample": 6,
       "min": [
         -31.701319831919065,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -135,11 +135,11 @@
       "sample": 7,
       "min": [
         -25.40640268431052,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
-        24.028312691609834,
+        25.600106512162576,
         39.65,
         93.8742970317929
       ]
@@ -149,11 +149,11 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.333333
       ]
@@ -163,13 +163,13 @@
       "sample": 1,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        46.691147028320536,
+        41.881343700292696,
         39.65,
-        93.333333
+        103.57554536321135
       ]
     },
     {
@@ -177,13 +177,13 @@
       "sample": 2,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        43.988415536313575,
+        32.808211780836686,
         39.65,
-        98.8417944892077
+        118.19952679916298
       ]
     },
     {
@@ -191,13 +191,13 @@
       "sample": 3,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        25.16052622583519,
+        55.22938134360551,
         39.65,
-        115.69114702832054
+        93.333333
       ]
     },
     {
@@ -205,11 +205,11 @@
       "sample": 4,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        36.62865484588109,
+        48.76444466756154,
         39.65,
         93.333333
       ]
@@ -219,11 +219,11 @@
       "sample": 5,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
-        15.299038105676658,
+        24.387810298196037,
         39.65,
         93.333333
       ]
@@ -233,7 +233,7 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -30.0,
+        -33.0,
         0
       ],
       "max": [
@@ -247,11 +247,11 @@
       "sample": 0,
       "min": [
         -4.531538935183249,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
-        44.19902456682677,
+        47.026752159593066,
         39.65,
         90.50538215235453
       ]
@@ -261,7 +261,7 @@
       "sample": 1,
       "min": [
         -2.6495963211660243,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -275,13 +275,13 @@
       "sample": 2,
       "min": [
         -0.4357787137382907,
-        -30.0,
+        -33.0,
         0.0
       ],
       "max": [
         93.23963871807433,
         39.65,
-        27.962937377241712
+        34.6134198068315
       ]
     }
   ],
@@ -289,21 +289,30 @@
     {
       "modules": [
         "head",
+        "left_thigh",
+        "right_arm",
+        "right_forearm",
+        "right_hand",
+        "right_shin",
+        "right_thigh",
+        "torso"
+      ],
+      "material": "iron",
+      "vertices": 4094,
+      "triangles": 1692
+    },
+    {
+      "modules": [
         "left_arm",
         "left_forearm",
         "left_shin",
         "left_thigh",
         "mace",
-        "right_arm",
-        "right_forearm",
-        "right_shin",
-        "right_thigh",
-        "shield",
-        "torso"
+        "shield"
       ],
       "material": "iron",
-      "vertices": 3056,
-      "triangles": 1312
+      "vertices": 1282,
+      "triangles": 548
     },
     {
       "modules": [
@@ -312,29 +321,39 @@
         "left_forearm",
         "left_shin",
         "left_thigh",
-        "mace",
         "right_arm",
         "right_forearm",
+        "right_hand",
         "right_shin",
         "right_thigh",
         "shield",
         "torso"
       ],
       "material": "brass",
-      "vertices": 3896,
-      "triangles": 1564
+      "vertices": 4093,
+      "triangles": 1641
+    },
+    {
+      "modules": [
+        "mace",
+        "shield"
+      ],
+      "material": "brass",
+      "vertices": 1243,
+      "triangles": 499
     },
     {
       "modules": [
         "head",
         "left_thigh",
         "mace",
+        "right_forearm",
         "right_thigh",
         "torso"
       ],
       "material": "dark",
-      "vertices": 840,
-      "triangles": 348
+      "vertices": 1000,
+      "triangles": 412
     },
     {
       "modules": [
@@ -346,17 +365,14 @@
     }
   ],
   "materials": {
-    "models/caelum/tarot/automaton/iron-painted-ramp.png": "8898f3d9ebd4962af50be3b5f0816101dccfc5ac006080392aa737d201e4dae9",
-    "models/caelum/props/stations/ca_station_brass.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
-    "models/caelum/props/stash/ca_stash_inside.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",
-    "models/caelum/props/stations/ca_station_wood.png": "cf58e22246c9521ffc1a389f9dd1ea37cecfeaf95a632836b28a9e893c806d3b"
+    "graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8"
   },
   "outputs": {
-    "src/models/caelum/tarot/automaton/automaton.md3": "158de4f30ab1dffb3afa21d56e9644a1a7dc734637e0b3f4039f7abb240ca801",
+    "src/models/caelum/tarot/automaton/automaton.md3": "ec6f56e0e696bbe5576a13f0f16697b30c43cbdcababf1ec9d2aa347aa680b62",
     "src/models/caelum/tarot/automaton/iron-painted-ramp.png": "8898f3d9ebd4962af50be3b5f0816101dccfc5ac006080392aa737d201e4dae9",
     "src/caelum/data/tarot_automaton.modeldef": "8b83d58136b6955260bcb93ac6391098ebca68ea4563b1f74431bd1268c51092",
     "src/caelum/data/tarot_automaton.textures": "b31a3075a4cfa937d2fb5c9a536dd042f3758227c4cda6b891474c0c09bb08b6",
     "src/caelum/core/CaelumAutomatonModelBody.zs": "b809d0ec8851fbbeb3e8e0b7a9cbf04a1c11b8f2b16d9e1b83b499577dc90f82",
-    "assets/source/art/tarot_automaton/automaton.obj": "0e562bb5c34de6170a79e8a8e9ceda1350e13f1a6dfcfe75f2ca23a0aaedbd42"
+    "assets/source/art/tarot_automaton/automaton.obj": "2974a14d783179c508b8c8b708fc498113f115d0d6444f902751c2e4db534cae"
   }
 }

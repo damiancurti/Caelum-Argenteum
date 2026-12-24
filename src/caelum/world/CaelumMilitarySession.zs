@@ -64,7 +64,9 @@ class CaelumMilitarySession : Inventory
         {
             let roster=CaelumHouseResidents.Get();let port=Group.Port;
             if(roster==null || !roster.DeploymentPending){Status="CA_MILITARY_NO_RESERVES";return;}
-            if(!CaelumCityWorld.SiegeDue() || port.LivingDefendingPopulation()>=CaelumFormationData.SIDE_CAPACITY)
+            let slots=port.AdmissionSlots();
+            if(!CaelumCityWorld.SiegeDue() || (slots!=null && slots.Available(false)<=roster.PlacementPending.Size())
+                || port.LivingDefendingPopulation()>=CaelumFormationData.SIDE_CAPACITY)
             {Status="CA_MILITARY_RESERVE_WAIT";return;}
             roster.DeploymentOpportunity(port,CaelumBattleDirector.CivilNow(port));
             Status="CA_MILITARY_RESERVE_REQUEST";return;

@@ -86,7 +86,102 @@ def beam(m,q,u,width,lo,hi,mat,depth,offset=0):
     m.prism(mat,[a-1j*u*depth,b-1j*u*depth,b,a],lo,hi)
 
 
+
+CAELITH=('aerie','tide')
+BRASS=('graphics/ca_period/surfaces.png',12)
+
+
+def pointed(m,q,u,width,lo,hi,depth,glazing,outline):
+    # The upper pane sits above a rectangular opening. Its two ribs bend in.
+    def pane(x,h,d):
+        return p(q+u*x-1j*u*d,h)
+    for sign in (-1,1):
+        points=[(sign*width*.5,lo),(sign*.39*width,lo+.51*(hi-lo)),(0,hi)]
+        for (x,z),(y,h) in zip(points,points[1:]):
+            face=[pane(0,z,depth),pane(x,z,depth),pane(y,h,depth)]
+            if y:face.append(pane(0,h,depth))
+            m.face(glazing,face,[(.5,1),(.04,1),(.21,.19),(.5,.19)][:len(face)])
+            a=sign*min(5,width*.103)
+            m.face(outline,[pane(x,z,depth+.4),pane(x+a,z,depth+.4),
+                            pane(y+a,h,depth+.4),pane(y,h,depth+.4)])
+
+
+def celestial_opening(m,q,u,kind,style,variant):
+    door=kind in ('door','portal','entry')
+    width=128 if kind=='entry' else 72 if door else 34 if kind=='window' else 38
+    lo,hi=(0,120) if door else (HOUSE['window_sill'] if kind=='window' else 42,HOUSE['window_head'])
+    if kind in ('portal','entry'):
+        panel(m,q,u,width,lo,hi,12,4)
+    elif kind not in ('door','window'):
+        panel(m,q,u,width,lo,hi,10,5)
+        panel(m,q,u,2,lo,hi,BRASS,6)
+    for sign in (-1,1):
+        col=q+u*sign*(width*.5+3)
+        beam(m,col,u,6,lo,hi,6,7)
+        panel(m,col,u,2,lo,hi,BRASS if door else 15,7.5)
+        beam(m,col,u,8,hi-4,hi,6,8)
+    if not door:beam(m,q,u,width+16,lo-5,lo,6,9)
+    beam(m,q,u,width+14,hi,hi+4,6,8)
+    pointed(m,q,u,width+3,hi+4,TOP-17,6,10 if style=='tide' else 15,6)
+    panel(m,q,u,2.7,hi+4,TOP-18,BRASS,6.7)
+    if door:
+        beam(m,q,u,9,TOP-23,TOP-11,BRASS,9)
+
+
+def celestial_roof(m,poly,style,variant,wall,roof,axis):
+    from math import cos,sin,tau
+    from shapely.ops import polylabel
+    from shapely import constrained_delaunay_triangles
+    # Clip every roof to the plot, including the re-entrant street corners.
+    for face in get_parts(constrained_delaunay_triangles(poly)):
+        m.face(6,[p(V(*v),TOP+2) for v in list(face.exterior.coords)[:3]])
+    # On large lots corner lanterns keep the skyline visible above the eaves.
+    center=polylabel(poly,tolerance=2)
+    q=V(center.x,center.y)
+    radius=min(292,center.distance(poly.boundary)*.95)
+    if radius<12:return
+    def tower(pos,r,height):
+        dome=style=='tide'
+        shaft=.51 if dome else .59
+        n=8 if variant%2==0 else 10
+        def pt(i,f,z):
+            angle=tau*i/n
+            return p(pos+axis*V(cos(angle),sin(angle))*r*f,TOP+height*z)
+        rings=[(1,0,6),(.92,.09,wall),(.71,.17,wall),(.61,shaft-.08,6),
+               (.72,shaft-.04,BRASS),(.73,shaft,roof)]
+        if dome:
+            rings+=[(.72,.62,roof),(.61,.73,roof),(.41,.815,roof),(.14,.86,6)]
+        else:
+            rings+=[(.48,.655,roof),(.26,.735,wall),(.11,.918,6)]
+        rings+=[(.14,.93,BRASS),(.025,1,6)]
+        for i in range(n):
+            for (f,z,material),(g,w,_) in zip(rings,rings[1:]):
+                m.face(material,[pt(i,f,z),pt(i+1,f,z),pt(i+1,g,w),pt(i,g,w)])
+                if z>=shaft:
+                    m.face(6 if i%2 else BRASS,[pt(i,f+.012,z),pt(i+.09,f+.012,z),
+                                                pt(i+.09,g+.012,w),pt(i,g+.012,w)])
+            m.face(BRASS,[pt(i,.025,1),pt(i+1,.025,1),p(pos,TOP+height)])
+            a=pt(i+.24,.715,.195)
+            b=pt(i+.76,.715,.195)
+            c=pt(i+.76,.651,shaft-.18)
+            d=pt(i+.24,.651,shaft-.18)
+            m.face(10,[a,b,c,d])
+            m.face(10,[d,c,pt(i+.5,.625,shaft-.1)])
+    if radius>64:
+        corners=list(poly.minimum_rotated_rectangle.exterior.coords)[:4]
+        for x,y in corners:
+            d=V(x,y)-q
+            spot=q+d*.78
+            loc=Point(spot.real,spot.imag)
+            if abs(d)>1.42*radius and poly.contains(loc) and loc.distance(poly.boundary)>34:
+                tower(spot,31,103 if style=='tide' else 166)
+    for x,y,r,h in CONFIG['crowns'][variant]:
+        base=CONFIG[style][variant][2]
+        tower(q+axis*V(x,y)*radius,r*radius,h*min(base,radius*(3.55 if style=="tide" else 5.28)))
+
+
 def opening(m,q,u,kind,style,variant):
+    if style in CAELITH:return celestial_opening(m,q,u,kind,style,variant)
     door=kind in ('portal','door','entry')
     real=kind in ('window','door')
     width=(128 if kind=='entry' else 72 if door else 34 if kind=='window' else 38)
@@ -120,7 +215,9 @@ def house(m,poly,marks,style,variant):
     c,axis,L,W=rectangle(poly)
     shaped=not poly.interiors and poly.area/(4*L*W)>.975 and W>60
     wall,roof,profile=CONFIG[style][variant]
-    if not shaped:profile='parapet'
+    celestial=style in CAELITH
+    if celestial:celestial_roof(m,poly,style,variant,wall,roof,axis)
+    if not shaped or celestial:profile='parapet'
     roofline=TOP+4
     rise=min(82,W*.31) if profile!='parapet' else 0
     if profile=='steep':rise=min(100,W*.5)
@@ -140,7 +237,7 @@ def house(m,poly,marks,style,variant):
             q=c+sign*axis*L
             m.face(roof if inset else (0 if wall==5 else wall),[p(q-offset,roofline),p(q+offset,roofline),p(q-axis*sign*inset,roofline+rise)],[(0,1),(1,1),(.5,0)])
         m.rod(roof,p(a+axis*inset,roofline+rise),p(b-axis*inset,roofline+rise),3,n=5)
-    if shaped and variant in (0,2,3,5):
+    if shaped and not celestial and variant in (0,2,3,5):
         chimney=c+axis*(.55*L+.28j*W)
         h=TOP+rise+32
         beam(m,chimney,axis,23,TOP,h,5,26,-13)
@@ -163,7 +260,7 @@ def house(m,poly,marks,style,variant):
             if length>=28:
                 opening(m,mid,u,parts[0][1],style,variant)
         elif length>2:
-            if any(k in ('portal','entry','glass') for _,k in marks):
+            if celestial or any(k in ('portal','entry','glass') for _,k in marks):
                 steps=ceil(length/(82 if wall==5 else 194))
                 rows=3 if wall==5 else 1
                 for t in range(steps):
@@ -179,15 +276,27 @@ def house(m,poly,marks,style,variant):
                         opening(m,a+x*u,u,'extra',style,variant)
             if length>105:
                 for v in (a+u*6,b-u*6):
-                    panel(m,v,u,12,0,TOP,6 if style=='town' else 8,3)
+                    if celestial:
+                        beam(m,v,u,12,0,TOP,6,6)
+                        panel(m,v,u,4,0,TOP,15,7)
+                        beam(m,v,u,13,0,25,6,8)
+                    else:panel(m,v,u,12,0,TOP,6 if style=='town' else 8,3)
         if length>=4:
-            trim=6 if style=='town' else 8
+            trim=6 if style=='town' or celestial else 8
             panel(m,mid,u,length,TOP-16,TOP-8,trim,2.5)
             beam(m,mid,u,length+1,TOP-6,roofline,trim,9)
             if not rise:
                 panel(m,mid,u,length,roofline,TOP+20,wall,1)
                 beam(m,mid,u,length+2,TOP+20,TOP+25,6,7)
-                if variant==4 and length>144:
+                if celestial:
+                    panel(m,mid,u,length,TOP+6,TOP+11,BRASS,2)
+                    if length>96:
+                        step=length/ceil(length/112)
+                        for j in range(ceil(length/112)):
+                            q=a+u*step*(j+.5)
+                            beam(m,q,u,9,roofline,TOP+29,6,7)
+                            pointed(m,q,u,9,TOP+29,TOP+43,4,6,BRASS)
+                elif variant==4 and length>144:
                     panel(m,mid,u,124,TOP+24,TOP+39,wall,2)
                     beam(m,mid,u,136,TOP+39,TOP+44,6,8)
 
@@ -200,7 +309,7 @@ def build():
         bindings.append(f'Model {cls} {{ Path "{FOLDER}" Model 0 "{obj}.obj" Scale 1 1 1.2 CorrectPixelStretch DontCullBackFaces FrameIndex CDLS A 0 0 }}')
     sample=HOUSE["house_size"]
     y=(HOUSE["entrance"][1]+HOUSE["entrance"][3]-sample[1])/2
-    for style in ('town','river','rural'):
+    for style in ('town','river','rural')+CAELITH:
         for i in range(6):
             m=Mesh(ART)
             a,b=sample[0]/2,sample[1]/2
