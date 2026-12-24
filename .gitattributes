@@ -1761,3 +1761,8 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/caelum/data/live_materials.gldefs text eol=lf
 /src/caelum/data/matte_cloth.gldefs text eol=lf
 /src/shaders/caelum/matte_*.fp text eol=lf
+
+# Keep the measured displacement table byte-stable on Windows (#1135).
+/src/caelum/data/CaelumHullData.zs text eol=lf
+/assets/generators/merchant_displacement.py text eol=lf
+/assets/validation_1135/** text eol=lf

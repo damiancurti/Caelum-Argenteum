@@ -1,2 +1,5 @@
 CA1133-01 | 5.18.115 | #1133 | Synchronize outdoor light, local sources, sight and aim
 Requires GZDoom 4.14.2 and the #1133 review build. With dynamic lights enabled, compare the same Barracas street at noon, dusk, clear night and during night rain. Stand in shade for 30 seconds, then step into light. Check that detail returns, glare clears within five seconds and a campfire reveals a nearby target. Save at night, reload and verify that the street retains its brightness and a covered room stays steady. Confirm visual comfort and combat readability. Author confirmation pending.
+
+CA1135-01 | 5.18.116 | #1135 | Apply buoyancy to immersed bodies and verify merchant hull displacement
+Use the 5.18.116 build in the MAP01 pool. Drop wood and iron in deep water. Compare swimming with a light load and full Air against heavy equipment and low Air. Confirm that you can reach the surface, recover and leave by the steps. Save in the water and reload. Check boarding at the original Barracas dock. Author confirmation pending.

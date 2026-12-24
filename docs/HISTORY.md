@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.115** - 2026-12-24.
+Documentation version: **5.18.116** - 2026-12-24.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+On 2026-12-24 the author chose Air as a proxy for lung volume and an isolated unmoored trial. The displacement generator passed a byte check. In separate private GZDoom 4.14.2 MAP01 runs, the 6.29 t merchant stabilized at 0.597 m in fresh water and 0.588 m in salt water. Adding 5 t gave 0.859 and 0.846 m. Adding 20 t gave 1.442 and 1.420 m. Adding 40 t submerged the deck in both. The normal travel class stayed fixed. No stability, flooding or seakeeping rating follows from this vertical-force test.
+
+In both 1,050-tic observations, wood reached the same surface position from midwater and from the bottom. Iron sank and the gravity-exempt control stayed fixed. The same 100 kg player rose with full Air, sank with 20 kg of ballast or depleted Air, and recovered Air on land. Two rat corpses moved in opposite directions without changing Air. The initial probe set the reserves before PostBeginPlay initialized them. The repeat assigned them after initialization and before death. The first save check also exposed an open prologue conversation in the probe. Reopening it stopped the player's motion after load. Closing the opening dialogue before test placement preserved all eight body records, Air, corpse reserves and four hull records at the same +140 tic sample after a fresh-process reload. A 5.18.115 siege save also loaded on 5.18.116 with matching population, health, position sums and camera boundaries. Targeted checks passed for the index, dialogue, character modules, water and consumables, and Barracas installation. CA1135-01 remains for author review.
 
 ## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
 

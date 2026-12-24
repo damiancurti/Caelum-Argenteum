@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.115** - 2026-12-24.
+Documentation version: **5.18.116** - 2026-12-24.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+The merchant OBJ is unchanged. Run python -B assets/generators/merchant_displacement.py --check to compare the deterministic table with nine stations and eleven transverse samples per station in the existing mesh. Convert the authored vertical stretch and integrate symmetric sections with a closed bottom. The 12 m by 3.5 m hull reaches the lowest deck at 1.9375 m of draft and displaces approximately 41.679 m³ there. This is a geometric flooding bound only. The private test assumes 50 mm hull planks over 63.97 m², 35 mm decking over 32.30 m², wood at 760 kg/m³ and a 3,000 kg allowance for frames, rigging and ballast. The resulting 6,290 kg lightship estimate is not an asset specification.
 
 ## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
 

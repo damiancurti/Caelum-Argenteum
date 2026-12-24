@@ -1,6 +1,16 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.115** - 2026-12-24.
+Documentation version: **5.18.116** - 2026-12-24.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+The author delegated editable physical estimates on 2026-12-24. CaelumHydroData defines 1,000 kg/m³ for fresh or unidentified water and 1,025 kg/m³ for a known saline volume. The native height sector or overlapping swimmable 3D floor selects the existing water-quality source, including connected installations. Density fallback never implies that water is drinkable.
+
+CaelumBuoyancy applies vertical acceleration g × (water density × immersed volume / moving mass − 1). Quadratic drag uses coefficient 1 and an effective projected area of immersed volume divided by height. The stable velocity update retains native water friction, swimming controls, collision, consumption of Air and drowning. Motion starts from rest even on a submerged floor. Only wet bodies query local geometry. No census, periodic actor search, new saved variable or rewrite of mass is needed. Dry actors, gravity exemptions, owned inventory and unknown materials retain native behavior.
+
+Tissue density is approximated at 1,050 kg/m³. Lung volume per kg interpolates from 15 to 75 mL using the clamped fraction of remaining Air, which includes exertion. A corpse uses the remaining reserve without active breathing. NPCs use their existing combat mass and carried load. Players use BaseMass for displacement and TotalMass for inertia and weight. Carried gear counts once as ballast without assuming that bags enclose dry air. The immersed share varies linearly with depth. A living swimmer uses a two-segment shape with 98 percent of volume below eye height. This approximates surface posture without moving the camera. No pressure, decomposition, waves or currents are inferred.
+
+World material stacks, food, armor, shields, weapons and movable rocks use known physical densities. Recipe mass fractions contribute additive solid volumes. Stack quantity cancels from the acceleration and drag model. The moored merchant retains its travel trigger, parts and boarding coordinates. The isolated upright hull test has no effect on port placement, ticketing, passenger capacity or safe cargo limits.
 
 ## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
 

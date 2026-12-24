@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.115** - 2026-12-24.
+Documentation version: **5.18.116** - 2026-12-24.
+
+Immersion uses material density, carried mass and remaining Air. CA1135-01 awaits review.
 
 #1133 synchronizes exterior light, nearby emitters, sight and aim. CA1133-01 awaits author review. The torch is available to map authors without inventory or crafting changes.
 

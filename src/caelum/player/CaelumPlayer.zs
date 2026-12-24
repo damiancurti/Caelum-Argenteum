@@ -2,6 +2,8 @@
 // GZDoom, con equipo, imagenes y sonidos del proyecto (#467).
 class CaelumPlayer : DoomPlayer
 {
+    mixin CaelumWaterMotion;
+
     // #434: plaza nativa vacante tras un traslado confirmado del perfil.
     bool ProfileDeparted;
     transient bool SessionIdentityPending;
@@ -7390,6 +7392,7 @@ class CaelumPlayer : DoomPlayer
     override void Tick()
     {
         if(ProfileDeparted || SessionIdentityPending)return;
+        if(WaterLevel>0)FloatFromBottom();
         if(health<=0)SyncLamp();
         if(Soundscape==null)Soundscape=new("CaelumSoundscape");
         Soundscape.Step(self);

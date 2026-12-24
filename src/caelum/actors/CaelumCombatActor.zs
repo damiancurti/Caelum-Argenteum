@@ -3,6 +3,8 @@
 // evasion, dolor, adrenalina y efectos de los estados de salud.
 class CaelumCombatActor : Actor
 {
+    mixin CaelumWaterMotion;
+
     CaelumVisualEvidence VisualEvidence;
     transient bool VisualInsightReady,VisualStealthReady;
     transient int VisualInsightKey,VisualStealthKey;
@@ -4167,6 +4169,7 @@ class CaelumCombatActor : Actor
 
     override void Tick()
     {
+        if(WaterLevel>0)FloatFromBottom();
         if(health>0 && ((CurSector!=null && CurSector.lightlevel<CaelumLightData.CLEAR_AIM)
             || (Vision!=null && Vision.DarkTics>0)))
         {

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.115** - 2026-12-24.
+Documentation version: **5.18.116** - 2026-12-24.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+CA1135-01 awaits the author's assessment of swimming, submerged gear and the unchanged moored boarding point. Reproduce the separate Windows checks with python -B assets/validation_1135/check_pool.py ENGINE IPK3 NEW_OUTPUT_DIRECTORY.
 
 ## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
 
