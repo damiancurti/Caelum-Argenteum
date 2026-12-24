@@ -1,6 +1,11 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
+
+## 5.18.110a - Agent production guides (#1123)
+
+Use the updated art checks and audio procedure on the next asset request.
+No new manual game check is needed for the documentation revision.
 
 ## 5.18.110 - Character materials (#1121)
 

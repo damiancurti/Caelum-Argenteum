@@ -1,6 +1,9 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
+
+#1123 documents the approved 3D checks and Suno single-master workflow.
+Start at AGENTS.md for the two production guides.
 
 CA1121-01 and CA1119-01 accepted 2026-12-24. 5.18.108/#1117 published. 5.18.82–107 accepted 2026-12-22.
 5.18.79–81 accepted (#1057/59/60). #1063 auto-publishes approvals.

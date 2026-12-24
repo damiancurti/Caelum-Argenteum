@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
+
+## 5.18.110a - Agent production guides (#1123)
+
+On 2026-12-24 the author requested reusable 3D review criteria, Suno
+prompts and instructions for compiling one download per enemy. Checked
+the example against the giant rat and Mandinga source chains. Existing
+visual and audio approvals stand. This documentation revision changes
+only version labels in the game diagnostics.
 
 ## 5.18.110 - Character materials (#1121)
 

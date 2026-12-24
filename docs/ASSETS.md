@@ -1,6 +1,108 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
+
+## Suno enemy effects
+
+### Plan coverage and cost
+
+For a Suno request, check the Caelum Argenteum workspace for existing
+takes and the local source catalogue for a usable master. Read the actor's
+states, attack callbacks and SNDINFO aliases. Map each real trigger to an
+existing cue, a missing cue or a deliberate silence. Distinguish breathing
+and idle, watch or suspicion, alert, pursuit, each attack, pain, stun and
+death where implemented. Keep weapon air, impacts, magic and movement
+separate from vocal reactions when their triggers differ. A distinct cut
+from pain can serve a stun after listening and review. Do not add gameplay
+events to fit a recording.
+
+Generation and downloading draw on different allowances. Check the approved
+enemy list, generation scope and remaining download quota. Do not reuse an
+earlier batch's permission for another batch. For instructions or prompts
+alone, stop before generation.
+
+### Reusable English prompts
+
+Use Sounds (`sounds-create`, `loop=false`) for the seed. Keep the expanded
+Sounds prompt within 500 characters. For a longer style field keep within
+the project's 1,000-character budget and any shorter limit shown by the
+current interface. Length and silence are requests. Sounds chooses the
+duration. Replace the wolf-man description consistently for each enemy.
+Adapt actions to anatomy, weapon and attack type. Keep one performer.
+
+**Seed / idle and watch** (Sounds)
+
+```text
+Game SFX. One massive feral wolf-man, canine muzzle and low gravelly chest growl. Close dry mic. Separate takes with silence between them. A slow nasal breath, two curious sniffs, a wary huff, a short warning bark, then a low alert snarl. Vary timing and intensity. Let each tail finish. No words, music, beat, ambience, other animals or reverb.
+```
+
+**Extension / pursuit and attacks** (style)
+
+```text
+Same single feral wolf-man, canine muzzle and low gravelly chest growl. Dry isolated game sounds. A sharp alarm bark, panting in pursuit, then three different efforts for a snapping bite, a claw swipe and a heavy lunge. Leave clean silence after each. No repeated pattern, speech, music, impacts, echo or background.
+```
+
+**Extension / pain, stun and death** (style)
+
+```text
+Same single feral wolf-man, canine muzzle and low gravelly chest growl. Close dry mic. A quick hurt yelp, a deeper wounded growl, one dazed breath with a broken whine, then a separate terminal howl fading into a last exhale. Different intensities. Leave silence before and after each. No attacks, words, rhythm, music, reverb or ambience.
+```
+
+For an extension with a directions field (`lyrics`), use short bracketed
+cues such as `[Short hurt yelp] [Silence] [Dazed breath] [Silence]`.
+If supported, use `negative_style` for music, melody, beats, narration,
+crowd, overlap and reverb. Reject sung or spoken directions, unintended
+music, repeated loops, clipped tails and changes of voice. Regenerate only
+a missing section within the authorized budget.
+
+### Assemble one download per enemy
+
+1. Use `workspaces-list` to locate the project. Save the seed prompt,
+   workspace, candidate IDs and the chosen take. Use `audio-wait` for
+   both candidates and preview them in Suno without downloading. Choose
+   a completed take with room to cut.
+2. Call `audio-extensions-create` on the chosen clip. Set `continue_at`
+   in seconds within **that source clip**, in silence after the last
+   wanted sound. Everything after that point in the parent is replaced.
+   Keep the actor description stable and request only the next group.
+   Wait for both results. Extend just the selected child on the next
+   pass. Record parent ID, local cut, child ID, prompt and cumulative
+   start for every step. Reuse the same idempotency key only to retry
+   the same unresolved request.
+3. Call `audio-full-song` with the **last selected extension ID** once
+   the chain is complete. It follows one ancestry. Independent clips,
+   siblings and playlists cannot be joined by passing a list of IDs.
+   Stay within the service's chain limit (currently 20 segments including
+   the seed). For a single usable seed, use that clip directly.
+4. Wait for the joined clip to complete. Check its ordered
+   `metadata.concat_clip_ids`, duration, transitions, tails and coverage.
+   Preview the result. A missing event calls for repairing the chain
+   before download. If joining fails, keep the IDs and resolve the
+   failure before spending download credits on individual takes.
+5. Request `audio-download` on **only the final clip**, format `wav`,
+   initially without `confirm`. If it returns `requires_credit`, check
+   explicit authorization for this download before `confirm=true`.
+   Respect the batch limit. Keep the original WAV outside `src/`.
+   Save the final ID, provenance, SHA-256, channel count, sample rate
+   and cut sheet. Do not publish the source or include private URLs.
+
+**Worked example.** The giant rat used 9.76 seconds of the seed, 12.56
+seconds of its child and 48.56 seconds of the last take. Starts in the
+joined file are 0, 9.76 and 22.32 seconds. The final WAV lasts 70.88
+seconds. See the [ordered sources](../assets/source/audio/regional_1119/selection.json).
+Mandinga used six sections in one 148.08-second WAV. Neither example sets
+a target duration or a required number of takes.
+
+### Cut and verify locally
+
+Listen through the master and mark actual boundaries. Keep natural attacks,
+pauses and tails. Follow the [regional editor](../assets/generators/build_regional_audio.py)
+for mono 48 kHz 16-bit PCM, DC removal, gain limits and short edge fades.
+Keep a deterministic recipe, hashes, credits, aliases and a list of unused
+alternatives. Package only the selected effects. Check each trigger in
+isolation and in combat, including attack sync, variation, audibility,
+overlap and silence after death. For listening tests set master volume
+to at most 5% before startup. Record author acceptance separately.
 
 ## 5.18.110 - Character materials (#1121)
 

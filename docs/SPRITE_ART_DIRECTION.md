@@ -1,6 +1,27 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
+
+## Approved 3D reference checks
+
+Use these checks with the material, street and review criteria below.
+The approved cast in [ASSETS](ASSETS.md#518110---character-materials-1121)
+shows how to apply them to existing characters.
+
+| Inspect | What to keep in the rendered model |
+| --- | --- |
+| Head and creator | Seat the head on the shoulders. Match the active face, hair, skin, proportions and equipment in creation and play. Check the profile of each nose and the separate eyes seated just inside their sockets, including eyelids and a little relief. Carry matte skin through the ears, neck, nape, fingers and knuckles. |
+| Adult variants | Preserve eight faces spanning young adults to elders and eight hair or coat styles per sex for humans, Caelith, goblins and the approved beast forms. Check distinct hairlines, locks and strands in silhouette. Follow the direction of each species' coat. Keep the jaguar's rosettes in its existing texture. |
+| Cloth and accessories | Use the playable clothing and current merchants as references. Fit woven cloth to the folds. Let ponchos drape over the shoulders, fit collars around the neck and follow satchel straps around the body. Preserve the approved merchant cuts without reintroducing the rejected front plates. Keep Palomo's pigeon profile and subdued feathers. |
+| Equipment and combat | Place fingers and thumb around the handle. Check wrists, sleeves and both points of contact on two-handed weapons through rest, movement, wind-up and impact. Wear the giant gauntlets on both hands. Keep shotgun barrels side by side and the dagger blade thin. Inspect worn edges, grain, leather and metal without repeating zigzags. |
+| Enemies and wildlife | Use Mandinga and Zupay for threatening brows and expressions, detailed hands and travel of the surface with the pose. Compare bandits and guards to the approved NPC faces and fabrics. Check feathers and fur while running, chewing or biting where supported. |
+
+Check the source mesh, material slots, selected skins, held pose and the
+bindings the engine actually selects. After rebuilding an upstream bank,
+reapply the dependent exporters in [ASSETS](ASSETS.md) and compare their
+ledgers. Inspect representative lighting in a scene and use a private
+turntable for front, profile, back and close views. Preserve the working
+fallbacks. Keep isolated test rooms out of game packages.
 
 ## 5.18.110 - Character materials (#1121)
 

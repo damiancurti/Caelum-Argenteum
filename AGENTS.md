@@ -1,6 +1,6 @@
 # AGENTS.md — Caelum Argenteum
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.110a** - 2026-12-24.
 
 Startup guide for AI agents and human contributors. This file describes **how
 to work** on the project, not what balance or design it contains. Balance
@@ -37,8 +37,8 @@ are optional editing utilities; their outputs are already in `src/`.
 | Understand the project, premises, roadmap, status, and current validation | `docs/PROJECT.md` |
 | Game rules: controls, combat, crafting, economy, Box, survival, dialogue | `docs/SYSTEMS.md` |
 | Story, canon, MAP01 specification, and implementation boundaries | `docs/MAP01.txt` |
-| Audio, art, first-person views, attributions, and generators | `docs/ASSETS.md` |
-| Artistic brief before generating/editing sprites; faces, hair, palettes and visual review | `docs/SPRITE_ART_DIRECTION.md` |
+| Suno effects, single-master workflow, audio, art, attributions and generators | `docs/ASSETS.md` |
+| 3D modeling, realistic surfaces, rigs, sprite fallbacks and visual review | `docs/SPRITE_ART_DIRECTION.md` |
 | History of decisions and previous documents | `docs/HISTORY.md` |
 | Installation, build, and summarized status | `README.md` |
 | Quick summary before reading the rest | `docs/CONTEXT.md` |
@@ -54,6 +54,25 @@ not `runtime.usdf` or the root compatibility alias `CAPALOMO`. After editing
 dialogue or `src/LANGUAGE`, run `python build_dialogue_index.py build`.
 Use its `npc`, `find` and `read` commands for bounded reads; they check freshness.
 Project validation and packaging also reject stale runtime/localization indexes.
+
+## Production instructions for agents (#1123)
+
+- Before changing models, materials, animations or creator previews, read
+  [the 3D review checklist](docs/SPRITE_ART_DIRECTION.md#approved-3d-reference-checks)
+  and the current 3D art direction immediately below it. Inspect the active
+  MODELDEF and runtime overrides. Compare the assembled model in motion
+  with the approved player, cast or regional reference. A flat texture
+  preview alone cannot establish eye relief, a grip or costume fit.
+- For author-requested Suno enemy effects, follow
+  [the prompt and download procedure](docs/ASSETS.md#suno-enemy-effects).
+  Check the actor's real events first. Keep Sounds prompts within 500
+  characters. Extend one selected take at a time, join the selected chain
+  in Suno and download one verified WAV per enemy. Cut variants locally.
+  Generation and download credits have separate budgets. Respect the
+  authorized scope and check existing masters before spending either.
+- Preserve provenance, gameplay timing and approved identities. Report
+  what was checked in files, what ran in GZDoom and what the author
+  actually saw or heard separately.
 
 ## Conventions
 
