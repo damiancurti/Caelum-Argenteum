@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
+
+## 5.18.108 - Mandinga voice and combat sounds (#1117)
+
+The author confirmed CA1117-01 on 2026-12-23. Publish the approved portable update and check the launcher manifest. Run `python assets/validation_1117/terminal.py --game <path-to-ipk3> --engine <path-to-gzdoom.exe>` with the matching art archives beside the IPK3. Use `--check` for the automated room test. No service login is needed.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 

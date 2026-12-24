@@ -1232,7 +1232,7 @@ class CaelumCombatActor : Actor
     }
 
     action void A_CaelumBeginResourceAttack(double baseAir, int weaponType=-1,
-        bool magical=false, double preparationFraction=0, bool slam=false)
+        bool magical=false, double preparationFraction=0, bool slam=false, Sound windup=0)
     {
         let actor=CaelumCombatActor(self);
         if(actor==null)return;
@@ -1256,6 +1256,7 @@ class CaelumCombatActor : Actor
         }
         else actor.tics=int(Ceil(actor.tics/CaelumThermalEffects.Speed(actor)));
         actor.A_CaelumFacePerceivedTarget();
+        if(windup!=0)actor.A_StartSound(windup,CHAN_VOICE,CHANF_NOSTOP);
     }
 
     action void A_CaelumThermalAttackFrame()
@@ -1600,7 +1601,7 @@ class CaelumCombatActor : Actor
         combatActor.PendingCombatCriticalDelivery = false;
     }
 
-    action void A_CaelumProfiledMeleeAttack(double authoredBaseDamage)
+    action void A_CaelumProfiledMeleeAttack(double authoredBaseDamage, Sound swing=0)
     {
         CaelumCombatActor combatActor = CaelumCombatActor(self);
         if (combatActor == null) { return; }
@@ -1617,6 +1618,8 @@ class CaelumCombatActor : Actor
             return;
         }
 
+        // El tajo ya se ejecutó aunque el blanco lo esquive. El contacto se oye aparte.
+        if(swing!=0)combatActor.A_StartSound(swing,CHAN_VOICE);
         // El valor escrito en la ficha es previo a Fuerza y masa, igual que
         // las armas del jugador. Se redondea una sola vez al entrar en la ruta
         // ofensiva existente del actor.
@@ -1934,7 +1937,8 @@ class CaelumCombatActor : Actor
         double spawnHeightRatio,
         int weaponType,
         int essenceType,
-        bool explosive
+        bool explosive,
+        Sound launch=0
     )
     {
         CaelumCombatActor combatActor = CaelumCombatActor(self);
@@ -1974,6 +1978,7 @@ class CaelumCombatActor : Actor
         );
         if (missile != null)
         {
+            if(launch!=0)combatActor.A_StartSound(launch,CHAN_WEAPON);
             combatActor.ApplyWeaponProjectileDispersion(missile,weaponType);
             combatActor.ImpactDiagnosticProjectilesSpawned++;
             missile.StoreCaelumAttackResult(
@@ -3537,6 +3542,8 @@ class CaelumCombatActor : Actor
         {
             CombatLucidityPhysicalStunRemaining =
                 CaelumConstants.LUCIDITY_PHYSICAL_STUN_SECONDS;
+            if (health > 0 && self is "CaelumMandinga")
+                A_StartSound("caelum/enemies/mandinga/stun", CHAN_VOICE);
         }
     }
 

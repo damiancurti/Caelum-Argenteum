@@ -49,10 +49,10 @@
   ],
   "source_sha256": {
     "assets/bestiary/REGION_PROPOSAL.json": "34218ccf0194132336c7ff04ae5c1c9d2a8c1bad488defca907fb9149a52d004",
-    "assets/source/art/beast_men_680/EXPORT.json": "294ccce6be0ddaabf3ce62f7c3a9a228998ca90a56b09068b5a5aeae8bdef2b7",
+    "assets/source/art/beast_men_680/EXPORT.json": "24f58f1e52a737546c2a37517168efbf48c6431adf6f4e69bee36b32e4ea5d02",
     "assets/generators/generate_beast_regional_materials.py": "2f76d6647aa627da78009b191f8f55d190032c29e34ae7c1a34bc20b5752e1a9",
     "assets/source/art/regional_gallery_463/INVENTORY.json": "1dd6460200ef58d80534b10a44bc8b27010abf036b64f83a8eed15f4cf280d7f",
-    "assets/source/art/regional_gallery_700/EXPORT.json": "758c175be0bd0e4de6cca500a565ccc05913e1ecda6983966de8376cbbe0fbe9"
+    "assets/source/art/regional_gallery_700/EXPORT.json": "a0d26dd086035268667465921259b78287184dc869637b44af7fdcc109178286"
   },
   "exclusions": [
     "No campaign geometry, encounters, body/balance/AI rules or final biome approval.",

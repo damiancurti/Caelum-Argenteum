@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
+
+## 5.18.108 - Mandinga voice and combat sounds (#1117)
+
+The Mandinga audio patch is implemented for listening in GZDoom 4.14.2. The isolated room stays outside the game packages. The author confirmed CA1117-01 and requested publication. The standalone launcher and existing saves require no migration.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 

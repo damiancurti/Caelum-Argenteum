@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
+
+## 5.18.108 - Mandinga voice and combat sounds (#1117)
+
+The [catalogue](../assets/source/audio/mandinga_1117/catalogue.json) records all 52 mono 48 kHz PCM edits, source ranges, credits and checksums. Damián Curti's Suno recording is a 148.08-second compilation of six takes. The source WAV stays outside the runtime. The first 26 edits form the primary review set. The second 26 include alternatives and isolated air and effort components. The three machete cues combine air and effort. The fire cues use selected bursts. The author approved the listening test on 2026-12-23. The earlier alert and pain recordings retain legacy aliases and credits. Zupay retains his own sounds.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 
@@ -11209,11 +11213,11 @@ third party is not rewritten when reorganizing documents.
 
 ## Physical audio inventory
 
-The project contains 134 runtime audio files. The 120 OGG, 2 MP3 and 12 WAV files include the three synthesized armor cues from #1071, the
+The project contains 186 runtime audio files. The 120 OGG, 2 MP3 and 64 WAV files include the 52 Mandinga edits from #1117, the three synthesized armor cues from #1071, the
 issue #31 pain cues, dialogue-opening cue and three new map-music tracks. `assets/audio_stock`
 preserves 26 source/backup files outside `src`: 10 pack-05 backups and 16 issue-#31
 music/sound masters. Issue #89 preserves four more audio originals under
-assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 134-file runtime count above, together with the original Ciudad track assigned in #416.
+assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 186-file runtime count above, together with the original Ciudad track assigned in #416.
 A copy by another name does not imply
 another recording: menu_move and menu_select continue to share content. 14 native
 interface/interruptors aliases also do not add files.
@@ -11242,8 +11246,8 @@ file does not imply that there is already a climate or scene emitter.
 | `sounds/caelum/enemies/rat/bite.wav` | Original procedural rat bite cue (#254). |
 | `sounds/caelum/enemies/rat/pain.wav` | Original procedural rat pain cue (#254). |
 | `sounds/caelum/enemies/rat/death.wav` | Original procedural rat death cue (#254). |
-| `sounds/caelum/enemies/mandinga/ca_mandinga_alert.ogg` | Registered; use according to calls of actor, system or TERRAIN. |
-| `sounds/caelum/enemies/mandinga/ca_mandinga_pain.ogg` | Mandinga combat pain, resolved by `CaelumMandinga.GetCombatPainSound()`. |
+| `sounds/caelum/enemies/mandinga/ca_mandinga_alert.ogg` | Retained as `caelum/enemies/mandinga_legacy_alert` (#1117). |
+| `sounds/caelum/enemies/mandinga/ca_mandinga_pain.ogg` | Retained as `caelum/enemies/mandinga_legacy_pain` (#1117). |
 | `sounds/caelum/enemies/zupay/ca_zupay_alert.ogg` | Registered; use according to calls of actor, system or TERRAIN. |
 | `sounds/caelum/enemies/zupay/ca_zupay_pain.ogg` | Zupay combat pain, resolved by `CaelumZupayColossus.GetCombatPainSound()`. |
 | `sounds/caelum/enemies/zupay/ca_zupay_walk.ogg` | Registered; use according to calls of actor, system or TERRAIN. |

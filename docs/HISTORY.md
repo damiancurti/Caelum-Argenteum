@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
+
+## 5.18.108 - Mandinga voice and combat sounds (#1117)
+
+The author requested game integration and a playable terminal after reviewing the single-download Mandinga compilation. Added 52 cuts, the credit record and audio catalogue verification. Updated the source checksums for the shared actor definition without changing geometry. The first test room used an unsupported text operator and tested combat before perception and profile initialization. The corrected fixture uses the actor's own initialization and visual evidence. GZDoom 4.14.2 played the 52 individual cues and passed 12 action checks in the isolated room. The first automatic playback test stalled. Scheduling from actual WAV lengths fixed the sequence. Three more checks verified automatic advance and navigation in both directions. The final isolated run processed all 52 samples in order. See the [test record](../assets/validation_1117/RESULTS.json).
+
+On 2026-12-23 the author confirmed that CA1117-01 (5.18.108, #1117) passed and requested merge and publication. The confirmation covers the Mandinga listening session, including the proposed combat sounds. Zupay remains unchanged.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 
