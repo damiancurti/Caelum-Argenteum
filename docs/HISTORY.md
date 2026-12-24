@@ -4,7 +4,7 @@ Documentation version: **5.18.113** - 2026-12-24.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 
-On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. Sampled distances between grip and handle remained invariant through all 20 frames. Camp and furniture inventory validators passed after refreshing dependent exports. GZDoom 4.14.2 opened a private catalogue for cannon, gates, grip, workstations and camp inspection. The first look preceded a hardware attachment fix, unlit pot correction and drop regeneration. No in-world operation or author acceptance inferred.
+On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. A profile capture exposed an inverted attack. The corrected wrist pivots separately from the shoulder. Every hand vertex retained its distances to both weapon ends across all 20 frames. Native captures confirmed the head leads at the combat midpoint, and the cold and lit pot displays switched correctly in isolation. Camp and furniture inventory validators passed after refreshing dependent exports. GZDoom 4.14.2 opened a private catalogue for cannon, gates, grip, workstations and camp inspection. The first look preceded a hardware attachment fix, unlit pot correction and drop regeneration. No in-world operation or author acceptance inferred.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 

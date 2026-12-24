@@ -91,18 +91,21 @@ def create_parts(design):
         if name=='right':
             # The hand cups the handle from behind. The fingers close on its
             # outer face with a separate opposing thumb and knuckle plates.
-            pivot=(x,g['hand_y'],g['mace_bottom'][2])
+            hand=part('right_hand')
+            grip_x=g['mace_bottom'][0]
+            pivot=(grip_x,g['hand_y'],g['mace_bottom'][2])
             def grip(dx,dy,dz):
-                return rotate((x+dx,pivot[1]+dy,pivot[2]+dz),pivot,g['grip_pitch'])
-            joint(lower,grip(0,0,-3.5),(4.2,4.7,2.6),'iron')
-            rod(lower,(x,46,2),grip(0,0,-3.5),3.15,'dark')
+                return rotate((grip_x+dx,pivot[1]+dy,pivot[2]+dz),pivot,g['grip_pitch'])
+            joint(hand,grip(0,0,-3.5),(4.2,4.7,2.6),'iron')
+            rod(lower,(x,46,2),pivot,3.15,'dark')
+            joint(lower,pivot,(2.4,2.4,2.4),'dark')
             for y in (-3,-1,1,3):
                 path=[grip(u,y,w) for u,w in [(-2.9,-3.7),(-3.32,-.8),(-2.18,1.85),(.8,2.47),(1.86,1.42)]]
                 for j,(a,b) in enumerate(zip(path,path[1:])):
-                    rod(lower,a,b,.86,'iron')
-                    joint(lower,b,(.98,.84,.96),'brass' if j==1 else 'iron')
-            rod(lower,grip(3,2.8,-3.8),grip(3.47,3,0),1.28,'iron')
-            rod(lower,grip(3.47,3,0),grip(2.42,.22,1.84),1.08,'brass')
+                    rod(hand,a,b,.86,'iron')
+                    joint(hand,b,(.98,.84,.96),'brass' if j==1 else 'iron')
+            rod(hand,grip(3,2.8,-3.8),grip(3.47,3,0),1.28,'iron')
+            rod(hand,grip(3.47,3,0),grip(2.42,.22,1.84),1.08,'brass')
         else:
             joint(lower,(x,g['hand_y'],4),(4.4,4.8,4),'iron')
             for y in (37,39,41,43):
@@ -178,10 +181,15 @@ def poses(parts, design):
                         if name.endswith('_shin'):
                             points=[rotate(v,(side*g['leg_x'],g['knee_y'],0),max(0,math.sin(phase)*side)*options['knee_degrees']) for v in points]
                         points=[rotate(v,(side*g['leg_x'],g['hip_y'],0),angle) for v in points]
-                    elif name.endswith(('_arm','_forearm')) or name in ('shield','mace'):
+                    elif name.endswith(('_arm','_forearm','_hand')) or name in ('shield','mace'):
                         points=[rotate(v,(side*g['shoulder_x'],g['shoulder_y'],0),-angle*.5) for v in points]
                     points=[(x,y+options['bob_mu']*(1-math.cos(2*phase)),z) for x,y,z in points]
-                if action=='attack' and name in ('right_arm','right_forearm','mace'):
+                if action=='attack' and name in ('right_arm','right_forearm','right_hand','mace'):
+                    # The weapon and the fingers share a wrist pivot. At the
+                    # combat midpoint the head, not the pommel, leads the blow.
+                    if name in ('right_hand','mace'):
+                        handle=(g['mace_bottom'][0],g['hand_y'],g['mace_bottom'][2])
+                        points=[rotate(v,handle,options['wrist_degrees'][sample]) for v in points]
                     points=[rotate(v,(-g['shoulder_x'],g['shoulder_y'],0),options['arm_degrees'][sample]) for v in points]
                 if action=='guard' and name in ('left_arm','left_forearm','shield'):
                     points=[rotate(v,(g['shoulder_x'],g['shoulder_y'],0),-25) for v in points]
@@ -256,9 +264,25 @@ def export_md3(parts, frames, design):
     return header+frame_headers+b''.join(surfaces),stats,bounds
 
 
+def verify_grip(frames,labels,design):
+    # In neutral the tip and pommel are the highest and lowest points.
+    rest=frames[labels.index(('idle',0))]
+    ends=[extreme(range(len(rest['mace'])),key=lambda i:rest['mace'][i][2]) for extreme in (min,max)]
+    for frame in frames:
+        for index in ends:
+            for hand,anchor in zip(frame['right_hand'],rest['right_hand'],strict=True):
+                delta=math.dist(hand,frame['mace'][index])-math.dist(anchor,rest['mace'][index])
+                if abs(delta)>1e-6:raise ValueError('The hand slipped along the handle')
+    # The actor resolves its blow at half of AttackDuration.
+    hit=frames[labels.index(('attack',design['motion']['attack']['frames']//2))]
+    if hit['mace'][ends[1]][0]<=hit['mace'][ends[0]][0]:
+        raise ValueError('The pommel leads the attack')
+
+
 def generated():
-    raw=(SOURCE/'DESIGN.json').read_bytes();design=json.loads(raw)
+    raw=(SOURCE/'DESIGN.json').read_bytes().replace(b'\r\n',b'\n');design=json.loads(raw)
     parts=create_parts(design);frames,labels=poses(parts,design)
+    verify_grip(frames,labels,design)
     md3,stats,bounds=export_md3(parts,frames,design)
     model=['// Autómata original; generado desde DESIGN.json.', 'Model CaelumAutomatonModelBody','{',
            '    Path "models/caelum/tarot/automaton"','    Model 0 "automaton.md3"','    Scale 1 1 1',
@@ -308,7 +332,12 @@ def main():
     for name,blob in outputs.items():
         path=ROOT/name
         if args.check:
-            if not path.exists() or path.read_bytes()!=blob:stale.append(name)
+            if not path.exists():
+                stale.append(name)
+                continue
+            actual=path.read_bytes()
+            if path.suffix.lower() in {'.obj','.json','.zs','.modeldef','.textures'}:actual=actual.replace(b'\r\n',b'\n')
+            if actual!=blob:stale.append(name)
         else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(blob)
     if stale:raise SystemExit('Stale automaton outputs: '+', '.join(stale))
     print(f'Automaton: {len(outputs)} deterministic outputs {"verified" if args.check else "written"}.')
