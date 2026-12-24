@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.117** - 2026-12-24.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+The diagnostic uses the existing #1042 simplifier on 33 MD3 sources for port defenders and Mandinga. Across these assets it counts 569,040 original triangles, 207,270 medium and 84,010 low. These totals are not draws per frame. At or above the shared high-density threshold, the probe selects original detail through 1,024 map units, medium through 2,048, low through 4,096 and a sprite beyond. The first camera marker recorded 7 original, 10 medium, 47 low and 434 sprite assignments. One combatant had no classification. At street entry 488 were assigned to sprites. Visibility and attachments are separate from classification. These tiers are a single-camera experiment and remain outside the runtime.
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 

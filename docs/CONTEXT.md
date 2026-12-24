@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.117** - 2026-12-24.
+
+The 500-combatant trial misses 60 FPS. Distance meshes remain diagnostic.
 
 Immersion uses material density, carried mass and remaining Air. CA1135-01 awaits review.
 

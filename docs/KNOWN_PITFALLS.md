@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-292 - Time the shared actor tick separately from screen presentation
+
+Status/evidence: ENGINE-VERIFIED, #1136 / 5.18.117, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-24. See [phase timing](../assets/validation_1136/costs.csv) and [matched presentation controls](../assets/validation_1136/ablation.csv).
+
+In the 500-body Barracas replay, sum each actor's transient phase timers only at existing camera markers, then divide each difference by the 299 elapsed tic intervals. The timer-only interval was 0.013–0.014 ms per tic for the cohort. The timed portion of the shared combat tick, excluding that interval, took 4.29–4.66 ms/tic. The native parent tick including state actions took 1.23–1.34 ms/tic. Thermal motion plus the scheduled NPC thermal step took 0.96–1.05. Altitude, breath audio and recovery checks took 0.56–0.60. SampleCandidate ran about 14 times per tic for the cohort and cost 0.24–0.27 ms/tic. It is a nested measurement. Do not add it to the phase sum or treat it as the full cost of all perception. Each interval includes timing overhead and possible scheduler delays.
+
+Renderer entry intervals and simulation tic costs have different denominators. Do not subtract one from the other. A frozen simulation or invisible actor can also change a later camera marker. Report drift and retain an unchanged replay. A half-scale trial must explicitly check the internal 640 × 360 resolution while ordinary trials still enforce 1280 × 720.
+
 ## CA-KP-291 - Unlink short-lived lights at their owner
 
 Status/evidence: ENGINE-VERIFIED, #1133 / 5.18.115, Windows 11 and GZDoom 4.14.2, 2026-12-24. See [the wall probe](../assets/validation_1133/light_lab.zs) and [its assertions](../assets/validation_1133/check.py).

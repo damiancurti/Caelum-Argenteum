@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.117** - 2026-12-24.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+In the #1136 comparison, production group perception remains distinct from visual detail selection. The #1042 tier script runs only in a private probe. Production keeps the existing model bindings. The actor census and simulation rules remain unchanged. This round introduces no camera-dependent gameplay, save field, army limit or renderer switch.
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 

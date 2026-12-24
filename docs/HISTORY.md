@@ -1,6 +1,26 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.117** - 2026-12-24.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+The private replay used GZDoom 4.14.2 Vulkan at 1280 × 720 on Windows 11, Ryzen 9 5950X and RTX 3070 Ti. The 5.18.115 package c8741145e6ac and checkpoint 39eb8ac868e6 produced 25 accepted sessions of three 300-tic views. Seed 428, 312 attackers, 187 defenders, the player and 12 machines. Timings use vkQueuePresentKHR entry intervals after excluding 150 ms at each edge. These are renderer submissions, not monitor scanout. See the [per-view evidence](../assets/validation_1136/ablation.csv) and [phase costs](../assets/validation_1136/costs.csv).
+
+| Control | Sessions | Gate / ground / street median FPS | Median p99 ms |
+| --- | ---: | --- | --- |
+| Production | 4 | 46.38 / 37.49 / 46.40 | 28.83 / 47.42 / 28.74 |
+| Selection only | 2 | 43.39 / 38.49 / 45.78 | 30.00 / 36.74 / 29.22 |
+| Complete tiers | 3 | 47.88 / 40.39 / 46.31 | 31.08 / 33.86 / 29.73 |
+| All models disabled | 2 | 52.84 / 42.17 / 51.64 | 22.36 / 39.14 / 25.68 |
+| NPC motion heat and thermal step bypassed | 2 | 49.38 / 40.48 / 47.38 | 26.87 / 31.33 / 27.25 |
+| Common combat tick reduced to native state processing | 2 | 57.31 / 45.79 / 55.40 | 23.98 / 28.93 / 23.82 |
+| Common combat tick suspended, movement changed | 2 | 73.09 / 53.53 / 65.26 | 19.65 / 25.75 / 19.06 |
+
+Production ran at 34.89–35.09 tics/s with 4,199 of 4,220 intervals over 16.67 ms. Complete tiers missed 3,300 of 3,338. Production and tier boundary markers matched. The first ground control included a 126.9 ms frame and 16.55 percent median system CPU utilization. Host load varied. Neither the short experiment nor the single historical #1042 baseline can assign a regression to one release. Lowering internal resolution to 640 × 360 gave 48.43 / 38.63 / 46.14 FPS. Two earlier low-resolution attempts failed the original 720p guard and are excluded. Suppressing dynamic lights, selected #1133 daylight and NPC vision work, or candidate sampling showed no consistent recovery. Hiding actors changed one street marker. Freezing actors changed the position sums and cannot establish playable capacity.
+
+One additional 5.18.116 replay with the new immersion code loaded the older checkpoint and matched all six marker boundaries. Gate, ground and street measured 46.245, 38.577 and 45.012 FPS. Their p99 intervals were 29.877, 32.887 and 27.585 ms. This dry scene does not measure an immersed crowd. The [separate compatibility run](../assets/validation_1136/after_water.csv) is excluded from baseline medians.
+
+Reproduce on a full checkout using assets/validation_siege_capacity/prepare.py for a 500-body checkpoint. Run assets/validation_1136/ablate.py ENGINE IPK3 LAYER FIXTURES OUTPUT base:1 tiers:1 select:1 with fresh run numbers per control. Use report.py OUTPUT CSV to check interval counts, camera and cohort boundaries against base:1. The matched flag checks marker equality, not frame-by-frame equivalence. Isolations never change the packaged actor logic.
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 

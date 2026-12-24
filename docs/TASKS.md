@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.116** - 2026-12-24.
+Documentation version: **5.18.117** - 2026-12-24.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+Prioritize the common combat tick, especially the thermal work and the altitude, breathing and recovery checks. Split motion accounting from the scheduled thermal step before optimizing either. Also isolate city geometry and visible props at the ground camera. Retest sustained contact before drawing a capacity conclusion. Keep damage response, resources, collision, individual attacks, offscreen behavior and multiplayer viewpoints intact.
 
 ## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
 

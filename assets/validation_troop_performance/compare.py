@@ -69,7 +69,7 @@ def quantile(sorted_values, fraction):
     return sorted_values[math.ceil(fraction * len(sorted_values)) - 1]
 
 
-def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_order=None, render_commands="", after_commands="", allow_drift=False, observer=None, sound=False, map_name="MAP03"):
+def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_order=None, render_commands="", after_commands="", allow_drift=False, observer=None, sound=False, map_name="MAP03", expected_resolution="1280 x 720"):
     folder = output / f"{stage}-{case}-r{repeat}"
     if (folder / "summary.json").exists():
         data = json.loads((folder / "summary.json").read_bytes())
@@ -188,7 +188,7 @@ def run_case(game, stage, case, repeat, output, window, *, patches=None, camera_
     finally:
         release_display()
     log = logfile.read_text("utf8", errors="replace")
-    if rc or len(markers) != 2 * len(order) or "Resolution: 1280 x 720" not in log:
+    if rc or len(markers) != 2 * len(order) or f"Resolution: {expected_resolution}" not in log:
         raise RuntimeError(f"{folder}: exit={rc}, {len(markers)} markers. {log[-520:]}")
     if case == "formation":
         checks = re.findall(r"F985 count=(\d+) faces=(\d+/\d+/\d+/\d+) visible=(\d+) invalid=(\d+)",log)

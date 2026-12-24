@@ -1766,3 +1766,4 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/caelum/data/CaelumHullData.zs text eol=lf
 /assets/generators/merchant_displacement.py text eol=lf
 /assets/validation_1135/** text eol=lf
+/assets/validation_1136/** text eol=lf
