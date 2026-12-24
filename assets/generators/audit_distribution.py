@@ -51,13 +51,16 @@ def audit(root=ROOT):
     catalogue=json.loads((root/'assets/distribution/ORIGINS.json').read_text(encoding='utf8'))
     audio=json.loads((root/catalogue['audio_catalogue']).read_text(encoding='utf8'))
     audio={row['path']:row for row in audio['assets']}
+    extra=list(catalogue.get('supplemental_audio_catalogues', []))
     if 'synthesized_audio_catalogue' in catalogue:
-        cues=json.loads((root/catalogue['synthesized_audio_catalogue']).read_text(encoding='utf8'))
+        extra.append(catalogue['synthesized_audio_catalogue'])
+    for source in extra:
+        cues=json.loads((root/source).read_text(encoding='utf8'))
         for row in cues['assets']:
             if row['path'] in audio:
                 raise ValueError('Duplicate audio provenance: '+row['path'])
             if not (root/'src'/row['path']).is_file():
-                raise ValueError('Missing synthesized audio: '+row['path'])
+                raise ValueError('Missing supplemental audio: '+row['path'])
             audio[row['path']]=row
     hashes,paths,documents=metadata_index(root);errors=[];rows=[];map_refs=defaultdict(list)
     map_catalogue=json.loads((root/'assets/map_catalogue/MAPS.json').read_text(encoding='utf8'))

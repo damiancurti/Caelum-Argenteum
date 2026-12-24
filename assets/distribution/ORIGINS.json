@@ -5,6 +5,7 @@
   "authority": "Recorded source/credit notices and the author's supplied project materials. This catalogue does not create a new third-party grant or convert author-reported provenance into independent ownership verification.",
   "project_notice": "LICENSE.md",
   "source_catalogue": "docs/ASSETS.md",
+  "supplemental_audio_catalogues": ["assets/source/audio/mandinga_1117/catalogue.json"],
   "synthesized_audio_catalogue": "assets/distribution/handling_audio.json",
   "audio_catalogue": "assets/validation_v5_17_125/evidence/audio-index.json",
   "decisions": {
@@ -61,6 +62,8 @@
       "references": [
         "assets/validation_v5_17_125/evidence/audio-index.json",
         "assets/distribution/handling_audio.json",
+        "assets/source/audio/mandinga_1117/catalogue.json",
+        "src/licenses/MANDINGA_1117.txt",
         "assets/generators/handling_foley.py",
         "src/licenses/AUDIO_CREDITS.md",
         "src/licenses/AUDIO_PACK_04_CREDITS.md",

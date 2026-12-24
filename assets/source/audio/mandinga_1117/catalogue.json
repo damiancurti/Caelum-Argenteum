@@ -1,0 +1,901 @@
+{
+  "issue": 1117,
+  "source": "Mandinga II, 148.08 s, Damián Curti / Suno, December 2026",
+  "source_sha256": "8c91794c90ba44c266253c1defe0c36e743c3127f5e3ba4d6156090fe9a253d3",
+  "editing": "Original master preserved. Excerpts downmixed to mono at the original sample rate. Edge fades and gain adjustments. Air and machete excerpts use high-passed swooshes. Machete clips overlay the corresponding effort from the same recording at +80, +138 or +194 ms. Suggested uses only.",
+  "assets": [
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/idle_01.wav",
+      "sha256": "963bfa89478295f752f7f94a9461b15cd14f4be73d5cb1caf8f64c9188cd3291",
+      "bytes": 90284,
+      "aliases": [
+        "caelum/enemies/mandinga/idle_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 1,
+      "group": "idle",
+      "source_seconds": [
+        0,
+        0.94
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/idle_02.wav",
+      "sha256": "261de640ab23ea3cc34d9e0a69108a177e7f128935e5892b905a11d761bfc9fc",
+      "bytes": 107564,
+      "aliases": [
+        "caelum/enemies/mandinga/idle_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 2,
+      "group": "idle",
+      "source_seconds": [
+        0.98,
+        2.1
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/idle_03.wav",
+      "sha256": "51acba5cffa5c7979521ef96c2b802a88d7dc221d7d0937eddddf103bb459133",
+      "bytes": 79724,
+      "aliases": [
+        "caelum/enemies/mandinga/idle_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 3,
+      "group": "idle",
+      "source_seconds": [
+        2.1,
+        2.93
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/watch_01.wav",
+      "sha256": "dba2823a3ba532be795e9b13eb5bb5c39b2c8720c55afb83e087c4bfac64dee7",
+      "bytes": 29324,
+      "aliases": [
+        "caelum/enemies/mandinga/watch_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 4,
+      "group": "watch",
+      "source_seconds": [
+        26.787,
+        27.092
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/watch_02.wav",
+      "sha256": "0e972c358d1763149920d33b957ad736eed3b6237607de841ae14880291a4861",
+      "bytes": 28748,
+      "aliases": [
+        "caelum/enemies/mandinga/watch_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 5,
+      "group": "watch",
+      "source_seconds": [
+        27.613,
+        27.912
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/alert_01.wav",
+      "sha256": "0fa7409e76adcfd417dce78450b7a397f25cd3b11d2eab609f4ab85f59e38a13",
+      "bytes": 60140,
+      "aliases": [
+        "caelum/enemies/mandinga/alert_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 6,
+      "group": "alert",
+      "source_seconds": [
+        13.18,
+        13.806
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/alert_02.wav",
+      "sha256": "7ae6771c3c5d134e6633ce1d6097d0a87677eadc2f21f87b0754145d19d60af5",
+      "bytes": 64364,
+      "aliases": [
+        "caelum/enemies/mandinga/alert_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 7,
+      "group": "alert",
+      "source_seconds": [
+        78,
+        78.67
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_01.wav",
+      "sha256": "ac936100c04e68d8295b08734538379ab31891766e99dfa98a0e6ca49c506f34",
+      "bytes": 209324,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 8,
+      "group": "taunt",
+      "source_seconds": [
+        40.08,
+        42.26
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_02.wav",
+      "sha256": "48e1d267309fe96ebda5051584c8419dae8288b123b3151d2f78e93c66fabc89",
+      "bytes": 230444,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 9,
+      "group": "taunt",
+      "source_seconds": [
+        43.96,
+        46.36
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/chase_01.wav",
+      "sha256": "9332b77d59b9f200f390cea3e654e8a8cb14a4f7e4ed4c6760c325b0bc7b0768",
+      "bytes": 271724,
+      "aliases": [
+        "caelum/enemies/mandinga/chase_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 10,
+      "group": "chase",
+      "source_seconds": [
+        62,
+        64.83
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/chase_02.wav",
+      "sha256": "41adc02a25e8a1a64b2e84c6e3bbe5ad9873d30a8ca0f7840c32b8ce790d3188",
+      "bytes": 187244,
+      "aliases": [
+        "caelum/enemies/mandinga/chase_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 11,
+      "group": "chase",
+      "source_seconds": [
+        64.83,
+        66.78
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/windup_01.wav",
+      "sha256": "00c7776aff53f322c780c1bb2658ca3ae6b9f3a00ac5c906124e0c530e3bfbe6",
+      "bytes": 40364,
+      "aliases": [
+        "caelum/enemies/mandinga/windup_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 12,
+      "group": "windup",
+      "source_seconds": [
+        24.63,
+        25.05
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/windup_02.wav",
+      "sha256": "652003d90ed3c1337a9819a82a1852dea1435a35d44cab2ca05445e5c6ecf07c",
+      "bytes": 99500,
+      "aliases": [
+        "caelum/enemies/mandinga/windup_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 13,
+      "group": "windup",
+      "source_seconds": [
+        134.757,
+        135.793
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/machete_01.wav",
+      "sha256": "96ff85766d6cd9f235f812717c606b6cd8c78ab664129bcfe1a0b0cc943eeb78",
+      "bytes": 75404,
+      "aliases": [
+        "caelum/enemies/mandinga/machete_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 14,
+      "group": "machete",
+      "source_seconds": [
+        135.805,
+        136.101,
+        136.344,
+        137.049
+      ],
+      "effort_offset_ms": 80
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/machete_02.wav",
+      "sha256": "bde6821ec2512f0ec769dbfcf9ecd12640b10e1c094f2edcd34072e7170cd218",
+      "bytes": 90668,
+      "aliases": [
+        "caelum/enemies/mandinga/machete_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 15,
+      "group": "machete",
+      "source_seconds": [
+        133.01,
+        133.332,
+        133.937,
+        134.743
+      ],
+      "effort_offset_ms": 138
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/machete_03.wav",
+      "sha256": "362ea4df8540f9295eeec32bdb768208071c8baa2930f16937bc5aef0366dd2a",
+      "bytes": 71948,
+      "aliases": [
+        "caelum/enemies/mandinga/machete_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 16,
+      "group": "machete",
+      "source_seconds": [
+        131.065,
+        131.541,
+        132.341,
+        132.896
+      ],
+      "effort_offset_ms": 194
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/fireball.wav",
+      "sha256": "a4df8bf9f582824c98dc6070daf6041c6c83d2db2f9ed8f8c015cee7ab0a43c6",
+      "bytes": 182252,
+      "aliases": [
+        "caelum/enemies/mandinga/fireball_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 17,
+      "group": "fireball",
+      "source_seconds": [
+        46.505,
+        48.403
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/fire_breath.wav",
+      "sha256": "acc549cb5a4324ee743464fa27f52ff9c6b54791bc35c3047c1c475ea632d89f",
+      "bytes": 120812,
+      "aliases": [
+        "caelum/enemies/mandinga/fire_breath_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 18,
+      "group": "fire_breath",
+      "source_seconds": [
+        129.073,
+        130.331
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_01.wav",
+      "sha256": "c255a1985d967988340664a09533747a6d4fff1f13e593050abdffacd4a29021",
+      "bytes": 58604,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 19,
+      "group": "pain",
+      "source_seconds": [
+        78.71,
+        79.32
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_02.wav",
+      "sha256": "ddf8bda8756d75ae44347e973a9a81bc7798b4387afe5d941e7f0576a0fafbaa",
+      "bytes": 97964,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 20,
+      "group": "pain",
+      "source_seconds": [
+        88.84,
+        89.86
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_03.wav",
+      "sha256": "095c0df4029adaeb2aefef0a455855d0473c5c581878d680f9edfaa52c9970bb",
+      "bytes": 136364,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 21,
+      "group": "pain",
+      "source_seconds": [
+        79.33,
+        80.75
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_04.wav",
+      "sha256": "58632d59410fb1aa302c0f1703fe48207277938c6fc62c37af9ad8a621d0bdb5",
+      "bytes": 242924,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 22,
+      "group": "pain",
+      "source_seconds": [
+        82.65,
+        85.18
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/stun_01.wav",
+      "sha256": "161a7bf1e5d606eb8efe91b789ec9a878b573dbd595441fbce3fee8e8cd9a242",
+      "bytes": 118124,
+      "aliases": [
+        "caelum/enemies/mandinga/stun_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 23,
+      "group": "stun",
+      "source_seconds": [
+        101.78,
+        103.01
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/retreat_01.wav",
+      "sha256": "71cca7dabe0afb6f16b98fba6c870fed90a36d18027942930f0cd94020118c62",
+      "bytes": 78956,
+      "aliases": [
+        "caelum/enemies/mandinga/retreat_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 24,
+      "group": "retreat",
+      "source_seconds": [
+        81.811,
+        82.633
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/death_01.wav",
+      "sha256": "7fd69fd24f7cbc132ddc1bec27c03881739d3b3ab774f5eacd169166178779dd",
+      "bytes": 332684,
+      "aliases": [
+        "caelum/enemies/mandinga/death_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 25,
+      "group": "death",
+      "source_seconds": [
+        120.015,
+        123.48
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/death_02.wav",
+      "sha256": "95fa30b8eafcdb346cfddb075a06030666edf4f5b7295e064860db1345bb3544",
+      "bytes": 494444,
+      "aliases": [
+        "caelum/enemies/mandinga/death_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 26,
+      "group": "death",
+      "source_seconds": [
+        142.64,
+        147.79
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/watch_03.wav",
+      "sha256": "5c283f7cf15826dc89f85d5c7868d97a5389d55177fb0c86b63254e4067ec0db",
+      "bytes": 158828,
+      "aliases": [
+        "caelum/enemies/mandinga/watch_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 27,
+      "group": "watch",
+      "source_seconds": [
+        42.296,
+        43.95
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/watch_04.wav",
+      "sha256": "d85be9c3a8dde4337561af703e642a0fd79754580d532a078637ecc7d717e2d8",
+      "bytes": 131468,
+      "aliases": [
+        "caelum/enemies/mandinga/watch_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 28,
+      "group": "watch",
+      "source_seconds": [
+        2.941,
+        4.31
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/alert_03.wav",
+      "sha256": "808a0ba9934e6afcca0fb290ff5dec229f373486ea0e3e4af3b4bedc30ee9312",
+      "bytes": 251084,
+      "aliases": [
+        "caelum/enemies/mandinga/alert_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 29,
+      "group": "alert",
+      "source_seconds": [
+        123.601,
+        126.216
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/alert_04.wav",
+      "sha256": "297213f680db4f6f7ecce4ae035caf2bf5b1da49a6670840d72aa61efd3e5cda",
+      "bytes": 233132,
+      "aliases": [
+        "caelum/enemies/mandinga/alert_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 30,
+      "group": "alert",
+      "source_seconds": [
+        126.22,
+        128.648
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_03.wav",
+      "sha256": "4852c476acda2f70412536e1ee0b52975e2aa16ffc4594ff969da555d54337ad",
+      "bytes": 167084,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 31,
+      "group": "taunt",
+      "source_seconds": [
+        4.716,
+        6.456
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_04.wav",
+      "sha256": "93933d52669b052be3c51efab6e830de38a50d21a278fa9302b84dde9dca2789",
+      "bytes": 275276,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 32,
+      "group": "taunt",
+      "source_seconds": [
+        48.409,
+        51.276
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_05.wav",
+      "sha256": "2f1ab5e3a3add78152dab78efc9186fa8e4cb3be87b8d56c0b067f081872f81a",
+      "bytes": 147692,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_05"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 33,
+      "group": "taunt",
+      "source_seconds": [
+        28.918,
+        30.456
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/taunt_06.wav",
+      "sha256": "132e83f525493b74b73227f79bb0486ea1baba7932a5fe13cdb0b6b08304af9d",
+      "bytes": 270476,
+      "aliases": [
+        "caelum/enemies/mandinga/taunt_06"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 34,
+      "group": "taunt",
+      "source_seconds": [
+        58.943,
+        61.76
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/chase_03.wav",
+      "sha256": "78f86c9b338e9471463499dbeb6ae800b3898bba110915eb7167d6782cc6b69c",
+      "bytes": 327692,
+      "aliases": [
+        "caelum/enemies/mandinga/chase_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 35,
+      "group": "chase",
+      "source_seconds": [
+        103.015,
+        106.428
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/chase_04.wav",
+      "sha256": "198d3104c0f53eb6aa109a14ea3dfa265eb94fdd011404a7ea2de9bca4bcff59",
+      "bytes": 185324,
+      "aliases": [
+        "caelum/enemies/mandinga/chase_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 36,
+      "group": "chase",
+      "source_seconds": [
+        75.58,
+        77.51
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/windup_03.wav",
+      "sha256": "27548eb11376b6148b3f9a43678a25c736f4ea164d4a98f60b8b45fc999300d2",
+      "bytes": 55052,
+      "aliases": [
+        "caelum/enemies/mandinga/windup_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 37,
+      "group": "windup",
+      "source_seconds": [
+        39.426,
+        39.999
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/effort_01.wav",
+      "sha256": "7e690696b8688a453801915c3c581deb79732751796b3c6a139ae013d37549fa",
+      "bytes": 67724,
+      "aliases": [
+        "caelum/enemies/mandinga/effort_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 38,
+      "group": "effort",
+      "source_seconds": [
+        136.344,
+        137.049
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/effort_02.wav",
+      "sha256": "d93960d0f270427804cc54858068d51f032b17d79159adb99fd0b8d18cf82807",
+      "bytes": 77420,
+      "aliases": [
+        "caelum/enemies/mandinga/effort_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 39,
+      "group": "effort",
+      "source_seconds": [
+        133.937,
+        134.743
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/effort_03.wav",
+      "sha256": "059cffee24bb8278543e1163ee66cf89e9f69d85dbc429fe41b65c94bbc2ec3d",
+      "bytes": 53324,
+      "aliases": [
+        "caelum/enemies/mandinga/effort_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 40,
+      "group": "effort",
+      "source_seconds": [
+        132.341,
+        132.896
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/effort_04.wav",
+      "sha256": "faa9dd7d1b9bdac62164af31bf51a4155c72ba187187f803d0703c69ec489062",
+      "bytes": 47948,
+      "aliases": [
+        "caelum/enemies/mandinga/effort_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 41,
+      "group": "effort",
+      "source_seconds": [
+        130.345,
+        130.844
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/fireball_02.wav",
+      "sha256": "ebeca87bbb404a1a2780a104bcfe93c4f26005e5f1c32d34fbf1b90ec153deca",
+      "bytes": 122924,
+      "aliases": [
+        "caelum/enemies/mandinga/fireball_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 42,
+      "group": "fireball",
+      "source_seconds": [
+        11.315,
+        12.595
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/fire_breath_02.wav",
+      "sha256": "799282e9b40e3106b4f9de2221ee70e9f5b0dc4aae96617ef001699dfda5312f",
+      "bytes": 76364,
+      "aliases": [
+        "caelum/enemies/mandinga/fire_breath_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 43,
+      "group": "fire_breath",
+      "source_seconds": [
+        137.075,
+        137.87
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_05.wav",
+      "sha256": "099cbb4ce6a3081354baef9823c1fda147e0e1b431942038b674c6535ecc18c3",
+      "bytes": 98924,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_05"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 44,
+      "group": "pain",
+      "source_seconds": [
+        80.77,
+        81.8
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/pain_06.wav",
+      "sha256": "0979d0552928c417a76892256313e74d3f659efeea779d8b9f21543416a4e011",
+      "bytes": 89900,
+      "aliases": [
+        "caelum/enemies/mandinga/pain_06"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 45,
+      "group": "pain",
+      "source_seconds": [
+        85.224,
+        86.16
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/stun_02.wav",
+      "sha256": "d9574b0e9bd2d5a4b79b76e7017160118d2e034e087900100601fd989b48c5eb",
+      "bytes": 131564,
+      "aliases": [
+        "caelum/enemies/mandinga/stun_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 46,
+      "group": "stun",
+      "source_seconds": [
+        100.29,
+        101.66
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/retreat_02.wav",
+      "sha256": "6cd4f035c827dca6ba6649f3263cb1961a5f720f67320cb90e797bae3b6f6078",
+      "bytes": 81356,
+      "aliases": [
+        "caelum/enemies/mandinga/retreat_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 47,
+      "group": "retreat",
+      "source_seconds": [
+        13.991,
+        14.838
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/death_03.wav",
+      "sha256": "ba05fb82d85c9ba7931430af5b4673be1a618d01992313d8c335461f92e9310f",
+      "bytes": 217388,
+      "aliases": [
+        "caelum/enemies/mandinga/death_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 48,
+      "group": "death",
+      "source_seconds": [
+        117.741,
+        120.005
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/death_04.wav",
+      "sha256": "72451522e0223ec217927529e31fca723e18c3039f8f3bc22e0bef3c07a7c316",
+      "bytes": 286700,
+      "aliases": [
+        "caelum/enemies/mandinga/death_04"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 49,
+      "group": "death",
+      "source_seconds": [
+        137.914,
+        140.9
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/swish_01.wav",
+      "sha256": "e46785339235ace137d69ff86b2e0c0153e467e31bc1be8ef9fc563642441cc9",
+      "bytes": 28460,
+      "aliases": [
+        "caelum/enemies/mandinga/swish_01"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 50,
+      "group": "swish",
+      "source_seconds": [
+        135.805,
+        136.101
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/swish_02.wav",
+      "sha256": "0e1790960f3a48663e25caa9e19bc85a4c9b696fd8f8b806beeb7e970f77dd7a",
+      "bytes": 30956,
+      "aliases": [
+        "caelum/enemies/mandinga/swish_02"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 51,
+      "group": "swish",
+      "source_seconds": [
+        133.01,
+        133.332
+      ]
+    },
+    {
+      "path": "sounds/caelum/enemies/mandinga/voice/swish_03.wav",
+      "sha256": "bd89b8958247915d952918c2c09b0c9528ea9204cf6b9efac81f9a2627fe6424",
+      "bytes": 45740,
+      "aliases": [
+        "caelum/enemies/mandinga/swish_03"
+      ],
+      "credit_records": [
+        "licenses/MANDINGA_1117.txt"
+      ],
+      "take": 52,
+      "group": "swish",
+      "source_seconds": [
+        131.065,
+        131.541
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Caelum Argenteum | Mandinga voice and effects | #1117
+Damián Curti / Suno, December 2026. Created for this project using the
+author's Suno account. The source is a new recording assembled from Sounds
+and selected extensions. These are not recordings from Doom.
+The 52 mono 48 kHz PCM WAV edits are listed with hashes and source ranges
+in assets/source/audio/mandinga_1117/catalogue.json. Edits include cuts,
+downmix, fades and gain adjustments. The blade variations combine filtered
+air sweeps with vocal efforts from the same master. Fire sounds are edited
+bursts from that recording. No separate effects-library license is granted.
+Prior Mandinga recordings and their own credits are retained.

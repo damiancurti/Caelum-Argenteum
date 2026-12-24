@@ -43,12 +43,81 @@ caelum/player/footstep_grass = "sounds/caelum/player/footsteps/ca_footstep_grass
 
 caelum/enemies/zupay_alert = "sounds/caelum/enemies/zupay/ca_zupay_alert.ogg"
 caelum/enemies/zupay_walk = "sounds/caelum/enemies/zupay/ca_zupay_walk.ogg"
-caelum/enemies/mandinga_alert = "sounds/caelum/enemies/mandinga/ca_mandinga_alert.ogg"
+caelum/enemies/mandinga_legacy_alert = "sounds/caelum/enemies/mandinga/ca_mandinga_alert.ogg"
 caelum/npcs/rulo_alert = "sounds/caelum/npcs/rulo/ca_rulo_alert.ogg"
+
+// #1117: muestras individuales y grupos para el audio espacial del Mandinga.
+caelum/enemies/mandinga/idle_01 = "sounds/caelum/enemies/mandinga/voice/idle_01.wav"
+caelum/enemies/mandinga/idle_02 = "sounds/caelum/enemies/mandinga/voice/idle_02.wav"
+caelum/enemies/mandinga/idle_03 = "sounds/caelum/enemies/mandinga/voice/idle_03.wav"
+caelum/enemies/mandinga/watch_01 = "sounds/caelum/enemies/mandinga/voice/watch_01.wav"
+caelum/enemies/mandinga/watch_02 = "sounds/caelum/enemies/mandinga/voice/watch_02.wav"
+caelum/enemies/mandinga/alert_01 = "sounds/caelum/enemies/mandinga/voice/alert_01.wav"
+caelum/enemies/mandinga/alert_02 = "sounds/caelum/enemies/mandinga/voice/alert_02.wav"
+caelum/enemies/mandinga/taunt_01 = "sounds/caelum/enemies/mandinga/voice/taunt_01.wav"
+caelum/enemies/mandinga/taunt_02 = "sounds/caelum/enemies/mandinga/voice/taunt_02.wav"
+caelum/enemies/mandinga/chase_01 = "sounds/caelum/enemies/mandinga/voice/chase_01.wav"
+caelum/enemies/mandinga/chase_02 = "sounds/caelum/enemies/mandinga/voice/chase_02.wav"
+caelum/enemies/mandinga/windup_01 = "sounds/caelum/enemies/mandinga/voice/windup_01.wav"
+caelum/enemies/mandinga/windup_02 = "sounds/caelum/enemies/mandinga/voice/windup_02.wav"
+caelum/enemies/mandinga/machete_01 = "sounds/caelum/enemies/mandinga/voice/machete_01.wav"
+caelum/enemies/mandinga/machete_02 = "sounds/caelum/enemies/mandinga/voice/machete_02.wav"
+caelum/enemies/mandinga/machete_03 = "sounds/caelum/enemies/mandinga/voice/machete_03.wav"
+caelum/enemies/mandinga/fireball_01 = "sounds/caelum/enemies/mandinga/voice/fireball.wav"
+caelum/enemies/mandinga/fire_breath_01 = "sounds/caelum/enemies/mandinga/voice/fire_breath.wav"
+caelum/enemies/mandinga/pain_01 = "sounds/caelum/enemies/mandinga/voice/pain_01.wav"
+caelum/enemies/mandinga/pain_02 = "sounds/caelum/enemies/mandinga/voice/pain_02.wav"
+caelum/enemies/mandinga/pain_03 = "sounds/caelum/enemies/mandinga/voice/pain_03.wav"
+caelum/enemies/mandinga/pain_04 = "sounds/caelum/enemies/mandinga/voice/pain_04.wav"
+caelum/enemies/mandinga/stun_01 = "sounds/caelum/enemies/mandinga/voice/stun_01.wav"
+caelum/enemies/mandinga/retreat_01 = "sounds/caelum/enemies/mandinga/voice/retreat_01.wav"
+caelum/enemies/mandinga/death_01 = "sounds/caelum/enemies/mandinga/voice/death_01.wav"
+caelum/enemies/mandinga/death_02 = "sounds/caelum/enemies/mandinga/voice/death_02.wav"
+caelum/enemies/mandinga/watch_03 = "sounds/caelum/enemies/mandinga/voice/watch_03.wav"
+caelum/enemies/mandinga/watch_04 = "sounds/caelum/enemies/mandinga/voice/watch_04.wav"
+caelum/enemies/mandinga/alert_03 = "sounds/caelum/enemies/mandinga/voice/alert_03.wav"
+caelum/enemies/mandinga/alert_04 = "sounds/caelum/enemies/mandinga/voice/alert_04.wav"
+caelum/enemies/mandinga/taunt_03 = "sounds/caelum/enemies/mandinga/voice/taunt_03.wav"
+caelum/enemies/mandinga/taunt_04 = "sounds/caelum/enemies/mandinga/voice/taunt_04.wav"
+caelum/enemies/mandinga/taunt_05 = "sounds/caelum/enemies/mandinga/voice/taunt_05.wav"
+caelum/enemies/mandinga/taunt_06 = "sounds/caelum/enemies/mandinga/voice/taunt_06.wav"
+caelum/enemies/mandinga/chase_03 = "sounds/caelum/enemies/mandinga/voice/chase_03.wav"
+caelum/enemies/mandinga/chase_04 = "sounds/caelum/enemies/mandinga/voice/chase_04.wav"
+caelum/enemies/mandinga/windup_03 = "sounds/caelum/enemies/mandinga/voice/windup_03.wav"
+caelum/enemies/mandinga/effort_01 = "sounds/caelum/enemies/mandinga/voice/effort_01.wav"
+caelum/enemies/mandinga/effort_02 = "sounds/caelum/enemies/mandinga/voice/effort_02.wav"
+caelum/enemies/mandinga/effort_03 = "sounds/caelum/enemies/mandinga/voice/effort_03.wav"
+caelum/enemies/mandinga/effort_04 = "sounds/caelum/enemies/mandinga/voice/effort_04.wav"
+caelum/enemies/mandinga/fireball_02 = "sounds/caelum/enemies/mandinga/voice/fireball_02.wav"
+caelum/enemies/mandinga/fire_breath_02 = "sounds/caelum/enemies/mandinga/voice/fire_breath_02.wav"
+caelum/enemies/mandinga/pain_05 = "sounds/caelum/enemies/mandinga/voice/pain_05.wav"
+caelum/enemies/mandinga/pain_06 = "sounds/caelum/enemies/mandinga/voice/pain_06.wav"
+caelum/enemies/mandinga/stun_02 = "sounds/caelum/enemies/mandinga/voice/stun_02.wav"
+caelum/enemies/mandinga/retreat_02 = "sounds/caelum/enemies/mandinga/voice/retreat_02.wav"
+caelum/enemies/mandinga/death_03 = "sounds/caelum/enemies/mandinga/voice/death_03.wav"
+caelum/enemies/mandinga/death_04 = "sounds/caelum/enemies/mandinga/voice/death_04.wav"
+caelum/enemies/mandinga/swish_01 = "sounds/caelum/enemies/mandinga/voice/swish_01.wav"
+caelum/enemies/mandinga/swish_02 = "sounds/caelum/enemies/mandinga/voice/swish_02.wav"
+caelum/enemies/mandinga/swish_03 = "sounds/caelum/enemies/mandinga/voice/swish_03.wav"
+$random caelum/enemies/mandinga/idle { caelum/enemies/mandinga/idle_01 caelum/enemies/mandinga/idle_02 caelum/enemies/mandinga/idle_03 }
+$random caelum/enemies/mandinga/watch { caelum/enemies/mandinga/watch_01 caelum/enemies/mandinga/watch_02 caelum/enemies/mandinga/watch_03 caelum/enemies/mandinga/watch_04 }
+$random caelum/enemies/mandinga_alert { caelum/enemies/mandinga/alert_01 caelum/enemies/mandinga/alert_02 caelum/enemies/mandinga/alert_03 caelum/enemies/mandinga/alert_04 }
+$random caelum/enemies/mandinga/taunt { caelum/enemies/mandinga/taunt_01 caelum/enemies/mandinga/taunt_02 caelum/enemies/mandinga/taunt_03 caelum/enemies/mandinga/taunt_04 caelum/enemies/mandinga/taunt_05 caelum/enemies/mandinga/taunt_06 }
+$random caelum/enemies/mandinga/chase { caelum/enemies/mandinga/chase_01 caelum/enemies/mandinga/chase_02 caelum/enemies/mandinga/chase_03 caelum/enemies/mandinga/chase_04 }
+$random caelum/enemies/mandinga/windup { caelum/enemies/mandinga/windup_01 caelum/enemies/mandinga/windup_02 caelum/enemies/mandinga/windup_03 }
+$random caelum/enemies/mandinga/machete { caelum/enemies/mandinga/machete_01 caelum/enemies/mandinga/machete_02 caelum/enemies/mandinga/machete_03 }
+$random caelum/enemies/mandinga/fireball { caelum/enemies/mandinga/fireball_01 caelum/enemies/mandinga/fireball_02 }
+$random caelum/enemies/mandinga/fire_breath { caelum/enemies/mandinga/fire_breath_01 caelum/enemies/mandinga/fire_breath_02 }
+$random caelum/enemies/mandinga_pain { caelum/enemies/mandinga/pain_01 caelum/enemies/mandinga/pain_02 caelum/enemies/mandinga/pain_03 caelum/enemies/mandinga/pain_04 caelum/enemies/mandinga/pain_05 caelum/enemies/mandinga/pain_06 }
+$random caelum/enemies/mandinga/stun { caelum/enemies/mandinga/stun_01 caelum/enemies/mandinga/stun_02 }
+$random caelum/enemies/mandinga/retreat { caelum/enemies/mandinga/retreat_01 caelum/enemies/mandinga/retreat_02 }
+$random caelum/enemies/mandinga/death { caelum/enemies/mandinga/death_01 caelum/enemies/mandinga/death_02 caelum/enemies/mandinga/death_03 caelum/enemies/mandinga/death_04 }
+$random caelum/enemies/mandinga/rest { caelum/enemies/mandinga/idle caelum/enemies/mandinga/watch }
+$random caelum/enemies/mandinga/active { caelum/enemies/mandinga/chase caelum/enemies/mandinga/taunt }
 
 // Dolor seleccionado por el autor (issue #31). Efectos espaciales mono,
 // normalizados a -6 dBFS para no recortar ni cambiar la identidad de la fuente.
-caelum/enemies/mandinga_pain = "sounds/caelum/enemies/mandinga/ca_mandinga_pain.ogg"
+caelum/enemies/mandinga_legacy_pain = "sounds/caelum/enemies/mandinga/ca_mandinga_pain.ogg"
 caelum/enemies/zupay_pain = "sounds/caelum/enemies/zupay/ca_zupay_pain.ogg"
 caelum/player/pain_male = "sounds/caelum/player/pain/ca_player_pain_male.ogg"
 caelum/player/pain_female = "sounds/caelum/player/pain/ca_player_pain_female.ogg"
