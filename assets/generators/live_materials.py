@@ -2,6 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 import json
+from hashlib import sha256
 import re
 import struct
 import numpy as np
@@ -148,9 +149,30 @@ def bind():
     emit(D/'live_materials.gldefs','\n'.join(c.defs))
 
 
+
+def export_records():
+    # Keep original model digests alongside the live replacements. Only these
+    # two definitions move to cast/, with their existing sprite mappings.
+    source=c.ROOT/'assets/source/art'
+    gallery=source/'regional_gallery_825/PROVENANCE.json'
+    provenance=json.loads(gallery.read_bytes())
+    for folder,group,stem in [('apparitions_797','apparition_combat','mulanima'),
+                              ('distinct_forms_822','distinct_form_combat','luzmala')]:
+        path=source/folder/'EXPORT.json'
+        report=json.loads(path.read_bytes())
+        for resource in [D/(group+'.modeldef'),OUT/(stem+'.md3'),OUT/(stem+'_attack.md3')]:
+            report['sha256'][resource.relative_to(S).as_posix()]=sha256(resource.read_bytes()).hexdigest()
+        emit(path,json.dumps(report,indent=2))
+        key=path.relative_to(c.ROOT).as_posix()
+        if key in provenance['reused_source_sha256']:
+            provenance['reused_source_sha256'][key]=c.data[key]
+    emit(gallery,json.dumps(provenance,indent=2))
+
+
 if __name__=='__main__':
     zupay()
     wardrobes()
     apparitions()
     bind()
+    export_records()
     print('Verified' if c.CHECK else 'Generated',len(c.data),'live assets')

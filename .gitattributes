@@ -1755,3 +1755,9 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/models/caelum/cast/** binary
 /src/shaders/caelum/cast_*.fp text eol=lf
 /src/caelum/data/cast_materials.gldefs text eol=lf
+
+# Reproduce the live wardrobe and folklore materials on Windows (#1126).
+/assets/generators/live_materials.py text eol=lf
+/src/caelum/data/live_materials.gldefs text eol=lf
+/src/caelum/data/matte_cloth.gldefs text eol=lf
+/src/shaders/caelum/matte_*.fp text eol=lf
