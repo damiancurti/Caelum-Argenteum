@@ -24,7 +24,8 @@ class CaelumAbsentWork : Object play
         switch(Phase)
         {
         case 0:
-            Battle.SimulationTime=End;Battle.DeployResidents(ActiveSeconds);Battle.Reinforce(ActiveSeconds);
+            Battle.SimulationTime=End;Battle.RefreshSlots();
+            Battle.DeployResidents(ActiveSeconds);Battle.Reinforce(ActiveSeconds);
             Battle.Engaged=Battle.Opposed();Next();break;
         case 1:
             for(;Index<boundary;Index++)Battle.Rows[Index].Physiology(End,ActiveSeconds);
@@ -77,7 +78,12 @@ class CaelumAbsentWork : Object play
             if(port!=null && port.Victory && !won && Battle.SourceMap=="MAP03")port.Calendar(Battle.Observer,Battle.SimulationTime);
             Next();break;
         case 15:
-            for(;Index<boundary;Index++)Battle.Rows[Index].FinishRound();
+            if(Index==0)Battle.ResetSlots();
+            for(;Index<boundary;Index++)
+            {
+                Battle.Rows[Index].FinishRound();
+                if(Battle.AwaySlots!=null)Battle.CountSlot(Battle.Rows[Index]);
+            }
             if(Index>=count)Next();break;
         case 16:
             let controller=CaelumPortSiege(Battle.Encounter);
@@ -85,10 +91,12 @@ class CaelumAbsentWork : Object play
             let corpses=CaelumCorpseArchive.Get(true);if(corpses!=null)corpses.Tick();
             Battle.Rounds++;Complete=true;break;
         case 20:
+            if(Index==0)Battle.ResetSlots();
             for(;Index<boundary;Index++)
             {
                 let row=Battle.Rows[Index];if(!row.Alive())continue;
                 row.Opponent=null;row.Recover(ActiveSeconds);row.FinishRound();row.Body.target=null;
+                if(Battle.AwaySlots!=null)Battle.CountSlot(row);
                 if(row.Body.ContaminationAbsence!=null)row.Body.ContaminationAbsence.Idle=true;
             }
             if(Index>=count)

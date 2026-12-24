@@ -1,6 +1,36 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+[The admission checks](../assets/validation_1143/) use the #1141 engine inputs and the same private desktop runner. Run `python assets/validation_1143/run.py ENGINE GAME OUTPUT` with the #1135 review IPK3 and the existing native validation dependencies. Repeat with `--natural` for the original wave clock. The overlay uses the changed gameplay sources directly, with no diagnostic roster truncation. A private handler advances the calendar to the siege. The accelerated test also requests several reinforcement opportunities within a tic and forces two casualties after save/reload. The command-driven house round trip exercises the hub and absent battle. The group-size checks call the real slot calculation. Run `report.py OUTPUT TARGET_CSV` after both series. For the separate two-client test, `peers.py ENGINE GAME OUTPUT/start NEW_DIRECTORY` loads the same overlay on both peers, using the #937 local host and join setup.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+[The review tools](../assets/validation_1141/) use the 5.18.116 game and the #1139 checkpoint. Run `detail.py GAME URBAN_PK3 DETAIL_CSV` on the IPK3. It derives 81 OBJ pairs from existing project art. The original, middle and distant sets contain 133,502, 88,438 and 69,450 triangles across the source catalog. The two reductions omit small disconnected parts, keeping surviving geometry, UVs and material references. The test distances beyond the bounds are 1,024 and 2,048 map units for props, 2,048 and 4,096 for architecture. See [the inventory](../assets/validation_1141/detail.csv). The private renderer reports 60 static bindings and six variants selected at spawn.
+
+Run `prepare_renderer.py ARCHIVES NEW_DIRECTORY MOTOR` with the #435 archive set and a clean GZDoom 4.14.2 runtime. It checks the existing archive hashes and applies the #435 timer prerequisite and [city patch](../assets/validation_1141/city-render.patch) to a separate source tree. No private binary, modified launcher manifest, replacement of the official engine or packaged test save is included. With the generated pack, mode 3 is automatic during eligible gameplay. For diagnostic comparisons `ca_citymask` selects neither path (0), visibility (1), mesh tiers (2) or both (3).
+
+Use `compare_city.py ENGINE GAME LAYER FIXTURES DETAIL OUTPUT MODE:REPEAT ... --capture` with the #1139 dependencies and a fresh output per series. The original series at commit `ebcc9656f` used full:1 base:1 view:1 lod:1 routes:1 state:1 ambient:1 logic:1 base:2 full:2. Add `--inspect` for the separate unobstructed series and `--official` with an absent detail path for the stock engine. Use `review.py OUTPUT REPORT_DIR --name SERIES` with the corresponding engine option, then `check_outcomes.py ROOT CSV` across stock and clean. Use `--pilot` when reading the three pilot series from this revision. The final stock order is base:1 logic:1 logic:2 base:2. The final private order is full:1 base:1 base:2 full:2. Both use `--inspect` and produce exact_stock and exact_clean reports. Add `--audit-wind` to a separate stock logic:1 run under audit. Then use `verify_wind.py GAME ROOT OUTPUT_JSON` with the JSON output path. The separate stock base:1 and logic:1 run with `--timers` feeds `costs.py OUTPUT CSV`. The exact-wind timer run reuses the previous base via `--control`. Timers are inclusive and excluded from the frame comparisons.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+[The packaged map audit](../assets/validation_1139/homes.json) compares each MAP03 house plot against sector polygons, checks both portal directions and the exterior return start, then checks all urban hub pairs, the raised facade point behind each door and cooperative start clearance. It found 160 filled residential plots and 160 CAH destinations in Barracas, plus 1,842 UH destinations across 53 other maps in cluster 434. The urban probe samples behind each entrance. Only the Barracas check covers each complete plot. Ground-level space remains in all 64 shop plots, 24 factories and 40 construction plots. The generator assigns signs and factory stations separately.
+
+Diagnostic assets live in [validation_1139](../assets/validation_1139/). Run homes.py with an IPK3 and an output JSON path. Run probe.py with the engine, game, Vulkan layer directory, fixture root containing 500/mature.zds, fresh output folder and mode:repeat pairs from views.csv. Run report.py on that folder and an evidence directory. Run partition.py with the game and a separate fresh output folder before blocks.py, which takes the same five paths as probe.py with that partition folder as output and layout:case:repeat arguments. Run block_report.py on that folder and an evidence directory. The partition overlay copies untagged sector properties to disconnected components without moving vertices, lines or things. Keep its separate save and generated WAD private. No new production art or launcher assets.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+The diagnostic uses the existing #1042 simplifier on 33 MD3 sources for port defenders and Mandinga. Across these assets it counts 569,040 original triangles, 207,270 medium and 84,010 low. These totals are not draws per frame. At or above the shared high-density threshold, the probe selects original detail through 1,024 map units, medium through 2,048, low through 4,096 and a sprite beyond. The first camera marker recorded 7 original, 10 medium, 47 low and 434 sprite assignments. One combatant had no classification. At street entry 488 were assigned to sprites. Visibility and attachments are separate from classification. These tiers are a single-camera experiment and remain outside the runtime.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+The merchant OBJ is unchanged. Run python -B assets/generators/merchant_displacement.py --check to compare the deterministic table with nine stations and eleven transverse samples per station in the existing mesh. Convert the authored vertical stretch and integrate symmetric sections with a closed bottom. The 12 m by 3.5 m hull reaches the lowest deck at 1.9375 m of draft and displaces approximately 41.679 m³ there. This is a geometric flooding bound only. The private test assumes 50 mm hull planks over 63.97 m², 35 mm decking over 32.30 m², wood at 760 kg/m³ and a 3,000 kg allowance for frames, rigging and ballast. The resulting 6,290 kg lightship estimate is not an asset specification.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+The sun changes native sector light. Fire and magical illumination use existing elemental colors and sizes. CaelumTorch is a placement class using the VFFR flame frames, with no new recipe, inventory item or campaign spawn. CAWISP and CAEMBER retain their animated materials. The gameplay calculation uses the maximum sizes and vertical offsets in live_materials.gldefs. The performance preset may suppress visible dynamic halos. It preserves sector light, gameplay illumination, sight and aim.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 

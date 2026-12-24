@@ -9,5 +9,11 @@
   "5.18.111": "El juego usa el nombre Caelum Argenteum y el ícono del Sol de Mayo y la Luna en Windows con el nuevo lanzador.",
   "5.18.112": "Zupay estrena el gesto, las manos y la túnica de la prueba. Se ajustaron las telas de los jugadores, el fuego de Almamula y la luz de la Luz Mala.",
   "5.18.113": "Renovamos los muebles y el baño, los talleres, la fogata, las piezas de asedio y el muñeco de práctica. El autómata ahora cierra los dedos alrededor del mango de la maza.",
-  "5.18.114": "Las ciudades Caelith tienen seis variantes de vivienda por estilo, con agujas de piedra clara en la ciudad aérea y cúpulas de vidrio en la sumergida."
+  "5.18.114": "Las ciudades Caelith tienen seis variantes de vivienda por estilo, con agujas de piedra clara en la ciudad aérea y cúpulas de vidrio en la sumergida.",
+  "5.18.115": "La luz exterior cambia con el sol, las nubes y la lluvia. La oscuridad afecta la detección y la precisión física y mágica. La vista se adapta en 30 segundos y se recupera en cinco al volver a la luz. Las fogatas, los hechizos y las criaturas luminosas revelan objetivos cercanos.",
+  "5.18.116": "La flotación en el agua responde al material, la carga, el Aire y la salinidad. El mercante conserva sus amarres y su embarque habitual.",
+  "5.18.117": "Medición del asedio de Barracas con 500 combatientes. Se mantienen los modelos habituales y la percepción por grupos.",
+  "5.18.118": "Investigación del rendimiento en Barracas y verificación de viviendas urbanas. Los mapas de campaña y las reglas del juego se mantienen.",
+  "5.18.119": "Mejoras en el cálculo de rutas, respiración, altitud y abrigo durante asedios multitudinarios. El renderizador experimental de Barracas se prueba por separado.",
+  "5.18.120": "El asedio de Barracas ahora admite hasta 500 combatientes simultáneos, incluidos los jugadores. Las optimizaciones se activan a partir de 200 combatientes en el mapa.\n\nSe suman 133 efectos de sonido para 15 tipos de enemigos de Buenos Aires y la región pampeana. Se renovaron personajes, criaturas, muebles, defensas y casas Caelith. La luz y el clima afectan la visión y la puntería. La flotabilidad depende del material, la carga y el aire disponible.\n\nEl lanzador anterior puede actualizar el juego. Para ver el nombre y el ícono de Caelum Argenteum en Windows, cerrá el lanzador y reemplazá únicamente el ejecutable de la carpeta principal por Caelum-Argenteum.exe de esta publicación."
 }
