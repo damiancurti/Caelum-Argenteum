@@ -2,14 +2,14 @@
   "issue": 1127,
   "author": "Damián Curti",
   "provenance": "Original project geometry. Unmodified owned period atlas, surfaces.json. Original #440 source and dimensions retained. No third-party or development-IWAD art.",
-  "design_sha256": "b585dc644826e227594b0cae968a1bf7f4ee633bd4cc452432410d495c18dd3c",
+  "design_sha256": "eb406db6aba96d772ae2fa04641a8ac224800abd0ba5d10fd6974e7aadd54a61",
   "frames": [
     {
       "action": "inactive",
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
@@ -23,7 +23,7 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
@@ -37,7 +37,7 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -51,7 +51,7 @@
       "sample": 1,
       "min": [
         -25.40640268431052,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -65,7 +65,7 @@
       "sample": 2,
       "min": [
         -31.701319831919065,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -79,7 +79,7 @@
       "sample": 3,
       "min": [
         -25.40640268431052,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -93,7 +93,7 @@
       "sample": 4,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -107,7 +107,7 @@
       "sample": 5,
       "min": [
         -25.406402684310518,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -121,7 +121,7 @@
       "sample": 6,
       "min": [
         -31.701319831919065,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -135,7 +135,7 @@
       "sample": 7,
       "min": [
         -25.40640268431052,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -149,7 +149,7 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
@@ -163,13 +163,13 @@
       "sample": 1,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
-        41.44435581982811,
+        41.881343700292696,
         39.65,
-        93.333333
+        103.57554536321135
       ]
     },
     {
@@ -177,27 +177,27 @@
       "sample": 2,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
-        45.69850717970298,
+        32.808211780836686,
         39.65,
-        95.44434710319425
+        118.19952679916298
       ]
     },
     {
       "action": "attack",
       "sample": 3,
       "min": [
-        -14.227190745634779,
-        -28.0,
+        -9.398502806653413,
+        -33.0,
         0
       ],
       "max": [
-        29.672781493900946,
+        55.22938134360551,
         39.65,
-        110.44435581982812
+        93.333333
       ]
     },
     {
@@ -205,11 +205,11 @@
       "sample": 4,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
-        29.65056492770125,
+        48.76444466756154,
         39.65,
         93.333333
       ]
@@ -219,7 +219,7 @@
       "sample": 5,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
@@ -233,7 +233,7 @@
       "sample": 0,
       "min": [
         -9.398502806653413,
-        -28.0,
+        -33.0,
         0
       ],
       "max": [
@@ -247,7 +247,7 @@
       "sample": 0,
       "min": [
         -4.531538935183249,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -261,7 +261,7 @@
       "sample": 1,
       "min": [
         -2.6495963211660243,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -275,7 +275,7 @@
       "sample": 2,
       "min": [
         -0.4357787137382907,
-        -28.0,
+        -33.0,
         0.0
       ],
       "max": [
@@ -292,6 +292,7 @@
         "left_thigh",
         "right_arm",
         "right_forearm",
+        "right_hand",
         "right_shin",
         "right_thigh",
         "torso"
@@ -322,6 +323,7 @@
         "left_thigh",
         "right_arm",
         "right_forearm",
+        "right_hand",
         "right_shin",
         "right_thigh",
         "shield",
@@ -350,8 +352,8 @@
         "torso"
       ],
       "material": "dark",
-      "vertices": 920,
-      "triangles": 380
+      "vertices": 1000,
+      "triangles": 412
     },
     {
       "modules": [
@@ -366,11 +368,11 @@
     "graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8"
   },
   "outputs": {
-    "src/models/caelum/tarot/automaton/automaton.md3": "5d32acda87b0e2baa7d9369806be9b3bdeeb3d479e17add74cb2f54e31df4079",
+    "src/models/caelum/tarot/automaton/automaton.md3": "ec6f56e0e696bbe5576a13f0f16697b30c43cbdcababf1ec9d2aa347aa680b62",
     "src/models/caelum/tarot/automaton/iron-painted-ramp.png": "8898f3d9ebd4962af50be3b5f0816101dccfc5ac006080392aa737d201e4dae9",
     "src/caelum/data/tarot_automaton.modeldef": "8b83d58136b6955260bcb93ac6391098ebca68ea4563b1f74431bd1268c51092",
     "src/caelum/data/tarot_automaton.textures": "b31a3075a4cfa937d2fb5c9a536dd042f3758227c4cda6b891474c0c09bb08b6",
     "src/caelum/core/CaelumAutomatonModelBody.zs": "b809d0ec8851fbbeb3e8e0b7a9cbf04a1c11b8f2b16d9e1b83b499577dc90f82",
-    "assets/source/art/tarot_automaton/automaton.obj": "3d8380428ba75899e7e96aa455854d2bfaca2b3204743a8ce181401a160a748a"
+    "assets/source/art/tarot_automaton/automaton.obj": "2974a14d783179c508b8c8b708fc498113f115d0d6444f902751c2e4db534cae"
   }
 }

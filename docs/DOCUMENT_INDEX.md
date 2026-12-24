@@ -575,9 +575,9 @@ SHA-256: `faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a`
 - Lines 476-543 - [Private 4.14.2 native candidate and presentation capture (#435)](GZDOOM_DEVELOPMENT.md#private-4142-native-candidate-and-presentation-capture-435) - context: GZDoom development guide — Caelum Argenteum
 - Lines 544-565 - [Repeating the Barracas subsystem comparison (#1010)](GZDOOM_DEVELOPMENT.md#repeating-the-barracas-subsystem-comparison-1010) - context: GZDoom development guide — Caelum Argenteum > Private 4.14.2 native candidate and presentation capture (#435)
 
-## [HISTORY.md](HISTORY.md) - 338013 words
+## [HISTORY.md](HISTORY.md) - 338080 words
 
-SHA-256: `a0e8be5829ada1d0e43e37224c80af4e4f61af624003bb0a3afc8ee4e4b963cc`
+SHA-256: `3e57627482c33c0e2b3ec9be9013ab21b0f2224be0d5d25e78ac938ad1f7cb66`
 
 - Lines 1-4 - [Caelum Argenteum — Consolidated history](HISTORY.md#caelum-argenteum--consolidated-history) - context: -
 - Lines 5-10 - `5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)` - context: Caelum Argenteum — Consolidated history
@@ -3554,6 +3554,6 @@ SHA-256: `822eaf39f9944cee8bf5b672b8aebfddcc3fa09ce637df859e86a2a344a9d3c6`
 - Lines 6872-6884 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "b2fbc77b7e0a677003f247a528e64e6b4d1cfdab719040f322381987fe5189a4", "words": 104683}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "a0e8be5829ada1d0e43e37224c80af4e4f61af624003bb0a3afc8ee4e4b963cc", "words": 338013}, {"path": "KNOWN_PITFALLS.md", "sha256": "d9f15995e730428077fc963082c8f2c10c722697ac8deb736141737a6501544a", "words": 72779}, {"path": "MAP01.txt", "sha256": "6dc5029e2c2e13dfdbfcb2dd3a7b223a9d0e09b087f3a5c02ecc204ef6530e81", "words": 43317}, {"path": "PROJECT.md", "sha256": "4978e6f4bdb42b64c0fb21a93d454a709274eabba5ad7f91df1e6665f87bf4e7", "words": 92951}, {"path": "SYSTEMS.md", "sha256": "c744d816472892dec206b176d4be058d5907f83fc3f7cdf4bf1d66405b8a8697", "words": 181193}, {"path": "TASKS.md", "sha256": "822eaf39f9944cee8bf5b672b8aebfddcc3fa09ce637df859e86a2a344a9d3c6", "words": 55967}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "b2fbc77b7e0a677003f247a528e64e6b4d1cfdab719040f322381987fe5189a4", "words": 104683}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "faba8aa799c3b0e9eae7a9e4e5f2d9cc00490ff2662fa602bb9e059806a6169a", "words": 5305}, {"path": "HISTORY.md", "sha256": "3e57627482c33c0e2b3ec9be9013ab21b0f2224be0d5d25e78ac938ad1f7cb66", "words": 338080}, {"path": "KNOWN_PITFALLS.md", "sha256": "d9f15995e730428077fc963082c8f2c10c722697ac8deb736141737a6501544a", "words": 72779}, {"path": "MAP01.txt", "sha256": "6dc5029e2c2e13dfdbfcb2dd3a7b223a9d0e09b087f3a5c02ecc204ef6530e81", "words": 43317}, {"path": "PROJECT.md", "sha256": "4978e6f4bdb42b64c0fb21a93d454a709274eabba5ad7f91df1e6665f87bf4e7", "words": 92951}, {"path": "SYSTEMS.md", "sha256": "c744d816472892dec206b176d4be058d5907f83fc3f7cdf4bf1d66405b8a8697", "words": 181193}, {"path": "TASKS.md", "sha256": "822eaf39f9944cee8bf5b672b8aebfddcc3fa09ce637df859e86a2a344a9d3c6", "words": 55967}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 

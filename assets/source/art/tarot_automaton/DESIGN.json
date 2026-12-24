@@ -27,9 +27,9 @@
     "shield_center": [27, 48, 10],
     "shield_width": 24,
     "shield_height": 52,
-    "mace_bottom": [-20, 20, 8],
+    "mace_bottom": [-25, 20, 8],
     "grip_pitch": 24,
-    "mace_top": [-20, 65, 8],
+    "mace_top": [-25, 65, 8],
     "mace_head_radius": 8,
     "segments": 12,
     "joint_rings": 3,
@@ -39,7 +39,7 @@
     "inactive": {"frames": 1, "sample_tics": 1, "loop": false},
     "idle": {"frames": 1, "sample_tics": 1, "loop": false},
     "walk": {"frames": 8, "sample_tics": 4, "loop": true, "hip_degrees": 24, "knee_degrees": 28, "bob_mu": 1.5, "stride_mu": 34},
-    "attack": {"frames": 6, "sample_tics": 2, "loop": false, "arm_degrees": [0, -55, -115, -145, -35, 0]},
+    "attack": {"frames": 6, "sample_tics": 2, "loop": false, "arm_degrees": [0, -95, -123, -64, -32, 0], "wrist_degrees": [0, 38, 113, 153, 113, 0]},
     "guard": {"frames": 1, "sample_tics": 1, "loop": false},
     "fallen": {"frames": 3, "sample_tics": 5, "loop": false, "degrees": [25, 58, 85]}
   }
