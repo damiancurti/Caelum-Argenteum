@@ -1,18 +1,14 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.119** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
 
-#1141 tests siege caches and a separate urban renderer. CA1141-01 pending.
+On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 
-Large-city houses use solid shells and separate maps. See #1139 for camera costs.
+Barracas admits 500 combatants. Optimizations start at 200. Tests fell below 60 FPS at 500. The #1141 renderer stays private. Large-city houses use solid shells and separate maps.
 
-The 500-combatant trial misses 60 FPS. Distance meshes remain diagnostic.
+Immersion accounts for density, carried mass and Air. Exterior and local light affect sight and aim. The torch is map-only.
 
-Immersion uses material density, carried mass and remaining Air. CA1135-01 awaits review.
-
-#1133 synchronizes exterior light, nearby emitters, sight and aim. CA1133-01 awaits author review. The torch is available to map authors without inventory or crafting changes.
-
-The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine. Publication remains separate from acceptance.
+The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine.
 
 #1123 documents the approved 3D checks and Suno single-master workflow.
 Start at AGENTS.md for the two production guides.
@@ -42,12 +38,12 @@ panel at the top; validation_5438:5runs/28checks, CA321-02 accepted Oct18.
 
 **5.4.29/#327:** campaign MAP01 -> MAP02 -> MAP03; city has 184-MU district/
 1024-MU exterior sky, original footprints and private CAH interiors. IDs remain. Normal siege:
-100/group/350tics,1000-living admission cap,6600 cumulative+Zupay,600 defenders.
+100/group/350tics,500 shared slots (#1143),6600 cumulative+Zupay,600 residents.
 Resurrection may exceed cap; new groups wait; victory stops reserves. Evidence
 validation_5429. Old catalogue recovery requires complete b9fd71ce runtime.
 **5.4.45/#357:** excludes route markers from breath;41 checks;20/20 saved
 artillery bodies resume. CA353-01 fully accepted Oct18, including group retest.
-**5.4.43/#353:** caches/resources/target100 automatic >=500; validation_5443.
+**5.4.43/#353:** caches/resources/target100 automatic >=200; validation_5443.
 **5.4.44/#354:** retain structural guards; inconsistent extra FPS benefit.
 validation_5444; thermal35 retained. **5.4.47/#361:** siege NPC/monster adrenaline;
 player/seals unchanged. validation_5447; CA361-01 accepted Oct18.

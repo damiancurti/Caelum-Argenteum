@@ -87,7 +87,7 @@ class CaelumThermalWorld : StaticEventHandler
     // trazados usan TRF_THRUACTORS. Los ranchos se comprueban antes en vivo.
     // El índice sólo elige una ranura. Para acertar deben coincidir las tres
     // coordenadas exactas del origen. Una colisión vuelve a trazar los rayos.
-    const WIND_SLOTS=CaelumConstants.HIGH_DENSITY_COMBATANTS*CaelumThermalData.SHELTER_RAYS;
+    const WIND_SLOTS=CaelumConstants.SIEGE_COMBATANT_LIMIT*CaelumThermalData.SHELTER_RAYS;
     transient bool StreetWind;
     transient bool WindReady[WIND_SLOTS],WindResults[WIND_SLOTS];
     transient vector3 WindOrigins[WIND_SLOTS];
