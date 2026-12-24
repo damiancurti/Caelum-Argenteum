@@ -3,6 +3,8 @@
 class CaelumPlayer : DoomPlayer
 {
     mixin CaelumWaterMotion;
+    // El renderizador opcional sólo lee este reflejo del censo del mapa.
+    transient int CaCityDetail;
 
     // #434: plaza nativa vacante tras un traslado confirmado del perfil.
     bool ProfileDeparted;
