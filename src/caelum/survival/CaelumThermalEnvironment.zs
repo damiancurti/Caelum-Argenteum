@@ -30,6 +30,14 @@ class CaelumThermalShelter : Object play
         // UnderRoof reconoce el volumen geométrico del rancho de tres paredes;
         // sus colisiones son actores y por eso no aparecen como HitLine.
         if(CaelumThermalWorld.UnderRoof(body))return true;
+        let world=CaelumThermalWorld.Get();
+        if(world!=null && world.StreetWind && !(body is "CaelumPlayer"))
+            return world.WindAt(body);
+        return TraceWind(body);
+    }
+
+    static bool TraceWind(Actor body)
+    {
         Line walls[8];int count=0;
         double z=body.Pos.Z+body.Height*0.5;
         for(int direction=0;direction<CaelumThermalData.SHELTER_RAYS;direction++)
@@ -75,28 +83,23 @@ class CaelumThermalWorld : StaticEventHandler
     // La clave contiene todas las entradas de Ambient. Nunca se comparte
     // concentración, abrigo, lluvia acumulada ni reloj de un objeto.
     transient bool AmbientReady, DenseExposure;
-    // Sólo MAP03 de geometría fija. Un bloque sin tres líneas no puede formar
-    // los tres planos que exige WindBlocked. Se comparte la prueba negativa,
-    // nunca el abrigo del actor, el agua, el fuego ni la velocidad relativa.
+    // MAP03 sólo tiene líneas fijas. Las puertas son actores y los ocho
+    // trazados usan TRF_THRUACTORS. Los ranchos se comprueban antes en vivo.
+    // El índice sólo elige una ranura. Para acertar deben coincidir las tres
+    // coordenadas exactas del origen. Una colisión vuelve a trazar los rayos.
+    const WIND_SLOTS=CaelumConstants.HIGH_DENSITY_COMBATANTS*CaelumThermalData.SHELTER_RAYS;
     transient bool StreetWind;
-    transient int WindKeyX[TICRATE],WindKeyY[TICRATE];
-    transient bool WindReady[TICRATE],WindOpen[TICRATE];
+    transient bool WindReady[WIND_SLOTS],WindResults[WIND_SLOTS];
+    transient vector3 WindOrigins[WIND_SLOTS];
 
-    bool OpenWindCell(Actor body)
+    bool WindAt(Actor body)
     {
-        if(!StreetWind || !DenseExposure || Ranches.Size()!=0 || body is "CaelumPlayer")return false;
-        double size=CaelumThermalData.SHELTER_RANGE_MU;
-        int x=int(Floor(body.Pos.X/size)),y=int(Floor(body.Pos.Y/size));
-        int slot=Abs(x+TICRATE*y+y)%TICRATE;
-        if(WindReady[slot] && WindKeyX[slot]==x && WindKeyY[slot]==y)return WindOpen[slot];
-        // El cuadrado centrado en el primer cuerpo cubre la celda completa y
-        // el radio de los ocho rayos, incluso si está justo en una esquina.
-        let lines=BlockLinesIterator.Create(body,2*size);
-        int count=0;
-        while(count<3 && lines.Next())count++;
-        WindReady[slot]=true;WindKeyX[slot]=x;WindKeyY[slot]=y;
-        WindOpen[slot]=count<3;
-        return WindOpen[slot];
+        vector3 point=(body.Pos.X,body.Pos.Y,body.Pos.Z+body.Height*0.5);
+        int slot=Abs(int(point.X)*TICRATE+int(point.Y)+int(point.Z)*CaelumThermalData.SHELTER_RAYS)%WIND_SLOTS;
+        if(WindReady[slot] && WindOrigins[slot]==point)return WindResults[slot];
+        bool sheltered=CaelumThermalShelter.TraceWind(body);
+        WindReady[slot]=true;WindOrigins[slot]=point;WindResults[slot]=sheltered;
+        return sheltered;
     }
     transient double AmbientReference,AmbientAir,AmbientHumidity,AmbientRain,AmbientValue;
     transient bool AmbientOpen;
@@ -141,7 +144,7 @@ class CaelumThermalWorld : StaticEventHandler
         // térmico. No recorre actores ni agrega consultas por tic a mapas ajenos.
         HasThermalSurfaces=false;AmbientReady=false;DenseExposure=false;
         StreetWind=false;
-        for(int slot=0;slot<TICRATE;slot++)WindReady[slot]=false;
+        for(int slot=0;slot<WIND_SLOTS;slot++)WindReady[slot]=false;
         for(int i=0;i<level.Sectors.Size();i++)
             if(CaelumThermalSurfaceData.Valid(level.Sectors[i].GetUDMFInt('user_ca_thermal_surface')))
             {HasThermalSurfaces=true;break;}
@@ -296,7 +299,7 @@ class CaelumThermalEnvironment : Object play
         if(weather==null || weather.Outside==null || !weather.Outside.Available)
         {thermal.Available=false;return false;}
         thermal.Roof=CaelumThermalShelter.Roof(body);
-        thermal.WindSheltered=(world==null || !world.OpenWindCell(body)) && CaelumThermalShelter.WindBlocked(body);
+        thermal.WindSheltered=CaelumThermalShelter.WindBlocked(body);
         int shelter=ClimateShelter(weather.Profile,thermal.Roof,thermal.WindSheltered);
         CaelumWeatherSample local;
         if(world!=null)local=world.LocalSample(weather,shelter);
