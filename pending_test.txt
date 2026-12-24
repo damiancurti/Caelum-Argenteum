@@ -1,2 +1,5 @@
 CA1125-01 | 5.18.111 | #1125 | Use Caelum Argenteum as the Windows game identity
 Requires Windows 11 and the new single-file launcher in a dedicated game directory. Start a game, switch windows and inspect the taskbar and Task Manager. Verify the Sol de Mayo and moon icon, Caelum Argenteum process and existing saves. Close normally and repeat offline. Author confirmation pending.
+
+CA1126-01 | 5.18.112 | #1126 | Carry Zupay, matte clothing and apparition effects into play
+Requires 5.18.112 or newer in GZDoom hardware rendering with models and dynamic lights on. Inspect Zupay walking and slamming, then the default outfits in creation and play. Check the brow, hand alignment, matte weave, Almamula fire and Luz Mala light through attack and death. Author confirmation pending.

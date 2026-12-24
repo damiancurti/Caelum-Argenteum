@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.111** - 2026-12-24.
+Documentation version: **5.18.112** - 2026-12-24.
+
+## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
+
+The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. The gallery uses neutral actors, so world light spill and combat still require encounter review.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 

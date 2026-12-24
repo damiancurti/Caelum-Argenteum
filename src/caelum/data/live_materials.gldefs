@@ -1,0 +1,152 @@
+material texture "models/caelum/cast/zupay.png"
+{
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture studyTex "graphics/ca_period/portstudy.png"
+    texture hardwareTex "graphics/ca_period/surfaces.png"
+    shader "shaders/caelum/cast_cloth.fp"
+}
+material texture "models/caelum/cast/king.png"
+{
+    texture dyeTex "models/caelum/cast/zupay.png"
+    shader "shaders/caelum/cast_king.fp"
+}
+material texture "models/caelum/cast/king_hands.png"
+{
+    shader "shaders/caelum/cast_king_hands.fp"
+}
+material texture "models/caelum/cast/ember.png"
+{
+    shader "shaders/caelum/ember.fp"
+}
+material texture "models/caelum/cast/blaze.png"
+{
+    shader "shaders/caelum/blaze.fp"
+}
+material texture "models/caelum/cast/wisp.png"
+{
+    shader "shaders/caelum/wisp.fp"
+}
+pulselight CAWISP { color 0.19 0.72 0.81 size 62 secondarySize 94 interval 1.6 offset 0 50 0 }
+object CaelumBestiary027
+{
+    frame BACTA { light CAWISP }
+    frame BACTB { light CAWISP }
+    frame BACTC { light CAWISP }
+    frame BACTD { light CAWISP }
+    frame BACTE { light CAWISP }
+    frame BACTF { light CAWISP }
+    frame BACTG { light CAWISP }
+    frame BACTH { light CAWISP }
+    frame BAMTA { light CAWISP }
+    frame BAMTB { light CAWISP }
+    frame BAMTC { light CAWISP }
+    frame BAMTD { light CAWISP }
+    frame BAMTE { light CAWISP }
+    frame BAMTF { light CAWISP }
+    frame BAMTG { light CAWISP }
+    frame BAMTH { light CAWISP }
+    frame MDBRA { light CAWISP }
+    frame MDBRB { light CAWISP }
+    frame MDBRC { light CAWISP }
+    frame MDBRD { light CAWISP }
+    frame MIIDA { light CAWISP }
+    frame MIIDB { light CAWISP }
+    frame MIRNA { light CAWISP }
+    frame MIRNB { light CAWISP }
+    frame MIRNC { light CAWISP }
+    frame MIRND { light CAWISP }
+    frame MIWKA { light CAWISP }
+    frame MIWKB { light CAWISP }
+    frame SLMDA { light CAWISP }
+    frame Z0R0A { light CAWISP }
+    frame Z0R0B { light CAWISP }
+    frame Z0R0C { light CAWISP }
+    frame Z0R0D { light CAWISP }
+    frame Z0R0E { light CAWISP }
+    frame Z0R0F { light CAWISP }
+    frame Z0R0G { light CAWISP }
+    frame Z0R0H { light CAWISP }
+    frame Z0R1A { light CAWISP }
+    frame Z0R1B { light CAWISP }
+    frame Z0R1C { light CAWISP }
+    frame Z0R1D { light CAWISP }
+    frame Z0R1E { light CAWISP }
+    frame Z0R1F { light CAWISP }
+    frame Z0R1G { light CAWISP }
+    frame Z0R1H { light CAWISP }
+    frame Z0R2A { light CAWISP }
+    frame Z0R2B { light CAWISP }
+    frame Z0R2C { light CAWISP }
+    frame Z0R2D { light CAWISP }
+    frame Z0R3A { light CAWISP }
+    frame Z0R3B { light CAWISP }
+    frame Z0R4A { light CAWISP }
+    frame Z0R4B { light CAWISP }
+    frame Z0R4C { light CAWISP }
+    frame Z0R4D { light CAWISP }
+    frame Z0R5A { light CAWISP }
+    frame Z0R5B { light CAWISP }
+    frame Z0R7A { light CAWISP }
+}
+flickerlight2 CAEMBER { color 1.0 0.29 0.05 size 54 secondarySize 72 interval 0.15 offset 0 72 0 }
+object CaelumBestiary029
+{
+    frame BACTA { light CAEMBER }
+    frame BACTB { light CAEMBER }
+    frame BACTC { light CAEMBER }
+    frame BACTD { light CAEMBER }
+    frame BACTE { light CAEMBER }
+    frame BACTF { light CAEMBER }
+    frame BACTG { light CAEMBER }
+    frame BACTH { light CAEMBER }
+    frame BAMTA { light CAEMBER }
+    frame BAMTB { light CAEMBER }
+    frame BAMTC { light CAEMBER }
+    frame BAMTD { light CAEMBER }
+    frame BAMTE { light CAEMBER }
+    frame BAMTF { light CAEMBER }
+    frame BAMTG { light CAEMBER }
+    frame BAMTH { light CAEMBER }
+    frame MDBRA { light CAEMBER }
+    frame MDBRB { light CAEMBER }
+    frame MDBRC { light CAEMBER }
+    frame MDBRD { light CAEMBER }
+    frame MIIDA { light CAEMBER }
+    frame MIIDB { light CAEMBER }
+    frame MIRNA { light CAEMBER }
+    frame MIRNB { light CAEMBER }
+    frame MIRNC { light CAEMBER }
+    frame MIRND { light CAEMBER }
+    frame MIWKA { light CAEMBER }
+    frame MIWKB { light CAEMBER }
+    frame SLMDA { light CAEMBER }
+    frame Z0T0A { light CAEMBER }
+    frame Z0T0B { light CAEMBER }
+    frame Z0T0C { light CAEMBER }
+    frame Z0T0D { light CAEMBER }
+    frame Z0T0E { light CAEMBER }
+    frame Z0T0F { light CAEMBER }
+    frame Z0T0G { light CAEMBER }
+    frame Z0T0H { light CAEMBER }
+    frame Z0T1A { light CAEMBER }
+    frame Z0T1B { light CAEMBER }
+    frame Z0T1C { light CAEMBER }
+    frame Z0T1D { light CAEMBER }
+    frame Z0T1E { light CAEMBER }
+    frame Z0T1F { light CAEMBER }
+    frame Z0T1G { light CAEMBER }
+    frame Z0T1H { light CAEMBER }
+    frame Z0T2A { light CAEMBER }
+    frame Z0T2B { light CAEMBER }
+    frame Z0T2C { light CAEMBER }
+    frame Z0T2D { light CAEMBER }
+    frame Z0T3A { light CAEMBER }
+    frame Z0T3B { light CAEMBER }
+    frame Z0T4A { light CAEMBER }
+    frame Z0T4B { light CAEMBER }
+    frame Z0T4C { light CAEMBER }
+    frame Z0T4D { light CAEMBER }
+    frame Z0T5A { light CAEMBER }
+    frame Z0T5B { light CAEMBER }
+    frame Z0T7A { light CAEMBER }
+}

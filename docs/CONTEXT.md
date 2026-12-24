@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.111** - 2026-12-24.
+Documentation version: **5.18.112** - 2026-12-24.
+
+#1126 restores the two demon studies and matte clothing coverage, with new folklore effects. Native review is pending for CA1126-01.
 
 Windows identity #1125 is under review. The verified upstream engine remains available. Use the new launcher to create the separate game executable locally.
 

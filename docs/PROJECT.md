@@ -1,6 +1,6 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.111** - 2026-12-24.
+Documentation version: **5.18.112** - 2026-12-24.
 
 ## 5.18.110 - Character materials (#1121)
 

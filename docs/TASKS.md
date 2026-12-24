@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.111** - 2026-12-24.
+Documentation version: **5.18.112** - 2026-12-24.
+
+## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
+
+CA1126-01 requires review of live encounters and clothing in gameplay.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 
