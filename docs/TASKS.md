@@ -4,7 +4,7 @@ Documentation version: **5.18.109** - 2026-12-24.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 
-Review CA1119-01 in [pending_test.txt](../pending_test.txt). Run `python assets/validation_1119/terminal.py --game <path-to-ipk3> --engine <path-to-gzdoom.exe>` with the matching art archives. Add `--check` for the isolated engine checks. No Suno login is required for the gallery.
+The author accepted CA1119-01 on 2026-12-24. For regression testing, use the gallery. Run `python assets/validation_1119/terminal.py --game <path-to-ipk3> --engine <path-to-gzdoom.exe>` with the matching art archives. Add `--check` for the isolated engine checks. No Suno login is required for the gallery.
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 
