@@ -772,7 +772,7 @@
     "assets/source/art/basilisco_738/MATERIALS_PROMPT.json": "9d82238465380820cef827eea9c113cc2de48dd30199e322201ed4a32bd2444f",
     "assets/source/art/basilisco_738/CONTACTS.json": "1326fd065da9cf3a4ecb1cd6a609f1260626f032729085765cb8e29cd3613ab0",
     "assets/source/art/avian_711/kelenken.json": "c546b70d077b108e1d031241d8006401342a46963ff064cd07bb9e19da7e1402",
-    "assets/source/art/avian_711/ANIMATION.json": "9a792b709dff991fc45df1e9ce1ca76824ed942f2e9400b0d1fb7c5cea1e26be",
+    "assets/source/art/avian_711/ANIMATION.json": "ea8bbcdeb08b5f1c8ae63b6e970af636f597364062f07f9afc1af875ea308910",
     "assets/source/art/avian_711/CONTACTS.json": "a2179a2e85d0f145371476ac7934701f41838b436faa28951b8d2dff8463d618"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
