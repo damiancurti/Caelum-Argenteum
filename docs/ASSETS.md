@@ -12,7 +12,7 @@ Run `python -B assets/generators/period_workshop.py --check` after the historica
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 
-Run `python assets/generators/live_materials.py` after `cast_materials.py`, the player and apparition exporters. Run both again with `--check`. The #1048 Zupay half of the portrait sheet is attached in bind space across 31 poses and the 25-frame slam. The #1046 garment coordinates follow the lightweight MD3 wardrobe as well as the motion and gesture banks. The weave is sampled separately from emission. Almamula's eyes and tapered flames follow the head, mane and tail through the attack. Luz Mala uses a cold emissive rim. Hardware lights are bound to living sprite frames. Original meshes remain inputs.
+Run `python assets/generators/live_materials.py` after `cast_materials.py`, the player and apparition exporters. Run both again with `--check`. The #1048 Zupay half of the portrait sheet is attached in bind space across 31 poses and the 25-frame slam. The #1046 garment coordinates follow the lightweight MD3 wardrobe as well as the motion and gesture banks. The weave is sampled separately from emission. Almamula's eyes and tapered flames follow the head, mane and tail through the attack. Luz Mala uses a cold emissive rim. Hardware lights are bound to living sprite frames. Original meshes remain inputs. The final exporter also refreshes the two creature manifests and gallery #825 provenance. They verify both base and live models.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 

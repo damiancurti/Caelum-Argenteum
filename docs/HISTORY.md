@@ -14,11 +14,50 @@ On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. 
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 
-The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. The gallery uses neutral actors, so world light spill and combat still require encounter review.
+The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. After updating the three dependent export records, a separate dark room with the actual actors showed both lights on the floor and wall. Combat still requires encounter review.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 
 On 2026-12-24 the author requested the game's icon and process identity. Tested the single-file launcher build, offline upgrade, integrity repair, preservation and extra-file rejection on Windows. A separate native GZDoom 4.14.2 launch reported Caelum Argenteum for ProcessName, Description and the window title and exited cleanly. Manual shell and pin review remains open.
+
+### Earlier acceptance references retained from CONTEXT
+
+**V5.15 accepted2026-11-10:** CA447-01..451-01;#447-451 closed;PR635-639 merged.
+HISTORY/validation_v5_15_0..4. Single-player/attributes100 terminal:
+validation_v5_15_4/author_terminal.ps1; laboratory contamination: TASKS.
+
+**V5.9-V5.14:** accepted and merged. HISTORY retains exact check IDs, versions,
+dates, corrections and performance/Internet qualifications. V5.12 evidence:
+validation_v5_12_7/7a, timer-fixed4.14.2; V5.13 includes awakening.
+
+**V5.8:** accepted/integrated 2026-10-29, #410-417/#496/#502, 5.8.56.
+HISTORY and validation_5854-56 retain acceptance and loading/performance limits.
+Multiplayer rest followed in V5.12; preserve offscreen gameplay and typed registries.
+
+**5.7.0/#408:**water-quality;validation_570;CA408-01:accepted2026-10-21.
+
+**5.6.11/#385:**restock;validation_5611;CA385-01 accepted2026-10-21.
+**5.6.10/#383:**library/clothing/kits/locks;validation_5610;CA383-01accepted2026-10-21.
+**5.6.9/#380:** accepted2026-10-21; validation_569:15runs/1259PASS.
+**5.6.5/#382:** validation_565; CA382-01 accepted2026-10-21.
+**5.6.7/#387:**25 object sprites; validation_567; CA387-01 accepted2026-10-21. Worn/preview/first-person deferred→3D.
+**5.6.6/#386:** accepted/merged PR396; validation_566. Shops:#383.
+**5.6.3/#378:** sheets/study/practice; validation_563; CA378-01 accepted2026-10-20. Library:#383.
+**5.6.2/#381:** chest storage; validation_562; CA381-01 accepted2026-10-20.
+**5.6.1/#377:** merchants; validation_561; CA377-01 accepted2026-10-20.
+**5.6.0/#376:** crafting; validation_560; CA376-01 accepted2026-10-20.
+
+**5.5.6/#314:** ice−40/lava1000 C, private room; validation_556. CA314-01 accepted.
+**5.5.8/#369:** accepted; validation_558; CA369-01 passed.
+**5.5.8a/#316:** closed/unimplemented; #315 conversion deferred; batch merged.
+
+**5.5.4/#313:** cartridge40/45g approximations; validation_554:12runs/1323checks.
+CA313-01 accepted Oct19; oldsave/rollback verified.
+V5.6 uses sealed kits.
+#309–312 accepted; validation_550–553; older evidence/acceptance: HISTORY.
+
+**5.4.34/#324:** five active minutes; arrival saves retained.36runs/138checks.
+CA324-01 accepted Oct18. validation_5434.
 
 ## 5.18.110a - Agent production guides (#1123)
 
