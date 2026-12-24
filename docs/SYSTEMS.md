@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
+
+## 5.18.108 - Mandinga voice and combat sounds (#1117)
+
+Mandinga uses positional voice variations at rest, recognition, pursuit, taunts, preparation, pain, stun, withdrawal and death. Breathing or a watch gesture can play once per idle breathing cycle when the voice and body channels are free. Native chase activity selects panting or taunting. A paid swing can miss and still sound. Its contact effect is separate. The projectile cue requires a successful spawn. The fire stream owns its loop until interrupted. Stun takes precedence over a pain cry. These sounds introduce no AI noise events, targeting rules, resource costs or extra animation tics.
 
 ## 5.18.107 - Single-file Windows launcher and official play checks (#1115)
 

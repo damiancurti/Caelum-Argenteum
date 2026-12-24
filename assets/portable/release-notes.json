@@ -1,5 +1,6 @@
 {
   "5.18.81": "Los mercaderes y otros personajes ahora tienen modelos 3D con ropa según su oficio. Palomo estrena plumaje, rostro y vestimenta. Se retiraron los 59 catres a la intemperie y se conservaron los seis sitios de descanso cubiertos.",
   "5.18.106": "El atlas muestra rutas, tiempos de viaje y una ampliación del AMBA. Se suman la crónica personal, la gaceta, los favoritos y opciones de imagen y sonido. Se renovaron los paisajes, las casas y los negocios. Los guardias estrenan rostros y agarres, y las ratas tienen una nueva animación de mordida.",
-  "5.18.107": "El nuevo lanzador para Windows instala el juego en su propia carpeta, busca actualizaciones y verifica los archivos antes de jugar. Si encuentra un mod no autorizado, indica dónde está y lo conserva. Las partidas se guardan en Datos."
+  "5.18.107": "El nuevo lanzador para Windows instala el juego en su propia carpeta, busca actualizaciones y verifica los archivos antes de jugar. Si encuentra un mod no autorizado, indica dónde está y lo conserva. Las partidas se guardan en Datos.",
+  "5.18.108": "Mandinga estrena voces y sonidos de combate. Ahora podés reconocer sus respiraciones, burlas y reacciones al dolor, y escuchar el machete, las bolas de fuego y el aliento de fuego durante el ataque."
 }

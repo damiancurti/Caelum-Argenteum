@@ -1,9 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.107** - 2026-12-22.
+Documentation version: **5.18.108** - 2026-12-23.
 
-5.18.107/#1115 launcher accepted 2026-12-22.
-5.18.82–106 accepted 2026-12-22 (25 checks, HISTORY).
+5.18.108/#1117 Mandinga accepted 2026-12-23. 5.18.82–107 accepted 2026-12-22.
 5.18.79–81 accepted (#1057/59/60). #1063 auto-publishes approvals.
 Accepted 5.18.49–78 (#1054 motion/fabric, visuals, inventory, sieges, equipment, cards, games). HISTORY records dates/checks.
 5.18.4/#899 integrated. 115 checks accepted (#892-898).
