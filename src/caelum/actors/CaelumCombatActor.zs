@@ -331,6 +331,7 @@ class CaelumCombatActor : Actor
         if(CombatBirthInitialized)return;
         CombatBirthInitialized=true;
         Super.PostBeginPlay();
+        CaelumRegionalVoice.Bind(self);
         if(VisualEvidence==null){VisualEvidence=new("CaelumVisualEvidence");VisualEvidence.Initialize();}
         NativeDeathLootRevision = NATIVE_DEATH_LOOT_REVISION;
         CollisionDamageMultiplier = 1.0;
@@ -401,7 +402,9 @@ class CaelumCombatActor : Actor
         }
         if (CaelumRecognitionTarget == target) { return; }
 
-        String recognitionSound = GetCaelumRecognitionSound();
+        // Reaplicar también a actores de una partida anterior en su primera alerta.
+        String prefix=CaelumRegionalVoice.Bind(self);
+        String recognitionSound = prefix=="" ? GetCaelumRecognitionSound() : prefix .. "alert";
         if (recognitionSound != "")
         {
             A_StartSound(recognitionSound, CHAN_VOICE);
@@ -620,6 +623,21 @@ class CaelumCombatActor : Actor
         if(body==null || body.target==null)return;
         if(body.IsCaelumMassDiagnosticActor() || !(body.target is "CaelumCombatActor" || body.target is "CaelumPlayer")
             || CaelumVisualPerception.Identify(body,body.target))body.A_FaceTarget();
+    }
+
+    // Sólo al inicio del ciclo de respiración, nunca por tic ni en masas.
+    action void A_CaelumRegionalLook()
+    {
+        let body=CaelumCombatActor(self);
+        if(body==null)return;
+        if(body.target==null && body.health>0 && body.ForcedSleepTics<=0
+            && body.CombatLucidityPhysicalStunRemaining<=0 && !body.CaelumDiagnosticPassiveAI
+            && !body.CaelumMassAIScheduleActive && !body.IsActorPlayingSound(CHAN_BODY))
+        {
+            Sound rest=CaelumRegionalVoice.Cue(body,"rest");
+            if(rest!=0)body.A_StartSound(rest,CHAN_VOICE,CHANF_NOSTOP);
+        }
+        body.A_CaelumBudgetedLook();
     }
 
     action void A_CaelumBudgetedLook()
@@ -1256,7 +1274,7 @@ class CaelumCombatActor : Actor
         }
         else actor.tics=int(Ceil(actor.tics/CaelumThermalEffects.Speed(actor)));
         actor.A_CaelumFacePerceivedTarget();
-        if(windup!=0)actor.A_StartSound(windup,CHAN_VOICE,CHANF_NOSTOP);
+        if(windup!=0)actor.A_StartSound(CaelumRegionalVoice.Cue(actor,"watch",windup),CHAN_VOICE,CHANF_NOSTOP);
     }
 
     action void A_CaelumThermalAttackFrame()
@@ -1574,6 +1592,7 @@ class CaelumCombatActor : Actor
             combatActor.PendingCombatCriticalDelivery = false;
             return;
         }
+        CaelumRegionalVoice.Attack(combatActor);
         let sidearm=combatActor.GetPossessedSidearm();
         int calculatedDamage = combatActor.PrepareActorOutgoingDamage(
             baseDamage,
@@ -1619,6 +1638,7 @@ class CaelumCombatActor : Actor
         }
 
         // El tajo ya se ejecutó aunque el blanco lo esquive. El contacto se oye aparte.
+        swing=CaelumRegionalVoice.Cue(combatActor,"attack",swing);
         if(swing!=0)combatActor.A_StartSound(swing,CHAN_VOICE);
         // El valor escrito en la ficha es previo a Fuerza y masa, igual que
         // las armas del jugador. Se redondea una sola vez al entrar en la ruta
@@ -3542,8 +3562,12 @@ class CaelumCombatActor : Actor
         {
             CombatLucidityPhysicalStunRemaining =
                 CaelumConstants.LUCIDITY_PHYSICAL_STUN_SECONDS;
-            if (health > 0 && self is "CaelumMandinga")
-                A_StartSound("caelum/enemies/mandinga/stun", CHAN_VOICE);
+            if (health > 0)
+            {
+                Sound stun=CaelumRegionalVoice.Cue(self,"stun");
+                if(stun!=0)A_StartSound(stun,CHAN_VOICE);
+                else if(self is "CaelumMandinga")A_StartSound("caelum/enemies/mandinga/stun",CHAN_VOICE);
+            }
         }
     }
 
@@ -3734,7 +3758,13 @@ class CaelumCombatActor : Actor
             {
                 SetState(painState);
                 LastCombatPainTriggered = true;
+                // La rata usa A_Pain en su propio estado. Evitar un segundo disparo.
                 Sound painSound = GetCombatPainSound();
+                if(!(self is "CaelumGiantRat"))
+                {
+                    Sound reaction=CaelumRegionalVoice.Cue(self,"pain");
+                    if(reaction!=0) painSound=CombatLucidityPhysicalStunRemaining>0 ? 0 : reaction;
+                }
                 if (painSound != 0)
                 {
                     A_StartSound(painSound, CHAN_VOICE);
@@ -4009,6 +4039,7 @@ class CaelumCombatActor : Actor
         CaelumDemonService.ReleaseLoot(self,CaelumMazeLayout.IsCardinal() && CaelumMazeLayout.HasDeathDrop(tid));
         CaelumDemonService.StopBreath(self);
         CaelumBreathing.StopAudio(self);
+        CaelumRegionalVoice.Bind(self);
         Super.Die(source,inflictor,dmgflags,MeansOfDeath);
         DispatchingDeath=false;
         // Los saves previos retienen sus EventHandlers. La misma confirmación

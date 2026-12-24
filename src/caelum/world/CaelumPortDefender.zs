@@ -311,6 +311,7 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
         if(!soldier.SpendPhysicalAttackAir(CaelumWeaponCatalogue.GetPrimaryAirCost(CaelumConstants.CATALOGUE_WEAPON_SWORD),
             CaelumThermalData.WeaponWork(CaelumConstants.WEAPON_TYPE_SWORD)))return;
         if(soldier.target==null || soldier.target.bFriendly)return;
+        CaelumRegionalVoice.Attack(soldier);
         int damage=soldier.PrepareActorOutgoingDamage(CaelumWeaponCatalogue.GetPrimaryDamage(CaelumConstants.CATALOGUE_WEAPON_SWORD)
             *soldier.CalculateActorType1Percent(soldier.CombatStrength)/100.0,false,true);
         if(damage<=0 || !soldier.WeaponMeleeAimHits(soldier.Sword))

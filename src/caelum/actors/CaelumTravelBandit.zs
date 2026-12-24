@@ -56,6 +56,7 @@ class CaelumTravelBandit : CaelumPortDefender
         if(body==null || body.Sword==null || body.Sword.Durability<=0 || !body.WithinAttackRange(false))return;
         if(!body.SpendPhysicalAttackAir(CaelumWeaponCatalogue.GetPrimaryAirCost(CaelumConstants.CATALOGUE_WEAPON_MACHETE),
             CaelumThermalData.WeaponWork(CaelumConstants.WEAPON_TYPE_MACHETE)))return;
+        CaelumRegionalVoice.Attack(body);
         int damage=body.PrepareActorOutgoingDamage(CaelumWeaponCatalogue.GetPrimaryDamage(CaelumConstants.CATALOGUE_WEAPON_MACHETE)
             *body.CalculateActorType1Percent(body.CombatStrength)/100.0,false,true);
         if(damage<=0 || !body.WeaponMeleeAimHits(body.Sword)){body.PendingCombatCriticalDelivery=false;return;}

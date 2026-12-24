@@ -238,6 +238,7 @@ class CaelumCityCarbine : Object play
         CaelumNoise.Emit(owner,CaelumNoiseData.FIREARM);
         CommitRound();NextShotTic=level.time+int(Ceil(owner.GetProfileWeaponDuration(Weapon.WeaponType)));
         owner.tics=Max(owner.tics,NextShotTic-level.time);
+        CaelumRegionalVoice.Attack(owner);
         owner.A_StartSound("caelum/weapons/carabine_fire",CHAN_WEAPON);return true;
     }
     void Wear(int damage)

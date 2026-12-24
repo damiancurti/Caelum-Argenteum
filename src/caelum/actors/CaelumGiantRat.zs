@@ -75,7 +75,7 @@ class CaelumGiantRat : CaelumCombatActor
     States
     {
     Spawn:
-        RJAW A 10 A_CaelumBudgetedLook;
+        RJAW A 10 A_CaelumRegionalLook;
         Goto IdleJawContinue;
     See:
         TNT1 A 0 A_JumpIf(
@@ -93,7 +93,11 @@ class CaelumGiantRat : CaelumCombatActor
         RATG A 8 A_CaelumThermalAttackFrame;
         Goto See;
     Pain:
-        RATG E 6 A_Pain;
+        RATG E 6
+        {
+            // Un golpe que aturde ya emitió la reacción prioritaria.
+            if(CombatLucidityPhysicalStunRemaining<=0)A_Pain();
+        }
         Goto See;
     Death:
         RATG F 4 A_Scream;
