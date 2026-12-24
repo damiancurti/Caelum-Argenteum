@@ -1,0 +1,8 @@
+Caelum Argenteum | Buenos Aires and Pampas voices | #1119
+Damián Curti / Suno, December 2026. Created for this project using the
+author's Suno account. The 15 Sounds compilations include selected
+extensions. No Doom recordings are used. No separate library license
+is granted. Edits include excerpts, mono conversion, DC removal, gain
+adjustments and edge fades. The original recordings remain outside the
+game. See assets/source/audio/regional_1119/selection.json for track
+and segment IDs, master hashes and ranges, and catalogue.json for edits.

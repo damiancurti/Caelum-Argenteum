@@ -338,3 +338,182 @@ $playeralias caelum_female other *pain25 caelum/player/pain_female
 $playeralias caelum_female other *grunt caelum/player/pain_female
 $playeralias caelum_female other *land caelum/player/pain_female
 $playeralias caelum_female other *usefail caelum/player/pain_female
+
+// #1119 Regional voices
+caelum/regional/rat/idle = "sounds/caelum/regional/rat/idle.wav"
+caelum/regional/rat/watch = "sounds/caelum/regional/rat/watch.wav"
+caelum/regional/rat/alert = "sounds/caelum/regional/rat/alert.wav"
+caelum/regional/rat/attack_1 = "sounds/caelum/regional/rat/attack_1.wav"
+caelum/regional/rat/attack_2 = "sounds/caelum/regional/rat/attack_2.wav"
+$random caelum/regional/rat/attack { caelum/regional/rat/attack_1 caelum/regional/rat/attack_2 }
+caelum/regional/rat/pain_1 = "sounds/caelum/regional/rat/pain_1.wav"
+caelum/regional/rat/pain_2 = "sounds/caelum/regional/rat/pain_2.wav"
+$random caelum/regional/rat/pain { caelum/regional/rat/pain_1 caelum/regional/rat/pain_2 }
+caelum/regional/rat/stun = "sounds/caelum/regional/rat/stun.wav"
+caelum/regional/rat/death = "sounds/caelum/regional/rat/death.wav"
+$random caelum/regional/rat/rest { caelum/regional/rat/idle caelum/regional/rat/watch }
+caelum/regional/llorona/idle = "sounds/caelum/regional/llorona/idle.wav"
+caelum/regional/llorona/watch = "sounds/caelum/regional/llorona/watch.wav"
+caelum/regional/llorona/alert = "sounds/caelum/regional/llorona/alert.wav"
+caelum/regional/llorona/attack_1 = "sounds/caelum/regional/llorona/attack_1.wav"
+caelum/regional/llorona/attack_2 = "sounds/caelum/regional/llorona/attack_2.wav"
+$random caelum/regional/llorona/attack { caelum/regional/llorona/attack_1 caelum/regional/llorona/attack_2 }
+caelum/regional/llorona/pain_1 = "sounds/caelum/regional/llorona/pain_1.wav"
+caelum/regional/llorona/pain_2 = "sounds/caelum/regional/llorona/pain_2.wav"
+$random caelum/regional/llorona/pain { caelum/regional/llorona/pain_1 caelum/regional/llorona/pain_2 }
+caelum/regional/llorona/stun = "sounds/caelum/regional/llorona/stun.wav"
+caelum/regional/llorona/death = "sounds/caelum/regional/llorona/death.wav"
+$random caelum/regional/llorona/rest { caelum/regional/llorona/idle caelum/regional/llorona/watch }
+caelum/regional/lobizon/idle = "sounds/caelum/regional/lobizon/idle.wav"
+caelum/regional/lobizon/watch = "sounds/caelum/regional/lobizon/watch.wav"
+caelum/regional/lobizon/alert = "sounds/caelum/regional/lobizon/alert.wav"
+caelum/regional/lobizon/attack_1 = "sounds/caelum/regional/lobizon/attack_1.wav"
+caelum/regional/lobizon/attack_2 = "sounds/caelum/regional/lobizon/attack_2.wav"
+$random caelum/regional/lobizon/attack { caelum/regional/lobizon/attack_1 caelum/regional/lobizon/attack_2 }
+caelum/regional/lobizon/pain_1 = "sounds/caelum/regional/lobizon/pain_1.wav"
+caelum/regional/lobizon/pain_2 = "sounds/caelum/regional/lobizon/pain_2.wav"
+$random caelum/regional/lobizon/pain { caelum/regional/lobizon/pain_1 caelum/regional/lobizon/pain_2 }
+caelum/regional/lobizon/stun = "sounds/caelum/regional/lobizon/stun.wav"
+caelum/regional/lobizon/death = "sounds/caelum/regional/lobizon/death.wav"
+$random caelum/regional/lobizon/rest { caelum/regional/lobizon/idle caelum/regional/lobizon/watch }
+caelum/regional/basilisco/idle = "sounds/caelum/regional/basilisco/idle.wav"
+caelum/regional/basilisco/watch = "sounds/caelum/regional/basilisco/watch.wav"
+caelum/regional/basilisco/alert = "sounds/caelum/regional/basilisco/alert.wav"
+caelum/regional/basilisco/attack_1 = "sounds/caelum/regional/basilisco/attack_1.wav"
+caelum/regional/basilisco/attack_2 = "sounds/caelum/regional/basilisco/attack_2.wav"
+$random caelum/regional/basilisco/attack { caelum/regional/basilisco/attack_1 caelum/regional/basilisco/attack_2 }
+caelum/regional/basilisco/pain_1 = "sounds/caelum/regional/basilisco/pain_1.wav"
+caelum/regional/basilisco/pain_2 = "sounds/caelum/regional/basilisco/pain_2.wav"
+$random caelum/regional/basilisco/pain { caelum/regional/basilisco/pain_1 caelum/regional/basilisco/pain_2 }
+caelum/regional/basilisco/stun = "sounds/caelum/regional/basilisco/stun.wav"
+caelum/regional/basilisco/death = "sounds/caelum/regional/basilisco/death.wav"
+$random caelum/regional/basilisco/rest { caelum/regional/basilisco/idle caelum/regional/basilisco/watch }
+caelum/regional/viuda/idle = "sounds/caelum/regional/viuda/idle.wav"
+caelum/regional/viuda/watch = "sounds/caelum/regional/viuda/watch.wav"
+caelum/regional/viuda/alert = "sounds/caelum/regional/viuda/alert.wav"
+caelum/regional/viuda/attack_1 = "sounds/caelum/regional/viuda/attack_1.wav"
+caelum/regional/viuda/attack_2 = "sounds/caelum/regional/viuda/attack_2.wav"
+$random caelum/regional/viuda/attack { caelum/regional/viuda/attack_1 caelum/regional/viuda/attack_2 }
+caelum/regional/viuda/pain_1 = "sounds/caelum/regional/viuda/pain_1.wav"
+caelum/regional/viuda/pain_2 = "sounds/caelum/regional/viuda/pain_2.wav"
+$random caelum/regional/viuda/pain { caelum/regional/viuda/pain_1 caelum/regional/viuda/pain_2 }
+caelum/regional/viuda/stun = "sounds/caelum/regional/viuda/stun.wav"
+caelum/regional/viuda/death = "sounds/caelum/regional/viuda/death.wav"
+$random caelum/regional/viuda/rest { caelum/regional/viuda/idle caelum/regional/viuda/watch }
+caelum/regional/light/idle = "sounds/caelum/regional/light/idle.wav"
+caelum/regional/light/watch = "sounds/caelum/regional/light/watch.wav"
+caelum/regional/light/alert = "sounds/caelum/regional/light/alert.wav"
+caelum/regional/light/attack_1 = "sounds/caelum/regional/light/attack_1.wav"
+caelum/regional/light/attack_2 = "sounds/caelum/regional/light/attack_2.wav"
+$random caelum/regional/light/attack { caelum/regional/light/attack_1 caelum/regional/light/attack_2 }
+caelum/regional/light/pain_1 = "sounds/caelum/regional/light/pain_1.wav"
+caelum/regional/light/pain_2 = "sounds/caelum/regional/light/pain_2.wav"
+$random caelum/regional/light/pain { caelum/regional/light/pain_1 caelum/regional/light/pain_2 }
+caelum/regional/light/stun = "sounds/caelum/regional/light/stun.wav"
+caelum/regional/light/death = "sounds/caelum/regional/light/death.wav"
+$random caelum/regional/light/rest { caelum/regional/light/idle caelum/regional/light/watch }
+caelum/regional/witch/idle = "sounds/caelum/regional/witch/idle.wav"
+caelum/regional/witch/watch = "sounds/caelum/regional/witch/watch.wav"
+caelum/regional/witch/alert = "sounds/caelum/regional/witch/alert.wav"
+caelum/regional/witch/attack_1 = "sounds/caelum/regional/witch/attack_1.wav"
+caelum/regional/witch/attack_2 = "sounds/caelum/regional/witch/attack_2.wav"
+$random caelum/regional/witch/attack { caelum/regional/witch/attack_1 caelum/regional/witch/attack_2 }
+caelum/regional/witch/pain_1 = "sounds/caelum/regional/witch/pain_1.wav"
+caelum/regional/witch/pain_2 = "sounds/caelum/regional/witch/pain_2.wav"
+$random caelum/regional/witch/pain { caelum/regional/witch/pain_1 caelum/regional/witch/pain_2 }
+caelum/regional/witch/stun = "sounds/caelum/regional/witch/stun.wav"
+caelum/regional/witch/death = "sounds/caelum/regional/witch/death.wav"
+$random caelum/regional/witch/rest { caelum/regional/witch/idle caelum/regional/witch/watch }
+caelum/regional/warlock/idle = "sounds/caelum/regional/warlock/idle.wav"
+caelum/regional/warlock/watch = "sounds/caelum/regional/warlock/watch.wav"
+caelum/regional/warlock/alert = "sounds/caelum/regional/warlock/alert.wav"
+caelum/regional/warlock/attack_1 = "sounds/caelum/regional/warlock/attack_1.wav"
+caelum/regional/warlock/attack_2 = "sounds/caelum/regional/warlock/attack_2.wav"
+$random caelum/regional/warlock/attack { caelum/regional/warlock/attack_1 caelum/regional/warlock/attack_2 }
+caelum/regional/warlock/pain_1 = "sounds/caelum/regional/warlock/pain_1.wav"
+caelum/regional/warlock/pain_2 = "sounds/caelum/regional/warlock/pain_2.wav"
+$random caelum/regional/warlock/pain { caelum/regional/warlock/pain_1 caelum/regional/warlock/pain_2 }
+caelum/regional/warlock/stun = "sounds/caelum/regional/warlock/stun.wav"
+caelum/regional/warlock/death = "sounds/caelum/regional/warlock/death.wav"
+$random caelum/regional/warlock/rest { caelum/regional/warlock/idle caelum/regional/warlock/watch }
+caelum/regional/bull/idle = "sounds/caelum/regional/bull/idle.wav"
+caelum/regional/bull/watch = "sounds/caelum/regional/bull/watch.wav"
+caelum/regional/bull/alert = "sounds/caelum/regional/bull/alert.wav"
+caelum/regional/bull/attack = "sounds/caelum/regional/bull/attack.wav"
+caelum/regional/bull/pain = "sounds/caelum/regional/bull/pain.wav"
+caelum/regional/bull/stun = "sounds/caelum/regional/bull/stun.wav"
+caelum/regional/bull/death = "sounds/caelum/regional/bull/death.wav"
+$random caelum/regional/bull/rest { caelum/regional/bull/idle caelum/regional/bull/watch }
+caelum/regional/outlaw/idle = "sounds/caelum/regional/outlaw/idle.wav"
+caelum/regional/outlaw/watch = "sounds/caelum/regional/outlaw/watch.wav"
+caelum/regional/outlaw/alert = "sounds/caelum/regional/outlaw/alert.wav"
+caelum/regional/outlaw/attack_1 = "sounds/caelum/regional/outlaw/attack_1.wav"
+caelum/regional/outlaw/attack_2 = "sounds/caelum/regional/outlaw/attack_2.wav"
+$random caelum/regional/outlaw/attack { caelum/regional/outlaw/attack_1 caelum/regional/outlaw/attack_2 }
+caelum/regional/outlaw/pain_1 = "sounds/caelum/regional/outlaw/pain_1.wav"
+caelum/regional/outlaw/pain_2 = "sounds/caelum/regional/outlaw/pain_2.wav"
+$random caelum/regional/outlaw/pain { caelum/regional/outlaw/pain_1 caelum/regional/outlaw/pain_2 }
+caelum/regional/outlaw/stun = "sounds/caelum/regional/outlaw/stun.wav"
+caelum/regional/outlaw/death = "sounds/caelum/regional/outlaw/death.wav"
+$random caelum/regional/outlaw/rest { caelum/regional/outlaw/idle caelum/regional/outlaw/watch }
+caelum/regional/rifleman/idle = "sounds/caelum/regional/rifleman/idle.wav"
+caelum/regional/rifleman/watch = "sounds/caelum/regional/rifleman/watch.wav"
+caelum/regional/rifleman/alert = "sounds/caelum/regional/rifleman/alert.wav"
+caelum/regional/rifleman/attack_1 = "sounds/caelum/regional/rifleman/attack_1.wav"
+caelum/regional/rifleman/attack_2 = "sounds/caelum/regional/rifleman/attack_2.wav"
+$random caelum/regional/rifleman/attack { caelum/regional/rifleman/attack_1 caelum/regional/rifleman/attack_2 }
+caelum/regional/rifleman/pain_1 = "sounds/caelum/regional/rifleman/pain_1.wav"
+caelum/regional/rifleman/pain_2 = "sounds/caelum/regional/rifleman/pain_2.wav"
+$random caelum/regional/rifleman/pain { caelum/regional/rifleman/pain_1 caelum/regional/rifleman/pain_2 }
+caelum/regional/rifleman/stun = "sounds/caelum/regional/rifleman/stun.wav"
+caelum/regional/rifleman/death = "sounds/caelum/regional/rifleman/death.wav"
+$random caelum/regional/rifleman/rest { caelum/regional/rifleman/idle caelum/regional/rifleman/watch }
+caelum/regional/guard/idle = "sounds/caelum/regional/guard/idle.wav"
+caelum/regional/guard/watch = "sounds/caelum/regional/guard/watch.wav"
+caelum/regional/guard/alert = "sounds/caelum/regional/guard/alert.wav"
+caelum/regional/guard/attack_1 = "sounds/caelum/regional/guard/attack_1.wav"
+caelum/regional/guard/attack_2 = "sounds/caelum/regional/guard/attack_2.wav"
+$random caelum/regional/guard/attack { caelum/regional/guard/attack_1 caelum/regional/guard/attack_2 }
+caelum/regional/guard/pain_1 = "sounds/caelum/regional/guard/pain_1.wav"
+caelum/regional/guard/pain_2 = "sounds/caelum/regional/guard/pain_2.wav"
+$random caelum/regional/guard/pain { caelum/regional/guard/pain_1 caelum/regional/guard/pain_2 }
+caelum/regional/guard/stun = "sounds/caelum/regional/guard/stun.wav"
+caelum/regional/guard/death = "sounds/caelum/regional/guard/death.wav"
+$random caelum/regional/guard/rest { caelum/regional/guard/idle caelum/regional/guard/watch }
+caelum/regional/solapa/idle = "sounds/caelum/regional/solapa/idle.wav"
+caelum/regional/solapa/watch = "sounds/caelum/regional/solapa/watch.wav"
+caelum/regional/solapa/alert = "sounds/caelum/regional/solapa/alert.wav"
+caelum/regional/solapa/attack_1 = "sounds/caelum/regional/solapa/attack_1.wav"
+caelum/regional/solapa/attack_2 = "sounds/caelum/regional/solapa/attack_2.wav"
+$random caelum/regional/solapa/attack { caelum/regional/solapa/attack_1 caelum/regional/solapa/attack_2 }
+caelum/regional/solapa/pain_1 = "sounds/caelum/regional/solapa/pain_1.wav"
+caelum/regional/solapa/pain_2 = "sounds/caelum/regional/solapa/pain_2.wav"
+$random caelum/regional/solapa/pain { caelum/regional/solapa/pain_1 caelum/regional/solapa/pain_2 }
+caelum/regional/solapa/stun = "sounds/caelum/regional/solapa/stun.wav"
+caelum/regional/solapa/death = "sounds/caelum/regional/solapa/death.wav"
+$random caelum/regional/solapa/rest { caelum/regional/solapa/idle caelum/regional/solapa/watch }
+caelum/regional/tinboar/idle = "sounds/caelum/regional/tinboar/idle.wav"
+caelum/regional/tinboar/watch = "sounds/caelum/regional/tinboar/watch.wav"
+caelum/regional/tinboar/alert = "sounds/caelum/regional/tinboar/alert.wav"
+caelum/regional/tinboar/attack_1 = "sounds/caelum/regional/tinboar/attack_1.wav"
+caelum/regional/tinboar/attack_2 = "sounds/caelum/regional/tinboar/attack_2.wav"
+$random caelum/regional/tinboar/attack { caelum/regional/tinboar/attack_1 caelum/regional/tinboar/attack_2 }
+caelum/regional/tinboar/pain_1 = "sounds/caelum/regional/tinboar/pain_1.wav"
+caelum/regional/tinboar/pain_2 = "sounds/caelum/regional/tinboar/pain_2.wav"
+$random caelum/regional/tinboar/pain { caelum/regional/tinboar/pain_1 caelum/regional/tinboar/pain_2 }
+caelum/regional/tinboar/stun = "sounds/caelum/regional/tinboar/stun.wav"
+caelum/regional/tinboar/death = "sounds/caelum/regional/tinboar/death.wav"
+$random caelum/regional/tinboar/rest { caelum/regional/tinboar/idle caelum/regional/tinboar/watch }
+caelum/regional/pampayoj/idle = "sounds/caelum/regional/pampayoj/idle.wav"
+caelum/regional/pampayoj/watch = "sounds/caelum/regional/pampayoj/watch.wav"
+caelum/regional/pampayoj/alert = "sounds/caelum/regional/pampayoj/alert.wav"
+caelum/regional/pampayoj/attack_1 = "sounds/caelum/regional/pampayoj/attack_1.wav"
+caelum/regional/pampayoj/attack_2 = "sounds/caelum/regional/pampayoj/attack_2.wav"
+$random caelum/regional/pampayoj/attack { caelum/regional/pampayoj/attack_1 caelum/regional/pampayoj/attack_2 }
+caelum/regional/pampayoj/pain_1 = "sounds/caelum/regional/pampayoj/pain_1.wav"
+caelum/regional/pampayoj/pain_2 = "sounds/caelum/regional/pampayoj/pain_2.wav"
+$random caelum/regional/pampayoj/pain { caelum/regional/pampayoj/pain_1 caelum/regional/pampayoj/pain_2 }
+caelum/regional/pampayoj/stun = "sounds/caelum/regional/pampayoj/stun.wav"
+caelum/regional/pampayoj/death = "sounds/caelum/regional/pampayoj/death.wav"
+$random caelum/regional/pampayoj/rest { caelum/regional/pampayoj/idle caelum/regional/pampayoj/watch }
+// End #1119

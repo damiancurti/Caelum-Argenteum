@@ -1,0 +1,969 @@
+[
+  {
+    "key": "rat",
+    "name": "Giant rat",
+    "actor": "CaelumGiantRat",
+    "file": "01-rata-gigante.wav",
+    "source": "https://suno.com/song/6757271d-83a4-484e-9754-32027580915c",
+    "source_sha256": "c8e4bdc590e3daa57c8c12a011daece7e7df5c52db01dd0a0a5883d9163646fc",
+    "segments": [
+      "6335dc31-bab8-4d15-ad46-09abf45159a2",
+      "f0407175-cfaa-4aec-9802-67911ba6ffc3",
+      "2c0be955-3dc1-4a06-b1be-a6c250f26c87"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          0.0,
+          0.65
+        ]
+      ],
+      "watch": [
+        [
+          3.08,
+          3.65
+        ]
+      ],
+      "alert": [
+        [
+          0.91,
+          1.4
+        ]
+      ],
+      "attack": [
+        [
+          17.44,
+          18.02
+        ],
+        [
+          16.64,
+          17.1
+        ]
+      ],
+      "pain": [
+        [
+          2.15,
+          2.69
+        ],
+        [
+          5.5,
+          5.97
+        ]
+      ],
+      "stun": [
+        [
+          4.47,
+          4.87
+        ]
+      ],
+      "death": [
+        [
+          7.84,
+          9.51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "llorona",
+    "name": "La Llorona",
+    "actor": "CaelumBestiary032",
+    "file": "02-la-llorona.wav",
+    "source": "https://suno.com/song/32b64ec1-3aa7-4027-959a-453b009a285b",
+    "source_sha256": "835fc96cd36985007196dab5830d359de6791621c0b2fe60add72b0f2bd4982e",
+    "segments": [
+      "cce9982b-7c89-4582-b303-a08d63778c18",
+      "e7220ebe-0028-4185-ab89-fb77df31fe24",
+      "1fd0d908-6f62-44c0-92d2-b4ccf7855d93"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          13.5,
+          13.85
+        ]
+      ],
+      "watch": [
+        [
+          81.67,
+          82.13
+        ]
+      ],
+      "alert": [
+        [
+          0.0,
+          0.81
+        ]
+      ],
+      "attack": [
+        [
+          27.2,
+          28.01
+        ],
+        [
+          1.05,
+          2.35
+        ]
+      ],
+      "pain": [
+        [
+          11.29,
+          11.81
+        ],
+        [
+          26.82,
+          27.13
+        ]
+      ],
+      "stun": [
+        [
+          30.67,
+          31.12
+        ]
+      ],
+      "death": [
+        [
+          8,
+          9.92
+        ]
+      ]
+    }
+  },
+  {
+    "key": "lobizon",
+    "name": "Lobizón",
+    "actor": "CaelumBestiary003",
+    "file": "03-lobizon.wav",
+    "source": "https://suno.com/song/f7ec4dea-eedd-431a-8324-861d974f63ff",
+    "source_sha256": "e71a8968ca1ec696f7bca1dc8d0a31bda96f5f09ad6dc4576bde62ec021203bb",
+    "segments": [
+      "d9ef65fd-efeb-4615-8359-1a57f6935961",
+      "3b60753d-e046-446a-8df5-793c12e666b4",
+      "5052fb2e-ae51-4c09-a9ec-a56fbf37da56"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          20.72,
+          21.4
+        ]
+      ],
+      "watch": [
+        [
+          4.2,
+          6.05
+        ]
+      ],
+      "alert": [
+        [
+          6.71,
+          7.74
+        ]
+      ],
+      "attack": [
+        [
+          0.0,
+          1.17
+        ],
+        [
+          79.0,
+          80.66
+        ]
+      ],
+      "pain": [
+        [
+          40.68,
+          41.38
+        ],
+        [
+          1.17,
+          1.96
+        ]
+      ],
+      "stun": [
+        [
+          7.97,
+          9.16
+        ]
+      ],
+      "death": [
+        [
+          76.18,
+          77.37
+        ]
+      ]
+    }
+  },
+  {
+    "key": "basilisco",
+    "name": "Basilisco criollo",
+    "actor": "CaelumBestiary044",
+    "file": "04-basilisco-criollo.wav",
+    "source": "https://suno.com/song/a9fda14f-648c-47ae-be7f-29ff0d0f6de0",
+    "source_sha256": "921d209c0868dc39d2ca3c167bec40f03ead38efc473702eb1610fa98f71594c",
+    "segments": [
+      "e5b5b41c-6276-4a20-b8c7-dcd31f89a195",
+      "6e7fcd07-b183-47d0-a533-06ffeab65d75",
+      "54fb3ba9-474d-4f6f-a4be-a7b7596098e1"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          8.55,
+          9.05
+        ]
+      ],
+      "watch": [
+        [
+          42.08,
+          42.83
+        ]
+      ],
+      "alert": [
+        [
+          0.1,
+          0.84
+        ]
+      ],
+      "attack": [
+        [
+          12.74,
+          14.1
+        ],
+        [
+          45.75,
+          47.3
+        ]
+      ],
+      "pain": [
+        [
+          2.72,
+          3.0
+        ],
+        [
+          1.62,
+          1.82
+        ]
+      ],
+      "stun": [
+        [
+          58.14,
+          58.75
+        ]
+      ],
+      "death": [
+        [
+          43.1,
+          44.15
+        ]
+      ]
+    }
+  },
+  {
+    "key": "viuda",
+    "name": "La Viuda",
+    "actor": "CaelumBestiary031",
+    "file": "05-la-viuda.wav",
+    "source": "https://suno.com/song/6ab16a8a-203c-4da0-b7f0-5346fd86c066",
+    "source_sha256": "4c90700e732199a909f49acc2055e9b4028ebd2e724c4740a575d3cb122d3729",
+    "segments": [
+      "8776b9d3-ca50-4eb2-9ae8-dae8aabe969d",
+      "13a590fd-608c-42b3-b9b9-102d65106b09",
+      "b64f10c7-0b2a-4b18-bb21-2df6431f6500"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          70.01,
+          71.29
+        ]
+      ],
+      "watch": [
+        [
+          71.3,
+          71.8
+        ]
+      ],
+      "alert": [
+        [
+          0.08,
+          0.93
+        ]
+      ],
+      "attack": [
+        [
+          48.76,
+          49.48
+        ],
+        [
+          99.18,
+          100.13
+        ]
+      ],
+      "pain": [
+        [
+          72.97,
+          74.44
+        ],
+        [
+          60.38,
+          60.8
+        ]
+      ],
+      "stun": [
+        [
+          11.33,
+          12.2
+        ]
+      ],
+      "death": [
+        [
+          1.33,
+          2.83
+        ]
+      ]
+    }
+  },
+  {
+    "key": "light",
+    "name": "Luz Mala",
+    "actor": "CaelumBestiary027",
+    "file": "06-luz-mala.wav",
+    "source": "https://suno.com/song/07ae2bda-d8ec-4c9e-b637-afe54a3ad7cd",
+    "source_sha256": "7e73504388fca562ac5662056f74357816eee4e8c71ca0860d98b31d61c75773",
+    "segments": [
+      "5f611926-945f-4bfd-94b5-aa2dbb82f90d",
+      "97beb692-dcb5-4423-bf34-c617f2ce8201",
+      "5f5ca4d7-e0e7-4c83-ab13-660743808ef6"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          41.2,
+          42.12
+        ]
+      ],
+      "watch": [
+        [
+          43.32,
+          43.58
+        ]
+      ],
+      "alert": [
+        [
+          4.73,
+          5.83
+        ]
+      ],
+      "attack": [
+        [
+          44.92,
+          46.23
+        ],
+        [
+          56.38,
+          57.62
+        ]
+      ],
+      "pain": [
+        [
+          32.21,
+          32.57
+        ],
+        [
+          32.81,
+          33.07
+        ]
+      ],
+      "stun": [
+        [
+          21,
+          21.91
+        ]
+      ],
+      "death": [
+        [
+          0.08,
+          3.42
+        ]
+      ]
+    }
+  },
+  {
+    "key": "witch",
+    "name": "Witch",
+    "actor": "CaelumBestiary001",
+    "file": "07-bruja.wav",
+    "source": "https://suno.com/song/189041fc-1c7e-4a4f-bfb1-74dc0b7ecb46",
+    "source_sha256": "ae58f7d90585ec9856717d4451354b9352359332a6e03d425ed68833acd4f25c",
+    "segments": [
+      "c9165199-cf9e-451d-9da4-6d2fd4ef513e",
+      "efb7badb-513e-46ef-97b4-6f98ae745985",
+      "db357986-c974-4092-9d79-95f0c40a6dce"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          9.56,
+          10.35
+        ]
+      ],
+      "watch": [
+        [
+          8.74,
+          9.41
+        ]
+      ],
+      "alert": [
+        [
+          1.16,
+          2.59
+        ]
+      ],
+      "attack": [
+        [
+          4.15,
+          5.72
+        ],
+        [
+          0.05,
+          0.87
+        ]
+      ],
+      "pain": [
+        [
+          5.97,
+          6.2
+        ],
+        [
+          70.92,
+          71.35
+        ]
+      ],
+      "stun": [
+        [
+          66.29,
+          66.84
+        ]
+      ],
+      "death": [
+        [
+          10.78,
+          11.86
+        ]
+      ]
+    }
+  },
+  {
+    "key": "warlock",
+    "name": "Warlock",
+    "actor": "CaelumRegionalWarlock",
+    "file": "08-brujo.wav",
+    "source": "https://suno.com/song/5045a48b-ca0c-4ade-9862-151ae9171cbe",
+    "source_sha256": "79564287e7858d2355d2ed3bd395ac67680c9dde615aaf98dbcb6deaaf43fc13",
+    "segments": [
+      "0331c46a-c2d9-481a-a280-b8d404cac95f",
+      "1328e9c3-1896-48df-8252-efdaab88ac89",
+      "c1014198-be34-4712-92a3-9459a68a1b92"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          51.06,
+          51.65
+        ]
+      ],
+      "watch": [
+        [
+          53.61,
+          54.41
+        ]
+      ],
+      "alert": [
+        [
+          7.28,
+          8.36
+        ]
+      ],
+      "attack": [
+        [
+          10.91,
+          11.88
+        ],
+        [
+          0,
+          0.65
+        ]
+      ],
+      "pain": [
+        [
+          45.9,
+          46.47
+        ],
+        [
+          33.19,
+          34.08
+        ]
+      ],
+      "stun": [
+        [
+          50.32,
+          51.0
+        ]
+      ],
+      "death": [
+        [
+          64.59,
+          66.41
+        ]
+      ]
+    }
+  },
+  {
+    "key": "bull",
+    "name": "Bull",
+    "actor": "CaelumBull",
+    "file": "09-toro.wav",
+    "source": "https://suno.com/song/76c89498-cda3-464d-91db-7655cab07af1",
+    "source_sha256": "305b2c8e0a0d4f5f2281b593883ee8e035cf61f869a689e7af8175bc789becaa",
+    "segments": [
+      "444f6d4b-3dd2-43aa-8c46-0e170068bc5c",
+      "54a12eab-3b98-42c4-a68f-7cad80872231",
+      "0a755eba-804d-44a8-8cf9-95451e59f11b"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          40.35,
+          41.87
+        ]
+      ],
+      "watch": [
+        [
+          25.95,
+          26.66
+        ]
+      ],
+      "alert": [
+        [
+          0.13,
+          3.18
+        ]
+      ],
+      "attack": [
+        [
+          27.04,
+          27.61
+        ]
+      ],
+      "pain": [
+        [
+          51.55,
+          53.83
+        ]
+      ],
+      "stun": [
+        [
+          0.13,
+          0.66
+        ]
+      ],
+      "death": [
+        [
+          70.88,
+          73.23
+        ]
+      ]
+    }
+  },
+  {
+    "key": "outlaw",
+    "name": "Machete bandit",
+    "actor": "CaelumTravelBandit",
+    "file": "10-bandido-con-machete.wav",
+    "source": "https://suno.com/song/d898d9f7-4d8a-4ef5-ba94-5f7eabaa8468",
+    "source_sha256": "160a5b3d8ffe53e511d97a22322a734881e4fd5118239752a41b59f2ed21b25e",
+    "segments": [
+      "fed390ff-b923-4977-a026-252a96e4b815",
+      "d02c0f66-e8f3-4593-96f6-83c17bdbedd9",
+      "68ea07be-cca8-4763-ba7d-c80e911d6a8d"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          53.72,
+          54.13
+        ]
+      ],
+      "watch": [
+        [
+          57.14,
+          57.57
+        ]
+      ],
+      "alert": [
+        [
+          0,
+          0.58
+        ]
+      ],
+      "attack": [
+        [
+          32.68,
+          33.52
+        ],
+        [
+          1.45,
+          2.1
+        ]
+      ],
+      "pain": [
+        [
+          3.71,
+          4.07
+        ],
+        [
+          4.13,
+          4.54
+        ]
+      ],
+      "stun": [
+        [
+          10.26,
+          10.69
+        ]
+      ],
+      "death": [
+        [
+          4.58,
+          7.17
+        ]
+      ]
+    }
+  },
+  {
+    "key": "rifleman",
+    "name": "Carbine bandit",
+    "actor": "CaelumTravelCarbineBandit",
+    "file": "11-bandido-con-carabina.wav",
+    "source": "https://suno.com/song/ec7ca3e9-4b3d-4f17-93ea-917a92383528",
+    "source_sha256": "e37bcc4dbba115f3a914ec913fddced6ef49cebb6d74e5c79e85462af01625b8",
+    "segments": [
+      "fedea64f-583c-4e91-8ec6-822b0197968d",
+      "d3710e81-6d7a-4a91-b8a6-62ef5b677d78",
+      "dfdfc77b-a9e4-4e14-955f-63d0eff0cc5c"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          31.49,
+          32.04
+        ]
+      ],
+      "watch": [
+        [
+          30.53,
+          30.93
+        ]
+      ],
+      "alert": [
+        [
+          0.0,
+          0.93
+        ]
+      ],
+      "attack": [
+        [
+          5.91,
+          6.77
+        ],
+        [
+          7.7,
+          9.38
+        ]
+      ],
+      "pain": [
+        [
+          4.77,
+          5.58
+        ],
+        [
+          78.32,
+          78.75
+        ]
+      ],
+      "stun": [
+        [
+          40.34,
+          41.05
+        ]
+      ],
+      "death": [
+        [
+          9.4,
+          11.31
+        ]
+      ]
+    }
+  },
+  {
+    "key": "guard",
+    "name": "Port guard",
+    "actor": "CaelumPortDefender",
+    "file": "12-guardia-del-puerto.wav",
+    "source": "https://suno.com/song/cc14fc77-5cd6-4c6f-9d2a-be3823739ba3",
+    "source_sha256": "cb96892a32a7eb3866e8b283f3f4b82b01bd8b943c148a283d5499b49e23d07a",
+    "segments": [
+      "496ceb7f-e6fe-4fa3-af2a-51717717815f",
+      "97386c24-4300-4991-9bf1-8163660b52fb",
+      "808ddc19-ac4e-4cab-9bb9-55c7d7f1a8d3"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          15.58,
+          15.92
+        ]
+      ],
+      "watch": [
+        [
+          16.03,
+          16.33
+        ]
+      ],
+      "alert": [
+        [
+          14.66,
+          15.52
+        ]
+      ],
+      "attack": [
+        [
+          6.91,
+          7.66
+        ],
+        [
+          0,
+          0.8
+        ]
+      ],
+      "pain": [
+        [
+          4.76,
+          5.41
+        ],
+        [
+          40.1,
+          40.38
+        ]
+      ],
+      "stun": [
+        [
+          6.36,
+          6.76
+        ]
+      ],
+      "death": [
+        [
+          80.29,
+          81.63
+        ]
+      ]
+    }
+  },
+  {
+    "key": "solapa",
+    "name": "Solapa",
+    "actor": "CaelumBestiary017",
+    "file": "13-solapa.wav",
+    "source": "https://suno.com/song/ade92aff-2126-40e4-9fbc-00bf01c157b4",
+    "source_sha256": "b7be35223c4ba180ac7c2f061b11fe8dcb09b9c6604b7a39f40a159e69073447",
+    "segments": [
+      "c968e321-5175-4d6e-afd2-832266affcc3",
+      "4ee3f959-09d0-478d-afd3-469b77f0c3a5",
+      "167c1ef1-6fab-4a46-994b-20f5490ceff6"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          59.61,
+          60.23
+        ]
+      ],
+      "watch": [
+        [
+          60.41,
+          61.06
+        ]
+      ],
+      "alert": [
+        [
+          0.0,
+          1.05
+        ]
+      ],
+      "attack": [
+        [
+          11.03,
+          11.8
+        ],
+        [
+          12.79,
+          13.58
+        ]
+      ],
+      "pain": [
+        [
+          2.5,
+          2.9
+        ],
+        [
+          1.46,
+          1.86
+        ]
+      ],
+      "stun": [
+        [
+          62.11,
+          62.91
+        ]
+      ],
+      "death": [
+        [
+          6.72,
+          10.13
+        ]
+      ]
+    }
+  },
+  {
+    "key": "tinboar",
+    "name": "Chancho de Lata",
+    "actor": "CaelumBestiary030",
+    "file": "14-chancho-de-lata.wav",
+    "source": "https://suno.com/song/eb8a96a0-3d34-4fbf-838c-10e73eedf154",
+    "source_sha256": "b5171b0a3ed92197932615745006bb19740c2d02f8874469a85325390c33fae6",
+    "segments": [
+      "e0d6be78-db31-4bbc-b8eb-659c11cc27fb",
+      "1fd4815a-828a-4802-93bd-0c79e1696c59",
+      "8513bdcb-2883-4bf0-9243-dc2eae3c4ab9"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          54.72,
+          55.56
+        ]
+      ],
+      "watch": [
+        [
+          88.37,
+          88.84
+        ]
+      ],
+      "alert": [
+        [
+          0.13,
+          1.86
+        ]
+      ],
+      "attack": [
+        [
+          25.38,
+          26.5
+        ],
+        [
+          56.19,
+          57.29
+        ]
+      ],
+      "pain": [
+        [
+          26.59,
+          27.59
+        ],
+        [
+          91.75,
+          92.7
+        ]
+      ],
+      "stun": [
+        [
+          58.81,
+          59.86
+        ]
+      ],
+      "death": [
+        [
+          99.66,
+          101.51
+        ]
+      ]
+    }
+  },
+  {
+    "key": "pampayoj",
+    "name": "Pampayoj",
+    "actor": "CaelumBestiary037",
+    "file": "15-pampayoj.wav",
+    "source": "https://suno.com/song/66f9dce8-ebd2-4ef3-b25e-9f7326906fd1",
+    "source_sha256": "5915ab8c4465bced764fb443d711cbf4487e34291dc93b45347ab701a25f4a5f",
+    "segments": [
+      "b2ff89d6-16ec-4705-ac2b-e27ad580c2f1",
+      "6bd3517f-be6b-4663-9e3a-98667b042513",
+      "cd7d2d91-38b8-4230-95c2-59d294b221be"
+    ],
+    "takes_seconds": {
+      "idle": [
+        [
+          90.2,
+          90.75
+        ]
+      ],
+      "watch": [
+        [
+          91.4,
+          91.99
+        ]
+      ],
+      "alert": [
+        [
+          0.25,
+          2.15
+        ]
+      ],
+      "attack": [
+        [
+          8,
+          9.73
+        ],
+        [
+          5.91,
+          6.77
+        ]
+      ],
+      "pain": [
+        [
+          92.28,
+          93.14
+        ],
+        [
+          54.45,
+          54.71
+        ]
+      ],
+      "stun": [
+        [
+          93.16,
+          93.76
+        ]
+      ],
+      "death": [
+        [
+          26.77,
+          29.18
+        ]
+      ]
+    }
+  }
+]
