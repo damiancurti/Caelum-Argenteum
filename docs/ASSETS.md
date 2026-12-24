@@ -1,6 +1,154 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+[The admission checks](../assets/validation_1143/) use the #1141 engine inputs and the same private desktop runner. Run `python assets/validation_1143/run.py ENGINE GAME OUTPUT` with the #1135 review IPK3 and the existing native validation dependencies. Repeat with `--natural` for the original wave clock. The overlay uses the changed gameplay sources directly, with no diagnostic roster truncation. A private handler advances the calendar to the siege. The accelerated test also requests several reinforcement opportunities within a tic and forces two casualties after save/reload. The command-driven house round trip exercises the hub and absent battle. The group-size checks call the real slot calculation. Run `report.py OUTPUT TARGET_CSV` after both series. For the separate two-client test, `peers.py ENGINE GAME OUTPUT/start NEW_DIRECTORY` loads the same overlay on both peers, using the #937 local host and join setup.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+[The review tools](../assets/validation_1141/) use the 5.18.116 game and the #1139 checkpoint. Run `detail.py GAME URBAN_PK3 DETAIL_CSV` on the IPK3. It derives 81 OBJ pairs from existing project art. The original, middle and distant sets contain 133,502, 88,438 and 69,450 triangles across the source catalog. The two reductions omit small disconnected parts, keeping surviving geometry, UVs and material references. The test distances beyond the bounds are 1,024 and 2,048 map units for props, 2,048 and 4,096 for architecture. See [the inventory](../assets/validation_1141/detail.csv). The private renderer reports 60 static bindings and six variants selected at spawn.
+
+Run `prepare_renderer.py ARCHIVES NEW_DIRECTORY MOTOR` with the #435 archive set and a clean GZDoom 4.14.2 runtime. It checks the existing archive hashes and applies the #435 timer prerequisite and [city patch](../assets/validation_1141/city-render.patch) to a separate source tree. No private binary, modified launcher manifest, replacement of the official engine or packaged test save is included. With the generated pack, mode 3 is automatic during eligible gameplay. For diagnostic comparisons `ca_citymask` selects neither path (0), visibility (1), mesh tiers (2) or both (3).
+
+Use `compare_city.py ENGINE GAME LAYER FIXTURES DETAIL OUTPUT MODE:REPEAT ... --capture` with the #1139 dependencies and a fresh output per series. The original series at commit `ebcc9656f` used full:1 base:1 view:1 lod:1 routes:1 state:1 ambient:1 logic:1 base:2 full:2. Add `--inspect` for the separate unobstructed series and `--official` with an absent detail path for the stock engine. Use `review.py OUTPUT REPORT_DIR --name SERIES` with the corresponding engine option, then `check_outcomes.py ROOT CSV` across stock and clean. Use `--pilot` when reading the three pilot series from this revision. The final stock order is base:1 logic:1 logic:2 base:2. The final private order is full:1 base:1 base:2 full:2. Both use `--inspect` and produce exact_stock and exact_clean reports. Add `--audit-wind` to a separate stock logic:1 run under audit. Then use `verify_wind.py GAME ROOT OUTPUT_JSON` with the JSON output path. The separate stock base:1 and logic:1 run with `--timers` feeds `costs.py OUTPUT CSV`. The exact-wind timer run reuses the previous base via `--control`. Timers are inclusive and excluded from the frame comparisons.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+[The packaged map audit](../assets/validation_1139/homes.json) compares each MAP03 house plot against sector polygons, checks both portal directions and the exterior return start, then checks all urban hub pairs, the raised facade point behind each door and cooperative start clearance. It found 160 filled residential plots and 160 CAH destinations in Barracas, plus 1,842 UH destinations across 53 other maps in cluster 434. The urban probe samples behind each entrance. Only the Barracas check covers each complete plot. Ground-level space remains in all 64 shop plots, 24 factories and 40 construction plots. The generator assigns signs and factory stations separately.
+
+Diagnostic assets live in [validation_1139](../assets/validation_1139/). Run homes.py with an IPK3 and an output JSON path. Run probe.py with the engine, game, Vulkan layer directory, fixture root containing 500/mature.zds, fresh output folder and mode:repeat pairs from views.csv. Run report.py on that folder and an evidence directory. Run partition.py with the game and a separate fresh output folder before blocks.py, which takes the same five paths as probe.py with that partition folder as output and layout:case:repeat arguments. Run block_report.py on that folder and an evidence directory. The partition overlay copies untagged sector properties to disconnected components without moving vertices, lines or things. Keep its separate save and generated WAD private. No new production art or launcher assets.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+The diagnostic uses the existing #1042 simplifier on 33 MD3 sources for port defenders and Mandinga. Across these assets it counts 569,040 original triangles, 207,270 medium and 84,010 low. These totals are not draws per frame. At or above the shared high-density threshold, the probe selects original detail through 1,024 map units, medium through 2,048, low through 4,096 and a sprite beyond. The first camera marker recorded 7 original, 10 medium, 47 low and 434 sprite assignments. One combatant had no classification. At street entry 488 were assigned to sprites. Visibility and attachments are separate from classification. These tiers are a single-camera experiment and remain outside the runtime.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+The merchant OBJ is unchanged. Run python -B assets/generators/merchant_displacement.py --check to compare the deterministic table with nine stations and eleven transverse samples per station in the existing mesh. Convert the authored vertical stretch and integrate symmetric sections with a closed bottom. The 12 m by 3.5 m hull reaches the lowest deck at 1.9375 m of draft and displaces approximately 41.679 m³ there. This is a geometric flooding bound only. The private test assumes 50 mm hull planks over 63.97 m², 35 mm decking over 32.30 m², wood at 760 kg/m³ and a 3,000 kg allowance for frames, rigging and ballast. The resulting 6,290 kg lightship estimate is not an asset specification.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+The sun changes native sector light. Fire and magical illumination use existing elemental colors and sizes. CaelumTorch is a placement class using the VFFR flame frames, with no new recipe, inventory item or campaign spawn. CAWISP and CAEMBER retain their animated materials. The gameplay calculation uses the maximum sizes and vertical offsets in live_materials.gldefs. The performance preset may suppress visible dynamic halos. It preserves sector light, gameplay illumination, sight and aim.
+
+## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
+
+`python -B assets/generators/period_houses.py --check` with Shapely 2.1+ verifies all 1,327 district groups. The new styles in `assets/source/art/period/houses.json` reuse the owned wall and surface atlases. The pale pointed towers and lancets follow the airborne coast horizon. The lower, blue-green domes are an interpretation for the enclosed submerged maps. Roof triangles and lanterns follow each lot. No new lots, interaction actors or external art.
+
+## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
+
+Run `python -B assets/generators/period_workshop.py --check` after the historical prop generators. The deterministic source archive under `assets/source/art/workshop_1127` retains 160 project meshes, including one unchanged canteen reference. The output ledger covers all forms, moving pieces and fire states. Meshes use the owned period atlases and the flame texture from #1126. Run the inventory camp and furniture generators with `--output <scratch> --install` after this step. Iron UV selection isolates only the pot and trivet. `generate_tarot_automaton.py --check` covers the 20-frame articulated automaton, including its opposing thumb and mace. No new media dependencies or gameplay rules.
+
+## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
+
+Run `python assets/generators/live_materials.py` after `cast_materials.py`, the player and apparition exporters. Run both again with `--check`. The #1048 Zupay half of the portrait sheet is attached in bind space across 31 poses and the 25-frame slam. The #1046 garment coordinates follow the lightweight MD3 wardrobe as well as the motion and gesture banks. The weave is sampled separately from emission. Almamula's eyes and tapered flames follow the head, mane and tail through the attack. Luz Mala uses a cold emissive rim. Hardware lights are bound to living sprite frames. Original meshes remain inputs. The final exporter also refreshes the two creature manifests and gallery #825 provenance. They verify both base and live models.
+
+## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
+
+The Windows launcher embeds the Sol de Mayo and moon ICO. GameIdentity updates icon group 101 and the file description of a separate local game copy. It retains the upstream engine version, original filename, legal notices and GZDoom attribution. Keep the official archive and file manifests pinned. After a resource change, reproduce and verify the new local digest on Windows before changing the pin. The upstream executable and license archive remain intact.
+
+## Suno enemy effects
+
+### Plan coverage and cost
+
+For a Suno request, check the Caelum Argenteum workspace for existing
+takes and the local source catalogue for a usable master. Read the actor's
+states, attack callbacks and SNDINFO aliases. Map each real trigger to an
+existing cue, a missing cue or a deliberate silence. Distinguish breathing
+and idle, watch or suspicion, alert, pursuit, each attack, pain, stun and
+death where implemented. Keep weapon air, impacts, magic and movement
+separate from vocal reactions when their triggers differ. A distinct cut
+from pain can serve a stun after listening and review. Do not add gameplay
+events to fit a recording.
+
+Generation and downloading draw on different allowances. Check the approved
+enemy list, generation scope and remaining download quota. Do not reuse an
+earlier batch's permission for another batch. For instructions or prompts
+alone, stop before generation.
+
+### Reusable English prompts
+
+Use Sounds (`sounds-create`, `loop=false`) for the seed. Keep the expanded
+Sounds prompt within 500 characters. For a longer style field keep within
+the project's 1,000-character budget and any shorter limit shown by the
+current interface. Length and silence are requests. Sounds chooses the
+duration. Replace the wolf-man description consistently for each enemy.
+Adapt actions to anatomy, weapon and attack type. Keep one performer.
+
+**Seed / idle and watch** (Sounds)
+
+```text
+Game SFX. One massive feral wolf-man, canine muzzle and low gravelly chest growl. Close dry mic. Separate takes with silence between them. A slow nasal breath, two curious sniffs, a wary huff, a short warning bark, then a low alert snarl. Vary timing and intensity. Let each tail finish. No words, music, beat, ambience, other animals or reverb.
+```
+
+**Extension / pursuit and attacks** (style)
+
+```text
+Same single feral wolf-man, canine muzzle and low gravelly chest growl. Dry isolated game sounds. A sharp alarm bark, panting in pursuit, then three different efforts for a snapping bite, a claw swipe and a heavy lunge. Leave clean silence after each. No repeated pattern, speech, music, impacts, echo or background.
+```
+
+**Extension / pain, stun and death** (style)
+
+```text
+Same single feral wolf-man, canine muzzle and low gravelly chest growl. Close dry mic. A quick hurt yelp, a deeper wounded growl, one dazed breath with a broken whine, then a separate terminal howl fading into a last exhale. Different intensities. Leave silence before and after each. No attacks, words, rhythm, music, reverb or ambience.
+```
+
+For an extension with a directions field (`lyrics`), use short bracketed
+cues such as `[Short hurt yelp] [Silence] [Dazed breath] [Silence]`.
+If supported, use `negative_style` for music, melody, beats, narration,
+crowd, overlap and reverb. Reject sung or spoken directions, unintended
+music, repeated loops, clipped tails and changes of voice. Regenerate only
+a missing section within the authorized budget.
+
+### Assemble one download per enemy
+
+1. Use `workspaces-list` to locate the project. Save the seed prompt,
+   workspace, candidate IDs and the chosen take. Use `audio-wait` for
+   both candidates and preview them in Suno without downloading. Choose
+   a completed take with room to cut.
+2. Call `audio-extensions-create` on the chosen clip. Set `continue_at`
+   in seconds within **that source clip**, in silence after the last
+   wanted sound. Everything after that point in the parent is replaced.
+   Keep the actor description stable and request only the next group.
+   Wait for both results. Extend just the selected child on the next
+   pass. Record parent ID, local cut, child ID, prompt and cumulative
+   start for every step. Reuse the same idempotency key only to retry
+   the same unresolved request.
+3. Call `audio-full-song` with the **last selected extension ID** once
+   the chain is complete. It follows one ancestry. Independent clips,
+   siblings and playlists cannot be joined by passing a list of IDs.
+   Stay within the service's chain limit (currently 20 segments including
+   the seed). For a single usable seed, use that clip directly.
+4. Wait for the joined clip to complete. Check its ordered
+   `metadata.concat_clip_ids`, duration, transitions, tails and coverage.
+   Preview the result. A missing event calls for repairing the chain
+   before download. If joining fails, keep the IDs and resolve the
+   failure before spending download credits on individual takes.
+5. Request `audio-download` on **only the final clip**, format `wav`,
+   initially without `confirm`. If it returns `requires_credit`, check
+   explicit authorization for this download before `confirm=true`.
+   Respect the batch limit. Keep the original WAV outside `src/`.
+   Save the final ID, provenance, SHA-256, channel count, sample rate
+   and cut sheet. Do not publish the source or include private URLs.
+
+**Worked example.** The giant rat used 9.76 seconds of the seed, 12.56
+seconds of its child and 48.56 seconds of the last take. Starts in the
+joined file are 0, 9.76 and 22.32 seconds. The final WAV lasts 70.88
+seconds. See the [ordered sources](../assets/source/audio/regional_1119/selection.json).
+Mandinga used six sections in one 148.08-second WAV. Neither example sets
+a target duration or a required number of takes.
+
+### Cut and verify locally
+
+Listen through the master and mark actual boundaries. Keep natural attacks,
+pauses and tails. Follow the [regional editor](../assets/generators/build_regional_audio.py)
+for mono 48 kHz 16-bit PCM, DC removal, gain limits and short edge fades.
+Keep a deterministic recipe, hashes, credits, aliases and a list of unused
+alternatives. Package only the selected effects. Check each trigger in
+isolation and in combat, including attack sync, variation, audibility,
+overlap and silence after death. For listening tests set master volume
+to at most 5% before startup. Record author acceptance separately.
 
 ## 5.18.110 - Character materials (#1121)
 

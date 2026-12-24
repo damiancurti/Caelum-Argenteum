@@ -84,7 +84,7 @@ class CaelumCompanionRanged : Object play
         double air=body.GetEffectiveAttackAir(CaelumWeaponCatalogue.GetPrimaryAirCost(catalogue));
         if(body.CurrentCombatAir<air*CaelumThermalEffects.HeatCost(body)*CaelumAltitudeService.Effort(body))return false;
         double duration=Loadout.Tools.AttackDuration(item);if(duration<=0)return false;
-        double accuracy=CaelumCombatAim.Accuracy(body,false);
+        double accuracy=Max(1.,CaelumCombatAim.Accuracy(body,false)*CaelumLighting.Accuracy(body,body.target));
         double minimum=CaelumWeaponCatalogue.GetMinimumSpread(catalogue,item.Tier,body.CurrentCombatLucidity)*100/accuracy;
         double maximum=CaelumWeaponCatalogue.GetMaximumSpread(catalogue,item.Tier,body.CurrentCombatLucidity)*100/accuracy;
         double chance=Clamp(CaelumWeaponCatalogue.GetCriticalChancePercent(catalogue)*CaelumRangedRules.TierCriticalMultiplier(item.Tier)

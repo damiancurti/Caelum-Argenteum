@@ -4,6 +4,44 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-294 - Verify the worker view and the model selected at spawn
+
+Status/evidence: ENGINE-VERIFIED, #1141 / 5.18.119. Local GZDoom 4.14.2 build, Vulkan on Windows 11, 2026-12-24. See the [native counters](../assets/validation_1141/urban.csv) and [renderer patch](../assets/validation_1141/city-render.patch).
+
+The hardware sprite worker has its own thread-local state. Pass an immutable copy of the current view to the job and collect its counters only after the existing join. A main-thread-only flag can reduce wall counts while leaving every model untouched. Barracas also selects six house meshes at spawn through `A_ChangeModel`. Check the actual model ID, scale and bounds. Reading only the base frame can substitute the wrong house. Keep ordinary frames for unsupported transforms, auxiliary views and model combinations.
+
+At 89° down, the conservative test reduced native wall entries from 3,544 to 930 and sprite entries from 1,247 to 765. These are queue counts. Measure separate paired Vulkan submission intervals and p99 before inferring a speedup. Lower detail alone slowed this view in one isolated run. Match camera position as well as pitch. The old detached camera intersects the player's hair, so the unobstructed series uses a separate control.
+
+## CA-KP-295 - Count all shelter callers before optimizing the NPC sample
+
+Status/evidence: ENGINE-VERIFIED, #1141 / 5.18.119. Windows 11, GZDoom 4.14.2, 2026-12-24. Compare the [first instrumented trial](../assets/validation_1141/costs.csv) with [exact reuse](../assets/validation_1141/exact_costs.csv).
+
+The Barracas trial sampled the NPC environment about 14 times per tic but called the common wind test about 118 times per tic. Contamination, food, equipment and other systems can request shelter independently. A negative cell test inside the NPC sampler left the full ray count unchanged. The second trial kept every caller and reused only an exact ray origin on the fixed outdoor map. The median number of full eight-ray groups dropped to 38.35 per tic.
+
+The engine [computes the origin and direction](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/playsim/p_map.cpp#L5063-L5122) from explicit coordinates and absolute angles for these flags. A live ranch query precedes any hit. Actor collisions and movement do not change these rays. Never generalize this reuse to moving sectors, polyobjects or differently configured traces. Check the packaged specials, invalidate on map load and compare every hit with fresh rays in a separate untimed audit when changing this path. A measured reduction in one routine does not establish frame pacing.
+
+## CA-KP-293 - Check the angular clipper and sector boundaries before changing model detail
+
+Status/evidence: ENGINE-VERIFIED, #1139 / 5.18.118, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-24. See the [camera sweeps](../assets/validation_1139/views.csv) and [isolated map comparison](../assets/validation_1139/blocks.csv).
+
+At the same Barracas gate with a 500-body census, sweeping down and back produced 838 wall entries at 0°, 2,984 at 40° and 3,544 at 41°, 42°, 46°, 47° and 89°. Hardware pitch uses [pixel stretch](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/r_utility.cpp#L1190-L1196). At 1.2 the 46° internal cutoff corresponds to about 40.8° of camera pitch. The [normal hardware frustum](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/hwrenderer/scene/hw_drawinfo.cpp#L386-L405) widens before this cutoff and then admits all directions horizontally. This does not disable every occlusion test. Never force a narrow horizontal wedge when the camera can see behind it.
+
+[RenderThings](https://github.com/ZDoom/gzdoom/blob/g4.14.2/src/rendering/hwrenderer/scene/hw_bsp.cpp#L569-L615) walks a sector's render list and deduplicates actors. Disconnected polygons can share a sector. Check the actual list and flat vertex counts with native bench. Its sprite counter includes models and is neither a living-actor census nor a count of visible pixels. A change in these counters alone cannot establish a frame-time gain. Recheck camera positions, draw coverage, collision, lighting and save compatibility before considering a sector rewrite. Never open a retained save against renumbered geometry.
+
+## CA-KP-292 - Time the shared actor tick separately from screen presentation
+
+Status/evidence: ENGINE-VERIFIED, #1136 / 5.18.117, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-24. See [phase timing](../assets/validation_1136/costs.csv) and [matched presentation controls](../assets/validation_1136/ablation.csv).
+
+In the 500-body Barracas replay, sum each actor's transient phase timers only at existing camera markers, then divide each difference by the 299 elapsed tic intervals. The timer-only interval was 0.013–0.014 ms per tic for the cohort. The timed portion of the shared combat tick, excluding that interval, took 4.29–4.66 ms/tic. The native parent tick including state actions took 1.23–1.34 ms/tic. Thermal motion plus the scheduled NPC thermal step took 0.96–1.05. Altitude, breath audio and recovery checks took 0.56–0.60. SampleCandidate ran about 14 times per tic for the cohort and cost 0.24–0.27 ms/tic. It is a nested measurement. Do not add it to the phase sum or treat it as the full cost of all perception. Each interval includes timing overhead and possible scheduler delays.
+
+Renderer entry intervals and simulation tic costs have different denominators. Do not subtract one from the other. A frozen simulation or invisible actor can also change a later camera marker. Report drift and retain an unchanged replay. A half-scale trial must explicitly check the internal 640 × 360 resolution while ordinary trials still enforce 1280 × 720.
+
+## CA-KP-291 - Unlink short-lived lights at their owner
+
+Status/evidence: ENGINE-VERIFIED, #1133 / 5.18.115, Windows 11 and GZDoom 4.14.2, 2026-12-24. See [the wall probe](../assets/validation_1133/light_lab.zs) and [its assertions](../assets/validation_1133/check.py).
+
+The wall probe spawns a torch, registers its light and destroys it in a single tic. Depending only on the global destruction event left a transient light count of one after the source was gone. That cost every later darkness query a neighborhood search even on an otherwise empty map. An idempotent detach in the source's own OnDestroy returned the count to zero in the same probe. Verify the count after removal as well as the light reading. A null source can leave the reading correct while keeping the index active.
+
 ## CA-KP-290 - Separate distance selection from frame presentation
 
 Status/evidence: ENGINE-VERIFIED measurements, #1044 / 5.18.73, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-13. [Interleaved controls and counter runs](HISTORY.md#51873---model-review-1044).

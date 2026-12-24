@@ -13,7 +13,7 @@ from build_release import SUPPORT_FILES, ART_PACK, APPEARANCE, ROOT
 
 SOURCES = ROOT / "assets/portable"
 INDEX = "caelum-update-v1.json"
-TOOLS = ("CaelumLauncher.cs", "Runtime.cs", "Updates.cs", "LauncherWindow.cs",
+TOOLS = ("CaelumLauncher.cs", "GameIdentity.cs", "Runtime.cs", "Updates.cs", "LauncherWindow.cs",
          "Integrity.cs", "GZDoom.sha256", "Python.sha256", "official-5.18.81.json",
          "official-5.18.106.json", "Perfiles.cmd", "Multijugador.cmd")
 ICON = "Caelum Argenteum.ico"

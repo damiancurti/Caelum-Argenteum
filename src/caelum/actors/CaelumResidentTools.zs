@@ -233,7 +233,7 @@ class CaelumResidentTools : Object play
         CaelumNoise.Emit(Owner,CaelumNoiseData.SWING);
         Owner.EnsureCombatPersonality();Owner.UpdateCombatHealthEffects();Owner.UpdateActorOffensiveStatistics();
         int catalogue=CaelumCraftingRules.GetCatalogueWeaponForPlayableType(ActiveItem.ItemType);
-        double accuracy=Max(1.0,Owner.CombatPhysicalAccuracyPercent
+        double accuracy=Max(1.0,Owner.CombatPhysicalAccuracyPercent*CaelumLighting.Accuracy(Owner,Owner.target)
             *(Owner.ElementalStatus!=null ? Owner.ElementalStatus.GetAccuracyMultiplier() : 1));
         double low=CaelumWeaponCatalogue.GetMinimumSpread(catalogue,ActiveItem.Tier,Owner.CurrentCombatLucidity)*100/accuracy;
         double high=CaelumWeaponCatalogue.GetMaximumSpread(catalogue,ActiveItem.Tier,Owner.CurrentCombatLucidity)*100/accuracy;

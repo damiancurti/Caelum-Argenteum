@@ -125,6 +125,8 @@ class CaelumWorldSpriteRegistry : Actor
 // durabilidad y estados de equipado/Caja Mágica dentro de la propia instancia.
 class CaelumEquipmentItem : Inventory
 {
+    mixin CaelumWaterMotion;
+
     CaelumCompanionHistory CompanionHistory;
     // Identidad estable de esta pieza concreta. Dos objetos con la misma
     // receta, tier y talle siguen siendo instancias distintas para reparar,
@@ -570,6 +572,7 @@ class CaelumEquipmentItem : Inventory
 
     override void Tick()
     {
+        if(WaterLevel>0 && Owner==null)FloatFromBottom();
         Super.Tick();
         if(!MigrateSupportImplement())return;
         CaelumAwakening.Ensure(self);

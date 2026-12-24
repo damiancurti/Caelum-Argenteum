@@ -13,7 +13,7 @@ DEFINITION='caelum/data/inventory_camp.modeldef'
 
 def digest(blob):return hashlib.sha256(blob).hexdigest()
 
-def read_obj(blob,selected=None):
+def read_obj(blob,selected=None,tile=None):
     vertices=[];uvs=[];faces=[];material=None
     for line in blob.decode('utf-8').splitlines():
         fields=line.split()
@@ -24,6 +24,11 @@ def read_obj(blob,selected=None):
         elif fields[0]=='f' and (selected is None or material in selected):
             pairs=[tuple(int(value)-1 for value in token.split('/')[:2]) for token in fields[1:]]
             if not material or any(len(pair)!=2 for pair in pairs):raise ValueError('Unsupported original OBJ face')
+            if tile is not None:
+                # Isolate the iron tile of the shared atlas, excluding logs and stones.
+                columns,index=tile
+                if not all(int(uvs[t][0]*columns)+columns*int((1-uvs[t][1])*columns)==index for _,t in pairs):
+                    continue
             faces.append((material,pairs))
     used=sorted({pair for _,face in faces for pair in face});lookup={pair:i+1 for i,pair in enumerate(used)}
     if not used:raise ValueError('No selected original geometry')
@@ -43,15 +48,19 @@ def obj(vertices,uvs,faces,material_names=None):
     return ('\n'.join(lines)+'\n').encode()
 
 def output_files():
+    try:
+        from .source_integrity import matches_source_digest
+    except ImportError:
+        from source_integrity import matches_source_digest
     config=json.loads((SOURCE/'DESIGN.json').read_text());files={};records={};definitions=[]
     for name,checksum in config['source_sha256'].items():
-        if digest((ROOT/name).read_bytes())!=checksum:raise ValueError('Changed camp source: '+name)
+        if not matches_source_digest(ROOT/name,checksum):raise ValueError('Changed camp source: '+name)
     material_paths=sorted(config['materials']);names={name:'material_'+str(i) for i,name in enumerate(material_paths)}
     for material in material_paths:
         files['editable/materials/'+names[material]+'.png']=(ROOT/'src'/material).read_bytes()
     files['editable/camp.mtl']=('\n'.join('newmtl '+names[name]+'\nKd 1 1 1\nmap_Kd materials/'+names[name]+'.png' for name in material_paths)+'\n').encode()
     for key,item in config['variants'].items():
-        vertices,uvs,faces=read_obj((ROOT/item['source_obj']).read_bytes(),item.get('selected_materials'))
+        vertices,uvs,faces=read_obj((ROOT/item['source_obj']).read_bytes(),item.get('selected_materials'),item.get('selected_tile'))
         source_low=[min(v[i] for v in vertices) for i in range(3)];source_high=[max(v[i] for v in vertices) for i in range(3)]
         with Image.open(ROOT/item['reference']) as picture:
             extent=picture.convert('RGBA').getchannel('A').point(lambda value:255 if value>=128 else 0).getbbox()

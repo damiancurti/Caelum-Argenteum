@@ -177,7 +177,7 @@ partial class Updates
         report.AppendLine("Windows " + Environment.OSVersion.Version);
         report.AppendLine("64 bits " + (Environment.Is64BitOperatingSystem ? "sí" : "no"));
         report.AppendLine("Procesadores lógicos " + Environment.ProcessorCount);
-        string engine = Path.Combine(root, "Motor", "gzdoom.exe");
+        string engine = Path.Combine(root, "Motor", GameIdentity.FileName);
         if (File.Exists(engine))
         {
             var v = System.Diagnostics.FileVersionInfo.GetVersionInfo(engine);

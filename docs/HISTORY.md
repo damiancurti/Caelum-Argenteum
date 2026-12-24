@@ -1,6 +1,157 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.110** - 2026-12-24.
+Documentation version: **5.18.120** - 2026-12-24.
+
+## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
+
+On 2026-12-24 the author selected 500 simultaneous combatants and the existing #1141 split, with adjustment for cooperative players. The automatic #128 threshold moved from 500 to 200. These are separate decisions. No actor is removed to meet the new target. Existing saves and the cumulative reinforcement ledger remain usable.
+
+The [private Windows tests](../assets/validation_1143/results.csv) used GZDoom 4.14.2 with 5% audio and unpaused execution. The field census changed from 199 with dense work off to 200 with it on, including the renderer signal. The ordinary deployment reached 289, 389, 489 and then 500, with 312 attacking and 187 defending NPCs, one player and twelve separate hostile machines. The last wave accepted eleven and left 89 pending. Six accelerated opportunities in the same tic respected the cap. Reload retained 311 cumulative admissions and 6,289 unspent. At capacity a further request spent nothing. One forced loss per side yielded 498 followed by 500, exactly one new attacker and one new resident. An isolated summarized round also ran.
+
+An initial command-driven return issued ten tics after entering CAH000 did not complete. Repeating with 155 tics inside produced confirmed MAP03 reentry and a peak of 500 during continued fighting and replacement. No game door timing changed. In-engine arithmetic checks covered one to eight players and a synthetic over-limit balance. [Two local GZDoom peers](../assets/validation_1143/peers.json) then agreed at 21 checkpoints, including the transition at 200, the 311 / 187 / 2 split, the fall to 498 and return to 500. Both exited normally. This loopback run did not cover multiplayer travel or certify the frame-rate target.
+
+On 2026-12-24 the author confirmed that CA1143-01 (5.18.120, #1143) passed, covering cooperative admissions, replacements and the shared return to Barracas. The 500-combatant limit remains provisional.
+
+## 5.18.119 - Share dense siege work and test view-aware urban rendering (#1141)
+
+On 2026-12-24, private Windows 11 tests used the Ryzen 9 5950X, RTX 3070 Ti, Vulkan at 1280 × 720, background simulation enabled and 5% sound. The #1139 checkpoint contains 312 attacking and 187 defending NPCs, one player and 12 additional siege machines. Each window covers 300 tics, trimming 150 ms at each end. Intervals measure calls to Vulkan present, not physical scanout. The controls use the same engine as the corresponding changes. The private control loads the same resource catalog and census flag with both rendering paths disabled. The stock control uses the original scripts.
+
+Across [30 windows with the original notice](../assets/validation_1141/urban.csv), two runs per control and complete candidate gave median gate, ground and street FPS of 45.67 / 38.96 / 43.60 and 46.72 / 41.56 / 45.99 respectively. The corresponding p99 values were 28.09 / 31.79 / 30.02 and 26.74 / 30.88 / 27.20 ms. At 89° down, submissions fell from 3,544 to 930 walls and from 1,247 to 765 sprite entries including models. In the street the renderer reduced 206 objects and rejected 269. The isolated mesh run fell to 36.26 FPS looking down, and the isolated thermal trial reached 33.88 FPS and 49.08 ms p99. Each individual variant ran only once. Machine load and timing noise preclude assigning these differences to a particular routine.
+
+In the first iteration, with the opening conversation dismissed and only the detached downward camera shifted by two player radii, the [private engine](../assets/validation_1141/clean.csv) gave 43.36 / 35.32 / 42.04 FPS in control and 43.74 / 41.70 / 47.46 with all changes. Corresponding p99 values were 29.88 / 46.89 / 30.15 and 30.85 / 31.61 / 27.10 ms. The single graphics-only run gave 39.61 / 34.13 / 41.17 FPS at higher system CPU load. The [stock engine](../assets/validation_1141/stock.csv) gave 49.05 / 41.58 / 45.37 FPS before and 47.46 / 38.15 / 45.72 with simulation changes only. P99 went from 28.45 / 30.90 / 29.29 to 28.23 / 36.25 / 28.91 ms. Each pair ran twice in opposite order. Both stock ground comparisons regressed, with higher CPU load on the candidate. This prompted a second implementation of environmental reuse. Do not transfer gains between builds.
+
+Across 57 windows and 20,047 frame intervals the simulation ran at 34.92–35.10 tics/s. All 685 ground intervals with the full private candidate exceeded 16.67 ms in the unobstructed tests. [Final records](../assets/validation_1141/outcomes.csv) for all 499 NPCs matched in nine unobstructed sessions at the recorded precision, including route step, health, position, Air, thermal values and altitude factors. This checks endpoints on one checkpoint, not every intervening tic or multiplayer behavior. No supported higher limit follows from this trial.
+
+The [first script timers](../assets/validation_1141/costs.csv) showed unchanged shelter work across the entire scene, despite only about 14 NPC environmental samples per tic. In the [revised comparison](../assets/validation_1141/exact_costs.csv) the median cost of WindBlocked went from 1.554 to 0.783 ms/tic, with 118.08 requests but only 38.35 full groups of eight rays. Median altitude cost went from 0.317 to 0.194 ms/tic. Breathing audio went from 0.297 to 0.146 ms/tic and ActorFactor calls from 500 to one per tic in this rested checkpoint. Defender deployment went from 0.535 to 0.451 ms/tic. Shared attacker destinations showed no measurable benefit at this scale, taking 0.006 instead of 0.004 ms/tic. Timers cover 299 elapsed tics in each of three views, include instrumentation overhead and overlap. The original method had no separate trace timer. Its total appears under WindBlocked.
+
+The [wind audit](../assets/validation_1141/wind.json) verified the packaged map specials and repeated every reused result through the original ray loop. All 91,439 matches agreed. This audit replay is excluded from FPS. The [final NPC comparisons](../assets/validation_1141/exact_outcomes.csv) use eight separate uninstrumented sessions and the same end-of-run fields. All 499 records matched the corresponding controls.
+
+After changing wind reuse, a second set of 24 windows and 8,781 Vulkan intervals used two runs per configuration in opposite order, with the conversation dismissed. The [stock engine](../assets/validation_1141/exact_stock.csv) produced median gate / ground / street rates of 44.58 / 34.29 / 44.42 FPS in control and 52.81 / 43.41 / 52.29 with the script changes. The p99 intervals were 30.24 / 52.68 / 36.34 and 25.38 / 29.26 / 25.48 ms. The [private renderer](../assets/validation_1141/exact_clean.csv) gave 43.12 / 31.81 / 40.86 FPS in control and 51.48 / 44.94 / 50.20 with all five changes. Its p99 was 30.10 / 51.82 / 35.45 and 24.83 / 28.34 / 26.36 ms. Of 738 downward candidate intervals on the private build, 738 exceeded the 60 Hz budget. System load varied, especially in the first control pair. Two repetitions do not isolate the source of every difference. The data do not establish a sustained 60 FPS at 500 combatants.
+
+Static checks covered version markers, the generated index, dialogue and character modules, installed Barracas data, source overlays, deterministic OBJ tiers and a fresh application of the patch to the three renderer translation units. The private 500-body smoke replay activated mode 3 automatically and switched to 0 and back. The peaceful control stayed at 0.
+
+On 2026-12-24 the author confirmed that CA1141-01 (5.18.119, #1141) passed the private Barracas visibility and entrance checks. The experimental renderer remains separate from the portable game. This visual check does not certify 60 FPS.
+
+## 5.18.118 - Audit urban house transitions and profile Barracas visibility (#1139)
+
+Static checks found 160 fully raised MAP03 house plots and 1,842 other paired urban entrances with no geometry or pairing failures. The [native Use trials](../assets/validation_1139/travel.csv) used the #956 fixture on the installed MAP03 and CABAPLAN layouts with sound enabled at 5%. CABAPLAN entered UH04000 and returned to its own door. The first MAP03 check remained outside at the 145-tic arrival check. A traced retry recorded the Use press at tic 158 and travel commitment at 160, entered CAH000 and returned to the correct doorstep. The uninstrumented repeat with the original wait also passed. The initial miss remains unexplained. These single-player samples do not certify all doors or a cooperative session.
+
+On 2026-12-24 the private Windows 11 session used the 5.18.116 #1135 gameplay package, GZDoom 4.14.2 Vulkan, Ryzen 9 5950X, RTX 3070 Ti, 1280 × 720, 5% sound, unpaused background execution. The #1136 and #1139 version labels do not change gameplay. See [input hashes](../assets/validation_1139/inputs.csv). The [first series](../assets/validation_1139/views.csv) checked 59 windows against matching camera and simulation markers at the same tics, with deliberately varied pitch in the sweeps. Each 300-tic window drops 150 ms at both ends. Vulkan present entry intervals measure submissions, not scanout. The gate, downward and defender views on two uninstrumented runs produced 46.08–52.86 / 37.14–43.60 / 48.68–52.21 FPS and p99 intervals of 24.12–29.54 / 29.80–33.62 / 25.56–28.54 ms at approximately 35 tics/s. Neither 60 FPS nor a new capacity limit was established.
+
+Native bench snapshots with the draw counters enabled showed 838 walls and 715–719 sprite entries at 0° versus 3,544 and 1,247 at 89°. The descending and reversed camera passes lost 9.92 and 8.12 FPS respectively when comparing 89° with 0°. See CA-KP-293. Masking 160 facades, 320 door leaves, 96 crafting stations and 64 signs together reduced the ground view to 703 entries at 38.36 FPS. A single forced model-off run reached 42.35 there. Neither change clears the faster uninstrumented ground result. Shadow, distance variable and renderer threading trials were exploratory. The renderer already used multithreading. Distance variables in the configuration do not establish that Vulkan skipped specific objects.
+
+In the [layout comparison](../assets/validation_1139/blocks.csv), splitting four disconnected sectors changed the total from 392 to 660. Sector 28 covered all 160 facade origins and sector 26 all 160 street portal origins. [Each layout](../assets/validation_1139/partition.json) had its own save. Thirteen windows matched camera, census, aggregate positions and health at both boundaries for the relevant case. The peaceful gate and ground pair went from 124.90 / 94.12 to 135.89 / 98.14 FPS in single runs. With 500 combatants, the original between two split trials gave 48.17 / 40.81 / 51.05 FPS against 45.80 / 39.76 / 45.47 and 50.95 / 37.48 / 46.82. Ground p99 was 30.47 ms against 32.22 and 46.20. The ground view fell from 1,247 to 878 sprite entries and 79,506 to 67,155 flat vertices while retaining 3,544 walls. Defender street entries fell from 1,216 to 762. CPU load varied between trials. The count reduction was repeatable, a speedup under siege was not. No production map, engine, save or visibility policy change.
+
+[Inclusive timers](../assets/validation_1139/methods.csv) measured 299 intervals between markers per view. Siege Pulse cost 1.28–1.33 ms/tic at about 86 calls. WalkTo took 0.47–0.50 ms/tic. Thermal NPCStep took 1.05–1.08 with about 14 environmental samples, altitude 0.35 and breath audio 0.31–0.32. About 14 Acquire calls cost 0.28–0.29. Route recording and the collision callback each took under 0.005. The latter does not include every native collision test. The clocks add overhead and nested scopes overlap. Do not sum them or interpret them as frame times.
+
+## 5.18.117 - Measure Barracas simulation and distance detail at 500 combatants (#1136)
+
+The private replay used GZDoom 4.14.2 Vulkan at 1280 × 720 on Windows 11, Ryzen 9 5950X and RTX 3070 Ti. The 5.18.115 package c8741145e6ac and checkpoint 39eb8ac868e6 produced 25 accepted sessions of three 300-tic views. Seed 428, 312 attackers, 187 defenders, the player and 12 machines. Timings use vkQueuePresentKHR entry intervals after excluding 150 ms at each edge. These are renderer submissions, not monitor scanout. See the [per-view evidence](../assets/validation_1136/ablation.csv) and [phase costs](../assets/validation_1136/costs.csv).
+
+| Control | Sessions | Gate / ground / street median FPS | Median p99 ms |
+| --- | ---: | --- | --- |
+| Production | 4 | 46.38 / 37.49 / 46.40 | 28.83 / 47.42 / 28.74 |
+| Selection only | 2 | 43.39 / 38.49 / 45.78 | 30.00 / 36.74 / 29.22 |
+| Complete tiers | 3 | 47.88 / 40.39 / 46.31 | 31.08 / 33.86 / 29.73 |
+| All models disabled | 2 | 52.84 / 42.17 / 51.64 | 22.36 / 39.14 / 25.68 |
+| NPC motion heat and thermal step bypassed | 2 | 49.38 / 40.48 / 47.38 | 26.87 / 31.33 / 27.25 |
+| Common combat tick reduced to native state processing | 2 | 57.31 / 45.79 / 55.40 | 23.98 / 28.93 / 23.82 |
+| Common combat tick suspended, movement changed | 2 | 73.09 / 53.53 / 65.26 | 19.65 / 25.75 / 19.06 |
+
+Production ran at 34.89–35.09 tics/s with 4,199 of 4,220 intervals over 16.67 ms. Complete tiers missed 3,300 of 3,338. Production and tier boundary markers matched. The first ground control included a 126.9 ms frame and 16.55 percent median system CPU utilization. Host load varied. Neither the short experiment nor the single historical #1042 baseline can assign a regression to one release. Lowering internal resolution to 640 × 360 gave 48.43 / 38.63 / 46.14 FPS. Two earlier low-resolution attempts failed the original 720p guard and are excluded. Suppressing dynamic lights, selected #1133 daylight and NPC vision work, or candidate sampling showed no consistent recovery. Hiding actors changed one street marker. Freezing actors changed the position sums and cannot establish playable capacity.
+
+One additional 5.18.116 replay with the new immersion code loaded the older checkpoint and matched all six marker boundaries. Gate, ground and street measured 46.245, 38.577 and 45.012 FPS. Their p99 intervals were 29.877, 32.887 and 27.585 ms. This dry scene does not measure an immersed crowd. The [separate compatibility run](../assets/validation_1136/after_water.csv) is excluded from baseline medians.
+
+Reproduce on a full checkout using assets/validation_siege_capacity/prepare.py for a 500-body checkpoint. Run assets/validation_1136/ablate.py ENGINE IPK3 LAYER FIXTURES OUTPUT base:1 tiers:1 select:1 with fresh run numbers per control. Use report.py OUTPUT CSV to check interval counts, camera and cohort boundaries against base:1. The matched flag checks marker equality, not frame-by-frame equivalence. Isolations never change the packaged actor logic.
+
+## 5.18.116 - Apply buoyancy to immersed bodies and verify merchant hull displacement (#1135)
+
+On 2026-12-24 the author chose Air as a proxy for lung volume and an isolated unmoored trial. The displacement generator passed a byte check. In separate private GZDoom 4.14.2 MAP01 runs, the 6.29 t merchant stabilized at 0.597 m in fresh water and 0.588 m in salt water. Adding 5 t gave 0.859 and 0.846 m. Adding 20 t gave 1.442 and 1.420 m. Adding 40 t submerged the deck in both. The normal travel class stayed fixed. No stability, flooding or seakeeping rating follows from this vertical-force test.
+
+In both 1,050-tic observations, wood reached the same surface position from midwater and from the bottom. Iron sank and the gravity-exempt control stayed fixed. The same 100 kg player rose with full Air, sank with 20 kg of ballast or depleted Air, and recovered Air on land. Two rat corpses moved in opposite directions without changing Air. The initial probe set the reserves before PostBeginPlay initialized them. The repeat assigned them after initialization and before death. The first save check also exposed an open prologue conversation in the probe. Reopening it stopped the player's motion after load. Closing the opening dialogue before test placement preserved all eight body records, Air, corpse reserves and four hull records at the same +140 tic sample after a fresh-process reload. A 5.18.115 siege save also loaded on 5.18.116 with matching population, health, position sums and camera boundaries. Targeted checks passed for the index, dialogue, character modules, water and consumables, and Barracas installation.
+
+On 2026-12-24 the author confirmed that CA1135-01 (5.18.116, #1135) passed for immersion, load and Air, save and reload, and boarding at the original dock. The campaign ship remains moored.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+On 2026-12-24 the author selected the exterior reference levels, shared adaptation, accuracy curve, wall blocking, existing source sizes and a placement-only torch. The isolated 4.14.2 Barracas check captured 20 views. Day, sunset, clear night and storm measured 208, 176, 144 and 112. The covered sector stayed at 208. A solid wall kept 112 where an unobstructed centered source gave 255. Physical and magic hit rolls matched their expected modifiers. At 112 the full 30-second adaptation raised sight from 15.85 m to 20.37 m for a 56-unit target with no stealth at Insight 0. The five-second glare cleared. Reloads preserved the street at 144 and a burning fire at 112 ambient, then restored 208 at noon. The same 20 assertions passed with gl_lights disabled. Noon and midnight retained the same sector bounds in MAP01 (128 to 224), MAP02 (160 to 176) and CAAT50 (208). See assets/validation_1133 for the native fixture and the recorded presentation windows.
+
+On 2026-12-24 the author confirmed that CA1133-01 (5.18.115, #1133) passed for outdoor and local lighting, weather, visual adaptation, combat readability and save continuity.
+
+On a Ryzen 9 5950X and RTX 3070 Ti with Windows 11, GZDoom 4.14.2 and Vulkan at 1280 × 720, the diagnostic layer from validation_v5_12_7 recorded vkQueuePresentKHR calls for MAP03. The private, unpaused tests used seed 428, uncapped rendering, VSync off, the validation_v5_18_30 gate camera and identical staged siege deployment. The peaceful windows cover 350 tics. The 1,000-attacker versus 600-defender scenario had 1,590 living combatants in both mature windows. Between tics 3829 and 3989 the base recorded 1.79 FPS, 703.62/733.65 ms p95/p99 and 29.87 simulation tics/s. The patch recorded 2.46 FPS, 442.24/442.72 ms and 34.29 tics/s. These windows include just 10 and 12 presentation requests. They show severe stalls in both versions. They cannot establish a speedup, sustained throughput or monitor scanout. Across three peaceful runs per build, median session FPS went from 133.40 to 131.92. The first patch run reached only 109.22, followed by 131.92 and 132.64. Median session p95/p99 went from 8.85/9.72 to 8.71/9.58 ms. See [the individual windows](../assets/validation_1133/presentation.csv).
+
+## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
+
+CA1128-01 (5.18.114, #1128) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Caelith houses and street access. No qualifications were reported.
+
+On 2026-12-24, generation reproduced 2,327 plots and the same five binding classes. The 83 affected district files cover 83 aerial and 59 submerged homes. Other districts and the existing placement and model bindings compare unchanged. GZDoom 4.14.2 captured six exterior viewpoints per main city, plus an interior and the return to each city. Native Use round trips through portal 0 reached the expected house and street spawn in both CAAT70 and CAAT74. The native checks sampled one doorway per city.
+
+The combined review ran through 104 gallery sections and captured 20 images with 8,975 model files indexed, including legacy and component meshes. No missing catalogue material references were reported. A separate dark-room test with both live actors showed warm and cool illumination on the wall and floor. The Win32 window icon and both executable icons gave identical 32-pixel bitmaps. The full project validator returned zero errors before the last wrist adjustment. That final change was checked separately against seven automated exports and the exact mesh inspected in motion.
+
+## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
+
+CA1127-01 (5.18.113, #1127) passed. On 2026-12-24 the author confirmed that all four review checks passed, including furniture, siege, camp and training models. No qualifications were reported.
+
+On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. A profile capture exposed an inverted attack. The corrected wrist pivots separately from the shoulder. Every hand vertex retained its distances to both weapon ends across all 20 frames. Native captures confirmed the head leads at the combat midpoint, and the cold and lit pot displays switched correctly in isolation. Camp and furniture inventory validators passed after refreshing dependent exports. GZDoom 4.14.2 opened a private catalogue for cannon, gates, grip, workstations and camp inspection. The first look preceded a hardware attachment fix, unlit pot correction and drop regeneration.
+
+## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
+
+CA1126-01 (5.18.112, #1126) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Zupay, clothing and apparition visuals. No qualifications were reported.
+
+The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. After updating the three dependent export records, a separate dark room with the actual actors showed both lights on the floor and wall.
+
+## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
+
+CA1125-01 (5.18.111, #1125) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Windows identity and offline startup. No qualifications were reported.
+
+On 2026-12-24 the author requested the game's icon and process identity. Tested the single-file launcher build, offline upgrade, integrity repair, preservation and extra-file rejection on Windows. A separate native GZDoom 4.14.2 launch reported Caelum Argenteum for ProcessName, Description and the window title and exited cleanly.
+
+### Earlier acceptance references retained from CONTEXT
+
+**V5.15 accepted2026-11-10:** CA447-01..451-01;#447-451 closed;PR635-639 merged.
+HISTORY/validation_v5_15_0..4. Single-player/attributes100 terminal:
+validation_v5_15_4/author_terminal.ps1; laboratory contamination: TASKS.
+
+**V5.9-V5.14:** accepted and merged. HISTORY retains exact check IDs, versions,
+dates, corrections and performance/Internet qualifications. V5.12 evidence:
+validation_v5_12_7/7a, timer-fixed4.14.2; V5.13 includes awakening.
+
+**V5.8:** accepted/integrated 2026-10-29, #410-417/#496/#502, 5.8.56.
+HISTORY and validation_5854-56 retain acceptance and loading/performance limits.
+Multiplayer rest followed in V5.12; preserve offscreen gameplay and typed registries.
+
+**5.7.0/#408:**water-quality;validation_570;CA408-01:accepted2026-10-21.
+
+**5.6.11/#385:**restock;validation_5611;CA385-01 accepted2026-10-21.
+**5.6.10/#383:**library/clothing/kits/locks;validation_5610;CA383-01accepted2026-10-21.
+**5.6.9/#380:** accepted2026-10-21; validation_569:15runs/1259PASS.
+**5.6.5/#382:** validation_565; CA382-01 accepted2026-10-21.
+**5.6.7/#387:**25 object sprites; validation_567; CA387-01 accepted2026-10-21. Worn/preview/first-person deferred→3D.
+**5.6.6/#386:** accepted/merged PR396; validation_566. Shops:#383.
+**5.6.3/#378:** sheets/study/practice; validation_563; CA378-01 accepted2026-10-20. Library:#383.
+**5.6.2/#381:** chest storage; validation_562; CA381-01 accepted2026-10-20.
+**5.6.1/#377:** merchants; validation_561; CA377-01 accepted2026-10-20.
+**5.6.0/#376:** crafting; validation_560; CA376-01 accepted2026-10-20.
+
+**5.5.6/#314:** ice−40/lava1000 C, private room; validation_556. CA314-01 accepted.
+**5.5.8/#369:** accepted; validation_558; CA369-01 passed.
+**5.5.8a/#316:** closed/unimplemented; #315 conversion deferred; batch merged.
+
+**5.5.4/#313:** cartridge40/45g approximations; validation_554:12runs/1323checks.
+CA313-01 accepted Oct19; oldsave/rollback verified.
+V5.6 uses sealed kits.
+#309–312 accepted; validation_550–553; older evidence/acceptance: HISTORY.
+
+**5.4.34/#324:** five active minutes; arrival saves retained.36runs/138checks.
+CA324-01 accepted Oct18. validation_5434.
+
+## 5.18.110a - Agent production guides (#1123)
+
+On 2026-12-24 the author requested reusable 3D review criteria, Suno
+prompts and instructions for compiling one download per enemy. Checked
+the example against the giant rat and Mandinga source chains. Existing
+visual and audio approvals stand. This documentation revision changes
+only version labels in the game diagnostics.
 
 ## 5.18.110 - Character materials (#1121)
 

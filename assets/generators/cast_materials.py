@@ -248,10 +248,9 @@ def bandits():
         export("bandit0_"+("rifle" if gun else "blade"),layers,35)
 
 
-def mandinga():
+def demon_surfaces(spec,king=False):
     # Share a single chart across idle, walking, breath, impact, rest, fall
     # and the entire 16-frame contact motion. The stage is never a UV source.
-    spec=SPEC["demon"]
     key=spec["identity"]
     folder="creatures/"+key+"/"
     origin=MODELS/folder/(spec["reference"]+".png")
@@ -259,8 +258,8 @@ def mandinga():
     plates=ART/"demon_detail_1048"
     for plate in json.loads((plates/"STUDY.json").read_bytes())["plates"]:
         assert sha256((plates/plate["file"]).read_bytes()).hexdigest()==plate["sha256"]
-    face=skin("expressions",plates/"expressions.png","cast_copper",dyeTex=dye)
-    palms=skin("hands",plates/"hands.png","cast_hands")
+    face=skin("king" if king else "expressions",plates/"expressions.png","cast_king" if king else "cast_copper",dyeTex=dye)
+    palms=skin("king_hands" if king else "hands",plates/"hands.png","cast_king_hands" if king else "cast_hands")
     ref=model(folder+spec["reference"])
     neutral=np.concatenate([s.positions[0] for s in ref]).astype(float)
     surfaces_uv=np.concatenate([s.uv for s in ref])
@@ -280,7 +279,13 @@ def mandinga():
     assert cursor==len(neutral)
     v=neutral.copy()
     h=spec["study_height"]
-    shape_face(v,ids,False,h)
+    shape_face(v,ids,king,h)
+    if king:
+        # Match the #1046 tunic study in bind space instead of the old baked ramp.
+        cloth=(ids>=10)&(ids<=16)
+        x,y,z=neutral[cloth].T/neutral[:,2].max()
+        uv[cloth]=(cells[cloth]+np.column_stack((.035+.93*(.5+y+.36*x),
+            .04+.92*(.04+.91*z+.17*x))))/grid
     hands=np.zeros(len(v),bool)
     head=np.zeros(len(v),bool)
     for joint,ii,mat in parts:
@@ -310,7 +315,7 @@ def mandinga():
     fingers=hands[triangles].all(1)
     ordinary=~(fingers|front)
     masks=[(ordinary,dye),(front,face),(fingers,palms)]
-    for frame in DESIGN[key][2].split()+[key]:
+    for frame in DESIGN[key][2].split()+["slam" if king else key]:
         attack=frame==key
         source=model(("enemy_attacks/" if attack else folder)+frame)
         for a,b in zip(source,ref,strict=True):
@@ -329,7 +334,7 @@ def mandinga():
             start=stop
         assert sum(len(p.faces) for p in layers)==len(triangles)
         layers.sort(key=lambda p:p.shader)
-        export(frame,layers,16 if attack else 1)
+        export(frame,layers,len(source[0].positions))
 
 
 def shader_sources():
@@ -395,7 +400,7 @@ def main():
     parser.parse_args()
     residents()
     bandits()
-    mandinga()
+    demon_surfaces(SPEC["demon"])
     shader_sources()
     registrations()
     assert (SRC/"GLDEFS").read_text("utf8").count('#include "caelum/data/cast_materials.gldefs"')==1

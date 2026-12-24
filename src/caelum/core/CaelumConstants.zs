@@ -7,7 +7,10 @@ class CaelumConstants : Object
     const TUTORIAL_SAFE_MAP = "MAP01";
     const TUTORIAL_MINIMUM_HEALTH = 1;
     // Autor, #128: combatientes vivos del mapa completo, incluidos jugadores.
-    const HIGH_DENSITY_COMBATANTS = 500;
+    const HIGH_DENSITY_COMBATANTS = 200;
+    // #1143: tope simultáneo. Las reservas y las máquinas son independientes.
+    const SIEGE_COMBATANT_LIMIT = 500;
+    const SIEGE_ATTACKER_SHARE = 0.625;
     // Autor, #353: respaldo distribuido y percepción compartida de alta densidad.
     const ACTOR_MAINTENANCE_TICS = 100;
     // #1042: plazos máximos de búsqueda; el contacto y los avisos tienen prioridad.

@@ -86,9 +86,20 @@ static class Check
                 automatic.Automatic(true);
                 Assert(automatic.Ready && File.Exists(Path.Combine(root,"Python","python.exe"))
                     && File.Exists(Path.Combine(root,"Motor","gzdoom.exe")), "fresh install with pinned runtimes");
+                string exe = Path.Combine(root,"Motor",GameIdentity.FileName);
+                var version = System.Diagnostics.FileVersionInfo.GetVersionInfo(exe);
+                Assert(version.FileDescription == "Caelum Argenteum" && version.ProductName == "Caelum Argenteum" &&
+                       version.OriginalFilename == "gzdoom.exe", "game identity and upstream attribution");
+                var originalGame = File.ReadAllBytes(exe);
+                File.Move(exe, Path.Combine(root,"original-game.bak"));
                 var disconnected = new Feed(root, folder) { Disconnected = true };
                 disconnected.Automatic(true);
                 Assert(disconnected.Ready && disconnected.Offline, "offline play verified");
+                Assert(File.ReadAllBytes(exe).SequenceEqual(originalGame), "existing installation upgraded offline");
+                File.WriteAllText(exe,"changed");
+                disconnected.VerifyForPlay();
+                Assert(File.ReadAllBytes(exe).SequenceEqual(originalGame) &&
+                    Directory.GetFiles(root, "Identidad-anterior-*.bak").Length == 1, "identity tamper repaired and preserved");
                 string pkg = Path.Combine(game,"caelum_art.pk3");
                 File.WriteAllText(pkg,"fake");
                 Reject(() => disconnected.VerifyForPlay(), "same-size replacement blocked before play");

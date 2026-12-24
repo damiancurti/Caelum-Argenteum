@@ -1,6 +1,6 @@
 Model CaelumBestiary029
 {
-    Path "models/caelum/folklore/apparitions"
+    Path "models/caelum/cast"
     Model 0 "mulanima.md3"
     Scale 1.652622208 1.652622208 1.652622208
     CorrectPixelStretch
