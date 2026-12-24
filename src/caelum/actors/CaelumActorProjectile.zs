@@ -78,6 +78,12 @@ class CaelumActorProjectile : Actor
     bool CaelumSecondaryElement;
     double CaelumDebuffPowerPercent;
     double CaelumBuffPowerPercent;
+    transient CaelumLightSource Lamp;
+    override void OnDestroy()
+    {
+        if(Lamp!=null)Lamp.Detach();
+        Super.OnDestroy();
+    }
     bool CaelumElementalPayloadPrepared;
     int CaelumActorExplosionDamage;
     double CaelumActorExplosionRadius;
@@ -227,6 +233,9 @@ class CaelumActorProjectile : Actor
         }
         vector3 previous=Pos;
         Super.Tick();
+        if(CaelumElementalPayloadPrepared && !bDestroyed)
+            Lamp=CaelumLightField.Track(self,Lamp,bMissile && !CaelumDiagnosticCompletionRecorded?
+                CaelumElementalVFXData.LightRadius(CaelumElementalVFX.Kind(self)):0,0);
         if(limited && bMissile)
         {
             CaelumTravelledDistance+=(Pos-previous).Length();

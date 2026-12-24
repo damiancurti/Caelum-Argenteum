@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.115** - 2026-12-24.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+On 2026-12-24 the author selected the exterior reference levels, shared adaptation, accuracy curve, wall blocking, existing source sizes and a placement-only torch. The isolated 4.14.2 Barracas check captured 20 views. Day, sunset, clear night and storm measured 208, 176, 144 and 112. The covered sector stayed at 208. A solid wall kept 112 where an unobstructed centered source gave 255. Physical and magic hit rolls matched their expected modifiers. At 112 the full 30-second adaptation raised sight from 15.85 m to 20.37 m for a 56-unit target with no stealth at Insight 0. The five-second glare cleared. Reloads preserved the street at 144 and a burning fire at 112 ambient, then restored 208 at noon. CA1133-01 awaits separate author review. The same 20 assertions passed with gl_lights disabled. Noon and midnight retained the same sector bounds in MAP01 (128 to 224), MAP02 (160 to 176) and CAAT50 (208). See assets/validation_1133 for the native fixture and the recorded presentation windows.
+
+On a Ryzen 9 5950X and RTX 3070 Ti with Windows 11, GZDoom 4.14.2 and Vulkan at 1280 × 720, the diagnostic layer from validation_v5_12_7 recorded vkQueuePresentKHR calls for MAP03. The private, unpaused tests used seed 428, uncapped rendering, VSync off, the validation_v5_18_30 gate camera and identical staged siege deployment. The peaceful windows cover 350 tics. The 1,000-attacker versus 600-defender scenario had 1,590 living combatants in both mature windows. Between tics 3829 and 3989 the base recorded 1.79 FPS, 703.62/733.65 ms p95/p99 and 29.87 simulation tics/s. The patch recorded 2.46 FPS, 442.24/442.72 ms and 34.29 tics/s. These windows include just 10 and 12 presentation requests. They show severe stalls in both versions. They cannot establish a speedup, sustained throughput or monitor scanout. Across three peaceful runs per build, median session FPS went from 133.40 to 131.92. The first patch run reached only 109.22, followed by 131.92 and 132.64. Median session p95/p99 went from 8.85/9.72 to 8.71/9.58 ms. See [the individual windows](../assets/validation_1133/presentation.csv).
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 

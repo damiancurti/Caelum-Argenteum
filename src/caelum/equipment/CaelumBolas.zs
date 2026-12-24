@@ -206,14 +206,14 @@ class CaelumBolas : Object play
             user.UpdateLucidityAccuracyEffects();user.UpdateCrouchEffects();
             double movement=user.IsCrouching ? user.CrouchAccuracyMultiplier
                 : user.IsRunningOnGround() ? CaelumConstants.RUNNING_ACCURACY_MULTIPLIER : 1;
-            accuracy=user.EffectivePhysicalAccuracyPercent*movement;
+            accuracy=user.EffectivePhysicalAccuracyPercent*movement*CaelumLighting.Aim(user);
             push=user.DerivedStats.PhysicalPushMultiplier;
         }
         else
         {
             if(npc.CurrentCombatAir<cost)return null;
             npc.UpdateActorOffensiveStatistics();
-            accuracy=npc.CombatPhysicalAccuracyPercent
+            accuracy=npc.CombatPhysicalAccuracyPercent*CaelumLighting.Accuracy(npc,npc.target)
                 *(npc.ElementalStatus!=null ? npc.ElementalStatus.GetAccuracyMultiplier() : 1);
             push=npc.CombatPhysicalPushMultiplier;
         }

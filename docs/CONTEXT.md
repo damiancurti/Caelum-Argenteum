@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.115** - 2026-12-24.
+
+#1133 synchronizes exterior light, nearby emitters, sight and aim. CA1133-01 awaits author review. The torch is available to map authors without inventory or crafting changes.
 
 The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine. Publication remains separate from acceptance.
 

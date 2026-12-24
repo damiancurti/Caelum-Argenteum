@@ -109,6 +109,21 @@ class CaelumPlayer : DoomPlayer
     CaelumElementalStatus ElementalStatus;
     int SelectedEssenceType;
     double IlluminationRemaining;
+    CaelumVision Vision;
+    transient CaelumLightSource Lamp;
+    override void OnDestroy()
+    {
+        if(Lamp!=null)Lamp.Detach();
+        Super.OnDestroy();
+    }
+
+    void SyncLamp()
+    {
+        bool lit=health>0 && IlluminationRemaining>0;
+        if(lit || Lamp!=null)
+            Lamp=CaelumLightField.Track(self,Lamp,lit?CaelumElementalVFXData.LightRadius(CaelumLightData.LIGHT):0,
+                Height/2,CaelumLightData.LIGHT);
+    }
     int OwnedArmorCount;
     int OwnedShieldCount;
     int OwnedWeaponCount;
@@ -7375,6 +7390,7 @@ class CaelumPlayer : DoomPlayer
     override void Tick()
     {
         if(ProfileDeparted || SessionIdentityPending)return;
+        if(health<=0)SyncLamp();
         if(Soundscape==null)Soundscape=new("CaelumSoundscape");
         Soundscape.Step(self);
         UpdateNativeVoiceClass();
@@ -7584,6 +7600,9 @@ class CaelumPlayer : DoomPlayer
         IlluminationRemaining = Max(
             0.0, IlluminationRemaining - 1.0 / TICRATE
         );
+        SyncLamp();
+        if(Vision==null)Vision=new("CaelumVision");
+        Vision.Step(self,self);
 
         UpdateHealthStateEffects();
 
@@ -8297,7 +8316,7 @@ class CaelumPlayer : DoomPlayer
                 : 1.0);
         double accuracyPercent = Max(
             1.0,
-            EffectivePhysicalAccuracyPercent * movementAccuracyMultiplier
+            EffectivePhysicalAccuracyPercent * CaelumLighting.Aim(self) * movementAccuracyMultiplier
         );
         double minimumSpread = CaelumWeaponCatalogue.GetMinimumSpread(
             catalogueWeapon, WeaponModel.Tier, CurrentLucidity
@@ -8795,7 +8814,7 @@ class CaelumPlayer : DoomPlayer
         double aimAccuracyMultiplier = RangedAimModeActive ? CaelumConstants.RANGED_AIM_ACCURACY_MULTIPLIER : 1.0;
         LastCarbineAccuracyPercent = Max(
             1.0,
-            EffectivePhysicalAccuracyPercent
+            EffectivePhysicalAccuracyPercent * CaelumLighting.Aim(self)
                 * movementAccuracyMultiplier
                 * aimAccuracyMultiplier
         );
@@ -9060,7 +9079,7 @@ class CaelumPlayer : DoomPlayer
         UpdateCrouchEffects();
         LastStaffAccuracyPercent = Max(
             1.0,
-            EffectiveMagicalAccuracyPercent * CrouchAccuracyMultiplier
+            EffectiveMagicalAccuracyPercent * CaelumLighting.Aim(self) * CrouchAccuracyMultiplier
         );
         double maximumAimError = WeaponModel.GetMaximumSpreadFor(activeMagicType, CurrentLucidity)
             * 100.0 / LastStaffAccuracyPercent;
@@ -9130,6 +9149,7 @@ class CaelumPlayer : DoomPlayer
                 CaelumConstants.ELEMENTAL_BASE_DURATION_SECONDS
                     * DerivedStats.BuffPowerPercent / 100.0
             );
+            SyncLamp();
         }
 
         // El alcance real del hechizo tambien limita el guiado del libro.
@@ -10331,7 +10351,7 @@ class CaelumPlayer : DoomPlayer
                 : 1.0);
         LastMeleeAccuracyPercent = Max(
             1.0,
-            EffectivePhysicalAccuracyPercent
+            EffectivePhysicalAccuracyPercent * CaelumLighting.Aim(self)
                 * LastMeleeMovementAccuracyMultiplier
         );
         if (areaSweep)

@@ -4,6 +4,12 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-291 - Unlink short-lived lights at their owner
+
+Status/evidence: ENGINE-VERIFIED, #1133 / 5.18.115, Windows 11 and GZDoom 4.14.2, 2026-12-24. See [the wall probe](../assets/validation_1133/light_lab.zs) and [its assertions](../assets/validation_1133/check.py).
+
+The wall probe spawns a torch, registers its light and destroys it in a single tic. Depending only on the global destruction event left a transient light count of one after the source was gone. That cost every later darkness query a neighborhood search even on an otherwise empty map. An idempotent detach in the source's own OnDestroy returned the count to zero in the same probe. Verify the count after removal as well as the light reading. A null source can leave the reading correct while keeping the index active.
+
 ## CA-KP-290 - Separate distance selection from frame presentation
 
 Status/evidence: ENGINE-VERIFIED measurements, #1044 / 5.18.73, GZDoom 4.14.2 Vulkan on Windows 11, 2026-12-13. [Interleaved controls and counter runs](HISTORY.md#51873---model-review-1044).

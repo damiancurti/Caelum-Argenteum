@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.115** - 2026-12-24.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+CA1133-01 remains open for the author's visual and gameplay review of daylight, storm visibility, source placement and adaptation. No release is authorized.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 

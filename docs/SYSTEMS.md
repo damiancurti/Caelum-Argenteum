@@ -1,6 +1,16 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.115** - 2026-12-24.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+On 2026-12-24 the author chose Barracas reference levels of 208 in clear daylight, 144 on clear nights and 112 on stormy nights. The shared sky sample drives a smooth solar transition around dawn and dusk, using the existing twilight interval. Cover above the existing cloud threshold progressively subtracts up to 32 levels. Precipitation applies the full reduction. The same reduction therefore gives 176 in daytime rain. The forecast fallback affects illumination without supplying exposure, damage or a new weather region.
+
+Only outdoor sky ceilings with a normal sector special participate. Scale authored light by the reference divided by 208. Keep room ratios, covered ceilings, the infernal roof, unassigned climates and scripted lights. A sector changed independently leaves solar control. A revision-1 map record stores sector indices, original light and last writes. A single typed lookup on first use per load recovers that record or creates it for an older save. Initial discovery visits at most the map sector count once. Subsequent writes use the exterior list only when the rounded shared reference changes.
+
+Use the brightest incident source at target height, with linear falloff toward ambient at the renderer radius and a native geometric sight check. Self-emitting targets count as fully lit. Sources include lit campfires, the active illumination timer, elemental projectiles in flight, living Luz Mala and Almamula, and the placeable torch class. The creatures use their peak light envelopes to avoid pulsing target acquisition. Purely cosmetic flashes, impact particles and distant visual substitutions do not affect gameplay. Sources maintain a transient spatial hash on registration, movement and removal. Only the local cell and its eight neighbors can contribute. Existing actor ticks rebuild the index after loading. Player count, renderer detail, observer selection and the map-wide 500-combatant threshold remain independent.
+
+All species use the same adaptation. Time in light below 192 builds adaptation over 30 simulation seconds, while brighter surroundings remove it in five. Adaptation restores up to half the target's shortfall from 192 for sight and aim. The observer's own exposure drives the clock. A brighter view temporarily adds a fading glare proportional to the previous adaptation and the change of light. Glare is visual. Magical dazzle keeps its independent multiplier. The lighting accuracy factor is 1 at or above 192, falling linearly to 0.5 at zero before adaptation and 0.75 at zero after full adaptation. Apply it once to the NPC hit roll or the spread calculation for attacks that use spread alone. Players use the existing crosshair subject at attack time and their own position without a subject. Base character-sheet statistics stay intrinsic. Off-map estimates retain their existing rules.
 
 ## 5.18.110 - Character materials (#1121)
 
@@ -58,7 +68,7 @@ Existing Barracas facades receive six stable location-based appearances. The cap
 
 ## 5.18.97 - Regional horizons, wind, rain and infernal vaults (#1095)
 
-The shared campaign clock selects the exterior view once per weather sample. The outdoor station takes priority, including when a character takes shelter. Where no station exists, the visual forecast uses the travel chart region or the established coastal corridor climate, with the same seed, date and minute. Sheets 30 and 73–77 have no chart climate. In the absence of a local sample they keep their regional daylight sky. These fallbacks do not supply gameplay weather. No new actors, population queries, clock rules or weather rolls are involved.
+The shared campaign clock selects the exterior view once per weather sample. The outdoor station takes priority, including when a character takes shelter. Where no station exists, the visual forecast uses the travel chart region or the established coastal corridor climate, with the same seed, date and minute. Sheets 30 and 73–77 have no chart climate. In the absence of a local sample they keep their regional daylight sky. These fallbacks do not supply gameplay weather. Since #1133 the shared sample also controls eligible sector light. Sky selection requires no population queries, clock changes or extra weather rolls.
 
 The render layers follow the local solar hours, cloud cover and precipitation. Precipitation at or below freezing uses the pale snow variant during daylight. Night rain uses dark storm clouds. The native second layer scrolls at one fixed visual speed unless the journal reports calm. The skyline remains still. A map saved with a single sky uses just the opaque weather layer, including after another save. This preserves its native flags without editing the save. The first visit to a new outdoor map enables the full pair.
 
@@ -3336,10 +3346,11 @@ peaceful/siege and presentation-tail measurements remain pending after #428.
 
 Approved by the author on 2026-10-30: all observers have a 180-degree horizontal
 field and 32 m base sight at Insight 0, multiplied by the existing M2 curve.
-Ambient sector light scales range linearly from 0.10 at light 0 to 1 at 255.
+Effective target light scales range linearly from 0.10 at light 0 to 1 at 255.
+See #1133 for incident light and observer adaptation.
 Visible height / 56 MU scales range; effective Agility/Hunter stealth reduces
-it by its percentage. Crouching changes visible height once. Cosmetic dynamic
-flashes do not contribute in this initial delivery. Native geometric sight is
+it by its percentage. Crouching changes visible height once. Cosmetic impact
+flashes remain excluded. Persistent sources and projectiles follow #1133. Native geometric sight is
 required. Physical body contact reveals even behind the observer or at full
 stealth. Sleeping, stunned, dormant and dead observers cannot observe.
 

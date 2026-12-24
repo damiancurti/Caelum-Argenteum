@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.114** - 2026-12-24.
+Documentation version: **5.18.115** - 2026-12-24.
+
+## 5.18.115 - Synchronize outdoor light, local sources, sight and aim (#1133)
+
+The sun changes native sector light. Fire and magical illumination use existing elemental colors and sizes. CaelumTorch is a placement class using the VFFR flame frames, with no new recipe, inventory item or campaign spawn. CAWISP and CAEMBER retain their animated materials. The gameplay calculation uses the maximum sizes and vertical offsets in live_materials.gldefs. The performance preset may suppress visible dynamic halos. It preserves sector light, gameplay illumination, sight and aim.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 
