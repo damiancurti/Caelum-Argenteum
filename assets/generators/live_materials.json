@@ -1,0 +1,122 @@
+{
+  "portrait": {
+    "identity": "zupay",
+    "reference": "zuida",
+    "study_height": 302.5
+  },
+  "fire_roots": [
+    [
+      24,
+      5,
+      79,
+      2,
+      14
+    ],
+    [
+      24,
+      -5,
+      79,
+      2,
+      14
+    ],
+    [
+      15,
+      1,
+      79,
+      4,
+      19
+    ],
+    [
+      11,
+      -2,
+      73,
+      3,
+      18
+    ],
+    [
+      7,
+      3,
+      68,
+      3,
+      16
+    ],
+    [
+      4,
+      0,
+      64,
+      3.6,
+      14
+    ],
+    [
+      -1,
+      0,
+      60,
+      3,
+      13
+    ],
+    [
+      -5,
+      1,
+      57,
+      2.7,
+      11
+    ],
+    [
+      -37,
+      -1,
+      54,
+      3.5,
+      17
+    ],
+    [
+      -42,
+      0,
+      45,
+      3.7,
+      16
+    ],
+    [
+      -48,
+      0,
+      36,
+      3.5,
+      13
+    ],
+    [
+      -52,
+      0,
+      25,
+      3,
+      12
+    ],
+    [
+      42,
+      2,
+      60,
+      1.4,
+      6
+    ],
+    [
+      42,
+      -2,
+      60,
+      1.4,
+      6
+    ]
+  ],
+  "death_sprites": [
+    "MNDG",
+    "Z0T6",
+    "Z0R6"
+  ],
+  "illumination": {
+    "CaelumBestiary027": {
+      "name": "CAWISP",
+      "definition": "pulselight CAWISP { color 0.19 0.72 0.81 size 62 secondarySize 94 interval 1.6 offset 0 50 0 }"
+    },
+    "CaelumBestiary029": {
+      "name": "CAEMBER",
+      "definition": "flickerlight2 CAEMBER { color 1.0 0.29 0.05 size 54 secondarySize 72 interval 0.15 offset 0 72 0 }"
+    }
+  }
+}

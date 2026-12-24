@@ -1203,6 +1203,8 @@
     "models/caelum/folklore/apparitions/chancho_lata.md3": "48290996963256b7cd6a92ce538ea0236b2aa526ec55fb9c2772205d11f9c016",
     "editable/chancho_lata.obj": "f2ef43d74a7b714ebab06bb1125e7b08243227daae2d347ed1b8503460f9c2d7",
     "editable/chancho_lata.mtl": "fb37701d541bc6275e3c8a65ab5749d401b62f97e43468d340fc1b2e995b4084",
-    "caelum/data/apparition_combat.modeldef": "5daa5ac100de6404f0c6d4e375d405a6d251d5ecdc596500c1b198f9cb634878"
+    "caelum/data/apparition_combat.modeldef": "01b3741ec204a0429fe72219b41c473b380a47cbc6be3840965075495a3fc7b2",
+    "models/caelum/cast/mulanima.md3": "932d4508b2b865d287e4b29c27dcdbca9febc507c3d9c7d799fb6f17274915ad",
+    "models/caelum/cast/mulanima_attack.md3": "9343d7df5047f2d5cf5c9d314313cb4f6d3551d4084c29c795203b78992e9099"
   }
 }

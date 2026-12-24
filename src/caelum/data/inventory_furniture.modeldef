@@ -1,8 +1,8 @@
 Model CaelumWardrobeItem { Path "models/caelum/props/wardrobe" Model 0 "closed.obj" Scale 0.974188830463 0.974188830463 0.974188830463 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CWRD A 0 0 }
 Model CaelumCupboardItem { Path "models/caelum/props/kitchen_fixtures" Model 0 "closed.obj" Scale 0.933977455717 0.933977455717 0.933977455717 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CKCB A 0 0 }
-Model CaelumLuxuryChairItem { Path "models/caelum/props/luxury" Model 0 "ca_luxury_chair.obj" Scale 37.8061767838 37.8061767838 37.8061767838 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CLIC A 0 0 }
+Model CaelumLuxuryChairItem { Path "models/caelum/props/luxury" Model 0 "ca_luxury_chair.obj" Scale 38.2092765127 38.2092765127 38.2092765127 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CLIC A 0 0 }
 Model CaelumLuxuryBedItem { Path "models/caelum/props/luxury" Model 0 "ca_luxury_bed.obj" Scale 16.5475632615 16.5475632615 16.5475632615 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CLIB A 0 0 }
-Model CaelumBasicChairItem { Path "models/caelum/props/rest" Model 0 "ca_rest_chair.obj" Scale 39.8792613636 39.8792613636 39.8792613636 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CBIC A 0 0 }
+Model CaelumBasicChairItem { Path "models/caelum/props/rest" Model 0 "ca_rest_chair.obj" Scale 40.442235667 40.442235667 40.442235667 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CBIC A 0 0 }
 Model CaelumBasicBedItem { Path "models/caelum/props/rest" Model 0 "ca_rest_bed.obj" Scale 23.1140462281 23.1140462281 23.1140462281 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CBIB A 0 0 }
 Model CaelumTwoSeatSofaItem { Path "models/caelum/props/sofas" Model 0 "ca_sofa_2.obj" Scale 18.8331117021 18.8331117021 18.8331117021 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CSF2 A 0 0 }
 Model CaelumThreeSeatSofaItem { Path "models/caelum/props/sofas" Model 0 "ca_sofa_3.obj" Scale 20.744931636 20.744931636 20.744931636 AngleOffset -90 CorrectPixelStretch DontCullBackFaces FrameIndex CSF3 A 0 0 }

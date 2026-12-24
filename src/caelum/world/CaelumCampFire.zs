@@ -103,8 +103,17 @@ class CaelumCampFire : CaelumThermalFireSource
         CaelumContaminationStack.Relocate(item);
         Prepare();RefreshVisual();user.OnNativeInventoryChanged();return true;
     }
+    transient CaelumLightSource Lamp;
+    void SyncLamp()
+    {
+        bool lit=Fuel!=null && Fuel.Lit;
+        if(lit || Lamp!=null)
+            Lamp=CaelumLightField.Track(self,Lamp,lit?CaelumElementalVFXData.LightRadius(CaelumLightData.FIRE):0,
+                args[2],CaelumLightData.FIRE);
+    }
     void RefreshVisual()
     {
+        SyncLamp();
         State destination=Fuel!=null && Fuel.Lit?(Pot!=null?FindState('BurningPot'):FindState('Burning')):
             (Pot!=null?FindState('ColdPot'):SpawnState);
         if(!InStateSequence(CurState,destination))SetState(destination);
@@ -152,11 +161,13 @@ class CaelumCampFire : CaelumThermalFireSource
     override void Tick()
     {
         Super.Tick();if(Revision==0)Prepare();
+        if(Lamp==null && Fuel!=null && Fuel.Lit)SyncLamp();
         if(level.maptime%TICRATE==0)Advance();
         if(LastUser==null || LastUser.player==null || (LastUser.player.cmd.buttons&BT_USE)==0){UseLatched=false;LastUser=null;}
     }
     override void OnDestroy()
     {
+        if(Lamp!=null)Lamp.Detach();
         let world=CaelumCampWorld.Get();if(world!=null){int i=world.Fires.Find(self);if(i<world.Fires.Size())world.Fires.Delete(i);}
         Super.OnDestroy();
     }

@@ -21,7 +21,7 @@
       "source_obj": "src/models/caelum/world/camp/fire_5.obj",
       "extract": true,
       "selected_materials": [
-        "models/caelum/props/stations/ca_station_iron.png"
+        "graphics/ca_period/surfaces.png"
       ],
       "runtime_model": "models/caelum/inventory/camp/pot.obj",
       "reference": "src/sprites/CPPTA0.png",
@@ -31,7 +31,11 @@
         1
       ],
       "angle_offset": 0,
-      "class": "CaelumCampPot"
+      "class": "CaelumCampPot",
+      "selected_tile": [
+        4,
+        11
+      ]
     }
   },
   "materials": [
@@ -39,7 +43,9 @@
     "models/caelum/props/stations/ca_station_iron.png",
     "models/caelum/props/stations/ca_station_leather.png",
     "models/caelum/world/alchemy_ingredients/cloth.png",
-    "models/caelum/world/alchemy_ingredients/cloth_shade2.png"
+    "models/caelum/world/alchemy_ingredients/cloth_shade2.png",
+    "graphics/ca_period/surfaces.png",
+    "graphics/ca_period/walls.png"
   ],
   "source_sha256": {
     "assets/art_source/camp_equipment/TENT_MODEL.json": "4908b0e16b369c4b3ee492f0c3679ae9989a7f5cb808e3e4f6a24e8a88bbdf91",
@@ -51,14 +57,17 @@
     "src/caelum/equipment/CaelumCampItems.zs": "7e62f1209db678640b7d7ff9578423afda742c5e947eecff04523c096c19e2df",
     "src/graphics/caelum/icons/camp/tent.png": "37aba5e902fd2cb6e3131d660951455a76bbe10e71486b396628af011f357c50",
     "src/graphics/caelum/icons/camp/iron_pot.png": "0860a89a491ea155298e0e098d5e157b872935fb612b2e6f64bdbabc9f42b3a3",
-    "src/models/caelum/world/camp/tent.obj": "6ff87979ce79892485714f51ad8c9b18d4895fda594c39771131aa904e4bf708",
+    "src/models/caelum/world/camp/tent.obj": "5a35780f5eb50dcf3c3daabb52f03553c75118ab7a433bc503b7db8973b9e2ca",
     "src/sprites/CPTNA0.png": "37aba5e902fd2cb6e3131d660951455a76bbe10e71486b396628af011f357c50",
-    "src/models/caelum/world/camp/fire_5.obj": "d4dfbc03f6e013be4d5a70a6de83fae6e95a903163733d729ed5a51e68a2ae7b",
+    "src/models/caelum/world/camp/fire_5.obj": "461d59427e53d6452743c71a8f0a1420e9a3c4ab50b3c030ffcd396bf04f6193",
     "src/sprites/CPPTA0.png": "0860a89a491ea155298e0e098d5e157b872935fb612b2e6f64bdbabc9f42b3a3",
     "src/models/caelum/props/stash/ca_stash_wood.png": "c7ae22352f207d99e59ddfaa4dbbb5628dd40ad66eb06638f984b16f27ffda36",
     "src/models/caelum/props/stations/ca_station_iron.png": "02312891cf9b5fcd5be597cbf77877f919f5a86a478a6d45efad751a3e75325f",
     "src/models/caelum/props/stations/ca_station_leather.png": "caf6005df986fe383efd88c62910e7cab5d3b231eb707900abc727ae49787b1e",
     "src/models/caelum/world/alchemy_ingredients/cloth.png": "53ed47e3aef37f40a396034102781852b12ce36e76baaf7194f202fcbbead201",
-    "src/models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7"
-  }
+    "src/models/caelum/world/alchemy_ingredients/cloth_shade2.png": "cbf8bc8280bd28de0b8443bb3dfa37869fe3e67f3e81f619658bfb7d251c4ae7",
+    "src/graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8",
+    "src/graphics/ca_period/walls.png": "730713d2fe947e4dc341fafbfe59226c8e7f60b0e946a3768116ce9e52bc2ff1"
+  },
+  "period_revision": 1127
 }

@@ -1,7 +1,7 @@
 """Build the owned articulated automaton mesh, native MD3 frames and registrations.
 
 No renderer, Blender or external assets are required. Materials are unchanged
-owned textures, including the built-in image_gen swatch recorded in PROMPT.json.
+owned textures from the period atlas. The original ramp remains in the source set.
 DESIGN.json is the editable art source;
 the neutral OBJ is included for conventional mesh editors. --check is read-only.
 """
@@ -88,9 +88,28 @@ def create_parts(design):
         lower = part(name+'_forearm')
         joint(lower, (x, g['elbow_y'], 0), (4.3, 4.3, 4.3), 'brass')
         shell(lower, 'iron', [(40, 4, 4), (46, 5, 5), (52, 4, 4)], (x, 0, 2), g['segments'])
-        joint(lower, (x, g['hand_y'], 4), (4.4, 4.8, 4), 'iron')
-        for y in (37, 39, 41, 43):
-            rod(lower, (x-3, y, 6.5), (x+3, y, 6.5), .5, 'brass')
+        if name=='right':
+            # The hand cups the handle from behind. The fingers close on its
+            # outer face with a separate opposing thumb and knuckle plates.
+            hand=part('right_hand')
+            grip_x=g['mace_bottom'][0]
+            pivot=(grip_x,g['hand_y'],g['mace_bottom'][2])
+            def grip(dx,dy,dz):
+                return rotate((grip_x+dx,pivot[1]+dy,pivot[2]+dz),pivot,g['grip_pitch'])
+            joint(hand,grip(0,0,-3.5),(4.2,4.7,2.6),'iron')
+            rod(lower,(x,46,2),pivot,3.15,'dark')
+            joint(lower,pivot,(2.4,2.4,2.4),'dark')
+            for y in (-3,-1,1,3):
+                path=[grip(u,y,w) for u,w in [(-2.9,-3.7),(-3.32,-.8),(-2.18,1.85),(.8,2.47),(1.86,1.42)]]
+                for j,(a,b) in enumerate(zip(path,path[1:])):
+                    rod(hand,a,b,.86,'iron')
+                    joint(hand,b,(.98,.84,.96),'brass' if j==1 else 'iron')
+            rod(hand,grip(3,2.8,-3.8),grip(3.47,3,0),1.28,'iron')
+            rod(hand,grip(3.47,3,0),grip(2.42,.22,1.84),1.08,'brass')
+        else:
+            joint(lower,(x,g['hand_y'],4),(4.4,4.8,4),'iron')
+            for y in (37,39,41,43):
+                rod(lower,(x-3,y,6.5),(x+3,y,6.5),.5,'brass')
     shield = part('shield'); cx, cy, cz = g['shield_center']
     w, h = g['shield_width']/2, g['shield_height']/2
     # Curved, chamfered tower shield. Its front is crowned and visibly thick.
@@ -123,18 +142,28 @@ def create_parts(design):
         right=[(b[0]+dx*x-tx,b[1]+y,b[2]+dz*x-tz) for x,y in shape]
         mace.add_quad('iron',left);mace.add_quad('iron',list(reversed(right)))
         for j in range(4):mace.add_quad('iron',(left[j],right[j],right[(j+1)%4],left[(j+1)%4]))
-    # The native sector's flat ambient light must not erase the plate shapes.
-    # Sample the painted value ramp per neutral-pose face; never edit its pixels.
-    shade=design['painted_shading'];light=shade['light_vector']
-    length=math.sqrt(sum(x*x for x in light));light=[x/length for x in light]
+    for y in (32,46,53):
+        rod(mace,(a[0],y,a[2]),(a[0],y+1.2,a[2]),2.12,'brass')
+    pivot=(a[0],g['hand_y'],a[2])
+    mace.vertices[:]=[rotate(v,pivot,g['grip_pitch']) for v in mace.vertices]
+    # Plate edging along the shoulder seams and visor.
+    for side in (-1,1):
+        arm=parts[('left' if side>0 else 'right')+'_arm']
+        x=g['shoulder_x']*side
+        shell(arm,'brass',[(66,6.8,6.1),(67.4,7.2,6.35)],(x,0,0),16)
+        for i in range(5):
+            q=math.pi*(i+1)/6
+            joint(arm,(x+5.95*math.cos(q),70,5.91*math.sin(q)),(.62,.62,.62),'brass')
+    # Keep swatches away from adjacent cells. The projections use the rest
+    # mesh so plates, trim and leather stay locked during all 20 frames.
     for mesh in parts.values():
         for mat,face in mesh.faces:
-            if mat!='iron':continue
-            n=unit_normal([mesh.vertices[i-1] for i in face[:3]])
-            center=shade['center_u']+shade['normal_span']*sum(n[i]*light[i] for i in range(3))
+            tile=dict(iron=15,brass=12,dark=11,wood=9)[mat]
             for i in face:
-                u,v=mesh.uvs[i-1]
-                mesh.uvs[i-1]=(center+(u-.5)*shade['face_span'],v)
+                x,y,z=mesh.vertices[i-1]
+                u=.50+.42*math.sin((x+.42*z)*.118)
+                v=.50+.42*math.sin((y-.33*z)*.105)
+                mesh.uvs[i-1]=((tile%4+u)/4,1-(tile//4+v)/4)
     return parts
 
 
@@ -152,10 +181,15 @@ def poses(parts, design):
                         if name.endswith('_shin'):
                             points=[rotate(v,(side*g['leg_x'],g['knee_y'],0),max(0,math.sin(phase)*side)*options['knee_degrees']) for v in points]
                         points=[rotate(v,(side*g['leg_x'],g['hip_y'],0),angle) for v in points]
-                    elif name.endswith(('_arm','_forearm')) or name in ('shield','mace'):
+                    elif name.endswith(('_arm','_forearm','_hand')) or name in ('shield','mace'):
                         points=[rotate(v,(side*g['shoulder_x'],g['shoulder_y'],0),-angle*.5) for v in points]
                     points=[(x,y+options['bob_mu']*(1-math.cos(2*phase)),z) for x,y,z in points]
-                if action=='attack' and name in ('right_arm','right_forearm','mace'):
+                if action=='attack' and name in ('right_arm','right_forearm','right_hand','mace'):
+                    # The weapon and the fingers share a wrist pivot. At the
+                    # combat midpoint the head, not the pommel, leads the blow.
+                    if name in ('right_hand','mace'):
+                        handle=(g['mace_bottom'][0],g['hand_y'],g['mace_bottom'][2])
+                        points=[rotate(v,handle,options['wrist_degrees'][sample]) for v in points]
                     points=[rotate(v,(-g['shoulder_x'],g['shoulder_y'],0),options['arm_degrees'][sample]) for v in points]
                 if action=='guard' and name in ('left_arm','left_forearm','shield'):
                     points=[rotate(v,(g['shoulder_x'],g['shoulder_y'],0),-25) for v in points]
@@ -230,9 +264,25 @@ def export_md3(parts, frames, design):
     return header+frame_headers+b''.join(surfaces),stats,bounds
 
 
+def verify_grip(frames,labels,design):
+    # In neutral the tip and pommel are the highest and lowest points.
+    rest=frames[labels.index(('idle',0))]
+    ends=[extreme(range(len(rest['mace'])),key=lambda i:rest['mace'][i][2]) for extreme in (min,max)]
+    for frame in frames:
+        for index in ends:
+            for hand,anchor in zip(frame['right_hand'],rest['right_hand'],strict=True):
+                delta=math.dist(hand,frame['mace'][index])-math.dist(anchor,rest['mace'][index])
+                if abs(delta)>1e-6:raise ValueError('The hand slipped along the handle')
+    # The actor resolves its blow at half of AttackDuration.
+    hit=frames[labels.index(('attack',design['motion']['attack']['frames']//2))]
+    if hit['mace'][ends[1]][0]<=hit['mace'][ends[0]][0]:
+        raise ValueError('The pommel leads the attack')
+
+
 def generated():
-    raw=(SOURCE/'DESIGN.json').read_bytes();design=json.loads(raw)
+    raw=(SOURCE/'DESIGN.json').read_bytes().replace(b'\r\n',b'\n');design=json.loads(raw)
     parts=create_parts(design);frames,labels=poses(parts,design)
+    verify_grip(frames,labels,design)
     md3,stats,bounds=export_md3(parts,frames,design)
     model=['// Autómata original; generado desde DESIGN.json.', 'Model CaelumAutomatonModelBody','{',
            '    Path "models/caelum/tarot/automaton"','    Model 0 "automaton.md3"','    Scale 1 1 1',
@@ -268,7 +318,7 @@ def generated():
             obj.append('f '+' '.join(f'{i+offset}/{i+offset}' for i in face))
         offset+=len(mesh.vertices)
     output['assets/source/art/tarot_automaton/automaton.obj']=('\n'.join(obj)+'\n').encode()
-    manifest=dict(issue=440,author=design['author'],provenance='Original project geometry. Unmodified owned station/stash textures and built-in image_gen iron swatch recorded in PROMPT.json. No third-party or development-IWAD art.',
+    manifest=dict(issue=1127,author=design['author'],provenance='Original project geometry. Unmodified owned period atlas, surfaces.json. Original #440 source and dimensions retained. No third-party or development-IWAD art.',
         design_sha256=hashlib.sha256(raw).hexdigest(),frames=[dict(action=a,sample=s,**b) for (a,s),b in zip(labels,bounds)],surfaces=stats,
         materials={path:hashlib.sha256(output.get('src/'+path) or (ROOT/'src'/path).read_bytes()).hexdigest() for path in design['materials'].values()},
         outputs={path:hashlib.sha256(blob).hexdigest() for path,blob in output.items()})
@@ -282,7 +332,12 @@ def main():
     for name,blob in outputs.items():
         path=ROOT/name
         if args.check:
-            if not path.exists() or path.read_bytes()!=blob:stale.append(name)
+            if not path.exists():
+                stale.append(name)
+                continue
+            actual=path.read_bytes()
+            if path.suffix.lower() in {'.obj','.json','.zs','.modeldef','.textures'}:actual=actual.replace(b'\r\n',b'\n')
+            if actual!=blob:stale.append(name)
         else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(blob)
     if stale:raise SystemExit('Stale automaton outputs: '+', '.join(stale))
     print(f'Automaton: {len(outputs)} deterministic outputs {"verified" if args.check else "written"}.')

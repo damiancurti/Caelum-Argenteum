@@ -1,0 +1,4 @@
+mode,repeat,view,matched,intervals,over_60hz,fps,p95_ms,p99_ms,max_ms,tics_s,cpu_pct
+base,1,gate_front,1,380,380,46.245,26.091,29.877,39.133,34.995,10.45
+base,1,gate_ground,1,316,316,38.577,30.157,32.887,41.05,35.059,10.05
+base,1,defender_street,1,370,370,45.012,25.535,27.585,28.136,34.983,8.649999999999999

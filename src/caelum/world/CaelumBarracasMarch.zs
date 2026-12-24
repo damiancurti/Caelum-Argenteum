@@ -16,14 +16,35 @@ class CaelumBarracasMarch : Object play
         return !entry.FrontMarchComplete;
     }
 
+    // La ruta de aproximación pertenece al carril, el avance y las colisiones al cuerpo.
+    static CaelumSharedMarch Shared(CaelumSiegeCombatant entry,bool gun)
+    {
+        let pop=entry.Body.MaintenancePopulation;
+        if(pop==null || !pop.HighDensity || entry.Lane<0 || entry.Lane>=CaelumBarracasFrontData.RAM_COUNT)return null;
+        int index=entry.Lane*2+int(gun);
+        if(pop.Marches.Size()<=index)pop.Marches.Resize(CaelumBarracasFrontData.RAM_COUNT*2);
+        if(pop.Marches[index]==null)
+        {
+            let route=new("CaelumSharedMarch");
+            int count=gun ? CaelumBarracasMarchData.GunCount(entry.Lane) : CaelumBarracasMarchData.InfantryCount(entry.Lane);
+            for(int i=0;i<count;i++)
+                route.Append(gun ? CaelumBarracasMarchData.GunPoint(entry.Lane,i) : CaelumBarracasMarchData.InfantryPoint(entry.Lane,i));
+            pop.Marches[index]=route;
+        }
+        return pop.Marches[index];
+    }
+
     static vector3 Destination(CaelumSiegeCombatant entry)
     {
         bool gun=entry.FrontMarchMode==1;
-        int count=gun?CaelumBarracasMarchData.GunCount(entry.Lane)+1:CaelumBarracasMarchData.InfantryCount(entry.Lane);
+        let march=Shared(entry,gun);
+        int count=march!=null ? march.PointX.Size()+int(gun)
+            : (gun?CaelumBarracasMarchData.GunCount(entry.Lane)+1:CaelumBarracasMarchData.InfantryCount(entry.Lane));
         while(entry.FrontMarchCursor<count)
         {
             vector3 point;
-            if(!gun)point=CaelumBarracasMarchData.InfantryPoint(entry.Lane,entry.FrontMarchCursor);
+            if(march!=null && entry.FrontMarchCursor<march.PointX.Size())point=march.ReadPoint(entry.FrontMarchCursor);
+            else if(!gun)point=CaelumBarracasMarchData.InfantryPoint(entry.Lane,entry.FrontMarchCursor);
             else if(entry.FrontMarchCursor<CaelumBarracasMarchData.GunCount(entry.Lane))point=CaelumBarracasMarchData.GunPoint(entry.Lane,entry.FrontMarchCursor);
             else point=entry.CrewPost()+CaelumBarracasMarchData.GunApproachOffset(entry.Lane);
             if((entry.Body.Pos-point).Length()>entry.Body.Radius)return point;

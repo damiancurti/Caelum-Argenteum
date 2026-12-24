@@ -176,6 +176,16 @@ class CaelumWorldClockTicker : StaticEventHandler
     CaelumTarotWaterMap TarotWaterMap;
     Array<CaelumClimateRegion> ClimateMarkers;
     CaelumScenery Scenery;
+    CaelumLightField Lights;
+
+    override void RenderUnderlay(RenderEvent e)
+    {
+        let user=CaelumPlayer(players[consoleplayer].camera);
+        if(user==null || user.health<=0 || user.Vision==null || user.Vision.GlareLeft<=0)return;
+        double fraction=double(user.Vision.GlareLeft)/(TICRATE*CaelumLightData.LIGHT_SECONDS);
+        Screen.Dim(0xffffff,user.Vision.Glare*fraction*fraction,0,0,Screen.GetWidth(),Screen.GetHeight());
+    }
+
     // El handler ya existe en saves anteriores; su nueva implementación
     // alcanza también esos mapas sin depender de registrar otro handler.
     override void WorldLoaded(WorldEvent e)
@@ -188,6 +198,8 @@ class CaelumWorldClockTicker : StaticEventHandler
         CaelumTarotWaterMap.Initialize();
         // Un censo tipado por carga restaura marcadores de mapas/save antiguos.
         // El coste posterior es O(1) por consulta y altas/bajas por evento.
+        Lights=new("CaelumLightField");
+        Lights.Begin();
         Scenery=new("CaelumScenery");
         Scenery.Begin();
         ClimateMarkers.Clear();

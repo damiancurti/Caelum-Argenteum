@@ -2,11 +2,14 @@
 // Las subclases aportan sprite, dimensiones, masa y cualquier sonido propio.
 class CaelumMovableProp : Actor
 {
+    mixin CaelumWaterMotion;
+
     CaelumTelekinesisEffect TelekinesisBinding;
     CaelumTarotLift TarotLift;
 
     override void Tick()
     {
+        if(WaterLevel>0)FloatFromBottom();
         CaelumTelekinesisRules.Physics(self);
         Super.Tick();
     }

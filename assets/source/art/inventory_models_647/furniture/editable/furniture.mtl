@@ -31,3 +31,9 @@ map_Kd materials/material_9.png
 newmtl material_10
 Kd 1 1 1
 map_Kd materials/material_10.png
+newmtl material_11
+Kd 1 1 1
+map_Kd materials/material_11.png
+newmtl material_12
+Kd 1 1 1
+map_Kd materials/material_12.png

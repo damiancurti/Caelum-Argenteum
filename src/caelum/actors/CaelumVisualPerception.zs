@@ -37,7 +37,7 @@ class CaelumVisualPerception : Object play
     static double Range(CaelumCombatActor observer,Actor candidate)
     {
         if(candidate==null)return 0;
-        double light=candidate.CurSector==null ? 0.0 : Clamp(double(candidate.CurSector.lightlevel),0.0,CaelumPerceptionData.NATIVE_FULL_LIGHT);
+        double light=CaelumLighting.Effective(observer,candidate);
         double illumination=CaelumPerceptionData.DARK_RANGE_FACTOR
             +(1.0-CaelumPerceptionData.DARK_RANGE_FACTOR)*light/CaelumPerceptionData.NATIVE_FULL_LIGHT;
         return CaelumPhysicsUnits.MapUnits(CaelumPerceptionData.VISUAL_BASE_METERS)

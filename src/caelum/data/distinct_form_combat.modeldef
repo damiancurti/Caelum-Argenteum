@@ -32,7 +32,7 @@ Model CaelumBestiary021
 Model CaelumBestiary027
 {
     Offset 0 0 16
-    Path "models/caelum/folklore/distinctforms"
+    Path "models/caelum/cast"
     Model 0 "luzmala.md3"
     Scale 1.652622208 1.652622208 1.652622208
     CorrectPixelStretch

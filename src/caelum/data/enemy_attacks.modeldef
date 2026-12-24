@@ -1,7 +1,7 @@
 Model CaelumBestiary029
 {
-    Path "models/caelum/enemy_attacks"
-    Model 0 "mulanima.md3"
+    Path "models/caelum/cast"
+    Model 0 "mulanima_attack.md3"
     Scale 1.652622208 1.652622208 1.652622208
     CorrectPixelStretch
     FrameIndex BAMT A 0 0
@@ -480,8 +480,8 @@ Model CaelumBestiary021
 
 Model CaelumBestiary027
 {
-    Path "models/caelum/enemy_attacks"
-    Model 0 "luzmala.md3"
+    Path "models/caelum/cast"
+    Model 0 "luzmala_attack.md3"
     Offset 0 0 16
     Scale 1.652622208 1.652622208 1.652622208
     CorrectPixelStretch
