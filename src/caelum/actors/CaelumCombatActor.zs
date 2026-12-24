@@ -3,6 +3,8 @@
 // evasion, dolor, adrenalina y efectos de los estados de salud.
 class CaelumCombatActor : Actor
 {
+    mixin CaelumWaterMotion;
+
     CaelumVisualEvidence VisualEvidence;
     transient bool VisualInsightReady,VisualStealthReady;
     transient int VisualInsightKey,VisualStealthKey;
@@ -266,6 +268,7 @@ class CaelumCombatActor : Actor
     CaelumSpellSleepState SpellSleep;
     int SleepSavedTics;
     int CombatLucidityState;
+    CaelumVision Vision;
     double CombatLucidityAccuracyMultiplier;
     double CombatLucidityPhysicalStunRemaining;
     int CombatHealthState;
@@ -1461,6 +1464,7 @@ class CaelumCombatActor : Actor
             (magicalAttack
                 ? CombatMagicalAccuracyPercent
                 : CombatPhysicalAccuracyPercent)
+                * CaelumLighting.Accuracy(self,Target)
                 * (weaponAttack ? 1.0 : CombatLucidityAccuracyMultiplier)
                 * (ElementalStatus != null
                     ? ElementalStatus.GetAccuracyMultiplier() : 1.0),
@@ -4165,6 +4169,13 @@ class CaelumCombatActor : Actor
 
     override void Tick()
     {
+        if(WaterLevel>0)FloatFromBottom();
+        if(health>0 && ((CurSector!=null && CurSector.lightlevel<CaelumLightData.CLEAR_AIM)
+            || (Vision!=null && Vision.DarkTics>0)))
+        {
+            if(Vision==null)Vision=new("CaelumVision");
+            Vision.Step(self);
+        }
         if(VisualEvidence==null && !IsCaelumMassDiagnosticActor())CaelumVisualPerception.Evidence(self);
         if(PendingTheftTarget!=null)CaelumTheftWitnesses.UpdatePending(self);
         if(AbsentCombatant!=null && AbsentCombatant.Battle!=null && AbsentCombatant.Battle.Away)

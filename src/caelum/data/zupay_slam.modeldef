@@ -1,8 +1,7 @@
 Model CaelumZupayColossus
 {
-    Path "models/caelum/creatures/zupay"
+    Path "models/caelum/cast"
     Model 0 "slam.md3"
-    Skin 0 "zuida.png"
     CorrectPixelStretch
     DontCullBackFaces
     NoInterpolation

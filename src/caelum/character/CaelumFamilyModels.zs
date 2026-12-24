@@ -16,9 +16,9 @@ class CaelumFamilyModels : Object play
         String skins=portrait || exposed?"models/caelum/portraits/players":"models/caelum/players";
         // La tela usa las coordenadas de reposo también en los gestos.
         bool cloth=slot<5 && skin.Left(5)!="hskin";
-        if(motionBank || (actionBank && cloth))
+        if(motionBank || cloth)
         {
-            folder.Replace("models/caelum/","models/caelum/rig/");
+            folder.Replace("models/caelum/",motionBank || actionBank ? "models/caelum/rig/" : "models/caelum/rig/idle/");
             if(motionBank)mesh.Replace(".md3",".iqm");
             if(cloth)skins="models/caelum/rig";
         }

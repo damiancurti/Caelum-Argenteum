@@ -81,14 +81,31 @@ class CaelumAltitudeService : Object play
         if(body==null || body.health<=0)return null;
         let user=CaelumPlayer(body);
         if(user!=null && (!user.CharacterCreationComplete || user.CreationWizardOpen))return null;
-        let altitude=Get(body,true);let clock=Clock(body);
+        let npc=CaelumCombatActor(body);
+        CaelumPopulationState pop=npc!=null ? npc.MaintenancePopulation : null;
+        bool dense=pop!=null && pop.HighDensity && pop.ClimateWorld!=null;
+        let altitude=Get(body,true);
+        let clock=dense ? pop.ClimateWorld.ReferenceClock : Clock(body);
         if(altitude==null || clock==null)return altitude;
-        double now=Stamp(clock),height=HeightMeters(body);
+        double now=Stamp(clock),height;
+        // Compartir sólo la conversión de una Z idéntica durante el tic del censo.
+        if(dense && pop.HeightValid && pop.HeightTic==level.maptime && pop.HeightZ==body.Pos.Z)
+            height=pop.HeightValue;
+        else
+        {
+            height=HeightMeters(body);
+            if(dense)
+            {
+                pop.HeightValid=true;pop.HeightTic=level.maptime;
+                pop.HeightZ=body.Pos.Z;pop.HeightValue=height;
+            }
+        }
         bool changed=!altitude.ClockReady || altitude.LastMap!=level.MapName || altitude.LastHeight!=height;
         if(!changed && now==altitude.LastStamp && level.maptime<altitude.NextAttributeTic && level.maptime>=altitude.LastTic)return altitude;
         // El intervalo transcurrido pertenece a la altura anterior, incluso
         // al volver a un NPC del hub. Cargar no añade tiempo de reloj real.
-        if(altitude.ClockReady)altitude.Advance(Max(0.0,now-altitude.LastStamp));
+        if(altitude.ClockReady && (!dense || altitude.TransitionSeconds<altitude.DurationSeconds))
+            altitude.Advance(Max(0.0,now-altitude.LastStamp));
         if(changed)
         {
             altitude.LastHeight=height;altitude.Ratio=CaelumAltitudeRules.PressureRatio(height);

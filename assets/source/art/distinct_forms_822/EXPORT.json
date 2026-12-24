@@ -3026,6 +3026,8 @@
     "models/caelum/folklore/distinctforms/huayrapuca.md3": "c60c8f99df46de29c663d3ea239b23fb09d9810c7bf5ef452b725e073add16cf",
     "editable/huayrapuca.obj": "ccc8e9675d704708be18f8e55c3712afda6d4c1492eefa962b834e02247c7e6c",
     "editable/huayrapuca.mtl": "7858932c38c409b01445f521a2ceaff1f6dca9ec0487d3c151e9c214d360d7ee",
-    "caelum/data/distinct_form_combat.modeldef": "2052d89ea1b72351139f8e59ac75aa6ef7ad83b20c390bcc35f3ac96a0f16be0"
+    "caelum/data/distinct_form_combat.modeldef": "b1a56b97fc1f99f63a6f87f41ee2a1873e71986c24765bb30d15a61dcf5c0f6c",
+    "models/caelum/cast/luzmala.md3": "79705b1c594bae1a888d43fb41a1aa5ce04efdee8b119e36df81d38506952c82",
+    "models/caelum/cast/luzmala_attack.md3": "d6a2a5934d9f499dad0586dc1571c46d92ad5728ea68865863a79442e7005f9d"
   }
 }

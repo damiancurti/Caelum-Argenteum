@@ -62,9 +62,11 @@ static class Runtime
         return data;
     }
 
-    static bool Intact(string folder, string[] manifest)
+    static bool Intact(string folder, string[] manifest, bool game = false)
     {
-        Updates.ExactFiles(folder, Array.ConvertAll(manifest, row => row.Substring(66)));
+        var expected = new System.Collections.Generic.List<string>(Array.ConvertAll(manifest, row => row.Substring(66)));
+        if (game) expected.Add(GameIdentity.FileName);
+        Updates.ExactFiles(folder, expected);
         foreach (string row in manifest)
         {
             string path = Path.Combine(folder, row.Substring(66));
@@ -99,11 +101,28 @@ static class Runtime
         return false;
     }
 
+    // Only prepare a copy after every upstream file passes verification.
+    // A previous installation can acquire the new identity completely offline.
+    static void PrepareGame(string folder)
+    {
+        string target = Path.Combine(folder, GameIdentity.FileName);
+        if (File.Exists(target) && Sha(File.ReadAllBytes(target)) == GameIdentity.Digest) return;
+        string root = Path.GetDirectoryName(folder);
+        string id = Guid.NewGuid().ToString("N");
+        string stage = Path.Combine(root, "Identidad-" + id + ".tmp");
+        GameIdentity.Create(folder, stage);
+        if (Sha(File.ReadAllBytes(stage)) != GameIdentity.Digest)
+            throw new InvalidDataException("No se pudo verificar el ejecutable de Caelum Argenteum.");
+        if (File.Exists(target))
+            File.Replace(stage, target, Path.Combine(root, "Identidad-anterior-" + id + ".bak"));
+        else File.Move(stage, target);
+    }
+
     public static void Ensure(string root, bool python, Action<string,Action<Stream>> fetch)
     {
         string directory = Path.Combine(root, python ? "Python" : "Motor");
         string[] manifest = Manifest(python);
-        if (!Directory.Exists(directory) || !Intact(directory, manifest))
+        if (!Directory.Exists(directory) || !Intact(directory, manifest, !python))
         {
             string next = directory + "-" + Guid.NewGuid().ToString("N");
             if (python || File.Exists(Path.Combine(root, Path.GetFileName(EngineUrl))) || !UseInstalled(next, manifest))
@@ -116,6 +135,7 @@ static class Runtime
                     File.WriteAllText(Path.Combine(next, "python312._pth"), "python312.zip\r\n.\r\n..\\Juego\r\n", Encoding.ASCII);
             }
             if (!Intact(next, manifest)) throw new InvalidDataException("La descarga del componente está incompleta.");
+            if (!python) PrepareGame(next);
             string prior = directory + "-anterior-" + Guid.NewGuid().ToString("N");
             if (Directory.Exists(directory)) Directory.Move(directory, prior);
             try { Directory.Move(next, directory); }
@@ -125,5 +145,6 @@ static class Runtime
                 throw;
             }
         }
+        else if (!python) PrepareGame(directory);
     }
 }
