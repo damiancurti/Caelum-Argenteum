@@ -1,6 +1,6 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.108** - 2026-12-23.
+Documentation version: **5.18.109** - 2026-12-24.
 
 ## Current 3D art direction (#1107, 2026-12-22)
 

@@ -1,0 +1,5 @@
+CA1119-01 | 5.18.109 | #1119 | Regional enemy voices
+Requires GZDoom 4.14.2 and the independent 5.18.109 build with both art packs.
+Run python assets/validation_1119/terminal.py --game <ipk3> --engine <gzdoom.exe>.
+Use Up/Down for the profile, Left/Right for the sound, Space to repeat and T to play or stop the series. Esc exits through the game menu.
+Listen for clear, isolated, appropriate voices and relative levels across all 15 profiles. Check the two CA-FOLK-001 voices separately on the shared model. Verify that the rat bite, guard sword and carbine do not mask alerts, pain or death during play. Report the profile and sample numbers of any unwanted takes. Author confirmation pending.

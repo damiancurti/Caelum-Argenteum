@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.108** - 2026-12-23.
+Documentation version: **5.18.109** - 2026-12-24.
+
+## 5.18.109 - Regional enemy voices and combat effects (#1119)
+
+The author authorized one WAV download for each of 15 Buenos Aires and Pampas profiles. The [selection](../assets/source/audio/regional_1119/selection.json) identifies each recording and its source takes. The [catalogue](../assets/source/audio/regional_1119/catalogue.json) lists the 133 selected mono, 48 kHz, 16-bit effects. The full stereo masters (1,418.68 seconds) stay outside runtime data. The editor removes DC offset, caps gain and fades the edges. Keep the older rat, bull and Mandinga sources and credits. Run `python assets/generators/build_regional_audio.py` to check the edits. Add `--masters <original-WAV-folder>` for byte comparison and `--write` to regenerate. See [credits](../src/licenses/REGIONAL_AUDIO_1119.txt).
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 
@@ -11213,11 +11217,11 @@ third party is not rewritten when reorganizing documents.
 
 ## Physical audio inventory
 
-The project contains 186 runtime audio files. The 120 OGG, 2 MP3 and 64 WAV files include the 52 Mandinga edits from #1117, the three synthesized armor cues from #1071, the
+The project contains 319 runtime audio files. The 120 OGG, 2 MP3 and 197 WAV files include the 133 regional effects from #1119, the 52 Mandinga edits from #1117, the three synthesized armor cues from #1071, the
 issue #31 pain cues, dialogue-opening cue and three new map-music tracks. `assets/audio_stock`
 preserves 26 source/backup files outside `src`: 10 pack-05 backups and 16 issue-#31
 music/sound masters. Issue #89 preserves four more audio originals under
-assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 186-file runtime count above, together with the original Ciudad track assigned in #416.
+assets/issue89_pickaxe/reference_package. The earlier scoped runtime/source tally was 137 files; it is not a current project-wide source count. The nineteen new #496 WAV masters live separately in `assets/source/audio/map_music_496/masters/`, and their nineteen runtime OGGs are included in the current 319-file runtime count above, together with the original Ciudad track assigned in #416.
 A copy by another name does not imply
 another recording: menu_move and menu_select continue to share content. 14 native
 interface/interruptors aliases also do not add files.

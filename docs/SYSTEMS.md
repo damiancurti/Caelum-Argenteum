@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.108** - 2026-12-23.
+Documentation version: **5.18.109** - 2026-12-24.
+
+## 5.18.109 - Regional enemy voices and combat effects (#1119)
+
+The giant rat, bull, two road bandits, port guard, La Llorona, Lobizón, Basilisco criollo, La Viuda, Luz Mala, witch, warlock, Solapa, Chancho de Lata and Pampayoj have individual vocal sets. A player target transition triggers the alert once. Native activity selects breathing or watch sounds. Beasts also use the breathing cycle. Existing actions trigger attack efforts after their normal checks. A carbine effort requires a committed round. Impact, firearm and fire effects keep their own channels. Stun takes precedence over hit reactions. Death uses the native scream state.
+
+CA-FOLK-001 has one witch model. The named variant `CaelumRegionalWarlock` inherits that class with a separate voice. The model and encounter placement stay unchanged. The original Mandinga, Zupay, companions and other bestiary entries retain their previous assignments. No gameplay noise, target searches, saved fields, animation frames or combat costs are added.
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 

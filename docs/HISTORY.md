@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.108** - 2026-12-23.
+Documentation version: **5.18.109** - 2026-12-24.
+
+## 5.18.109 - Regional enemy voices and combat effects (#1119)
+
+On 2026-12-24 the author authorized 15 downloads and requested integration. Selected excerpts from 15 compiled recordings, preserved the source ranges and added class-specific voice cues. Refreshed dependent source hashes. The initial test room used a reserved identifier and UI-incompatible helpers. Both were corrected. The guard rejected a friendly test target, so the corrected fixture uses an opposing target during the attack check. GZDoom 4.14.2 passed 257 isolated checks. See [evidence](../assets/validation_1119/RESULTS.json). Author listening is pending.
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 

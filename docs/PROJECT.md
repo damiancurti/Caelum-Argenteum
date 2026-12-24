@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.108** - 2026-12-23.
+Documentation version: **5.18.109** - 2026-12-24.
+
+## 5.18.109 - Regional enemy voices and combat effects (#1119)
+
+The integrated audio candidate covers 15 regional profiles. The author approved the downloads. CA1119-01 remains open for in-game listening. The last public update is 5.18.108. No launcher replacement or save migration is required.
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 
