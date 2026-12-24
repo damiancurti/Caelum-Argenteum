@@ -27,5 +27,5 @@
   "failures": 0,
   "series_in_order": 52,
   "scope": "Interactive room and 67 initial checks with OpenAL at 5% master volume. Private full-series run on the source-built IPK3 with the OpenAL null driver. Checks verify engine channel activity, not subjective loudness or suitability. Earlier room load and navigation failures were corrected.",
-  "author_check": "CA1117-01 pending"
+  "author_check": "CA1117-01 passed, confirmed by the author on 2026-12-23"
 }
