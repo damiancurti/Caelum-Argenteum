@@ -52,6 +52,13 @@ class CaelumBreathing : Object play
         if(body==null)return;
         let thermal=CaelumThermalBody.Get(body);
         if(thermal==null)return;
+        // Si el canal ya está en silencio sólo el calor o el aire pueden activarlo.
+        // Revisar los valores actuales permite reaccionar el mismo tic.
+        let npc=CaelumCombatActor(body);
+        if(npc!=null && npc.MaintenancePopulation!=null && npc.MaintenancePopulation.HighDensity
+            && thermal.BreathAudioKnown && !thermal.BreathAudioActive && thermal.Exposure<=0
+            && (npc.MaximumCombatAir<=0 || npc.CurrentCombatAir/npc.MaximumCombatAir>=CaelumConstants.AIR_TIRED_THRESHOLD))
+            return;
         let user=CaelumPlayer(body);
         double factor=ActorFactor(body);
         if(user!=null && (!CaelumPlayerAuthority.CanRead(user) || !user.CharacterCreationComplete || user.CreationWizardOpen))factor=1;

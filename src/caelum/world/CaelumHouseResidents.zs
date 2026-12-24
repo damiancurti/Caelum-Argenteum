@@ -308,7 +308,16 @@ class CaelumHouseResidents : Inventory
                         gun.Operators[entry.GunSlot]=entry.Body;
                     }
                 }
-                if(entry.Resume(entry.Position)){if(entry.Emitted)Bind(port,i);}
+                bool parked=entry.Suspended;
+                if(entry.Resume(entry.Position))
+                {
+                    if(entry.Emitted)
+                    {
+                        Bind(port,i);
+                        let slots=port.AdmissionSlots();
+                        if(parked && entry.Body.health>0 && slots!=null)slots.Guards++;
+                    }
+                }
                 else PlacementPending.Push(i);
             }
         }
@@ -361,7 +370,12 @@ class CaelumHouseResidents : Inventory
             let entry=Residents[identity];
             if(entry.Resume(entry.Position))
             {
-                if(entry.Emitted && level.MapName=="MAP03")Bind(CaelumPortSiege.Get(),identity);
+                if(entry.Emitted && level.MapName=="MAP03")
+                {
+                    let homePort=CaelumPortSiege.Get();Bind(homePort,identity);
+                    let slots=homePort!=null ? homePort.AdmissionSlots() : null;
+                    if(slots!=null && entry.Body.health>0)slots.Guards++;
+                }
             }
             else PlacementPending.Push(identity);
         }
@@ -386,6 +400,11 @@ class CaelumHouseResidents : Inventory
     CaelumPortDefender DeploymentOpportunity(CaelumPortSiege port,double civil,bool summarized=false)
     {
         if(!DeploymentPending || Residents.Size()==0 || port==null)return null;
+        if(port.BattleResolved()){DeploymentPending=false;return null;}
+        let slots=port.AdmissionSlots();
+        // Una plaza pendiente de restauración sigue perteneciendo a su titular.
+        if(CaelumHouseHub.IsCity(port) && (slots==null
+            || slots.Available(false)<=(summarized ? 0 : PlacementPending.Size())))return null;
         if(!summarized)
         {
             if(DeploymentAttemptReady && DeploymentAttemptTic==level.time)return null;
@@ -433,6 +452,7 @@ class CaelumHouseResidents : Inventory
         entry.Emitted=true;entry.ResidentMap=level.MapName;entry.Position=point;
         entry.DeploymentResolved=true;DeploymentPending=--Unresolved>0;
         body.DeploymentStep=2;Bind(port,identity);
+        if(slots!=null)slots.Guards++;
         return body;
     }
 
