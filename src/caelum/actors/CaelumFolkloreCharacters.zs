@@ -547,6 +547,8 @@ class CaelumMandinga : CaelumFolkloreCombatActor
     Default
     {
         Tag "$CA_MANDINGA_NAME";
+        ActiveSound "caelum/enemies/mandinga/active";
+        DeathSound "caelum/enemies/mandinga/death";
         Health 798;
         Radius 14.755556;
         Height 51.644444;
@@ -574,6 +576,8 @@ class CaelumMandinga : CaelumFolkloreCombatActor
 
     override Sound GetCombatPainSound()
     {
+        // La reacción de aturdimiento tiene prioridad sobre el dolor del mismo golpe.
+        if (CombatLucidityPhysicalStunRemaining > 0) return 0;
         return "caelum/enemies/mandinga_pain";
     }
 
@@ -599,10 +603,11 @@ class CaelumMandinga : CaelumFolkloreCombatActor
         Goto See;
     Melee:
     AbsentMeleePrepare:
-        MNDG D 6 A_CaelumBeginResourceAttack(CaelumWeaponCatalogue.GetPrimaryAirCost(CaelumConstants.CATALOGUE_WEAPON_MACHETE), CaelumConstants.WEAPON_TYPE_MACHETE, false, CaelumAttackRules.MANDINGA_MELEE_RELEASE);
+        MNDG D 6 A_CaelumBeginResourceAttack(CaelumWeaponCatalogue.GetPrimaryAirCost(CaelumConstants.CATALOGUE_WEAPON_MACHETE), CaelumConstants.WEAPON_TYPE_MACHETE, false, CaelumAttackRules.MANDINGA_MELEE_RELEASE,
+            false, "caelum/enemies/mandinga/windup");
     AbsentMeleeRelease:
         MNDG E 0 A_CaelumProfiledMeleeAttack(
-            CaelumConstants.MANDINGA_MACHETE_BASE_DAMAGE
+            CaelumConstants.MANDINGA_MACHETE_BASE_DAMAGE, "caelum/enemies/mandinga/machete"
         );
     AbsentMeleeRecovery:
         MNDG E 4 A_CaelumWeaponRecovery;
@@ -610,14 +615,15 @@ class CaelumMandinga : CaelumFolkloreCombatActor
     Missile:
         // Conserva el punto proporcional del lanzamiento; duración común #37.
     AbsentMagicPrepare:
-        MNDG D 14 A_CaelumBeginResourceAttack(0, CaelumConstants.WEAPON_TYPE_STAFF, true, CaelumAttackRules.MANDINGA_MAGIC_RELEASE);
+        MNDG D 14 A_CaelumBeginResourceAttack(0, CaelumConstants.WEAPON_TYPE_STAFF, true, CaelumAttackRules.MANDINGA_MAGIC_RELEASE,
+            false, "caelum/enemies/mandinga/windup");
     AbsentMagicRelease:
         MNDG E 0 A_CaelumSpawnTierOneMagicProjectile(
             "CaelumActorSimpleElementalProjectile",
             CaelumAttackRules.NPC_MAGIC_LAUNCH_HEIGHT,
             CaelumConstants.WEAPON_TYPE_STAFF,
             CaelumConstants.ESSENCE_FIRE,
-            false
+            false, "caelum/enemies/mandinga/fireball"
         );
     AbsentMagicRecovery:
         MNDG E 4 A_CaelumWeaponRecovery;
@@ -637,7 +643,16 @@ class CaelumMandinga : CaelumFolkloreCombatActor
 
     // Estados nuevos al final: conservan los índices de partidas anteriores.
     IdleBreathing:
-        MIID AAA 10 A_CaelumBudgetedLook;
+        MIID A 10
+        {
+            // Una sola oportunidad por ciclo, sin tapar la alerta ni sondear otros actores.
+            if (target == null && health > 0 && ForcedSleepTics <= 0
+                && CombatLucidityPhysicalStunRemaining <= 0 && !CaelumDiagnosticPassiveAI
+                && !CaelumMassAIScheduleActive && !IsActorPlayingSound(CHAN_BODY))
+                A_StartSound("caelum/enemies/mandinga/rest", CHAN_VOICE, CHANF_NOSTOP);
+            A_CaelumBudgetedLook();
+        }
+        MIID AA 10 A_CaelumBudgetedLook;
         MIID BBBB 10 A_CaelumBudgetedLook;
         Goto Spawn;
     RunSecondHalf:

@@ -235,7 +235,12 @@ class CaelumSiegeEncounter : Actor
             if (entry.ConfirmedDead || entry.Exited || entry.Body == null || entry.Body.health <= 0) continue;
             entry.Withdrawing = true;
             entry.Body.target = null;
-            if(!summarized)entry.Body.SetStateLabel("SiegeWithdrawal");
+            if(!summarized)
+            {
+                if(entry.Body is "CaelumMandinga")
+                    entry.Body.A_StartSound("caelum/enemies/mandinga/retreat", CHAN_VOICE);
+                entry.Body.SetStateLabel("SiegeWithdrawal");
+            }
         }
     }
 

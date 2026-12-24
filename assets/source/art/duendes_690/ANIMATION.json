@@ -961,7 +961,7 @@
   "source_sha256": {
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/09_mikilo.png": "18533e3cfa0da8054c27a94597499f333c651dee57c5297e39888beab1e0e9d9",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/10_coquena.png": "800fb9b2c93846341e84fa72c370c46382781a8201e5c5e269c86d906b062029",
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "f35ed9a6875879b93f3eae49229f606be81e4db9a663f17372c2a044562938a1",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "98a8b1b5d02fe76986bb55440e52998d0b10a540c2e305fab893ba209b7b2c9a",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
     "assets/source/art/pombero_455/DESIGN.json": "f66b4b190744155748aca7e92afaf8183c1acf6db8b64b295f3cf77b44eea025",

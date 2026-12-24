@@ -7,7 +7,12 @@ class CaelumDemonService : Object play
     {
         let flame=npc.DemonBreath;
         npc.DemonBreath=null;
-        if(flame!=null){if(settle)flame.FlushHeat();flame.Destroy();}
+        if(flame!=null)
+        {
+            if(npc is "CaelumMandinga")flame.A_StopSound(CHAN_WEAPON);
+            if(settle)flame.FlushHeat();
+            flame.Destroy();
+        }
         if(resume && npc.health>0 && npc.FindState("RacialBreath")!=null
             && npc.InStateSequence(npc.CurState,npc.FindState("RacialBreath")))
         {if(npc.target!=null)npc.SetStateLabel("See");else npc.SetStateLabel("Spawn");}
@@ -41,6 +46,9 @@ class CaelumDemonService : Object play
             npc.DemonBreath=CaelumDemonBreath(Actor.Spawn("CaelumDemonBreath",npc.Pos,NO_REPLACE));
             if(npc.DemonBreath==null)return;
             npc.DemonBreath.Emitter=npc;
+            // El sonido vive con el chorro pagado. No se reinicia al renovar calor.
+            if(npc is "CaelumMandinga")
+                npc.DemonBreath.A_StartSound("caelum/enemies/mandinga/fire_breath",CHAN_WEAPON,CHANF_LOOP);
             CaelumNoise.Emit(npc,CaelumNoiseData.MAGIC);
             npc.SetStateLabel("RacialBreath");
         }

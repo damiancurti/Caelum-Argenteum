@@ -850,7 +850,7 @@
   },
   "source_sha256": {
     "assets/source/bestiary_453/imagenes/05_Bestias_magicas/54_peuchen.png": "a4c8ec40a4c10909dd162c523f07833263a60c51356cacc760e3e7165951ce7e",
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "f35ed9a6875879b93f3eae49229f606be81e4db9a663f17372c2a044562938a1",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "98a8b1b5d02fe76986bb55440e52998d0b10a540c2e305fab893ba209b7b2c9a",
     "assets/source/art/peuchen_708/materials.png": "c7184bba8e9daf91d224d10756e5094e7e3a366362294a11a22db67fc811e539",
     "assets/source/art/peuchen_708/iris.png": "8b231a9556f30af1b2c3d11ee5e4e4d6b63f7336a5301d225bb7f4f43c5639cc",
     "assets/source/art/peuchen_708/dark.png": "6573658a5e61c4c8f75046435e8e8d1f1e85e6348007c69fc911483fe579fac4",

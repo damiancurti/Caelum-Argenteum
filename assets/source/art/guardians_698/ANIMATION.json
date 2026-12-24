@@ -963,7 +963,7 @@
   "source_sha256": {
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/07_yasi_yatere.png": "55aae2de72a91d55d946661ef249883a25fd05e548305a1ae80b50b1ec957845",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/11_yastay.png": "0be77caebce561fff1b6a11ab22d19b28195330cfe7672b77c23a6d8bd04bb45",
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "f35ed9a6875879b93f3eae49229f606be81e4db9a663f17372c2a044562938a1",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "98a8b1b5d02fe76986bb55440e52998d0b10a540c2e305fab893ba209b7b2c9a",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "fc837fd4e07f4e5d91a5bea5c905e269e6d3b508031ab0607a88049a0aae6491",
     "assets/source/art/duendes_690/mikilo.json": "06e520256e6d5a7e235fbed758c051eae6bf9ea2b2b330f0774ffb71412c7e5d",
