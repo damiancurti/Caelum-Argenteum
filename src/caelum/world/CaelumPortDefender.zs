@@ -133,6 +133,10 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
             {HomeDoor=leaf;break;}
     }
 
+    // Datos inmutables del trayecto del domicilio. Los desvíos móviles nunca se guardan aquí.
+    transient int CachedHomeKey,CachedHomeCount,CachedHomeStep;
+    transient vector3 CachedStation,CachedWaypoint;
+
     bool AdvanceDeployment()
     {
         if(HomeRevision==0 || DeploymentComplete)return false;
@@ -140,10 +144,17 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
         if(DeploymentStep<=1 && HomeDoor!=null
             && (Pos-CaelumCityData.DoorInside(house)).Length()<=128
             && (!HomeDoor.DoorRequested || HomeDoor.HoldTimer<18))HomeDoor.RequestDoorGroup(self);
-        int count=CaelumPropertyRoutes.Count(HomeIdentity)+3;
+        bool reuse=MaintenancePopulation!=null && MaintenancePopulation.HighDensity && CaelumBarracasData.IsCurrent();
+        if(reuse && (CachedHomeCount==0 || CachedHomeKey!=HomeIdentity))
+        {
+            CachedHomeKey=HomeIdentity;CachedHomeStep=-1;
+            CachedHomeCount=CaelumPropertyRoutes.Count(HomeIdentity)+3;
+            CachedStation=CaelumPropertyRoutes.Point(HomeIdentity,CachedHomeCount-4);
+        }
+        int count=reuse ? CachedHomeCount : CaelumPropertyRoutes.Count(HomeIdentity)+3;
         // El último centro de celda puede caer sobre el puesto de otro guardia.
         // Cerca del destino real, pasar a él y resolver la colisión local allí.
-        vector3 destination=CaelumPropertyRoutes.Point(HomeIdentity,count-4);
+        vector3 destination=reuse ? CachedStation : CaelumPropertyRoutes.Point(HomeIdentity,count-4);
         RequestApproachPassage(destination);
         if(DeploymentStep>=3 && (Pos.XY-destination.XY).Length()<=CaelumCityData.TRANSIT_WAYPOINT_REACH*2)
             DeploymentStep=count-1;
@@ -152,7 +163,10 @@ class CaelumPortDefender : CaelumFolkloreCombatActor
             vector3 point=DeploymentStep==0 ? CaelumCityData.DoorInside(house)
                 : DeploymentStep==1 ? CaelumCityData.DoorOutside(house)
                 : DeploymentStep==2 ? CaelumCityData.HouseRoad(house)
-                : CaelumPropertyRoutes.Point(HomeIdentity,DeploymentStep-3);
+                : (reuse && DeploymentStep==CachedHomeStep ? CachedWaypoint
+                    : CaelumPropertyRoutes.Point(HomeIdentity,DeploymentStep-3));
+            if(reuse && DeploymentStep>=3 && CachedHomeStep!=DeploymentStep)
+            {CachedHomeStep=DeploymentStep;CachedWaypoint=point;}
             // Los puntos compartidos son pasos, no puestos de formación:
             // dos cuerpos pueden cruzarlos sin exigir ocupar el mismo centro.
             double reach=DeploymentStep<=1 ? Radius : Max(Radius,CaelumCityData.TRANSIT_WAYPOINT_REACH);
