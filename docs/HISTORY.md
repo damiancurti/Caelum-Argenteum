@@ -4,21 +4,29 @@ Documentation version: **5.18.114** - 2026-12-24.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 
-On 2026-12-24, generation reproduced 2,327 plots and the same five binding classes. The 83 affected district files cover 83 aerial and 59 submerged homes. Other districts and the existing placement and model bindings compare unchanged. GZDoom 4.14.2 captured six exterior viewpoints per main city, plus an interior and the return to each city. Native Use round trips through portal 0 reached the expected house and street spawn in both CAAT70 and CAAT74. These checks do not cover every doorway or replace author review.
+CA1128-01 (5.18.114, #1128) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Caelith houses and street access. No qualifications were reported.
 
-The combined review ran through 104 gallery sections and captured 20 images with 8,975 model files indexed, including legacy and component meshes. No missing catalogue material references were reported. A separate dark-room test with both live actors showed warm and cool illumination on the wall and floor. The Win32 window icon and both executable icons gave identical 32-pixel bitmaps. The full project validator returned zero errors before the last wrist adjustment. That final change was checked separately against seven automated exports and the exact mesh inspected in motion. Windows taskbar grouping with existing pins and combat behavior remain for the author.
+On 2026-12-24, generation reproduced 2,327 plots and the same five binding classes. The 83 affected district files cover 83 aerial and 59 submerged homes. Other districts and the existing placement and model bindings compare unchanged. GZDoom 4.14.2 captured six exterior viewpoints per main city, plus an interior and the return to each city. Native Use round trips through portal 0 reached the expected house and street spawn in both CAAT70 and CAAT74. The native checks sampled one doorway per city.
+
+The combined review ran through 104 gallery sections and captured 20 images with 8,975 model files indexed, including legacy and component meshes. No missing catalogue material references were reported. A separate dark-room test with both live actors showed warm and cool illumination on the wall and floor. The Win32 window icon and both executable icons gave identical 32-pixel bitmaps. The full project validator returned zero errors before the last wrist adjustment. That final change was checked separately against seven automated exports and the exact mesh inspected in motion.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 
-On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. A profile capture exposed an inverted attack. The corrected wrist pivots separately from the shoulder. Every hand vertex retained its distances to both weapon ends across all 20 frames. Native captures confirmed the head leads at the combat midpoint, and the cold and lit pot displays switched correctly in isolation. Camp and furniture inventory validators passed after refreshing dependent exports. GZDoom 4.14.2 opened a private catalogue for cannon, gates, grip, workstations and camp inspection. The first look preceded a hardware attachment fix, unlit pot correction and drop regeneration. No in-world operation or author acceptance inferred.
+CA1127-01 (5.18.113, #1127) passed. On 2026-12-24 the author confirmed that all four review checks passed, including furniture, siege, camp and training models. No qualifications were reported.
+
+On 2026-12-24 the 160-entry mesh ledger and seven automaton outputs reproduced. A profile capture exposed an inverted attack. The corrected wrist pivots separately from the shoulder. Every hand vertex retained its distances to both weapon ends across all 20 frames. Native captures confirmed the head leads at the combat midpoint, and the cold and lit pot displays switched correctly in isolation. Camp and furniture inventory validators passed after refreshing dependent exports. GZDoom 4.14.2 opened a private catalogue for cannon, gates, grip, workstations and camp inspection. The first look preceded a hardware attachment fix, unlit pot correction and drop regeneration.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 
-The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. After updating the three dependent export records, a separate dark room with the actual actors showed both lights on the floor and wall. Combat still requires encounter review.
+CA1126-01 (5.18.112, #1126) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Zupay, clothing and apparition visuals. No qualifications were reported.
+
+The approved #1048 stationary study had reached Mandinga in #1121. Zupay still used the earlier registrations. A private catalogue also selected the old player skins. On 2026-12-24 the deterministic checks covered 272 live outputs and the earlier 47 cast outputs. Inspected twelve native GZDoom views including close-ups and player grips. After updating the three dependent export records, a separate dark room with the actual actors showed both lights on the floor and wall.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 
-On 2026-12-24 the author requested the game's icon and process identity. Tested the single-file launcher build, offline upgrade, integrity repair, preservation and extra-file rejection on Windows. A separate native GZDoom 4.14.2 launch reported Caelum Argenteum for ProcessName, Description and the window title and exited cleanly. Manual shell and pin review remains open.
+CA1125-01 (5.18.111, #1125) passed. On 2026-12-24 the author confirmed that all four review checks passed, including Windows identity and offline startup. No qualifications were reported.
+
+On 2026-12-24 the author requested the game's icon and process identity. Tested the single-file launcher build, offline upgrade, integrity repair, preservation and extra-file rejection on Windows. A separate native GZDoom 4.14.2 launch reported Caelum Argenteum for ProcessName, Description and the window title and exited cleanly.
 
 ### Earlier acceptance references retained from CONTEXT
 

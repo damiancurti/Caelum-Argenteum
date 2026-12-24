@@ -2,13 +2,7 @@
 
 Documentation version: **5.18.114** - 2026-12-24.
 
-Caelith street art in #1128 uses the existing regional plot groups, portals and save bindings. CA1128-01 is open.
-
-Workshop review #1127 includes independent inventory exports and preserves the existing actor ownership, timing and collision.
-
-#1126 restores the two demon studies and matte clothing coverage, with new folklore effects. Native review is pending for CA1126-01.
-
-Windows identity #1125 is under review. The verified upstream engine remains available. Use the new launcher to create the separate game executable locally.
+The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine. Publication remains separate from acceptance.
 
 #1123 documents the approved 3D checks and Suno single-master workflow.
 Start at AGENTS.md for the two production guides.

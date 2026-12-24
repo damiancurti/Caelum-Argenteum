@@ -4,19 +4,19 @@ Documentation version: **5.18.114** - 2026-12-24.
 
 ## 5.18.114 - Match the Caelith streets to the aerial and submerged skylines (#1128)
 
-CA1128-01 awaits review of both skylines and streets, with native door checks already recorded for one home in each capital.
+CA1128-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.113 - Refit household, camp and siege models and articulate the automaton grip (#1127)
 
-CA1127-01 awaits the author's in-world review of siege, household, camp and training art.
+CA1127-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.112 - Carry Zupay, matte clothing and apparition effects into play (#1126)
 
-CA1126-01 requires review of live encounters and clothing in gameplay.
+CA1126-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.111 - Use Caelum Argenteum as the Windows game identity (#1125)
 
-CA1125-01 awaits author review on the Windows desktop. Check the icon, grouped windows and the process display.
+CA1125-01 passed on 2026-12-24. See HISTORY for the author confirmation.
 
 ## 5.18.110a - Agent production guides (#1123)
 

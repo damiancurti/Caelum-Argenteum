@@ -8,11 +8,11 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.114.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-The Caelith architecture review adds six aerial and six submerged house forms to the existing districts of CAAT70 through CAAT77.
+Caelith architecture includes six aerial and six submerged house forms to the existing districts of CAAT70 through CAAT77.
 
-The workshop preview covers deployed and dropped furniture, workstations, camp equipment, artillery, gates, barricades and training pieces.
+The workshop update covers deployed and dropped furniture, workstations, camp equipment, artillery, gates, barricades and training pieces.
 
-Zupay now uses his studied portrait, hands and tunic in play. The default player wardrobe uses woven surfaces. Almamula carries animated flames and Luz Mala has a pulsing glow. These changes await visual review.
+Zupay now uses his studied portrait, hands and tunic in play. The default player wardrobe uses woven surfaces. Almamula carries animated flames and Luz Mala has a pulsing glow. The author approved the 5.18.111 through 5.18.114 checks on 2026-12-24.
 
 The Windows launcher prepares `Motor/Caelum Argenteum.exe` locally from the verified GZDoom 4.14.2 installation. Preserve `Motor/gzdoom.exe` and the upstream files. Launch through the root launcher for verification and updates. Older launchers need the new launcher executable for this feature.
 
