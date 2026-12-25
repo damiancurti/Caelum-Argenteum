@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.122** - 2026-12-25.
 
-#1147 gesture room. See ASSETS. CA1147-01 pending.
+#1147 gesture room accepted. See ASSETS.
 
 #1145 adds a local dialogue editor. See SYSTEMS. CA1145-01 pending.
 
