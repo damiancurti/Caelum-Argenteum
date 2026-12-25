@@ -8,7 +8,7 @@ import time
 import zipfile
 
 import poses as sheet
-from models import PRIVATE, ROOT, figures
+from models import PRIVATE, ROOT, figures, furniture
 from motion import build_bank
 
 sys.path.insert(0,str(ROOT))
@@ -50,6 +50,8 @@ def fixture(check):
     bank,half,rows = build_bank()
     files = {PRIVATE+"motion.iqm":bank}
     names,slots,costumes,seat,cards = figures(files)
+    files[PRIVATE+"counter.iqm"] = furniture(sheet.COUNTER)
+    slots += 1
     model = ['Model CASocialFigure {',f'Path "{PRIVATE[:-1]}"',
              'CorrectPixelStretch ModelsAreAttachments DontCullBackFaces NoInterpolation']
     model.extend(f'Model {i} "players/b0_shirt.iqm"' for i in range(slots))
@@ -70,7 +72,7 @@ def fixture(check):
         assert min(samples)>=0 and max(samples)<len(sheet.HEAD)
         by_cue[name] = (0,len(sheet.HEAD),len(samples)-1)
     offsets,widths,steps = zip(*(by_cue[name] for name in CUES))
-    tokens = dict(BANKS="\n".join(labels),COSTUME=costumes,SEAT=seat,CARDS=cards,
+    tokens = dict(SLAM=CUES.index("slam"),COUNTER=slots-1,BANKS="\n".join(labels),COSTUME=costumes,SEAT=seat,CARDS=cards,
                   LOOKS=len(names),LAST=len(CUES)-1,FOLD=CUES.index("cross"),YES=CUES.index("yes"),
                   NO=CUES.index("no"),DECK=CUES.index("cards"),STRIDE=sheet.STRIDE,
                   STEPS=steps,WIDTHS=widths,OFFSETS=offsets,NOD=sheet.NOD,SHAKE=sheet.SHAKE,HALF=half,
@@ -145,12 +147,12 @@ def commands(check,count):
         for name in CUES:
             if name in ("yes","no"):
                 continue
-            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28,"cough":37}.get(name,50)
+            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28,"cough":37,"kiss":38}.get(name,50)
             cfg.append(f"netevent soc_probe {CUES.index(name)} {percent} 1")
             snap(name)
         cfg.extend(["netevent soc_turn 5","netevent soc_probe 13 50 1"])
         snap("side")
-        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40),(19,37),(20,50)):
+        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40),(19,37),(20,50),(21,50),(22,70)):
             cfg.append(f"netevent soc_probe {code} {phase} 1")
             snap(f"side{code}")
         cfg.extend(["netevent soc_turn -5","netevent soc_probe 1 100 0"])

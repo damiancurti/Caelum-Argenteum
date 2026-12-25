@@ -17,7 +17,7 @@ from player_iqm import encode_iqm
 
 
 @lru_cache(None)
-def read_rig(stem):
+def read_rig(stem, sample_index=sheet.SIT_FRAME):
     """Read only the flat IQM2 subset written by player_iqm."""
     raw = (MODELS / "rig" / (stem + ".iqm")).read_bytes()
     header = struct.unpack_from("<27I", raw, 16)
@@ -38,7 +38,7 @@ def read_rig(stem):
         assert header[20] == len(names)*7
         poses = np.array([struct.unpack_from("<iI20f", raw, header[16]+88*i) for i in range(len(names))])
         assert (poses[:,1] == 127).all()
-        frame = np.frombuffer(raw, "<u2", header[20], header[21] + 2*sheet.SIT_FRAME*header[20])
+        frame = np.frombuffer(raw, "<u2", header[20], header[21] + 2*sample_index*header[20])
         channels = poses[:,2:9] + frame.reshape(-1,7)*poses[:,12:19]
         arrays["seat"] = Rotation.from_quat(channels[:,3:]).as_matrix(), channels[:,:3]
     return mesh, arrays, names

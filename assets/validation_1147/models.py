@@ -78,12 +78,12 @@ def resident(files,name):
         ids,w = rigid(len(mesh.uv),BONE["chest"])
         ids[mesh.positions[0][:,2]<103,0] = BONE["pelvis"]
         return ids,w
-    if name=="Palomo":
+    if name=="Palomo" or name.startswith("Prisoner"):
         layers = original
-        support.extend([rigid(len(s.uv),BONE["head"]) for s in original[5:7]])
-        support.append(costume(original[-1]))
+        for i,s in enumerate(original[5:]):
+            support.append(rigid(len(s.uv),BONE["head"]) if i==0 or (i==1 and body!=8) else costume(s))
         for layer in layers:
-            layer.shader = "models/caelum/residents/palomo.png"
+            layer.shader = f"models/caelum/residents/{stem}.png"
     else:
         layers = read_model((MODELS/f"cast/{stem}.md3").read_bytes())
         unarmed = original[:5]+original[6+int(row[4] is not None):]
@@ -139,15 +139,19 @@ def quad(vertices):
                            faces=np.array([[0,1,2],[0,2,3]]))
 
 
-def props(files):
+def furniture(boxes):
     # Seat height follows the underside of the seated trousers in frame 122.
     pieces = []
-    for center,size in sheet.STOOL:
+    for center,size in boxes:
         for axis in range(3):
             for sign in (-1,1):
                 corners = np.roll([[sign,-1,-1],[sign,1,-1],[sign,1,1],[sign,-1,1]],axis,axis=1)
                 pieces.append(quad(corners*size*.5+center-SOURCE["seat"][1][BONE["pelvis"]]))
-    files[PRIVATE+"seat.iqm"] = encode_iqm(pieces,*rigid(len(pieces)*4,BONE["pelvis"]),JOINTS)
+    return encode_iqm(pieces,*rigid(len(pieces)*4,BONE["pelvis"]),JOINTS)
+
+
+def props(files):
+    files[PRIVATE+"seat.iqm"] = furniture(sheet.STOOL)
     slots = [(PRIVATE+"seat.iqm","models/caelum/world/mate/wood.png")]
     for side,names in ((-1,sheet.CARD_FACES),(1,["back"])):
         for i,name in enumerate(names):
@@ -160,8 +164,8 @@ def props(files):
     return slots
 
 
-def figures(files):
-    looks = {name:resident(files,name) for name in sheet.CAST}
+def figures(files,cast=sheet.CAST):
+    looks = {name:resident(files,name) for name in cast}
     for i,family in enumerate(sheet.FAMILIES):
         for sex in range(2):
             looks[family+(" / F" if sex else " / M")] = player(files,i*2+sex)

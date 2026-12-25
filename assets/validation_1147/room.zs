@@ -21,6 +21,14 @@ class CASocialFigure : Actor
         }
         @SEAT@
         Cards(false);
+        Counter(false);
+    }
+    bool hasCounter;
+    void Counter(bool show)
+    {
+        hasCounter=show;
+        A_ChangeModel('None',@COUNTER@,"models/caelum/rehearsal",'counter.iqm',@COUNTER@,
+            "models/caelum/world/mate",'wood.png',show?0:CMDL_HIDEMODEL);
     }
     void Cards(bool show)
     {
@@ -68,7 +76,9 @@ class CASocialRoom : EventHandler
         int head=headCue==Yes ? nod[headAge] : headCue==No ? shake[headAge] : 0;
         int step=offsets[bodyCue]+bodyAge*WidthOf(bodyCue)+head;
         bool cards=bodyCue==Deck && bodyAge>0 && bodyAge<LengthOf(Deck);
-        standing.Sample(step,cards);
+        bool strike=bodyCue==@SLAM@;
+        if(sitting.hasCounter!=strike) sitting.Counter(strike);
+        standing.Sample(strike ? 0 : step,cards);
         sitting.Sample(step+@HALF@,cards);
     }
     void Place()
@@ -243,6 +253,7 @@ class CASocialRoom : EventHandler
             cue=gestures[bodyCue].." + "..cue;
         String status=frozen ? "Pausa" : opening ? "Abriendo" : headCue!=0 || bodyAge<LengthOf(bodyCue) ?
             "En curso" : bodyCue==Fold ? "Postura fija" : "Reposo";
+        if(selected==@SLAM@) cue=cue.."  (solo sentado)";
         String title=selected==0 ? String.Format("%s    /    %s",models[look],cue) :
             String.Format("%s    /    %02d de %02d     %s",models[look],selected,Last,cue);
         Row(8,title,Font.CR_GOLD,2.25);
@@ -257,7 +268,7 @@ class CASocialRoom : EventHandler
             Screen.Dim(0x100D0B,.97,(w-dw)/2,int(k*75),dw,int(k*536));
             Row(90,"GESTOS     /     I PARA CERRAR",Font.CR_GOLD,2.);
             for(int i=1;i<=Last;i++)
-                Row(102+i*24,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
+                Row(102+i*22,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
         }
     }
 }

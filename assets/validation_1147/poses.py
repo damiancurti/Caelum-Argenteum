@@ -3,7 +3,7 @@ Each hand cue gives a palm centre, elbow pole and palm normal in chest space.
 Positive X is forward, Y is the actor's left, Z is up. Angles are in degrees.
 """
 # Direct room shortcuts follow the pose sheet order.
-SHORTCUTS = "1234567890hcvpmltjku"
+SHORTCUTS = "1234567890hcvpmltjkugo"
 # Existing short action, breathing cycle and town emote (42 samples x 3 tics).
 SHORT, BEAT, LONG = 32, 70, 126
 STRIDE = 2
@@ -47,6 +47,12 @@ CLIPS = {
     "nape": ("Frotarse la nuca", LONG, False, [(0,"home"),(.15,"reachUp"),(.28,"ear"),(.4,"nape"),(.5,"rub"),(.61,"nape"),(.71,"rub"),(.8,"ear"),(.91,"reachUp"),(1,"home")]),
     "cough": ("Toser", BEAT, False, [(0,"home"),(.16,"catch"),(.28,"cover"),(.37,"cough"),(.48,"cover"),(.57,"cough"),(.7,"cover"),(.84,"catch"),(1,"home")]),
     "sneeze": ("Estornudar", LONG, False, [(0,"home"),(.17,"breath"),(.29,"inhale"),(.39,"shield"),(.47,"sneeze"),(.54,"sneeze"),(.68,"shield"),(.81,"breath"),(1,"home")]),
+    "slam": ("Golpear la mesa", BEAT, False, [
+        (0,"home"),(.22,"wind"),(.39,"strikeUp"),(.50,"impact"),(.56,"bounce"),
+        (.66,"impact"),(.78,"release"),(1,"home")]),
+    "kiss": ("Lanzar un beso", BEAT, False, [
+        (0,"home"),(.18,"nearLips"),(.33,"kiss"),(.46,"kiss"),(.69,"blow"),
+        (.78,"float"),(1,"home")]),
 }
 # Indices into (pitch, yaw). Both head tracks start and finish neutral.
 HEAD = [(0,0),(6,0),(13,0),(20,0),(27,0),(-6,0),(-12,0)] + [(0,a) for a in (9,18,27,36,-9,-18,-27,-36)]
@@ -109,6 +115,14 @@ HANDS = {
     # The elbow pole brings the inside of the sleeve across the mouth.
     "shield": ((11,-18,137),(17,-13,10),(-1,0,-.3)),
     "sneeze": ((11,-18,134),(19,-13,8),(-1,0,-.3)),
+    "strikeUp": ((29,17,151),HIGH,IN),
+    "impact": ((43,16,123),LOW,IN),
+    "bounce": ((42,16,127),LOW,IN),
+    "release": ((36,18,126),LOW,IN),
+    "nearLips": ((25,13,126),HIGH,IN),
+    "kiss": ((15,4,145),HIGH,(-1,0,0)),
+    "blow": ((43,8,140),LOW,UP),
+    "float": ((46,13,133),LOW,UP),
 }
 # Finger direction for gestures with a pronounced wrist bend.
 FINGERS = {
@@ -118,7 +132,7 @@ FINGERS = {
 WRIST = (5,28,87)
 # Extra reach for snouts, beaks and projecting goblin profiles.
 MUZZLE = {"chin":(16,3,143), "whisper":(19,4,151), "secret":(19,4,150), "quiet":(18,-6,146.5),
-          "cover":(22,0,153), "cough":(23,0,149), "shield":(11,-14,138), "sneeze":(11,-13,135)}
+          "cover":(22,0,153), "cough":(23,0,149), "shield":(11,-14,138), "sneeze":(11,-13,135), "kiss":(22,4,149)}
 # Right, left, head roll/pitch/yaw, torso pitch, shoulder lift, grip, free index.
 POSES = {
     "home": ("",""),
@@ -149,6 +163,14 @@ POSES = {
     "cover": ("cover","",(-2,8,-4),5,2,1), "cough": ("cough","",(-2,19,-5),15,3,1),
     "breath": ("breath","",(0,1,0),0,1), "inhale": ("inhale","",(0,-17,-5),-7,4),
     "shield": ("shield","",(-6,18,-27),5,4), "sneeze": ("sneeze","",(-8,26,-31),23,5),
+    "strikeUp": ("strikeUp","",(-3,-4,3),-4,3,1),
+    "impact": ("impact","",(2,12,-5),4,0,1),
+    "bounce": ("bounce","",(1,10,-4),3,0,1),
+    "release": ("release","",(0,4,0),2,0,.5),
+    "nearLips": ("nearLips","",(0,5,0),2),
+    "kiss": ("kiss","",(-5,5,-5),5),
+    "blow": ("blow","",(-4,-5,0),8),
+    "float": ("float","",(0,-4,0),4),
 }
 # Lens distances, standing camera heights and seated adjustment in map units.
 DISTANCES = (89, 57, 39)
@@ -161,6 +183,8 @@ for side in (-1,1):
         STOOL.append(((2+end*15,side*18,19),(4,4,38)))
     STOOL.append(((2,side*18,13),(31,2,3)))
     STOOL.append(((2+side*15,0,15),(2,37,3)))
+# Rehearsal counter, aligned with the 34.1 MU dining top at player scale.
+COUNTER = [((55,0,81),(46,90,5))] + [((x,y,39.25),(4,4,78.5)) for x in (36,74) for y in (-40,40)]
 CARD_FACES = ("swords_01", "cups_05", "clubs_03")
 FAMILIES = ("Humano", "Caelith", "Duende", "Lobo", "Oso", "Puma", "Jaguar")
 CAST = ("Argento", "Caella", "Rulo", "Ronnie", "Palomo")
