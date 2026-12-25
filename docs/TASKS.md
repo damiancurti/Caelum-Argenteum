@@ -4,7 +4,7 @@ Documentation version: **5.18.123** - 2026-12-25.
 
 ## 5.18.123 - Review social activity (#1149)
 
-Review CA1149-01 in the private room and the two cities. Check the editor, table contact, walking and sight lines. Multiplayer presentation still needs a separate playthrough. The old MAP01 load and resave test is recorded in HISTORY. Keep the release pending author confirmation.
+Review CA1149-01 in the private room and the two cities. Check the editor, table contact, walking and sight lines. Compare city and plaza topics, nearby prices, known public news and the four games at the table. Multiplayer presentation still needs a separate playthrough. The old MAP01 load and resave test is recorded in HISTORY. Keep the release pending author confirmation.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 

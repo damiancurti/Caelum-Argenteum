@@ -4,7 +4,7 @@ Documentation version: **5.18.123** - 2026-12-25.
 
 ## 5.18.123 - Civilian life and conversational gestures (#1149)
 
-The approved rehearsal now supplies poses for conversations. The editor also covers everyday exchanges, NPC moods and player reply tones. Barracas and Buenos Aires have nearby walkers. Fixed dining rooms can host a pair. CA1149-01 awaits author review. The 500-combatant limit and siege rules are unchanged.
+The approved rehearsal now supplies poses for conversations. The editor also covers everyday exchanges, NPC moods and player reply tones. Barracas and Buenos Aires have nearby walkers. Walkers can talk about local weather, the plaza, available goods and public news from visited Barracas. Fixed dining rooms can host a pair playing traditional card games without stakes. CA1149-01 awaits author review. The 500-combatant limit and siege rules are unchanged.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 

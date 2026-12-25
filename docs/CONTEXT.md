@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.123** - 2026-12-25.
 
-#1149 adds civilian conversations and moods to #1145 and #1147. CA1149-01 pending.
+#1149 adds contextual conversations, moods and civilian card games to #1145 and #1147. CA1149-01 pending.
 
 On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 
