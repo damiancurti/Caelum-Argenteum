@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
+
+## 5.18.122 - Social gesture rehearsal (#1147)
+
+Run `Sala de gestos.cmd` from a development checkout with Python, NumPy, SciPy and the art generator dependencies. The default local test installation is under `build/approval120/upgrade`. For another standalone installation pass `--game PATH_TO_IPK3 --engine PATH_TO_GZDOOM`. Keep both asset packs alongside the IPK3. The [room builder](../assets/validation_1147/terminal.py) creates a private overlay, configuration, saves, log and captures in a fresh directory under `build/1147/`. Use `--build-only` to check the skeleton and build the package or `--check` for the automated native pass. Keep these outputs local.
+
+The two subjects share the same gesture clock. I toggles the complete list of 20 shortcuts. A and D select individual previews. Keys 2 and 3 show a standalone nod and shake after returning the arms to rest. B folds or opens the arms without interrupting an active head cue or changing its replay selection. S and N overlay a nod or shake on the current compatible posture. R repeats the selection. H, C and V play conversation, card handling and whispering. P points, M offers a handshake, L requests quiet, T raises the palms to calm someone and J rubs the nape. K coughs twice into a closed hand. U sneezes into the elbow. The angry fist turns palm up so its back faces down. Key 8 plays five laughter pulses in 126 tics (3.6 seconds), including the reach to the belly and the return to rest. Number keys 1 through 0 play the first ten gestures in order. Use the vertical arrows to change appearance, horizontal arrows to turn, Enter to cycle framing and Home to reset the view. Space pauses the gesture and F steps forward. The room starts at rest.
+
+[The pose sheet](../assets/validation_1147/poses.py) uses the existing short action, breathing cycle and town gesture as timing references. The builder solves both arm links and wrist roll in chest space, then applies torso and head rotations. The lower body uses the neutral bind or the seated pose of the common player IQM. The two head actions can overlap rest, arm folding, shrugging, waving, anger, conversation, pointing, the offered hand and calming. Surprise, thinking, laughter, distress, cards, whispering, requesting quiet, rubbing the nape, coughing and sneezing coordinate head position or gaze with the body. Requesting a nod or shake during those cues ends the coordinated gesture. The room precomputes compatible samples and selects one per subject. There is no general animation mixer in campaign code.
+
+Fourteen playable looks use the player rig. Argento, Caella, Rulo and Ronnie retain the #1121 cast materials and portraits with the unarmed wardrobe geometry. Palomo uses his own resident meshes. The private adapter assigns these MD3 meshes to the player joints. Spare grip transforms carry the fingers, the longer reach for projecting faces and three cards from the game's naipes collection. The stool uses the existing wood material. No equipment, facial animation, voice, narrative beat or live actor state is added to the game.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 

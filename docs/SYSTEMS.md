@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
 
 ## 5.18.121 - Authoring NPC options and social checks (#1145)
 

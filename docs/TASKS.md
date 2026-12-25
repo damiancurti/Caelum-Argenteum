@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
+
+## 5.18.122 - Social gesture rehearsal (#1147)
+
+The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. Dialogue placement is a separate design decision.
 
 ## 5.18.121 - Dialogue editor (#1145)
 
