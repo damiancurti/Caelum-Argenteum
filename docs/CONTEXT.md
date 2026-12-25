@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
+
+#1147 gesture room. See ASSETS. CA1147-01 pending.
 
 #1145 adds a local dialogue editor. See SYSTEMS. CA1145-01 pending.
 

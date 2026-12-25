@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
+
+## 5.18.122 - Compare social gestures standing and seated (#1147)
+
+On 2026-12-25 the author requested an isolated room before choosing dialogue placement. Folded arms persist until changed. The other cues play once at a pace based on existing gestures. The author added expressive conversation, card handling and whispering, then approved five more studies for pointing, offering a hand, asking for quiet, calming and rubbing the nape. The resulting 18 gestures use 19 appearances, including five residents. These are development previews. The author has not accepted the poses yet.
+
+The isolated GZDoom 4.14.2 pass produced 68 views. It exercised folding and opening the arms, nodding and shaking with arms held, the separate conversation and head clocks, a complete card cue, changing appearance, pausing, stepping and replaying. The pose generator checked 11,476 samples across both postures, neutral returns, fixed legs and head isolation. Repeated interactive package builds matched byte for byte. Character module, rest motion, dialogue and document index checks passed. CA1147-01 remains pending.
 
 ## 5.18.121 - Author branching conversations in Spanish (#1145)
 

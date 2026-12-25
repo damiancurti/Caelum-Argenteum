@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.121** - 2026-12-25.
+Documentation version: **5.18.122** - 2026-12-25.
+
+## 5.18.122 - Social gesture rehearsal (#1147)
+
+The author can compare gestures standing and seated in a private GZDoom room. Dialogue placement and use in the campaign remain open. CA1147-01 covers the visual review.
 
 ## 5.18.121 - Dialogue authoring (#1145)
 
