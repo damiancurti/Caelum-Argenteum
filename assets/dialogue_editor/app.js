@@ -303,9 +303,15 @@ function begin(){
 }
 function daily(index=0){
  const g=doc.ambient[index],kinds={any:'Conversación',table:'En la mesa',greeting:'Al usar un civil',pass:'Al pasar'};
- let list=doc.ambient.map((b,i)=>'<option value="'+i+'"'+(i===index?' selected':'')+'>'+esc(kinds[b.kind]+' · '+(b.lines[0].es||'Nueva frase'))+'</option>').join('');
+ let list=doc.ambient.map((b,i)=>'<option value="'+i+'"'+(i===index?' selected':'')+'>'+esc(kinds[b.kind]+' · '+(b.topic && b.topic!=='always'?data.topics[b.topic]+' · ':'')+(b.lines[0].es||'Nueva frase'))+'</option>').join('');
  let panel='<select id="chooseDay">'+list+'</select><p>'+btn('newDay','＋ Conversación','any')+btn('newDay','＋ Mesa','table')+btn('newDay','＋ Al usar','greeting')+btn('newDay','＋ Al pasar','pass')+'</p>';
  if(g){
+  if(['any','table'].includes(g.kind)){
+   const options=Object.fromEntries(Object.entries(data.topics).filter(([key])=>g.kind==='table'?key!=='plaza':!data.cardTopics.includes(key)));
+   panel+='<label>Cuándo se escucha<select id="dayTopic">'+optList(options,g.topic||'always')+'</select></label>';
+   if(['food','water'].includes(g.topic))panel+='<p>Usá [precio] en ambos idiomas para mostrar el precio actual en cobres. Requiere mercadería a la venta cerca.</p>';
+   if(data.cardTopics.includes(g.topic))panel+='<p>Partida entre civiles. Usá [puntos] para el tanteador de quien habla y [rival] para el de su contrincante. A habla primero.</p>';
+  }
   panel+=g.lines.map((r,j)=>'<fieldset><legend>'+ (['greeting','pass'].includes(g.kind)?'Civil':(j%2?'B':'A'))+'</legend>'+
    '<label>Estado de ánimo<select data-day="'+j+'" data-part="mood">'+optList(data.moods,r.mood||'auto')+'</select></label>'+
    '<label>Gesto<select data-day="'+j+'" data-part="gesture">'+optList(Object.fromEntries(Object.entries(data.gestures).filter(([k])=>g.kind==='pass'?['auto','wave','yes'].includes(k):k!=='slam'||g.kind==='table')),r.gesture||'auto')+'</select></label>'+
@@ -315,6 +321,7 @@ function daily(index=0){
  }
  modal('Vida cotidiana',panel+'<p>Los cambios se guardan en el borrador. Usá Aplicar al proyecto para incorporarlos.</p>');
  $('#chooseDay').onchange=e=>daily(Number(e.target.value));
+ if($('#dayTopic'))$('#dayTopic').onchange=e=>{snapshot();g.topic=e.target.value;changed();daily(index)};
  all('[data-day]').forEach(el=>{
   el.onfocus=snapshot;
   el.oninput=()=>{

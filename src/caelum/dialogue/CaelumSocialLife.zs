@@ -1,5 +1,7 @@
 #include "caelum/data/CaelumSocialMesh.zs"
 #include "caelum/data/CaelumDailyRules.zs"
+#include "caelum/dialogue/CaelumSocialCards.zs"
+#include "caelum/dialogue/CaelumSocialContext.zs"
 
 // Proyección de la actuación. No se toca el estado de misión o de combate del dueño.
 class CaelumSocialBody : CaelumSocialMesh
@@ -152,6 +154,7 @@ class CaelumCivilian : Actor
 {
     CaelumSocialBody Visual;
     CaelumCivilian Partner;
+    CaelumSocialCards Game;
     CaelumDiningTable Table;
     vector3 Home, Destination, Entrance;
     int Costume, WalkTime, Road, GreetingAfter, PreviousGreeting;
@@ -160,6 +163,7 @@ class CaelumCivilian : Actor
     Default
     {
         Radius 12; Height 57.6; Scale 0.409091;
+        Tag "$CA_DAILY_CIVILIAN";
         +USESPECIAL +INVULNERABLE +NOTARGET +CANNOTPUSH +DONTTHRUST
     }
     States {Spawn: DOID A -1; Stop;}
@@ -181,6 +185,7 @@ class CaelumCivilian : Actor
     }
     override void OnDestroy()
     {
+        if(Game!=null)Game.Close();
         if(Visual!=null)Visual.Destroy();
         Super.OnDestroy();
     }
@@ -233,7 +238,9 @@ class CaelumSocialWorld : Object play
     Actor First, Second, Speaker;
     CaelumSocialBody One, Two;
     int NextChat, NextCheck, Turn, TurnEnd, Group, PreviousGroup, Caption, NextHello, Listener;
-    bool VisibleTo[MAXPLAYERS];
+    bool VisibleTo[MAXPLAYERS], Audience[MAXPLAYERS];
+    int Quote[MAXPLAYERS], Points[2];
+    CaelumCityMerchant Merchant;
     bool Sheltering;
 
     static CaelumPlayer User(int i)
@@ -249,8 +256,10 @@ class CaelumSocialWorld : Object play
     }
     static bool Occupied(CaelumPlayer u)
     {
-        return Busy(u) || u.HasActiveConversation() || u.EquipmentMenuOpen || u.CraftingMenuOpen ||
-            u.PalomoMerchantMenuOpen || CaelumTimeSkipState.IsOpen(u);
+        if(Busy(u) || u.HasActiveConversation() || u.EquipmentMenuOpen || u.CraftingMenuOpen ||
+            u.PalomoMerchantMenuOpen || CaelumTimeSkipState.IsOpen(u))return true;
+        let seat=CaelumCardSeat.Read(u);
+        return seat!=null && (seat.SoloOpen || seat.Open);
     }
     static bool Active(Actor a)
     {
@@ -322,16 +331,22 @@ class CaelumSocialWorld : Object play
     // Una misma calle ofrece un paseo acompañado y otro individual.
     void Populate(CaelumPlayer u,bool port,int quota)
     {
-        int count=port?CaelumCityData.HOUSE_COUNT:CaelumDailyRules.BuenosColumns*CaelumDailyRules.BuenosRows;
+        int count=port?CaelumCityData.HOUSE_COUNT:CaelumDailyRules.BuenosColumns*CaelumDailyRules.BuenosRows+1;
         int start=Random[CASocial](0,count-1);
         for(int k=0;k<count && quota>0;k++)
         {
             int index=(k+start)%count;
             vector3 door,road;
+            bool square=!port && index==count-1;
             if(port)
             {
                 door=CaelumBarracasData.PortalPosition(index);
                 road=CaelumBarracasData.HouseRoad(index);
+            }
+            else if(square)
+            {
+                road=(CaelumDailyRules.SquarePath,CaelumDailyRules.SquareBottom+CaelumDailyRules.SquareInset,0);
+                door=road;
             }
             else
             {
@@ -345,14 +360,15 @@ class CaelumSocialWorld : Object play
                 if(People[i]!=null && People[i].Table==null && People[i].Road==index){occupied=true;break;}
             if(occupied)continue;
             double side=CaelumDailyRules.Separation;
-            double span=CaelumDailyRules.WalkLength;
+            double span=square?CaelumDailyRules.SquareTop-CaelumDailyRules.SquareBottom-2*CaelumDailyRules.SquareInset:
+                CaelumDailyRules.WalkLength;
             int dir=(index%2)?1:-1;
             CaelumCivilian mate=null;
             double fraction=Random[CASocial](0,100)/100.;
             for(int lane=0;lane<3 && quota>0;lane++)
             {
                 vector3 origin=road+((lane-1)*side,0,0);
-                vector3 end=origin+(0,lane==2?-dir*span:dir*span,0);
+                vector3 end=origin+(0,square?span:lane==2?-dir*span:dir*span,0);
                 vector3 startPoint=origin+(end-origin)*fraction;
                 let c=Person(startPoint,index*3+lane);
                 if(c==null)continue;
@@ -418,7 +434,7 @@ class CaelumSocialWorld : Object play
         if(First is 'CaelumCivilian')CaelumCivilian(First).StopToAnswer=false;
         bool wasPair=Second!=null;
         Release(One);Release(Two);
-        One=null;Two=null;First=null;Second=null;Speaker=null;
+        One=null;Two=null;First=null;Second=null;Speaker=null;Merchant=null;
         if(wasPair)NextChat=level.time+CaelumDailyRules.Delay();
     }
     void Drop(int i)
@@ -457,19 +473,60 @@ class CaelumSocialWorld : Object play
         if(!CaelumSocialization.InConversation(u))return;
         Interact(u,u.player.ConversationNPC,e.Args[0],true);
     }
-    static int Choose(int kind,int previous)
+    // Las manos se juegan al ritmo del gesto. Nunca adelantamos una partida
+    // mientras sus jugadores están respondiendo o se está leyendo una jugada.
+    void PlayCards(CaelumCivilian host)
     {
-        int n=0,pick=-1,backup=-1;
-        for(int i=0;i<CaelumAuthoredData.DailyGroups;i++)
+        let game=host.Game;
+        if(game==null || game.Complete() || level.time<game.NextMove)return;
+        game.NextMove=level.time+CaelumGestures.Length(CaelumGestures.G_CARDS);
+        if(host.Partner==null || host==First || host==Second || host.Partner==First || host.Partner==Second ||
+            !FreeTable(host.Table) || !host.AtTable() || !host.Partner.AtTable() ||
+            Engaged(host) || Engaged(host.Partner))return;
+        for(int i=0;i<MAXPLAYERS;i++)
         {
-            if(CaelumAuthoredData.DailyKind(i)!=kind)continue;
-            if(i==previous){backup=i;continue;}
-            if(Random[CASocial](1,++n)==1)pick=i;
+            let u=User(i);
+            if(Occupied(u) || !Near(u,host) || !Near(u,host.Partner))continue;
+            let player=game.ActorSide()==0?host:host.Partner;
+            if(!game.Step()){game.Close();host.Game=null;return;}
+            if(player.Visual!=null)player.Visual.Act(CaelumGestures.G_CARDS);
+            return;
         }
-        return pick<0?backup:pick;
+    }
+    void EndExchange()
+    {
+        let a=CaelumCivilian(First);
+        let b=CaelumCivilian(Second);
+        if(a!=null && b!=null && a.AtTable() && b.AtTable() && a.Partner==b)
+        {
+            let host=a.Game!=null?a:b;
+            if(host.Game==null)CaelumSocialCards.Start(a,CaelumSocialCards.PickGame());
+            else if(host.Game.Complete()){host.Game.Close();host.Game=null;}
+        }
+        Finish();
+    }
+    bool StillCurrent(CaelumPlayer u)
+    {
+        int topic=CaelumAuthoredData.DailyTopic(Group);
+        if(topic==CaelumAuthoredData.TOPIC_ALWAYS)return true;
+        let ctx=CaelumSocialContext.Read(u,First,Second);
+        return ctx.Allows(topic) && (Merchant==null || Merchant==ctx.Vendor);
+    }
+    void Listeners()
+    {
+        int topic=CaelumAuthoredData.DailyTopic(Group);
+        bool price=topic==CaelumAuthoredData.TOPIC_FOOD || topic==CaelumAuthoredData.TOPIC_WATER;
+        for(int i=0;i<MAXPLAYERS;i++)
+        {
+            let u=User(i);
+            Quote[i]=price?CaelumSocialContext.Quote(u,Merchant,topic):0;
+            Audience[i]=u!=null && (!price || Quote[i]>0) &&
+                (!CaelumSocialContext.News(topic) || CaelumSocialContext.KnowsPort(u));
+        }
     }
     void Say(bool passing=false)
     {
+        Listeners();
         Speaker=(Turn%2)?Second:First;
         let body=(Turn%2)?Two:One;
         if(body==null){Finish();return;}
@@ -485,10 +542,28 @@ class CaelumSocialWorld : Object play
     {
         let c=CaelumCivilian(a);
         int prior=b==null && c!=null?c.PreviousGreeting-1:PreviousGroup-1;
-        int pick=Choose(kind,prior);
-        if(pick<0 && kind==CaelumDailyRules.Dining)pick=Choose(CaelumDailyRules.General,prior);
+        let ctx=CaelumSocialContext.Read(u,a,b);
+        int pick=ctx.Choose(kind,prior);
+        if(pick<0 && kind==CaelumDailyRules.Dining)pick=ctx.Choose(CaelumDailyRules.General,prior);
+        let other=CaelumCivilian(b);
+        let host=c!=null && c.Game!=null?c:other;
+        if(b!=null && host!=null && host.Game!=null)
+        {
+            let game=host.Game;
+            if(pick<0 && game.Complete()){game.Close();host.Game=null;}
+            else
+            {
+                int lead=game.Lead();
+                a=lead==0?host:host.Partner;
+                b=lead==0?host.Partner:host;
+                c=CaelumCivilian(a);
+                Points[0]=game.Score(lead);Points[1]=game.Score(1-lead);
+            }
+        }
         if(pick<0)return;
         Group=pick;
+        int topic=CaelumAuthoredData.DailyTopic(Group);
+        if(topic==CaelumAuthoredData.TOPIC_FOOD || topic==CaelumAuthoredData.TOPIC_WATER)Merchant=ctx.Vendor;
         if(b!=null)PreviousGroup=pick+1;
         else if(c!=null)c.PreviousGreeting=pick+1;
         Listener=u.PlayerNumber();
@@ -611,7 +686,8 @@ class CaelumSocialWorld : Object play
                (Second!=null && Two==null) || One==null)Finish();
             else if(level.time>=TurnEnd)
             {
-                if(Turn>=CaelumAuthoredData.DailyCount(Group))Finish();
+                if(Turn>=CaelumAuthoredData.DailyCount(Group))EndExchange();
+                else if(!StillCurrent(u))Finish();
                 else Say();
             }
         }
@@ -622,13 +698,18 @@ class CaelumSocialWorld : Object play
             if(Sheltering && c.Table!=null){c.Destroy();continue;}
             if(c.Table==null && c.Visual!=null && c.Visual.Seated){c.Destroy();continue;}
             if(c.Table==null && c.Partner==null)c.Solo=true;
+            if(c.Game!=null)PlayCards(c);
             c.Stroll(Sheltering,!Sheltering && (c.StopToAnswer || (c.Partner!=null && c.Partner.StopToAnswer)));
         }
         if(Sheltering)return;
         if(First==null && level.time>=NextChat)LookForPair();
         else if(First==null && level.time>=NextHello && level.time%CaelumDailyRules.GreetingTick==0 &&
                 NextChat-level.time>CaelumDailyRules.Late/3)Passing();
-        if(Speaker!=null)for(int i=0;i<MAXPLAYERS;i++)VisibleTo[i]=Near(User(i),Speaker);
+        if(Speaker!=null)for(int i=0;i<MAXPLAYERS;i++)
+        {
+            let u=User(i);
+            VisibleTo[i]=Audience[i] && Near(u,Speaker) && (i==Listener || !Occupied(u));
+        }
     }
 
 
@@ -646,6 +727,10 @@ class CaelumSocialWorld : Object play
         double y=h/2-(dz*Cos(e.ViewPitch)+along*Sin(e.ViewPitch))*focus/depth;
         if(x<0 || x>w || y>h || y<0)return;
         String line=StringTable.Localize(CaelumAuthoredData.DailyLine(Caption),false);
+        int side=Speaker==First?0:1;
+        line.Replace("[precio]",String.Format("%d",Quote[consoleplayer]));
+        line.Replace("[puntos]",String.Format("%d",Points[side]));
+        line.Replace("[rival]",String.Format("%d",Points[1-side]));
         double zoom=Max(1.,h/400.);
         let wrap=SmallFont.BreakLines(line,int(Min(w*.7/zoom,CaelumDailyRules.SubtitleWidth*SmallFont.StringWidth("n"))));
         double dy=(SmallFont.GetHeight()+3)*zoom;

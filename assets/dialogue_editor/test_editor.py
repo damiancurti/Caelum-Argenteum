@@ -84,6 +84,25 @@ class BranchTests(unittest.TestCase):
         self.doc['ambient'][0]['kind']='greeting'
         self.invalid()
 
+    def test_daily_conditions_and_tokens(self):
+        lines = [dict(id='cost', es='¿Cuánto?', en='How much?'),
+                 dict(id='value', es='[precio] cobres.', en='[precio] coppers.')]
+        group = dict(kind='any', topic='food', lines=lines)
+        self.doc['ambient'] = [group]
+        self.assertIn('TOPIC_FOOD', self.compile()[1])
+        group['topic'] = 'rain'
+        self.invalid()
+        lines[1].update(es='[puntos]', en='[puntos]')
+        group['topic'] = 'truco'
+        self.invalid()
+        group['kind'] = 'table'
+        self.assertIn('DailyTopic', self.compile()[1])
+        group['topic'] = 'other'
+        self.invalid()
+        lines[1].update(es='Bien.', en='Fine.')
+        group.pop('topic')
+        self.assertIn('TOPIC_ALWAYS = 0', self.compile()[1])
+
     def test_empty_preserves_original_sources(self):
         self.doc['branches'].clear()
         texts, _, out = self.compile()

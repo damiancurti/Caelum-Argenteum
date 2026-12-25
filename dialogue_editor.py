@@ -91,6 +91,7 @@ def directory(source):
         'speech':'RONNIE_MINIMUM_LABIA'}.items()}
     formula = {k:number(growth, k) for k in ('LINEAR_WEIGHT', 'PERCENT_DIVISOR', 'TYPE_TWO_FACTOR')}
     return dict(pages=pages, races=races, factions=factions, skills=graph.SKILLS, gestures=graph.GESTURES,
+                topics=graph.TOPICS, cardTopics=list(graph.CARD_TOPICS),
                 moods={key: name for key, (name, _) in graph.MOODS.items()}, defaults=defaults, formula=formula)
 
 

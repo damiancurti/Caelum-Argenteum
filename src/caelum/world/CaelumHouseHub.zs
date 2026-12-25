@@ -49,7 +49,8 @@ class CaelumHouseHubEvents : EventHandler
     CaelumSocialWorld SocialState()
     {
         if(Social==null)Social=new("CaelumSocialWorld");
-        if(SocialRevision<1)SocialRevision=1;
+        // Las mesas de partidas anteriores empiezan sin naipes y conservan sus comensales.
+        if(SocialRevision<2)SocialRevision=2;
         return Social;
     }
     override void RenderOverlay(RenderEvent e)

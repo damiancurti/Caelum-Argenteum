@@ -16,6 +16,7 @@ from terminal import DEFAULT_ENGINE, DEFAULT_GAME, SETTINGS, room
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--cards',action='store_true',help='Run complete private games and live topic checks')
     parser.add_argument('--map',default='MAROOM')
     parser.add_argument('--tone',action='store_true',help='Test a private direction on the first Ronnie page')
     parser.add_argument('--engine',type=Path,default=DEFAULT_ENGINE)
@@ -58,10 +59,24 @@ def main():
               'bind r "netevent life_native; wait 10; netevent life_direct"',
               'bind v "netevent life_guard; wait 8; netevent life_direct"',
               'bind m "netevent life_vendor; wait 8; netevent life_direct"',
+              'bind 1 "netevent life_game 0"', 'bind 2 "netevent life_game 3"',
+              'bind 3 "netevent life_game 2"', 'bind 4 "netevent life_game 4"',
+              'bind b "netevent life_finish"', 'bind n "netevent life_sample"',
               'bind t "netevent life_reset"']
     if args.check:
         commands+=['wait 60','netevent life_log','screenshot start.png']
-        if args.map=='MAROOM':
+        if args.cards:
+            assert args.map=='MAROOM'
+            commands+=['netevent life_facts','wait 5','netevent life_natural','wait 5']
+            for _ in range(8):
+                for kind in (0,3,2,4):
+                    commands+=[f'netevent life_audit {kind}','wait 1']
+            commands+=['netevent life_tie','wait 1']
+            for game in [0,3,2,4]:
+                commands+=[f'netevent life_game {game}', 'wait 20', f'screenshot game{game}.png',
+                           'netevent life_finish','wait 12',f'screenshot end{game}.png']
+            commands+=['netevent life_sample','wait 25','screenshot rain.png','wait 103','screenshot second.png']
+        elif args.map=='MAROOM':
             commands+=['netevent life_slam','wait 32','screenshot slam.png','netevent life_log','wait 115',
                        'screenshot reply.png','netevent life_log','netevent life_kiss','wait 34','screenshot kiss.png',
                        'netevent life_joy','wait 34','screenshot joy.png','netevent life_clap','wait 34','screenshot clap.png',
@@ -77,6 +92,8 @@ def main():
                        'screenshot native.png','event life_back','wait 20','netevent life_log']
         else:
             commands+=['wait 120','netevent life_log','netevent life_pair','wait 40','netevent life_log','screenshot street.png']
+            if args.map=='CABAIRES':
+                commands+=['netevent life_square','wait 14','screenshot plaza.png']
             if args.map=='MAP03':
                 commands+=['netevent life_siege','wait 180','netevent life_log']
         commands+=['wait 5','quit']
@@ -112,7 +129,15 @@ def main():
         assert process.returncode==0 and 'DAILY READY' in text and 'VM execution aborted' not in text
         assert all((out/x.split()[1]).is_file() for x in commands if x.startswith('screenshot '))
         counts = [int(v) for v in re.findall(r'DAILY STATE \d+ people (\d+)',text)]
-        if args.map=='MAROOM':
+        if args.cards:
+            assert 'DAILY FACTS 1' in text and 'DAILY AUTO 1 greeting 1' in text
+            for kind in (0,3,2,4):
+                assert text.count(f'AUDIT PASS {kind} moves')==8
+            for game in [0,3,2,4]:
+                assert f'DAILY CARDS {game} complete 1 valid 1' in text
+            assert 'SAMPLE 1 price' in text
+            assert 'DAILY TIE 0' not in text
+        elif args.map=='MAROOM':
             if args.tone:
                 assert 'DAILY CUE 23 page 56' in text
             assert counts[0]==2 and 'turn 2' in text and 'DAILY NATIVE 1' in text
@@ -125,6 +150,8 @@ def main():
         elif args.map in ('MAP03','CABAIRES'):
             assert 0<max(counts)<=24 and 'solo 1' in text
             assert max(map(int,re.findall(r'steps (\d+)',text)))>0
+            if args.map=='CABAIRES':
+                assert 'DAILY SQUARE 1' in text and 'label Civil' in text
             if args.map=='MAP03':
                 assert counts[-1]==0 and 'siege 1' in text
         print('PASS', args.map)

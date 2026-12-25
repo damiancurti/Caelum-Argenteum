@@ -21,6 +21,13 @@ class CaelumDailyRules : Object
     const BuenosRows=2;
     const BuenosBlock=1728;
     const BuenosHalfStreet=128;
+    // Plaza y sendero central en la misma planta de Buenos Aires.
+    const SquareLeft=1664;
+    const SquareRight=2816;
+    const SquareBottom=128;
+    const SquareTop=1472;
+    const SquarePath=2240;
+    const SquareInset=64;
     const GreetingTick=TICRATE/5;
     const Passing=3;
     const Greeting=2;

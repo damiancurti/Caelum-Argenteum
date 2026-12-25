@@ -5,6 +5,12 @@ title Caelum Argenteum - Vida cotidiana
 echo.
 echo   CAELUM ARGENTEUM    /    VIDA COTIDIANA
 echo   ----------------------------------------
+echo   1   Truco                 2   Chinchon
+echo   3   Escoba de 15          4   Casita robada
+echo   B   Acelerar hasta el resultado de la partida
+echo   N   Siguiente muestra de clima, lugar, precios o noticias
+echo       Las muestras son ejemplos privados y no cambian la partida.
+echo.
 echo   G   Golpear la mesa        O   Lanzar un beso
 echo   P   Charla al azar         H   Respuesta de un civil
 echo   F   Tortas fritas - festejo y aplauso al caminar

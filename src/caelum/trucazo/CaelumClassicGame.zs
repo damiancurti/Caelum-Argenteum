@@ -22,7 +22,7 @@ class CaelumClassicGame : Object
     bool Selected[50];
     int Game, Phase, Turn, Mano, RoundNumber, LastCapture, Forbidden;
     int LastCard, LastSide, LastCount, Winner, Revision;
-    bool HouseSelected, LastStole, LastSweep;
+    bool HouseSelected, LastStole, LastSweep, SocialDeck;
 
     static int Penalty(int card) { return card>=48 ? JOKER_PENALTY : Min(10,card%12+1); }
     static int EscobaValue(int card) { int rank=card%12+1; return rank>=10 ? rank-2 : rank; }
@@ -38,11 +38,12 @@ class CaelumClassicGame : Object
         g.Winner=-1; g.LastCard=-1;
         return g;
     }
-    static void Shuffle(out Array<int> cards)
+    static void Shuffle(out Array<int> cards, bool social=false)
     {
         for (int i=int(cards.Size())-1; i>0; i--)
         {
-            int j=Random[CaelumClassicCards](0,i), old=cards[j];
+            int j=social?Random[CASocialDeck](0,i):Random[CaelumClassicCards](0,i);
+            int old=cards[j];
             cards[j]=cards[i]; cards[i]=old;
         }
     }
@@ -60,7 +61,7 @@ class CaelumClassicGame : Object
     void Begin(int kind)
     {
         Game=kind; RoundNumber=0; Winner=-1;
-        Mano=Random[CaelumClassicCards](0,1);
+        Mano=SocialDeck?Random[CASocialDeck](0,1):Random[CaelumClassicCards](0,1);
         for (int s=0; s<2; s++) Sides[s].Score=0;
         Deal();
     }
@@ -81,7 +82,7 @@ class CaelumClassicGame : Object
         }
         for (int id=0; id<(Game==CHINCHON ? 50 : 48); id++)
             if (Game==CHINCHON || (id%12!=7 && id%12!=8)) Stock.Push(id);
-        Shuffle(Stock);
+        Shuffle(Stock,SocialDeck);
         DealHands(Game==CHINCHON ? 7 : 3);
         Phase=Game==CHINCHON ? ST_DRAW_CARD : ST_PLAY;
         int total=0;
@@ -229,7 +230,7 @@ class CaelumClassicGame : Object
         if (!fromDiscard && !Stock.Size())
         {
             if (Board.Size()<2) return false;
-            int topCard=PopCard(Board); Stock.Copy(Board); Shuffle(Stock);
+            int topCard=PopCard(Board); Stock.Copy(Board); Shuffle(Stock,SocialDeck);
             Board.Clear(); Board.Push(topCard);
         }
         int id=fromDiscard?PopCard(Board):PopCard(Stock);
