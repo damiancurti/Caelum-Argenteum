@@ -6,7 +6,11 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.120.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.122.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+**Review social gestures** with `Sala de gestos.cmd` in the development checkout. Compare 20 standing and seated gestures. Select 2 or 3 to preview head movements alone, or S and N to combine them with a compatible pose. [Room setup and controls](docs/ASSETS.md#518122---social-gesture-rehearsal-1147).
+
+**Write NPC dialogue** in a development checkout with `Editor de dialogos.cmd` or `python -B dialogue_editor.py`. Create connected Spanish dialogue cards, simulate social and identity checks and attach replies to existing pages. [Authoring workflow](docs/SYSTEMS.md#518121---authoring-npc-options-and-social-checks-1145). The public launcher remains on 5.18.120 during review.
 
 Automatic optimizations now start at **200 living combatants** anywhere on the map. Barracas now admits up to **500 simultaneous combatants**, counting players and both armies. The solo allocation is 312 attackers, 187 defenders and one player. Waiting troops remain available to replace casualties. This is a gameplay limit, with no 60 FPS guarantee.
 

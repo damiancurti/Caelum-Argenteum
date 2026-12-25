@@ -58,6 +58,7 @@
 /src/dialogues/** text eol=lf
 /src/localization/** text eol=lf
 /src/LANGUAGE text eol=lf
+/src/caelum/dialogue/CaelumAuthoredData.zs text eol=lf
 /src/CAPALOMO text eol=lf
 /archive/dialogues/* -text whitespace=cr-at-eol
 /assets/validation_525/** text eol=lf

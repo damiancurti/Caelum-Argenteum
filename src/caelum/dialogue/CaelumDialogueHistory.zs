@@ -1,3 +1,6 @@
+#include "caelum/dialogue/CaelumAuthoredRules.zs"
+#include "caelum/dialogue/CaelumAuthoredData.zs"
+
 // El servidor conserva claves estables; repetir sólo lee texto, sin responder
 // de nuevo al nodo USDF ni ejecutar sus acciones, pagos o recompensas.
 class CaelumDialogueHistory : StaticEventHandler
@@ -22,6 +25,11 @@ class CaelumDialogueHistory : StaticEventHandler
 
     override void NetworkProcess(ConsoleEvent e)
     {
+        if(e.Name=="ca_authored_check")
+        {
+            CaelumAuthoredRules.Attempt(CaelumPlayerAuthority.FromNetworkPlayer(e.Player,true),e.Args[0],e.Args[1],e.Args[2]);
+            return;
+        }
         if(e.Name=="ca_social_page" || e.Name=="ca_social_stop")
         {
             // El espíritu conserva Vida 0, pero puede confirmar páginas del Limbo.
@@ -65,6 +73,7 @@ class CaelumHistoryConversationMenu : ConversationMenu
     }
     override int Init(StrifeDialogueNode node,PlayerInfo player,int activereply)
     {
+        AuthoredWaiting=0;AuthoredPage=0;AuthoredReading="";Replaying=false;PageOffset=0;
         int result=Super.Init(node,player,activereply);
         RequestSocialPage();return result;
     }
@@ -74,6 +83,10 @@ class CaelumHistoryConversationMenu : ConversationMenu
         if(!SocialPageReady && mCurNode!=null && CaelumSocialization.Ready(user,mCurNode.ThisNodeNum,PageOffset))
         {SocialPageReady=true;RestorePage();}
         else if(!SocialPageReady)SendSocialPageRequest(user);
+        if(AuthoredWaiting>0 && CaelumAuthoredRules.Find(user,AuthoredWaiting-1)!=null)
+        {
+            int pending=AuthoredWaiting-1;AuthoredWaiting=0;FollowBranch(pending);
+        }
     }
     override void Ticker(){UpdateSocialPage();Super.Ticker();}
     override bool DrawBackdrop()
@@ -152,6 +165,74 @@ class CaelumHistoryConversationMenu : ConversationMenu
         lines.Destroy();
     }
 
+    // Índices propios negativos. Nunca se envían al motor como elecciones USDF.
+    const AUTHORED = -20;
+    int AuthoredPage,AuthoredWaiting,AuthoredOffset;
+    String AuthoredReading;
+
+    CaelumPlayer Reader()
+    { return mPlayer==null?null:CaelumPlayer(mPlayer.mo); }
+
+    void ReturnFromBranch()
+    {
+        AuthoredPage=0;AuthoredReading="";Replaying=false;PageOffset=0;
+        RestorePage();
+    }
+
+    void DrawBranch()
+    {
+        ReplyHeld=false;ReplyRevision++;
+        mResponses.Clear();mResponseLines.Clear();ReplyMap.Clear();
+        mShowGold=false;mSelection=0;NextOffset=0;
+        String text=StringTable.Localize(CaelumAuthoredData.Line(AuthoredPage),false);
+        if(AuthoredReading!="")text=StringTable.Localize(AuthoredReading,false).."\n\n"..text;
+        mDialogueLines=displayFont.BreakLines(text,SpeechWidth);
+        int start=CaelumAuthoredData.First(AuthoredPage),eligible=0;
+        int limit=start+CaelumAuthoredData.Count(AuthoredPage);
+        for(int i=start;i<limit;i++)
+        {
+            if(!CaelumAuthoredData.Visible(i,Reader()))continue;
+            if(eligible++<PageOffset)continue;
+            String label=CaelumAuthoredRules.Caption(i,Reader(),StringTable.Localize(CaelumAuthoredData.Label(i),false));
+            let lines=displayFont.BreakLines(ReplyLabel(label),ReplyWidth);
+            int count=lines.Count();lines.Destroy();
+            if(mResponses.Size()>0 && mResponseLines.Size()+count>CONTENT_LINES)
+            {NextOffset=eligible-1;break;}
+            AppendReply(label,AUTHORED-i);
+        }
+        if(NextOffset>0 || PageOffset>0)AppendReply(StringTable.Localize("CA_DIALOGUE_MORE",false),MORE);
+        AppendReply(StringTable.Localize("CA_DIALOGUE_RETURN",false),HISTORY_BACK);
+        mYpos=Min(140,192-int(mResponseLines.Size())*ReplyLineHeight);
+    }
+
+    void FollowBranch(int option)
+    {
+        let user=Reader();
+        if(!CaelumAuthoredData.Visible(option,user))
+        {
+            PageOffset=0;
+            if(AuthoredPage>0)DrawBranch();else RestorePage();
+            return;
+        }
+        if(AuthoredPage==0)AuthoredOffset=PageOffset;
+        let attempt=CaelumAuthoredRules.Find(user,option);
+        if(attempt==null && CaelumAuthoredData.Stamp(option)!="")
+        {
+            AuthoredWaiting=option+1;
+            EventHandler.SendNetworkEvent("ca_authored_check",option,mCurNode.ThisNodeNum,AuthoredOffset);
+            return;
+        }
+        bool passed=attempt!=null?attempt.Roll<=attempt.Chance:CaelumAuthoredData.Passes(option,user);
+        int target=passed?CaelumAuthoredData.Success(option):CaelumAuthoredData.Failure(option);
+        if(target<0){SendConversationReply(-1,0);Close();return;}
+        if(target==0){ReturnFromBranch();return;}
+        AuthoredReading=CaelumAuthoredData.Truth(option);
+        if(!passed && AuthoredReading!="")AuthoredReading="CA_TC2_UNCLEAR";
+        // La conversación nativa conserva el nodo, el estado de misión y la despedida.
+        Replaying=true;AuthoredPage=target;PageOffset=0;
+        DrawBranch();
+    }
+
     override int FormatReplies(int activereply)
     {
         ReplyHeld=false;ReplyRevision++;
@@ -161,10 +242,12 @@ class CaelumHistoryConversationMenu : ConversationMenu
         for(let reply=mCurNode.Children;reply!=null;reply=reply.Next)
         {
             int original=index++;
-            if(Replaying || reply.ShouldSkipReply(mPlayer)
+            int extraReply=CaelumAuthoredData.Root(reply.Reply);
+            if(Replaying || (extraReply>=0 && !CaelumAuthoredData.Visible(extraReply,Reader())) || reply.ShouldSkipReply(mPlayer)
                 || Seen(CaelumDialogueHistoryData.Find(mCurNode.Dialogue,reply.Reply)))continue;
             if(eligible++<PageOffset)continue;
             String text=StringTable.Localize(reply.Reply);
+            if(extraReply>=0)text=CaelumAuthoredRules.Caption(extraReply,Reader(),text);
             if(reply.NeedsGold)
             {
                 mShowGold=true;text.AppendFormat(" %s",StringTable.Localize("$TXT_TRADE"));
@@ -174,7 +257,7 @@ class CaelumHistoryConversationMenu : ConversationMenu
             int count=lines.Count();lines.Destroy();
             if(mResponses.Size()>0 && mResponseLines.Size()+count>CONTENT_LINES)
             {NextOffset=eligible-1;break;}
-            AppendReply(text,original);
+            AppendReply(text,extraReply>=0?AUTHORED-extraReply:original);
             if(original==activereply)mSelection=mResponses.Size()-1;
         }
         if(Replaying)
@@ -215,8 +298,10 @@ class CaelumHistoryConversationMenu : ConversationMenu
     override bool MenuEvent(int key,bool fromcontroller)
     {
         ReplyHeld=false;
-        if(key==MKEY_Enter && !SocialPageReady)return true;
+        if(key==MKEY_Enter && (!SocialPageReady || AuthoredWaiting>0))return true;
+        if(key==MKEY_Back)AuthoredWaiting=0;
         if(demoplayback)return Super.MenuEvent(key,fromcontroller);
+        if(key==MKEY_Back && AuthoredPage>0){ReturnFromBranch();return true;}
         if(key==MKEY_Back && Replaying)
         {Replaying=false;PageOffset=0;RestorePage();return true;}
         if(key==MKEY_Back)
@@ -224,6 +309,13 @@ class CaelumHistoryConversationMenu : ConversationMenu
         if(key!=MKEY_Enter)return Super.MenuEvent(key,fromcontroller);
         int selected=SelectedNativeReply();
         if(selected==-1)return true;
+        if(selected<=AUTHORED){FollowBranch(AUTHORED-selected);return true;}
+        if(AuthoredPage>0)
+        {
+            if(selected==MORE){PageOffset=NextOffset;DrawBranch();}
+            else if(selected==HISTORY_BACK)ReturnFromBranch();
+            return true;
+        }
         if(selected==REPEAT){Replaying=true;PageOffset=0;RestorePage();return true;}
         if(selected==HISTORY_BACK){Replaying=false;PageOffset=0;RestorePage();return true;}
         if(selected==MORE){PageOffset=NextOffset;RestorePage();return true;}

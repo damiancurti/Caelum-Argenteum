@@ -1,6 +1,14 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.122** - 2026-12-25.
+
+## 5.18.122 - Social gesture rehearsal (#1147)
+
+The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. Dialogue placement is a separate design decision.
+
+## 5.18.121 - Dialogue editor (#1145)
+
+The author accepted CA1145-01 on 2026-12-25. Campaign writing remains under the author's control. Keep loose scenes local until the author binds them. Translation is a separate author-requested pass on the exported Spanish batch. The older inventory source fingerprints remain a separate validation defect, documented in HISTORY.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 
