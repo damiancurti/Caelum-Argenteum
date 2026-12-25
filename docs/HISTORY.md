@@ -1,6 +1,16 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.121** - 2026-12-25.
+
+## 5.18.121 - Author branching conversations in Spanish (#1145)
+
+On 2026-12-25 the author selected a local card editor and simulator, hidden race and membership options, existing social rules, and fixed author-chosen Insight thresholds for detecting lies. Spanish is the original. Codex translates a requested batch separately. The native prologue, its dialogue, actions and progression have not been rewritten.
+
+An isolated Edge session linked both outcomes, exercised faction and race filtering, detected a lie at the exact threshold, got an inconclusive answer below it and reloaded the saved graph. A second session wrote a standalone scene, checked 90% Persuasion at Charisma 10 against 120, attached it to Argento and exported the translation queue. The staging copy passed dialogue and localization validation.
+
+Private GZDoom 4.14.2 MAP01 checks used temporary numbered strings over 5.18.120. The first compiler probe caught an unsupported string switch. A name collision in case-insensitive ZScript initially mapped the authored reply to a native index. Both were corrected. The final instrumented menu selected the added reply, hid the mismatched identity, read lie and inconclusive results, and returned to its original page. Repeating the social option and reloading a save in a fresh process preserved a single 95% attempt and roll 8. An unmodified 5.18.120 MAP01 save also loaded and saved again under the new scripts with an empty graph. The development build packaged 63,621 files. Nine editor tests passed. The browser rejected changed Spanish in an imported batch, accepted six matching test translations, and reloaded a separate translated unbound scene. No test dialogue is part of the campaign. CA1145-01 awaits the author's review.
+
+The full validator reported 19 local link errors and 28 stale inventory source fingerprints. Restoring tracked evidence omitted by the sparse checkout and correcting the editor link cleared every current link on recheck. All 28 inventory mismatches reproduced independently from the four unchanged source files and historical export manifests at v5.18.120. No inventory provenance was rewritten.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 

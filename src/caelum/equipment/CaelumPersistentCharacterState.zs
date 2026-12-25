@@ -453,6 +453,8 @@ class CaelumPersistentCharacterState : Inventory
     int MainM00UtilityStaffId;
     int MainM00BolasId;
     bool MainM00SleepingBagGiven;
+    int AuthoredRevision;
+    Array<CaelumAuthoredAttempt> AuthoredAttempts;
     int DialogueHistoryRevision;
     Array<String> SeenDialogueKeys;
 
@@ -628,6 +630,7 @@ class CaelumPersistentCharacterState : Inventory
         MainM00SleepingBagGiven = false;
         DialogueHistoryRevision = CaelumDialogueHistoryData.REVISION;
         SeenDialogueKeys.Clear();
+        AuthoredRevision=CaelumAuthoredRules.REVISION;AuthoredAttempts.Clear();
         MainM00ShieldChoice = 0;
         MainM00ShieldCrafted = false;
         MainM00StarterChosen = false;

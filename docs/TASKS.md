@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.121** - 2026-12-25.
+
+## 5.18.121 - Dialogue editor (#1145)
+
+CA1145-01 remains open for author usability review. No new story text is approved or required for this check. Keep loose scenes local until the author binds them. Translation is a separate author-requested pass on the exported Spanish batch. The older inventory source fingerprints remain a separate validation defect, documented in HISTORY.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 

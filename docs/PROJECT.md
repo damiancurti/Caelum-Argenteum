@@ -1,14 +1,18 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.121** - 2026-12-25.
+
+## 5.18.121 - Dialogue authoring (#1145)
+
+The development editor adds branching choices to existing conversations without changing campaign events. The author writes the Spanish lines and sets restrictions and destinations. The manual review is pending. The last public game release is [5.18.120](https://github.com/damiancurti/Caelum-Argenteum/releases/tag/v5.18.120). The editor is a repository tool.
 
 ## 5.18.110 - Character materials (#1121)
 
-Seven character presentations now use the project's dedicated portrait and material surfaces. The author approved all seven models in CA1121-01 on 2026-12-24. The audio approval for CA1119-01 stands. The public launcher channel remains on 5.18.108.
+Seven character presentations now use the project's dedicated portrait and material surfaces. The author approved all seven models in CA1121-01 on 2026-12-24. The audio approval for CA1119-01 stands. At that review the launcher channel was on 5.18.108.
 
 ## 5.18.109 - Regional enemy voices and combat effects (#1119)
 
-The integrated audio candidate covers 15 regional profiles. The author approved the downloads. The author confirmed CA1119-01 on 2026-12-24. The last public update is 5.18.108. No launcher replacement or save migration is required.
+The integrated audio candidate covers 15 regional profiles. The author approved the downloads. The author confirmed CA1119-01 on 2026-12-24. At that review the last public update was 5.18.108. No launcher replacement or save migration is required.
 
 ## 5.18.108 - Mandinga voice and combat sounds (#1117)
 

@@ -1,6 +1,16 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.121** - 2026-12-25.
+
+## 5.18.121 - Authoring NPC options and social checks (#1145)
+
+Open `Editor de dialogos.cmd` on Windows or run `python -B dialogue_editor.py` in a development checkout. The standard-library server opens a loopback page with a per-session URL. Keep its terminal open. Choose a speaker and a native page, then add a player reply. A plus button builds a linked NPC card. Alternatively write an unbound conversation, preview it and attach its first line to a new reply on an existing page. The speaker then comes from that page. This does not place an actor on a map. Native service choices and quest effects are read-only. Use existing cards to converge paths or return to a previous line. The player can always return to the native conversation.
+
+The preview uses test values and only follows authored choices. Race matches any selected species or beast form. Membership matches any selected faction. Both groups must match when specified. Empty groups are unrestricted. A hidden choice is checked again at selection. Membership is independent of reputation. Social tests remain selectable. Labia uses the existing Eloquence bonus with Ronnie's initial minimum of 1. Persuasion and Emotion use the existing Charisma and Empathy capacity and rounded odds with initial difficulty 120. Human Socialization multiplies only Labia and Persuasion using the native page's snapshot. The existing Rulo and Caella curve below is authoritative over older numerical examples. Each new probabilistic choice has an immutable ID. Play records one chance and roll per character in AuthoredAttempts, revision 1. Older saves have no results and initialize lazily without modifying previous quest rolls. Native pages and existing response actions retain their indices. Saving while reading an extra line restores the native anchor, with previous rolls retained.
+
+For a lie or true statement the author selects Insight, enters a minimum and explicitly labels the statement. Equality passes. Success reveals the label only to the reader. Failure is inconclusive and uses the failure link. Neither the opponent's attributes nor a card-game roll enters this comparison. Additional raw attribute tests compare fixed minima.
+
+Drafts, backups and pending English batches stay under `dialogue_drafts/` outside the game. Export a batch and ask Codex to supply English in the en fields without changing IDs or Spanish. Choose Cargar lote traducido to load the translated file from the same folder or select another file. Import checks both fields and rejects stale translations. Editing Spanish invalidates that line's English. Untranslated lines display Spanish. Applying updates only linked branches. The source of truth is `src/dialogues/branches.json`. The editor stages a fresh LANGUAGE suffix, native dialogue, localization indexes and CaelumAuthoredData. It checks them before replacing changed files, with a backup and rollback on write errors. Rebuild the development package to play. No public upload occurs.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 

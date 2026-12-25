@@ -1,6 +1,6 @@
 # AGENTS.md — Caelum Argenteum
 
-Documentation version: **5.18.120** - 2026-12-24.
+Documentation version: **5.18.121** - 2026-12-25.
 
 Startup guide for AI agents and human contributors. This file describes **how
 to work** on the project, not what balance or design it contains. Balance
@@ -55,6 +55,13 @@ not `runtime.usdf` or the root compatibility alias `CAPALOMO`. After editing
 dialogue or `src/LANGUAGE`, run `python build_dialogue_index.py build`.
 Use its `npc`, `find` and `read` commands for bounded reads; they check freshness.
 Project validation and packaging also reject stale runtime/localization indexes.
+
+For #1145 use the local dialogue editor and the SYSTEMS authoring workflow.
+Keep Spanish lines and decisions under author control. When asked to translate
+the exported `dialogue_drafts/english.json` batch, fill only `en`, preserve IDs,
+Spanish, tone and placeholders, and use the editor import to validate. The
+editor owns `src/dialogues/branches.json` and the marked LANGUAGE suffix.
+Do not hand-edit generated rules or commit private drafts and backups.
 
 ## Conventions
 

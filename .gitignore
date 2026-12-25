@@ -1,5 +1,6 @@
 # Generated development packages are rebuilt from src and are not source code.
 build/
+/dialogue_drafts/
 
 # GZDoom may create local logs or crash reports during testing.
 *.log
