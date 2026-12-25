@@ -54,7 +54,7 @@ class CaelumAuthoredData : Object
     {
         return "";
     }
-    static clearscope int Gesture(String i)
+    static clearscope int Gesture(int i)
     {
         return -1;
     }

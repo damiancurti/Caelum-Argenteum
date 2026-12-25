@@ -53,6 +53,14 @@ class BranchTests(unittest.TestCase):
         self.option['mood'] = 'unknown'
         self.invalid()
 
+    def test_independent_directions_for_reused_language_key(self):
+        options = [(i,k) for i,(k,v) in enumerate(self.pages.items()) if v=='$CA_LOADOUT_REVIEW']
+        self.doc['branches'] = [dict(anchor=k,source=self.pages[k],nodes=[dict(id='root',options=[],gesture=g)])
+                                for (_,k),g in zip(options,('wave','kiss'))]
+        _,rules,_ = self.compile()
+        for (idx,_),gesture in zip(options,('WAVE','KISS')):
+            self.assertIn(f'case {idx}:return CaelumGestures.G_{gesture};',rules.replace(': return',':return'))
+
     def test_native_gesture_without_extra_replies(self):
         self.nodes[:] = [dict(id='root', options=[], mood='sad')]
         _, rules, native = self.compile()

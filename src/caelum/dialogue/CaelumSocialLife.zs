@@ -224,7 +224,7 @@ class CaelumCivilian : Actor
 
 // Los únicos cuerpos permanentes de este sistema son los civiles cercanos.
 // Las escenas de los NPC existentes toman prestada sólo su presentación.
-class CaelumSocialWorld : EventHandler
+class CaelumSocialWorld : Object play
 {
     Array<CaelumCivilian> People;
     CaelumSocialBody Direct[MAXPLAYERS];
@@ -442,14 +442,15 @@ class CaelumSocialWorld : EventHandler
     }
     static void Greet(CaelumPlayer u,Actor a)
     {
-        let w=CaelumSocialWorld(EventHandler.Find("CaelumSocialWorld"));
+        let hub=CaelumHouseHubEvents(EventHandler.Find("CaelumHouseHubEvents"));
+        let w=hub==null?null:hub.SocialState();
         if(w==null || w.Sheltering || Busy(u) || !Active(a) || !Near(u,a))return;
         let c=CaelumCivilian(a);
         if(c==null){w.Interact(u,a,CaelumGestures.G_WAVE,false);return;}
         if(w.First!=null)w.Finish();
         w.Begin(u,c,null,CaelumDailyRules.Greeting,false);
     }
-    override void NetworkProcess(ConsoleEvent e)
+    void Receive(ConsoleEvent e)
     {
         if(e.Name!="ca_gesture" || e.Args[0]<0 || e.Args[0]>=CaelumGestures.Count)return;
         let u=CaelumPlayerAuthority.FromNetworkPlayer(e.Player,true);
@@ -581,7 +582,7 @@ class CaelumSocialWorld : EventHandler
         }
     }
 
-    override void WorldTick()
+    void Update()
     {
         let port=level.MapName=="MAP03"?CaelumPortSiege.Get():null;
         Sheltering=port!=null && port.SiegeStarted && !port.BattleResolved();
@@ -631,7 +632,7 @@ class CaelumSocialWorld : EventHandler
     }
 
 
-    override void RenderOverlay(RenderEvent e)
+    ui void Draw(RenderEvent e)
     {
         if(Speaker==null || !VisibleTo[consoleplayer] || e.Camera==null || e.Camera.player==null)return;
         double w=Screen.GetWidth(),h=Screen.GetHeight();

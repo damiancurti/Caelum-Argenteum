@@ -180,6 +180,7 @@ def compile_graph(doc, conversations, field, blocks):
     """Append inert root choices. The private menu never executes their native actions."""
     pages = {k: field(p, 'dialog') for k, _, p in anchors(conversations, field)}
     validate(doc, pages)
+    native_numbers = {key: i for i, key in enumerate(pages)}
     tables = dict(Root={}, Line={}, First={}, Count={}, Label={}, Visible={}, Passes={},
                   Success={}, Failure={}, Truth={}, Chance={}, Stamp={}, Skill={}, Gesture={}, DailyKind={}, DailyFirst={},
                   DailyCount={}, DailyLine={}, DailyCue={}, Reading={})
@@ -220,8 +221,10 @@ def compile_graph(doc, conversations, field, blocks):
                 tables['First'][idx] = next_option
                 tables['Count'][idx] = len(node['options'])
             if cue(node) != -1:
-                source = name if idx else branch['source']
-                tables['Gesture'][json.dumps(source.lstrip('$'))] = cue(node)
+                # GZDoom numbers pages in assembly order. Many distinct pages share a LANGUAGE key.
+                # Authored cards live only in the private menu and use negative indices here.
+                ref = -idx if idx else native_numbers[branch['anchor']]
+                tables['Gesture'][ref] = cue(node)
             for opt in node['options']:
                 key = f'CA_AUTH_REPLY_{next_option}'
                 texts[key] = opt
@@ -264,7 +267,7 @@ def compile_graph(doc, conversations, field, blocks):
              f"    const DailyGroups = {len(tables['DailyKind'])};"]
     for method, table in tables.items():
         result, default = 'int', '-1'
-        args = 'String i' if method in ('Root','Gesture') else 'int i'
+        args = 'String i' if method == 'Root' else 'int i'
         if method in ('Line', 'Label', 'Truth', 'Skill', 'Stamp', 'DailyLine'):
             result, default = 'String', '""'
         if method == 'Chance':
@@ -280,7 +283,7 @@ def compile_graph(doc, conversations, field, blocks):
             lines.append('        if(u==null || u.Attributes==null)return -1;')
         if method == 'Passes' and table:
             lines.append('        if(u==null || u.Attributes==null)return false;')
-        if table and method in ('Root','Gesture'):
+        if table and method == 'Root':
             for idx, expression in table.items():
                 lines.append(f'        if(i=={idx})return {expression};')
         elif table:

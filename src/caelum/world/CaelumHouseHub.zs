@@ -41,8 +41,24 @@ class CaelumHouseHub : Object play
 
 class CaelumHouseHubEvents : EventHandler
 {
+    // Los mapas ya guardados recuperan su propia lista de EventHandler.
+    // El registro anterior de las casas permite añadir la vida social una vez.
+    CaelumSocialWorld Social;
+    int SocialRevision;
+
+    CaelumSocialWorld SocialState()
+    {
+        if(Social==null)Social=new("CaelumSocialWorld");
+        if(SocialRevision<1)SocialRevision=1;
+        return Social;
+    }
+    override void RenderOverlay(RenderEvent e)
+    {
+        if(Social!=null)Social.Draw(e);
+    }
     override void NetworkProcess(ConsoleEvent e)
     {
+        if(e.Name=="ca_gesture"){SocialState().Receive(e);return;}
         if (CaelumPlayerAuthority.FromNetworkPlayer(e.Player) == null) return;
         if(e.Name=="ca_military_action")
         {let session=CaelumMilitarySession.Find(CaelumPlayer(players[e.Player].mo));if(session!=null)session.Act(e.Args[0]);return;}
@@ -94,6 +110,7 @@ class CaelumHouseHubEvents : EventHandler
     }
     override void WorldTick()
     {
+        SocialState().Update();
         // Travelled debe retirar los viajeros del estado nativo antes de
         // restaurarlos; la migración acotada sólo se hace una vez por carga.
         if(!MarketReady && level.MapName=="MAP03" && CaelumHouseResidents.Get()!=null)

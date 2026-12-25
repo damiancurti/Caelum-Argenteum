@@ -75,7 +75,7 @@ class CaelumHistoryConversationMenu : ConversationMenu
     {
         if(demoplayback || key=="")return;
         if(key.Left(1)=="$")key=key.Mid(1);
-        int cue=CaelumAuthoredData.Gesture(key);
+        int cue=CaelumAuthoredData.Gesture(AuthoredPage>0?-AuthoredPage:mCurNode.ThisNodeNum);
         if(cue<0)cue=CaelumDailyRules.Infer(StringTable.Localize(key,false));
         EventHandler.SendNetworkEvent("ca_gesture",cue,mCurNode.ThisNodeNum);
     }
