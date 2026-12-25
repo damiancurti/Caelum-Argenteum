@@ -71,11 +71,19 @@ class CaelumHistoryConversationMenu : ConversationMenu
         SocialPageReady=Replaying || (mCurNode!=null && CaelumSocialization.Ready(user,mCurNode.ThisNodeNum,PageOffset));
         SocialPageRequested=false;SendSocialPageRequest(user);
     }
+    void SocialGesture(String key)
+    {
+        if(demoplayback || key=="")return;
+        if(key.Left(1)=="$")key=key.Mid(1);
+        int cue=CaelumAuthoredData.Gesture(key);
+        if(cue<0)cue=CaelumDailyRules.Infer(StringTable.Localize(key,false));
+        EventHandler.SendNetworkEvent("ca_gesture",cue,mCurNode.ThisNodeNum);
+    }
     override int Init(StrifeDialogueNode node,PlayerInfo player,int activereply)
     {
         AuthoredWaiting=0;AuthoredPage=0;AuthoredReading="";Replaying=false;PageOffset=0;
         int result=Super.Init(node,player,activereply);
-        RequestSocialPage();return result;
+        RequestSocialPage();if(mCurNode!=null)SocialGesture(mCurNode.Dialogue);return result;
     }
     void UpdateSocialPage()
     {
@@ -176,7 +184,7 @@ class CaelumHistoryConversationMenu : ConversationMenu
     void ReturnFromBranch()
     {
         AuthoredPage=0;AuthoredReading="";Replaying=false;PageOffset=0;
-        RestorePage();
+        RestorePage();SocialGesture(mCurNode.Dialogue);
     }
 
     void DrawBranch()
@@ -230,6 +238,7 @@ class CaelumHistoryConversationMenu : ConversationMenu
         if(!passed && AuthoredReading!="")AuthoredReading="CA_TC2_UNCLEAR";
         // La conversación nativa conserva el nodo, el estado de misión y la despedida.
         Replaying=true;AuthoredPage=target;PageOffset=0;
+        SocialGesture(CaelumAuthoredData.Line(target));
         DrawBranch();
     }
 
@@ -337,3 +346,5 @@ class CaelumHistoryConversationMenu : ConversationMenu
         SendConversationReply(mCurNode.ThisNodeNum,selected);Close();return true;
     }
 }
+
+#include "caelum/dialogue/CaelumSocialLife.zs"

@@ -1,4 +1,293 @@
 {
   "schema": 1,
-  "branches": []
+  "branches": [],
+  "ambient": [
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily0line0",
+          "es": "Buen día. ¿Cómo anda?",
+          "en": "Good day. How are you?",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily1line0",
+          "es": "Acá andamos, haciendo unos mandados.",
+          "en": "Just running a few errands.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily2line0",
+          "es": "¡Buenas! Que le vaya bien.",
+          "en": "Hello! Have a good day.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily3line0",
+          "es": "Si me disculpa, se me hace tarde.",
+          "en": "Excuse me, I’m running late.",
+          "gesture": "nape"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily4line0",
+          "es": "¿Otra vez remendando esas botas?",
+          "en": "Mending those boots again?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily4line1",
+          "es": "Una suela más y quedan como nuevas.",
+          "en": "One more sole and they’ll be good as new.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily5line0",
+          "es": "¿Te queda un poco de yerba?",
+          "en": "Got any yerba left?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily5line1",
+          "es": "Poca. Pero para un mate alcanza.",
+          "en": "A little. Enough for a mate, though.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily6line0",
+          "es": "¿Ya pasó el panadero?",
+          "en": "Has the baker been by?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily6line1",
+          "es": "Ni idea. Recién llego.",
+          "en": "No idea. I just got here.",
+          "gesture": "shrug"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily7line0",
+          "es": "Me pasé la mañana buscando el sombrero.",
+          "en": "Spent all morning looking for my hat.",
+          "gesture": "nape"
+        },
+        {
+          "id": "daily7line1",
+          "es": "¿Y dónde estaba?",
+          "en": "Where was it?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily7line2",
+          "es": "¡Colgado de la puerta!",
+          "en": "Hanging on the door!",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily8line0",
+          "es": "Bajá la voz, que se escucha todo.",
+          "en": "Keep it down. Everyone can hear you.",
+          "gesture": "quiet"
+        },
+        {
+          "id": "daily8line1",
+          "es": "¿Así está bien?",
+          "en": "Is this better?",
+          "gesture": "whisper"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily9line0",
+          "es": "¿Y si dejamos el lavado para mañana?",
+          "en": "What if we leave the washing till tomorrow?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily9line1",
+          "es": "No, mañana toca hacer el pan.",
+          "en": "No, tomorrow we bake bread.",
+          "gesture": "auto"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily10line0",
+          "es": "Buenas, ¿cómo sigue la huerta?",
+          "en": "Hello, how’s the garden doing?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily10line1",
+          "es": "Las cebollas van bien. El resto, más o menos.",
+          "en": "The onions are fine. The rest, so-so.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily11line0",
+          "es": "Te guardé un retazo de tela.",
+          "en": "I saved you a scrap of cloth.",
+          "gesture": "offer"
+        },
+        {
+          "id": "daily11line1",
+          "es": "¡Justo para el bolsillo!",
+          "en": "Just enough for the pocket!",
+          "gesture": "shock"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily12line0",
+          "es": "¡A ese guiso le falta sal!",
+          "en": "That stew needs salt!",
+          "gesture": "slam"
+        },
+        {
+          "id": "daily12line1",
+          "es": "Probalo primero, che.",
+          "en": "Try it first, will you?",
+          "gesture": "calm"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily13line0",
+          "es": "¿Quién se comió la última empanada?",
+          "en": "Who ate the last empanada?",
+          "gesture": "cross"
+        },
+        {
+          "id": "daily13line1",
+          "es": "Yo no fui.",
+          "en": "It wasn’t me.",
+          "gesture": "no"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily14line0",
+          "es": "¿Repartís vos o reparto yo?",
+          "en": "Are you dealing or am I?",
+          "gesture": "cards"
+        },
+        {
+          "id": "daily14line1",
+          "es": "Dale vos, que tengo las manos ocupadas.",
+          "en": "You deal. My hands are full.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily15line0",
+          "es": "¡Eso sí que es un buen café!",
+          "en": "Now that’s good coffee!",
+          "gesture": "slam"
+        },
+        {
+          "id": "daily15line1",
+          "es": "Y eso que lo hice con lo último que quedaba.",
+          "en": "And I made it with the last of what was left.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passingday",
+          "es": "¡Buen día!",
+          "en": "Good day!",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passinghello",
+          "es": "¡Buenas!",
+          "en": "Hello!",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passinghi",
+          "es": "¿Qué tal?",
+          "en": "How are you?",
+          "gesture": "wave"
+        }
+      ]
+    }
+  ]
 }

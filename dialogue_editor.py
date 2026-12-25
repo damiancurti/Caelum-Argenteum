@@ -90,10 +90,13 @@ def directory(source):
         'emotion':'RULO_EMOTION_DIFFICULTY', 'persuade':'CAELLA_PERSUASION_DIFFICULTY',
         'speech':'RONNIE_MINIMUM_LABIA'}.items()}
     formula = {k:number(growth, k) for k in ('LINEAR_WEIGHT', 'PERCENT_DIVISOR', 'TYPE_TWO_FACTOR')}
-    return dict(pages=pages, races=races, factions=factions, skills=graph.SKILLS, defaults=defaults, formula=formula)
+    return dict(pages=pages, races=races, factions=factions, skills=graph.SKILLS, gestures=graph.GESTURES,
+                moods={key: name for key, (name, _) in graph.MOODS.items()}, defaults=defaults, formula=formula)
 
 
 def rows(doc):
+    for group in doc.get('ambient', []):
+        yield from group['lines']
     for branch in doc['branches']:
         for node in branch['nodes']:
             if node['id'] != 'root':
@@ -152,6 +155,7 @@ class Desk:
     def state(self):
         applied = json.loads(self.applied.read_bytes())
         doc = json.loads(self.draft.read_bytes()) if self.draft.exists() else applied
+        doc.setdefault('ambient', applied.get('ambient', []))
         return dict(**self.info, doc=doc, applied=applied, revision=self.revision())
 
     def check(self, revision):
@@ -174,7 +178,8 @@ class Desk:
                 write(self.log / (stamp + '-english.json'), batch.read_bytes())
             write(batch, dump(translations(doc)))
         elif action in ('check', 'apply'):
-            bound = dict(schema=1, branches=[b for b in doc['branches'] if not b.get('loose')])
+            bound = dict(schema=1, ambient=doc.get('ambient', json.loads(self.applied.read_bytes()).get('ambient', [])),
+                         branches=[b for b in doc['branches'] if not b.get('loose')])
             if action == 'check':
                 pages = self.keys.copy()
                 for branch in doc['branches']:

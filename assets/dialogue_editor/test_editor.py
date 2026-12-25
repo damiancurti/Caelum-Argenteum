@@ -38,6 +38,44 @@ class BranchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             graph.validate(self.doc, self.pages)
 
+    def test_tone_and_gesture_do_not_change_choices(self):
+        before, _, native = self.compile()
+        self.nodes[0].update(mood='angry')
+        self.nodes[1].update(mood='happy', gesture='kiss')
+        self.option.update(mood='guarded')
+        texts, rules, after = self.compile()
+        self.assertEqual(native, after)
+        self.assertEqual(graph.make_language('',before), graph.make_language('',texts))
+        self.assertIn('CaelumGestures.G_ANGRY', rules)
+        self.assertIn('CaelumGestures.G_KISS', rules)
+        self.assertNotIn('G_LAUGH', rules)
+        self.assertEqual(self.option['minimum'], 9)
+        self.option['mood'] = 'unknown'
+        self.invalid()
+
+    def test_native_gesture_without_extra_replies(self):
+        self.nodes[:] = [dict(id='root', options=[], mood='sad')]
+        _, rules, native = self.compile()
+        self.assertEqual(native, [b['decorated'] for b in self.blocks])
+        self.assertIn('G_GRIEF', rules)
+        self.nodes[0]['gesture'] = 'other'
+        self.invalid()
+
+    def test_daily_bilingual_cues(self):
+        lines = [dict(id='first', es='¡Buen día!', en='Morning!', gesture='wave'),
+                 dict(id='next', es='¡Ya voy!', en='Coming!', mood='happy')]
+        self.doc['ambient'] = [dict(kind='any', lines=lines)]
+        texts, rules, _ = self.compile()
+        self.assertIn('G_LAUGH',rules)
+        self.assertNotIn('G_KISS',rules)
+        self.assertEqual(texts['CA_AUTH_DAILY_1']['en'],'Coming!')
+        lines[0]['gesture']='slam'
+        self.invalid()
+        self.doc['ambient'][0]['kind']='table'
+        self.assertIn('G_SLAM',self.compile()[1])
+        self.doc['ambient'][0]['kind']='greeting'
+        self.invalid()
+
     def test_empty_preserves_original_sources(self):
         self.doc['branches'].clear()
         texts, _, out = self.compile()
