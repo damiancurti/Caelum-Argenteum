@@ -113,7 +113,7 @@ def commands(check,count):
     keys.update({"s":"play "+str(CUES.index("yes")),"n":"play "+str(CUES.index("no")),"i":"guide"})
     for key,name in zip(sheet.SHORTCUTS,CUES[1:],strict=True):
         assert key not in keys
-        keys[key] = "play "+str(CUES.index(name))
+        keys[key] = "solo "+str(CUES.index(name))
     cfg.extend(f'bind {key} "netevent soc_{value}"' for key,value in keys.items())
     shots = []
     def snap(name):
@@ -124,22 +124,33 @@ def commands(check,count):
         cfg.append("netevent soc_guide")
         snap("guide")
         cfg.append("netevent soc_guide")
-        for name in ("yes","no"):
-            # Capture the extremum of the shake before it crosses neutral.
-            delay = 10 if name=="yes" else 4
-            cfg.extend([f"netevent soc_play {CUES.index(name)}",f"wait {delay}","netevent soc_log"])
-            snap("cross_"+name)
-            cfg.extend(["wait 26","netevent soc_log"])
-        cfg.extend(["netevent soc_cross","wait 38","netevent soc_log"])
+        # Navigate from the folded preview to the two standalone head clips.
+        cfg.extend(["netevent soc_solo 1","wait 38","netevent soc_next 1","wait 32"])
+        for posture in ("free","cross"):
+            if posture=="cross":
+                cfg.extend(["netevent soc_cross","wait 38"])
+            for name in ("yes","no"):
+                if posture=="cross":
+                    cfg.append(f"netevent soc_play {CUES.index(name)}")
+                elif name=="no":
+                    cfg.append(f"netevent soc_solo {CUES.index(name)}")
+                delay = 10 if name=="yes" else 4
+                cfg.extend([f"wait {delay}","netevent soc_log"])
+                snap(posture+"_"+name)
+                cfg.extend(["wait 32","netevent soc_log"])
+        # Opening the arms neither restarts the shake nor changes replay.
+        cfg.extend(["netevent soc_repeat","wait 8","netevent soc_log","netevent soc_cross",
+                    "wait 10","netevent soc_log","wait 30","netevent soc_log",
+                    "netevent soc_repeat","wait 8","netevent soc_log","wait 32"])
         for name in CUES:
             if name in ("yes","no"):
                 continue
-            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28}.get(name,50)
+            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28,"cough":37}.get(name,50)
             cfg.append(f"netevent soc_probe {CUES.index(name)} {percent} 1")
             snap(name)
         cfg.extend(["netevent soc_turn 5","netevent soc_probe 13 50 1"])
         snap("side")
-        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40)):
+        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40),(19,37),(20,50)):
             cfg.append(f"netevent soc_probe {code} {phase} 1")
             snap(f"side{code}")
         cfg.extend(["netevent soc_turn -5","netevent soc_probe 1 100 0"])
@@ -147,7 +158,7 @@ def commands(check,count):
             cfg.append("netevent soc_model 1")
             snap(f"look{i}")
             if i in (1,2,4,5,11,17):
-                for code in (13,9,16):
+                for code in (13,9,16,19,20):
                     cfg.append(f"netevent soc_probe {code} 44 2")
                     snap(f"contact{i}_{code}")
                 cfg.append("netevent soc_probe 1 100 0")
@@ -156,7 +167,11 @@ def commands(check,count):
                     "netevent soc_play 11","wait 30","netevent soc_play 2","wait 14","netevent soc_log",
                     "wait 38","netevent soc_log","netevent soc_play 18","wait 35","netevent soc_log",
                     "netevent soc_pause","wait 15","netevent soc_log","netevent soc_step","wait 5","netevent soc_log",
-                    "netevent soc_repeat","wait 135","netevent soc_log","wait 4","quit"])
+                    "netevent soc_repeat","wait 135","netevent soc_log"])
+        for name in ("cough","sneeze"):
+            cfg.extend([f"netevent soc_solo {CUES.index(name)}","wait 30","netevent soc_log",
+                        f"wait {sheet.CLIPS[name][1]}","netevent soc_log"])
+        cfg.extend(["wait 4","quit"])
     else:
         cfg.extend(["wait 20","screenshot preview.png"])
     # GZDoom splits long config lines at its input buffer boundary, which
@@ -209,16 +224,30 @@ def main():
         log = (out/"engine.log").read_text(encoding="utf8",errors="replace")
         assert all((out/shot).is_file() for shot in shots)
         assert log.count("SOCIAL MODEL")==count+1 and log.count("SOCIAL READY")==1
-        assert log.count("SOCIAL STATE 0 1 16 0 0 0")==2
-        assert "SOCIAL STATE 0 0 0 0 0 0" in log
-        assert log.count("SOCIAL STATE 0 12 63 0 0 0")==2
-        states = [list(map(int,line.split()[2:])) for line in log.splitlines() if line.startswith("SOCIAL STATE ")]
-        assert states[0][3]==CUES.index("yes") and states[2][3]==CUES.index("no")
-        assert states[5][-1]==1 and all(state[-1]==0 for state in states[6:])
-        assert states[8][1:4:2]==[CUES.index("talk"),CUES.index("yes")]
-        assert states[9][2]>states[8][2] and states[9][3]==0
-        assert states[10]==states[11] and states[12][2]==states[11][2]+1
-        assert states[13][1:3]==[CUES.index("nape"),sheet.LONG//sheet.STRIDE]
+        states = iter([list(map(int,line.split()[2:])) for line in log.splitlines() if line.startswith("SOCIAL STATE ")])
+        for posture in ("rest","cross"):
+            body = [CUES.index(posture),sheet.CLIPS[posture][1]//sheet.STRIDE]
+            for head in ("yes","no"):
+                active,done = next(states),next(states)
+                assert active[1:3]==done[1:3]==body
+                assert active[3]==CUES.index(head) and active[4]>0 and done[3:5]==[0,0]
+        before,during,rest,replay = (next(states) for _ in range(4))
+        assert before[3]==during[3]==replay[3]==CUES.index("no")
+        assert 0<during[2]<before[2] and during[4]>before[4]
+        assert rest[1:5]==[0]*4 and replay[1:3]==[0,0]
+        assert next(states)[-1]==1
+        assert next(states)==next(states)==[0,CUES.index("cards"),sheet.LONG//sheet.STRIDE,0,0,0]
+        talk,after = next(states),next(states)
+        assert talk[1:4:2]==[CUES.index("talk"),CUES.index("yes")]
+        assert after[2]>talk[2] and after[3]==0
+        paused,still,step = next(states),next(states),next(states)
+        assert paused==still and step[2]==still[2]+1
+        assert next(states)[1:3]==[CUES.index("nape"),sheet.LONG//sheet.STRIDE]
+        for name in ("cough","sneeze"):
+            mid,end = next(states),next(states)
+            assert mid[1]==end[1]==CUES.index(name)
+            assert 0<mid[2]<end[2]==sheet.CLIPS[name][1]//sheet.STRIDE
+        assert next(states,None) is None
         print(f"PASS {count} appearances / {len(shots)} views")
 
 

@@ -3,7 +3,7 @@ Each hand cue gives a palm centre, elbow pole and palm normal in chest space.
 Positive X is forward, Y is the actor's left, Z is up. Angles are in degrees.
 """
 # Direct room shortcuts follow the pose sheet order.
-SHORTCUTS = "1234567890hcvpmltj"
+SHORTCUTS = "1234567890hcvpmltjku"
 # Existing short action, breathing cycle and town emote (42 samples x 3 tics).
 SHORT, BEAT, LONG = 32, 70, 126
 STRIDE = 2
@@ -11,8 +11,10 @@ SIT_FRAME = 122
 HIP = (0, 0, 94)
 THROAT = (0, 0, 140)
 SHOULDER, ELBOW, PALM = (0, 19.4, 131), (1, 27, 108), (6, 27.7, 81)
-FINGER = (6, -27.15, 81.85)
-LONG_FINGER = (6, -27.55, 82.95)
+FINGER = (6, -27.5, 80.6)
+LONG_FINGER = (6, -28, 81.9)
+TIP_DISTANCE = 2.6
+KNUCKLE_BEND, TIP_BEND = 100, 81
 INDEX_EXTENSION = 1.4
 THUMB = (8, -27.5, 85)
 # Shared timings, including the holds within a single gesture. Poses ending
@@ -37,6 +39,8 @@ CLIPS = {
     "quiet": ("Pedir silencio", BEAT, False, [(0,"home"),(.21,"raise"),(.39,"quiet"),(.7,"quiet"),(.84,"raise"),(1,"home")]),
     "calm": ("Calmar", LONG, True, [(0,"home"),(.14,"ease"),(.28,"calm"),(.46,"lower"),(.61,"calm"),(.8,"lower"),(1,"home")]),
     "nape": ("Frotarse la nuca", LONG, False, [(0,"home"),(.15,"reachUp"),(.28,"ear"),(.4,"nape"),(.5,"rub"),(.61,"nape"),(.71,"rub"),(.8,"ear"),(.91,"reachUp"),(1,"home")]),
+    "cough": ("Toser", BEAT, False, [(0,"home"),(.16,"catch"),(.28,"cover"),(.37,"cough"),(.48,"cover"),(.57,"cough"),(.7,"cover"),(.84,"catch"),(1,"home")]),
+    "sneeze": ("Estornudar", LONG, False, [(0,"home"),(.17,"breath"),(.29,"inhale"),(.39,"shield"),(.47,"sneeze"),(.54,"sneeze"),(.68,"shield"),(.81,"breath"),(1,"home")]),
 }
 # Indices into (pitch, yaw). Both head tracks start and finish neutral.
 HEAD = [(0,0),(6,0),(13,0),(20,0),(27,0),(-6,0),(-12,0)] + [(0,a) for a in (9,18,27,36,-9,-18,-27,-36)]
@@ -66,8 +70,8 @@ HANDS = {
     "crown": ((13,12,160),HIGH,(0,-1,-.4)),
     "nearEar": ((7,16,159),HIGH,(0,-1,-.4)),
     "farEar": ((15,5,161),HIGH,(0,-1,-.4)),
-    "wind": ((24,20,121),LOW,IN),
-    "fist": ((48,12,142),LOW,DOWN),
+    "wind": ((24,20,121),LOW,UP),
+    "fist": ((48,12,142),LOW,UP),
     "offer": ((39,25,121),LOW,UP),
     "wait": ((25,12,111),LOW,IN),
     "present": ((30,16,132),LOW,IN),
@@ -91,6 +95,14 @@ HANDS = {
     "ear": ((5,25,159),(1,1,0),IN),
     "nape": ((-6,6,147),(.4,1,.1),FRONT),
     "rub": ((-7,4,141),(.4,1,.25),FRONT),
+    "catch": ((30,13,128),HIGH,IN),
+    "cover": ((15,0,149.5),HIGH,IN),
+    "cough": ((16,0,146.5),HIGH,IN),
+    "breath": ((26,23,111),LOW,IN),
+    "inhale": ((30,5,132),OUT,(-1,0,0)),
+    # The elbow pole brings the inside of the sleeve across the mouth.
+    "shield": ((11,-18,137),(17,-13,10),(-1,0,-.3)),
+    "sneeze": ((11,-18,134),(19,-13,8),(-1,0,-.3)),
 }
 # Finger direction for gestures with a pronounced wrist bend.
 FINGERS = {
@@ -99,7 +111,8 @@ FINGERS = {
 }
 WRIST = (5,28,87)
 # Extra reach for snouts, beaks and projecting goblin profiles.
-MUZZLE = {"chin":(16,3,143), "whisper":(19,4,151), "secret":(19,4,150), "quiet":(18,-6,146.5)}
+MUZZLE = {"chin":(16,3,143), "whisper":(19,4,151), "secret":(19,4,150), "quiet":(18,-6,146.5),
+          "cover":(22,0,153), "cough":(23,0,149), "shield":(11,-14,138), "sneeze":(11,-13,135)}
 # Right, left, head roll/pitch/yaw, torso pitch, shoulder lift, grip, free index.
 POSES = {
     "home": ("",""),
@@ -126,6 +139,10 @@ POSES = {
     "ease": ("ease","ease"), "calm": ("calm","calm",(),-2), "lower": ("lower","lower",(),2),
     "reachUp": ("lift","",(0,4,0)), "ear": ("ear","",(-5,10,2),3),
     "nape": ("nape","",(-10,20,11),5,2), "rub": ("rub","",(-8,14,15),4,1),
+    "catch": ("catch","",(0,2,0),2,1,.7),
+    "cover": ("cover","",(-2,8,-4),5,2,1), "cough": ("cough","",(-2,19,-5),15,3,1),
+    "breath": ("breath","",(0,1,0),0,1), "inhale": ("inhale","",(0,-17,-5),-7,4),
+    "shield": ("shield","",(-6,18,-27),5,4), "sneeze": ("sneeze","",(-8,26,-31),23,5),
 }
 # Lens distances, standing camera heights and seated adjustment in map units.
 DISTANCES = (89, 57, 39)

@@ -4,7 +4,7 @@ Documentation version: **5.18.122** - 2026-12-25.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 
-CA1147-01 awaits the author's review of the two postures, the independent head track and hand contact. Leave dialogue placement for a later decision. Preserve the separate CA1145-01 editor review.
+CA1147-01 awaits the author's review of the two postures, the independent head track, the palm-up fist and mouth coverage during coughs and sneezes. Leave dialogue placement for a later decision. Preserve the separate CA1145-01 editor review.
 
 ## 5.18.121 - Dialogue editor (#1145)
 

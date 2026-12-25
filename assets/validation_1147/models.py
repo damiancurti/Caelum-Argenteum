@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import poses as sheet
-from motion import BONE, CARDS, CURL, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
+from motion import BONE, CARDS, CURL, TIPS, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
 from character_mesh_frames import read_model
 
 PRIVATE = "models/caelum/rehearsal/"
@@ -49,6 +49,14 @@ def fit(body,part,beak=False):
         ids[ids==CURL] = LONG_CURL
         ids[ids==THUMB] = LONG_THUMB
         ids[ids==INDEX] = LONG_INDEX
+    if part=="hands":
+        knuckle = sheet.LONG_FINGER if beak or body>=4 else sheet.FINGER
+        hinge = knuckle[2]-sheet.TIP_DISTANCE
+        for joint,tip in TIPS.items():
+            vertices = ids[:,0]==joint
+            end = np.rint(255*np.clip(hinge+.5-points[vertices,2],0,1)).astype("u1")
+            ids[vertices,1] = tip
+            weights[vertices,0],weights[vertices,1] = 255-end,end
     return mesh,ids,weights
 
 

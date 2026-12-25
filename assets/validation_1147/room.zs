@@ -98,15 +98,25 @@ class CASocialRoom : EventHandler
         bodyAge=0;
         if(WidthOf(id)==1) { headCue=0; headAge=0; }
     }
-    void Perform(int id)
+    void Perform(int id, bool solo=false)
     {
         selected=id;
         frozen=false;
         if(id==Yes || id==No)
         {
-            // La boca, la barbilla y las sienes deben conservar el contacto.
-            if(WidthOf(bodyCue)==1) StartBody(0);
-            headCue=id;
+            // La lista muestra cada gesto aislado. S/N conservan la postura compatible.
+            if(solo && bodyCue==Fold && bodyAge>0)
+            {
+                opening=true;
+                queued=id;
+                headCue=0;
+            }
+            else
+            {
+                if(solo || WidthOf(bodyCue)==1) { opening=false; StartBody(0); }
+                if(opening) queued=0;
+                headCue=id;
+            }
             headAge=0;
         }
         else if(bodyCue==Fold && bodyAge>0)
@@ -122,15 +132,39 @@ class CASocialRoom : EventHandler
         }
         Pose();
     }
+    void ToggleArms()
+    {
+        // B no cambia la selección de la cabeza ni reinicia su reloj.
+        frozen=false;
+        if(bodyCue==Fold)
+        {
+            opening=!opening && bodyAge>0;
+            queued=0;
+            if(!opening && bodyAge==0) StartBody(0);
+        }
+        else StartBody(Fold);
+        if(selected!=Yes && selected!=No) selected=opening ? 0 : bodyCue;
+        Pose();
+    }
     void Advance()
     {
+        if(headCue!=0 && ++headAge>=LengthOf(headCue)) { headAge=0; headCue=0; }
         if(opening)
         {
             bodyAge--;
-            if(bodyAge<=0) { opening=false; StartBody(queued); }
+            if(bodyAge<=0)
+            {
+                opening=false;
+                if(queued==Yes || queued==No)
+                {
+                    StartBody(0);
+                    headCue=queued;
+                    headAge=0;
+                }
+                else StartBody(queued);
+            }
         }
         else if(bodyAge<LengthOf(bodyCue)) bodyAge++;
-        if(headCue!=0 && ++headAge>=LengthOf(headCue)) { headAge=0; headCue=0; }
         Pose();
     }
     override void WorldTick()
@@ -165,8 +199,7 @@ class CASocialRoom : EventHandler
             user.player.camera=lens;
             standing=CASocialFigure(Actor.Spawn("CASocialFigure",(0,0,0),NO_REPLACE));
             sitting=CASocialFigure(Actor.Spawn("CASocialFigure",(0,0,0),NO_REPLACE));
-            bodyCue=selected=Fold;
-            bodyAge=LengthOf(Fold);
+            StartBody(0);
             ChangeLook();
             Console.Printf("SOCIAL READY");
         }
@@ -179,8 +212,9 @@ class CASocialRoom : EventHandler
         if(e.Name=='soc_pause') frozen=!frozen;
         if(e.Name=='soc_step'){frozen=true;Advance();}
         if(e.Name=='soc_play') Perform(clamp(e.Args[0],0,Last));
-        if(e.Name=='soc_next') Perform(((selected-1+Last+e.Args[0])%Last)+1);
-        if(e.Name=='soc_cross') Perform(bodyCue==Fold && !opening ? 0 : Fold);
+        if(e.Name=='soc_solo') Perform(clamp(e.Args[0],0,Last),true);
+        if(e.Name=='soc_next') Perform(selected==0 && e.Args[0]<0 ? Last : ((selected-1+Last+e.Args[0])%Last)+1,true);
+        if(e.Name=='soc_cross') ToggleArms();
         if(e.Name=='soc_repeat') Perform(selected);
         @CHECKS@
     }
@@ -205,13 +239,15 @@ class CASocialRoom : EventHandler
         Screen.Dim(0x130F0D,.97,0,int(k*627),w,h);
         Screen.Dim(0xC39853,1,0,int(k*627),w,2);
         String cue=gestures[selected];
-        if((selected==Yes || selected==No) && (bodyCue==Fold || bodyAge<LengthOf(bodyCue)))
+        if(!opening && (selected==Yes || selected==No) && (bodyCue==Fold || bodyAge<LengthOf(bodyCue)))
             cue=gestures[bodyCue].." + "..cue;
         String status=frozen ? "Pausa" : opening ? "Abriendo" : headCue!=0 || bodyAge<LengthOf(bodyCue) ?
             "En curso" : bodyCue==Fold ? "Postura fija" : "Reposo";
-        Row(8,String.Format("%s    /    %02d de %02d     %s",models[look],selected,Last,cue),Font.CR_GOLD,2.25);
+        String title=selected==0 ? String.Format("%s    /    %s",models[look],cue) :
+            String.Format("%s    /    %02d de %02d     %s",models[look],selected,Last,cue);
+        Row(8,title,Font.CR_GOLD,2.25);
         Row(35,String.Format("DE PIE                 %s                 SENTADO",status),Font.CR_WHITE,1.75);
-        Row(639,"A / D   Gesto       R   Repetir       B   Cruzar o abrir brazos       S / N   Sí o no",Font.CR_GOLD,1.87);
+        Row(639,"A / D   Gesto       R   Repetir       B   Brazos       2 / 3   Sí / no solos       S / N   Combinar",Font.CR_GOLD,1.87);
         Row(665,"Arriba / abajo   Personaje       Izq. / der.   Girar       Enter   Acercar       Inicio   Vista inicial",Font.CR_WHITE,1.7);
         Row(691,"Espacio   Pausa       F   Un paso       H   Hablar       C   Cartas       V   Susurro       I   Lista",Font.CR_WHITE,1.7);
         if(guide)
@@ -221,7 +257,7 @@ class CASocialRoom : EventHandler
             Screen.Dim(0x100D0B,.97,(w-dw)/2,int(k*75),dw,int(k*536));
             Row(90,"GESTOS     /     I PARA CERRAR",Font.CR_GOLD,2.);
             for(int i=1;i<=Last;i++)
-                Row(102+i*26,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
+                Row(102+i*24,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
         }
     }
 }

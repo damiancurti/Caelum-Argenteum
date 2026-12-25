@@ -53,6 +53,8 @@ LONG_ARM = [BONE[x] for x in ("closearmR","closeforeR","closehandR")]
 THUMB = BONE["singlearmR"]
 INDEX, LONG_INDEX = BONE["singleforeR"],BONE["bowhandR"]
 LONG_CURL, LONG_THUMB = BONE["bowarmR"],BONE["bowforeR"]
+TIPS = {CURL:BONE["widearmL"], INDEX:BONE["wideforeL"],
+        LONG_CURL:BONE["closearmL"], LONG_INDEX:BONE["closeforeL"]}
 LEGS = [BONE[limb+side] for side in "LR" for limb in ("thigh","shin","foot")]
 EYE = np.eye(3)
 
@@ -165,13 +167,19 @@ def pose(keys,t,seated):
             curl,thumb = (CURL,THUMB) if side=="R" else (LONG_CURL,LONG_THUMB)
             pointer = INDEX if side=="R" else LONG_INDEX
             knuckle = sheet.FINGER if side=="R" else sheet.LONG_FINGER
-            for n,anchor,bend in ((curl,knuckle,euler(x=156*fist)),
-                                  (pointer,knuckle,euler(x=156*fist*(1-index))),
-                                  (thumb,sheet.THUMB,euler(x=43*fist,y=54*fist))):
+            for n,anchor,bend in ((curl,knuckle,euler(x=sheet.KNUCKLE_BEND*fist)),
+                                  (pointer,knuckle,euler(x=sheet.KNUCKLE_BEND*fist*(1-index))),
+                                  (thumb,sheet.THUMB,euler(x=42*fist,y=67*fist))):
                 pivot = np.array(anchor)
                 rot[n] = torso@hand@bend
                 pos[n] = origin + torso@(palm+hand@(pivot-c)) - rot[n]@pivot
             pos[pointer] += torso@hand@[0,0,-index*sheet.INDEX_EXTENSION]
+            # Fold the fingertips back to the palm around the moving knuckle.
+            hinge = np.array(knuckle)-[0,0,sheet.TIP_DISTANCE]
+            for joint,amount in ((curl,fist),(pointer,fist*(1-index))):
+                tip = TIPS[joint]
+                rot[tip] = rot[joint]@euler(x=sheet.TIP_BEND*amount)
+                pos[tip] = pos[joint]+(rot[joint]-rot[tip])@hinge
         if side=="X":
             continue
         # Two cards are fanned in the left hand. The third travels with the right.
@@ -195,6 +203,11 @@ def build_bank():
                 rows.append((len(rotations),len(heads),steps))
             for k in range(steps+1):
                 r,v,neck,face = pose(keys,k/max(1,steps),seated)
+                if name=="angry" and keys[1][0]<=k/steps<=keys[-2][0]:
+                    # Local +Y is the right palm normal. The back of the fist
+                    # must face down during the wind-up, strike and withdrawal.
+                    for hand in (BONE["handR"],LONG_ARM[-1]):
+                        assert r[hand,2,1]>0
                 for pitch,yaw in heads:
                     i = BONE["head"]
                     r[i] = face@euler(0,pitch,yaw)
