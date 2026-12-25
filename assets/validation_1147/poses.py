@@ -28,7 +28,13 @@ CLIPS = {
     "wave": ("Saludar", BEAT, True, [(0,"home"),(.16,"lift"),(.29,"waveIn"),(.42,"waveOut"),(.55,"waveIn"),(.68,"waveOut"),(.82,"lift"),(1,"home")]),
     "shock": ("Sorpresa", BEAT, False, [(0,"home"),(.18,"shock"),(.38,"shock"),(.69,"startled"),(1,"home")]),
     "think": ("Pensar", LONG, False, [(0,"home"),(.16,"ponder"),(.32,"think"),(.59,"weigh"),(.78,"think"),(.9,"ponder"),(1,"home")]),
-    "laugh": ("Reír", LONG, False, [(0,"home"),(.19,"belly"),(.29,"laugh"),(.4,"chuckle"),(.49,"laugh"),(.61,"chuckle"),(.7,"laugh"),(.83,"belly"),(1,"home")]),
+    # Five peaks, 16 tics apart, inside the original approach and release.
+    "laugh": ("Reír", LONG, False, [
+        (0,"home"),(.19,"belly"),
+        (32/LONG,"laugh"),(40/LONG,"chuckle"),(48/LONG,"laugh"),(56/LONG,"chuckle"),
+        (64/LONG,"laugh"),(72/LONG,"chuckle"),(80/LONG,"laugh"),(88/LONG,"chuckle"),
+        (96/LONG,"laugh"),(.83,"belly"),(1,"home"),
+    ]),
     "grief": ("Desesperación", LONG, False, [(0,"home"),(.13,"temples"),(.28,"grief"),(.43,"right"),(.61,"left"),(.74,"grief"),(.88,"temples"),(1,"home")]),
     "angry": ("Enojo", BEAT, True, [(0,"home"),(.23,"wind"),(.36,"fist"),(.57,"fist"),(.77,"wind"),(1,"home")]),
     "talk": ("Conversar", LONG, True, [(0,"home"),(.15,"speak"),(.32,"explain"),(.47,"speak"),(.65,"insist"),(.8,"explain"),(1,"home")]),
