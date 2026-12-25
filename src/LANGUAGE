@@ -9257,6 +9257,8 @@ CA_AUTH_DAILY_28 = "And I made it with the last of what was left.";
 CA_AUTH_DAILY_29 = "Good day!";
 CA_AUTH_DAILY_30 = "Hello!";
 CA_AUTH_DAILY_31 = "How are you?";
+CA_AUTH_DAILY_32 = "I finally got the fried dough right!";
+CA_AUTH_DAILY_33 = "Bravo! I’ll put the kettle on.";
 [es]
 CA_AUTH_DAILY_0 = "Buen día. ¿Cómo anda?";
 CA_AUTH_DAILY_1 = "Acá andamos, haciendo unos mandados.";
@@ -9290,4 +9292,6 @@ CA_AUTH_DAILY_28 = "Y eso que lo hice con lo último que quedaba.";
 CA_AUTH_DAILY_29 = "¡Buen día!";
 CA_AUTH_DAILY_30 = "¡Buenas!";
 CA_AUTH_DAILY_31 = "¿Qué tal?";
+CA_AUTH_DAILY_32 = "¡Por fin me salieron las tortas fritas!";
+CA_AUTH_DAILY_33 = "¡Bravo! Ya mismo pongo la pava.";
 // END CAELUM AUTHORED REPLIES

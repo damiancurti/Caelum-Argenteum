@@ -8,9 +8,9 @@ on Windows 11. The independent beta uses GZDoom installed separately; it require
 
 **Current release: 5.18.123.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-**Review everyday conversations** with `Vida cotidiana.cmd` in a development checkout. Try K for a walking pair, J for a passing greeting, G for the table strike or O for the kiss. Choose dialogue moods and gestures in the [editor](docs/SYSTEMS.md#518123---everyday-conversations-and-tone-1149).
+**Review everyday conversations** with `Vida cotidiana.cmd` in a development checkout. Try K for a walking pair, J for a passing greeting, G for the table strike, O for the kiss or F for the celebration and applause. Choose dialogue moods and gestures in the [editor](docs/SYSTEMS.md#518123---everyday-conversations-and-tone-1149).
 
-**Review social gestures** with `Sala de gestos.cmd` in the development checkout. Compare 22 gestures including a seated-only table strike. Select 2 or 3 to preview head movements alone, or S and N to combine them with a compatible pose. [Room setup and controls](docs/ASSETS.md#518122---social-gesture-rehearsal-1147).
+**Review social gestures** with `Sala de gestos.cmd` in the development checkout. Compare 24 gestures including a seated-only table strike. Select 2 or 3 to preview head movements alone, or S and N to combine them with a compatible pose. [Room setup and controls](docs/ASSETS.md#518122---social-gesture-rehearsal-1147).
 
 **Write NPC dialogue** in a development checkout with `Editor de dialogos.cmd` or `python -B dialogue_editor.py`. Create connected Spanish dialogue cards, simulate social and identity checks and attach replies to existing pages. [Authoring workflow](docs/SYSTEMS.md#518121---authoring-npc-options-and-social-checks-1145). The public launcher remains on 5.18.122 during this review.
 

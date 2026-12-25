@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `feb7d81af3cad65721f1975d50e5d867158511fbf429a16315b78b4ed720e547`. Locations include every definition; the last one per language wins.
+SHA-256: `fad2cc01c7c687c21496b15d04b15374da5ea24279b970eb9fadac89f9d6767a`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -31,7 +31,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_ATTACK | 4 | CA_ATTACK_HIT | CA_ATTACK_NO_ANIMA |
 | CA_ATTRIBUTE | 12 | CA_ATTRIBUTE_AGILITY | CA_ATTRIBUTE_TOUGHNESS |
 | CA_AUDIO | 1 | CA_AUDIO_FIELD | CA_AUDIO_FIELD |
-| CA_AUTH | 32 | CA_AUTH_DAILY_0 | CA_AUTH_DAILY_9 |
+| CA_AUTH | 34 | CA_AUTH_DAILY_0 | CA_AUTH_DAILY_9 |
 | CA_AWAKEN | 10 | CA_AWAKEN_BOUND | CA_AWAKEN_UNAVAILABLE |
 | CA_BA | 6 | CA_BA_DOCK | CA_BA_WORKSHOPS |
 | CA_BASIC | 2 | CA_BASIC_BED | CA_BASIC_CHAIR |

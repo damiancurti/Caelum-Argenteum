@@ -48,7 +48,7 @@ class BranchTests(unittest.TestCase):
         self.assertEqual(graph.make_language('',before), graph.make_language('',texts))
         self.assertIn('CaelumGestures.G_ANGRY', rules)
         self.assertIn('CaelumGestures.G_KISS', rules)
-        self.assertNotIn('G_LAUGH', rules)
+        self.assertNotIn('G_JOY', rules)
         self.assertEqual(self.option['minimum'], 9)
         self.option['mood'] = 'unknown'
         self.invalid()
@@ -74,7 +74,7 @@ class BranchTests(unittest.TestCase):
                  dict(id='next', es='¡Ya voy!', en='Coming!', mood='happy')]
         self.doc['ambient'] = [dict(kind='any', lines=lines)]
         texts, rules, _ = self.compile()
-        self.assertIn('G_LAUGH',rules)
+        self.assertIn('G_JOY',rules)
         self.assertNotIn('G_KISS',rules)
         self.assertEqual(texts['CA_AUTH_DAILY_1']['en'],'Coming!')
         lines[0]['gesture']='slam'

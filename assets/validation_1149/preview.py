@@ -53,6 +53,7 @@ def main():
               'r_drawplayersprites 0','crosshair 0','fov 90','show_messages 0',
               'bind g "netevent life_slam"', 'bind o "netevent life_kiss"',
               'bind h "netevent life_hello"', 'bind p "netevent life_pair"',
+              'bind f "netevent life_celebrate"', 'bind y "netevent life_joy"','bind x "netevent life_clap"',
               'bind k "netevent life_walk"', 'bind j "netevent life_single"',
               'bind r "netevent life_native; wait 10; netevent life_direct"',
               'bind v "netevent life_guard; wait 8; netevent life_direct"',
@@ -63,8 +64,11 @@ def main():
         if args.map=='MAROOM':
             commands+=['netevent life_slam','wait 32','screenshot slam.png','netevent life_log','wait 115',
                        'screenshot reply.png','netevent life_log','netevent life_kiss','wait 34','screenshot kiss.png',
+                       'netevent life_joy','wait 34','screenshot joy.png','netevent life_clap','wait 34','screenshot clap.png',
                        'netevent life_hello','wait 27','screenshot hello.png','netevent life_log',
                        'netevent life_walk','wait 45','screenshot walk.png','netevent life_log',
+                       'netevent life_celebrate','wait 35','screenshot cheer_walk.png','netevent life_log',
+                       'wait 116','screenshot clap_walk.png','netevent life_log',
                        'netevent life_single','wait 59','screenshot single.png','netevent life_log',
                        'netevent life_guard','wait 6','netevent life_direct','wait 30','screenshot guard.png','netevent life_log',
                        'wait 47','netevent life_log','netevent life_vendor','wait 7','netevent life_direct','wait 32',
@@ -110,7 +114,7 @@ def main():
         counts = [int(v) for v in re.findall(r'DAILY STATE \d+ people (\d+)',text)]
         if args.map=='MAROOM':
             if args.tone:
-                assert 'DAILY CUE 8 page 56' in text
+                assert 'DAILY CUE 23 page 56' in text
             assert counts[0]==2 and 'turn 2' in text and 'DAILY NATIVE 1' in text
             assert 'PRESENTER CaelumRonnie active 1 view 1 model 2' in text
             assert 'PRESENTER CaelumRonnie active 0 view 0 model 0' in text

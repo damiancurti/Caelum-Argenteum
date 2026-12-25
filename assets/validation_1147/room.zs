@@ -268,7 +268,7 @@ class CASocialRoom : EventHandler
             Screen.Dim(0x100D0B,.97,(w-dw)/2,int(k*75),dw,int(k*536));
             Row(90,"GESTOS     /     I PARA CERRAR",Font.CR_GOLD,2.);
             for(int i=1;i<=Last;i++)
-                Row(102+i*22,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
+                Row(96+i*20,keys[i].."     "..gestures[i],i==selected ? Font.CR_GOLD : Font.CR_WHITE,1.82);
         }
     }
 }

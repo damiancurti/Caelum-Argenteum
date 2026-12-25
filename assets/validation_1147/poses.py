@@ -3,7 +3,7 @@ Each hand cue gives a palm centre, elbow pole and palm normal in chest space.
 Positive X is forward, Y is the actor's left, Z is up. Angles are in degrees.
 """
 # Direct room shortcuts follow the pose sheet order.
-SHORTCUTS = "1234567890hcvpmltjkugo"
+SHORTCUTS = "1234567890hcvpmltjkugoyx"
 # Existing short action, breathing cycle and town emote (42 samples x 3 tics).
 SHORT, BEAT, LONG = 32, 70, 126
 STRIDE = 2
@@ -53,6 +53,12 @@ CLIPS = {
     "kiss": ("Lanzar un beso", BEAT, False, [
         (0,"home"),(.18,"nearLips"),(.33,"kiss"),(.46,"kiss"),(.69,"blow"),
         (.78,"float"),(1,"home")]),
+    "joy": ("Festejar", BEAT, False, [
+        (0,"home"),(.2,"gather"),(.41,"cheer"),(.56,"cheer"),(.7,"bounceUp"),
+        (.83,"gather"),(1,"home")]),
+    "clap": ("Aplaudir", BEAT, False, [
+        (0,"home"),(6/35,"apart"),(10/35,"meet"),(14/35,"apart"),
+        (17/35,"meet"),(21/35,"apart"),(24/35,"meet"),(28/35,"apart"),(1,"home")]),
 }
 # Indices into (pitch, yaw). Both head tracks start and finish neutral.
 HEAD = [(0,0),(6,0),(13,0),(20,0),(27,0),(-6,0),(-12,0)] + [(0,a) for a in (9,18,27,36,-9,-18,-27,-36)]
@@ -123,9 +129,15 @@ HANDS = {
     "kiss": ((15,4,145),HIGH,(-1,0,0)),
     "blow": ((43,8,140),LOW,UP),
     "float": ((46,13,133),LOW,UP),
+    "gather": ((25,26,132),LOW,IN),
+    "cheer": ((12,37,179),OUT,(-.8,-1,0)),
+    "bounceUp": ((17,36,166),OUT,(-.8,-1,0)),
+    "apart": ((35,18,130),LOW,IN),
+    "meet": ((35,-2.25,130),LOW,IN),
 }
 # Finger direction for gestures with a pronounced wrist bend.
 FINGERS = {
+    "apart": (.81,0,.58), "meet": (.81,0,.58),
     "quiet": (0,.08,1), "lower": (.55,0,.84), "calm": (.12,0,1),
     "handshake": (1,.1,.03), "point": (.56,-.8,.19),
 }
@@ -133,7 +145,7 @@ WRIST = (5,28,87)
 # Extra reach for snouts, beaks and projecting goblin profiles.
 MUZZLE = {"chin":(16,3,143), "whisper":(19,4,151), "secret":(19,4,150), "quiet":(18,-6,146.5),
           "cover":(22,0,153), "cough":(23,0,149), "shield":(11,-14,138), "sneeze":(11,-13,135), "kiss":(22,4,149)}
-# Right, left, head roll/pitch/yaw, torso pitch, shoulder lift, grip, free index.
+# Right, left, head roll/pitch/yaw, torso pitch, shoulder lift, right grip, free index, left grip.
 POSES = {
     "home": ("",""),
     "reach": ("reach","reach"), "fold": ("across","under"), "cross": ("over","under"),
@@ -171,6 +183,11 @@ POSES = {
     "kiss": ("kiss","",(-5,5,-5),5),
     "blow": ("blow","",(-4,-5,0),8),
     "float": ("float","",(0,-4,0),4),
+    "gather": ("gather","gather",(0,4,0),3,1,1,0,1),
+    "cheer": ("cheer","cheer",(0,-13,0),-4,6,1,0,1),
+    "bounceUp": ("bounceUp","bounceUp",(0,-7,0),-2,4,1,0,1),
+    "apart": ("apart","apart",(0,-3,0),-1),
+    "meet": ("meet","meet",(0,2,0),1),
 }
 # Lens distances, standing camera heights and seated adjustment in map units.
 DISTANCES = (89, 57, 39)

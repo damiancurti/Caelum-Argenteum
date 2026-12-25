@@ -288,6 +288,25 @@
           "gesture": "wave"
         }
       ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "frittersfirst",
+          "es": "¡Por fin me salieron las tortas fritas!",
+          "en": "I finally got the fried dough right!",
+          "mood": "happy",
+          "gesture": "auto"
+        },
+        {
+          "id": "frittersnext",
+          "es": "¡Bravo! Ya mismo pongo la pava.",
+          "en": "Bravo! I’ll put the kettle on.",
+          "mood": "happy",
+          "gesture": "clap"
+        }
+      ]
     }
   ]
 }

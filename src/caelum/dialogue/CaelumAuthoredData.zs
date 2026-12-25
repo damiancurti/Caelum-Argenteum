@@ -1,7 +1,7 @@
 // Generado desde dialogues/branches.json por build_dialogue_index.py.
 class CaelumAuthoredData : Object
 {
-    const DailyGroups = 19;
+    const DailyGroups = 20;
     static clearscope int Root(String i)
     {
         return -1;
@@ -81,6 +81,7 @@ class CaelumAuthoredData : Object
             case 16: return 3;
             case 17: return 3;
             case 18: return 3;
+            case 19: return 0;
         }
         return -1;
     }
@@ -107,6 +108,7 @@ class CaelumAuthoredData : Object
             case 16: return 29;
             case 17: return 30;
             case 18: return 31;
+            case 19: return 32;
         }
         return -1;
     }
@@ -133,6 +135,7 @@ class CaelumAuthoredData : Object
             case 16: return 1;
             case 17: return 1;
             case 18: return 1;
+            case 19: return 2;
         }
         return -1;
     }
@@ -172,6 +175,8 @@ class CaelumAuthoredData : Object
             case 29: return "CA_AUTH_DAILY_29";
             case 30: return "CA_AUTH_DAILY_30";
             case 31: return "CA_AUTH_DAILY_31";
+            case 32: return "CA_AUTH_DAILY_32";
+            case 33: return "CA_AUTH_DAILY_33";
         }
         return "";
     }
@@ -211,6 +216,8 @@ class CaelumAuthoredData : Object
             case 29: return CaelumGestures.G_WAVE;
             case 30: return CaelumGestures.G_WAVE;
             case 31: return CaelumGestures.G_WAVE;
+            case 32: return CaelumGestures.G_JOY;
+            case 33: return CaelumGestures.G_CLAP;
         }
         return -1;
     }
@@ -250,6 +257,8 @@ class CaelumAuthoredData : Object
             case 29: return 10;
             case 30: return 8;
             case 31: return 12;
+            case 32: return 39;
+            case 33: return 31;
         }
         return -1;
     }

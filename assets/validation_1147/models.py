@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import poses as sheet
-from motion import BONE, CARDS, CURL, TIPS, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
+from motion import LEFT_CURL, LEFT_THUMB, LEFT_TIP, BONE, CARDS, CURL, TIPS, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
 from character_mesh_frames import read_model
 
 PRIVATE = "models/caelum/rehearsal/"
@@ -32,6 +32,12 @@ def fit(body,part,beak=False):
         ids[106:144,0] = INDEX
         ids[144:258,0] = CURL
         ids[258:300,0] = THUMB
+        ids[406:558,0] = LEFT_CURL
+        ids[558:600,0] = LEFT_THUMB
+        hinge = sheet.FINGER[2]-sheet.TIP_DISTANCE
+        end = np.rint(255*np.clip(hinge+.5-points[406:558,2],0,1)).astype("u1")
+        ids[406:558,1] = LEFT_TIP
+        weights[406:558,0],weights[406:558,1] = 255-end,end
     if part=="shirt":
         # Stock cuffs also follow the hand. Decouple their twist from the palm
         # and pin the sleeve loops near the wrist and elbow to the two links.

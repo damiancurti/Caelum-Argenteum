@@ -58,7 +58,7 @@ class CaelumDailyTest : StaticEventHandler
             w.Refresh();
             Console.Printf("DAILY READY %s %d",level.MapName,w.People.Size());
         }
-        if(e.Name=="life_reset" || e.Name=="life_slam" || e.Name=="life_kiss" || e.Name=="life_hello" ||
+        if(e.Name=="life_reset" || e.Name=="life_joy" || e.Name=="life_clap" || e.Name=="life_slam" || e.Name=="life_kiss" || e.Name=="life_hello" ||
             e.Name=="life_single" || e.Name=="life_walk")
         {
             if(presenter!=null)presenter.Destroy();
@@ -67,6 +67,26 @@ class CaelumDailyTest : StaticEventHandler
             u.SetOrigin((-245,0,0),false);u.Angle=0;
         }
         if(e.Name=="life_walk" || e.Name=="life_single")Strollers(w,u,e.Name=="life_single");
+        if(e.Name=="life_celebrate")
+        {
+            if(presenter!=null)presenter.Destroy();
+            Strollers(w,u,false);
+            if(w.One==null || w.Two==null)return;
+            // Separar las siluetas en los dos turnos, también cuando dan la vuelta.
+            for(int i=0;i<2;i++)
+            {
+                let c=walkers[i];
+                c.Home=(-128+i*48,165-i*75,0);c.Destination=c.Home-(0,300,0);
+                c.SetOrigin(c.Home,false);
+            }
+            for(int i=0;i<CaelumAuthoredData.DailyGroups;i++)
+            {
+                int line=CaelumAuthoredData.DailyFirst(i);
+                if(CaelumAuthoredData.DailyCount(i)>=2 && CaelumAuthoredData.DailyCue(line)==CaelumGestures.G_JOY &&
+                    CaelumAuthoredData.DailyCue(line+1)==CaelumGestures.G_CLAP)
+                {w.Group=i;w.Turn=0;w.Say();break;}
+            }
+        }
         if(e.Name=="life_log" && presenter!=null)
             Console.Printf("PRESENTER %s active %d view %d model %d",presenter.GetClassName(),u.HasActiveConversation(),w.Direct[0]!=null,presenter.RenderHidden);
         if(e.Name=="life_guard" || e.Name=="life_native" || e.Name=="life_vendor")
@@ -108,6 +128,8 @@ class CaelumDailyTest : StaticEventHandler
         let a=w.People[0];let b=w.People[1];
         if(e.Name=="life_slam"){w.Begin(u,a,b,1);if(w.One!=null)w.One.Act(CaelumGestures.G_SLAM);}
         if(e.Name=="life_kiss"){w.Finish();a.Visual.Act(CaelumGestures.G_KISS);}
+        if(e.Name=="life_joy")a.Visual.Act(CaelumGestures.G_JOY);
+        if(e.Name=="life_clap")a.Visual.Act(CaelumGestures.G_CLAP);
         if(e.Name=="life_hello")CaelumSocialWorld.Greet(u,a);
     }
 }

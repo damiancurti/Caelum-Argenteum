@@ -1,7 +1,7 @@
 """Export compact gameplay clips from the reviewed social performance bank."""
 import re
 import models
-from motion import (BONE, LEGS, CURL, INDEX, JOINTS, LONG_ARM, LONG_CURL, LONG_INDEX,
+from motion import (BONE, LEGS, LEFT_CURL, LEFT_THUMB, LEFT_TIP, CURL, INDEX, JOINTS, LONG_ARM, LONG_CURL, LONG_INDEX,
                     LONG_THUMB, REFERENCE, ROOT, SOURCE, THUMB, TIPS, encode_iqm,
                     euler, np, pose, read_rig, sheet)
 
@@ -38,6 +38,7 @@ def animation():
         r,v = r.copy(),v.copy()
         for track in (r,v):
             track[[CURL,THUMB,INDEX,LONG_CURL,LONG_INDEX,LONG_THUMB,*TIPS.values()]] = track[BONE['handR']]
+            track[[LEFT_CURL,LEFT_THUMB,LEFT_TIP]] = track[BONE['handL']]
             track[LONG_ARM] = track[[BONE[limb+'R'] for limb in ('arm','fore','hand')]]
         rotations.append(r)
         translations.append(v)

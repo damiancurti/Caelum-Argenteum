@@ -147,12 +147,12 @@ def commands(check,count):
         for name in CUES:
             if name in ("yes","no"):
                 continue
-            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28,"cough":37,"kiss":38}.get(name,50)
+            percent = {"cross":100,"wave":42,"laugh":48,"grief":43,"shock":23,"cards":49,"calm":28,"cough":37,"kiss":38,"clap":49}.get(name,50)
             cfg.append(f"netevent soc_probe {CUES.index(name)} {percent} 1")
             snap(name)
         cfg.extend(["netevent soc_turn 5","netevent soc_probe 13 50 1"])
         snap("side")
-        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40),(19,37),(20,50),(21,50),(22,70)):
+        for code,phase in ((7,50),(1,100),(9,61),(10,43),(12,49),(14,50),(15,50),(16,51),(17,28),(18,40),(19,37),(20,50),(21,50),(22,70),(23,50),(24,49)):
             cfg.append(f"netevent soc_probe {code} {phase} 1")
             snap(f"side{code}")
         cfg.extend(["netevent soc_turn -5","netevent soc_probe 1 100 0"])

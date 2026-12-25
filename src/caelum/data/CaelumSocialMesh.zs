@@ -24,18 +24,20 @@ class CaelumGestures : Object
     const G_SNEEZE = 20;
     const G_SLAM = 21;
     const G_KISS = 22;
-    const Count = 23;
+    const G_JOY = 23;
+    const G_CLAP = 24;
+    const Count = 25;
     const Stride = 2;
-    const Half = 1022;
+    const Half = 1094;
     const FirstPlayer = 9;
     static int Length(int cue)
     {
-        static const int steps[] = {0,16,16,16,35,35,35,63,63,63,35,63,63,35,35,63,35,63,63,35,63,35,35,16,16};
+        static const int steps[] = {0,16,16,16,35,35,35,63,63,63,35,63,63,35,35,63,35,63,63,35,63,35,35,35,35,16,16};
         return steps[cue]*Stride;
     }
     static int Sample(int cue,int age,bool seated)
     {
-        static const int offsets[] = {0,1,18,35,52,88,124,160,224,288,352,388,452,516,552,588,652,688,752,816,852,916,952,988,1005};
+        static const int offsets[] = {0,1,18,35,52,88,124,160,224,288,352,388,452,516,552,588,652,688,752,816,852,916,952,988,1024,1060,1077};
         return offsets[cue]+Clamp(age,0,Length(cue))/Stride+(seated?Half:0);
     }
     static int Resident(Actor a)
@@ -458,6 +460,34 @@ Bank391: QT87 A -1; Stop;
 Bank392: QT88 A -1; Stop;
 Bank393: QT89 A -1; Stop;
 Bank394: QT8A A -1; Stop;
+Bank395: QT8B A -1; Stop;
+Bank396: QT8C A -1; Stop;
+Bank397: QT8D A -1; Stop;
+Bank398: QT8E A -1; Stop;
+Bank399: QT8F A -1; Stop;
+Bank400: QT90 A -1; Stop;
+Bank401: QT91 A -1; Stop;
+Bank402: QT92 A -1; Stop;
+Bank403: QT93 A -1; Stop;
+Bank404: QT94 A -1; Stop;
+Bank405: QT95 A -1; Stop;
+Bank406: QT96 A -1; Stop;
+Bank407: QT97 A -1; Stop;
+Bank408: QT98 A -1; Stop;
+Bank409: QT99 A -1; Stop;
+Bank410: QT9A A -1; Stop;
+Bank411: QT9B A -1; Stop;
+Bank412: QT9C A -1; Stop;
+Bank413: QT9D A -1; Stop;
+Bank414: QT9E A -1; Stop;
+Bank415: QT9F A -1; Stop;
+Bank416: QTA0 A -1; Stop;
+Bank417: QTA1 A -1; Stop;
+Bank418: QTA2 A -1; Stop;
+Bank419: QTA3 A -1; Stop;
+Bank420: QTA4 A -1; Stop;
+Bank421: QTA5 A -1; Stop;
+Bank422: QTA6 A -1; Stop;
     }
     void OutfitLook(int look)
     {
