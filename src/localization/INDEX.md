@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `22714a8a07dc02ea7b3982862dbac21841ea9f9e31e3d66365633b36b16bf336`. Locations include every definition; the last one per language wins.
+SHA-256: `d952a589b79de35e1551cd05624a540b65d64c372cd0f447cc7f7797c845a416`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -31,6 +31,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_ATTACK | 4 | CA_ATTACK_HIT | CA_ATTACK_NO_ANIMA |
 | CA_ATTRIBUTE | 12 | CA_ATTRIBUTE_AGILITY | CA_ATTRIBUTE_TOUGHNESS |
 | CA_AUDIO | 1 | CA_AUDIO_FIELD | CA_AUDIO_FIELD |
+| CA_AUTH | 100 | CA_AUTH_DAILY_0 | CA_AUTH_DAILY_99 |
 | CA_AWAKEN | 10 | CA_AWAKEN_BOUND | CA_AWAKEN_UNAVAILABLE |
 | CA_BA | 6 | CA_BA_DOCK | CA_BA_WORKSHOPS |
 | CA_BASIC | 2 | CA_BASIC_BED | CA_BASIC_CHAIR |
@@ -75,6 +76,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_CRITICAL | 3 | CA_CRITICAL_HIT | CA_CRITICAL_NOT_ATTEMPTED |
 | CA_CRUSHER | 1 | CA_CRUSHER_TRAP | CA_CRUSHER_TRAP |
 | CA_CURRENCY | 15 | CA_CURRENCY_COPPER_COIN | CA_CURRENCY_SILVER_COIN_50 |
+| CA_DAILY | 1 | CA_DAILY_CIVILIAN | CA_DAILY_CIVILIAN |
 | CA_DEBUG | 13 | CA_DEBUG_ATTRIBUTES_TITLE | CA_DEBUG_PAGE_RESOURCES |
 | CA_DECOR | 4 | CA_DECOR_HINT | CA_DECOR_STATUE |
 | CA_DEMO | 36 | CA_DEMO_BULL_0_1 | CA_DEMO_VOICE_9 |

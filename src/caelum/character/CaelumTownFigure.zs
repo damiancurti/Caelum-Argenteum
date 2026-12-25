@@ -31,7 +31,7 @@ class CaelumTownFigure : Actor
         CaelumFamilyModels.SetPiece(self,slot,mesh,skin,false,true,visible,grip);
     }
 
-    void Dress(int cut,int id,int tone,int face,int hair,int color,bool gloves,int weapon)
+    virtual void Dress(int cut,int id,int tone,int face,int hair,int color,bool gloves,int weapon)
     {
         Style=Wardrobe*CaelumTownWardrobe.CUTS+cut;
         BodyIndex=id;
@@ -152,7 +152,7 @@ class CaelumTownFigure : Actor
         return CaelumDomingoPilotFrames.FrameFor(idle,(level.time+IdentitySeed)%CaelumDomingoPilotFrames.Duration(idle));
     }
 
-    void Present()
+    virtual void Present()
     {
         let body=Master;
         if(body==null || body.bDestroyed){Destroy();return;}

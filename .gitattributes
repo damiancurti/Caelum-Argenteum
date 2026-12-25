@@ -1772,3 +1772,10 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/validation_1141/** text eol=lf
 /assets/validation_1141/city-render.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
 /assets/validation_1143/** text eol=lf
+
+# Runtime animation bindings and isolated verification tools (#1149).
+/assets/validation_1147/** text eol=lf
+/assets/validation_1149/** text eol=lf
+/src/caelum/data/CaelumSocialMesh.zs text eol=lf
+/src/caelum/data/social.modeldef text eol=lf
+/src/models/caelum/social/** -text -diff

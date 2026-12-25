@@ -17,6 +17,54 @@ SKILLS = {'': 'Sin prueba', 'speech': 'Labia (%)', 'persuade': 'Persuasión (%)'
 VERDICTS = {'': '', 'lie': 'CA_TC2_LIE', 'truth': 'CA_TC2_TRUTH'}
 
 
+GESTURES = {'auto': 'Automático', 'rest': 'Reposo', 'cross': 'Brazos cruzados', 'yes': 'Asentir', 'no': 'Negar', 'shrug': 'No sé', 'wave': 'Saludar', 'shock': 'Sorpresa', 'think': 'Pensar', 'laugh': 'Reír', 'grief': 'Desesperación', 'angry': 'Enojo', 'talk': 'Conversar', 'cards': 'Ordenar naipes', 'whisper': 'Susurrar', 'point': 'Señalar', 'offer': 'Ofrecer la mano', 'quiet': 'Pedir silencio', 'calm': 'Calmar', 'nape': 'Frotarse la nuca', 'cough': 'Toser', 'sneeze': 'Estornudar', 'slam': 'Golpear la mesa', 'kiss': 'Lanzar un beso', 'joy': 'Festejar', 'clap': 'Aplaudir'}
+
+
+TOPICS = {
+    'always': 'Sin condición', 'rain': 'Clima · llueve', 'snow': 'Clima · nieva',
+    'cloudy': 'Clima · nublado', 'clear': 'Clima · despejado', 'wind': 'Clima · viento',
+    'plaza': 'Lugar · plaza de Buenos Aires', 'port': 'Lugar · Barracas', 'aires': 'Lugar · Buenos Aires',
+    'food': 'Precio · ración de comida', 'water': 'Precio · ración de agua',
+    'unitarians': 'Política · control unitario', 'occupied': 'Política · ocupación de Barracas',
+    'closed': 'Rumores · transporte cerrado', 'rebuilding': 'Rumores · recuperación en curso',
+    'reopened': 'Rumores · reapertura', 'loss': 'Rumores · bajas entre comerciantes',
+}
+CARD_TOPICS = {
+    'truco': 'Truco', 'chinchon': 'Chinchón', 'escoba': 'Escoba de 15', 'casita': 'Casita Robada',
+    'calling': 'Truco · canto de truco', 'envido': 'Truco · envido',
+    'cut': 'Chinchón · corte', 'sweep': 'Escoba · barrida', 'stolen': 'Casita · robo',
+    'won': 'Fin · habla quien ganó', 'draw': 'Fin · empate',
+}
+TOPICS.update({key: 'Naipes · ' + label for key, label in CARD_TOPICS.items()})
+
+
+# Tone is an acting direction, independent of social tests.
+MOODS = {
+    'auto': ('Según el texto', 'auto'), 'neutral': ('Neutral', 'talk'),
+    'warm': ('Cordial', 'wave'), 'happy': ('Alegre', 'joy'),
+    'sad': ('Triste', 'grief'), 'angry': ('Enojado', 'angry'),
+    'surprised': ('Sorprendido', 'shock'), 'unsure': ('Dudoso', 'shrug'),
+    'thoughtful': ('Pensativo', 'think'), 'calm': ('Sereno', 'calm'),
+    'uneasy': ('Incómodo', 'nape'), 'guarded': ('Desconfiado', 'cross'),
+    'discreet': ('Reservado', 'whisper'),
+}
+
+
+def mood(row):
+    value = row.get('mood', 'auto')
+    require(isinstance(value, str) and value in MOODS, 'Estado de ánimo desconocido.')
+    return value
+
+
+def cue(row):
+    key = row.get('gesture', 'auto')
+    suggested = MOODS[mood(row)][1]
+    if key == 'auto':
+        key = suggested
+    require(isinstance(key, str) and key in GESTURES, 'Gesto desconocido.')
+    return -1 if key == 'auto' else 'CaelumGestures.G_' + key.upper()
+
+
 def anchors(conversations, field):
     for block in conversations:
         for order, page in enumerate(block['pages']):
@@ -40,6 +88,30 @@ def validate(doc, pages):
     require(isinstance(doc, dict) and doc.get('schema') == 1 and isinstance(doc.get('branches'), list),
             'Formato de diálogo no compatible.')
     used, option_ids = set(), set()
+    require(isinstance(doc.get('ambient', []), list), 'Lista ambiental inválida.')
+    for group in doc.get('ambient', []):
+        kind = group['kind']
+        topic = group.get('topic', 'always')
+        require(isinstance(topic, str) and topic in TOPICS, 'Condición de conversación desconocida.')
+        require(topic == 'always' or kind in ('any', 'table'), 'Los saludos no admiten condiciones.')
+        require(topic not in CARD_TOPICS or kind == 'table', 'Los naipes requieren una mesa.')
+        require(topic != 'plaza' or kind == 'any', 'La plaza requiere una conversación de pie.')
+        lines = group['lines']
+        require(kind in ('any', 'table', 'greeting', 'pass') and isinstance(lines, list)
+                and (len(lines) == 1 if kind in ('greeting','pass') else len(lines) >= 2), 'Intercambio incompleto.')
+        for row in lines:
+            validate_text(row, 'Vida cotidiana')
+            for lang in ('es', 'en'):
+                for token in re.findall(r'\[([^\]]+)\]', row.get(lang, '')):
+                    require((token == 'precio' and topic in ('food', 'water')) or
+                            (token in ('puntos', 'rival') and topic in CARD_TOPICS),
+                            f'Marcador [{token}] inválido para la condición elegida.')
+            cue(row)
+            require(kind != 'pass' or row.get('gesture','auto') in ('auto','wave','yes'),
+                    'Al pasar solo se puede saludar o asentir.')
+            require(row['id'] not in option_ids, 'Frase ambiental repetida.')
+            option_ids.add(row['id'])
+            require(kind == 'table' or row.get('gesture') != 'slam', 'El golpe requiere una mesa.')
     for branch in doc['branches']:
         key = branch['anchor']
         require(key in pages and pages[key] == branch['source'], f'{key} · Cambió o falta la página del juego.')
@@ -55,6 +127,7 @@ def validate(doc, pages):
         edges = {}
         for index, node in enumerate(nodes):
             where = f"{key} / {node.get('title') or index + 1}"
+            cue(node)
             if index:
                 validate_text(node, where)
             require(isinstance(node['options'], list), f'{where} · Opciones inválidas.')
@@ -62,6 +135,7 @@ def validate(doc, pages):
             for pos, opt in enumerate(node['options'], 1):
                 place = f'{where} / Opción {pos}'
                 validate_text(opt, place)
+                mood(opt)
                 uid = opt.get('id', '')
                 require(re.fullmatch('[a-z0-9]{8,64}', uid) and uid not in option_ids,
                         f'{place} · Identificador no válido o repetido.')
@@ -96,7 +170,7 @@ def validate(doc, pages):
                 todo.extend(edges[ref] - reached)
         for node in nodes:
             require(node['id'] in reached, f"{key} · Ficha sin conectar: {node.get('title') or node['id']}.")
-        require(branch.get('loose') or nodes[0]['options'], f'{key} · Agregá al menos una respuesta en el inicio.')
+        require(branch.get('loose') or nodes[0]['options'] or cue(nodes[0]) != -1, f'{key} · Agregá al menos una respuesta en el inicio.')
 
 
 def make_language(original, texts):
@@ -134,11 +208,33 @@ def compile_graph(doc, conversations, field, blocks):
     """Append inert root choices. The private menu never executes their native actions."""
     pages = {k: field(p, 'dialog') for k, _, p in anchors(conversations, field)}
     validate(doc, pages)
+    native_numbers = {key: i for i, key in enumerate(pages)}
     tables = dict(Root={}, Line={}, First={}, Count={}, Label={}, Visible={}, Passes={},
-                  Success={}, Failure={}, Truth={}, Chance={}, Stamp={}, Skill={})
+                  Success={}, Failure={}, Truth={}, Chance={}, Stamp={}, Skill={}, Gesture={}, DailyKind={}, DailyTopic={}, DailyFirst={},
+                  DailyCount={}, DailyLine={}, DailyCue={}, Reading={})
     texts, insertions = {}, {}
     labels = dict(speech='Dialogue skill', persuade='Persuasion', emotion='Emotion', insight='Insight',
                   eloquence='Eloquence', charisma='Charisma', empathy='Empathy')
+    for idx, group in enumerate(doc.get('ambient', [])):
+        tables['DailyKind'][idx] = ('any', 'table', 'greeting', 'pass').index(group['kind'])
+        tables['DailyTopic'][idx] = list(TOPICS).index(group.get('topic', 'always'))
+        tables['DailyFirst'][idx] = len(texts)
+        tables['DailyCount'][idx] = len(group['lines'])
+        for row in group['lines']:
+            key = len(texts)
+            name = f'CA_AUTH_DAILY_{key}'
+            texts[name] = row
+            tables['DailyLine'][key] = f'"{name}"'
+            # Select once from the source text. Different client languages must not change turn timing.
+            action = cue(row)
+            if action == -1:
+                text = row['es'].lower().strip()
+                action = 'CaelumGestures.G_' + (
+                    'WAVE' if text.startswith(('hola', 'buenas', 'buen día')) else
+                    'NO' if text.startswith(('no,', 'no ')) else 'YES' if text.startswith(('sí', 'claro')) else
+                    'THINK' if '?' in text else 'SHOCK' if '!' in text else 'TALK')
+            tables['DailyCue'][key] = action
+            tables['Reading'][key] = max(len(row['es']), len(row.get('en','')))
     next_node, next_option = 1, 0
     for branch in doc['branches']:
         identifiers = {'root': 0, 'end': -1}
@@ -153,6 +249,11 @@ def compile_graph(doc, conversations, field, blocks):
                 tables['Line'][idx] = f'"{name}"'
                 tables['First'][idx] = next_option
                 tables['Count'][idx] = len(node['options'])
+            if cue(node) != -1:
+                # GZDoom numbers pages in assembly order. Many distinct pages share a LANGUAGE key.
+                # Authored cards live only in the private menu and use negative indices here.
+                ref = -idx if idx else native_numbers[branch['anchor']]
+                tables['Gesture'][ref] = cue(node)
             for opt in node['options']:
                 key = f'CA_AUTH_REPLY_{next_option}'
                 texts[key] = opt
@@ -191,11 +292,13 @@ def compile_graph(doc, conversations, field, blocks):
                     text = block['decorated']
                     block['decorated'] = text[:pos].rstrip() + '\n' + ''.join(added) + '    ' + text[pos:]
     lines = ['// Generado desde dialogues/branches.json por build_dialogue_index.py.',
-             'class CaelumAuthoredData : Object', '{']
+             'class CaelumAuthoredData : Object', '{',
+             f"    const DailyGroups = {len(tables['DailyKind'])};"]
+    lines.extend(f"    const TOPIC_{key.upper()} = {i};" for i, key in enumerate(TOPICS))
     for method, table in tables.items():
         result, default = 'int', '-1'
         args = 'String i' if method == 'Root' else 'int i'
-        if method in ('Line', 'Label', 'Truth', 'Skill', 'Stamp'):
+        if method in ('Line', 'Label', 'Truth', 'Skill', 'Stamp', 'DailyLine'):
             result, default = 'String', '""'
         if method == 'Chance':
             args += ',CaelumPlayer u'

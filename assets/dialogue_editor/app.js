@@ -12,7 +12,7 @@ const pages=new Map(),branch=()=>doc.branches.find(b=>b.anchor===anchor),page=()
 const nodes=()=>branch()?.nodes||[root()],item=()=>nodes().find(n=>n.id===sel);
 const ensure=()=>branch()||doc.branches[doc.branches.push({anchor,source:page().source,nodes:[root()]})-1];
 const title=(n)=>n.id==='root'?'Inicio':n.title.trim()||n.es.trim().slice(0,46)||'Ficha sin título';
-const texts=()=>doc.branches.flatMap(b=>b.nodes.flatMap(n=>[...(n.id==='root'?(b.loose?[{...n,id:b.source}]:[]):[n]),...n.options]));
+const texts=()=>doc.ambient.flatMap(g=>g.lines).concat(doc.branches.flatMap(b=>b.nodes.flatMap(n=>[...(n.id==='root'?(b.loose?[{...n,id:b.source}]:[]):[n]),...n.options])));
 const pending=()=>texts().filter(n=>n.es.trim()&&!n.en.trim());
 const status=s=>$('#status').textContent=s;
 function message(s,error=false){
@@ -40,7 +40,7 @@ function request(action,snapshot=false,input=doc){
    saved=v;
    if(v===dirty)status(action==='apply'?'Aplicado al proyecto':'Borrador guardado');
   }
-  if(action==='apply')data.applied={schema:1,branches:payload.branches.filter(b=>!b.loose)};
+  if(action==='apply')data.applied={schema:1,ambient:payload.ambient,branches:payload.branches.filter(b=>!b.loose)};
  });
  chain=work.catch(()=>{});
  return work;
@@ -129,6 +129,12 @@ function writing(obj){
  <details><summary>Inglés <span>${obj.en?'Traducido':'Pendiente de traducción'}</span></summary>
  <textarea data-field="en" rows="3" aria-label="Texto en inglés">${esc(obj.en)}</textarea></details>`;
 }
+function moodField(row){
+ return '<label>Estado de ánimo<select data-field="mood">'+optList(data.moods,row.mood||'auto')+'</select></label>';
+}
+function tone(row){
+ return row.mood&&row.mood!=='auto'?'['+data.moods[row.mood]+'] ':'';
+}
 function optionForm(o,i){
  const social=['persuade','emotion'].includes(o.skill);
  function link(field,label){
@@ -136,7 +142,7 @@ function optionForm(o,i){
   return `<label>${label}</label><div class="line"><select aria-label="${label}" data-field="${field}">${optList(names,o[field])}</select>${btn('plus','＋',`${i}:${field}`,'primary')}</div>`;
  }
  return `<details class="option" data-i="${i}" ${i===expanded?'open':''}><summary>Opción ${i+1} <span>${esc(o.es.slice(0,42)||'Nueva respuesta')}</span></summary>
- <label>Lo que dice el jugador</label>${writing(o)}
+ <label>Lo que dice el jugador</label>${writing(o)}${moodField(o)}
  <label>Prueba social<select data-field="skill">${optList(data.skills,o.skill)}</select></label>
  ${o.skill?`<label>${social?'Dificultad':o.skill==='insight'?'Perspicacia mínima':'Mínimo'}<input data-field="minimum" type="number" step="any" min="0" value="${esc(o.minimum)}" placeholder="Elegí el valor"></label>
  <small>${social?'La tirada se guarda. La probabilidad depende del personaje.':o.skill==='speech'?'La Labia depende de la Elocuencia. No se tiran dados.':'Se compara el atributo del personaje con el mínimo.'}</small>`:''}
@@ -157,7 +163,7 @@ function form(){
  p.original.map(o=>`<p>${esc(o.es)}<br><small>${esc(o.action||o.link||'Diálogo nativo')}</small></p>`).join('')+
  `</details><p class="hint">Agregá lo que puede contestar el jugador. Las opciones originales y sus misiones se conservan.</p>`:
  `${sel==='root'?btn('bind','Enlazar con el juego','','full primary'):'<label>Nombre de la ficha<input data-field="title" value="'+esc(n.title)+'"></label>'}<label>Lo que dice ${esc(p.speaker||p.owner)}</label>${writing(n)}`)+
- `<hr><div class="line"><b class="sub">Respuestas del jugador</b><span>${n.options.length}</span></div>`+
+ moodField(n)+`<label>Gesto al hablar<select data-field="gesture">${optList(data.gestures,n.gesture||"auto")}</select></label><small>El beso requiere selección explícita. El golpe solo se reproduce sentado frente a una mesa.</small><hr><div class="line"><b class="sub">Respuestas del jugador</b><span>${n.options.length}</span></div>`+
  n.options.map(optionForm).join('')+btn('add','＋ Agregar opción',sel,'primary full')+
  `${!native&&!n.options.length?'<p class="hint">Podés terminar acá. Siempre se podrá volver al inicio.</p>':''}`+
  (sel==='root'?(branch()?btn('removeBranch','Retirar esta rama del borrador','','quiet bad full'):''):btn('removeNode','Quitar ficha',sel,'quiet bad full'));
@@ -178,6 +184,7 @@ function update(e){
  let el=e.target,key=el.dataset.field,filter=el.dataset.filter;
  if(!key&&!filter)return;
  let i=el.closest('.option')?.dataset.i;
+ if((key==='gesture'||key==='mood')&&e.type!=='focusin')ensure();
  let obj=i==null?item():item().options[i];
  if(e.type==='focusin'){snapshot();return}
  expanded=i==null?-1:Number(i);
@@ -248,11 +255,11 @@ function scene(){
   if(!visible(o))return '';
   const check=rollCheck(o);
   const tag=o.skill?`[${data.skills[o.skill].split(' (')[0]}${check.chance==null?'':' '+check.chance+'%'}] `:'';
-  return btn('try',esc(tag+o.es),i);
+  return btn('try',esc(tone(o)+tag+o.es),i);
  }).join('');
  $('#stage').innerHTML=`<div class="eyebrow">${esc(page().speaker||page().owner)}</div>
  ${sim.reading?`<div class="hint">${esc(sim.reading)}</div>`:''}
- <blockquote>${esc(n.id==='root'?page().es:n.es)}</blockquote>`+opts+
+ <div class="hint">${esc(tone(n))}${esc(data.gestures[n.gesture||"auto"])}</div><blockquote>${esc(n.id==='root'?page().es:n.es)}</blockquote>`+opts+
  (!opts?'<p><small>No hay respuestas propias para este perfil.</small></p>':'')+
  (sim.node==='root'?nativeButtons(page()):'')+
  (sim.node!=='root'?btn('home','↩ Volver a la conversación'):'');
@@ -294,7 +301,49 @@ function loadTranslations(batch){
 function begin(){
  sim={race:'human',stats:{charisma:0,empathy:0,insight:0,eloquence:0},social:false,rolls:{},node:'root',factions:[],reading:''};preview();
 }
+function daily(index=0){
+ const g=doc.ambient[index],kinds={any:'Conversación',table:'En la mesa',greeting:'Al usar un civil',pass:'Al pasar'};
+ let list=doc.ambient.map((b,i)=>'<option value="'+i+'"'+(i===index?' selected':'')+'>'+esc(kinds[b.kind]+' · '+(b.topic && b.topic!=='always'?data.topics[b.topic]+' · ':'')+(b.lines[0].es||'Nueva frase'))+'</option>').join('');
+ let panel='<select id="chooseDay">'+list+'</select><p>'+btn('newDay','＋ Conversación','any')+btn('newDay','＋ Mesa','table')+btn('newDay','＋ Al usar','greeting')+btn('newDay','＋ Al pasar','pass')+'</p>';
+ if(g){
+  if(['any','table'].includes(g.kind)){
+   const options=Object.fromEntries(Object.entries(data.topics).filter(([key])=>g.kind==='table'?key!=='plaza':!data.cardTopics.includes(key)));
+   panel+='<label>Cuándo se escucha<select id="dayTopic">'+optList(options,g.topic||'always')+'</select></label>';
+   if(['food','water'].includes(g.topic))panel+='<p>Usá [precio] en ambos idiomas para mostrar el precio actual en cobres. Requiere mercadería a la venta cerca.</p>';
+   if(data.cardTopics.includes(g.topic))panel+='<p>Partida entre civiles. Usá [puntos] para el tanteador de quien habla y [rival] para el de su contrincante. A habla primero.</p>';
+  }
+  panel+=g.lines.map((r,j)=>'<fieldset><legend>'+ (['greeting','pass'].includes(g.kind)?'Civil':(j%2?'B':'A'))+'</legend>'+
+   '<label>Estado de ánimo<select data-day="'+j+'" data-part="mood">'+optList(data.moods,r.mood||'auto')+'</select></label>'+
+   '<label>Gesto<select data-day="'+j+'" data-part="gesture">'+optList(Object.fromEntries(Object.entries(data.gestures).filter(([k])=>g.kind==='pass'?['auto','wave','yes'].includes(k):k!=='slam'||g.kind==='table')),r.gesture||'auto')+'</select></label>'+
+   ['es','en'].map(l=>'<label>'+(l==='es'?'Español':'Inglés')+'<textarea data-day="'+j+'" data-part="'+l+'">'+esc(r[l])+'</textarea></label>').join('')+'</fieldset>').join('');
+  if(!['greeting','pass'].includes(g.kind))panel+=btn('moreDay','＋ Turno',index)+(g.lines.length>2?btn('lessDay','Quitar último turno',index):'');
+  panel+=btn('dropDay','Quitar intercambio',index,'quiet bad');
+ }
+ modal('Vida cotidiana',panel+'<p>Los cambios se guardan en el borrador. Usá Aplicar al proyecto para incorporarlos.</p>');
+ $('#chooseDay').onchange=e=>daily(Number(e.target.value));
+ if($('#dayTopic'))$('#dayTopic').onchange=e=>{snapshot();g.topic=e.target.value;changed();daily(index)};
+ all('[data-day]').forEach(el=>{
+  el.onfocus=snapshot;
+  el.oninput=()=>{
+   const r=g.lines[Number(el.dataset.day)],p=el.dataset.part;
+   if(p==='es'&&r.es!==el.value){r.en='';el.closest('fieldset').querySelector('[data-part="en"]').value=''}
+   r[p]=el.value;changed();
+  }
+ });
+}
 async function action(a,k){
+ if(a==='daily')return daily();
+ if(['newDay','moreDay','lessDay','dropDay'].includes(a)){
+  const line=()=>({id:id(),es:'',en:'',gesture:'auto'});
+  let index=Number(k);
+  edit(()=>{
+   if(a==='newDay')index=doc.ambient.push({kind:k,lines:['greeting','pass'].includes(k)?[line()]:[line(),line()]})-1;
+   if(a==='moreDay')doc.ambient[index].lines.push(line());
+   if(a==='lessDay')doc.ambient[index].lines.pop();
+   if(a==='dropDay'){doc.ambient.splice(index,1);index=Math.max(0,index-1)}
+  },false);
+  return daily(index);
+ }
  if(busy)return;
  if(a==='newScene')sceneDialog();
  if(a==='makeScene'){
@@ -340,9 +389,9 @@ async function action(a,k){
   begin();
  }
  if(a==='apply'){
-  if(doc.branches.some(b=>b.loose)&&doc.branches.every(b=>b.loose))throw Error('Enlazá una conversación con el juego antes de aplicar.');
-  await request('check',false,{schema:1,branches:doc.branches.filter(b=>!b.loose)});
-  modal('Aplicar al proyecto',`<p>Se integrarán <b>${doc.branches.filter(b=>!b.loose).length} ramas</b> a los archivos de desarrollo. Quedará una copia de seguridad antes del cambio. Las conversaciones sin enlazar siguen en el borrador.</p>
+  if(doc.branches.some(b=>b.loose)&&doc.branches.every(b=>b.loose)&&JSON.stringify(doc.ambient)===JSON.stringify(data.applied.ambient))throw Error('Enlazá una conversación con el juego antes de aplicar.');
+  await request('check',false,{schema:1,ambient:doc.ambient,branches:doc.branches.filter(b=>!b.loose)});
+  modal('Aplicar al proyecto',`<p>Se integrarán los intercambios de Vida cotidiana y <b>${doc.branches.filter(b=>!b.loose).length} ramas</b> a los archivos de desarrollo. Quedará una copia de seguridad antes del cambio. Las conversaciones sin enlazar siguen en el borrador.</p>
   <p>Textos pendientes de traducción al inglés: ${pending().length}. Se usará el español mientras falte su traducción.</p>
   <p>Los cambios se verán al volver a compilar el juego. No se modifica el launcher ni la edición pública.</p>
   ${btn('publish','Confirmar y aplicar','','primary')} ${btn('close','Cancelar')}`);
@@ -366,7 +415,7 @@ async function action(a,k){
   modal('Lote preparado','<p>Las frases pendientes están en <b>dialogue_drafts/english.json</b>. Ya podés pedirme que las traduzca.</p>');
  }
  if(a==='reset'&&confirm('¿Recuperar la última versión aplicada al proyecto?')){
-  $('#modal').close();edit(()=>{doc={schema:1,branches:[...doc.branches.filter(b=>b.loose),...structuredClone(data.applied.branches)]};sel='root';expanded=-1});
+  $('#modal').close();edit(()=>{doc={schema:1,ambient:structuredClone(data.applied.ambient),branches:[...doc.branches.filter(b=>b.loose),...structuredClone(data.applied.branches)]};sel='root';expanded=-1});
  }
  if(a==='export'){
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
@@ -388,7 +437,7 @@ async function changeModal(e){
   else{
    await request('check',false,input);
    if(!confirm('¿Reemplazar el borrador abierto por el importado?'))return;
-   edit(()=>{doc=input;sel='root';expanded=-1;anchor=input.branches[0]?.anchor||anchor});
+   edit(()=>{doc={ambient:structuredClone(data.applied.ambient),...input};sel='root';expanded=-1;anchor=input.branches[0]?.anchor||anchor});
   }
   $('#modal').close();message('Importación completada.');return;
  }

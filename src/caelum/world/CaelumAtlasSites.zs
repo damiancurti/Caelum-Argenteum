@@ -116,6 +116,7 @@ class CaelumAtlasSite : Actor
         let user=CaelumPlayer(activator);
         if(!CaelumPlayerAuthority.CanMutate(user) || !CaelumUseGeometry.AimedAt(user,self))return false;
         let journal=Journal();if(journal==null)return false;
+        if(self is "CaelumAtlasWitness")CaelumSocialWorld.Greet(user,self);
         int sheet=args[0],kind=args[1];
         CaelumPoiKnowledge.Record(user,String.Format("atlas-%d-%d",sheet,args[2]),
             CaelumPoiData.ROOM,"CA_ATLAS_LANDMARK",Pos);

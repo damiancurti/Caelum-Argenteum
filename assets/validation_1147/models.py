@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 
 import poses as sheet
-from motion import BONE, CARDS, CURL, TIPS, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
+from motion import LEFT_CURL, LEFT_THUMB, LEFT_TIP, BONE, CARDS, CURL, TIPS, INDEX, LONG_INDEX, LONG_ARM, LONG_CURL, LONG_THUMB, THUMB, JOINTS, MODELS, ROOT, SOURCE, encode_iqm, read_rig
 from character_mesh_frames import read_model
 
 PRIVATE = "models/caelum/rehearsal/"
@@ -32,6 +32,12 @@ def fit(body,part,beak=False):
         ids[106:144,0] = INDEX
         ids[144:258,0] = CURL
         ids[258:300,0] = THUMB
+        ids[406:558,0] = LEFT_CURL
+        ids[558:600,0] = LEFT_THUMB
+        hinge = sheet.FINGER[2]-sheet.TIP_DISTANCE
+        end = np.rint(255*np.clip(hinge+.5-points[406:558,2],0,1)).astype("u1")
+        ids[406:558,1] = LEFT_TIP
+        weights[406:558,0],weights[406:558,1] = 255-end,end
     if part=="shirt":
         # Stock cuffs also follow the hand. Decouple their twist from the palm
         # and pin the sleeve loops near the wrist and elbow to the two links.
@@ -78,12 +84,12 @@ def resident(files,name):
         ids,w = rigid(len(mesh.uv),BONE["chest"])
         ids[mesh.positions[0][:,2]<103,0] = BONE["pelvis"]
         return ids,w
-    if name=="Palomo":
+    if name=="Palomo" or name.startswith("Prisoner"):
         layers = original
-        support.extend([rigid(len(s.uv),BONE["head"]) for s in original[5:7]])
-        support.append(costume(original[-1]))
+        for i,s in enumerate(original[5:]):
+            support.append(rigid(len(s.uv),BONE["head"]) if i==0 or (i==1 and body!=8) else costume(s))
         for layer in layers:
-            layer.shader = "models/caelum/residents/palomo.png"
+            layer.shader = f"models/caelum/residents/{stem}.png"
     else:
         layers = read_model((MODELS/f"cast/{stem}.md3").read_bytes())
         unarmed = original[:5]+original[6+int(row[4] is not None):]
@@ -139,15 +145,19 @@ def quad(vertices):
                            faces=np.array([[0,1,2],[0,2,3]]))
 
 
-def props(files):
+def furniture(boxes):
     # Seat height follows the underside of the seated trousers in frame 122.
     pieces = []
-    for center,size in sheet.STOOL:
+    for center,size in boxes:
         for axis in range(3):
             for sign in (-1,1):
                 corners = np.roll([[sign,-1,-1],[sign,1,-1],[sign,1,1],[sign,-1,1]],axis,axis=1)
                 pieces.append(quad(corners*size*.5+center-SOURCE["seat"][1][BONE["pelvis"]]))
-    files[PRIVATE+"seat.iqm"] = encode_iqm(pieces,*rigid(len(pieces)*4,BONE["pelvis"]),JOINTS)
+    return encode_iqm(pieces,*rigid(len(pieces)*4,BONE["pelvis"]),JOINTS)
+
+
+def props(files):
+    files[PRIVATE+"seat.iqm"] = furniture(sheet.STOOL)
     slots = [(PRIVATE+"seat.iqm","models/caelum/world/mate/wood.png")]
     for side,names in ((-1,sheet.CARD_FACES),(1,["back"])):
         for i,name in enumerate(names):
@@ -160,8 +170,8 @@ def props(files):
     return slots
 
 
-def figures(files):
-    looks = {name:resident(files,name) for name in sheet.CAST}
+def figures(files,cast=sheet.CAST):
+    looks = {name:resident(files,name) for name in cast}
     for i,family in enumerate(sheet.FAMILIES):
         for sex in range(2):
             looks[family+(" / F" if sex else " / M")] = player(files,i*2+sex)

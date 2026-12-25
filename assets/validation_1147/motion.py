@@ -17,7 +17,7 @@ from player_iqm import encode_iqm
 
 
 @lru_cache(None)
-def read_rig(stem):
+def read_rig(stem, sample_index=sheet.SIT_FRAME):
     """Read only the flat IQM2 subset written by player_iqm."""
     raw = (MODELS / "rig" / (stem + ".iqm")).read_bytes()
     header = struct.unpack_from("<27I", raw, 16)
@@ -38,7 +38,7 @@ def read_rig(stem):
         assert header[20] == len(names)*7
         poses = np.array([struct.unpack_from("<iI20f", raw, header[16]+88*i) for i in range(len(names))])
         assert (poses[:,1] == 127).all()
-        frame = np.frombuffer(raw, "<u2", header[20], header[21] + 2*sheet.SIT_FRAME*header[20])
+        frame = np.frombuffer(raw, "<u2", header[20], header[21] + 2*sample_index*header[20])
         channels = poses[:,2:9] + frame.reshape(-1,7)*poses[:,12:19]
         arrays["seat"] = Rotation.from_quat(channels[:,3:]).as_matrix(), channels[:,:3]
     return mesh, arrays, names
@@ -55,6 +55,7 @@ INDEX, LONG_INDEX = BONE["singleforeR"],BONE["bowhandR"]
 LONG_CURL, LONG_THUMB = BONE["bowarmR"],BONE["bowforeR"]
 TIPS = {CURL:BONE["widearmL"], INDEX:BONE["wideforeL"],
         LONG_CURL:BONE["closearmL"], LONG_INDEX:BONE["closeforeL"]}
+LEFT_CURL, LEFT_THUMB, LEFT_TIP = [BONE[k] for k in ("bowarmL","bowforeL","bowhandL")]
 LEGS = [BONE[limb+side] for side in "LR" for limb in ("thigh","shin","foot")]
 EYE = np.eye(3)
 
@@ -117,8 +118,8 @@ def reach(sign,hand,lift,long=False):
 
 def key(name,seated):
     right,left,*extra = sheet.POSES[name]
-    head,pitch,lift,grip,index = extra + [(),0,0,0,0][len(extra):]
-    angles = np.array([*(head or (0,0,0)),pitch,lift,grip,index],float)
+    head,pitch,lift,grip,index,other = extra + [(),0,0,0,0,0][len(extra):]
+    angles = np.array([*(head or (0,0,0)),pitch,lift,grip,index,other],float)
     arms = [reach(s,h or ("lap" if seated else ""),lift) for s,h in ((-1,right),(1,left))]
     arms.append(reach(-1,right or ("lap" if seated else ""),lift,True))
     return angles,arms
@@ -139,7 +140,7 @@ def sample(keys,t,seated):
 
 def pose(keys,t,seated):
     values,arms = sample(keys,t,seated)
-    roll,nod,turn,pitch,lift,fist,index = values
+    roll,nod,turn,pitch,lift,fist,index,other = values
     rot = np.tile(EYE,(len(JOINTS),1,1))
     pos = np.zeros((len(JOINTS),3))
     if seated:
@@ -180,6 +181,17 @@ def pose(keys,t,seated):
                 tip = TIPS[joint]
                 rot[tip] = rot[joint]@euler(x=sheet.TIP_BEND*amount)
                 pos[tip] = pos[joint]+(rot[joint]-rot[tip])@hinge
+        if side=="L":
+            # The left grip is independent. Cards and earlier one-hand cues keep an open palm.
+            mirror = np.array([1,-1,1])
+            pivot = np.array(sheet.FINGER)*mirror
+            for n,anchor,bend in ((LEFT_CURL,pivot,euler(x=-sheet.KNUCKLE_BEND*other)),
+                                  (LEFT_THUMB,np.array(sheet.THUMB)*mirror,euler(x=-42*other,y=67*other))):
+                rot[n] = torso@hand@bend
+                pos[n] = origin + torso@(palm+hand@(anchor-c)) - rot[n]@anchor
+            hinge = pivot-[0,0,sheet.TIP_DISTANCE]
+            rot[LEFT_TIP] = rot[LEFT_CURL]@euler(x=-sheet.TIP_BEND*other)
+            pos[LEFT_TIP] = pos[LEFT_CURL]+(rot[LEFT_CURL]-rot[LEFT_TIP])@hinge
         if side=="X":
             continue
         # Two cards are fanned in the left hand. The third travels with the right.

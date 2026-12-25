@@ -321,7 +321,7 @@ class CaelumCityMerchant : Actor
         if((user.player.cmd.buttons&BT_USE)==0 || user.FolkloreInteractionUseLatched)return true;
         user.FolkloreInteractionUseLatched=true;user.FolkloreInteractionReleaseGuardTics=0;
         CaelumPoiKnowledge.RecordUse(user,self,CaelumPoiData.MERCHANT);
-        CaelumCityTradeSession.Open(user,self);return true;
+        CaelumCityTradeSession.Open(user,self);CaelumSocialWorld.Greet(user,self);return true;
     }
 
     Default
