@@ -8,7 +8,7 @@ The author can compare gestures standing and seated in a private GZDoom room. Di
 
 ## 5.18.121 - Dialogue authoring (#1145)
 
-The development editor adds branching choices to existing conversations without changing campaign events. The author writes the Spanish lines and sets restrictions and destinations. The manual review is pending. The last public game release is [5.18.120](https://github.com/damiancurti/Caelum-Argenteum/releases/tag/v5.18.120). The editor is a repository tool.
+The development editor adds branching choices to existing conversations without changing campaign events. The author writes the Spanish lines and sets restrictions and destinations. The author accepted the editor workflow in CA1145-01 on 2026-12-25. The editor is a repository tool. The portable game includes support for authored branches and keeps the existing story.
 
 ## 5.18.110 - Character materials (#1121)
 

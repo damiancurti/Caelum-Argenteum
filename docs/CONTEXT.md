@@ -4,7 +4,7 @@ Documentation version: **5.18.122** - 2026-12-25.
 
 #1147 gesture room accepted. See ASSETS.
 
-#1145 adds a local dialogue editor. See SYSTEMS. CA1145-01 pending.
+#1145 dialogue editor accepted. See SYSTEMS.
 
 On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 
