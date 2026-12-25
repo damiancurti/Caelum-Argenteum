@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.123** - 2026-12-25.
+
+## 5.18.123 - Social life and dialogue tone (#1149)
+
+On 2026-12-25 the author requested seated strikes, explicit kisses, contextual acting, editable everyday conversation, walking pairs, solo greetings and moods on both sides of a conversation. They selected up to 24 walkers shared across players, two diners per nearby fixed table with at least six free chairs, a 15 to 30 second chat interval, overhead captions, line of sight and shelter during the siege.
+
+The private pose review covered 90 captures and 19 appearances. Thirteen editor tests passed, including independent cues on native pages sharing a LANGUAGE key. An isolated Edge draft retained separate moods for speaker and reply through save, reload and simulation. GZDoom 4.14.2 showed seated exchanges, a walking conversation, a passing greeting and guard and merchant gestures. The native Ronnie conversation attached a temporary figure and restored the original model on leaving. An initial invalid fixture set the siege flag without deploying cannons and failed. Using the real deployment entry point instead left no active pedestrians after 180 tics at the tested Barracas entrance. The Buenos Aires check saw a moving pair. The final Barracas run retired all 16 nearby pedestrians by the same checkpoint. An isolated acting direction for Ronnie produced the laugh gesture on native page 56. The variation exists only in the private test.
+
+An earlier MAP01 save initially loaded without the new event handler. GZDoom restores the saved list. The corrected code uses revision 1 of a field on the existing house hub handler. A 5.18.120 mansion save loaded, created and serialized its social state and reloaded in another process. Character modules, rest motion, localization, dialogue assembly and documentation checks passed. All 96 generated runtime files matched on regeneration. The full validator still reports the same 28 historical inventory provenance mismatches across four unchanged files recorded in 5.18.121. These are isolated checks. Author confirmation of CA1149-01 is pending.
 
 ## 5.18.122 - Compare social gestures standing and seated (#1147)
 

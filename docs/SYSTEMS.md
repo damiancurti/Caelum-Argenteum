@@ -1,6 +1,18 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.123** - 2026-12-25.
+
+## 5.18.123 - Everyday conversations and tone (#1149)
+
+In the local editor, select **Estado de ánimo** on a speaker card, a player reply or an everyday line. **Probar** shows both tones. A manual gesture takes priority over the NPC mood. Automatic gestures use the mood and otherwise the text. Player tone is an authoring and preview note. It changes neither skill checks nor quest state. A kiss requires explicit selection. A table strike requires a seated actor facing a fixed table at the correct distance. Else it becomes a speaking gesture. A folded pose holds through subsequent nods and head shakes until replaced or released.
+
+Open **Vida cotidiana** to edit Spanish and English exchanges, change gestures and moods, or add turns. Speakers alternate. The four categories cover general chat, table chat, direct responses to use and passing greetings. The latter are one line and use a wave or a nod. NPCs do not start new quests or grant items. The same draft, translation, backup and apply workflow covers these entries in the optional schema 1 ambient list. Old drafts inherit the applied list. Run python -B build_dialogue_index.py build after changing dialogue sources or LANGUAGE.
+
+The map schedules one nearby exchange after 15 to 30 seconds, with a new interval after the pair finishes or is interrupted. A solo walker may briefly greet a nearby passerby without stopping. Direct use takes priority. Captions follow the current speaker, with per-viewer sight and distance checks. Combat, deployment, interaction, distance or loss of sight can end an exchange. Native menu gestures change only the visual body. The original speaker keeps its own interaction, inventory, collision and state.
+
+The shared maximum is 24 nearby walkers per city across players. Barracas uses current home approaches. Buenos Aires uses the axes of its six-block street plan. Walkers have no combat roster entries. Deployment sends the Barracas pedestrians back toward their entrances and retires them at the transition to the separate interior. The system does not simulate a crowd on an unloaded house map. One extra pair of diners may sit on stools at each nearby fixed table with at least six chairs free. They leave the actual chairs, meals and player-built furniture to players. Fewer than six free chairs release the pair.
+
+Editable presentation data live in CaelumDailyRules.zs. Nearby searches use eight times the interaction reach for the audience and four times for the pair, with line of sight. Each line gets a second plus the longer translation at 16 characters per second, or at least its gesture length. A named random stream isolates social scheduling. The existing house hub handler owns one per-map social state. Revision 1 initializes it on demand, including in a map saved before this feature. No player, mission or inventory schema changed. Page directions use the node's position in the authoritative conversation index. This keeps pages that reuse a translated phrase independent. Authored subpages have their own identifiers.
 
 ## 5.18.121 - Authoring NPC options and social checks (#1145)
 
@@ -10,7 +22,7 @@ The preview uses test values and only follows authored choices. Race matches any
 
 For a lie or true statement the author selects Insight, enters a minimum and explicitly labels the statement. Equality passes. Success reveals the label only to the reader. Failure is inconclusive and uses the failure link. Neither the opponent's attributes nor a card-game roll enters this comparison. Additional raw attribute tests compare fixed minima.
 
-Drafts, backups and pending English batches stay under `dialogue_drafts/` outside the game. Export a batch and ask Codex to supply English in the en fields without changing IDs or Spanish. Choose Cargar lote traducido to load the translated file from the same folder or select another file. Import checks both fields and rejects stale translations. Editing Spanish invalidates that line's English. Untranslated lines display Spanish. Applying updates only linked branches. The source of truth is `src/dialogues/branches.json`. The editor stages a fresh LANGUAGE suffix, native dialogue, localization indexes and CaelumAuthoredData. It checks them before replacing changed files, with a backup and rollback on write errors. Rebuild the development package to play. No public upload occurs.
+Drafts, backups and pending English batches stay under `dialogue_drafts/` outside the game. Export a batch and ask Codex to supply English in the en fields without changing IDs or Spanish. Choose Cargar lote traducido to load the translated file from the same folder or select another file. Import checks both fields and rejects stale translations. Editing Spanish invalidates that line's English. Untranslated lines display Spanish. Applying publishes linked branches and the everyday exchange list. The source of truth is `src/dialogues/branches.json`. The editor stages a fresh LANGUAGE suffix, native dialogue, localization indexes and CaelumAuthoredData. It checks them before replacing changed files, with a backup and rollback on write errors. Rebuild the development package to play. No public upload occurs.
 
 ## 5.18.120 - Cap simultaneous siege combatants at 500 and activate dense simulation at 200 (#1143)
 

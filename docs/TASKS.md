@@ -1,10 +1,14 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.123** - 2026-12-25.
+
+## 5.18.123 - Review social activity (#1149)
+
+Review CA1149-01 in the private room and the two cities. Check the editor, table contact, walking and sight lines. Multiplayer presentation still needs a separate playthrough. The old MAP01 load and resave test is recorded in HISTORY. Keep the release pending author confirmation.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 
-The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. Dialogue placement is a separate design decision.
+The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. The follow-up placement decision is recorded under #1149.
 
 ## 5.18.121 - Dialogue editor (#1145)
 

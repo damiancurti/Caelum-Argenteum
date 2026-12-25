@@ -1,10 +1,14 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.123** - 2026-12-25.
+
+## 5.18.123 - Civilian life and conversational gestures (#1149)
+
+The approved rehearsal now supplies poses for conversations. The editor also covers everyday exchanges, NPC moods and player reply tones. Barracas and Buenos Aires have nearby walkers. Fixed dining rooms can host a pair. CA1149-01 awaits author review. The 500-combatant limit and siege rules are unchanged.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 
-The author can compare gestures standing and seated in a private GZDoom room. Dialogue placement and use in the campaign remain open. The author accepted the visual review in CA1147-01 on 2026-12-25.
+The author can compare gestures standing and seated in a private GZDoom room. The original review covered only that room. The author accepted the visual review in CA1147-01 on 2026-12-25.
 
 ## 5.18.121 - Dialogue authoring (#1145)
 
