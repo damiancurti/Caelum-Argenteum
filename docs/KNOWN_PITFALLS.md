@@ -4,6 +4,14 @@ Status: integrated engineering register (issue #22, patch 4.36.1b).
 Prepared: 2026-09-23. Inherits the project's release after integration.
 Inspected baseline: `1dc390576fa330d37ff543526fc7e69a397fc28f` (PR #7).
 
+## CA-KP-296 - Check archive offsets when unrelated sprites disappear
+
+Status/evidence: ENGINE-VERIFIED, #1155 / 5.18.126. Windows 11, GZDoom 4.14.2, 2026-12-26.
+
+The first standalone test put 2,166,292,227 bytes in the IPK3. The ZIP directory listed the missing sofa, Rulo, Ronnie and vehicle images, but their local headers were past byte 2,147,483,647. The engine logged 230 script warnings and failed to display unrelated actors. The room and inventory probes still ran. Checking their exit status alone missed the issue.
+
+Keep each of the three files under 2 GiB. Moving the folktales directory to the existing art pack reduced the test IPK3 to 2,077,138,809 bytes with identical source assets. The 230 warnings disappeared in both the MAP01 and chase tests. Recheck the actual engine log for unknown patches and missing frames. The [native probe](../assets/validation_1155/check.py) accepts a current IPK3 through `--game` for this purpose.
+
 ## CA-KP-294 - Verify the worker view and the model selected at spawn
 
 Status/evidence: ENGINE-VERIFIED, #1141 / 5.18.119. Local GZDoom 4.14.2 build, Vulkan on Windows 11, 2026-12-24. See the [native counters](../assets/validation_1141/urban.csv) and [renderer patch](../assets/validation_1141/city-render.patch).

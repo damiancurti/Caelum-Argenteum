@@ -12,3 +12,10 @@ Prerequisites: Windows development checkout and the standalone test installation
 2. Review all 58 entries with Up and Down. Rotate with Left and Right. Use M to return to Mikilo. Identify requested corrections by entry number, local tradition and visible feature.
 3. In a development build check the encounter on the side route in El pueblo de la quebrada with an untriggered site journal.
 Expected: The canine half face, wool and iron gloves, rooster feet and feathered tail remain attached. The gallery distinguishes traditional descriptions from model choices, flags uncertain accounts and wraps through all entries. The encounter uses the revised model and still triggers normally.
+
+CA1155-01 | 5.18.126 | #1155 | Folklore, adult silhouettes and the pipe
+Prerequisites: Windows development checkout with the test installation described in ASSETS. Use a separate development profile for the mansion.
+1. Open Bestiario 3D.cmd. Inspect 01, 06, 10 through 15, 28, 29, 38, 51, 56 and 57. Use arrows, Enter and Space to review the profile, back, motion and attack.
+2. Use B for seven adult pairs, A for armour, S for seated smoking, arrows to rotate, P twice for the pipe and R to return. Compare the creation menu, merchants and residents in a development build.
+3. In MAP01 approach the end of the ground floor dining table near the dishes. Collect the 50 g pipe, activate it standing and seated, then save and reload. Check the inventory and table.
+Expected: The fourteen traits match the review panel. Clothes follow each body and the arms and equipment stay attached. The reusable pipe reaches the mouth, remains a single item and changes no stats. Reloading does not seed another pipe.
