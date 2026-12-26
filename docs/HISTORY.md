@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
+
+## 5.18.125 - Mikilo and the folklore comparison (#1153, 2026-12-26)
+
+The author requested a canine half face, bird feet and mismatched gloves after reviewing the earlier Mikilo. The revised model preserves the encounter and all 23 pose and 16 attack frames. The gallery includes the previous model and covers all 58 entries. The other 57 designs remain unchanged.
+
+Static checks verified catalogue and actor generation, duende and guardian exports, regional material chains and portrait provenance. A second generation reproduced all 48 compared assets byte for byte. An isolated GZDoom 4.14.2 test started the real CAAT33 encounter and captured the revised CaelumBestiary009. The private room cycled through 58 entries, wrapped to the first and captured 66 views, including both Mikilos, movement, attack and rotation. CA1153-01 and CA1149-01 await the author. These targeted checks do not resolve the previously reported inventory fingerprints.
 
 ## 5.18.124 - Resolve Mikilo’s bestiary models (#1151, 2026-12-26)
 
