@@ -4,7 +4,7 @@ Documentation version: **5.18.128** - 2026-12-26.
 
 ## 5.18.128 - Review Selene (#1158)
 
-CA1158-01 covers the queen beside an adult Caelith, her lunar skin and corruption, the central two-handed grip and the spinning sweep. Keep the campaign encounter pending and carry forward CA1149-01, CA1153-01, CA1155-01 and CA1157-01.
+The author approved Selene’s visual design. CA1158-01 now covers only the grip and trailing hem in motion. Keep the campaign encounter pending and carry forward CA1149-01, CA1153-01, CA1155-01 and CA1157-01.
 
 ## 5.18.127 - Evasion review (#1157)
 
