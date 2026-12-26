@@ -7,11 +7,12 @@
     "mikilo": {
       "catalogue_id": "CA-FOLK-009",
       "actor": "CaelumBestiary009",
-      "design": "assets/source/art/duendes_690/mikilo.json",
+      "design": "assets/source/art/mikilo_1153/mikilo.json",
       "reference": "assets/source/bestiary_453/imagenes/03_Duendes_demonios/09_mikilo.png",
       "textures": {
         "face": "assets/source/art/bestiary_portraits_980/materials/duendes_690/mikilo-face.png",
-        "atlas": "assets/source/art/duendes_690/materials.png"
+        "atlas": "assets/source/art/duendes_690/materials.png",
+        "detail": "assets/source/art/mikilo_1153/mikilo-plumage.png"
       }
     },
     "coquena": {
@@ -975,7 +976,10 @@
     "assets/source/art/duendes_690/coquena-face-PROMPT.json": "8dabeb3f31e90fccb69e0f1184546577f4f254736581ae5642edc0f8fa017a82",
     "assets/source/art/duendes_690/materials-PROMPT.json": "74d898e322ba2f9bf8200a92d10f41a795da02068ca86b307d576c8771ad18d2",
     "assets/source/art/bestiary_portraits_980/materials/duendes_690/mikilo-face.png": "df43382a72c62ccc6acf4d77431fa1beefc1e42951c1f5a7f5418aba4a0ba941",
-    "assets/source/art/bestiary_portraits_980/materials/duendes_690/coquena-face.png": "be3283080558380164f7c3eda47ec67e608ec5ea06fd869607ae4a09a2dbb732"
+    "assets/source/art/bestiary_portraits_980/materials/duendes_690/coquena-face.png": "be3283080558380164f7c3eda47ec67e608ec5ea06fd869607ae4a09a2dbb732",
+    "assets/generators/sculpt_mikilo.py": "2a1518bd98a3c5ea6d7ae6c12f479cb0846e4bee97c3e75b893b8a55df785014",
+    "assets/source/art/duendes_690/mikilo.json": "06e520256e6d5a7e235fbed758c051eae6bf9ea2b2b330f0774ffb71412c7e5d",
+    "assets/source/art/mikilo_1153/mikilo-plumage.png": "6ddebcf531f6070448c2f628547a8103d9403ee6424606e9948519ea8e89e7ab"
   },
   "scale_policy": "Match neutral standing art height to the unchanged provisional native Height, divide out Actor.Scale, and report every posed bound. Moving arms and nonblocking horizontal death poses may exceed native Radius, as original biped art does; no collision or gameplay reach changes. Catalogue reference heights remain unauthorised.",
   "timing_policy": "Only existing inherited sprite/frame bindings; no action, AI, state timing, saved field, spawn or loot change.",

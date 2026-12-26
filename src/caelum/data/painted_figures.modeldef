@@ -175,7 +175,7 @@ Model CaelumBestiary005 {
 Model CaelumBestiary009 {
     Path "models/caelum/folklore/duendes"
     Model 0 "mikilo.md3"
-    Scale 1.65199151302 1.65199151302 1.65199151302
+    Scale 1.65199191057 1.65199191057 1.65199191057
     CorrectPixelStretch
     FrameIndex Z093 A 0 0
     FrameIndex Z093 B 0 1
@@ -2135,7 +2135,7 @@ Model CaelumBestiary056 {
 Model CaelumBestiary009 {
     Path "models/caelum/enemy_attacks"
     Model 0 "mikilo.md3"
-    Scale 1.65199151302 1.65199151302 1.65199151302
+    Scale 1.65199191057 1.65199191057 1.65199191057
     CorrectPixelStretch
     FrameIndex Z091 A 0 0
     FrameIndex Z091 B 0 1

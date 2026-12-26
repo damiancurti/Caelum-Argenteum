@@ -35,7 +35,7 @@
   ],
   "source_sha256": {
     "assets/bestiary/REGION_PROPOSAL.json": "34218ccf0194132336c7ff04ae5c1c9d2a8c1bad488defca907fb9149a52d004",
-    "assets/source/art/guardians_698/EXPORT.json": "a1451eeb6e3736573531f13c06b761b152f6ed2ac69b6b5ea54cf5478ade28a3",
+    "assets/source/art/guardians_698/EXPORT.json": "8658a54bc633f4fd45770551264b25d91b1ee6246ca0e68f228367e7e2634a75",
     "assets/source/art/regional_gallery_682/GALLERY.json": "65485227785466d786943a70de0e5901f5071c42d27d4958ce7a886e29195fa5",
     "assets/generators/generate_cuyo_regional_materials.py": "15a7571564ff5fd556adc6b72027baa3df2bcef5410a93cce0ac6b28af3bc56e"
   },
