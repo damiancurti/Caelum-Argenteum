@@ -65,7 +65,7 @@ class CaelumTownFigure : Actor
         Piece(6,(hat?"tuck/":"")..styleName..".md3",hairSkin,id<6 || hair>0);
         String path="models/caelum/rig/town";
         String coat=String.Format("look%d",Style);
-        A_ChangeModel('None',7,path,Name(coat..".iqm"),7,path,Name(coat..".png"));
+        A_ChangeModel('None',7,path,Name(coat..(id%2?"_f.iqm":".iqm")),7,path,Name(coat..".png"));
         if(weapon>0)
         {
             int tier=1+(weapon-1)%3;

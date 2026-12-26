@@ -1784,3 +1784,12 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/caelum/data/CaelumSocialMesh.zs text eol=lf
 /src/caelum/data/social.modeldef text eol=lf
 /src/models/caelum/social/** -text -diff
+
+# Fitted adult garments, folklore models and private verification (#1155).
+/assets/validation_1155/** text eol=lf
+/src/models/caelum/folktales/** binary
+/src/models/caelum/**/*.iqm binary
+/src/models/caelum/**/*.md3 binary
+/src/caelum/data/folktales*.modeldef text eol=lf
+/src/caelum/data/pipe.modeldef text eol=lf
+/src/graphics/caelum/icons/pipe*.png binary
