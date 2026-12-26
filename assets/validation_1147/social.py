@@ -1,9 +1,14 @@
 """Export compact gameplay clips from the reviewed social performance bank."""
 import re
+import sys
 import models
 from motion import (BONE, LEGS, LEFT_CURL, LEFT_THUMB, LEFT_TIP, CURL, INDEX, JOINTS, LONG_ARM, LONG_CURL, LONG_INDEX,
                     LONG_THUMB, REFERENCE, ROOT, SOURCE, THUMB, TIPS, encode_iqm,
                     euler, np, pose, read_rig, sheet)
+
+sys.path.insert(0,str(ROOT/"assets/validation_1155"))
+import smoking
+smoking.register(sheet)
 
 CAST = (*sheet.CAST, 'PrisonerUnitario', 'PrisonerFederal', 'PrisonerBestia', 'PrisonerTarot')
 SRC = ROOT / 'src'
@@ -27,6 +32,8 @@ def animation():
                 idx = sheet.NOD[k] if name=='yes' else sheet.SHAKE[k] if name=='no' else 0
                 r[BONE['head']] = face @ euler(0,*sheet.HEAD[idx])
                 v[BONE['head']] = neck - r[BONE['head']] @ sheet.THROAT
+                if cue=='smoke':
+                    smoking.pose(r,v,sheet,BONE,models.CARDS[2],euler)
                 rotations.append(r)
                 translations.append(v)
         if not seated:
@@ -100,6 +107,9 @@ def export():
     finally:
         models.PRIVATE = previous
     files[FOLDER+'motion.iqm'],half,starts,lengths = animation()
+    smoking_index = list(sheet.CLIPS).index("smoke")
+    lines = smoking.prop(files,models,JOINTS,models.CARDS[2],encode_iqm)
+    smoking.save_motion(files,lines,starts[smoking_index],half,lengths[smoking_index])
     definition = ['Model CaelumSocialBody {',f'Path "{FOLDER[:-1]}"',
                   'CorrectPixelStretch ModelsAreAttachments DontCullBackFaces NoInterpolation']
     definition.extend(f'Model {i} "players/b0_shirt.iqm"' for i in range(count))

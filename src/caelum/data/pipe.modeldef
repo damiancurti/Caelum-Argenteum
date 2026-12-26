@@ -1,0 +1,166 @@
+Model CaelumPlayer {
+    Path "models/caelum/social"
+    CorrectPixelStretch ModelsAreAttachments DontCullBackFaces NoInterpolation
+    Model 0 "players/b0_shirt.iqm"
+    Model 1 "players/b0_shirt.iqm"
+    Model 2 "players/b0_shirt.iqm"
+    Model 3 "players/b0_shirt.iqm"
+    Model 4 "players/b0_shirt.iqm"
+    Model 5 "players/b0_shirt.iqm"
+    Model 6 "players/b0_shirt.iqm"
+    Model 7 "players/b0_shirt.iqm"
+    Model 8 "players/b0_shirt.iqm"
+    Model 9 "players/b0_shirt.iqm"
+    Model 10 "players/b0_shirt.iqm"
+    Model 11 "players/b0_shirt.iqm"
+    Model 12 "players/b0_shirt.iqm"
+    Model 13 "players/b0_shirt.iqm"
+    Animation 0 "motion.iqm"
+    FrameIndex QP0A A 1 0
+    FrameIndex QP0A A 2 0
+    FrameIndex QP0A A 3 0
+    FrameIndex QP0A A 4 0
+    FrameIndex QP0A A 5 0
+    FrameIndex QP0A A 6 0
+    FrameIndex QP0A A 7 0
+    FrameIndex QP0A A 8 0
+    FrameIndex QP0A A 9 0
+    FrameIndex QP0A A 10 0
+    FrameIndex QP0A A 11 0
+    FrameIndex QP0A A 12 0
+    FrameIndex QP0A A 13 0
+    FrameIndex QP0A A 0 1060
+    FrameIndex QP0A B 0 1061
+    FrameIndex QP0A C 0 1062
+    FrameIndex QP0A D 0 1063
+    FrameIndex QP0A E 0 1064
+    FrameIndex QP0A F 0 1065
+    FrameIndex QP0A G 0 1066
+    FrameIndex QP0A H 0 1067
+    FrameIndex QP0A I 0 1068
+    FrameIndex QP0A J 0 1069
+    FrameIndex QP0A K 0 1070
+    FrameIndex QP0A L 0 1071
+    FrameIndex QP0A M 0 1072
+    FrameIndex QP0A N 0 1073
+    FrameIndex QP0A O 0 1074
+    FrameIndex QP0A P 0 1075
+    FrameIndex QP0A Q 0 1076
+    FrameIndex QP0A R 0 1077
+    FrameIndex QP0A S 0 1078
+    FrameIndex QP0A T 0 1079
+    FrameIndex QP0A U 0 1080
+    FrameIndex QP0A V 0 1081
+    FrameIndex QP0A W 0 1082
+    FrameIndex QP0A X 0 1083
+    FrameIndex QP0A Y 0 1084
+    FrameIndex QP0A Z 0 1085
+    FrameIndex QP0B A 0 1086
+    FrameIndex QP0B B 0 1087
+    FrameIndex QP0B C 0 1088
+    FrameIndex QP0B D 0 1089
+    FrameIndex QP0B E 0 1090
+    FrameIndex QP0B F 0 1091
+    FrameIndex QP0B G 0 1092
+    FrameIndex QP0B H 0 1093
+    FrameIndex QP0B I 0 1094
+    FrameIndex QP0B J 0 1095
+    FrameIndex QP0B K 0 1096
+    FrameIndex QP0B L 0 1097
+    FrameIndex QP0B M 0 1098
+    FrameIndex QP0B N 0 1099
+    FrameIndex QP0B O 0 1100
+    FrameIndex QP0B P 0 1101
+    FrameIndex QP0B Q 0 1102
+    FrameIndex QP0B R 0 1103
+    FrameIndex QP0B S 0 1104
+    FrameIndex QP0B T 0 1105
+    FrameIndex QP0B U 0 1106
+    FrameIndex QP0B V 0 1107
+    FrameIndex QP0B W 0 1108
+    FrameIndex QP0B X 0 1109
+    FrameIndex QP0B Y 0 1110
+    FrameIndex QP0B Z 0 1111
+    FrameIndex QP0C A 0 1112
+    FrameIndex QP0C B 0 1113
+    FrameIndex QP0C C 0 1114
+    FrameIndex QP0C D 0 1115
+    FrameIndex QP0C E 0 1116
+    FrameIndex QP0C F 0 1117
+    FrameIndex QP0C G 0 1118
+    FrameIndex QP0C H 0 1119
+    FrameIndex QP0C I 0 1120
+    FrameIndex QP0C J 0 1121
+    FrameIndex QP0C K 0 1122
+    FrameIndex QP0C L 0 1123
+    FrameIndex QP0C M 0 2218
+    FrameIndex QP0C N 0 2219
+    FrameIndex QP0C O 0 2220
+    FrameIndex QP0C P 0 2221
+    FrameIndex QP0C Q 0 2222
+    FrameIndex QP0C R 0 2223
+    FrameIndex QP0C S 0 2224
+    FrameIndex QP0C T 0 2225
+    FrameIndex QP0C U 0 2226
+    FrameIndex QP0C V 0 2227
+    FrameIndex QP0C W 0 2228
+    FrameIndex QP0C X 0 2229
+    FrameIndex QP0C Y 0 2230
+    FrameIndex QP0C Z 0 2231
+    FrameIndex QP0D A 0 2232
+    FrameIndex QP0D B 0 2233
+    FrameIndex QP0D C 0 2234
+    FrameIndex QP0D D 0 2235
+    FrameIndex QP0D E 0 2236
+    FrameIndex QP0D F 0 2237
+    FrameIndex QP0D G 0 2238
+    FrameIndex QP0D H 0 2239
+    FrameIndex QP0D I 0 2240
+    FrameIndex QP0D J 0 2241
+    FrameIndex QP0D K 0 2242
+    FrameIndex QP0D L 0 2243
+    FrameIndex QP0D M 0 2244
+    FrameIndex QP0D N 0 2245
+    FrameIndex QP0D O 0 2246
+    FrameIndex QP0D P 0 2247
+    FrameIndex QP0D Q 0 2248
+    FrameIndex QP0D R 0 2249
+    FrameIndex QP0D S 0 2250
+    FrameIndex QP0D T 0 2251
+    FrameIndex QP0D U 0 2252
+    FrameIndex QP0D V 0 2253
+    FrameIndex QP0D W 0 2254
+    FrameIndex QP0D X 0 2255
+    FrameIndex QP0D Y 0 2256
+    FrameIndex QP0D Z 0 2257
+    FrameIndex QP0E A 0 2258
+    FrameIndex QP0E B 0 2259
+    FrameIndex QP0E C 0 2260
+    FrameIndex QP0E D 0 2261
+    FrameIndex QP0E E 0 2262
+    FrameIndex QP0E F 0 2263
+    FrameIndex QP0E G 0 2264
+    FrameIndex QP0E H 0 2265
+    FrameIndex QP0E I 0 2266
+    FrameIndex QP0E J 0 2267
+    FrameIndex QP0E K 0 2268
+    FrameIndex QP0E L 0 2269
+    FrameIndex QP0E M 0 2270
+    FrameIndex QP0E N 0 2271
+    FrameIndex QP0E O 0 2272
+    FrameIndex QP0E P 0 2273
+    FrameIndex QP0E Q 0 2274
+    FrameIndex QP0E R 0 2275
+    FrameIndex QP0E S 0 2276
+    FrameIndex QP0E T 0 2277
+    FrameIndex QP0E U 0 2278
+    FrameIndex QP0E V 0 2279
+    FrameIndex QP0E W 0 2280
+    FrameIndex QP0E X 0 2281
+}
+Model CaelumSmokingPipe {
+    Path "models/caelum/folktales"
+    Model 0 "pipe.md3"
+    CorrectPixelStretch DontCullBackFaces
+    FrameIndex QPIP A 0 0
+}
