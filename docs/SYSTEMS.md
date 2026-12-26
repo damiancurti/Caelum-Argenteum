@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
+
+## 5.18.125 - Mikilo visual revision (#1153)
+
+CA-FOLK-009 keeps its existing CAAT33 trigger, body dimensions, attacks and state timing. The added claws and feathered tail are visual geometry. They do not extend reach or collision. The inspection room uses passive actors and a private configuration and save directory. It has no campaign entry point or save migration.
 
 ## 5.18.124 - Mikilo encounter (#1151)
 

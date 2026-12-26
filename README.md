@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.124.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.125.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+**Compare the 58 folklore models** with `Bestiario 3D.cmd` in the development checkout. The room opens on Mikilo. Use V to switch between the new and former model, Up and Down to change entries and Left and Right to rotate. [Gallery instructions and sources](docs/ASSETS.md#518125---folklore-gallery-and-mikilo-1153).
 
 Find [Mikilo](docs/ASSETS.md#518124---mikilo-in-the-bestiary-1151) in **El pueblo de la quebrada** on the side route in the northwest.
 

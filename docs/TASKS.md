@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
+
+## 5.18.125 - Review the folklore gallery (#1153)
+
+Use CA1153-01 to review Mikilo and identify any other models that should change by catalogue number and trait. Resolve uncertain traditions with the author before altering those designs. Keep CA1149-01 open.
 
 ## 5.18.124 - Mikilo record (#1151)
 

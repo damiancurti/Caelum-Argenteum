@@ -1,0 +1,574 @@
+{
+  "CA-FOLK-001": {
+    "tradition": "Norte argentino",
+    "label": "Relatos populares",
+    "description": "Personas de aspecto humano. En algunos relatos vuelan en escoba. En otros, la cabeza se desprende del cuerpo y sale sola por la noche.",
+    "comparison": "La mujer de pelo cano lleva vestido oscuro con guardas. No muestra escoba ni una cabeza separada.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/brujas.htm"
+    ]
+  },
+  "CA-FOLK-002": {
+    "tradition": "Noroeste argentino",
+    "label": "Tradición de la Salamanca",
+    "description": "Son personas que se reúnen en una cueva para aprender artes del diablo. El lugar y el rito las identifican mejor que la ropa. No hay un uniforme propio.",
+    "comparison": "Un hombre de barba gris, chaleco y camisa clara representa al grupo. El vestuario lo distingue de la primera ficha.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino  /  Obscura Buenos Aires",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/salam.htm",
+      "https://obscurabuenosaires.com.ar/blog/la-salamanca-cueva-diablo-santiago-del-estero/"
+    ]
+  },
+  "CA-FOLK-003": {
+    "tradition": "Litoral y tradición guaraní",
+    "label": "Variantes regionales",
+    "description": "El séptimo hijo se transforma en un perro monstruoso, con dientes desparejos, ojos rojizos y extremidades entre manos y garras. El pelaje cambia según el relato.",
+    "comparison": "Tiene cabeza de lobo, pecho claro, pantalones y postura erguida. La silueta recuerda más a un hombre lobo que a un perro.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino  /  Pueblos Originarios",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/lobison.htm",
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/luison.html"
+    ]
+  },
+  "CA-FOLK-004": {
+    "tradition": "Noroeste argentino",
+    "label": "Transformación",
+    "description": "Un hombre se revuelca sobre un cuero de «tigre» y adopta la forma del yaguareté. Conserva la inteligencia humana. La mezcla visible de ambas anatomías varía.",
+    "comparison": "El pelaje moteado y la cabeza son felinos. Camina sobre dos piernas, conserva las manos y viste pantalones.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/uturunco.htm"
+    ]
+  },
+  "CA-FOLK-005": {
+    "tradition": "Yungas y pedemonte andino",
+    "label": "Variante salteña",
+    "description": "Hombre bajo, barrigón y muy fuerte, cubierto de pelo, con manos y pies enormes. Su figura y sus gruñidos lo acercan a un oso.",
+    "comparison": "El hocico, las orejas y el pelo castaño son de oso. Los hombros son muy anchos y el abdomen sobresale poco.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/ucumar.htm"
+    ]
+  },
+  "CA-FOLK-006": {
+    "tradition": "Litoral y tradición guaraní",
+    "label": "Rasgos frecuentes",
+    "description": "Hombre bajo, robusto, moreno y velludo. Tiene los brazos muy largos y pisa sin hacer ruido. Puede llevar un sombrero de paja enorme y ropa gastada.",
+    "comparison": "El sombrero claro y la baja estatura se reconocen. Los brazos terminan a la altura de los muslos y la piel queda bastante descubierta.",
+    "credit": "Consulta   ·   Pueblos Originarios  /  Folklore del Norte Argentino",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/pombero.html",
+      "https://www.folkloredelnorte.com.ar/leyendas/pombero.htm"
+    ]
+  },
+  "CA-FOLK-007": {
+    "tradition": "Litoral y tradición guaraní",
+    "label": "Rasgos frecuentes",
+    "description": "Niño pequeño de cabello dorado y ondulado. Lleva una varita dorada, fuente de su poder, y se anuncia con un silbido.",
+    "comparison": "El pelo rubio y la vara larga están presentes. Lleva túnica corta y va descalzo. Revisá la longitud del bastón.",
+    "credit": "Consulta   ·   Pueblos Originarios  /  Folklore del Norte Argentino",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/jasy.html",
+      "https://www.folkloredelnorte.com.ar/leyendas/yasiyatere.htm"
+    ]
+  },
+  "CA-FOLK-008": {
+    "tradition": "Tradición guaraní",
+    "label": "Rasgos y variantes",
+    "description": "Hombre bajo y musculoso, de orejas puntiagudas y manos y pies velludos. El rasgo distintivo es un falo larguísimo enrollado a la cintura. A veces los pies apuntan hacia atrás.",
+    "comparison": "La figura es ancha, de piel oscura y brazos gruesos. La ropa cerrada cubre la cintura. Compará las orejas y la orientación de los pies.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/kurupi.html"
+    ]
+  },
+  "CA-FOLK-009": {
+    "tradition": "Noroeste argentino",
+    "label": "Versiones combinadas",
+    "description": "Unos relatos mezclan cuerpo humano y de perro, patas de gallo, manos grandes y cola de plumas. Otros le dan ojos brillantes y una mano de lana y otra de hierro o plomo.",
+    "comparison": "La mitad canina se concentra en el rostro. Lleva ponchillo, sombrero y guantes de lana y hierro. Giralo para ver la cola y los espolones.",
+    "credit": "Consulta   ·   Pueblos Originarios  /  Obscura BA  /  Identidad Cultural",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/andina/diaguita/mikilo.html",
+      "https://obscurabuenosaires.com.ar/blog/mikilo-duende-siesta-noroeste/",
+      "https://www.identidad-cultural.com.ar/leernota.php?cn=101"
+    ],
+    "prior": "La figura anterior tenía rostro de duende, manos y pies humanos. El sombrero, las orejas y la postura permiten comparar las dos versiones."
+  },
+  "CA-FOLK-010": {
+    "tradition": "Puna de Salta y Jujuy",
+    "label": "Guardián de las vicuñas",
+    "description": "Hombrecito retacón, de cara clara y barba. En una versión viste lana y barracán, sombrero de lana de oveja y un collar de víboras.",
+    "comparison": "El gorro tejido y la prenda ocre remiten a la Puna. Tiene orejas muy largas y el rostro casi lampiño.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/coquena.htm"
+    ]
+  },
+  "CA-FOLK-011": {
+    "tradition": "Andes del noroeste",
+    "label": "Una versión norteña",
+    "description": "Guardián de la fauna silvestre. Una tradición lo presenta como un anciano de larga barba y cuernos curvados de carnero. En otros relatos puede tomar forma animal.",
+    "comparison": "El rostro es anguloso, con orejas destacadas y ropa clara. No se ven la barba larga ni los cuernos en espiral de esa versión.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/yastay.htm"
+    ]
+  },
+  "CA-FOLK-012": {
+    "tradition": "Monte santiagueño",
+    "label": "Dueño del monte",
+    "description": "Una versión recogida por Elena Bossi lo pinta como un hombre bajo, barbudo, con sombrero de ala ancha y quirquinchos que cuelgan del cinto.",
+    "comparison": "El cuerpo, la barba y los brazos parecen hechos de corteza y musgo. El monte forma parte de su cuerpo. No se distingue el sombrero.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/sachayo.htm"
+    ]
+  },
+  "CA-FOLK-013": {
+    "tradition": "Selva guaraní",
+    "label": "Una de varias formas",
+    "description": "En un relato es un gigante peludo que fuma una pipa hecha con un cráneo y una tibia. También se cuentan apariciones con aspecto de mujer.",
+    "comparison": "La figura robusta tiene brazos desmesurados y una cubierta oscura de fibras. No se ve la pipa de hueso en reposo.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/caapora.htm"
+    ]
+  },
+  "CA-FOLK-014": {
+    "tradition": "Yerbales del Litoral",
+    "label": "Tradición de los yerbales",
+    "description": "La protectora de la yerba mate suele tomar la figura de una mujer joven y hermosa. La edad, la ropa y el color del pelo no tienen un patrón único.",
+    "comparison": "El vestido verde tiene una abertura frontal y detalles que evocan hojas. Las orejas puntiagudas son una elección del juego.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-015": {
+    "tradition": "Noroeste y región cuyana",
+    "label": "Relato de la protectora",
+    "description": "Mujer joven de tez tostada, ojos oscuros y cabello negro. Su pecho muy voluminoso y el movimiento al andar explican el sonido de su nombre en esta tradición.",
+    "comparison": "La figura lleva una blusa clara y una falda amplia con tejidos verdes. El volumen más destacado es el de la falda.",
+    "credit": "Consulta   ·   Diccionario de mitos y leyendas",
+    "sources": [
+      "https://www.cuco.com.ar/zapam-zucum.htm"
+    ]
+  },
+  "CA-FOLK-016": {
+    "tradition": "Llanos riojanos y Cuyo",
+    "label": "Versión de los Llanos",
+    "description": "Mujer pequeña y de aspecto desagradable, con harapos oscuros. Se mueve entre algarrobos y quebrachos. El silbido estridente suele delatarla antes de que se deje ver.",
+    "comparison": "Lleva un vestido oscuro con franjas, pelo largo y un rostro envejecido. El tejido se ve entero y regular.",
+    "credit": "Consulta   ·   Diccionario de mitos y leyendas",
+    "sources": [
+      "https://www.cuco.com.ar/pericana.htm"
+    ]
+  },
+  "CA-FOLK-017": {
+    "tradition": "Entre Ríos y el Litoral",
+    "label": "Relatos de la siesta",
+    "description": "Figura que se lleva a quienes andan afuera durante la siesta. En versiones entrerrianas es una vieja desgreñada, a veces envuelta en ropa oscura. Su aspecto varía entre localidades.",
+    "comparison": "La anciana lleva un gran sombrero de paja, pelo canoso y un bolso. El ala ancha domina la silueta.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-018": {
+    "tradition": "Tradición criolla",
+    "label": "Diablo criollo",
+    "description": "Puede presentarse como un hombre bien vestido, un jinete o un forastero. Hay relatos donde un rasgo animal, un pie extraño o los cuernos revelan su identidad.",
+    "comparison": "De frente ya se ven la piel roja y los cuernos. El chaleco, la camisa clara, la faja y las botas conservan la apariencia de un paisano.",
+    "credit": "Consulta   ·   Obscura Buenos Aires  /  Folklore del Norte Argentino",
+    "sources": [
+      "https://obscurabuenosaires.com.ar/blog/duende-mandinga-diablo-criollo/",
+      "https://www.folkloredelnorte.com.ar/leyendas/salam.htm"
+    ]
+  },
+  "CA-FOLK-019": {
+    "tradition": "Andes y noroeste argentino",
+    "label": "Versiones andinas y criollas",
+    "description": "Tiene muchas caras. En relatos del norte se aparece como un joven apuesto o un gaucho rico a caballo. En la Salamanca preside la reunión de quienes acuden a aprender.",
+    "comparison": "El juego lo presenta como un coloso colorado con cuernos curvos y poncho de colores. Es una versión abiertamente demoníaca.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/zupay.htm"
+    ]
+  },
+  "CA-FOLK-020": {
+    "tradition": "Tradición tehuelche",
+    "label": "Referencia parcial",
+    "description": "Un gigante de fuerza extraordinaria. Las referencias disponibles no permiten precisar el color de la piel, el cabello ni las prendas.",
+    "comparison": "El gigante tiene pelo largo, barba oscura y piel gris como ceniza. Viste un taparrabos. El encuadre iguala tamaños para comparar las formas.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-021": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Espíritu subterráneo. En el Hain podía representarse con una estructura alargada de arcos y pieles de guanaco, cubierta de arcilla roja y largas bandas blancas.",
+    "comparison": "El modelo es una figura humana gris, de cabello negro, con brazos largos y ropa corta. La silueta difiere de la estructura ceremonial.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/xalpen.html"
+    ]
+  },
+  "CA-FOLK-022": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Figura enmascarada con el cuerpo pintado. Hay varios Shoort. Las franjas, los puntos y el uso del blanco, rojo o negro dependen del cielo al que pertenece cada uno.",
+    "comparison": "El modelo tiene máscara alta y cónica, base rojiza y líneas claras verticales. Es una sola combinación de pintura.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/shoort.html"
+    ]
+  },
+  "CA-FOLK-023": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Figura alta y casi rectangular, con una parte superior cónica. El armazón cubierto de pieles oculta el cuerpo. Solo asoman las pantorrillas y los pies.",
+    "comparison": "La figura es ancha, roja y blanca, pero se distinguen los brazos, los puños y las piernas. La parte superior se extiende hacia los costados.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/tanu.html"
+    ]
+  },
+  "CA-FOLK-024": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Luce cuernos largos y gruesos, máscara ceñida a la cabeza y el cuello, y rayas rojas sobre fondo blanco. Se mueve agachado, con una mano en el mentón.",
+    "comparison": "Se reconocen los dos cuernos y las bandas rojas. La figura se mantiene erguida con los brazos a ambos lados.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/halahaches.html"
+    ]
+  },
+  "CA-FOLK-025": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Gran bailarín del Hain. Los diseños pintados varían según el cielo que representa. Sus saltos de entrada y su forma de bailar también lo identifican.",
+    "comparison": "Tiene una máscara alta, cuerpo oscuro y trazos verticales claros. Las poses de esta sala son las de combate del juego.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/matan.html"
+    ]
+  },
+  "CA-FOLK-026": {
+    "tradition": "Hain selk’nam · Tierra del Fuego",
+    "label": "Representación ceremonial",
+    "description": "Cuerpo rojo oscuro con líneas blancas horizontales y una vertical que baja desde el cuello. Máscara de un rojo más claro con tres rayas blancas arriba.",
+    "comparison": "El cuerpo rojizo lleva bandas claras oblicuas. Compará el dibujo del torso y la parte superior de la máscara.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/selknam/ulen.html"
+    ]
+  },
+  "CA-FOLK-027": {
+    "tradition": "Campo argentino",
+    "label": "Aparición nocturna",
+    "description": "Luz que flota o se desplaza cerca del suelo. Puede verse como un resplandor, una llama o una bola brillante de color variable. No requiere un cuerpo definido.",
+    "comparison": "Un orbe verdoso tiene rostro, prolongaciones curvas y una cola de luz. La sala muestra la malla sin los efectos ambientales.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/luzmala.htm"
+    ]
+  },
+  "CA-FOLK-028": {
+    "tradition": "Noroeste argentino",
+    "label": "Una versión norteña",
+    "description": "Cabeza humana sin cuerpo que flota por la noche entre lamentos. Tiene cabellera larga y abundante, ojos desorbitados y una dentadura enorme.",
+    "comparison": "Se ve una cabeza suspendida con barba, pelo largo y ojos blancos. La boca cerrada oculta la dentadura del relato.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/umita.htm"
+    ]
+  },
+  "CA-FOLK-029": {
+    "tradition": "Norte y centro de la Argentina",
+    "label": "Rasgos frecuentes",
+    "description": "Mula que recorre la noche envuelta en llamas. Hay relatos que mencionan cadenas, ojos de fuego y un sonido que delata su paso.",
+    "comparison": "La silueta es equina, de orejas largas y pelo oscuro. Se ven zonas encendidas. El fuego dinámico se evalúa en la campaña.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/mulanima.htm"
+    ]
+  },
+  "CA-FOLK-030": {
+    "tradition": "Tradición oral argentina",
+    "label": "Versión difundida",
+    "description": "Chancho grande y ruidoso, asociado al estrépito de latas o cadenas. El sonido metálico es más consistente que la descripción de su piel.",
+    "comparison": "Parece un jabalí acorazado, con placas y colmillos claros. Giralo para ver cómo está resuelto el lomo metálico.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-031": {
+    "tradition": "Norte argentino",
+    "label": "Variantes salteñas",
+    "description": "Mujer enlutada y cubierta por un mantón negro. En los valles puede ir tapada de pies a cabeza. En el Chaco salteño se oculta el rostro y deja ver parte de las piernas.",
+    "comparison": "La figura lleva vestido largo y manto oscuro, con la cara pálida al descubierto. Se ven las manos.",
+    "credit": "Consulta   ·   Portal de Salta  /  Folklore del Norte Argentino",
+    "sources": [
+      "https://www.edisalta.ar/viudas.htm",
+      "https://www.folkloredelnorte.com.ar/leyendas/viuda.htm"
+    ]
+  },
+  "CA-FOLK-032": {
+    "tradition": "Tradición oral latinoamericana",
+    "label": "Variantes regionales",
+    "description": "Mujer que vaga llorando por sus hijos. En la imagen más difundida viste de blanco y lleva el pelo largo y suelto. También aparece cubierta por un velo o en sombras.",
+    "comparison": "La figura usa un vestido claro de mangas largas. El rostro queda a la vista entre mechones oscuros. No lleva velo.",
+    "credit": "Consulta   ·   Diccionario de mitos y leyendas",
+    "sources": [
+      "https://www.cuco.com.ar/la_llorona.htm"
+    ]
+  },
+  "CA-FOLK-033": {
+    "tradition": "Cordillera de Mendoza",
+    "label": "Relatos del ferrocarril",
+    "description": "Hombre elegante que aparece de noche cerca de las vías o en la montaña. Una versión muy conocida lo muestra decapitado, con ropa formal de otra época.",
+    "comparison": "Se reconoce el cuello vacío sobre un abrigo oscuro con faja roja. La camisa clara asoma entre los hombros.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-034": {
+    "tradition": "Tradición mapuche",
+    "label": "Manifestaciones",
+    "description": "Puede verse como una pequeña esfera de fuego que cruza la noche a poca altura. Otras narraciones le dan origen y forma infantiles.",
+    "comparison": "El juego elige la figura infantil de piel dorada, pelo corto y prendas claras. Conserva una silueta humana.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/mapuche/anchimallen.html"
+    ]
+  },
+  "CA-FOLK-035": {
+    "tradition": "Tradición mapuche",
+    "label": "Rasgos frecuentes",
+    "description": "Cabeza humana que vuela usando dos orejas enormes a modo de alas. En ciertos relatos es un ave de plumas cenicientas, con garras y cara humana.",
+    "comparison": "La cabeza vuela sola. A los lados se ven alas pequeñas de aspecto membranoso. Giralo para ver dónde nacen.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/mapuche/chonchon.html"
+    ]
+  },
+  "CA-FOLK-036": {
+    "tradition": "Pampa y Patagonia",
+    "label": "Sin forma única",
+    "description": "Nombre asociado a una fuerza dañina, una presencia o un maleficio. Las tradiciones no le adjudican una anatomía estable que permita reconocerlo por la silueta.",
+    "comparison": "Se representa como un humanoide muy delgado, gris y de miembros largos. Esa forma es una interpretación del juego.",
+    "credit": "Consulta   ·   Obscura Buenos Aires  /  Diccionario de mitos y leyendas",
+    "sources": [
+      "https://obscurabuenosaires.com.ar/blog/gualicho-espiritu-mal-pampa-tehuelche/",
+      "https://www.cuco.com.ar/gualicho.htm"
+    ]
+  },
+  "CA-FOLK-037": {
+    "tradition": "Llanuras del norte argentino",
+    "label": "Referencia parcial",
+    "description": "Guardián de los animales de la llanura. Su capacidad de cambiar de forma impide tomar una de sus apariencias como la única válida.",
+    "comparison": "Anciano barbado con poncho de motivos dorados y pantalón claro. La figura elegida es humana.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-038": {
+    "tradition": "Santiago del Estero, Tucumán y Salta",
+    "label": "Madre del río",
+    "description": "En una versión es una mujer hermosa y rubia que se peina con un peine de oro o de pescado. Otras representaciones se acercan a una sirena.",
+    "comparison": "Tiene piel azulada, cabello oscuro y un vestido claro con banda verde. Se distinguen las piernas bajo la tela.",
+    "credit": "Consulta   ·   Portal de Salta",
+    "sources": [
+      "https://www.edisalta.ar/mayup.html"
+    ]
+  },
+  "CA-FOLK-039": {
+    "tradition": "Sierras de Guasayán · Santiago del Estero",
+    "label": "Referencia parcial",
+    "description": "Madre del cerro, asociada a las sierras. La referencia local no permite fijar el color de la piel, la edad ni una indumentaria tradicional.",
+    "comparison": "Se muestra como una mujer de piel pétrea y pelo largo. Las capas de la falda tienen textura de roca.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-040": {
+    "tradition": "Ojo de Agua · Santiago del Estero",
+    "label": "Referencia parcial",
+    "description": "Ser asociado al cerro y a las aves. La referencia del proyecto no establece si se presenta como pájaro, como persona o con ambos rasgos.",
+    "comparison": "Tiene rostro humano, coraza gris, brazos emplumados y piernas claras. La silueta combina ave y persona.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-041": {
+    "tradition": "Tradición qom · Gran Chaco",
+    "label": "Dueño de los animales",
+    "description": "Ser bajo y macizo, cubierto de pelo y plumas entre grises y negras. A veces se lo representa con ojos muy rojos que le permiten ver en la oscuridad.",
+    "comparison": "El modelo es un anciano musculoso de pelo y barba blancos, con faja de cuero. El pecho y los brazos quedan al descubierto.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/chaco/toba/nowet.html"
+    ]
+  },
+  "CA-FOLK-042": {
+    "tradition": "Tradición tehuelche · Patagonia",
+    "label": "Sin anatomía establecida",
+    "description": "La referencia tehuelche recogida por el CONICET habla de un ser de la cordillera que mata mediante el frío. No precisa su aspecto físico.",
+    "comparison": "El cuerpo es anguloso, de apariencia mineral y con puntas sobre los hombros. El rostro parece una máscara afilada.",
+    "credit": "Consulta   ·   CONICET",
+    "sources": [
+      "https://www.conicet.gov.ar/paleontologos-descubren-a-maip-el-enorme-depredador-carnivoro-que-fue-uno-de-los-ultimos-dinosaurios-antes-de-la-extincion/"
+    ]
+  },
+  "CA-FOLK-043": {
+    "tradition": "Ingenios del noroeste argentino",
+    "label": "Rasgos y variantes",
+    "description": "Suele ser un perro negro enorme que recorre los cañaverales. A veces arrastra una cadena pesada. Algunos testimonios lo describen sin cabeza.",
+    "comparison": "El animal tiene cuatro patas, pelo muy oscuro y ojos encendidos. Conserva la cabeza. Giralo para apreciar el hocico.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/familiar.htm"
+    ]
+  },
+  "CA-FOLK-044": {
+    "tradition": "Norte argentino",
+    "label": "Variantes regionales",
+    "description": "En una versión es un reptil pequeño y verde. En otra tiene cabeza de gallo y cuerpo de serpiente. La mirada mortal es un rasgo compartido.",
+    "comparison": "La cresta roja domina la cabeza. Tiene alas de colores, torso con escamas y dos patas de ave. El perfil recuerda más a un gallo.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/basilisc.htm"
+    ]
+  },
+  "CA-FOLK-045": {
+    "tradition": "Norte argentino",
+    "label": "Rasgos frecuentes",
+    "description": "Lechuza muy grande de plumaje gris oscuro, garras poderosas y ojos luminosos. Se la reconoce en el vuelo nocturno por el brillo de los ojos.",
+    "comparison": "La figura tiene cara de búho, alas anchas y plumas pardas. Compará la forma de las garras y el contraste de los ojos.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/cachiru.htm"
+    ]
+  },
+  "CA-FOLK-046": {
+    "tradition": "Monte santiagueño",
+    "label": "Ave de la leyenda",
+    "description": "La mujer del relato se convierte en kakuy o urutaú. El ave nocturna tiene cabeza ancha, ojos grandes, boca muy amplia y plumaje que se confunde con la corteza.",
+    "comparison": "Se ve un ave de cara redonda con alas claras y barradas. Compará la forma del rostro con la del Cachirú de la ficha anterior.",
+    "credit": "Consulta   ·   Folklore del Norte Argentino",
+    "sources": [
+      "https://www.folkloredelnorte.com.ar/leyendas/cakuy.htm"
+    ]
+  },
+  "CA-FOLK-047": {
+    "tradition": "Tradición guaraní",
+    "label": "Variantes de la cabeza",
+    "description": "Lagarto gigantesco y de movimientos pesados. Hay relatos que le dan una sola cabeza de perro y otros que le atribuyen siete.",
+    "comparison": "El juego usa las siete cabezas caninas, dispuestas en abanico sobre un cuerpo bajo y escamoso de patas gruesas.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/teju.html"
+    ]
+  },
+  "CA-FOLK-048": {
+    "tradition": "Humedales guaraníes",
+    "label": "Rasgos frecuentes",
+    "description": "Serpiente enorme, de piel veteada y escamosa, con cabeza y pico de loro. La lengua es roja y se divide en dos puntas.",
+    "comparison": "El cuerpo verde se enrosca en la base y el cuello es claro. La cabeza roja y el pico curvo contrastan con las escamas.",
+    "credit": "Consulta   ·   Pueblos Originarios  /  Diccionario de mitos y leyendas",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/mboi.html",
+      "https://www.cuco.com.ar/mboi-tui.htm"
+    ]
+  },
+  "CA-FOLK-049": {
+    "tradition": "Tradición guaraní",
+    "label": "Rasgos frecuentes",
+    "description": "Serpiente enorme con dos púas rectas y tornasoladas sobre la cabeza. Funcionan como antenas. Puede trepar a los árboles.",
+    "comparison": "El cuerpo es largo, verde oliva y de vientre claro. Las dos púas sobresalen de la cabeza como cuernos rígidos.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/monai.html"
+    ]
+  },
+  "CA-FOLK-050": {
+    "tradition": "Tradición guaraní",
+    "label": "Una versión guaraní",
+    "description": "Cuadrúpedo cubierto de lana de oveja. Una descripción le da cabeza de jabalí y garras. Las versiones varían en cuánto recuerda a un carnero.",
+    "comparison": "La lana oscura y los cuernos en espiral dominan la figura. Compará el hocico y las patas con los del Chancho de Lata.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/bosque_atlantico/guarani/ao.html"
+    ]
+  },
+  "CA-FOLK-051": {
+    "tradition": "Tradición tupí-guaraní",
+    "label": "Serpiente de fuego",
+    "description": "Gran culebra de luz o de fuego. Puede reconocerse como un resplandor que serpentea por el suelo. En algunas versiones destacan los ojos brillantes.",
+    "comparison": "La malla conserva una serpiente sólida de escamas cobrizas y púas en la cabeza. Esta vista permite revisar su forma sin partículas.",
+    "credit": "Consulta   ·   Toda Matéria",
+    "sources": [
+      "https://www.todamateria.com.br/boitata/"
+    ]
+  },
+  "CA-FOLK-052": {
+    "tradition": "Litoral guaraní",
+    "label": "Descripción de referencia",
+    "description": "Serpiente grande con cabeza de perro. La combinación de un largo cuerpo sin patas y un hocico canino permite distinguirla del lagarto Tejú Jaguá.",
+    "comparison": "La cabeza clara tiene orejas alzadas, nariz negra y hocico corto. La parte inferior está enroscada y cubierta de escamas verdes.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  },
+  "CA-FOLK-053": {
+    "tradition": "Lagos y ríos de la Patagonia",
+    "label": "Relatos lacustres",
+    "description": "Se parece a un cuero extendido sobre el agua. Los bordes tienen uñas, ganchos o apéndices con los que envuelve a su presa. Hay variantes sobre la posición de los ojos.",
+    "comparison": "El cuerpo ancho y aplanado está rodeado de garras curvas. La vista inclinada permite revisar el contorno y las protuberancias del lomo.",
+    "credit": "Consulta   ·   A Book of Creatures",
+    "sources": [
+      "https://abookofcreatures.com/2019/11/25/cuero/"
+    ]
+  },
+  "CA-FOLK-054": {
+    "tradition": "Tradición mapuche",
+    "label": "Formas cambiantes",
+    "description": "Suele ser una culebra voladora que silba. Puede combinar rasgos de murciélago, ave, pez o cuadrúpedo. No hay una anatomía única.",
+    "comparison": "El cuello es serpentino, pero las alas de membrana y las patas le dan la silueta de un pequeño dragón.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/patagonia/mapuche/piuchen.html"
+    ]
+  },
+  "CA-FOLK-055": {
+    "tradition": "Nahuel Huapi · Patagonia",
+    "label": "Testimonios y versiones",
+    "description": "Se cuentan avistamientos de un lomo que asoma, una estela o una silueta alargada. La imagen popular de cuello largo y aletas es una de varias interpretaciones.",
+    "comparison": "El modelo adopta la forma de un reptil acuático con cuello largo, cabeza pequeña, aletas y cola. Giralo para apreciar su longitud.",
+    "credit": "Consulta   ·   Obscura Buenos Aires",
+    "sources": [
+      "https://obscurabuenosaires.com.ar/blog/nahuelito-lago-nahuel-huapi-bariloche/"
+    ]
+  },
+  "CA-FOLK-056": {
+    "tradition": "Tradición diaguita · Andes",
+    "label": "Viento colorado",
+    "description": "Puede tener dos o tres cabezas, incluso una de dragón y otra de serpiente en extremos opuestos. También hay versiones con rasgos de guanaco, ave y persona.",
+    "comparison": "La figura combina un solo rostro humano, cuello largo, cuerpo de ave y grandes alas claras. No se ve una segunda cabeza.",
+    "credit": "Consulta   ·   Pueblos Originarios  /  Folklore del Norte Argentino",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/andina/diaguita/huayra.html",
+      "https://www.folkloredelnorte.com.ar/leyendas/huayrapuca.htm"
+    ]
+  },
+  "CA-FOLK-057": {
+    "tradition": "Tradición qom · Gran Chaco",
+    "label": "Espíritu del rayo",
+    "description": "Una descripción le atribuye figura humana, cabeza pequeña y pelo largo como el del oso hormiguero. En otros relatos se destaca su relación con las nubes y el rayo.",
+    "comparison": "El cuerpo se apoya en cuatro patas. El hocico largo, el pelaje y las franjas claras destacan el parecido con un oso hormiguero.",
+    "credit": "Consulta   ·   Pueblos Originarios",
+    "sources": [
+      "https://pueblosoriginarios.com/sur/chaco/toba/kasogonaga.html"
+    ]
+  },
+  "CA-FOLK-058": {
+    "tradition": "Tradición tehuelche · Patagonia",
+    "label": "Referencia parcial",
+    "description": "Gran ave sobrenatural. No hay en las fuentes reunidas un patrón seguro para el pico, el color de las plumas o la postura de las alas.",
+    "comparison": "Se ve una rapaz oscura con alas extendidas y garras. Su silueta es distinta de la del ave fósil homónima.",
+    "credit": "Referencia preliminar   ·   Falta cotejo externo",
+    "sources": []
+  }
+}

@@ -1,6 +1,18 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
+
+## 5.18.125 - Folklore gallery and Mikilo (#1153)
+
+The author chose a composite of regional descriptions. [Pueblos Originarios](https://pueblosoriginarios.com/sur/andina/diaguita/mikilo.html) describes a human and dog hybrid, rooster feet, large hands and a feathered tail. [Obscura Buenos Aires](https://obscurabuenosaires.com.ar/blog/mikilo-duende-siesta-noroeste/) mentions wool and iron. [Identidad Cultural](https://www.identidad-cultural.com.ar/leernota.php?cn=101) describes lead instead of iron. The half canine face, gloved hands and short woven poncho are art choices. The [revised source](../assets/source/art/mikilo_1153/mikilo.json) derives from the preserved #690 design. It adds a modeled muzzle, teeth, inset eyes, scaly legs, talons, spurs and a feather fan. The new material sheet was generated locally. The existing portrait remains on the human side.
+
+To rebuild from the root, run `python -B assets/generators/sculpt_mikilo.py`, `python -B assets/generators/generate_duende_models.py --output build/1153/export --install` and `python -B assets/validation_1153/rebuild.py` in that order. The last command rebuilds the Mikilo attack, painted aliases and 39 fallback sheets. After an intentional design change, revalidate the portrait record and regional source digests before accepting new hashes.
+
+Run `Bestiario 3D.cmd` on Windows with Python, Pillow, NumPy and the #1147 standalone test installation. The [gallery](../assets/validation_1153/gallery.py) accepts an optional 1–58 entry number and `--engine` and `--game` paths. It uses local Georgia and Segoe UI fonts to typeset private review panels. The former meshes come from the local game or Git revision 5b2ee6130, checked against both original digests. No fonts, old meshes or test room ship in the game. Run `python -B assets/validation_1153/gallery.py --check` for the isolated cycle.
+
+Up and Down select the previous or next entry. Page Up and Page Down jump ten. Left and Right rotate. T toggles automatic rotation, Enter cycles views, Space selects a pose sequence, H hides the panel and R restores the view. M returns to Mikilo and V compares both versions at the same angle. The camera adapts to each mesh. This is a study of proportions and materials. Use the campaign to judge world scale, combat timing and particle effects.
+
+The [Spanish review data](../assets/validation_1153/folklore.json) pairs each catalogue ID with original summaries, visual observations and source links. These are regional accounts and visual comparisons, with no ranking by popularity. The six Selk’nam entries distinguish Hain representations from the combat designs. Entries 14, 17, 20, 30, 33, 37, 39, 40, 52 and 58 explicitly flag insufficient external corroboration. External articles serve only as references. No illustrations or article text are redistributed.
 
 ## 5.18.124 - Mikilo in the bestiary (#1151)
 

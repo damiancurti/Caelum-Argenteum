@@ -59,7 +59,7 @@
     "frames": 16,
     "model": "src/models/caelum/enemy_attacks/mikilo.md3",
     "profile": "humanoid",
-    "sha256": "97de0cc4ca0b24c32db14b86e5debaf08d214f52a1eae26263fefd5e87f289a2",
+    "sha256": "7a57f35bebf1c0a9c7c87712b5eb973462cd1bba790279ff62c6c36e359ecb94",
     "source": "src/models/caelum/folklore/duendes/mikilo.md3"
   },
   "CaelumBestiary010": {

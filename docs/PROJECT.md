@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
+
+## 5.18.125 - Folklore model review (#1153)
+
+Mikilo has a revised native model in the development build. The separate gallery compares all 58 folklore identities with regional descriptions. The remaining designs await author feedback in CA1153-01. The 5.18.122 public release and existing social review are unchanged.
 
 ## 5.18.124 - Mikilo catalogue correction (#1151)
 

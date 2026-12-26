@@ -1776,6 +1776,11 @@ src/fonts/caelumpress/font.inf text eol=lf
 # Runtime animation bindings and isolated verification tools (#1149).
 /assets/validation_1147/** text eol=lf
 /assets/validation_1149/** text eol=lf
+/assets/validation_1153/** text eol=lf
+/assets/generators/sculpt_mikilo.py text eol=lf
+/assets/source/art/mikilo_1153/*.json text eol=lf
+/assets/source/art/mikilo_1153/*.png binary
+/src/models/caelum/folklore/duendes/mikilo-plumage.png binary
 /src/caelum/data/CaelumSocialMesh.zs text eol=lf
 /src/caelum/data/social.modeldef text eol=lf
 /src/models/caelum/social/** -text -diff

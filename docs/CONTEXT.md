@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.125** - 2026-12-26.
 
-#1151 records Mikilo’s models. #1149 adds contextual dialogue, moods and civilian games. CA1149-01 pending.
+#1153 revises Mikilo and adds a 58-entry gallery. CA1153-01 and CA1149-01 pending.
 
 On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 
