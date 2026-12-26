@@ -4,11 +4,11 @@ Documentation version: **5.18.126** - 2026-12-26.
 
 ## 5.18.126 - Folklore and wardrobe review (#1155)
 
-The development branch applies the author's fourteen folklore revisions and adult silhouette direction. The witch can fly. The mansion has one reusable smoking pipe. The review room includes the updated cast, adult pairs and armour. Campaign placements and the public launcher release are unchanged. CA1155-01 awaits the author alongside the earlier gallery and social checks.
+The author approved the fourteen folklore revisions and adult silhouettes on 2026-12-26. The first witch can fly. The mansion has a reusable smoking pipe. Campaign placements remain unchanged. CA1155-01 still covers the pipe in a saved game. The launcher waits for that confirmation.
 
 ## 5.18.125 - Folklore model review (#1153)
 
-Mikilo has a revised native model in the development build. The separate gallery compares all 58 folklore identities with regional descriptions. The remaining designs await author feedback in CA1153-01. The 5.18.122 public release and existing social review are unchanged.
+The gallery compares 58 folklore identities with regional descriptions. The author approved the models after the #1155 revisions. The CAAT33 encounter still awaits campaign confirmation in CA1153-01.
 
 ## 5.18.124 - Mikilo catalogue correction (#1151)
 

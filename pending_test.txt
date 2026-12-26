@@ -6,16 +6,13 @@ Prerequisites: Development checkout, local standalone GZDoom 4.14.2 installation
 4. In the private room use 1, 2, 3 and 4 for Truco, Chinchón, Escoba and Casita. Try H, P and B during a game. Cycle N for samples. Change a condition in a draft. In the cities compare the plaza and streets, weather and a nearby stocked food shop. Check political news against the known state of Barracas.
 Expected: Prices match the shop. News reflects visited locations and public events. Only players at the matching table refer to their current game, and the final speaker agrees with the score or draw. Civilian games have no stakes. Speakers alternate with captions over the visible speaker. Pairs can talk on the move. Solo walkers greet in passing and respond to use. Joy raises both closed fists. Applause brings both palms together three times. A fist contacts the table only while seated. Players can still use the chairs. Conversation and combat take priority. The original NPC returns after the dialogue. Pedestrians head home during the siege. No change to social rolls or quest progression.
 
-CA1153-01 | 5.18.125 | #1153 | Mikilo and the folklore gallery
-Prerequisites: Windows development checkout and the standalone test installation described in ASSETS.
-1. Open Bestiario 3D.cmd. On entry 09 use V to compare the earlier and revised designs. Use the side and rear views, Enter for detail and Space for movement and attack.
-2. Review all 58 entries with Up and Down. Rotate with Left and Right. Use M to return to Mikilo. Identify requested corrections by entry number, local tradition and visible feature.
-3. In a development build check the encounter on the side route in El pueblo de la quebrada with an untriggered site journal.
-Expected: The canine half face, wool and iron gloves, rooster feet and feathered tail remain attached. The gallery distinguishes traditional descriptions from model choices, flags uncertain accounts and wraps through all entries. The encounter uses the revised model and still triggers normally.
+CA1153-01 | 5.18.125 | #1153 | Mikilo campaign encounter
+Prerequisites: A development campaign save with the side route at El pueblo de la quebrada (CAAT33) still unvisited.
+1. Approach the Mikilo encounter on that route with line of sight.
+Expected: The encounter starts normally with the approved Mikilo model and records the event once.
 
-CA1155-01 | 5.18.126 | #1155 | Folklore, adult silhouettes and the pipe
-Prerequisites: Windows development checkout with the test installation described in ASSETS. Use a separate development profile for the mansion.
-1. Open Bestiario 3D.cmd. Inspect 01, 06, 10 through 15, 28, 29, 38, 51, 56 and 57. Use arrows, Enter and Space to review the profile, back, motion and attack.
-2. Use B for seven adult pairs, A for armour, S for seated smoking, arrows to rotate, P twice for the pipe and R to return. Compare the creation menu, merchants and residents in a development build.
-3. In MAP01 approach the end of the ground floor dining table near the dishes. Collect the 50 g pipe, activate it standing and seated, then save and reload. Check the inventory and table.
-Expected: The fourteen traits match the review panel. Clothes follow each body and the arms and equipment stay attached. The reusable pipe reaches the mouth, remains a single item and changes no stats. Reloading does not seed another pipe.
+CA1155-01 | 5.18.126 | #1155 | Mansion pipe and saved games
+Prerequisites: Use a separate development profile and a copy of a pre-update MAP01 save with the dining room already furnished.
+1. Approach the outer corner of the ground floor dining table. Pick up the 50 g pipe and use it standing and seated.
+2. Save, reload and check the inventory and table. Use the pipe again.
+Expected: The gesture plays without a stat change or consumption. The player keeps one pipe and the table does not spawn a duplicate.
