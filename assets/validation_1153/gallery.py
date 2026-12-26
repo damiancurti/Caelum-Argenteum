@@ -16,6 +16,8 @@ from terminal import DEFAULT_GAME, DEFAULT_ENGINE, SETTINGS, room
 sys.path.insert(0, str(ROOT / "assets/generators"))
 from bake_world_figures import bindings, read_blocks, SRC
 from cards import card, legend
+sys.path.insert(0, str(ROOT / "assets/validation_1155"))
+from check import patch
 
 PRIOR = {
     "models/caelum/folklore/duendes/mikilo.md3": "9b5ad23d9939cbf1a898a98f87f3d38232060d900c662cf462a1e49882b398b3",
@@ -34,6 +36,8 @@ def build(out, game, entries):
         stage = stage.replace(old, b"FOLKWL")
     stage = stage.replace(b"CMST01", b"FOLKFL")
     with zipfile.ZipFile(game) as pk, zipfile.ZipFile(out / "room.pk3", "w") as z:
+        for p in sorted((SRC / "models/caelum/folktales").glob("*.png")):
+            z.write(p, p.relative_to(SRC).as_posix())
         checked = set(PRIOR)
         for file, sha in PRIOR.items():
             before = pk.read(file)
@@ -82,10 +86,10 @@ def build(out, game, entries):
             script = script.replace("@" + key + "@", ",".join(items))
         z.writestr("ZSCRIPT", 'version "4.14.2"\n' + "\n".join(classes) + '\n#include "room.zs"\n')
         z.writestr("room.zs", script)
-        z.writestr("MODELDEF", "\n".join(defs) + "\n")
+        definitions = ("\n".join(defs) + "\n").encode()
         z.writestr("MAPINFO", 'gameinfo { AddEventHandlers="CAFolkRoom" }\nmap MAROOM "Bestiario" { nointermission }\n')
         z.writestr("maps/MAROOM.wad", stage)
-        z.writestr("TEXTURES", "".join('Texture "FOLK%s", 128, 128 { Patch "graphics/caelum/textures/mansion/CMIN01.png", 0, 0 { Blend "%s", 0.93 } }\n' % t
+        patch(z, True, definitions, "".join('Texture "FOLK%s", 128, 128 { Patch "graphics/caelum/textures/mansion/CMIN01.png", 0, 0 { Blend "%s", 0.93 } }\n' % t
                                       for t in (("WL", "22303A"), ("FL", "3A4243"))))
 
 
@@ -94,7 +98,7 @@ def main():
     parser.add_argument("--engine", type=Path, default=DEFAULT_ENGINE)
     parser.add_argument("--game", type=Path, default=DEFAULT_GAME)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("first", nargs="?", type=int, default=9, choices=range(1, 59))
+    parser.add_argument("first", nargs="?", type=int, default=1, choices=range(1, 59))
     args = parser.parse_args()
     entries = json.loads((ROOT/"assets/bestiary/CATALOGUE.json").read_bytes())["entries"]
     out = ROOT / "build/1153" / str(time.time_ns())
@@ -108,7 +112,7 @@ def main():
            "r_drawplayersprites 0", "crosshair 0", "fov 90", "show_messages 0"]
     for key, action in (("uparrow", "pick -1"), ("downarrow", "pick 1"), ("leftarrow", "turn -1"),
                         ("rightarrow", "turn 1"), ("space", "pose"), ("t", "spin"), ("enter", "zoom"),
-                        ("m", "mikilo"), ("v", "old"), ("h", "hide"), ("r", "reset"),
+                        ("p", "pipe"), ("b", "bodies"), ("a", "armour"), ("s", "seated"), ("m", "mikilo"), ("v", "old"), ("h", "hide"), ("r", "reset"),
                         ("pgup", "pick -10"), ("pgdn", "pick 10")):
         cfg.append(f'bind {key} "netevent folk_{action}"')
     if args.check:
@@ -124,7 +128,14 @@ def main():
         cfg += ["netevent folk_pick 1", "wait 4", "netevent folk_mikilo", "netevent folk_hide",
                 "netevent folk_spin", "wait 25", "screenshot unframed.png", "netevent folk_reset",
                 "netevent folk_pick 10", "netevent folk_pose", "netevent folk_pose", "wait 64",
-                "screenshot slam.png", "wait 5", "quit"]
+                "screenshot slam.png", "wait 5", "netevent folk_pipe", "wait 56",
+                "screenshot pipe.png", "wait 3", "netevent folk_reset"]
+        for i in range(7):
+            cfg += ["netevent folk_bodies", "wait 7", f"screenshot pair{i}.png", "wait 3"]
+        cfg += ["netevent folk_seated", "wait 57", "screenshot seated.png", "wait 4"]
+        for i in range(4):
+            cfg += ["netevent folk_armour", "wait 7", f"screenshot armour{i}.png", "wait 3"]
+        cfg += ["netevent folk_reset", "wait 5", "quit"]
     else:
         cfg += ["wait 21", "screenshot preview.png"]
     name = "start.cfg"
@@ -153,8 +164,8 @@ def main():
         log = (out/"engine.log").read_text("utf8", errors="replace")
         assert "FOLK FAIL" not in log and "FOLK READY 09 prior 1" in log
         assert all(f"FOLK READY {i:02} prior 0" in log and (out/f"f{i:02}.png").is_file() for i in range(1, 59))
-        assert len(list(out.glob("*.png"))) == 66
-        print("PASS 58 entries / 66 views")
+        assert len(list(out.glob("*.png"))) == 79 and "FOLK PIPE 1" in log
+        print("PASS 58 entries / 79 views")
 
 
 if __name__ == "__main__":

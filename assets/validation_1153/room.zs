@@ -5,6 +5,74 @@ class CAFolkRoom : EventHandler
     double turn;
     bool rotating, previous, clearView;
 
+    CaelumSmokingPipe samplePipe;
+    CaelumSocialBody bodies[2];
+    int mode, family, armour;
+    void Finish(CaelumPlayer user)
+    {
+        if(!mode)return;
+        for(int i=0;i<2;i++)if(bodies[i]!=null)
+        {
+            if(bodies[i].Master!=null)bodies[i].Master.Destroy();
+            bodies[i].Destroy();
+            bodies[i]=null;
+        }
+        mode=0;
+        user.VisualPipeUntil=0;
+        user.SetOrigin((-340,0,0),false);
+        figure.bInvisible=false;
+        clearView=false;
+        turn=0;
+        Place();
+    }
+    void Preview(CaelumPlayer user,bool pipe)
+    {
+        Finish(user);
+        rotating=false;
+        clearView=true;
+        mode=pipe?1:2;
+        figure.bInvisible=true;
+        lens.Pitch=0;
+        lens.SetOrigin((0,0,pipe?46:31),false);
+        if(pipe)
+        {
+            user.SetOrigin((38,0,0),false);
+            user.Angle=230;
+            if(samplePipe!=null && samplePipe.Owner==null)samplePipe.CallTryPickup(user);
+            let item=user.FindInventory("CaelumSmokingPipe");
+            Console.Printf("FOLK PIPE %d",item!=null && user.UseInventory(item));
+            return;
+        }
+        for(int i=0;i<2;i++)
+        {
+            let a=Actor.Spawn("MapSpot",(76,i?-22:22,0),NO_REPLACE);
+            let v=CaelumSocialBody(Actor.Spawn("CaelumSocialBody",a.Pos,NO_REPLACE));
+            if(v==null || a==null){Console.Printf("FOLK FAIL");return;}
+            bodies[i]=v;
+            v.Master=a;
+            v.HiddenVisual=a;
+            v.OutfitLook(CaelumGestures.FirstPlayer+family*2+i);
+            if(armour<CaelumConstants.ARMOR_TYPE_BASE_CLOTHING)
+            {
+                int id=family*2+i;
+                String mesh=String.Format("a1_%d",armour);
+                String suit=id>0?mesh..String.Format("_b%d",id):mesh;
+                v.A_ChangeModel('None',0,"models/caelum/rig/players",Name(String.Format("b%d_liner.iqm",id)),0,
+                    "models/caelum/rig",Name(String.Format("b%d.png",id)));
+                v.A_ChangeModel('None',3,"models/caelum/rig/players/gear",Name(suit..".iqm"),3,
+                    "models/caelum/players/gear",Name(mesh..".png"));
+            }
+            v.Stool(false);
+            v.Cards(false);
+            v.Ready=true;
+            v.LastFrame=-1;
+            v.Angle=180;
+            v.Scale=(.36,.36);
+            v.Present();
+        }
+        family=(family+1)%7;
+    }
+
     void Show()
     {
         if(figure!=null)figure.Destroy();
@@ -32,6 +100,8 @@ class CAFolkRoom : EventHandler
         figure.SetOrigin((distance,side,0),false);
         double start=0;
         if(number==28||number==29||number==42||number==43||number==49||number==56)start=34;
+        if(number==0||number==55)start=68;
+        if(number==12||number==37||number==50)start=43;
         if(number==54)start=72;
         figure.Angle=180+atan2(side,distance)+turn+start;
         SetPose();
@@ -69,10 +139,39 @@ class CAFolkRoom : EventHandler
             lens.bNoGravity=true;
             lens.Angle=0;
             user.player.camera=lens;
+            let table=CaelumDiningTable(Actor.Spawn("CaelumDiningTable",(-240,-230,0),NO_REPLACE));
+            samplePipe=CaelumSmokingPipe.OnTable(table);
+            armour=CaelumConstants.ARMOR_TYPE_BASE_CLOTHING;
             number=e.Args[0]-1;
             Show();
         }
         if(figure==null)return;
+        if(e.Name=='folk_seated')
+        {
+            if(mode!=2)Preview(user,false);
+            for(int i=0;i<2;i++)
+            {
+                bodies[i].Seated=true;
+                bodies[i].Stool(true);
+                bodies[i].Act(CaelumGestures.G_SMOKE);
+            }
+            return;
+        }
+        if(e.Name=='folk_armour')
+        {
+            if(mode==2)family=(family+6)%7;
+            armour=(armour+1)%CaelumConstants.ARMOR_TYPE_COUNT;
+            Preview(user,false);
+            return;
+        }
+        if(e.Name=='folk_pipe' || e.Name=='folk_bodies'){Preview(user,e.Name=='folk_pipe');return;}
+        if(mode && e.Name=='folk_turn')
+        {
+            if(mode==1)user.Angle+=e.Args[0]*15;
+            else for(int i=0;i<2;i++)bodies[i].Angle+=e.Args[0]*15;
+            return;
+        }
+        Finish(user);
         if(e.Name=='folk_pick'||e.Name=='folk_mikilo')
         {
             number=e.Name=='folk_mikilo'?8:(number+58+e.Args[0])%58;
@@ -95,6 +194,14 @@ class CAFolkRoom : EventHandler
     }
     override void RenderOverlay(RenderEvent e)
     {
+        if(mode)
+        {
+            static const String names[]={"Humanos","Caelith","Duendes","Lobos","Osos","Pumas","Jaguares"};
+            static const String coats[]={"Magica","Ligera","Media","Pesada","Ropa"};
+            String title=mode==1?"P   Fumar en pipa":String.Format("B   %s     A   %s     S   Fumar",names[(family+6)%7],coats[armour]);
+            Screen.DrawText(SmallFont,Font.CR_GOLD,20,20,title.."     R   Volver",DTA_ScaleX,2.,DTA_ScaleY,2.,DTA_Shadow,true,DTA_Localize,false);
+            return;
+        }
         if(figure==null||clearView)return;
         int w=Screen.GetWidth(), h=Screen.GetHeight();
         let card=TexMan.CheckForTexture(String.Format("graphics/folk/f%02d.png",previous?59:number+1));
