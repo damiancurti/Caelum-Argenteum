@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.123** - 2026-12-25.
+Documentation version: **5.18.124** - 2026-12-26.
+
+## 5.18.124 - Mikilo record (#1151)
+
+Review the corrected native model references and CAAT33 encounter evidence. No new player test is required for this metadata correction. Keep CA1149-01 outstanding.
 
 ## 5.18.123 - Review social activity (#1149)
 

@@ -383,16 +383,29 @@
       "protected_existing_identity": null,
       "production_status": "atlas_encounter_in_review",
       "engine_id": null,
-      "mesh": null,
-      "rig": null,
-      "animations": [],
+      "mesh": "src/models/caelum/folklore/duendes/mikilo.md3",
+      "rig": "Articulated source groups baked into MD3 vertex animation",
+      "animations": [
+        "idle:2 samples",
+        "run:4 samples",
+        "walk:2 samples",
+        "stun:1 sample",
+        "attack_prepare:1 sample",
+        "attack_release:1 sample",
+        "pain:1 sample",
+        "death:6 samples",
+        "breath:4 samples",
+        "rest:1 sample",
+        "attack:16 samples"
+      ],
       "actor_class": "CaelumBestiary009",
       "combat_template": "CaelumMandinga",
-      "combat_art": "inherited_Mandinga_placeholder",
+      "combat_art": "painted_native_model",
       "campaign_spawning": true,
       "atlas_sheets": [
         33
-      ]
+      ],
+      "attack_mesh": "src/models/caelum/enemy_attacks/mikilo.md3"
     },
     {
       "id": "CA-FOLK-010",

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.123** - 2026-12-25.
+Documentation version: **5.18.124** - 2026-12-26.
+
+## 5.18.124 - Mikilo encounter (#1151)
+
+The side route on atlas sheet 33, El pueblo de la quebrada (CAAT33), uses the existing proximity and sight check at the encounter marker. The site journal records the encounter once. Mikilo’s repeatable catalogue identity does not force another spawn at a triggered marker. This update leaves combat, encounter rules, drops and saves unchanged.
 
 ## 5.18.123 - Everyday conversations and tone (#1149)
 
