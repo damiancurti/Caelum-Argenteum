@@ -3864,3 +3864,4 @@ Model CaelumCompanionSubcaptain {
     FrameIndex Z1R0 D 0 28
     FrameIndex Z1R0 E 0 26
 }
+#include "caelum/data/folktales_painted.modeldef"

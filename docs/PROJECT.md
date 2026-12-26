@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Folklore and wardrobe review (#1155)
+
+The development branch applies the author's fourteen folklore revisions and adult silhouette direction. The witch can fly. The mansion has one reusable smoking pipe. The review room includes the updated cast, adult pairs and armour. Campaign placements and the public launcher release are unchanged. CA1155-01 awaits the author alongside the earlier gallery and social checks.
 
 ## 5.18.125 - Folklore model review (#1153)
 

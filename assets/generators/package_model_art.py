@@ -9,7 +9,7 @@ import zipfile
 NAME="caelum_art.pk3"
 APPEARANCE="caelum_appearance.pk3"
 HEADS=re.compile(r"(?:filter/game-doom/)?models/caelum/(?:players|actions)/(?:tuck/|open/)?(?:hair|head|mane)\d+_")
-DIRECTORIES=("graphics/caelum/model_sprites/","graphics/caelum/equipment_illustrations/","models/caelum/actions/","models/caelum/held/","models/caelum/rig/")
+DIRECTORIES=("graphics/caelum/model_sprites/","graphics/caelum/equipment_illustrations/","models/caelum/actions/","models/caelum/held/","models/caelum/rig/","models/caelum/folktales/")
 STAMP=(1980,1,1,0,0,0)
 
 

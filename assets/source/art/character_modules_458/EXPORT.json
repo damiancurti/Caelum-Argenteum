@@ -502,9 +502,9 @@
     }
   },
   "sha256": {
-    "models/caelum/characters/domingo/clothing.md3": "34a02f5a36ee3c35a1fec81973fcf2ec6145265bebc64dbc50771716e52335cd",
-    "models/caelum/characters/domingo/armor.md3": "8e23757a67815e460e7951f7daf6348513e706667f04beb7b0dd1af68020b18a",
-    "models/caelum/characters/domingo/cape.md3": "e6069dd3c740df5057a1a273fdf36cce4993585cb8164c640a53aa8a86bdba99",
+    "models/caelum/characters/domingo/clothing.md3": "00f8b6f3e1054c57ac761271ffad26a8fca1f4bd4504adc32dd4c6d2fa3e1704",
+    "models/caelum/characters/domingo/armor.md3": "78efc8556f236c6b38add95e15c8670ceed5d25bd0c276e95f0487f34afd9a93",
+    "models/caelum/characters/domingo/cape.md3": "f3312bb5e8ab8faad789eccc0b38f540d2ba85833b929f33d5b8f68a07a11f33",
     "models/caelum/characters/domingo/face.md3": "2013e1cb0ba738106ec48a7ef8c1190e3881518bc346a20862642b01282b990e",
     "models/caelum/characters/domingo/hair.md3": "a4b74837692a47802271f529ef4d463de8bc32af2726b3f6d0d6a2d948bcb81e",
     "models/caelum/characters/domingo/weapon.md3": "65b1c258f0c521471d1cbbcc2ced7a3fd447dfda203d87d7bc16a9192464d92f",
@@ -513,5 +513,10 @@
     "models/caelum/characters/domingo/domingo_skin.png": "6cf9ea66f6671ba3235c2f2ad8af7cc139b20286013e2a9789670b8df60da597",
     "caelum/data/domingo_modules.modeldef": "7ba6c03f6f617670603eb3ae69931b5fbc35193cf90858d365b898731f1d0d39",
     "caelum/data/CaelumDomingoModules.zs": "d9da1745b02e615dd9325dae146661dc60d01aef30a04b12abdbaa276cfe91b4"
+  },
+  "before_fit_1155": {
+    "models/caelum/characters/domingo/clothing.md3": "34a02f5a36ee3c35a1fec81973fcf2ec6145265bebc64dbc50771716e52335cd",
+    "models/caelum/characters/domingo/armor.md3": "8e23757a67815e460e7951f7daf6348513e706667f04beb7b0dd1af68020b18a",
+    "models/caelum/characters/domingo/cape.md3": "e6069dd3c740df5057a1a273fdf36cce4993585cb8164c640a53aa8a86bdba99"
   }
 }

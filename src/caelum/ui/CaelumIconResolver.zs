@@ -135,6 +135,8 @@ class CaelumIconResolver : Object
             String image=CaelumInventoryModelArt.ByMaterial(Name(CaelumMaterialPickup.MaterialSpriteName(itemType)));
             return image!="" ? image : CaelumMaterialPickup.GetMaterialIconPathForType(itemType);
         }
+        if (kind == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && itemType == CaelumConstants.KEY_ITEM_PIPE)
+            return "graphics/caelum/icons/pipe.png";
         if (kind == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM && itemType == CaelumConstants.KEY_ITEM_TAROT_DECK)
             return "graphics/caelum/icons/ca_tarot_back.png";
 

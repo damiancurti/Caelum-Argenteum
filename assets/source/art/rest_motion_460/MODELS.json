@@ -1203,9 +1203,12 @@
         }
       ],
       "sha256": {
-        "models/caelum/characters/rest_motion/eat/domingo/underbody.md3": "ad4532135d6ea267db7093ef16ccd6b827301932a62330f07b76dd5134a27019",
+        "models/caelum/characters/rest_motion/eat/domingo/underbody.md3": "dce489c8ee51a5e66b119459d98c49ae5ae35b5de2ce1dbafb3c7117601b27c5",
         "models/caelum/characters/rest_motion/eat/domingo/left_hand.md3": "89d39c315079e3e2f8f63d4f8041000d4f002fd27e012f5331dae470f200144b",
         "models/caelum/characters/rest_motion/eat/domingo/right_hand.md3": "0a2204640c2928ee71879c4c2e42952d4536d73cf219e1474de0d41b0802f23a"
+      },
+      "before_fit_1155": {
+        "models/caelum/characters/rest_motion/eat/domingo/underbody.md3": "ad4532135d6ea267db7093ef16ccd6b827301932a62330f07b76dd5134a27019"
       }
     },
     {
@@ -3768,13 +3771,18 @@
         }
       ],
       "sha256": {
-        "models/caelum/characters/rest_motion/eat/domingo/clothing.md3": "d38d4d82c2cd215219f7ae69a8780f1cf9eab07977410b3e3ca4469084c2a5e5",
-        "models/caelum/characters/rest_motion/eat/domingo/armor.md3": "e667e23e1e2002df0b06c170caba4b09a5a416762f0362409aefcfb2d1801a03",
-        "models/caelum/characters/rest_motion/eat/domingo/cape.md3": "aad1a40540a497e60912042220bc2ac33cc0101fce1c49c08ba28d0df43b55e2",
+        "models/caelum/characters/rest_motion/eat/domingo/clothing.md3": "06979cb1796e405e7398ecae43b61032e075265c365fea3563543aa0091a798e",
+        "models/caelum/characters/rest_motion/eat/domingo/armor.md3": "b7327792169be220a2a6e66486a14318e6ce800b3f1101504fc14f046e2b6d33",
+        "models/caelum/characters/rest_motion/eat/domingo/cape.md3": "0755a7360eeb715099e9d5779832ca12600231f072fd41ec90d855da56e96ac1",
         "models/caelum/characters/rest_motion/eat/domingo/face.md3": "7a2db047b0f549d1c090545b947189d008510683940cd0391fb0e1cae04d8b65",
         "models/caelum/characters/rest_motion/eat/domingo/hair.md3": "8629bbaf2638743e4c6d873447d619255d9d429b337491af9ab4bfaf7fcb7a24",
         "models/caelum/characters/rest_motion/eat/domingo/weapon.md3": "52a40f9e78e9bcccd80f3bad6b12414dbb275fc08e769c00cc9c2faefc19093d",
         "models/caelum/characters/rest_motion/eat/domingo/shield.md3": "9c2086506c4bcc87deb8f54f786242c64d4bbe476e636a72cb1997a12986f0cc"
+      },
+      "before_fit_1155": {
+        "models/caelum/characters/rest_motion/eat/domingo/clothing.md3": "d38d4d82c2cd215219f7ae69a8780f1cf9eab07977410b3e3ca4469084c2a5e5",
+        "models/caelum/characters/rest_motion/eat/domingo/armor.md3": "e667e23e1e2002df0b06c170caba4b09a5a416762f0362409aefcfb2d1801a03",
+        "models/caelum/characters/rest_motion/eat/domingo/cape.md3": "aad1a40540a497e60912042220bc2ac33cc0101fce1c49c08ba28d0df43b55e2"
       }
     },
     {
@@ -37395,9 +37403,12 @@
         }
       ],
       "sha256": {
-        "models/caelum/characters/rest_motion/drink/domingo/underbody.md3": "30c46bdb60609ededd88b4af2f113a72cb91b31d54f5b6f5bf280f5c1d2f9553",
+        "models/caelum/characters/rest_motion/drink/domingo/underbody.md3": "3246c617481bc51f6b64a7d5ed77df61f50b7fbcf5a6fc711f1721c5dd2e34a8",
         "models/caelum/characters/rest_motion/drink/domingo/left_hand.md3": "89d39c315079e3e2f8f63d4f8041000d4f002fd27e012f5331dae470f200144b",
         "models/caelum/characters/rest_motion/drink/domingo/right_hand.md3": "d80dbe159fda7153872fef0fdbe9b29de91ee1b22c28e8c4dacba40579f6bb0a"
+      },
+      "before_fit_1155": {
+        "models/caelum/characters/rest_motion/drink/domingo/underbody.md3": "30c46bdb60609ededd88b4af2f113a72cb91b31d54f5b6f5bf280f5c1d2f9553"
       }
     },
     {
@@ -39960,13 +39971,18 @@
         }
       ],
       "sha256": {
-        "models/caelum/characters/rest_motion/drink/domingo/clothing.md3": "fb40635c5914e8f8a3051c70355dbd781e43b757184ddeb9b1d3f5b8005d92a7",
-        "models/caelum/characters/rest_motion/drink/domingo/armor.md3": "7d349a2546e611fac151ab1cdd39a73e61f1ab3b17c2e7b792252f8ed2e62646",
-        "models/caelum/characters/rest_motion/drink/domingo/cape.md3": "aad1a40540a497e60912042220bc2ac33cc0101fce1c49c08ba28d0df43b55e2",
+        "models/caelum/characters/rest_motion/drink/domingo/clothing.md3": "b7341c02b4180e09e273aa92956d60eadccc6ff891986b87430b09d18c3ad096",
+        "models/caelum/characters/rest_motion/drink/domingo/armor.md3": "74ff3f53541bb9e61008634a1b9902b7aa62d0781fe24a5eedd2d4d0a1e4e262",
+        "models/caelum/characters/rest_motion/drink/domingo/cape.md3": "0755a7360eeb715099e9d5779832ca12600231f072fd41ec90d855da56e96ac1",
         "models/caelum/characters/rest_motion/drink/domingo/face.md3": "7a2db047b0f549d1c090545b947189d008510683940cd0391fb0e1cae04d8b65",
         "models/caelum/characters/rest_motion/drink/domingo/hair.md3": "8629bbaf2638743e4c6d873447d619255d9d429b337491af9ab4bfaf7fcb7a24",
         "models/caelum/characters/rest_motion/drink/domingo/weapon.md3": "0ec1cf4c380dd10eea9b1231b9edb3473fde0323952277a9b73e94e21018fa21",
         "models/caelum/characters/rest_motion/drink/domingo/shield.md3": "9c2086506c4bcc87deb8f54f786242c64d4bbe476e636a72cb1997a12986f0cc"
+      },
+      "before_fit_1155": {
+        "models/caelum/characters/rest_motion/drink/domingo/clothing.md3": "fb40635c5914e8f8a3051c70355dbd781e43b757184ddeb9b1d3f5b8005d92a7",
+        "models/caelum/characters/rest_motion/drink/domingo/armor.md3": "7d349a2546e611fac151ab1cdd39a73e61f1ab3b17c2e7b792252f8ed2e62646",
+        "models/caelum/characters/rest_motion/drink/domingo/cape.md3": "aad1a40540a497e60912042220bc2ac33cc0101fce1c49c08ba28d0df43b55e2"
       }
     },
     {

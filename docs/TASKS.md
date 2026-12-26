@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Review the revised figures (#1155)
+
+Use CA1155-01 to inspect the fourteen details, movement, smoking pose, clothing and armour. Keep CA1153-01 and CA1149-01 pending until the author confirms them. Review any remaining clipping by identity, angle, armour and pose before integrating the stacked changes.
 
 ## 5.18.125 - Review the folklore gallery (#1153)
 

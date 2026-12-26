@@ -846,6 +846,7 @@ class CaelumHUDOverlay : EventHandler
             return;
         }
 
+        CaelumSmokingPipe.FirstPerson(localPlayer);
         String stateLabel = StringTable.Localize(
             GetAirStateKey(localPlayer.AirState),
             false

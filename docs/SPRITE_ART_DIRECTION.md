@@ -1,6 +1,10 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## Adult silhouettes (#1155)
+
+Keep a clear waist, hip and chest line on adult women and a broader, squarer shoulder and trunk line on adult men. Carry the fit through the cloth, social rig, armour and creator views. Preserve the face, joint placement, hands, weapon contacts and gameplay dimensions. Inspect both sexes in the same lighting from the front, profile and back, then check the clothed and armoured poses in motion. Keep children and nonhuman forms with no established adult sex distinct.
 
 ## Approved 3D reference checks
 

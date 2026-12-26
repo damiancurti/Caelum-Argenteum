@@ -1,6 +1,10 @@
 CAELUM ARGENTEUM — STORY AND MAP01
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Dining room prop (#1155)
+
+The outer corner of the ground floor table at layout slot 105 carries a reusable 50 g pipe. Keep the centre of the long edge clear for the ambient diners. The pickup has no dialogue, tutorial or quest prerequisite.
 
 ## 5.17.125 - Verify retained prologue audio (#464)
 
