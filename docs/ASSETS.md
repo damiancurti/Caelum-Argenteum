@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.127** - 2026-12-26.
+Documentation version: **5.18.128** - 2026-12-26.
+
+## 5.18.128 - Selene gallery (#1158)
+
+Run `Selene 3D.cmd` in a development checkout with Python, NumPy, SciPy, Pillow and the local standalone game. Supply `--game` with the path to the installed IPK3 and `--engine` with the path to GZDoom 4.14.2 when the development installation is elsewhere. [The launcher](../assets/validation_1158/gallery.py) uses its own map, bindings, profile and save directory. Space plays one turn. G loops, P pauses and F advances a pose. Enter cycles through scale, mantle, portrait, weapon, overhead and grip. Use the horizontal arrows to turn, H for help visibility and Home to reset.
+
+[The mesh generator](../assets/validation_1158/queen.py) reuses the project’s female Caelith rig, head3_4, hair3_5 and registered high-detail portrait under src/filter/game-doom. The queen’s lunar palette, branching marks, horn, regalia, gloves, two-handed crescent, train, materials and gallery are local to the preview. Both figures share the same skull and height reference. The diadem and horn extend above it. The handle, fingers and blade travel together through 24 poses. The forearms follow their grip while the train trails the torso. The private rehearsal defines no damage or campaign timing.
+
+Use `Selene 3D.cmd --check` for the isolated camera checks. The generator checks grip transforms, return to rest and distances between sampled vertices. Inspect the blade and train in motion as well.
 
 ## 5.18.127 - Evasion motion (#1157)
 

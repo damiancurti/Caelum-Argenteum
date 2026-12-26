@@ -22,3 +22,9 @@ Prerequisites: A development profile with a melee weapon, a seal and an opponent
 1. Hold attack as the player dodges during preparation. Watch the opponent dodge during its own attack.
 2. Release attack and press it again after the gesture. Channel a seal and inspect evasion while the channel is active.
 Expected: Each successful dodge cancels preparation for 14 tics. Held input cannot resume the attack. A fresh press works. No dodge occurs during a seal channel.
+
+CA1158-01 | 5.18.128 | #1158 | Selene and her crescent
+Prerequisites: Launch Selene 3D.cmd from the development checkout with the local standalone game.
+1. Compare the queen with the adult Caelith. Use Enter to inspect her face, mantle, weapon, overhead view and hands.
+2. Press Space to play the attack, G to loop, P to pause and F to step. Inspect both grips and the trailing hem from several directions.
+Expected: Selene is three times as tall before ornaments. Lunar skin, royal dress and corruption read clearly. Both hands stay on the central grip and the blade sweeps around her before she returns to rest.

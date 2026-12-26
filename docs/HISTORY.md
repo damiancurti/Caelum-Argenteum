@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.127** - 2026-12-26.
+Documentation version: **5.18.128** - 2026-12-26.
+
+## 5.18.128 - Selene gallery (#1158, 2026-12-26)
+
+The author chose a threefold height reference, lunar complexion, royal clothing, demonic corruption and a central two-handed crescent grip for spinning attacks. The initial concept’s blue skin was superseded. Two local builds produced identical room bytes. Each hand tracked its handle point through all 24 poses. The minimum sampled blade-to-body vertex gap was 9.400 rig units. This discrete check does not establish continuous collision behavior. GZDoom 4.14.2 captured 14 views and completed a full sweep. The gallery reported heights of 56 and 168 in the same scene. CA1158-01 awaits author review.
 
 ## 5.18.127 - Attack interruption on evasion (#1157, 2026-12-26)
 

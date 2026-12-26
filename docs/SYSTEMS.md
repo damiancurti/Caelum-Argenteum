@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.127** - 2026-12-26.
+Documentation version: **5.18.128** - 2026-12-26.
+
+## 5.18.128 - Selene rehearsal boundary (#1158)
+
+The review gallery shows a two-handed spin in a private session. It has no damage handler, campaign spawn, player equipment entry or effect on the Unknown Voice, Tarot, travel or audience conditions.
 
 ## 5.18.127 - Successful evasion (#1157)
 

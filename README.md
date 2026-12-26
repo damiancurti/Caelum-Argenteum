@@ -6,9 +6,11 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.127.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.128.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 A successful dodge cancels an attack in progress. Release the attack control and press it again after the 14-tic gesture. Channeling a seal prevents evasion.
+
+**Preview Queen Selene** with `Selene 3D.cmd` from a development checkout. Space plays her spinning attack. Enter changes the camera. [Gallery controls and prerequisites](docs/ASSETS.md#518128---selene-gallery-1158). This review room leaves her campaign identity concealed.
 
 **Compare the 58 folklore models** with `Bestiario 3D.cmd` in the development checkout. The room opens on the witch. Use Up and Down to change entries and Left and Right to rotate. M and V compare the two Mikilos. Press P to try the pipe, B to cycle through the seven pairs of adults, A to compare their armour, S for the seated gesture and R to return. [Review controls and sources](docs/ASSETS.md#518126---folklore-and-adult-figures-1155).
 
