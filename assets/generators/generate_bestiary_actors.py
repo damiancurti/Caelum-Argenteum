@@ -1,4 +1,4 @@
-"""Generate unplaced folklore combat classes from the approved shared template.
+"""Generate folklore combat classes from the approved shared template.
 
 No balance values, editor numbers, spawn placements or new playable races are
 introduced. The original Mandinga implementation remains the inherited source.
@@ -108,7 +108,7 @@ def main():
             source = before + names + after
         else: source = source.rstrip() + '\n\n' + names
         language.write_text(source, encoding='utf-8', newline='\n')
-    print('Verified 56 unplaced combat classes and bilingual names; existing Mandinga/Rulo/Zupay profiles retained.')
+    print('Verified folklore combat classes and bilingual names. The atlas defines encounter placement.')
 
 
 if __name__ == '__main__':

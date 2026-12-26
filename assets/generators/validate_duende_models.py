@@ -30,10 +30,16 @@ def validate(root=ROOT):
                     for a,b in zip(points,points[1:]+points[:1]):
                         edge=tuple(sorted((a,b)));edges[edge]+=1;winding[edge]+=1 if a<b else -1
                 assert volume>0 and all(n==2 for n in edges.values()) and not any(winding.values()),'Open or inward garment: '+species+'/'+shape['name']
-        catalogue=json.loads((root/'assets/bestiary/CATALOGUE.json').read_text())['entries']
+        catalogue=json.loads((root/'assets/bestiary/CATALOGUE.json').read_text(encoding='utf-8'))['entries']
+        mikilo = next(row for row in catalogue if row['id'] == config['species']['mikilo']['catalogue_id'])
+        attacks = json.loads((root/'assets/source/art/enemy_attacks_961/PROVENANCE.json').read_bytes())
+        binding = attacks[config['species']['mikilo']['actor']]
+        assert mikilo.get('combat_art') == 'painted_native_model', 'Mikilo still lists provisional art'
+        assert mikilo.get('mesh') == binding['source'] and mikilo.get('attack_mesh') == binding['model'], 'Mikilo model mismatch'
+        assert mikilo['combat_template'] == config['profile_class'], 'Mikilo combat profile changed'
         assert [(e['id'],e['population']) for e in catalogue if e['id'] in ('CA-FOLK-009','CA-FOLK-010')]==[
             ('CA-FOLK-009','repeatable'),('CA-FOLK-010','unique')],'Catalogue population identity changed'
-    except (OSError,KeyError,ValueError,AssertionError) as exc:
+    except (OSError,KeyError,ValueError,AssertionError,StopIteration) as exc:
         errors.append('Duende combat art: '+(str(exc) or 'Invalid source geometry'))
     return errors
 
