@@ -65,6 +65,7 @@ class CaelumMansionFurniture : Object play
         }
         if(!CaelumDiningWorld.Place(105,(1652,0,0),2,90))ready=false;
         if(!Align(105,(1652,0,0)))ready=false;
+        else CaelumSmokingPipe.OnTable(CaelumDiningWorld.Find(105));
         if(!CaelumDiningWorld.Place(106,(496,-192,264),3))ready=false;
         if(!ReadingShelf())ready=false;
         return ready;

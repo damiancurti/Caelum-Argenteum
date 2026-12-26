@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Witch movement and the smoking pipe (#1155)
+
+Only CA-FOLK-001 uses free flight with gravity disabled. Native floating movement permits changes of elevation. A local movement check lets the witch rise at the engine's floating speed when a solid actor blocks the approach and there is headroom. The broom is visual. CA-FOLK-002 remains grounded. The snake in entry 51 uses the existing ember light and visibility rules while alive.
+
+Mansion dining revision 3 installs a 0.050 kg pipe near the corner of fixed table 105. The table records placement independently of the holder, including when revisiting the map. Existing key item IDs stay stable. Pick it up and use the item from inventory. It can be used again, including while seated. Movement input, an attack, death or full immersion interrupts the gesture. There is no consumption, effect on statistics, recipe or trade price. The dialogue editor also offers an explicit smoking gesture with a visual prop. Saved folded yes and no cues migrate once to their new slots.
 
 ## 5.18.125 - Mikilo visual revision (#1153)
 

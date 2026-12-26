@@ -5852,3 +5852,5 @@ Texture CAUWIND, 32, 184 { Patch "graphics/caelum/urban_window.png", 0, 0 }
 #include "caelum/data/painted_players.textures"
 #include "caelum/data/grip_layers.textures"
 #include "caelum/data/regional_skies.textures"
+
+Sprite "QPIPA0", 100, 42 { Offset 50, 42 XScale 4 YScale 4 Patch "graphics/caelum/icons/pipe.png", 0, 0 }

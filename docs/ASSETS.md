@@ -1,6 +1,25 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.125** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Folklore and adult figures (#1155)
+
+The [native mesh exporter](../assets/validation_1155/export.py) derives 29 figures from the project's regional models. It uses the animated local landmark sets for attachments and preserves the original textures, UVs and provenance. The new workshop atlas, bone and wooden pipes, jewellery, flame geometry and equipment are project-authored. Caá Yarí, Zapam Zucum and Mayu Maman use existing adult portrait and hair meshes. Kasogonaga uses the upright Ucumar motion with a dedicated head, collar and tail. The room documents the chosen adaptations alongside the regional descriptions.
+
+| Entry | Review focus |
+| --- | --- |
+| 01, 06 | Broom seat and grip, longer Pombero arms |
+| 10, 11, 12, 13 | Coquena's beard, Yastay's beard and curled horns, Sachayoj's hat, Caá Porá's skull pipe |
+| 14, 15 | Yerba mate sprig and pleated dress, dark complexion, headband and fitted bodice |
+| 28, 29 | Umita's exposed teeth, Almamula's hanging chains |
+| 38, 51 | Blonde river guardian with a golden comb and fish tail, fire following the serpent |
+| 56, 57 | Opposite serpent head and upright anteater silhouette |
+
+Adult shaping shares a field across clothing, belts, torso armour, carried poses and conversation rigs. The merchant layer chooses the matching cut with the original material. Children and shapes without an established adult sex retain their own proportions. The creator uses the current dressed idle and walk meshes. The painted view remains a fallback with its own limits on animated props.
+
+Rebuild from a full checkout containing revision 4f84fdfa9, which pins the pre-fit meshes. Run `python -B assets/validation_1155/export.py --bake`, `python -B assets/validation_1155/bodies.py`, `python -B assets/validation_1147/social.py`, `python -B assets/validation_1155/bodies.py --bake` and `python -B assets/generators/bake_creator_portraits.py --bodies-only` in order. The fit pass protects locally edited files and records the Domingo source hashes alongside the fitted results. Use `bodies.py --check` to recompute from the pinned revision. Rebuild the catalogue classes with `python -B assets/generators/generate_bestiary_actors.py` and run `python -B build_dialogue_index.py build` after language edits.
+
+In the #1153 room, P collects the room pipe and repeats the gesture. B cycles adult pairs, A cycles the four armour types and base clothing, S seats the pair for the smoking cue and R restores the creature. The gallery starts on 01. M still selects 09. Use `python -B assets/validation_1155/check.py` for isolated movement and inventory checks. Supply `--game` with a current standalone IPK3 and adjacent packs to test without the source overlay. Add `--chase` to run the witch’s autonomous AI against a row of obstacles. The runtime package places `models/caelum/folktales/` in `caelum_art.pk3`.
 
 ## 5.18.125 - Folklore gallery and Mikilo (#1153)
 

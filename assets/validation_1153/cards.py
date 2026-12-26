@@ -76,7 +76,7 @@ def legend():
     draw = ImageDraw.Draw(image)
     draw.line((0, 1, 780, 1), fill="#ab8554", width=2)
     for i, (key, label) in enumerate([("↑ ↓", "Ficha"), ("← →", "Girar"), ("Enter", "Acercar"),
-                                      ("Espacio", "Pose"), ("T", "Giro continuo"), ("R", "Restaurar")]):
+                                      ("Espacio", "Pose"), ("P", "Pipa"), ("B", "Parejas")]):
         x, y = 32+(i%3)*245, 18+40*(i//3)
         fit(draw, (x, y), key, 90, "segoeuib", 22, GOLD)
         fit(draw, (x+99, y), label, 145, "segoeui", 22, INK)

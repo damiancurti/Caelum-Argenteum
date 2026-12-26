@@ -11,6 +11,10 @@ echo   Izq. y derecha     Girar el modelo
 echo   T                  Iniciar o detener el giro continuo
 echo   Enter              Cuerpo, parte alta, centro, pies, lejos
 echo   Espacio            Reposo, marcha o ataque
+echo   P                  Probar la pipa y repetir el gesto
+echo   B                  Comparar siete parejas de personajes
+echo   A                  Alternar ropa y armaduras en las parejas
+echo   S                  Probar el gesto sentados
 echo   M                  Ir al Mikilo
 echo   V                  Alternar el Mikilo nuevo y el anterior
 echo   H                  Mostrar u ocultar la ficha
