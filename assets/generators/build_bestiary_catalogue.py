@@ -21,6 +21,31 @@ PRESENCE = {'Múltiples': ('repeatable', False), 'Único': ('unique', False),
             'Múltiples, poco frecuentes': ('repeatable', True)}
 
 
+def native_combat_model(root, row, sources):
+    """Resolve the existing actor through its pose sheet and attack export."""
+    sheet = json.loads((root / sources['poses']).read_bytes())
+    attacks = json.loads((root / sources['attacks']).read_bytes())
+    actor = row['actor_class']
+    species = [s for s in sheet['species'].values() if s['catalogue_id'] == row['id']]
+    if len(species) != 1 or species[0]['actor'] != actor or actor not in attacks:
+        raise ValueError(f"Missing or inconsistent native actor: {row['id']}")
+    attack = attacks[actor]
+    counts = Counter(frame['action'] for frame in sheet['frames'])
+    for path, frames in [(attack['source'], len(sheet['frames'])), (attack['model'], attack['frames'])]:
+        model = (root / path).resolve()
+        if not model.is_relative_to((root / 'src/models').resolve()) or not model.is_file():
+            raise ValueError(f'Missing or unsafe native model: {path}')
+        with model.open('rb') as stream:
+            header = stream.read(108)
+        if (len(header) != 108 or header[:4] != b'IDP3' or frames <= 0 or
+                int.from_bytes(header[76:80], 'little') != frames):
+            raise ValueError(f'Native model frame count mismatch: {path}')
+    counts['attack'] = attack['frames']
+    animations = [f"{action}:{n} sample" + ("s" if n != 1 else "") for action, n in counts.items()]
+    return dict(combat_art='painted_native_model', mesh=attack['source'], attack_mesh=attack['model'],
+                rig=sources['rig'], animations=animations)
+
+
 def assemble(root=ROOT):
     root = Path(root).resolve()
     decisions = json.loads((root / 'assets/bestiary/AUTHORING.json').read_text(encoding='utf-8'))
@@ -46,6 +71,9 @@ def assemble(root=ROOT):
         raise ValueError('Region assignments contain unknown package IDs')
     if combat_ids - set(ids) or combat_ids & {'CA-FOLK-018', 'CA-FOLK-019'}:
         raise ValueError('Provisional actors contain unknown or protected reference IDs')
+    native = decisions.get('native_combat_models', {})
+    if set(native) - combat_ids:
+        raise ValueError('Native combat models require an existing folklore actor')
     pilots=decisions.get('model_pilots',{})
     if set(pilots)-set(ids):
         raise ValueError('Model pilots contain unknown package IDs')
@@ -115,17 +143,20 @@ def assemble(root=ROOT):
                 rows[-1].update(production_status='atlas_encounter_in_review',campaign_spawning=True,atlas_sheets=sheets)
                 if entry['id'] in ('CA-FOLK-006','CA-FOLK-055'):
                     rows[-1]['combat_art']='painted_native_model'
+            if entry['id'] in native:
+                rows[-1].update(native_combat_model(root, rows[-1], native[entry['id']]))
 
     result = {'schema_revision': 1, 'issue': 453, 'source_status': original['catalog_status'],
               'source_catalogue': decisions['source_catalogue'], 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
               'missing_original_material': original['missing_original_material'],
               'ids_are_engine_ids': False, 'caelith_new_references': 0,
               'presentation_preference': decisions['presentation_preference'], 'entries': rows}
+    meshes = {row[key] for row in rows for key in ('mesh', 'attack_mesh') if row.get(key)}
     audit = {'issue': 453, 'verified_entries': len(rows), 'race_counts': dict(sorted(Counter(row['race'] for row in rows).items())),
              'population_counts': dict(sorted(Counter(row['population'] for row in rows).items())),
              'rare_repeatable_references': sum(row['rare_reference'] for row in rows),
              'unassigned_regions': sum(row['campaign_regions'] is None for row in rows),
-             'runtime_actors_added': len(combat_ids), 'meshes_delivered': len(pilots),
+             'runtime_actors_added': len(combat_ids), 'meshes_delivered': len(meshes),
              'unintegrated_visual_pilots': len(pilots)}
     return result, audit
 

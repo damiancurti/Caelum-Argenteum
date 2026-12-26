@@ -233,6 +233,13 @@
     "native_format_basis": "The existing project has OBJ and MD3 models. Select and validate the appropriate native format per model; no new runtime/export dependency is assumed.",
     "balance_scope": "No stats, attacks, allegiance, drops, spawn rates or population limit are inferred from concept art or folklore."
   },
+  "native_combat_models": {
+    "CA-FOLK-009": {
+      "poses": "assets/source/art/duendes_690/ANIMATION.json",
+      "attacks": "assets/source/art/enemy_attacks_961/PROVENANCE.json",
+      "rig": "Articulated source groups baked into MD3 vertex animation"
+    }
+  },
   "model_pilots": {
     "CA-FOLK-055": {
       "issue": 455,

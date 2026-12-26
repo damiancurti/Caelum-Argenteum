@@ -2776,6 +2776,13 @@ class CaelumInventoryService : Object play
             user.GetFormalInventoryEntryAt(user.FormalInventorySelectionIndex);
         if (entry == null) { return; }
         if(CaelumSunCargo.ReleaseSelection(user,entry))return;
+        let pipe=CaelumSmokingPipe(entry);
+        if(pipe!=null)
+        {
+            if(pipe.InMagicBox)user.ToggleSelectedMagicBox();
+            else user.UseInventory(pipe);
+            return;
+        }
         let cargo=CaelumChestCargo(entry);
         if(cargo!=null){if(cargo.InMagicBox)cargo.ToggleBox(user);else CaelumContainerSession.Open(user,cargo.Chest);return;}
         let book=CaelumRecipeBook(entry);
@@ -4663,6 +4670,7 @@ class CaelumInventoryService : Object play
         }
         if (specialCategory == CaelumConstants.EQUIPMENT_KIND_KEY_ITEM)
         {
+            if (specialType == CaelumConstants.KEY_ITEM_PIPE) return 'CaelumSmokingPipe';
             if (specialType == CaelumConstants.KEY_ITEM_TAROT_DECK) return 'CaelumTarotDeck';
             if(CaelumRestFurnitureData.IsKey(specialType))return CaelumRestFurnitureData.ItemClass(specialType-CaelumRestFurnitureData.FIRST_KEY);
             if(CaelumStorageFurnitureData.IsKey(specialType))return CaelumStorageFurnitureData.ItemClass(specialType-CaelumStorageFurnitureData.FIRST_KEY);
@@ -4843,6 +4851,13 @@ class CaelumInventoryService : Object play
         }
         if (user.IsSpecialInventoryKind(user.EquipmentSelectionKind))
         {
+            if(user.EquipmentSelectionKind==CaelumConstants.EQUIPMENT_KIND_KEY_ITEM
+                && user.EquipmentSelectionSpecialType==CaelumConstants.KEY_ITEM_PIPE)
+            {
+                let pipe=CaelumSmokingPipe(user.FindInventory("CaelumSmokingPipe"));
+                if(pipe!=null && !pipe.InMagicBox)user.UseInventory(pipe);
+                return;
+            }
             if(user.EquipmentSelectionKind==CaelumConstants.EQUIPMENT_KIND_MATERIAL
                 && user.EquipmentSelectionSpecialType==CaelumHygieneData.SOAP)CaelumBathSession.Show(user);
             if(user.EquipmentSelectionKind==CaelumConstants.EQUIPMENT_KIND_MATERIAL

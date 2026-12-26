@@ -2,7 +2,7 @@ Model CaelumBestiary009
 {
     Path "models/caelum/folklore/duendes"
     Model 0 "mikilo.md3"
-    Scale 1.65199151302 1.65199151302 1.65199151302
+    Scale 1.65199191057 1.65199191057 1.65199191057
     CorrectPixelStretch
     FrameIndex MIID A 0 0
     FrameIndex MIID B 0 1

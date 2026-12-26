@@ -4,3 +4,6 @@ map_Kd src/models/caelum/folklore/duendes/mikilo-face.png
 newmtl atlas
 Kd 1 1 1
 map_Kd src/models/caelum/folklore/duendes/materials.png
+newmtl detail
+Kd 1 1 1
+map_Kd src/models/caelum/folklore/duendes/mikilo-plumage.png
