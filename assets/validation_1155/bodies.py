@@ -16,13 +16,15 @@ MANIFEST = Path(__file__).with_suffix(".json")
 
 
 def candidates():
-    for folder in ["rig","social","players/gear","actions/gear","held","cast","residents","troops",
+    residents=json.loads((ROOT/"assets/source/art/resident_models/wardrobes.json").read_bytes())
+    identities={row[0].lower():row[2] for row in residents["actors"]}
+    for folder in ["rig","players/gear","actions/gear","held","cast","residents","troops",
                    "characters","creatures/zupay","creatures/mandinga"]:
         for p in sorted((MODELS/folder).rglob("*")):
             if p.suffix not in {".md3",".iqm"}:
                 continue
             name=p.stem
-            if folder in ("rig","social","held","actions/gear","players/gear"):
+            if folder in ("rig","held","actions/gear","players/gear"):
                 if re.fullmatch("look[0-9]+",name):
                     yield p,p,False,170
                     yield p,p.with_name(name+"_f.iqm"),True,170
@@ -33,8 +35,6 @@ def candidates():
                     female=int(body[1])%2
                 elif armor:
                     female=int(armor[1] or 0)%2
-                elif folder=="social" and re.fullmatch(r"(argento|caella|guard|palomo|prisoner\w+|ronnie|rulo)\d+",name):
-                    female=name.startswith("caella")
                 else:
                     continue
             elif folder=="characters":
@@ -44,7 +44,7 @@ def candidates():
             elif folder=="troops" or folder=="residents" or folder=="cast" or folder.startswith("creatures/"):
                 if name.startswith(("mulanima","luzmala")):
                     continue
-                female=name=="caella"
+                female=identities.get(name,0)%2
             height=363 if name.startswith(("zu","slam","slzu")) else 212 if name.startswith(("mandinga","mi","md","mn")) else 170
             yield p,p,bool(female),height
 
@@ -79,15 +79,18 @@ def iqm(data,female,height):
     arrays[0][:]=p+d
 
 
-def md3(data,female,height):
+def md3(data,female,height,resident):
     off=struct.unpack_from("<I",data,100)[0]
     frames=struct.unpack_from("<I",data,92)[0]
-    for _ in range(struct.unpack_from("<I",data,84)[0]):
+    for surface in range(struct.unpack_from("<I",data,84)[0]):
         h=struct.unpack_from("<4s64s10I",data,off)
         assert h[0]==b"IDP3"
         count,n=h[3],h[5]
         xyz=np.frombuffer(data,"<i2",count*n*4,off+h[-2]).reshape(count,n,4)[:,:,:3]
         off+=h[-1]
+        # The fifth resident layer shares the exact player hand and its grip.
+        if resident and surface==4:
+            continue
         # Transport a single adjustment per vertex, including the crouch and
         # attack frames, so passing hands do not acquire a changing waist.
         rest=xyz[0]/64.
@@ -143,7 +146,10 @@ def refit(check):
             data=bytearray(git.stdout.read(int(size)))
             assert git.stdout.read(1)==b'\n'
             original=digest(data)
-            (iqm if path.suffix==".iqm" else md3)(data,female,height)
+            if path.suffix==".iqm":
+                iqm(data,female,height)
+            else:
+                md3(data,female,height,path.parent.name=="residents")
             final=digest(data)
             if final==original and path==out:
                 continue
