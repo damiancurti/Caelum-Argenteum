@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.123** - 2026-12-25.
+Documentation version: **5.18.124** - 2026-12-26.
+
+## 5.18.124 - Mikilo catalogue correction (#1151)
+
+The bestiary now links Mikilo’s native models to the existing CA-FOLK-009 entry. The campaign already places this encounter in El pueblo de la quebrada. All 58 catalogue identities are preserved. The earlier social review remains pending.
 
 ## 5.18.123 - Civilian life and conversational gestures (#1149)
 

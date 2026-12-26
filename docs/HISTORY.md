@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.123** - 2026-12-25.
+Documentation version: **5.18.124** - 2026-12-26.
+
+## 5.18.124 - Resolve Mikilo’s bestiary models (#1151, 2026-12-26)
+
+The author requested Mikilo. The catalogue already contained CA-FOLK-009, but the generator classified its visual as inherited Mandinga art. The corrected entry links the shipped MD3 files. Only that record changed among 58. The actor generator now leaves placement reporting to the atlas. Dependent export and gallery manifests track the updated catalogue checksum. No new actor, placement, asset, combat rule or save migration was added.
+
+Static checks covered deterministic regeneration, bilingual actor names, both model sets and regional galleries. In an isolated GZDoom 4.14.2 run on CAAT33 the test player approached marker 32008 with sight. The original encounter handler changed the journal from unstarted to started and produced CaelumBestiary009 tagged Mikilo. A second view hid the marker for a portrait. No campaign save was modified. This is engine evidence only. CA1149-01 remains pending.
 
 ## 5.18.123 - Social life and dialogue tone (#1149)
 

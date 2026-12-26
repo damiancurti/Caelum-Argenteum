@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.123** - 2026-12-25.
+Documentation version: **5.18.124** - 2026-12-26.
+
+## 5.18.124 - Mikilo in the bestiary (#1151)
+
+[Mikilo](../assets/bestiary/CATALOGUE.json) retains identity CA-FOLK-009, repeatable duende/demon, Northwest Argentina. The original 0.50–0.90 m reference is indicative only. The existing actor uses the [articulated design](../assets/source/art/duendes_690/mikilo.json), [base mesh](../src/models/caelum/folklore/duendes/mikilo.md3) and [attack mesh](../src/models/caelum/enemy_attacks/mikilo.md3). The 23 base frames cover idle, movement, stun, preparation, release, pain, death, breathing and rest. A separate 16-frame sequence supplies the attack motion. The inherited Mandinga combat template does not identify the rendered model.
+
+The native model section of [AUTHORING.json](../assets/bestiary/AUTHORING.json) links the pose and attack manifests. The catalogue builder checks MD3 frame counts and reads the existing actor identity. Rebuild with `python -B assets/generators/build_bestiary_catalogue.py` and verify with `--check`. This correction preserves the original reference package and the historical pilot records.
 
 ## 5.18.123 - Social performance in play (#1149)
 

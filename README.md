@@ -6,7 +6,9 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.123.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.124.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+
+Find [Mikilo](docs/ASSETS.md#518124---mikilo-in-the-bestiary-1151) in **El pueblo de la quebrada** on the side route in the northwest.
 
 **Review everyday conversations** with `Vida cotidiana.cmd` in a development checkout. Press N to cycle through location, weather, price and news samples. Use 1–4 to start a full game between diners and B to play the remaining moves immediately. Try K for a walking pair, J for a passing greeting, G for the table strike, O for the kiss or F for the celebration and applause. Choose dialogue moods and gestures in the [editor](docs/SYSTEMS.md#518123---everyday-conversations-and-tone-1149).
 
