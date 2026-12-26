@@ -1244,7 +1244,9 @@ class CaelumConstants : Object
     const KEY_ITEM_RECIPE_BOOK = 2;
     const KEY_ITEM_SLEEPING_BAG = 2;
     const KEY_ITEM_TAROT_DECK = 3;
-    const KEY_ITEM_TYPE_COUNT = CaelumRestFurnitureData.FIRST_KEY + CaelumRestFurnitureData.COUNT;
+    const KEY_ITEM_PIPE = CaelumRestFurnitureData.FIRST_KEY + CaelumRestFurnitureData.COUNT;
+    const KEY_ITEM_TYPE_COUNT = KEY_ITEM_PIPE + 1;
+    const PIPE_WEIGHT = 0.050;
     const LOCK_CAELUM_SILVER = 200;
     const LOCK_CAELUM_SILVER_STASH = 201;
 

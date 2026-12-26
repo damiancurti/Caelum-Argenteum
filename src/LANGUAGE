@@ -9228,6 +9228,11 @@ CA_DAILY_CIVILIAN = "Civilian";
 [es]
 CA_DAILY_CIVILIAN = "Civil";
 
+[enu default]
+CA_PIPE_NAME = "Smoking pipe";
+[es]
+CA_PIPE_NAME = "Pipa de fumar";
+
 // BEGIN CAELUM AUTHORED REPLIES
 [enu default]
 CA_AUTH_DAILY_0 = "Good day. How are you?";

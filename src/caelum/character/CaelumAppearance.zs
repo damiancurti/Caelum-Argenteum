@@ -119,6 +119,13 @@ class CaelumAppearance : Object play
         user.frame=pose%26;
         int sample=CaelumPlayerActionMotion.Sample(user);
         int motion=sample>=0?-1:projected>=0?projected:CaelumPlayerMotion.Sample(user,pose);
+        if(user.VisualPipeUntil>level.time &&
+            (sample>=0 || user.health<=0 || user.WaterLevel>=3 ||
+             (user.player!=null && (user.player.cmd.forwardmove || user.player.cmd.sidemove)) ||
+             (user.player!=null && (user.player.cmd.buttons&(BT_ATTACK|BT_ALTATTACK)))))
+            user.VisualPipeUntil=0;
+        int pipePose=user.VisualPipeUntil>level.time?CaelumSmokingPipe.Pose(user):-1;
+        if(pipePose>=0)motion=0;
         bool switchBank=user.VisualActionBank!=(sample>=0) || user.VisualMotionBank!=(motion>=0);
         user.VisualMotionBank=motion>=0;
         int baseSprite=user.sprite;
@@ -134,7 +141,15 @@ class CaelumAppearance : Object play
             user.frame=sample%26;
         }
         int cardKey=sample>=0 && sample/CaelumPlayerActionMotion.SAMPLES==CaelumPlayerActionMotion.TAROT?1:-1;
-        if(user.VisualCardKey!=cardKey)
+        if(pipePose>=0)
+        {
+            CaelumSmokingPipe.Present(user,pipePose);
+            if(user.VisualCardKey!=2)
+                user.A_ChangeModel('None',13,"models/caelum/social",'pipe.iqm',13,
+                    "models/caelum/folktales",'workshop.png');
+            user.VisualCardKey=2;
+        }
+        else if(user.VisualCardKey!=cardKey)
         {
             user.A_ChangeModel('None',13,"models/caelum/actions",'tarot.md3',13,
                 "graphics/caelum/icons",'ca_tarot_back.png',cardKey<0?CMDL_HIDEMODEL:0);
@@ -149,7 +164,7 @@ class CaelumAppearance : Object play
         // El renderizador sin modelos conserva la silueta direccional original.
         CaelumGestureSpriteBody.Sync(user,motion>=0?baseSprite:gestureSprite,
             motion>=0?pose%26:sample%26,motion>=0 || sample>=0);
-        int weaponKey=CaelumWornEquipment.WeaponKey(user);
+        int weaponKey=pipePose>=0?-1:CaelumWornEquipment.WeaponKey(user);
         CaelumFamilyModels.Bind(user,profile,user.AppearanceHasGloves,weaponKey);
         CaelumWornEquipment.Sync(user,weaponKey,switchBank);
         if(user.AppearanceHead==null)

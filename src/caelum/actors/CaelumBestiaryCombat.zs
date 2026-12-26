@@ -279,7 +279,7 @@ class CaelumBestiaryCombatActor : CaelumMandinga abstract
         Super.Tick();
         ApplyPaintedSprite(BestiaryIndex());
         bool wisp=self is 'CaelumBestiary027';
-        if(wisp || self is 'CaelumBestiary029')
+        if(wisp || self is 'CaelumBestiary029' || self is 'CaelumBestiary051')
             Lamp=CaelumLightField.Track(self,Lamp,health<=0?0:
                 wisp?CaelumLightData.WISP_SIZE:CaelumLightData.EMBER_SIZE,
                 wisp?CaelumLightData.WISP_Z:CaelumLightData.EMBER_Z);
@@ -294,7 +294,25 @@ class CaelumBestiaryCombatActor : CaelumMandinga abstract
 class CaelumBestiary001 : CaelumBestiaryCombatActor
 {
     override int BestiaryIndex(){return 0;}
-    Default { Tag "$CA_FOLK_001_NAME"; }
+    Default { Tag "$CA_FOLK_001_NAME"; +FLOAT +NOGRAVITY +CANPASS }
+    transient double Lift;
+    override void Tick()
+    {
+        Super.Tick();
+        if(Lift>0 && Vel.Z>0)Vel.Z=Max(0.,Vel.Z-Lift);
+        Lift=0;
+        if(health<=0 || Target==null || Target.health<=0 || bDormant || Speed<=0)return;
+        // El vuelo nativo resuelve los desniveles. Ante un cuerpo sólido bajo
+        // se asciende por velocidad, sin atravesar paredes ni forzar el techo.
+        vector2 ahead=Pos.XY+AngleToVector(AngleTo(Target),Speed);
+        if(CheckMove(ahead) || BlockingMobj==null || BlockingMobj==Target)return;
+        double top=BlockingMobj.Pos.Z+BlockingMobj.Height;
+        if(top>Pos.Z && top+Height<=CeilingZ)
+        {
+            Lift=Max(0.,Min(FloatSpeed,top-Pos.Z)-Max(0.,Vel.Z));
+            Vel.Z=Max(Vel.Z,Min(FloatSpeed,top-Pos.Z));
+        }
+    }
 }
 
 class CaelumBestiary002 : CaelumBestiaryCombatActor

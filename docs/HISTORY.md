@@ -1,6 +1,18 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.124** - 2026-12-26.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Folklore review, wardrobe and pipe (#1155, 2026-12-26)
+
+The author selected fourteen visual revisions, free flight only for 01, clearer adult builds across the cast and a reusable 50 g pipe in the mansion and test room. The original Mikilo remains available for comparison. Armour, clothing and the creation menu use the new contours. The social editor exposes the smoking cue. Updated dining and gesture revisions preserve prior identifiers.
+
+Static verification covered 1,447 fitted meshes, 99 repeatable social exports, 62 reproducible native banks for 29 entries, 1,131 painted sheets, character modules, rest motion, regional bindings, catalogue generation and dialogue data. The private room captured 79 views covering 58 entries, seven pairs, four armour types and the two smoking postures. GZDoom 4.14.2 cleared a 40-unit obstacle both in controlled movement and with autonomous chase. Entry 02 retained ground movement. At table 105 the formal inventory started two 126-tic gestures and kept one 0.050 kg item after a simulated revision 2 migration. See CA-KP-296 for the packaging correction. On 2026-12-26 the author approved the revised models and requested integration. The visual portion of CA1155-01 (5.18.126, #1155) passed. Campaign use of the pipe and persistence across a save and reload still await author confirmation. CA1149-01 (5.18.123, #1149) also remains open for gameplay review. The older inventory source fingerprint issue is outside this patch.
+
+## 5.18.125 - Mikilo and the folklore comparison (#1153, 2026-12-26)
+
+The author requested a canine half face, bird feet and mismatched gloves after reviewing the earlier Mikilo. The revised model preserves the encounter and all 23 pose and 16 attack frames. The gallery includes the previous model and covers all 58 entries. The other 57 designs remain unchanged.
+
+Static checks verified catalogue and actor generation, duende and guardian exports, regional material chains and portrait provenance. A second generation reproduced all 48 compared assets byte for byte. An isolated GZDoom 4.14.2 test started the real CAAT33 encounter and captured the revised CaelumBestiary009. The private room cycled through 58 entries, wrapped to the first and captured 66 views, including both Mikilos, movement, attack and rotation. On 2026-12-26 the author approved the models following the #1155 corrections. The visual portion of CA1153-01 (5.18.125, #1153) passed. The author has yet to confirm the CAAT33 encounter in a campaign save. These targeted checks do not resolve the previously reported inventory fingerprints.
 
 ## 5.18.124 - Resolve Mikilo’s bestiary models (#1151, 2026-12-26)
 
