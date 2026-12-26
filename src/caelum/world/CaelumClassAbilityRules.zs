@@ -38,7 +38,7 @@ class CaelumClassAbilityRules : Object play
         if (user == null || user.player == null || user.health <= 0
             || user.CharacterProfile == null || !user.CharacterCreationComplete
             || !Implemented(user.CharacterProfile.GetProfession())
-            || (CaelumBattleCry.Active(user) && Offensive(user.CharacterProfile.GetProfession()))
+            || (CaelumAttackGate.Blocked(user) && Offensive(user.CharacterProfile.GetProfession()))
             || user.DerivedStats == null || user.IsPhysicallyImmobilized()
             || user.CombatChannelModeActive || user.ClassCastActive
             || user.EquipmentMenuOpen || user.CreationWizardOpen

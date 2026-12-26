@@ -1449,7 +1449,7 @@ class CaelumJournalOverlay : EventHandler
             String.Format(StringTable.Localize("CA_TAROT_BONUS", false), localPlayer.TarotAttributeBonusSnapshot));
         DrawTextLine(SmallFont, Font.CR_WHITE, 56, 230,
             String.Format("%s: %.2f%%", StringTable.Localize("CA_CHARACTER_EVASION", false),
-                Clamp(localPlayer.EffectiveEvasionChance, 0.0, 100.0)));
+                localPlayer.LiveEvasionChance()));
         DrawCharacterChance("CA_CHARACTER_PHYSICAL_CRITICAL", 245,
             localPlayer.HUDPhysicalCriticalApplies, localPlayer.HUDPhysicalCriticalChance);
         DrawCharacterChance("CA_CHARACTER_MAGICAL_CRITICAL", 260,

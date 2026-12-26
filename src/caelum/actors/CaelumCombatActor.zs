@@ -277,6 +277,7 @@ class CaelumCombatActor : Actor
     double CombatPhysicalCriticalChancePercent;
     double CombatMagicalCriticalChancePercent;
 
+    CaelumEvasion Evasion;
     bool LastCombatEvasionAttempted;
     bool LastCombatEvasionSucceeded;
     double LastCombatEvasionChancePercent;
@@ -506,7 +507,7 @@ class CaelumCombatActor : Actor
 
     bool BeginCaelumDiagnosticAttack()
     {
-        if(CaelumBattleCry.Active(self))return false;
+        if(CaelumAttackGate.Blocked(self))return false;
         if (level.MapName != "TACTORS") { return true; }
         ImpactDiagnosticAttackAttempts++;
         if (!CaelumMassAIScheduleActive) { return true; }
@@ -1072,7 +1073,7 @@ class CaelumCombatActor : Actor
 
     bool WithinAttackRange(bool magical, double spawnHeight=-1)
     {
-        if(CaelumBattleCry.Active(self))return false;
+        if(CaelumAttackGate.Blocked(self))return false;
         if((CaelumBolas.Restrained(self) || CaelumTelekinesisRules.Held(self)) || target==null || target.health<=0 || !target.bShootable || RecoveryPhase!=0)return false;
         if(!CaelumVisualPerception.Identify(self,target))return false;
         if(!magical)return CheckMeleeRange();
@@ -3166,6 +3167,7 @@ class CaelumCombatActor : Actor
             if (LastCombatEvasionRollPercent < LastCombatEvasionChancePercent)
             {
                 LastCombatEvasionSucceeded = true;
+                CaelumEvasion.ActorDodge(self);
                 PendingLocalizedImpact = false;
                 PendingLocalizedCriticalHit = false;
                 AddActorCombatAdrenaline(
@@ -4026,6 +4028,7 @@ class CaelumCombatActor : Actor
 
     override void Die(Actor source, Actor inflictor, int dmgflags, Name MeansOfDeath)
     {
+        if(Evasion!=null)Evasion.Finish(self);
         CaelumAltitudeService.StopClock(self);
         // OwnerDied/WorldThingDied ocurren antes de KILLED en GZDoom 4.14.2.
         // El guard transitorio cubre esa reentrada; KILLED cubre la repetición.
@@ -4095,7 +4098,7 @@ class CaelumCombatActor : Actor
             }
         }
         vector3 before=Pos;
-        if(CaelumBattleCry.Active(self)){melee=null;missile=null;}
+        if(CaelumAttackGate.Blocked(self)){melee=null;missile=null;}
         A_Chase(melee,missile,flags);
         if(!IsCaelumMassDiagnosticActor() && (target is "CaelumCombatActor" || target is "CaelumPlayer")
             && !CaelumVisualPerception.Identify(self,target)){target=null;LastEnemy=null;}
@@ -4169,6 +4172,7 @@ class CaelumCombatActor : Actor
 
     override void Tick()
     {
+        if(Evasion!=null)Evasion.Step(self);
         if(WaterLevel>0)FloatFromBottom();
         if(health>0 && ((CurSector!=null && CurSector.lightlevel<CaelumLightData.CLEAR_AIM)
             || (Vision!=null && Vision.DarkTics>0)))

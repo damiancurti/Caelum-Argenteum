@@ -55,18 +55,18 @@ class CaelumAbsentMachine : Object play
             for(int i=0;i<cannon.Operators.Size();i++)
             {
                 let body=cannon.Operators[i];
-                if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumBattleCry.Active(body)))count++;
+                if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumAttackGate.Blocked(body)))count++;
             }
         }
         else for(int i=0;i<Machine.Crew.Size();i++)
         {
             let entry=Machine.Crew[i];let body=entry!=null?entry.Body:null;
-            if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumBattleCry.Active(body)))count++;
+            if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumAttackGate.Blocked(body)))count++;
         }
         for(int i=0;i<Machine.ControlledCrew.Size();i++)
         {
             let body=CaelumCombatActor(Machine.ControlledCrew[i]);
-            if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumBattleCry.Active(body)))count++;
+            if(CrewAlive(body) && CaelumMachineOwnership.Reserved(Machine,body) && (!attack || !CaelumAttackGate.Blocked(body)))count++;
         }
         return count;
     }

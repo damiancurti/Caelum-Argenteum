@@ -373,16 +373,16 @@ class CaelumHostileMachine : Actor
         if(OwnerFaction>=0)return CaelumMachineOwnership.Staffing(self,attacking)>=RequiredCrew;
         if (RequiredCrew <= 0 || Crew.Size() != RequiredCrew) return false;
         for (int i = 0; i < Crew.Size(); i++)
-            if (!IsNearby(Crew[i]) || (attacking && CaelumBattleCry.Active(Crew[i].Body))) return false;
+            if (!IsNearby(Crew[i]) || (attacking && CaelumAttackGate.Blocked(Crew[i].Body))) return false;
         return true;
     }
 
     bool HasIntimidatedCrew()
     {
         for(int i=0;i<ControlledCrew.Size();i++)
-            if(CaelumMachineOwnership.Reserved(self,ControlledCrew[i]) && CaelumBattleCry.Active(ControlledCrew[i]))return true;
+            if(CaelumMachineOwnership.Reserved(self,ControlledCrew[i]) && CaelumAttackGate.Blocked(ControlledCrew[i]))return true;
         for(int i=0;i<Crew.Size();i++)
-            if(Crew[i]!=null && CaelumBattleCry.Active(Crew[i].Body))return true;
+            if(Crew[i]!=null && CaelumAttackGate.Blocked(Crew[i].Body))return true;
         return false;
     }
 

@@ -205,6 +205,11 @@ class CaelumAbsentCombatant : Object play
             for(int i=0;i<ticks && binding!=null && !binding.bDestroyed && binding.Phase==1;i++)
                 binding.AdvanceRestraint(interrupted || i<asleep);
         }
+        if(Body.Evasion!=null)
+        {
+            Body.Evasion.UntilTic-=ticks;
+            Body.Evasion.Step(Body);
+        }
         let cry=CaelumBattleCry.Status(Body);
         if(cry!=null){cry.RemainingTics=Max(0,cry.RemainingTics-ticks);if(cry.RemainingTics<=0)cry.Destroy();}
         // Recorre solamente el inventario propio; las dosis y sus tres
@@ -299,7 +304,7 @@ class CaelumAbsentCombatant : Object play
     {
         return PainRemaining>0 || Body.ForcedSleepTics>0 || Body.CombatLucidityPhysicalStunRemaining>0
             || (Body.ElementalStatus!=null && Body.ElementalStatus.IsLightningStunned())
-            || CaelumBolas.Restrained(Body) || CaelumTelekinesisRules.Held(Body) || CaelumBattleCry.Active(Body);
+            || CaelumBolas.Restrained(Body) || CaelumTelekinesisRules.Held(Body) || CaelumAttackGate.Blocked(Body);
     }
 
     void Act(double seconds)
@@ -805,7 +810,7 @@ class CaelumAbsentBattle : Object play
             if(CaelumDemonService.Supports(body) || body.ForcedSleepTics>0
                 || row.PainRemaining>0 || body.CombatLucidityPhysicalStunRemaining>0
                 || CaelumBolas.Restrained(body) || CaelumTelekinesisRules.Held(body)
-                || CaelumBattleCry.Active(body))return 1;
+                || CaelumAttackGate.Blocked(body))return 1;
             if(effects!=null && (effects.HasBurnHeat() || effects.BurnRemaining>0 || effects.CutRemaining>0
                 || effects.PoisonRemaining>0 || effects.DiseaseRemaining>0 || effects.FreezeRemaining>0
                 || effects.DazzleRemaining>0 || effects.EarthPenaltyRemaining>0 || effects.LightningStunRemaining>0))return 1;
