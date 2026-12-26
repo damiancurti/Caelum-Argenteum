@@ -7,9 +7,9 @@
 class CaelumSocialBody : CaelumSocialMesh
 {
     Actor HiddenVisual;
-    int Cue, Started, LastFrame;
+    int Cue, Started, LastFrame, GestureRevision;
     bool Seated, Folded, Dealing, RestoreModel;
-    transient bool Ready;
+    transient bool Ready, Smoking;
 
     static CaelumTownFigure Town(Actor a)
     {
@@ -64,6 +64,7 @@ class CaelumSocialBody : CaelumSocialMesh
         if(c!=null && c.Visual!=null)return c.Visual;
         let v=CaelumSocialBody(Actor.Spawn("CaelumSocialBody",a.Pos,NO_REPLACE));
         if(v==null)return null;
+        v.GestureRevision=1;
         v.Master=a;
         v.HiddenVisual=Town(a);
         if(v.HiddenVisual==null)v.HiddenVisual=a;
@@ -85,11 +86,18 @@ class CaelumSocialBody : CaelumSocialMesh
         if(Folded && (next==CaelumGestures.G_YES || next==CaelumGestures.G_NO))
             next=CaelumGestures.Count+next-CaelumGestures.G_YES;
         else Folded=next==CaelumGestures.G_CROSS;
+        GestureRevision=1;
         Cue=next;
         Started=level.time;
     }
     override void Present()
     {
+        // Antes de la pipa, los dos gestos combinados ocupaban 25 y 26.
+        if(GestureRevision<1)
+        {
+            if(Folded && (Cue==25 || Cue==26))Cue++;
+            GestureRevision=1;
+        }
         let a=Master;
         if(a==null || a.bDestroyed || HiddenVisual==null){Destroy();return;}
         let c=CaelumCivilian(a);
@@ -120,7 +128,7 @@ class CaelumSocialBody : CaelumSocialMesh
                 WardrobeFor(Outfit(Wardrobe,IdentitySeed),IdentitySeed);
                 Scale=t.Scale;
             }
-            Stool(Seated);Cards(false);Dealing=false;
+            Stool(Seated);Cards(false);Dealing=false;Smoking=false;
             Ready=true;LastFrame=-1;
         }
         if(Pos!=a.Pos)SetOrigin(a.Pos,true);
@@ -131,7 +139,14 @@ class CaelumSocialBody : CaelumSocialMesh
         int age=level.time-Started;
         if(age>CaelumGestures.Length(Cue))Cue=Folded?CaelumGestures.G_CROSS:0;
         bool deal=Cue==CaelumGestures.G_CARDS;
-        if(deal!=Dealing){Cards(deal);Dealing=deal;}
+        bool smoke=Cue==CaelumGestures.G_SMOKE;
+        if(deal!=Dealing || smoke!=Smoking)
+        {
+            Cards(deal);
+            if(smoke)A_ChangeModel('None',9,"models/caelum/social",'pipe.iqm',9,
+                "models/caelum/folktales",'workshop.png');
+            Smoking=smoke;Dealing=deal;
+        }
         int step=CaelumGestures.Sample(Cue,age,Seated);
         if(c!=null && c.Moving)
         {

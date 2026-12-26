@@ -561,11 +561,11 @@ class CaelumMainM00QuestController : EventHandler
         {
             if(!MansionKitchenPrepared)MansionKitchenPrepared=CaelumMansionKitchen.Prepare();
             if(!MansionKitchenFixturesPrepared)MansionKitchenFixturesPrepared=CaelumMansionKitchenFixtures.Prepare();
-            if(!MansionFurniturePrepared || !MansionAccessPrepared || MansionDiningRevision<2)
+            if(!MansionFurniturePrepared || !MansionAccessPrepared || MansionDiningRevision<3)
             {
                 MansionFurniturePrepared=CaelumMansionFurniture.Prepare();
                 MansionAccessPrepared=MansionFurniturePrepared;
-                if(MansionFurniturePrepared)MansionDiningRevision=2;
+                if(MansionFurniturePrepared)MansionDiningRevision=3;
             }
             if(MansionFurniturePrepared && !MansionBathroomsPrepared)
                 MansionBathroomsPrepared=CaelumMansionBathrooms.Prepare();

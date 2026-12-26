@@ -809,3 +809,5 @@ class CaelumSilverKey : CaelumWeightedKey
 
     States { Spawn: CKEY D -1; Stop; }
 }
+
+#include "caelum/equipment/CaelumSmokingPipe.zs"

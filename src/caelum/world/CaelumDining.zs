@@ -57,6 +57,7 @@ class CaelumDiningTable : Actor
     int MansionFoodToSeed;
     // Revisión 2: conservar pertenencias y reponer también cada retirada.
     int MansionProvisionRevision;
+    int PipePlacementRevision;
     int LastMansionRestockDay;
     virtual int ForecastDailyTarget() { return level.MapName=="MAP01"?Capacity()/2:0; }
     virtual void SyncLocalDay(int localDay)

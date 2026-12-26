@@ -17,7 +17,7 @@ SKILLS = {'': 'Sin prueba', 'speech': 'Labia (%)', 'persuade': 'Persuasión (%)'
 VERDICTS = {'': '', 'lie': 'CA_TC2_LIE', 'truth': 'CA_TC2_TRUTH'}
 
 
-GESTURES = {'auto': 'Automático', 'rest': 'Reposo', 'cross': 'Brazos cruzados', 'yes': 'Asentir', 'no': 'Negar', 'shrug': 'No sé', 'wave': 'Saludar', 'shock': 'Sorpresa', 'think': 'Pensar', 'laugh': 'Reír', 'grief': 'Desesperación', 'angry': 'Enojo', 'talk': 'Conversar', 'cards': 'Ordenar naipes', 'whisper': 'Susurrar', 'point': 'Señalar', 'offer': 'Ofrecer la mano', 'quiet': 'Pedir silencio', 'calm': 'Calmar', 'nape': 'Frotarse la nuca', 'cough': 'Toser', 'sneeze': 'Estornudar', 'slam': 'Golpear la mesa', 'kiss': 'Lanzar un beso', 'joy': 'Festejar', 'clap': 'Aplaudir'}
+GESTURES = {'auto': 'Automático', 'rest': 'Reposo', 'cross': 'Brazos cruzados', 'yes': 'Asentir', 'no': 'Negar', 'shrug': 'No sé', 'wave': 'Saludar', 'shock': 'Sorpresa', 'think': 'Pensar', 'laugh': 'Reír', 'grief': 'Desesperación', 'angry': 'Enojo', 'talk': 'Conversar', 'cards': 'Ordenar naipes', 'whisper': 'Susurrar', 'point': 'Señalar', 'offer': 'Ofrecer la mano', 'quiet': 'Pedir silencio', 'calm': 'Calmar', 'nape': 'Frotarse la nuca', 'cough': 'Toser', 'sneeze': 'Estornudar', 'slam': 'Golpear la mesa', 'kiss': 'Lanzar un beso', 'joy': 'Festejar', 'clap': 'Aplaudir', 'smoke': 'Fumar en pipa'}
 
 
 TOPICS = {

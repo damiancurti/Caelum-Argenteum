@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `d952a589b79de35e1551cd05624a540b65d64c372cd0f447cc7f7797c845a416`. Locations include every definition; the last one per language wins.
+SHA-256: `8f694e1d2b04f64258752eb65a55c7abe4c85952f9d11ac959a3f9d692d33a15`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -168,6 +168,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_PHYSICS | 5 | CA_PHYSICS_DAMAGE | CA_PHYSICS_KIND |
 | CA_PICKAXE | 1 | CA_PICKAXE_NOT_OWNED | CA_PICKAXE_NOT_OWNED |
 | CA_PICKUP | 16 | CA_PICKUP_AMULET | CA_PICKUP_WATER_RATION |
+| CA_PIPE | 1 | CA_PIPE_NAME | CA_PIPE_NAME |
 | CA_PLAYER | 1 | CA_PLAYER_DISPLAY_NAME | CA_PLAYER_DISPLAY_NAME |
 | CA_POI | 47 | CA_POI_BED | CA_POI_WORKSHOP_RULO |
 | CA_PORT | 41 | CA_PORT_AFTER | CA_PORT_STORY_PRISONER |
