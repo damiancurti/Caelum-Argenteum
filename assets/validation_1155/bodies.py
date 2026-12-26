@@ -166,5 +166,17 @@ def refit(check):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check',action='store_true')
-    refit(parser.parse_args().check)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--check',action='store_true')
+    mode.add_argument('--bake',action='store_true',help='Refresh the painted views for affected NPCs.')
+    args=parser.parse_args()
+    if args.bake:
+        from bake_world_figures import world_jobs, bindings, bake
+        names=json.loads(MANIFEST.read_text())
+        for actor in world_jobs():
+            frames=bindings()[actor]
+            if any(part[0] in names for slots in frames.values() for part in slots.values()):
+                bake(actor)
+                print(actor,len(frames),flush=True)
+    else:
+        refit(args.check)
