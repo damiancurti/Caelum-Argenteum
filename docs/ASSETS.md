@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.127** - 2026-12-26.
+
+## 5.18.127 - Evasion motion (#1157)
+
+The existing player EVADE pose bank and first-person hand motion share a 14-tic clock with the attack gate. Combat NPCs sample the five lateral keys in [the player rig](../assets/generators/generate_player_action_motion.py) as a procedural sidestep with roll on the rendered model. Flying bodies bank down. Linked bodies follow the visual offset. The original collision position and aim remain unchanged. No additional art files are needed.
 
 ## 5.18.126 - Folklore and adult figures (#1155)
 

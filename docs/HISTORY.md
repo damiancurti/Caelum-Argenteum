@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.127** - 2026-12-26.
+
+## 5.18.127 - Attack interruption on evasion (#1157, 2026-12-26)
+
+The author requested a fresh attack after the 14-tic dodge and no evasion during seal channeling. The [isolated check](../assets/validation_1157/check.py) passed 128 assertions in GZDoom 4.14.2 over 5.18.126 with current scripts. The test covered sword preparation before, during and after the lock, held input, a fist, staff cancellation, seal eligibility, a failed roll and explosion exclusion. Captures showed Ronnie, a giant rat, Mandinga and the flying witch returning to rest after the sidestep. Static review traced both roll sites and shared attack checks. CA1157-01 awaits author acceptance.
 
 ## 5.18.126 - Folklore review, wardrobe and pipe (#1155, 2026-12-26)
 

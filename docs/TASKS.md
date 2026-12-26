@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.127** - 2026-12-26.
+
+## 5.18.127 - Evasion review (#1157)
+
+Check CA1157-01 in combat, including a held attack and a seal. Carry forward the outstanding checks for social interactions, Mikilo and the pipe.
 
 ## 5.18.126 - Review the revised figures (#1155)
 

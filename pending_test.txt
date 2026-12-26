@@ -16,3 +16,9 @@ Prerequisites: Use a separate development profile and a copy of a pre-update MAP
 1. Approach the outer corner of the ground floor dining table. Pick up the 50 g pipe and use it standing and seated.
 2. Save, reload and check the inventory and table. Use the pipe again.
 Expected: The gesture plays without a stat change or consumption. The player keeps one pipe and the table does not spawn a duplicate.
+
+CA1157-01 | 5.18.127 | #1157 | Evasion in combat
+Prerequisites: A development profile with a melee weapon, a seal and an opponent using direct attacks.
+1. Hold attack as the player dodges during preparation. Watch the opponent dodge during its own attack.
+2. Release attack and press it again after the gesture. Channel a seal and inspect evasion while the channel is active.
+Expected: Each successful dodge cancels preparation for 14 tics. Held input cannot resume the attack. A fresh press works. No dodge occurs during a seal channel.

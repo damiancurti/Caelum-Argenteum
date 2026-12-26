@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.127** - 2026-12-26.
+
+## 5.18.127 - Evasion and seal channels (#1157)
+
+The author chose interrupted preparation and a new attack after a visible dodge for players and NPCs, including enemies. CA1157-01 awaits play review.
 
 ## 5.18.126 - Folklore and wardrobe review (#1155)
 

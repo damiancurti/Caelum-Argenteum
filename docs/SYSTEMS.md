@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.127** - 2026-12-26.
+
+## 5.18.127 - Successful evasion (#1157)
+
+A successful directed evasion immediately cancels the defender's pending attack and prevents another attack for the 14 tics of EVADE. A success at tic T blocks T through T+13. T+14 permits a new attack subject to ordinary conditions. Further successes restart the gesture. The player must release each held attack control before pressing it again. AI must prepare a fresh attack. Movement and existing defenses continue. A projectile already in flight remains live. A failed roll or excluded damage starts no lock.
+
+An active seal channel makes the player ineligible before the evasion roll. The journal shows zero during the channel. Normal eligibility resumes when it ends. Existing damage, pain and channel interruption rules still apply. The shared attack gate also checks battle cry independently. Evasion applies no battle cry inventory, travel restriction or status message. Revision 1 uses zero or absent state in older saves. A pending dodge keeps its map-local deadline across saving. Death and player travel clear it.
 
 ## 5.18.126 - Witch movement and the smoking pipe (#1155)
 
