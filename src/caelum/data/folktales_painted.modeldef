@@ -1,0 +1,1593 @@
+Model CaelumBestiary001 {
+    Path "models/caelum/folktales"
+    Model 0 "f01_body.md3"
+    Scale 1.96740739048 1.96740739048 1.96740739048
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z013 A 0 0
+    FrameIndex Z013 B 0 1
+    FrameIndex Z014 A 0 2
+    FrameIndex Z014 B 0 3
+    FrameIndex Z014 C 0 4
+    FrameIndex Z014 D 0 5
+    FrameIndex Z015 A 0 6
+    FrameIndex Z015 B 0 7
+    FrameIndex Z016 A 0 8
+    FrameIndex Z016 D 0 9
+    FrameIndex Z016 E 0 10
+    FrameIndex Z016 F 0 11
+    FrameIndex Z016 G 0 12
+    FrameIndex Z016 H 0 13
+    FrameIndex Z016 I 0 14
+    FrameIndex Z016 J 0 15
+    FrameIndex Z016 K 0 16
+    FrameIndex Z016 L 0 17
+    FrameIndex Z012 A 0 18
+    FrameIndex Z012 B 0 19
+    FrameIndex Z012 C 0 20
+    FrameIndex Z012 D 0 21
+    FrameIndex Z017 A 0 22
+}
+Model CaelumBestiary001 {
+    Path "models/caelum/folktales"
+    Model 0 "f01_attack.md3"
+    Scale 1.96740739048 1.96740739048 1.96740739048
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z011 A 0 0
+    FrameIndex Z011 B 0 1
+    FrameIndex Z011 C 0 2
+    FrameIndex Z011 D 0 3
+    FrameIndex Z011 E 0 4
+    FrameIndex Z011 F 0 5
+    FrameIndex Z011 G 0 6
+    FrameIndex Z011 H 0 7
+    FrameIndex Z010 A 0 8
+    FrameIndex Z010 B 0 9
+    FrameIndex Z010 C 0 10
+    FrameIndex Z010 D 0 11
+    FrameIndex Z010 E 0 12
+    FrameIndex Z010 F 0 13
+    FrameIndex Z010 G 0 14
+    FrameIndex Z010 H 0 15
+}
+
+Model CaelumBestiary002 {
+    Path "models/caelum/folktales"
+    Model 0 "f02_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z023 A 0 0
+    FrameIndex Z023 B 0 1
+    FrameIndex Z024 A 0 2
+    FrameIndex Z024 B 0 3
+    FrameIndex Z024 C 0 4
+    FrameIndex Z024 D 0 5
+    FrameIndex Z025 A 0 6
+    FrameIndex Z025 B 0 7
+    FrameIndex Z026 A 0 8
+    FrameIndex Z026 D 0 9
+    FrameIndex Z026 E 0 10
+    FrameIndex Z026 F 0 11
+    FrameIndex Z026 G 0 12
+    FrameIndex Z026 H 0 13
+    FrameIndex Z026 I 0 14
+    FrameIndex Z026 J 0 15
+    FrameIndex Z026 K 0 16
+    FrameIndex Z026 L 0 17
+    FrameIndex Z022 A 0 18
+    FrameIndex Z022 B 0 19
+    FrameIndex Z022 C 0 20
+    FrameIndex Z022 D 0 21
+    FrameIndex Z027 A 0 22
+}
+Model CaelumBestiary002 {
+    Path "models/caelum/folktales"
+    Model 0 "f02_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z021 A 0 0
+    FrameIndex Z021 B 0 1
+    FrameIndex Z021 C 0 2
+    FrameIndex Z021 D 0 3
+    FrameIndex Z021 E 0 4
+    FrameIndex Z021 F 0 5
+    FrameIndex Z021 G 0 6
+    FrameIndex Z021 H 0 7
+    FrameIndex Z020 A 0 8
+    FrameIndex Z020 B 0 9
+    FrameIndex Z020 C 0 10
+    FrameIndex Z020 D 0 11
+    FrameIndex Z020 E 0 12
+    FrameIndex Z020 F 0 13
+    FrameIndex Z020 G 0 14
+    FrameIndex Z020 H 0 15
+}
+
+Model CaelumBestiary003 {
+    Path "models/caelum/folktales"
+    Model 0 "f03_body.md3"
+    Scale 1.65239900691 1.65239900691 1.65239900691
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z033 A 0 0
+    FrameIndex Z033 B 0 1
+    FrameIndex Z034 A 0 2
+    FrameIndex Z034 B 0 3
+    FrameIndex Z034 C 0 4
+    FrameIndex Z034 D 0 5
+    FrameIndex Z035 A 0 6
+    FrameIndex Z035 B 0 7
+    FrameIndex Z036 A 0 8
+    FrameIndex Z036 D 0 9
+    FrameIndex Z036 E 0 10
+    FrameIndex Z036 F 0 11
+    FrameIndex Z036 G 0 12
+    FrameIndex Z036 H 0 13
+    FrameIndex Z036 I 0 14
+    FrameIndex Z036 J 0 15
+    FrameIndex Z036 K 0 16
+    FrameIndex Z036 L 0 17
+    FrameIndex Z032 A 0 18
+    FrameIndex Z032 B 0 19
+    FrameIndex Z032 C 0 20
+    FrameIndex Z032 D 0 21
+    FrameIndex Z037 A 0 22
+}
+Model CaelumBestiary003 {
+    Path "models/caelum/folktales"
+    Model 0 "f03_attack.md3"
+    Scale 1.65239900691 1.65239900691 1.65239900691
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z031 A 0 0
+    FrameIndex Z031 B 0 1
+    FrameIndex Z031 C 0 2
+    FrameIndex Z031 D 0 3
+    FrameIndex Z031 E 0 4
+    FrameIndex Z031 F 0 5
+    FrameIndex Z031 G 0 6
+    FrameIndex Z031 H 0 7
+    FrameIndex Z030 A 0 8
+    FrameIndex Z030 B 0 9
+    FrameIndex Z030 C 0 10
+    FrameIndex Z030 D 0 11
+    FrameIndex Z030 E 0 12
+    FrameIndex Z030 F 0 13
+    FrameIndex Z030 G 0 14
+    FrameIndex Z030 H 0 15
+}
+
+Model CaelumBestiary004 {
+    Path "models/caelum/folktales"
+    Model 0 "f04_body.md3"
+    Scale 1.65253027088 1.65253027088 1.65253027088
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z043 A 0 0
+    FrameIndex Z043 B 0 1
+    FrameIndex Z044 A 0 2
+    FrameIndex Z044 B 0 3
+    FrameIndex Z044 C 0 4
+    FrameIndex Z044 D 0 5
+    FrameIndex Z045 A 0 6
+    FrameIndex Z045 B 0 7
+    FrameIndex Z046 A 0 8
+    FrameIndex Z046 D 0 9
+    FrameIndex Z046 E 0 10
+    FrameIndex Z046 F 0 11
+    FrameIndex Z046 G 0 12
+    FrameIndex Z046 H 0 13
+    FrameIndex Z046 I 0 14
+    FrameIndex Z046 J 0 15
+    FrameIndex Z046 K 0 16
+    FrameIndex Z046 L 0 17
+    FrameIndex Z042 A 0 18
+    FrameIndex Z042 B 0 19
+    FrameIndex Z042 C 0 20
+    FrameIndex Z042 D 0 21
+    FrameIndex Z047 A 0 22
+}
+Model CaelumBestiary004 {
+    Path "models/caelum/folktales"
+    Model 0 "f04_attack.md3"
+    Scale 1.65253027088 1.65253027088 1.65253027088
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z041 A 0 0
+    FrameIndex Z041 B 0 1
+    FrameIndex Z041 C 0 2
+    FrameIndex Z041 D 0 3
+    FrameIndex Z041 E 0 4
+    FrameIndex Z041 F 0 5
+    FrameIndex Z041 G 0 6
+    FrameIndex Z041 H 0 7
+    FrameIndex Z040 A 0 8
+    FrameIndex Z040 B 0 9
+    FrameIndex Z040 C 0 10
+    FrameIndex Z040 D 0 11
+    FrameIndex Z040 E 0 12
+    FrameIndex Z040 F 0 13
+    FrameIndex Z040 G 0 14
+    FrameIndex Z040 H 0 15
+}
+
+Model CaelumBestiary005 {
+    Path "models/caelum/folktales"
+    Model 0 "f05_body.md3"
+    Scale 1.65253026456 1.65253026456 1.65253026456
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z053 A 0 0
+    FrameIndex Z053 B 0 1
+    FrameIndex Z054 A 0 2
+    FrameIndex Z054 B 0 3
+    FrameIndex Z054 C 0 4
+    FrameIndex Z054 D 0 5
+    FrameIndex Z055 A 0 6
+    FrameIndex Z055 B 0 7
+    FrameIndex Z056 A 0 8
+    FrameIndex Z056 D 0 9
+    FrameIndex Z056 E 0 10
+    FrameIndex Z056 F 0 11
+    FrameIndex Z056 G 0 12
+    FrameIndex Z056 H 0 13
+    FrameIndex Z056 I 0 14
+    FrameIndex Z056 J 0 15
+    FrameIndex Z056 K 0 16
+    FrameIndex Z056 L 0 17
+    FrameIndex Z052 A 0 18
+    FrameIndex Z052 B 0 19
+    FrameIndex Z052 C 0 20
+    FrameIndex Z052 D 0 21
+    FrameIndex Z057 A 0 22
+}
+Model CaelumBestiary005 {
+    Path "models/caelum/folktales"
+    Model 0 "f05_attack.md3"
+    Scale 1.65253026456 1.65253026456 1.65253026456
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z051 A 0 0
+    FrameIndex Z051 B 0 1
+    FrameIndex Z051 C 0 2
+    FrameIndex Z051 D 0 3
+    FrameIndex Z051 E 0 4
+    FrameIndex Z051 F 0 5
+    FrameIndex Z051 G 0 6
+    FrameIndex Z051 H 0 7
+    FrameIndex Z050 A 0 8
+    FrameIndex Z050 B 0 9
+    FrameIndex Z050 C 0 10
+    FrameIndex Z050 D 0 11
+    FrameIndex Z050 E 0 12
+    FrameIndex Z050 F 0 13
+    FrameIndex Z050 G 0 14
+    FrameIndex Z050 H 0 15
+}
+
+Model CaelumBestiary006 {
+    Path "models/caelum/folktales"
+    Model 0 "f06_body.md3"
+    Scale 5.04059384159 5.04059384159 5.04059384159
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z063 A 0 0
+    FrameIndex Z063 B 0 1
+    FrameIndex Z064 A 0 2
+    FrameIndex Z064 B 0 3
+    FrameIndex Z064 C 0 4
+    FrameIndex Z064 D 0 5
+    FrameIndex Z065 A 0 6
+    FrameIndex Z065 B 0 7
+    FrameIndex Z066 A 0 8
+    FrameIndex Z066 D 0 9
+    FrameIndex Z066 E 0 10
+    FrameIndex Z066 F 0 11
+    FrameIndex Z066 G 0 12
+    FrameIndex Z066 H 0 13
+    FrameIndex Z066 I 0 14
+    FrameIndex Z066 J 0 15
+    FrameIndex Z066 K 0 16
+    FrameIndex Z066 L 0 17
+    FrameIndex Z062 A 0 18
+    FrameIndex Z062 B 0 19
+    FrameIndex Z062 C 0 20
+    FrameIndex Z062 D 0 21
+    FrameIndex Z067 A 0 22
+}
+Model CaelumBestiary006 {
+    Path "models/caelum/folktales"
+    Model 0 "f06_attack.md3"
+    Scale 5.04059384159 5.04059384159 5.04059384159
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z061 A 0 0
+    FrameIndex Z061 B 0 1
+    FrameIndex Z061 C 0 2
+    FrameIndex Z061 D 0 3
+    FrameIndex Z061 E 0 4
+    FrameIndex Z061 F 0 5
+    FrameIndex Z061 G 0 6
+    FrameIndex Z061 H 0 7
+    FrameIndex Z060 A 0 8
+    FrameIndex Z060 B 0 9
+    FrameIndex Z060 C 0 10
+    FrameIndex Z060 D 0 11
+    FrameIndex Z060 E 0 12
+    FrameIndex Z060 F 0 13
+    FrameIndex Z060 G 0 14
+    FrameIndex Z060 H 0 15
+}
+
+Model CaelumBestiary008 {
+    Path "models/caelum/folktales"
+    Model 0 "f08_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z083 A 0 0
+    FrameIndex Z083 B 0 1
+    FrameIndex Z084 A 0 2
+    FrameIndex Z084 B 0 3
+    FrameIndex Z084 C 0 4
+    FrameIndex Z084 D 0 5
+    FrameIndex Z085 A 0 6
+    FrameIndex Z085 B 0 7
+    FrameIndex Z086 A 0 8
+    FrameIndex Z086 D 0 9
+    FrameIndex Z086 E 0 10
+    FrameIndex Z086 F 0 11
+    FrameIndex Z086 G 0 12
+    FrameIndex Z086 H 0 13
+    FrameIndex Z086 I 0 14
+    FrameIndex Z086 J 0 15
+    FrameIndex Z086 K 0 16
+    FrameIndex Z086 L 0 17
+    FrameIndex Z082 A 0 18
+    FrameIndex Z082 B 0 19
+    FrameIndex Z082 C 0 20
+    FrameIndex Z082 D 0 21
+    FrameIndex Z087 A 0 22
+}
+Model CaelumBestiary008 {
+    Path "models/caelum/folktales"
+    Model 0 "f08_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z081 A 0 0
+    FrameIndex Z081 B 0 1
+    FrameIndex Z081 C 0 2
+    FrameIndex Z081 D 0 3
+    FrameIndex Z081 E 0 4
+    FrameIndex Z081 F 0 5
+    FrameIndex Z081 G 0 6
+    FrameIndex Z081 H 0 7
+    FrameIndex Z080 A 0 8
+    FrameIndex Z080 B 0 9
+    FrameIndex Z080 C 0 10
+    FrameIndex Z080 D 0 11
+    FrameIndex Z080 E 0 12
+    FrameIndex Z080 F 0 13
+    FrameIndex Z080 G 0 14
+    FrameIndex Z080 H 0 15
+}
+
+Model CaelumBestiary010 {
+    Path "models/caelum/folktales"
+    Model 0 "f10_body.md3"
+    Scale 1.65246858168 1.65246858168 1.65246858168
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0A3 A 0 0
+    FrameIndex Z0A3 B 0 1
+    FrameIndex Z0A4 A 0 2
+    FrameIndex Z0A4 B 0 3
+    FrameIndex Z0A4 C 0 4
+    FrameIndex Z0A4 D 0 5
+    FrameIndex Z0A5 A 0 6
+    FrameIndex Z0A5 B 0 7
+    FrameIndex Z0A6 A 0 8
+    FrameIndex Z0A6 D 0 9
+    FrameIndex Z0A6 E 0 10
+    FrameIndex Z0A6 F 0 11
+    FrameIndex Z0A6 G 0 12
+    FrameIndex Z0A6 H 0 13
+    FrameIndex Z0A6 I 0 14
+    FrameIndex Z0A6 J 0 15
+    FrameIndex Z0A6 K 0 16
+    FrameIndex Z0A6 L 0 17
+    FrameIndex Z0A2 A 0 18
+    FrameIndex Z0A2 B 0 19
+    FrameIndex Z0A2 C 0 20
+    FrameIndex Z0A2 D 0 21
+    FrameIndex Z0A7 A 0 22
+}
+Model CaelumBestiary010 {
+    Path "models/caelum/folktales"
+    Model 0 "f10_attack.md3"
+    Scale 1.65246858168 1.65246858168 1.65246858168
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0A1 A 0 0
+    FrameIndex Z0A1 B 0 1
+    FrameIndex Z0A1 C 0 2
+    FrameIndex Z0A1 D 0 3
+    FrameIndex Z0A1 E 0 4
+    FrameIndex Z0A1 F 0 5
+    FrameIndex Z0A1 G 0 6
+    FrameIndex Z0A1 H 0 7
+    FrameIndex Z0A0 A 0 8
+    FrameIndex Z0A0 B 0 9
+    FrameIndex Z0A0 C 0 10
+    FrameIndex Z0A0 D 0 11
+    FrameIndex Z0A0 E 0 12
+    FrameIndex Z0A0 F 0 13
+    FrameIndex Z0A0 G 0 14
+    FrameIndex Z0A0 H 0 15
+}
+
+Model CaelumBestiary011 {
+    Path "models/caelum/folktales"
+    Model 0 "f11_body.md3"
+    Scale 1.62295290314 1.62295290314 1.62295290314
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0B3 A 0 0
+    FrameIndex Z0B3 B 0 1
+    FrameIndex Z0B4 A 0 2
+    FrameIndex Z0B4 B 0 3
+    FrameIndex Z0B4 C 0 4
+    FrameIndex Z0B4 D 0 5
+    FrameIndex Z0B5 A 0 6
+    FrameIndex Z0B5 B 0 7
+    FrameIndex Z0B6 A 0 8
+    FrameIndex Z0B6 D 0 9
+    FrameIndex Z0B6 E 0 10
+    FrameIndex Z0B6 F 0 11
+    FrameIndex Z0B6 G 0 12
+    FrameIndex Z0B6 H 0 13
+    FrameIndex Z0B6 I 0 14
+    FrameIndex Z0B6 J 0 15
+    FrameIndex Z0B6 K 0 16
+    FrameIndex Z0B6 L 0 17
+    FrameIndex Z0B2 A 0 18
+    FrameIndex Z0B2 B 0 19
+    FrameIndex Z0B2 C 0 20
+    FrameIndex Z0B2 D 0 21
+    FrameIndex Z0B7 A 0 22
+}
+Model CaelumBestiary011 {
+    Path "models/caelum/folktales"
+    Model 0 "f11_attack.md3"
+    Scale 1.62295290314 1.62295290314 1.62295290314
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0B1 A 0 0
+    FrameIndex Z0B1 B 0 1
+    FrameIndex Z0B1 C 0 2
+    FrameIndex Z0B1 D 0 3
+    FrameIndex Z0B1 E 0 4
+    FrameIndex Z0B1 F 0 5
+    FrameIndex Z0B1 G 0 6
+    FrameIndex Z0B1 H 0 7
+    FrameIndex Z0B0 A 0 8
+    FrameIndex Z0B0 B 0 9
+    FrameIndex Z0B0 C 0 10
+    FrameIndex Z0B0 D 0 11
+    FrameIndex Z0B0 E 0 12
+    FrameIndex Z0B0 F 0 13
+    FrameIndex Z0B0 G 0 14
+    FrameIndex Z0B0 H 0 15
+}
+
+Model CaelumBestiary012 {
+    Path "models/caelum/folktales"
+    Model 0 "f12_body.md3"
+    Scale 1.53749080603 1.53749080603 1.53749080603
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0C3 A 0 0
+    FrameIndex Z0C3 B 0 1
+    FrameIndex Z0C4 A 0 2
+    FrameIndex Z0C4 B 0 3
+    FrameIndex Z0C4 C 0 4
+    FrameIndex Z0C4 D 0 5
+    FrameIndex Z0C5 A 0 6
+    FrameIndex Z0C5 B 0 7
+    FrameIndex Z0C6 A 0 8
+    FrameIndex Z0C6 D 0 9
+    FrameIndex Z0C6 E 0 10
+    FrameIndex Z0C6 F 0 11
+    FrameIndex Z0C6 G 0 12
+    FrameIndex Z0C6 H 0 13
+    FrameIndex Z0C6 I 0 14
+    FrameIndex Z0C6 J 0 15
+    FrameIndex Z0C6 K 0 16
+    FrameIndex Z0C6 L 0 17
+    FrameIndex Z0C2 A 0 18
+    FrameIndex Z0C2 B 0 19
+    FrameIndex Z0C2 C 0 20
+    FrameIndex Z0C2 D 0 21
+    FrameIndex Z0C7 A 0 22
+}
+Model CaelumBestiary012 {
+    Path "models/caelum/folktales"
+    Model 0 "f12_attack.md3"
+    Scale 1.53749080603 1.53749080603 1.53749080603
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0C1 A 0 0
+    FrameIndex Z0C1 B 0 1
+    FrameIndex Z0C1 C 0 2
+    FrameIndex Z0C1 D 0 3
+    FrameIndex Z0C1 E 0 4
+    FrameIndex Z0C1 F 0 5
+    FrameIndex Z0C1 G 0 6
+    FrameIndex Z0C1 H 0 7
+    FrameIndex Z0C0 A 0 8
+    FrameIndex Z0C0 B 0 9
+    FrameIndex Z0C0 C 0 10
+    FrameIndex Z0C0 D 0 11
+    FrameIndex Z0C0 E 0 12
+    FrameIndex Z0C0 F 0 13
+    FrameIndex Z0C0 G 0 14
+    FrameIndex Z0C0 H 0 15
+}
+
+Model CaelumBestiary013 {
+    Path "models/caelum/folktales"
+    Model 0 "f13_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0D3 A 0 0
+    FrameIndex Z0D3 B 0 1
+    FrameIndex Z0D4 A 0 2
+    FrameIndex Z0D4 B 0 3
+    FrameIndex Z0D4 C 0 4
+    FrameIndex Z0D4 D 0 5
+    FrameIndex Z0D5 A 0 6
+    FrameIndex Z0D5 B 0 7
+    FrameIndex Z0D6 A 0 8
+    FrameIndex Z0D6 D 0 9
+    FrameIndex Z0D6 E 0 10
+    FrameIndex Z0D6 F 0 11
+    FrameIndex Z0D6 G 0 12
+    FrameIndex Z0D6 H 0 13
+    FrameIndex Z0D6 I 0 14
+    FrameIndex Z0D6 J 0 15
+    FrameIndex Z0D6 K 0 16
+    FrameIndex Z0D6 L 0 17
+    FrameIndex Z0D2 A 0 18
+    FrameIndex Z0D2 B 0 19
+    FrameIndex Z0D2 C 0 20
+    FrameIndex Z0D2 D 0 21
+    FrameIndex Z0D7 A 0 22
+}
+Model CaelumBestiary013 {
+    Path "models/caelum/folktales"
+    Model 0 "f13_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0D1 A 0 0
+    FrameIndex Z0D1 B 0 1
+    FrameIndex Z0D1 C 0 2
+    FrameIndex Z0D1 D 0 3
+    FrameIndex Z0D1 E 0 4
+    FrameIndex Z0D1 F 0 5
+    FrameIndex Z0D1 G 0 6
+    FrameIndex Z0D1 H 0 7
+    FrameIndex Z0D0 A 0 8
+    FrameIndex Z0D0 B 0 9
+    FrameIndex Z0D0 C 0 10
+    FrameIndex Z0D0 D 0 11
+    FrameIndex Z0D0 E 0 12
+    FrameIndex Z0D0 F 0 13
+    FrameIndex Z0D0 G 0 14
+    FrameIndex Z0D0 H 0 15
+}
+
+Model CaelumBestiary014 {
+    Path "models/caelum/folktales"
+    Model 0 "f14_body.md3"
+    Scale 1.63540395962 1.63540395962 1.63540395962
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0E3 A 0 0
+    FrameIndex Z0E3 B 0 1
+    FrameIndex Z0E4 A 0 2
+    FrameIndex Z0E4 B 0 3
+    FrameIndex Z0E4 C 0 4
+    FrameIndex Z0E4 D 0 5
+    FrameIndex Z0E5 A 0 6
+    FrameIndex Z0E5 B 0 7
+    FrameIndex Z0E6 A 0 8
+    FrameIndex Z0E6 D 0 9
+    FrameIndex Z0E6 E 0 10
+    FrameIndex Z0E6 F 0 11
+    FrameIndex Z0E6 G 0 12
+    FrameIndex Z0E6 H 0 13
+    FrameIndex Z0E6 I 0 14
+    FrameIndex Z0E6 J 0 15
+    FrameIndex Z0E6 K 0 16
+    FrameIndex Z0E6 L 0 17
+    FrameIndex Z0E2 A 0 18
+    FrameIndex Z0E2 B 0 19
+    FrameIndex Z0E2 C 0 20
+    FrameIndex Z0E2 D 0 21
+    FrameIndex Z0E7 A 0 22
+}
+Model CaelumBestiary014 {
+    Path "models/caelum/folktales"
+    Model 0 "f14_attack.md3"
+    Scale 1.63540395962 1.63540395962 1.63540395962
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0E1 A 0 0
+    FrameIndex Z0E1 B 0 1
+    FrameIndex Z0E1 C 0 2
+    FrameIndex Z0E1 D 0 3
+    FrameIndex Z0E1 E 0 4
+    FrameIndex Z0E1 F 0 5
+    FrameIndex Z0E1 G 0 6
+    FrameIndex Z0E1 H 0 7
+    FrameIndex Z0E0 A 0 8
+    FrameIndex Z0E0 B 0 9
+    FrameIndex Z0E0 C 0 10
+    FrameIndex Z0E0 D 0 11
+    FrameIndex Z0E0 E 0 12
+    FrameIndex Z0E0 F 0 13
+    FrameIndex Z0E0 G 0 14
+    FrameIndex Z0E0 H 0 15
+}
+
+Model CaelumBestiary015 {
+    Path "models/caelum/folktales"
+    Model 0 "f15_body.md3"
+    Scale 1.64243423974 1.64243423974 1.64243423974
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0F3 A 0 0
+    FrameIndex Z0F3 B 0 1
+    FrameIndex Z0F4 A 0 2
+    FrameIndex Z0F4 B 0 3
+    FrameIndex Z0F4 C 0 4
+    FrameIndex Z0F4 D 0 5
+    FrameIndex Z0F5 A 0 6
+    FrameIndex Z0F5 B 0 7
+    FrameIndex Z0F6 A 0 8
+    FrameIndex Z0F6 D 0 9
+    FrameIndex Z0F6 E 0 10
+    FrameIndex Z0F6 F 0 11
+    FrameIndex Z0F6 G 0 12
+    FrameIndex Z0F6 H 0 13
+    FrameIndex Z0F6 I 0 14
+    FrameIndex Z0F6 J 0 15
+    FrameIndex Z0F6 K 0 16
+    FrameIndex Z0F6 L 0 17
+    FrameIndex Z0F2 A 0 18
+    FrameIndex Z0F2 B 0 19
+    FrameIndex Z0F2 C 0 20
+    FrameIndex Z0F2 D 0 21
+    FrameIndex Z0F7 A 0 22
+}
+Model CaelumBestiary015 {
+    Path "models/caelum/folktales"
+    Model 0 "f15_attack.md3"
+    Scale 1.64243423974 1.64243423974 1.64243423974
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0F1 A 0 0
+    FrameIndex Z0F1 B 0 1
+    FrameIndex Z0F1 C 0 2
+    FrameIndex Z0F1 D 0 3
+    FrameIndex Z0F1 E 0 4
+    FrameIndex Z0F1 F 0 5
+    FrameIndex Z0F1 G 0 6
+    FrameIndex Z0F1 H 0 7
+    FrameIndex Z0F0 A 0 8
+    FrameIndex Z0F0 B 0 9
+    FrameIndex Z0F0 C 0 10
+    FrameIndex Z0F0 D 0 11
+    FrameIndex Z0F0 E 0 12
+    FrameIndex Z0F0 F 0 13
+    FrameIndex Z0F0 G 0 14
+    FrameIndex Z0F0 H 0 15
+}
+
+Model CaelumBestiary016 {
+    Path "models/caelum/folktales"
+    Model 0 "f16_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0G3 A 0 0
+    FrameIndex Z0G3 B 0 1
+    FrameIndex Z0G4 A 0 2
+    FrameIndex Z0G4 B 0 3
+    FrameIndex Z0G4 C 0 4
+    FrameIndex Z0G4 D 0 5
+    FrameIndex Z0G5 A 0 6
+    FrameIndex Z0G5 B 0 7
+    FrameIndex Z0G6 A 0 8
+    FrameIndex Z0G6 D 0 9
+    FrameIndex Z0G6 E 0 10
+    FrameIndex Z0G6 F 0 11
+    FrameIndex Z0G6 G 0 12
+    FrameIndex Z0G6 H 0 13
+    FrameIndex Z0G6 I 0 14
+    FrameIndex Z0G6 J 0 15
+    FrameIndex Z0G6 K 0 16
+    FrameIndex Z0G6 L 0 17
+    FrameIndex Z0G2 A 0 18
+    FrameIndex Z0G2 B 0 19
+    FrameIndex Z0G2 C 0 20
+    FrameIndex Z0G2 D 0 21
+    FrameIndex Z0G7 A 0 22
+}
+Model CaelumBestiary016 {
+    Path "models/caelum/folktales"
+    Model 0 "f16_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0G1 A 0 0
+    FrameIndex Z0G1 B 0 1
+    FrameIndex Z0G1 C 0 2
+    FrameIndex Z0G1 D 0 3
+    FrameIndex Z0G1 E 0 4
+    FrameIndex Z0G1 F 0 5
+    FrameIndex Z0G1 G 0 6
+    FrameIndex Z0G1 H 0 7
+    FrameIndex Z0G0 A 0 8
+    FrameIndex Z0G0 B 0 9
+    FrameIndex Z0G0 C 0 10
+    FrameIndex Z0G0 D 0 11
+    FrameIndex Z0G0 E 0 12
+    FrameIndex Z0G0 F 0 13
+    FrameIndex Z0G0 G 0 14
+    FrameIndex Z0G0 H 0 15
+}
+
+Model CaelumBestiary017 {
+    Path "models/caelum/folktales"
+    Model 0 "f17_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0H3 A 0 0
+    FrameIndex Z0H3 B 0 1
+    FrameIndex Z0H4 A 0 2
+    FrameIndex Z0H4 B 0 3
+    FrameIndex Z0H4 C 0 4
+    FrameIndex Z0H4 D 0 5
+    FrameIndex Z0H5 A 0 6
+    FrameIndex Z0H5 B 0 7
+    FrameIndex Z0H6 A 0 8
+    FrameIndex Z0H6 D 0 9
+    FrameIndex Z0H6 E 0 10
+    FrameIndex Z0H6 F 0 11
+    FrameIndex Z0H6 G 0 12
+    FrameIndex Z0H6 H 0 13
+    FrameIndex Z0H6 I 0 14
+    FrameIndex Z0H6 J 0 15
+    FrameIndex Z0H6 K 0 16
+    FrameIndex Z0H6 L 0 17
+    FrameIndex Z0H2 A 0 18
+    FrameIndex Z0H2 B 0 19
+    FrameIndex Z0H2 C 0 20
+    FrameIndex Z0H2 D 0 21
+    FrameIndex Z0H7 A 0 22
+}
+Model CaelumBestiary017 {
+    Path "models/caelum/folktales"
+    Model 0 "f17_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0H1 A 0 0
+    FrameIndex Z0H1 B 0 1
+    FrameIndex Z0H1 C 0 2
+    FrameIndex Z0H1 D 0 3
+    FrameIndex Z0H1 E 0 4
+    FrameIndex Z0H1 F 0 5
+    FrameIndex Z0H1 G 0 6
+    FrameIndex Z0H1 H 0 7
+    FrameIndex Z0H0 A 0 8
+    FrameIndex Z0H0 B 0 9
+    FrameIndex Z0H0 C 0 10
+    FrameIndex Z0H0 D 0 11
+    FrameIndex Z0H0 E 0 12
+    FrameIndex Z0H0 F 0 13
+    FrameIndex Z0H0 G 0 14
+    FrameIndex Z0H0 H 0 15
+}
+
+Model CaelumBestiary020 {
+    Path "models/caelum/folktales"
+    Model 0 "f20_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0K3 A 0 0
+    FrameIndex Z0K3 B 0 1
+    FrameIndex Z0K4 A 0 2
+    FrameIndex Z0K4 B 0 3
+    FrameIndex Z0K4 C 0 4
+    FrameIndex Z0K4 D 0 5
+    FrameIndex Z0K5 A 0 6
+    FrameIndex Z0K5 B 0 7
+    FrameIndex Z0K6 A 0 8
+    FrameIndex Z0K6 D 0 9
+    FrameIndex Z0K6 E 0 10
+    FrameIndex Z0K6 F 0 11
+    FrameIndex Z0K6 G 0 12
+    FrameIndex Z0K6 H 0 13
+    FrameIndex Z0K6 I 0 14
+    FrameIndex Z0K6 J 0 15
+    FrameIndex Z0K6 K 0 16
+    FrameIndex Z0K6 L 0 17
+    FrameIndex Z0K2 A 0 18
+    FrameIndex Z0K2 B 0 19
+    FrameIndex Z0K2 C 0 20
+    FrameIndex Z0K2 D 0 21
+    FrameIndex Z0K7 A 0 22
+}
+Model CaelumBestiary020 {
+    Path "models/caelum/folktales"
+    Model 0 "f20_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0K1 A 0 0
+    FrameIndex Z0K1 B 0 1
+    FrameIndex Z0K1 C 0 2
+    FrameIndex Z0K1 D 0 3
+    FrameIndex Z0K1 E 0 4
+    FrameIndex Z0K1 F 0 5
+    FrameIndex Z0K1 G 0 6
+    FrameIndex Z0K1 H 0 7
+    FrameIndex Z0K0 A 0 8
+    FrameIndex Z0K0 B 0 9
+    FrameIndex Z0K0 C 0 10
+    FrameIndex Z0K0 D 0 11
+    FrameIndex Z0K0 E 0 12
+    FrameIndex Z0K0 F 0 13
+    FrameIndex Z0K0 G 0 14
+    FrameIndex Z0K0 H 0 15
+}
+
+Model CaelumBestiary021 {
+    Path "models/caelum/folktales"
+    Model 0 "f21_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0L3 A 0 0
+    FrameIndex Z0L3 B 0 1
+    FrameIndex Z0L4 A 0 2
+    FrameIndex Z0L4 B 0 3
+    FrameIndex Z0L4 C 0 4
+    FrameIndex Z0L4 D 0 5
+    FrameIndex Z0L5 A 0 6
+    FrameIndex Z0L5 B 0 7
+    FrameIndex Z0L6 A 0 8
+    FrameIndex Z0L6 D 0 9
+    FrameIndex Z0L6 E 0 10
+    FrameIndex Z0L6 F 0 11
+    FrameIndex Z0L6 G 0 12
+    FrameIndex Z0L6 H 0 13
+    FrameIndex Z0L6 I 0 14
+    FrameIndex Z0L6 J 0 15
+    FrameIndex Z0L6 K 0 16
+    FrameIndex Z0L6 L 0 17
+    FrameIndex Z0L2 A 0 18
+    FrameIndex Z0L2 B 0 19
+    FrameIndex Z0L2 C 0 20
+    FrameIndex Z0L2 D 0 21
+    FrameIndex Z0L7 A 0 22
+}
+Model CaelumBestiary021 {
+    Path "models/caelum/folktales"
+    Model 0 "f21_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0L1 A 0 0
+    FrameIndex Z0L1 B 0 1
+    FrameIndex Z0L1 C 0 2
+    FrameIndex Z0L1 D 0 3
+    FrameIndex Z0L1 E 0 4
+    FrameIndex Z0L1 F 0 5
+    FrameIndex Z0L1 G 0 6
+    FrameIndex Z0L1 H 0 7
+    FrameIndex Z0L0 A 0 8
+    FrameIndex Z0L0 B 0 9
+    FrameIndex Z0L0 C 0 10
+    FrameIndex Z0L0 D 0 11
+    FrameIndex Z0L0 E 0 12
+    FrameIndex Z0L0 F 0 13
+    FrameIndex Z0L0 G 0 14
+    FrameIndex Z0L0 H 0 15
+}
+
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0S3 A 0 0
+    FrameIndex Z0S3 B 0 1
+    FrameIndex Z0S4 A 0 2
+    FrameIndex Z0S4 B 0 3
+    FrameIndex Z0S4 C 0 4
+    FrameIndex Z0S4 D 0 5
+    FrameIndex Z0S5 A 0 6
+    FrameIndex Z0S5 B 0 7
+    FrameIndex Z0S6 A 0 8
+    FrameIndex Z0S6 D 0 9
+    FrameIndex Z0S6 E 0 10
+    FrameIndex Z0S6 F 0 11
+    FrameIndex Z0S2 A 0 18
+    FrameIndex Z0S2 B 0 19
+    FrameIndex Z0S2 C 0 20
+    FrameIndex Z0S2 D 0 21
+    FrameIndex Z0S7 A 0 22
+}
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0S1 A 0 0
+    FrameIndex Z0S1 B 0 1
+    FrameIndex Z0S1 C 0 2
+    FrameIndex Z0S1 D 0 3
+    FrameIndex Z0S1 E 0 4
+    FrameIndex Z0S1 F 0 5
+    FrameIndex Z0S1 G 0 6
+    FrameIndex Z0S1 H 0 7
+    FrameIndex Z0S0 A 0 8
+    FrameIndex Z0S0 B 0 9
+    FrameIndex Z0S0 C 0 10
+    FrameIndex Z0S0 D 0 11
+    FrameIndex Z0S0 E 0 12
+    FrameIndex Z0S0 F 0 13
+    FrameIndex Z0S0 G 0 14
+    FrameIndex Z0S0 H 0 15
+}
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0S6 G 0 0
+    FrameIndex Z0S6 H 0 1
+    FrameIndex Z0S6 I 0 2
+    FrameIndex Z0S6 J 0 3
+    FrameIndex Z0S6 K 0 4
+    FrameIndex Z0S6 L 0 5
+}
+
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0T3 A 0 0
+    FrameIndex Z0T3 B 0 1
+    FrameIndex Z0T4 A 0 2
+    FrameIndex Z0T4 B 0 3
+    FrameIndex Z0T4 C 0 4
+    FrameIndex Z0T4 D 0 5
+    FrameIndex Z0T5 A 0 6
+    FrameIndex Z0T5 B 0 7
+    FrameIndex Z0T6 A 0 8
+    FrameIndex Z0T6 D 0 9
+    FrameIndex Z0T6 E 0 10
+    FrameIndex Z0T6 F 0 11
+    FrameIndex Z0T2 A 0 18
+    FrameIndex Z0T2 B 0 19
+    FrameIndex Z0T2 C 0 20
+    FrameIndex Z0T2 D 0 21
+    FrameIndex Z0T7 A 0 22
+}
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0T1 A 0 0
+    FrameIndex Z0T1 B 0 1
+    FrameIndex Z0T1 C 0 2
+    FrameIndex Z0T1 D 0 3
+    FrameIndex Z0T1 E 0 4
+    FrameIndex Z0T1 F 0 5
+    FrameIndex Z0T1 G 0 6
+    FrameIndex Z0T1 H 0 7
+    FrameIndex Z0T0 A 0 8
+    FrameIndex Z0T0 B 0 9
+    FrameIndex Z0T0 C 0 10
+    FrameIndex Z0T0 D 0 11
+    FrameIndex Z0T0 E 0 12
+    FrameIndex Z0T0 F 0 13
+    FrameIndex Z0T0 G 0 14
+    FrameIndex Z0T0 H 0 15
+}
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0T6 G 0 0
+    FrameIndex Z0T6 H 0 1
+    FrameIndex Z0T6 I 0 2
+    FrameIndex Z0T6 J 0 3
+    FrameIndex Z0T6 K 0 4
+    FrameIndex Z0T6 L 0 5
+}
+
+Model CaelumBestiary031 {
+    Path "models/caelum/folktales"
+    Model 0 "f31_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0V3 A 0 0
+    FrameIndex Z0V3 B 0 1
+    FrameIndex Z0V4 A 0 2
+    FrameIndex Z0V4 B 0 3
+    FrameIndex Z0V4 C 0 4
+    FrameIndex Z0V4 D 0 5
+    FrameIndex Z0V5 A 0 6
+    FrameIndex Z0V5 B 0 7
+    FrameIndex Z0V6 A 0 8
+    FrameIndex Z0V6 D 0 9
+    FrameIndex Z0V6 E 0 10
+    FrameIndex Z0V6 F 0 11
+    FrameIndex Z0V6 G 0 12
+    FrameIndex Z0V6 H 0 13
+    FrameIndex Z0V6 I 0 14
+    FrameIndex Z0V6 J 0 15
+    FrameIndex Z0V6 K 0 16
+    FrameIndex Z0V6 L 0 17
+    FrameIndex Z0V2 A 0 18
+    FrameIndex Z0V2 B 0 19
+    FrameIndex Z0V2 C 0 20
+    FrameIndex Z0V2 D 0 21
+    FrameIndex Z0V7 A 0 22
+}
+Model CaelumBestiary031 {
+    Path "models/caelum/folktales"
+    Model 0 "f31_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0V1 A 0 0
+    FrameIndex Z0V1 B 0 1
+    FrameIndex Z0V1 C 0 2
+    FrameIndex Z0V1 D 0 3
+    FrameIndex Z0V1 E 0 4
+    FrameIndex Z0V1 F 0 5
+    FrameIndex Z0V1 G 0 6
+    FrameIndex Z0V1 H 0 7
+    FrameIndex Z0V0 A 0 8
+    FrameIndex Z0V0 B 0 9
+    FrameIndex Z0V0 C 0 10
+    FrameIndex Z0V0 D 0 11
+    FrameIndex Z0V0 E 0 12
+    FrameIndex Z0V0 F 0 13
+    FrameIndex Z0V0 G 0 14
+    FrameIndex Z0V0 H 0 15
+}
+
+Model CaelumBestiary032 {
+    Path "models/caelum/folktales"
+    Model 0 "f32_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0W3 A 0 0
+    FrameIndex Z0W3 B 0 1
+    FrameIndex Z0W4 A 0 2
+    FrameIndex Z0W4 B 0 3
+    FrameIndex Z0W4 C 0 4
+    FrameIndex Z0W4 D 0 5
+    FrameIndex Z0W5 A 0 6
+    FrameIndex Z0W5 B 0 7
+    FrameIndex Z0W6 A 0 8
+    FrameIndex Z0W6 D 0 9
+    FrameIndex Z0W6 E 0 10
+    FrameIndex Z0W6 F 0 11
+    FrameIndex Z0W6 G 0 12
+    FrameIndex Z0W6 H 0 13
+    FrameIndex Z0W6 I 0 14
+    FrameIndex Z0W6 J 0 15
+    FrameIndex Z0W6 K 0 16
+    FrameIndex Z0W6 L 0 17
+    FrameIndex Z0W2 A 0 18
+    FrameIndex Z0W2 B 0 19
+    FrameIndex Z0W2 C 0 20
+    FrameIndex Z0W2 D 0 21
+    FrameIndex Z0W7 A 0 22
+}
+Model CaelumBestiary032 {
+    Path "models/caelum/folktales"
+    Model 0 "f32_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0W1 A 0 0
+    FrameIndex Z0W1 B 0 1
+    FrameIndex Z0W1 C 0 2
+    FrameIndex Z0W1 D 0 3
+    FrameIndex Z0W1 E 0 4
+    FrameIndex Z0W1 F 0 5
+    FrameIndex Z0W1 G 0 6
+    FrameIndex Z0W1 H 0 7
+    FrameIndex Z0W0 A 0 8
+    FrameIndex Z0W0 B 0 9
+    FrameIndex Z0W0 C 0 10
+    FrameIndex Z0W0 D 0 11
+    FrameIndex Z0W0 E 0 12
+    FrameIndex Z0W0 F 0 13
+    FrameIndex Z0W0 G 0 14
+    FrameIndex Z0W0 H 0 15
+}
+
+Model CaelumBestiary033 {
+    Path "models/caelum/folktales"
+    Model 0 "f33_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0X3 A 0 0
+    FrameIndex Z0X3 B 0 1
+    FrameIndex Z0X4 A 0 2
+    FrameIndex Z0X4 B 0 3
+    FrameIndex Z0X4 C 0 4
+    FrameIndex Z0X4 D 0 5
+    FrameIndex Z0X5 A 0 6
+    FrameIndex Z0X5 B 0 7
+    FrameIndex Z0X6 A 0 8
+    FrameIndex Z0X6 D 0 9
+    FrameIndex Z0X6 E 0 10
+    FrameIndex Z0X6 F 0 11
+    FrameIndex Z0X6 G 0 12
+    FrameIndex Z0X6 H 0 13
+    FrameIndex Z0X6 I 0 14
+    FrameIndex Z0X6 J 0 15
+    FrameIndex Z0X6 K 0 16
+    FrameIndex Z0X6 L 0 17
+    FrameIndex Z0X2 A 0 18
+    FrameIndex Z0X2 B 0 19
+    FrameIndex Z0X2 C 0 20
+    FrameIndex Z0X2 D 0 21
+    FrameIndex Z0X7 A 0 22
+}
+Model CaelumBestiary033 {
+    Path "models/caelum/folktales"
+    Model 0 "f33_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z0X1 A 0 0
+    FrameIndex Z0X1 B 0 1
+    FrameIndex Z0X1 C 0 2
+    FrameIndex Z0X1 D 0 3
+    FrameIndex Z0X1 E 0 4
+    FrameIndex Z0X1 F 0 5
+    FrameIndex Z0X1 G 0 6
+    FrameIndex Z0X1 H 0 7
+    FrameIndex Z0X0 A 0 8
+    FrameIndex Z0X0 B 0 9
+    FrameIndex Z0X0 C 0 10
+    FrameIndex Z0X0 D 0 11
+    FrameIndex Z0X0 E 0 12
+    FrameIndex Z0X0 F 0 13
+    FrameIndex Z0X0 G 0 14
+    FrameIndex Z0X0 H 0 15
+}
+
+Model CaelumBestiary037 {
+    Path "models/caelum/folktales"
+    Model 0 "f37_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z113 A 0 0
+    FrameIndex Z113 B 0 1
+    FrameIndex Z114 A 0 2
+    FrameIndex Z114 B 0 3
+    FrameIndex Z114 C 0 4
+    FrameIndex Z114 D 0 5
+    FrameIndex Z115 A 0 6
+    FrameIndex Z115 B 0 7
+    FrameIndex Z116 A 0 8
+    FrameIndex Z116 D 0 9
+    FrameIndex Z116 E 0 10
+    FrameIndex Z116 F 0 11
+    FrameIndex Z116 G 0 12
+    FrameIndex Z116 H 0 13
+    FrameIndex Z116 I 0 14
+    FrameIndex Z116 J 0 15
+    FrameIndex Z116 K 0 16
+    FrameIndex Z116 L 0 17
+    FrameIndex Z112 A 0 18
+    FrameIndex Z112 B 0 19
+    FrameIndex Z112 C 0 20
+    FrameIndex Z112 D 0 21
+    FrameIndex Z117 A 0 22
+}
+Model CaelumBestiary037 {
+    Path "models/caelum/folktales"
+    Model 0 "f37_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z111 A 0 0
+    FrameIndex Z111 B 0 1
+    FrameIndex Z111 C 0 2
+    FrameIndex Z111 D 0 3
+    FrameIndex Z111 E 0 4
+    FrameIndex Z111 F 0 5
+    FrameIndex Z111 G 0 6
+    FrameIndex Z111 H 0 7
+    FrameIndex Z110 A 0 8
+    FrameIndex Z110 B 0 9
+    FrameIndex Z110 C 0 10
+    FrameIndex Z110 D 0 11
+    FrameIndex Z110 E 0 12
+    FrameIndex Z110 F 0 13
+    FrameIndex Z110 G 0 14
+    FrameIndex Z110 H 0 15
+}
+
+Model CaelumBestiary038 {
+    Path "models/caelum/folktales"
+    Model 0 "f38_body.md3"
+    Scale 1.66279618079 1.66279618079 1.66279618079
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z123 A 0 0
+    FrameIndex Z123 B 0 1
+    FrameIndex Z124 A 0 2
+    FrameIndex Z124 B 0 3
+    FrameIndex Z124 C 0 4
+    FrameIndex Z124 D 0 5
+    FrameIndex Z125 A 0 6
+    FrameIndex Z125 B 0 7
+    FrameIndex Z126 A 0 8
+    FrameIndex Z126 D 0 9
+    FrameIndex Z126 E 0 10
+    FrameIndex Z126 F 0 11
+    FrameIndex Z126 G 0 12
+    FrameIndex Z126 H 0 13
+    FrameIndex Z126 I 0 14
+    FrameIndex Z126 J 0 15
+    FrameIndex Z126 K 0 16
+    FrameIndex Z126 L 0 17
+    FrameIndex Z122 A 0 18
+    FrameIndex Z122 B 0 19
+    FrameIndex Z122 C 0 20
+    FrameIndex Z122 D 0 21
+    FrameIndex Z127 A 0 22
+}
+Model CaelumBestiary038 {
+    Path "models/caelum/folktales"
+    Model 0 "f38_attack.md3"
+    Scale 1.66279618079 1.66279618079 1.66279618079
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z121 A 0 0
+    FrameIndex Z121 B 0 1
+    FrameIndex Z121 C 0 2
+    FrameIndex Z121 D 0 3
+    FrameIndex Z121 E 0 4
+    FrameIndex Z121 F 0 5
+    FrameIndex Z121 G 0 6
+    FrameIndex Z121 H 0 7
+    FrameIndex Z120 A 0 8
+    FrameIndex Z120 B 0 9
+    FrameIndex Z120 C 0 10
+    FrameIndex Z120 D 0 11
+    FrameIndex Z120 E 0 12
+    FrameIndex Z120 F 0 13
+    FrameIndex Z120 G 0 14
+    FrameIndex Z120 H 0 15
+}
+
+Model CaelumBestiary039 {
+    Path "models/caelum/folktales"
+    Model 0 "f39_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z133 A 0 0
+    FrameIndex Z133 B 0 1
+    FrameIndex Z134 A 0 2
+    FrameIndex Z134 B 0 3
+    FrameIndex Z134 C 0 4
+    FrameIndex Z134 D 0 5
+    FrameIndex Z135 A 0 6
+    FrameIndex Z135 B 0 7
+    FrameIndex Z136 A 0 8
+    FrameIndex Z136 D 0 9
+    FrameIndex Z136 E 0 10
+    FrameIndex Z136 F 0 11
+    FrameIndex Z136 G 0 12
+    FrameIndex Z136 H 0 13
+    FrameIndex Z136 I 0 14
+    FrameIndex Z136 J 0 15
+    FrameIndex Z136 K 0 16
+    FrameIndex Z136 L 0 17
+    FrameIndex Z132 A 0 18
+    FrameIndex Z132 B 0 19
+    FrameIndex Z132 C 0 20
+    FrameIndex Z132 D 0 21
+    FrameIndex Z137 A 0 22
+}
+Model CaelumBestiary039 {
+    Path "models/caelum/folktales"
+    Model 0 "f39_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z131 A 0 0
+    FrameIndex Z131 B 0 1
+    FrameIndex Z131 C 0 2
+    FrameIndex Z131 D 0 3
+    FrameIndex Z131 E 0 4
+    FrameIndex Z131 F 0 5
+    FrameIndex Z131 G 0 6
+    FrameIndex Z131 H 0 7
+    FrameIndex Z130 A 0 8
+    FrameIndex Z130 B 0 9
+    FrameIndex Z130 C 0 10
+    FrameIndex Z130 D 0 11
+    FrameIndex Z130 E 0 12
+    FrameIndex Z130 F 0 13
+    FrameIndex Z130 G 0 14
+    FrameIndex Z130 H 0 15
+}
+
+Model CaelumBestiary041 {
+    Path "models/caelum/folktales"
+    Model 0 "f41_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z153 A 0 0
+    FrameIndex Z153 B 0 1
+    FrameIndex Z154 A 0 2
+    FrameIndex Z154 B 0 3
+    FrameIndex Z154 C 0 4
+    FrameIndex Z154 D 0 5
+    FrameIndex Z155 A 0 6
+    FrameIndex Z155 B 0 7
+    FrameIndex Z156 A 0 8
+    FrameIndex Z156 D 0 9
+    FrameIndex Z156 E 0 10
+    FrameIndex Z156 F 0 11
+    FrameIndex Z156 G 0 12
+    FrameIndex Z156 H 0 13
+    FrameIndex Z156 I 0 14
+    FrameIndex Z156 J 0 15
+    FrameIndex Z156 K 0 16
+    FrameIndex Z156 L 0 17
+    FrameIndex Z152 A 0 18
+    FrameIndex Z152 B 0 19
+    FrameIndex Z152 C 0 20
+    FrameIndex Z152 D 0 21
+    FrameIndex Z157 A 0 22
+}
+Model CaelumBestiary041 {
+    Path "models/caelum/folktales"
+    Model 0 "f41_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z151 A 0 0
+    FrameIndex Z151 B 0 1
+    FrameIndex Z151 C 0 2
+    FrameIndex Z151 D 0 3
+    FrameIndex Z151 E 0 4
+    FrameIndex Z151 F 0 5
+    FrameIndex Z151 G 0 6
+    FrameIndex Z151 H 0 7
+    FrameIndex Z150 A 0 8
+    FrameIndex Z150 B 0 9
+    FrameIndex Z150 C 0 10
+    FrameIndex Z150 D 0 11
+    FrameIndex Z150 E 0 12
+    FrameIndex Z150 F 0 13
+    FrameIndex Z150 G 0 14
+    FrameIndex Z150 H 0 15
+}
+
+Model CaelumBestiary051 {
+    Path "models/caelum/folktales"
+    Model 0 "f51_body.md3"
+    Scale 1.6076837405 1.6076837405 1.6076837405
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1F3 A 0 0
+    FrameIndex Z1F3 B 0 1
+    FrameIndex Z1F4 A 0 2
+    FrameIndex Z1F4 B 0 3
+    FrameIndex Z1F4 C 0 4
+    FrameIndex Z1F4 D 0 5
+    FrameIndex Z1F5 A 0 6
+    FrameIndex Z1F5 B 0 7
+    FrameIndex Z1F6 A 0 8
+    FrameIndex Z1F6 D 0 9
+    FrameIndex Z1F6 E 0 10
+    FrameIndex Z1F6 F 0 11
+    FrameIndex Z1F6 G 0 12
+    FrameIndex Z1F6 H 0 13
+    FrameIndex Z1F6 I 0 14
+    FrameIndex Z1F6 J 0 15
+    FrameIndex Z1F6 K 0 16
+    FrameIndex Z1F6 L 0 17
+    FrameIndex Z1F2 A 0 18
+    FrameIndex Z1F2 B 0 19
+    FrameIndex Z1F2 C 0 20
+    FrameIndex Z1F2 D 0 21
+    FrameIndex Z1F7 A 0 22
+}
+Model CaelumBestiary051 {
+    Path "models/caelum/folktales"
+    Model 0 "f51_attack.md3"
+    Scale 1.6076837405 1.6076837405 1.6076837405
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1F1 A 0 0
+    FrameIndex Z1F1 B 0 1
+    FrameIndex Z1F1 C 0 2
+    FrameIndex Z1F1 D 0 3
+    FrameIndex Z1F1 E 0 4
+    FrameIndex Z1F1 F 0 5
+    FrameIndex Z1F1 G 0 6
+    FrameIndex Z1F1 H 0 7
+    FrameIndex Z1F0 A 0 8
+    FrameIndex Z1F0 B 0 9
+    FrameIndex Z1F0 C 0 10
+    FrameIndex Z1F0 D 0 11
+    FrameIndex Z1F0 E 0 12
+    FrameIndex Z1F0 F 0 13
+    FrameIndex Z1F0 G 0 14
+    FrameIndex Z1F0 H 0 15
+}
+
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1K3 A 0 0
+    FrameIndex Z1K3 B 0 1
+    FrameIndex Z1K4 A 0 2
+    FrameIndex Z1K4 B 0 3
+    FrameIndex Z1K4 C 0 4
+    FrameIndex Z1K4 D 0 5
+    FrameIndex Z1K5 A 0 6
+    FrameIndex Z1K5 B 0 7
+    FrameIndex Z1K6 A 0 8
+    FrameIndex Z1K6 D 0 9
+    FrameIndex Z1K6 E 0 10
+    FrameIndex Z1K6 F 0 11
+    FrameIndex Z1K2 A 0 18
+    FrameIndex Z1K2 B 0 19
+    FrameIndex Z1K2 C 0 20
+    FrameIndex Z1K2 D 0 21
+    FrameIndex Z1K7 A 0 22
+}
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1K1 A 0 0
+    FrameIndex Z1K1 B 0 1
+    FrameIndex Z1K1 C 0 2
+    FrameIndex Z1K1 D 0 3
+    FrameIndex Z1K1 E 0 4
+    FrameIndex Z1K1 F 0 5
+    FrameIndex Z1K1 G 0 6
+    FrameIndex Z1K1 H 0 7
+    FrameIndex Z1K0 A 0 8
+    FrameIndex Z1K0 B 0 9
+    FrameIndex Z1K0 C 0 10
+    FrameIndex Z1K0 D 0 11
+    FrameIndex Z1K0 E 0 12
+    FrameIndex Z1K0 F 0 13
+    FrameIndex Z1K0 G 0 14
+    FrameIndex Z1K0 H 0 15
+}
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1K6 G 0 0
+    FrameIndex Z1K6 H 0 1
+    FrameIndex Z1K6 I 0 2
+    FrameIndex Z1K6 J 0 3
+    FrameIndex Z1K6 K 0 4
+    FrameIndex Z1K6 L 0 5
+}
+
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_body.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1L3 A 0 0
+    FrameIndex Z1L3 B 0 1
+    FrameIndex Z1L4 A 0 2
+    FrameIndex Z1L4 B 0 3
+    FrameIndex Z1L4 C 0 4
+    FrameIndex Z1L4 D 0 5
+    FrameIndex Z1L5 A 0 6
+    FrameIndex Z1L5 B 0 7
+    FrameIndex Z1L6 A 0 8
+    FrameIndex Z1L6 D 0 9
+    FrameIndex Z1L6 E 0 10
+    FrameIndex Z1L6 F 0 11
+    FrameIndex Z1L2 A 0 18
+    FrameIndex Z1L2 B 0 19
+    FrameIndex Z1L2 C 0 20
+    FrameIndex Z1L2 D 0 21
+    FrameIndex Z1L7 A 0 22
+}
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_attack.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1L1 A 0 0
+    FrameIndex Z1L1 B 0 1
+    FrameIndex Z1L1 C 0 2
+    FrameIndex Z1L1 D 0 3
+    FrameIndex Z1L1 E 0 4
+    FrameIndex Z1L1 F 0 5
+    FrameIndex Z1L1 G 0 6
+    FrameIndex Z1L1 H 0 7
+    FrameIndex Z1L0 A 0 8
+    FrameIndex Z1L0 B 0 9
+    FrameIndex Z1L0 C 0 10
+    FrameIndex Z1L0 D 0 11
+    FrameIndex Z1L0 E 0 12
+    FrameIndex Z1L0 F 0 13
+    FrameIndex Z1L0 G 0 14
+    FrameIndex Z1L0 H 0 15
+}
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_fall.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex Z1L6 G 0 0
+    FrameIndex Z1L6 H 0 1
+    FrameIndex Z1L6 I 0 2
+    FrameIndex Z1L6 J 0 3
+    FrameIndex Z1L6 K 0 4
+    FrameIndex Z1L6 L 0 5
+}

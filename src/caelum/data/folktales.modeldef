@@ -1,0 +1,1593 @@
+Model CaelumBestiary001 {
+    Path "models/caelum/folktales"
+    Model 0 "f01_body.md3"
+    Scale 1.96740739048 1.96740739048 1.96740739048
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary001 {
+    Path "models/caelum/folktales"
+    Model 0 "f01_attack.md3"
+    Scale 1.96740739048 1.96740739048 1.96740739048
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary002 {
+    Path "models/caelum/folktales"
+    Model 0 "f02_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary002 {
+    Path "models/caelum/folktales"
+    Model 0 "f02_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary003 {
+    Path "models/caelum/folktales"
+    Model 0 "f03_body.md3"
+    Scale 1.65239900691 1.65239900691 1.65239900691
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary003 {
+    Path "models/caelum/folktales"
+    Model 0 "f03_attack.md3"
+    Scale 1.65239900691 1.65239900691 1.65239900691
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary004 {
+    Path "models/caelum/folktales"
+    Model 0 "f04_body.md3"
+    Scale 1.65253027088 1.65253027088 1.65253027088
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary004 {
+    Path "models/caelum/folktales"
+    Model 0 "f04_attack.md3"
+    Scale 1.65253027088 1.65253027088 1.65253027088
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary005 {
+    Path "models/caelum/folktales"
+    Model 0 "f05_body.md3"
+    Scale 1.65253026456 1.65253026456 1.65253026456
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary005 {
+    Path "models/caelum/folktales"
+    Model 0 "f05_attack.md3"
+    Scale 1.65253026456 1.65253026456 1.65253026456
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary006 {
+    Path "models/caelum/folktales"
+    Model 0 "f06_body.md3"
+    Scale 5.04059384159 5.04059384159 5.04059384159
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary006 {
+    Path "models/caelum/folktales"
+    Model 0 "f06_attack.md3"
+    Scale 5.04059384159 5.04059384159 5.04059384159
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary008 {
+    Path "models/caelum/folktales"
+    Model 0 "f08_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary008 {
+    Path "models/caelum/folktales"
+    Model 0 "f08_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary010 {
+    Path "models/caelum/folktales"
+    Model 0 "f10_body.md3"
+    Scale 1.65246858168 1.65246858168 1.65246858168
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary010 {
+    Path "models/caelum/folktales"
+    Model 0 "f10_attack.md3"
+    Scale 1.65246858168 1.65246858168 1.65246858168
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary011 {
+    Path "models/caelum/folktales"
+    Model 0 "f11_body.md3"
+    Scale 1.62295290314 1.62295290314 1.62295290314
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary011 {
+    Path "models/caelum/folktales"
+    Model 0 "f11_attack.md3"
+    Scale 1.62295290314 1.62295290314 1.62295290314
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary012 {
+    Path "models/caelum/folktales"
+    Model 0 "f12_body.md3"
+    Scale 1.53749080603 1.53749080603 1.53749080603
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary012 {
+    Path "models/caelum/folktales"
+    Model 0 "f12_attack.md3"
+    Scale 1.53749080603 1.53749080603 1.53749080603
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary013 {
+    Path "models/caelum/folktales"
+    Model 0 "f13_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary013 {
+    Path "models/caelum/folktales"
+    Model 0 "f13_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary014 {
+    Path "models/caelum/folktales"
+    Model 0 "f14_body.md3"
+    Scale 1.63540395962 1.63540395962 1.63540395962
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary014 {
+    Path "models/caelum/folktales"
+    Model 0 "f14_attack.md3"
+    Scale 1.63540395962 1.63540395962 1.63540395962
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary015 {
+    Path "models/caelum/folktales"
+    Model 0 "f15_body.md3"
+    Scale 1.64243423974 1.64243423974 1.64243423974
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary015 {
+    Path "models/caelum/folktales"
+    Model 0 "f15_attack.md3"
+    Scale 1.64243423974 1.64243423974 1.64243423974
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary016 {
+    Path "models/caelum/folktales"
+    Model 0 "f16_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary016 {
+    Path "models/caelum/folktales"
+    Model 0 "f16_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary017 {
+    Path "models/caelum/folktales"
+    Model 0 "f17_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary017 {
+    Path "models/caelum/folktales"
+    Model 0 "f17_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary020 {
+    Path "models/caelum/folktales"
+    Model 0 "f20_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary020 {
+    Path "models/caelum/folktales"
+    Model 0 "f20_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary021 {
+    Path "models/caelum/folktales"
+    Model 0 "f21_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary021 {
+    Path "models/caelum/folktales"
+    Model 0 "f21_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+Model CaelumBestiary028 {
+    Path "models/caelum/folktales"
+    Model 0 "f28_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MNDG G 0 0
+    FrameIndex MNDG H 0 1
+    FrameIndex MNDG I 0 2
+    FrameIndex MNDG J 0 3
+    FrameIndex MNDG K 0 4
+    FrameIndex MNDG L 0 5
+}
+
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+Model CaelumBestiary029 {
+    Path "models/caelum/folktales"
+    Model 0 "f29_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MNDG G 0 0
+    FrameIndex MNDG H 0 1
+    FrameIndex MNDG I 0 2
+    FrameIndex MNDG J 0 3
+    FrameIndex MNDG K 0 4
+    FrameIndex MNDG L 0 5
+}
+
+Model CaelumBestiary031 {
+    Path "models/caelum/folktales"
+    Model 0 "f31_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary031 {
+    Path "models/caelum/folktales"
+    Model 0 "f31_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary032 {
+    Path "models/caelum/folktales"
+    Model 0 "f32_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary032 {
+    Path "models/caelum/folktales"
+    Model 0 "f32_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary033 {
+    Path "models/caelum/folktales"
+    Model 0 "f33_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary033 {
+    Path "models/caelum/folktales"
+    Model 0 "f33_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary037 {
+    Path "models/caelum/folktales"
+    Model 0 "f37_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary037 {
+    Path "models/caelum/folktales"
+    Model 0 "f37_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary038 {
+    Path "models/caelum/folktales"
+    Model 0 "f38_body.md3"
+    Scale 1.66279618079 1.66279618079 1.66279618079
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary038 {
+    Path "models/caelum/folktales"
+    Model 0 "f38_attack.md3"
+    Scale 1.66279618079 1.66279618079 1.66279618079
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary039 {
+    Path "models/caelum/folktales"
+    Model 0 "f39_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary039 {
+    Path "models/caelum/folktales"
+    Model 0 "f39_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary041 {
+    Path "models/caelum/folktales"
+    Model 0 "f41_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary041 {
+    Path "models/caelum/folktales"
+    Model 0 "f41_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary051 {
+    Path "models/caelum/folktales"
+    Model 0 "f51_body.md3"
+    Scale 1.6076837405 1.6076837405 1.6076837405
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MNDG G 0 12
+    FrameIndex MNDG H 0 13
+    FrameIndex MNDG I 0 14
+    FrameIndex MNDG J 0 15
+    FrameIndex MNDG K 0 16
+    FrameIndex MNDG L 0 17
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary051 {
+    Path "models/caelum/folktales"
+    Model 0 "f51_attack.md3"
+    Scale 1.6076837405 1.6076837405 1.6076837405
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_body.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_attack.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+Model CaelumBestiary056 {
+    Path "models/caelum/folktales"
+    Model 0 "f56_fall.md3"
+    Scale 1.652622208 1.652622208 1.652622208
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MNDG G 0 0
+    FrameIndex MNDG H 0 1
+    FrameIndex MNDG I 0 2
+    FrameIndex MNDG J 0 3
+    FrameIndex MNDG K 0 4
+    FrameIndex MNDG L 0 5
+}
+
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_body.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MIID A 0 0
+    FrameIndex MIID B 0 1
+    FrameIndex MIRN A 0 2
+    FrameIndex MIRN B 0 3
+    FrameIndex MIRN C 0 4
+    FrameIndex MIRN D 0 5
+    FrameIndex MIWK A 0 6
+    FrameIndex MIWK B 0 7
+    FrameIndex MNDG A 0 8
+    FrameIndex MNDG D 0 9
+    FrameIndex MNDG E 0 10
+    FrameIndex MNDG F 0 11
+    FrameIndex MDBR A 0 18
+    FrameIndex MDBR B 0 19
+    FrameIndex MDBR C 0 20
+    FrameIndex MDBR D 0 21
+    FrameIndex SLMD A 0 22
+}
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_attack.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex BAMT A 0 0
+    FrameIndex BAMT B 0 1
+    FrameIndex BAMT C 0 2
+    FrameIndex BAMT D 0 3
+    FrameIndex BAMT E 0 4
+    FrameIndex BAMT F 0 5
+    FrameIndex BAMT G 0 6
+    FrameIndex BAMT H 0 7
+    FrameIndex BACT A 0 8
+    FrameIndex BACT B 0 9
+    FrameIndex BACT C 0 10
+    FrameIndex BACT D 0 11
+    FrameIndex BACT E 0 12
+    FrameIndex BACT F 0 13
+    FrameIndex BACT G 0 14
+    FrameIndex BACT H 0 15
+}
+Model CaelumBestiary057 {
+    Path "models/caelum/folktales"
+    Model 0 "f57_fall.md3"
+    Scale 1.72223886748 1.72223886748 1.72223886748
+    CorrectPixelStretch
+    DontCullBackFaces
+    FrameIndex MNDG G 0 0
+    FrameIndex MNDG H 0 1
+    FrameIndex MNDG I 0 2
+    FrameIndex MNDG J 0 3
+    FrameIndex MNDG K 0 4
+    FrameIndex MNDG L 0 5
+}

@@ -150,3 +150,65 @@ object CaelumBestiary029
     frame Z0T5B { light CAEMBER }
     frame Z0T7A { light CAEMBER }
 }
+
+object CaelumBestiary051
+{
+    frame BACTA { light CAEMBER }
+    frame BACTB { light CAEMBER }
+    frame BACTC { light CAEMBER }
+    frame BACTD { light CAEMBER }
+    frame BACTE { light CAEMBER }
+    frame BACTF { light CAEMBER }
+    frame BACTG { light CAEMBER }
+    frame BACTH { light CAEMBER }
+    frame BAMTA { light CAEMBER }
+    frame BAMTB { light CAEMBER }
+    frame BAMTC { light CAEMBER }
+    frame BAMTD { light CAEMBER }
+    frame BAMTE { light CAEMBER }
+    frame BAMTF { light CAEMBER }
+    frame BAMTG { light CAEMBER }
+    frame BAMTH { light CAEMBER }
+    frame MDBRA { light CAEMBER }
+    frame MDBRB { light CAEMBER }
+    frame MDBRC { light CAEMBER }
+    frame MDBRD { light CAEMBER }
+    frame MIIDA { light CAEMBER }
+    frame MIIDB { light CAEMBER }
+    frame MIRNA { light CAEMBER }
+    frame MIRNB { light CAEMBER }
+    frame MIRNC { light CAEMBER }
+    frame MIRND { light CAEMBER }
+    frame MIWKA { light CAEMBER }
+    frame MIWKB { light CAEMBER }
+    frame SLMDA { light CAEMBER }
+    frame Z1F0A { light CAEMBER }
+    frame Z1F0B { light CAEMBER }
+    frame Z1F0C { light CAEMBER }
+    frame Z1F0D { light CAEMBER }
+    frame Z1F0E { light CAEMBER }
+    frame Z1F0F { light CAEMBER }
+    frame Z1F0G { light CAEMBER }
+    frame Z1F0H { light CAEMBER }
+    frame Z1F1A { light CAEMBER }
+    frame Z1F1B { light CAEMBER }
+    frame Z1F1C { light CAEMBER }
+    frame Z1F1D { light CAEMBER }
+    frame Z1F1E { light CAEMBER }
+    frame Z1F1F { light CAEMBER }
+    frame Z1F1G { light CAEMBER }
+    frame Z1F1H { light CAEMBER }
+    frame Z1F2A { light CAEMBER }
+    frame Z1F2B { light CAEMBER }
+    frame Z1F2C { light CAEMBER }
+    frame Z1F2D { light CAEMBER }
+    frame Z1F3A { light CAEMBER }
+    frame Z1F3B { light CAEMBER }
+    frame Z1F4A { light CAEMBER }
+    frame Z1F4B { light CAEMBER }
+    frame Z1F4C { light CAEMBER }
+    frame Z1F4D { light CAEMBER }
+    frame Z1F5A { light CAEMBER }
+    frame Z1F5B { light CAEMBER }
+    frame Z1F7A { light CAEMBER }
+}
