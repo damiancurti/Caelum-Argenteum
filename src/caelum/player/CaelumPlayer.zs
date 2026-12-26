@@ -89,6 +89,7 @@ class CaelumPlayer : DoomPlayer
     int AppearancePose;
     transient int FamilyVisualKey;
     transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;
+    transient int VisualPipeUntil;
     transient bool VisualActionBank, VisualMotionBank, VisualAirborne;
     transient int VisualLaunch, VisualLanding;
     transient CaelumGestureSpriteBody GestureSpriteBody;
@@ -7351,6 +7352,8 @@ class CaelumPlayer : DoomPlayer
     {
         if(health<=0)return false;
         // La bolsa abre su interacción existente sin consumir el Inventory.
+        let pipe=CaelumSmokingPipe(item);
+        if(pipe!=null)return pipe.Smoke(self);
         let soap=CaelumMaterialPickup(item);
         if(soap!=null && soap.Owner==self && soap.GetSpecialType()==CaelumHygieneData.SOAP)
             return CaelumBathSession.Show(self);

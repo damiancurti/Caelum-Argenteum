@@ -1,6 +1,36 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Folklore review, wardrobe and pipe (#1155, 2026-12-26)
+
+The author selected fourteen visual revisions, free flight only for 01, clearer adult builds across the cast and a reusable 50 g pipe in the mansion and test room. The original Mikilo remains available for comparison. Armour, clothing and the creation menu use the new contours. The social editor exposes the smoking cue. Updated dining and gesture revisions preserve prior identifiers.
+
+Static verification covered 1,447 fitted meshes, 99 repeatable social exports, 62 reproducible native banks for 29 entries, 1,131 painted sheets, character modules, rest motion, regional bindings, catalogue generation and dialogue data. The private room captured 79 views covering 58 entries, seven pairs, four armour types and the two smoking postures. GZDoom 4.14.2 cleared a 40-unit obstacle both in controlled movement and with autonomous chase. Entry 02 retained ground movement. At table 105 the formal inventory started two 126-tic gestures and kept one 0.050 kg item after a simulated revision 2 migration. See CA-KP-296 for the packaging correction. On 2026-12-26 the author approved the revised models and requested integration. The visual portion of CA1155-01 (5.18.126, #1155) passed. Campaign use of the pipe and persistence across a save and reload still await author confirmation. CA1149-01 (5.18.123, #1149) also remains open for gameplay review. The older inventory source fingerprint issue is outside this patch.
+
+## 5.18.125 - Mikilo and the folklore comparison (#1153, 2026-12-26)
+
+The author requested a canine half face, bird feet and mismatched gloves after reviewing the earlier Mikilo. The revised model preserves the encounter and all 23 pose and 16 attack frames. The gallery includes the previous model and covers all 58 entries. The other 57 designs remain unchanged.
+
+Static checks verified catalogue and actor generation, duende and guardian exports, regional material chains and portrait provenance. A second generation reproduced all 48 compared assets byte for byte. An isolated GZDoom 4.14.2 test started the real CAAT33 encounter and captured the revised CaelumBestiary009. The private room cycled through 58 entries, wrapped to the first and captured 66 views, including both Mikilos, movement, attack and rotation. On 2026-12-26 the author approved the models following the #1155 corrections. The visual portion of CA1153-01 (5.18.125, #1153) passed. The author has yet to confirm the CAAT33 encounter in a campaign save. These targeted checks do not resolve the previously reported inventory fingerprints.
+
+## 5.18.124 - Resolve Mikilo’s bestiary models (#1151, 2026-12-26)
+
+The author requested Mikilo. The catalogue already contained CA-FOLK-009, but the generator classified its visual as inherited Mandinga art. The corrected entry links the shipped MD3 files. Only that record changed among 58. The actor generator now leaves placement reporting to the atlas. Dependent export and gallery manifests track the updated catalogue checksum. No new actor, placement, asset, combat rule or save migration was added.
+
+Static checks covered deterministic regeneration, bilingual actor names, both model sets and regional galleries. In an isolated GZDoom 4.14.2 run on CAAT33 the test player approached marker 32008 with sight. The original encounter handler changed the journal from unstarted to started and produced CaelumBestiary009 tagged Mikilo. A second view hid the marker for a portrait. No campaign save was modified. This is engine evidence only. CA1149-01 remains pending.
+
+## 5.18.123 - Social life and dialogue tone (#1149)
+
+On 2026-12-25 the author requested seated strikes, explicit kisses, contextual acting, editable everyday conversation, walking pairs, solo greetings and moods on both sides of a conversation. They selected up to 24 walkers shared across players, two diners per nearby fixed table with at least six free chairs, a 15 to 30 second chat interval, overhead captions, line of sight and shelter during the siege.
+
+The author then requested both fists raised for joy and a separate applause gesture. The updated rehearsal covers 24 gestures, 94 captures and 19 appearances. The walking pair can celebrate a successful batch of tortas fritas. Thirteen editor tests passed, including independent cues on native pages sharing a LANGUAGE key. An isolated Edge draft retained separate moods for speaker and reply through save, reload and simulation. GZDoom 4.14.2 showed seated exchanges, a walking conversation, a passing greeting and guard and merchant gestures. The native Ronnie conversation attached a temporary figure and restored the original model on leaving. An initial invalid fixture set the siege flag without deploying cannons and failed. Using the real deployment entry point instead left no active pedestrians after 180 tics at the tested Barracas entrance. The Buenos Aires check saw a moving pair. Additional Barracas runs retired groups of 16 and 15 nearby pedestrians by the same checkpoint. An isolated happy direction for Ronnie produced the new raised-fists gesture on native page 56. The original laugh remains selectable. The variation exists only in the private test.
+
+The author also requested conversations tied to current conditions and complete NPC games without wagers or campaign effects. The editor now supports 33 additional bilingual exchanges. Fourteen editor tests passed. An isolated Edge draft changed a weather condition to the plaza and retained it on reload. The room checked weather, unvisited and observed news, occupation, recovery, reopening, merchant losses, a six-copper quote matching the shop and its withdrawal when out of stock. In Buenos Aires a pair on the plaza path selected its local topic. The final Barracas test went from 16 walkers to zero at deployment. These checks exercise specific conditions, not a complete campaign.
+
+Revision 2 adds optional games to existing diners. The automated room completed eight full checks each of traditional Truco, Chinchón, Escoba and Casita Robada with event and result checks. A separate Casita test produced a 20–20 draw. A direct greeting preserved the host's game. Fresh GZDoom processes resumed two saved hands and completed the matches at 33–18 in Truco and 40–137 in Chinchón. The private room uses the same rules as play. The B shortcut only shortens the wait between moves. CA1149-01 and multiplayer playtesting remain outstanding.
+
+An earlier MAP01 save initially loaded without the new event handler. GZDoom restores the saved list. The corrected code uses revision 1 of a field on the existing house hub handler. A 5.18.120 mansion save loaded, created and serialized its social state and reloaded in another process. Character modules, rest motion, localization, dialogue assembly and documentation checks passed. All 96 generated runtime files matched on regeneration. The full validator still reports the same 28 historical inventory provenance mismatches across four unchanged files recorded in 5.18.121. These are isolated checks. Author confirmation of CA1149-01 is pending.
 
 ## 5.18.122 - Compare social gestures standing and seated (#1147)
 

@@ -1,10 +1,26 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Folklore and wardrobe review (#1155)
+
+The author approved the fourteen folklore revisions and adult silhouettes on 2026-12-26. The first witch can fly. The mansion has a reusable smoking pipe. Campaign placements remain unchanged. CA1155-01 still covers the pipe in a saved game. The launcher waits for that confirmation.
+
+## 5.18.125 - Folklore model review (#1153)
+
+The gallery compares 58 folklore identities with regional descriptions. The author approved the models after the #1155 revisions. The CAAT33 encounter still awaits campaign confirmation in CA1153-01.
+
+## 5.18.124 - Mikilo catalogue correction (#1151)
+
+The bestiary now links Mikilo’s native models to the existing CA-FOLK-009 entry. The campaign already places this encounter in El pueblo de la quebrada. All 58 catalogue identities are preserved. The earlier social review remains pending.
+
+## 5.18.123 - Civilian life and conversational gestures (#1149)
+
+The approved rehearsal now supplies poses for conversations. The editor also covers everyday exchanges, NPC moods and player reply tones. Barracas and Buenos Aires have nearby walkers. Walkers can talk about local weather, the plaza, available goods and public news from visited Barracas. Fixed dining rooms can host a pair playing traditional card games without stakes. CA1149-01 awaits author review. The 500-combatant limit and siege rules are unchanged.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 
-The author can compare gestures standing and seated in a private GZDoom room. Dialogue placement and use in the campaign remain open. The author accepted the visual review in CA1147-01 on 2026-12-25.
+The author can compare gestures standing and seated in a private GZDoom room. The original review covered only that room. The author accepted the visual review in CA1147-01 on 2026-12-25.
 
 ## 5.18.121 - Dialogue authoring (#1145)
 

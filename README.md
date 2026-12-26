@@ -6,11 +6,17 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.122.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.126.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
-**Review social gestures** with `Sala de gestos.cmd` in the development checkout. Compare 20 standing and seated gestures. Select 2 or 3 to preview head movements alone, or S and N to combine them with a compatible pose. [Room setup and controls](docs/ASSETS.md#518122---social-gesture-rehearsal-1147).
+**Compare the 58 folklore models** with `Bestiario 3D.cmd` in the development checkout. The room opens on the witch. Use Up and Down to change entries and Left and Right to rotate. M and V compare the two Mikilos. Press P to try the pipe, B to cycle through the seven pairs of adults, A to compare their armour, S for the seated gesture and R to return. [Review controls and sources](docs/ASSETS.md#518126---folklore-and-adult-figures-1155).
 
-**Write NPC dialogue** in a development checkout with `Editor de dialogos.cmd` or `python -B dialogue_editor.py`. Create connected Spanish dialogue cards, simulate social and identity checks and attach replies to existing pages. [Authoring workflow](docs/SYSTEMS.md#518121---authoring-npc-options-and-social-checks-1145). The public launcher remains on 5.18.120 during review.
+Find [Mikilo](docs/ASSETS.md#518124---mikilo-in-the-bestiary-1151) in **El pueblo de la quebrada** on the side route in the northwest.
+
+**Review everyday conversations** with `Vida cotidiana.cmd` in a development checkout. Press N to cycle through location, weather, price and news samples. Use 1–4 to start a full game between diners and B to play the remaining moves immediately. Try K for a walking pair, J for a passing greeting, G for the table strike, O for the kiss or F for the celebration and applause. Choose dialogue moods and gestures in the [editor](docs/SYSTEMS.md#518123---everyday-conversations-and-tone-1149).
+
+**Review social gestures** with `Sala de gestos.cmd` in the development checkout. Compare 24 gestures including a seated-only table strike. Select 2 or 3 to preview head movements alone, or S and N to combine them with a compatible pose. [Room setup and controls](docs/ASSETS.md#518122---social-gesture-rehearsal-1147).
+
+**Write NPC dialogue** in a development checkout with `Editor de dialogos.cmd` or `python -B dialogue_editor.py`. Create connected Spanish dialogue cards, simulate social and identity checks and attach replies to existing pages. [Authoring workflow](docs/SYSTEMS.md#518121---authoring-npc-options-and-social-checks-1145). The public launcher remains on 5.18.122 during this review.
 
 Automatic optimizations now start at **200 living combatants** anywhere on the map. Barracas now admits up to **500 simultaneous combatants**, counting players and both armies. The solo allocation is 312 attackers, 187 defenders and one player. Waiting troops remain available to replace casualties. This is a gameplay limit, with no 60 FPS guarantee.
 

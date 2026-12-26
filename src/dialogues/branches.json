@@ -1,4 +1,906 @@
 {
   "schema": 1,
-  "branches": []
+  "branches": [],
+  "ambient": [
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily0line0",
+          "es": "Buen día. ¿Cómo anda?",
+          "en": "Good day. How are you?",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily1line0",
+          "es": "Acá andamos, haciendo unos mandados.",
+          "en": "Just running a few errands.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily2line0",
+          "es": "¡Buenas! Que le vaya bien.",
+          "en": "Hello! Have a good day.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "greeting",
+      "lines": [
+        {
+          "id": "daily3line0",
+          "es": "Si me disculpa, se me hace tarde.",
+          "en": "Excuse me, I’m running late.",
+          "gesture": "nape"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily4line0",
+          "es": "¿Otra vez remendando esas botas?",
+          "en": "Mending those boots again?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily4line1",
+          "es": "Una suela más y quedan como nuevas.",
+          "en": "One more sole and they’ll be good as new.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily5line0",
+          "es": "¿Te queda un poco de yerba?",
+          "en": "Got any yerba left?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily5line1",
+          "es": "Poca. Pero para un mate alcanza.",
+          "en": "A little. Enough for a mate, though.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily6line0",
+          "es": "¿Ya pasó el panadero?",
+          "en": "Has the baker been by?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily6line1",
+          "es": "Ni idea. Recién llego.",
+          "en": "No idea. I just got here.",
+          "gesture": "shrug"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily7line0",
+          "es": "Me pasé la mañana buscando el sombrero.",
+          "en": "Spent all morning looking for my hat.",
+          "gesture": "nape"
+        },
+        {
+          "id": "daily7line1",
+          "es": "¿Y dónde estaba?",
+          "en": "Where was it?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily7line2",
+          "es": "¡Colgado de la puerta!",
+          "en": "Hanging on the door!",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily8line0",
+          "es": "Bajá la voz, que se escucha todo.",
+          "en": "Keep it down. Everyone can hear you.",
+          "gesture": "quiet"
+        },
+        {
+          "id": "daily8line1",
+          "es": "¿Así está bien?",
+          "en": "Is this better?",
+          "gesture": "whisper"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily9line0",
+          "es": "¿Y si dejamos el lavado para mañana?",
+          "en": "What if we leave the washing till tomorrow?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily9line1",
+          "es": "No, mañana toca hacer el pan.",
+          "en": "No, tomorrow we bake bread.",
+          "gesture": "auto"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily10line0",
+          "es": "Buenas, ¿cómo sigue la huerta?",
+          "en": "Hello, how’s the garden doing?",
+          "gesture": "auto"
+        },
+        {
+          "id": "daily10line1",
+          "es": "Las cebollas van bien. El resto, más o menos.",
+          "en": "The onions are fine. The rest, so-so.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "daily11line0",
+          "es": "Te guardé un retazo de tela.",
+          "en": "I saved you a scrap of cloth.",
+          "gesture": "offer"
+        },
+        {
+          "id": "daily11line1",
+          "es": "¡Justo para el bolsillo!",
+          "en": "Just enough for the pocket!",
+          "gesture": "shock"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily12line0",
+          "es": "¡A ese guiso le falta sal!",
+          "en": "That stew needs salt!",
+          "gesture": "slam"
+        },
+        {
+          "id": "daily12line1",
+          "es": "Probalo primero, che.",
+          "en": "Try it first, will you?",
+          "gesture": "calm"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily13line0",
+          "es": "¿Quién se comió la última empanada?",
+          "en": "Who ate the last empanada?",
+          "gesture": "cross"
+        },
+        {
+          "id": "daily13line1",
+          "es": "Yo no fui.",
+          "en": "It wasn’t me.",
+          "gesture": "no"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily14line0",
+          "es": "¿Repartís vos o reparto yo?",
+          "en": "Are you dealing or am I?",
+          "gesture": "cards"
+        },
+        {
+          "id": "daily14line1",
+          "es": "Dale vos, que tengo las manos ocupadas.",
+          "en": "You deal. My hands are full.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "lines": [
+        {
+          "id": "daily15line0",
+          "es": "¡Eso sí que es un buen café!",
+          "en": "Now that’s good coffee!",
+          "gesture": "slam"
+        },
+        {
+          "id": "daily15line1",
+          "es": "Y eso que lo hice con lo último que quedaba.",
+          "en": "And I made it with the last of what was left.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passingday",
+          "es": "¡Buen día!",
+          "en": "Good day!",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passinghello",
+          "es": "¡Buenas!",
+          "en": "Hello!",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "lines": [
+        {
+          "id": "passinghi",
+          "es": "¿Qué tal?",
+          "en": "How are you?",
+          "gesture": "wave"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "lines": [
+        {
+          "id": "frittersfirst",
+          "es": "¡Por fin me salieron las tortas fritas!",
+          "en": "I finally got the fried dough right!",
+          "mood": "happy",
+          "gesture": "auto"
+        },
+        {
+          "id": "frittersnext",
+          "es": "¡Bravo! Ya mismo pongo la pava.",
+          "en": "Bravo! I’ll put the kettle on.",
+          "mood": "happy",
+          "gesture": "clap"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "rain",
+      "lines": [
+        {
+          "id": "localrain00",
+          "es": "¿Nos arrimamos al alero?",
+          "en": "Shall we get under the eaves?",
+          "gesture": "point"
+        },
+        {
+          "id": "localrain01",
+          "es": "Sí, ya me entra agua por las botas.",
+          "en": "Yes, my boots are letting water in.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "rain",
+      "lines": [
+        {
+          "id": "localrain10",
+          "es": "¡Y yo que dejé la ropa tendida!",
+          "en": "And I left the washing out!",
+          "gesture": "nape"
+        },
+        {
+          "id": "localrain11",
+          "es": "Con esta lluvia se te enjuaga sola.",
+          "en": "This rain will rinse it for you.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "snow",
+      "lines": [
+        {
+          "id": "localsnow20",
+          "es": "Mirá cómo se junta la nieve en las mangas.",
+          "en": "Look at the snow gathering on my sleeves.",
+          "gesture": "point"
+        },
+        {
+          "id": "localsnow21",
+          "es": "Sacudite antes de que se derrita.",
+          "en": "Brush it off before it melts.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "cloudy",
+      "lines": [
+        {
+          "id": "localcloudy30",
+          "es": "¿Lloverá? Mirá esas nubes.",
+          "en": "Think it’ll rain? Look at those clouds.",
+          "gesture": "point"
+        },
+        {
+          "id": "localcloudy31",
+          "es": "Por las dudas me llevo el poncho.",
+          "en": "I’ll take my poncho just in case.",
+          "gesture": "think"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "clear",
+      "lines": [
+        {
+          "id": "localclear40",
+          "es": "¡Qué lindo está el cielo hoy!",
+          "en": "What a lovely sky today!",
+          "gesture": "point"
+        },
+        {
+          "id": "localclear41",
+          "es": "Ojalá se mantenga así.",
+          "en": "I hope it stays that way.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "wind",
+      "lines": [
+        {
+          "id": "localwind50",
+          "es": "¿Sentís de dónde viene el viento?",
+          "en": "Can you tell which way the wind’s blowing?",
+          "gesture": "think"
+        },
+        {
+          "id": "localwind51",
+          "es": "Fijate para dónde va el humo.",
+          "en": "See which way the smoke drifts.",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "plaza",
+      "lines": [
+        {
+          "id": "localplaza60",
+          "es": "¿Damos otra vuelta a la plaza?",
+          "en": "One more turn around the square?",
+          "gesture": "talk"
+        },
+        {
+          "id": "localplaza61",
+          "es": "Una más y nos sentamos un rato.",
+          "en": "One more, then we’ll sit a spell.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "plaza",
+      "lines": [
+        {
+          "id": "localplaza70",
+          "es": "Te esperé en la otra punta de la plaza.",
+          "en": "I waited for you across the square.",
+          "gesture": "point"
+        },
+        {
+          "id": "localplaza71",
+          "es": "¡Y yo acá! Nos estuvimos buscando los dos.",
+          "en": "And I was here! We kept missing each other.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "plaza",
+      "lines": [
+        {
+          "id": "localplaza80",
+          "es": "¿Mañana nos encontramos acá?",
+          "en": "Shall we meet here tomorrow?",
+          "gesture": "talk"
+        },
+        {
+          "id": "localplaza81",
+          "es": "Sí, donde se cruzan los caminos de la plaza.",
+          "en": "Yes, where the paths cross in the square.",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "port",
+      "lines": [
+        {
+          "id": "localport90",
+          "es": "¿Qué te gusta más de Barracas?",
+          "en": "What do you like best about Barracas?",
+          "gesture": "think"
+        },
+        {
+          "id": "localport91",
+          "es": "El olor a río cuando me acerco al puerto.",
+          "en": "The smell of the river down by the port.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "aires",
+      "lines": [
+        {
+          "id": "localaires100",
+          "es": "Todavía me pierdo en Buenos Aires.",
+          "en": "I still get lost in Buenos Aires.",
+          "gesture": "nape"
+        },
+        {
+          "id": "localaires101",
+          "es": "Buscá la plaza y contá las cuadras desde ahí.",
+          "en": "Find the square and count the blocks from there.",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "food",
+      "lines": [
+        {
+          "id": "localfood110",
+          "es": "¿A cuánto venden la ración de comida acá?",
+          "en": "How much is a food ration here?",
+          "gesture": "think"
+        },
+        {
+          "id": "localfood111",
+          "es": "A [precio] de cobre. ¿Te alcanza?",
+          "en": "[precio] in copper. Have you got enough?",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "water",
+      "lines": [
+        {
+          "id": "localwater120",
+          "es": "¿Viste cuánto piden por una ración de agua?",
+          "en": "Did you see the price of a water ration?",
+          "gesture": "talk"
+        },
+        {
+          "id": "localwater121",
+          "es": "Sí, [precio] de cobre por cada una.",
+          "en": "Yes, [precio] in copper apiece.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "unitarians",
+      "lines": [
+        {
+          "id": "localunitarians130",
+          "es": "¿Y quién manda ahora en Barracas?",
+          "en": "Who’s in charge of Barracas now?",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localunitarians131",
+          "es": "Los unitarios. Veremos cómo sigue la cosa.",
+          "en": "The Unitarians. We’ll see what comes of it.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "unitarians",
+      "lines": [
+        {
+          "id": "localunitarians140",
+          "es": "Dicen que Barracas quedó en manos unitarias.",
+          "en": "Word is the Unitarians hold Barracas.",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localunitarians141",
+          "es": "A mí me importa que nos dejen trabajar.",
+          "en": "All I care about is being able to work.",
+          "gesture": "cross"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "occupied",
+      "lines": [
+        {
+          "id": "localoccupied150",
+          "es": "¿Es cierto lo que se dice de Barracas?",
+          "en": "Is what they say about Barracas true?",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localoccupied151",
+          "es": "Sí. Sigue en poder de las fuerzas de Zupay.",
+          "en": "Yes. Zupay’s forces still hold it.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "closed",
+      "lines": [
+        {
+          "id": "localclosed160",
+          "es": "Me llegó el rumor de que no salen transportes de Barracas.",
+          "en": "I hear there’s no transport out of Barracas.",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localclosed161",
+          "es": "Es cierto. Por ahora, nada de salidas.",
+          "en": "It’s true. Nothing’s leaving for now.",
+          "gesture": "no"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "rebuilding",
+      "lines": [
+        {
+          "id": "localrebuilding170",
+          "es": "¿Ya se puede salir en carreta de Barracas?",
+          "en": "Can we leave Barracas by cart yet?",
+          "gesture": "think"
+        },
+        {
+          "id": "localrebuilding171",
+          "es": "Todavía no. La liberaron, pero siguen los arreglos.",
+          "en": "Not yet. It’s free, but repairs are still underway.",
+          "gesture": "no"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "reopened",
+      "lines": [
+        {
+          "id": "localreopened180",
+          "es": "¿Oí bien? ¿Volvieron las salidas de Barracas?",
+          "en": "Did I hear right? Is transport running from Barracas again?",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localreopened181",
+          "es": "Sí, ya levantaron el cierre.",
+          "en": "Yes, they lifted the closure.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "any",
+      "topic": "loss",
+      "lines": [
+        {
+          "id": "localloss190",
+          "es": "Dicen que entre los caídos de Barracas había comerciantes.",
+          "en": "They say merchants were among the dead in Barracas.",
+          "gesture": "whisper"
+        },
+        {
+          "id": "localloss191",
+          "es": "Qué pena. Cada mostrador tiene una familia detrás.",
+          "en": "Such a pity. There’s a family behind every counter.",
+          "gesture": "grief"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "truco",
+      "lines": [
+        {
+          "id": "localtruco200",
+          "es": "¿Cómo vamos al truco?",
+          "en": "What’s the score in our game of Truco?",
+          "gesture": "cards"
+        },
+        {
+          "id": "localtruco201",
+          "es": "Yo llevo [puntos] y vos [rival].",
+          "en": "I’m on [puntos] and you’re on [rival].",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "truco",
+      "lines": [
+        {
+          "id": "localtruco210",
+          "es": "A vos se te conoce la mano por la cara.",
+          "en": "Your face gives away your hand.",
+          "gesture": "point"
+        },
+        {
+          "id": "localtruco211",
+          "es": "¿Y si te estoy mintiendo? Esto es truco.",
+          "en": "What if I’m bluffing? This is Truco.",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "chinchon",
+      "lines": [
+        {
+          "id": "localchinchon220",
+          "es": "Con tanto descarte ya perdí la cuenta.",
+          "en": "I’ve lost count of all those discards.",
+          "gesture": "cards"
+        },
+        {
+          "id": "localchinchon221",
+          "es": "En el chinchón mirá bien qué dejás.",
+          "en": "Watch what you throw away in Chinchón.",
+          "gesture": "point"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "chinchon",
+      "lines": [
+        {
+          "id": "localchinchon230",
+          "es": "¿Cuánto llevo en el chinchón?",
+          "en": "What’s my score in Chinchón?",
+          "gesture": "think"
+        },
+        {
+          "id": "localchinchon231",
+          "es": "Vos [rival]. Yo [puntos].",
+          "en": "You’re on [rival]. I’m on [puntos].",
+          "gesture": "cards"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "escoba",
+      "lines": [
+        {
+          "id": "localescoba240",
+          "es": "¿Te acordás de contar los oros?",
+          "en": "Remember to count the coins?",
+          "gesture": "cards"
+        },
+        {
+          "id": "localescoba241",
+          "es": "Y el siete de oros, que en la escoba vale aparte.",
+          "en": "And the seven of coins. It scores separately in Escoba.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "casita",
+      "lines": [
+        {
+          "id": "localcasita250",
+          "es": "En la casita robada no te puedo dejar nada a mano.",
+          "en": "I can’t leave anything within reach in Casita Robada.",
+          "gesture": "cards"
+        },
+        {
+          "id": "localcasita251",
+          "es": "¡Cuidá la de arriba entonces!",
+          "en": "Then mind that top card!",
+          "gesture": "laugh"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "calling",
+      "lines": [
+        {
+          "id": "localcalling260",
+          "es": "¡Truco!",
+          "en": "Truco!",
+          "gesture": "slam"
+        },
+        {
+          "id": "localcalling261",
+          "es": "Dejame mirar bien estas cartas…",
+          "en": "Let me take a good look at these cards…",
+          "gesture": "cards"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "envido",
+      "lines": [
+        {
+          "id": "localenvido270",
+          "es": "¡Envido!",
+          "en": "Envido!",
+          "gesture": "talk"
+        },
+        {
+          "id": "localenvido271",
+          "es": "Un momento, que estoy haciendo cuentas.",
+          "en": "One moment, I’m counting.",
+          "gesture": "think"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "cut",
+      "lines": [
+        {
+          "id": "localcut280",
+          "es": "Corté. A ver qué te quedó suelto.",
+          "en": "I knocked. Let’s see your unmatched cards.",
+          "gesture": "cards"
+        },
+        {
+          "id": "localcut281",
+          "es": "Anotemos los puntos antes de repartir.",
+          "en": "Let’s mark the score before we deal.",
+          "gesture": "talk"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "sweep",
+      "lines": [
+        {
+          "id": "localsweep290",
+          "es": "¡Quince! Me llevé toda la mesa.",
+          "en": "Fifteen! I cleared the table.",
+          "gesture": "cards"
+        },
+        {
+          "id": "localsweep291",
+          "es": "Anotate una escoba, entonces.",
+          "en": "Mark a sweep, then.",
+          "gesture": "yes"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "stolen",
+      "lines": [
+        {
+          "id": "localstolen300",
+          "es": "¡Te robé la casita!",
+          "en": "I stole your house!",
+          "gesture": "cards"
+        },
+        {
+          "id": "localstolen301",
+          "es": "¡Con lo que me costó juntarla!",
+          "en": "After all that work building it up!",
+          "gesture": "shock"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "won",
+      "lines": [
+        {
+          "id": "localwon310",
+          "es": "¡Gané! Anotá el resultado, [puntos] a [rival].",
+          "en": "I won! Mark the score, [puntos] to [rival].",
+          "gesture": "joy"
+        },
+        {
+          "id": "localwon311",
+          "es": "¡Bien jugado! La próxima reparto yo.",
+          "en": "Well played! I’ll deal next time.",
+          "gesture": "clap"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "topic": "draw",
+      "lines": [
+        {
+          "id": "localdraw320",
+          "es": "¡Empatamos! [puntos] cada uno.",
+          "en": "A tie! [puntos] apiece.",
+          "gesture": "shock"
+        },
+        {
+          "id": "localdraw321",
+          "es": "Qué parejo estuvo eso.",
+          "en": "That was a close one.",
+          "gesture": "clap"
+        }
+      ]
+    }
+  ]
 }

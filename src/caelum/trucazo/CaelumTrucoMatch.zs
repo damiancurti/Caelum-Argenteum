@@ -107,7 +107,7 @@ class CaelumTrucoMatch : Inventory
     void Start()
     {
         for(int side=0;side<2;side++){Sides[side]=new("CaelumTrucazoSide");Score[side]=0;}
-        Mano=Random[CaelumTruco](0,1);HandNumber=0;Abandoned=false;EventCount=0;
+        Mano=(Owner is "CaelumCivilian")?Random[CASocialDeck](0,1):Random[CaelumTruco](0,1);HandNumber=0;Abandoned=false;EventCount=0;
         Deal();
     }
     void DrawTo(int side,bool first)
@@ -128,7 +128,8 @@ class CaelumTrucoMatch : Inventory
             if(CaelumTrucoRules.Playable(card))Deck.Push(card);
         for(int i=int(Deck.Size())-1;i>0;i--)
         {
-            int j=Random[CaelumTruco](0,i),temp=Deck[i];Deck[i]=Deck[j];Deck[j]=temp;
+            int j=(Owner is "CaelumCivilian")?Random[CASocialDeck](0,i):Random[CaelumTruco](0,i);
+            int temp=Deck[i];Deck[i]=Deck[j];Deck[j]=temp;
         }
         for(int i=0;i<CaelumTrucoRules.HAND_CARDS;i++)
         {DrawTo(Mano,true);DrawTo(1-Mano,true);}
@@ -314,37 +315,37 @@ class CaelumTrucoMatch : Inventory
         }
         return true;
     }
-    bool NPCAction()
+    bool NPCAction(int side=1)
     {
-        if(Duel!=null)return false;
+        if(Duel!=null || (side!=1 && !(side==0 && Owner is "CaelumCivilian")))return false;
         if(Phase!=CaelumTrucoRules.PLAYING)return false;
-        let own=Sides[1];
-        if(CanAct(1,CaelumTrucoRules.FLOR))return Act(1,CaelumTrucoRules.FLOR);
+        let own=Sides[side];
+        if(CanAct(side,CaelumTrucoRules.FLOR))return Act(side,CaelumTrucoRules.FLOR);
         if(Pending==CaelumTrucoRules.FLOR_CALL)
         {
-            if(Caller==1)return false;
-            return Act(1,CaelumTrucoRules.FlorValue(own)>0?CaelumTrucoRules.ACCEPT:CaelumTrucoRules.REFUSE);
+            if(Caller==side)return false;
+            return Act(side,CaelumTrucoRules.FlorValue(own)>0?CaelumTrucoRules.ACCEPT:CaelumTrucoRules.REFUSE);
         }
         if(Pending!=CaelumTrucoRules.NO_CALL)
         {
-            if(Caller==1)return false;
+            if(Caller==side)return false;
             if(Pending==CaelumTrucoRules.ENVIDO_CALL)
             {
                 if(CaelumTrucazoNPC.StrongEnvido(own))
                 {
-                    if(CanAct(1,CaelumTrucoRules.ENVIDO))return Act(1,CaelumTrucoRules.ENVIDO);
-                    if(CanAct(1,CaelumTrucoRules.REAL_ENVIDO))return Act(1,CaelumTrucoRules.REAL_ENVIDO);
-                    return Act(1,CaelumTrucoRules.ACCEPT);
+                    if(CanAct(side,CaelumTrucoRules.ENVIDO))return Act(side,CaelumTrucoRules.ENVIDO);
+                    if(CanAct(side,CaelumTrucoRules.REAL_ENVIDO))return Act(side,CaelumTrucoRules.REAL_ENVIDO);
+                    return Act(side,CaelumTrucoRules.ACCEPT);
                 }
-                return Act(1,CaelumTrucoRules.REFUSE);
+                return Act(side,CaelumTrucoRules.REFUSE);
             }
-            if(CanAct(1,CaelumTrucoRules.ENVIDO) && CaelumTrucazoNPC.StrongEnvido(own))return Act(1,CaelumTrucoRules.ENVIDO);
-            return Act(1,CaelumTrucazoNPC.StrongTruco(own)?CaelumTrucoRules.ACCEPT:CaelumTrucoRules.REFUSE);
+            if(CanAct(side,CaelumTrucoRules.ENVIDO) && CaelumTrucazoNPC.StrongEnvido(own))return Act(side,CaelumTrucoRules.ENVIDO);
+            return Act(side,CaelumTrucazoNPC.StrongTruco(own)?CaelumTrucoRules.ACCEPT:CaelumTrucoRules.REFUSE);
         }
-        if(Turn!=1)return false;
-        if(CanAct(1,CaelumTrucoRules.ENVIDO) && CaelumTrucazoNPC.StrongEnvido(own))return Act(1,CaelumTrucoRules.ENVIDO);
-        if(CanAct(1,CaelumTrucoRules.TRUCO) && CaelumTrucazoNPC.StrongTruco(own))return Act(1,CaelumTrucoRules.TRUCO);
-        return Act(1,CaelumTrucoRules.PLAY_CARD,CaelumTrucazoNPC.ChooseCard(own,Played[0],true));
+        if(Turn!=side)return false;
+        if(CanAct(side,CaelumTrucoRules.ENVIDO) && CaelumTrucazoNPC.StrongEnvido(own))return Act(side,CaelumTrucoRules.ENVIDO);
+        if(CanAct(side,CaelumTrucoRules.TRUCO) && CaelumTrucazoNPC.StrongTruco(own))return Act(side,CaelumTrucoRules.TRUCO);
+        return Act(side,CaelumTrucoRules.PLAY_CARD,CaelumTrucazoNPC.ChooseCard(own,Played[1-side],true));
     }
     void Dispatch(int operation,int index,int expectedSerial)
     {

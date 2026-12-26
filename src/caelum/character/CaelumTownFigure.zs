@@ -31,7 +31,7 @@ class CaelumTownFigure : Actor
         CaelumFamilyModels.SetPiece(self,slot,mesh,skin,false,true,visible,grip);
     }
 
-    void Dress(int cut,int id,int tone,int face,int hair,int color,bool gloves,int weapon)
+    virtual void Dress(int cut,int id,int tone,int face,int hair,int color,bool gloves,int weapon)
     {
         Style=Wardrobe*CaelumTownWardrobe.CUTS+cut;
         BodyIndex=id;
@@ -65,7 +65,7 @@ class CaelumTownFigure : Actor
         Piece(6,(hat?"tuck/":"")..styleName..".md3",hairSkin,id<6 || hair>0);
         String path="models/caelum/rig/town";
         String coat=String.Format("look%d",Style);
-        A_ChangeModel('None',7,path,Name(coat..".iqm"),7,path,Name(coat..".png"));
+        A_ChangeModel('None',7,path,Name(coat..(id%2?"_f.iqm":".iqm")),7,path,Name(coat..".png"));
         if(weapon>0)
         {
             int tier=1+(weapon-1)%3;
@@ -152,7 +152,7 @@ class CaelumTownFigure : Actor
         return CaelumDomingoPilotFrames.FrameFor(idle,(level.time+IdentitySeed)%CaelumDomingoPilotFrames.Duration(idle));
     }
 
-    void Present()
+    virtual void Present()
     {
         let body=Master;
         if(body==null || body.bDestroyed){Destroy();return;}

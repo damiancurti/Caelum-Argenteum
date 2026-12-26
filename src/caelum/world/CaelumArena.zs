@@ -224,7 +224,7 @@ class CaelumArenaOrganizer : Actor
         if(user==null || user.player==null || !CaelumUseGeometry.AimedAt(user,self))return false;
         if((user.player.cmd.buttons&BT_USE)==0 || user.FolkloreInteractionUseLatched)return true;
         user.FolkloreInteractionUseLatched=true;user.FolkloreInteractionReleaseGuardTics=0;
-        return CaelumArena.Open(user,self);
+        CaelumSocialWorld.Greet(user,self);return CaelumArena.Open(user,self);
     }
     Default
     {

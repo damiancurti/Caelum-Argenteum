@@ -1,10 +1,26 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.122** - 2026-12-25.
+Documentation version: **5.18.126** - 2026-12-26.
+
+## 5.18.126 - Review the revised figures (#1155)
+
+The author approved the models on 2026-12-26. Retain CA1155-01 for the mansion pipe and save check, CA1153-01 for the campaign encounter and CA1149-01 for social gameplay. The portable publisher waits for the current version’s outstanding author check.
+
+## 5.18.125 - Review the folklore gallery (#1153)
+
+The author accepted the gallery models after the #1155 revisions. The remaining CA1153-01 step covers the encounter in El pueblo de la quebrada.
+
+## 5.18.124 - Mikilo record (#1151)
+
+Review the corrected native model references and CAAT33 encounter evidence. No new player test is required for this metadata correction. Keep CA1149-01 outstanding.
+
+## 5.18.123 - Review social activity (#1149)
+
+Review CA1149-01 in the private room and the two cities. Check the editor, table contact, walking and sight lines. Compare city and plaza topics, nearby prices, known public news and the four games at the table. Multiplayer presentation still needs a separate playthrough. The old MAP01 load and resave test is recorded in HISTORY. Keep the release pending author confirmation.
 
 ## 5.18.122 - Social gesture rehearsal (#1147)
 
-The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. Dialogue placement is a separate design decision.
+The author accepted CA1147-01 on 2026-12-25. All 20 gestures remain available in the private room. The follow-up placement decision is recorded under #1149.
 
 ## 5.18.121 - Dialogue editor (#1145)
 
