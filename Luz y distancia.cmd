@@ -14,7 +14,9 @@ echo   Arriba / abajo    Nivel de luz. Re Pag y Av Pag ajustan de a uno
 echo   Izq. / derecha    Perspicacia. 1 a 5 elige 0, 25, 50, 75 o 100
 echo   Espacio           Alternar con Perspicacia cero
 echo   Z / A / T         Sin adaptacion, completa o con reloj real
+echo   6                 Iniciar inmersion de dia, sin compensacion
 echo   U / J             Bajar o subir en el agua
+echo   7                 Sol del mediodia
 echo   V / N / M         Exterior, Sol o Luna. Y alterna el aumento x8
 echo   D / O / P         Fecha siguiente, media hora antes o despues
 echo   G                 Avance acelerado del cielo. 0 abre el eclipse lunar

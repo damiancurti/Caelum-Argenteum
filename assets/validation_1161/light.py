@@ -39,11 +39,13 @@ def commands(check):
                      u="depth 5",j="depth -5",b="blind",r="show",k="fire 0",l="fire 1",g="auto",
                      v="focus 0",m="focus 2",n="focus 1",d="day 1",o="time -30",p="time 30",y="zoom"))
     keys["0"]="eclipse"
+    keys["6"]="water"
+    keys["7"]="noon"
     cfg.extend(['gl_lights 1','bind x "toggle gl_lights"'])
     keys.update({str(i+1):f"stat {x}" for i,x in enumerate((0,25,50,75,100))})
     cfg.extend(f'bind {k} "netevent lux_{v}"' for k,v in keys.items())
     if check:
-        for base,full in [(0,0),(112,0),(112,1),(144,0),(208,0),(255,1)]:
+        for base,full in [(0,0),(0,1),(32,1),(112,0),(112,1),(144,1),(192,1),(208,1),(255,1)]:
             for stat in (0,50,75,100):
                 cfg.extend([f"netevent lux_case {base} {stat} {full}","wait 12","netevent lux_log",
                             f"screenshot lux-{base}-{stat}-{full}.png","wait 2"])
@@ -70,6 +72,10 @@ def commands(check):
         snap("help","guide")
         snap("blind","home","blind","range -10")
         snap("reveal","show")
+        snap("sun","noon")
+        snap("surface","home","water")
+        for d in range(5,101,5):
+            snap(f"water-{d}","depth 5")
         cfg.extend(["wait 4","quit"])
     return cfg
 
@@ -77,11 +83,11 @@ def commands(check):
 def verify(folder,log):
     from PIL import Image, ImageStat
     samples = re.findall(r"LUX BASE=(\d+) P=(\d+) ADAPT=(\d+) A=([\d.]+) V=([\d.]+) N=(\d+) REAL=(\d+)",log)
-    assert len(samples)==26 and "LUX READY" in log,log[-900:]
+    assert len(samples)==38 and "LUX READY" in log,log[-900:]
     assert [int(x[1]) for x in samples[-2:]]==[0,50]
     for base,stat,dark,adj,visible,native,real in samples:
         light=float(base)
-        a=light+max(192-light,0)*.5*int(dark)/1050
+        a=max(light,min(192,light*(1+.5*int(dark)/1050)))
         v=a+(255-a)*int(stat)/100
         assert abs(a-float(adj))<.0001 and abs(v-float(visible))<.0001
         assert int(v+.5)==int(native)==int(real),(base,stat,adj,visible,native,real)
@@ -94,7 +100,7 @@ def verify(folder,log):
         print("Mean gray at 112, adaptation",full,means,flush=True)
         assert all(a<b for a,b in zip(means,means[1:])),means
     extra=[dict(re.findall(r"(\w+)=([\d.-]+)",line)) for line in log.splitlines() if line.startswith("TEST room=")]
-    assert len(extra)==18,len(extra)
+    assert len(extra)==40,len(extra)
     assert extra[1]['target']=="100.000" and extra[16]['target']=="5.000"
     assert extra[16]['actor']==extra[17]['actor']
     assert all(extra[i]['field']=="255.000" and extra[i]['real']=="0" for i in (2,3))
@@ -103,7 +109,24 @@ def verify(folder,log):
     assert extra[8]['water']=="3" and extra[8]['real']=="0" and extra[9]['real']=="166"
     assert extra[10]['real']=="255" and 0<int(extra[11]['real'])<=32 and extra[13]['real']=="0"
     assert float(extra[14]['moon'])>0 and extra[14]['shadow']=="1.000"
-    print("PASS 26 light readings, two progressions and 18 range/sky probes")
+    sun=Image.open(folder/"sun.png").convert("L")
+    w,h=sun.size
+    center=sun.crop((w//2-2,h//2-2,w//2+2,h//2+2))
+    assert center.getextrema()[1]>220
+    def gray(dx):
+        x=w//2+int(dx*h)
+        return ImageStat.Stat(sun.crop((x,h//2-4,x+6,h//2+4))).mean[0]
+    assert gray(.02)>gray(.1)+10
+    means=[]
+    for i,probe in enumerate(extra[19:]):
+        assert int(probe['depth'])==5*i and int(probe['water'])>=2
+        assert int(probe['real'])==int(.5+255*(100-5*i)/100)
+        name=f"water-{5*i}" if i else "surface"
+        picture=Image.open(folder/(name+".png")).convert("L")
+        means.append(round(ImageStat.Stat(picture.crop((0,h*.18,w,h*.81))).mean[0],2))
+    print("Submerged luminance, 0 to 100 m",means)
+    assert all(b<a for a,b in zip(means,means[1:])),means
+    print("PASS 38 light readings, two progressions and 40 range/sky/depth probes")
 
 
 def main():

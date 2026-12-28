@@ -13,7 +13,7 @@ class CA1161LightRoom : EventHandler
     int mode,meters,depth,subject,day,minute,focus;
     bool blind,fighting,skyTime,advance,large,guide;
     CaelumCombatActor enemy;
-    Actor sun,moon;
+    Actor sun,moon,corona;
     double solarAlt,lunarAlt,solarAz,lunarAz,fraction,umbra;
     CaelumScenery backdrop;
     int shots,worldLevel;
@@ -25,7 +25,7 @@ class CA1161LightRoom : EventHandler
     }
 
     static double Recover(double ambient,double fraction)
-    {return ambient+Max(0.,CaelumLightData.CLEAR_AIM-ambient)*fraction;}
+    {return Max(ambient,Min(CaelumLightData.CLEAR_AIM,ambient*(1.+fraction)));}
 
     static double Perceive(double adjusted,int stat)
     {return adjusted+(MAXIMUM-adjusted)*Clamp(stat,0,100)/100.;}
@@ -77,8 +77,14 @@ class CA1161LightRoom : EventHandler
         }
         else if(mode==2)
         {
-            level.Sectors[22].SetLightLevel(rounded);
-            level.Sectors[23].SetLightLevel(rounded);
+            // El agua dispersa una parte de la luz disponible, también en el sector de control.
+            int tint=(int(12*perceived/255)<<16)|(int(88*perceived/255)<<8)|Max(1,int(126*perceived/255));
+            for(int j=22;j<=23;j++)
+            {
+                level.Sectors[j].SetLightLevel(rounded);
+                level.Sectors[j].SetFade(tint);
+                level.Sectors[j].SetFogDensity(55);
+            }
         }
         else level.Sectors[mode==0?0:24].SetLightLevel(rounded);
     }
@@ -94,6 +100,10 @@ class CA1161LightRoom : EventHandler
         umbra=CALuxSky.Value(day,minute,7);
         int texture=umbra>0?66+int(.5+16*umbra):1+int(.5+64*fraction);
         Disc(sun,solarAz,solarAlt,CALuxSky.Value(day,minute,8),0,0,large);
+        corona.bInvisible=sun.bInvisible;
+        corona.SetOrigin(sun.Pos,false);corona.ClearInterpolation();
+        double radius=900.*Tan(CALuxSky.Value(day,minute,8))*(large?62.:34.)/256.;
+        corona.Scale=(radius,radius);
         Disc(moon,lunarAz,lunarAlt,CALuxSky.Value(day,minute,9),texture,CALuxSky.Value(day,minute,5),large);
         moon.bInvisible=lunarAlt<=0 || fraction<.5/64;
         bool night=solarAlt< -6.;
@@ -102,8 +112,8 @@ class CA1161LightRoom : EventHandler
         worldLevel=skyTime?int(.5+Max(CALuxSky.Value(day,minute,6),CALuxSky.Value(day,minute,10))):baseLight;
         if(running && previous<Ambient())
         {
-            glare=(Max(0.,CaelumLightData.CLEAR_AIM-previous)-Max(0.,CaelumLightData.CLEAR_AIM-Ambient()))
-                *adaptation.Recovery()/CaelumLightData.CLEAR_AIM;
+            double gain=Recover(previous,adaptation.Recovery())-previous;
+            glare=Min(gain,Ambient()-previous)/CaelumLightData.CLEAR_AIM;
             glareLeft=CaelumLightData.LIGHT_SECONDS*TICRATE;
         }
         if(focus!=0)Look();
@@ -213,6 +223,7 @@ class CA1161LightRoom : EventHandler
             backdrop=new("CaelumScenery");backdrop.View=1;
             let eye=Actor.Spawn("SkyViewpoint",(8400,0,0),NO_REPLACE);
             sun=Actor.Spawn("CALuxDisc",(8400,0,0),NO_REPLACE);
+            corona=Actor.Spawn("CALuxGlare",(8400,0,0),NO_REPLACE);
             moon=Actor.Spawn("CALuxDisc",(8400,0,0),NO_REPLACE);
             ready=true;
             Console.Printf("LUX READY sectors=%d",level.Sectors.Size());
@@ -240,6 +251,11 @@ class CA1161LightRoom : EventHandler
         }
         else if(e.Name=='lux_next'){mode=(mode+1)%4;focus=0;skyTime=mode==3;Place();}
         else if(e.Name=='lux_range'){meters=Clamp(meters+e.Args[0],5,100);Place();}
+        else if(e.Name=='lux_water')
+        {
+            compare=running=skyTime=advance=false;glareLeft=insight=focus=darkTicks=0;
+            stepIndex=10;baseLight=Preset(stepIndex);mode=2;depth=0;Place();
+        }
         else if(e.Name=='lux_depth'){depth=Clamp(depth+e.Args[0],0,100);mode=2;focus=0;Place();}
         else if(e.Name=='lux_kind'){blind=false;subject=(subject+e.Args[0]+6)%6;Place();}
         else if(e.Name=='lux_blind'){blind=true;subject=Random[LuxUnknown](0,5);Place();}
@@ -251,6 +267,7 @@ class CA1161LightRoom : EventHandler
         else if(e.Name=='lux_auto'){skyTime=true;advance=!advance;}
         else if(e.Name=='lux_focus'){skyTime=true;mode=3;focus=e.Args[0];Place();}
         else if(e.Name=='lux_zoom')large=!large;
+        else if(e.Name=='lux_noon'){mode=3;day=0;minute=773;skyTime=true;large=advance=false;focus=1;Place();}
         else if(e.Name=='lux_eclipse'){mode=3;day=CALuxSky.DAYS-1;minute=1279;skyTime=large=true;advance=false;focus=2;Place();}
         else if(e.Name=='lux_case')
         {
@@ -314,7 +331,7 @@ class CA1161LightRoom : EventHandler
             minute/60,minute%60,solarAlt,lunarAlt,fraction*100.);
         if(umbra>0)note=note.."    Eclipse";
         if(mode==1)note=String.Format("Entrada  %d     Fondo  0     Luz base en el objetivo  %.1f",worldLevel,worldLevel*Max(0.,100.-range)/100.);
-        if(mode==2)note=String.Format("Profundidad  %d m      Superficie  %d      Fondo  0",depth,worldLevel);
+        if(mode==2)note=String.Format("Profundidad  %d m     Superficie  %d     U / J   Bajar o subir     6   Reiniciar a pleno día",depth,worldLevel);
         Row(69,note,Font.CR_GOLD,1.7);
         Row(637,"W / S  Distancia      Arriba / abajo  Luz      Izq. / der.  Perspicacia      1 a 5  Porcentajes",Font.CR_WHITE,1.76);
         Row(664,"C  Sala      Q / E  Enemigo      B  A ciegas      R  Revelar      F  Combate      K / L  Proyectiles",Font.CR_GOLD,1.75);
@@ -327,11 +344,11 @@ class CA1161LightRoom : EventHandler
             Row(195,"1 a 5   Perspicacia de 0 a 100 por cuartos      Espacio   Alternar con 0",Font.CR_WHITE,1.85);
             Row(228,"Z   Sin adaptación        A   Completa        T   Adaptación en tiempo real",Font.CR_WHITE,1.85);
             Row(261,"F   Iniciar o detener combate       K   Fuego       L   Luz       X   Luces dinámicas",Font.CR_WHITE,1.8);
-            Row(294,"C   Galería, cueva, agua y exterior       U / J   Bajar o subir 5 m en el agua",Font.CR_WHITE,1.8);
+            Row(294,"C   Cambiar sala       6   Inmersión de día       U / J   Bajar o subir 5 m",Font.CR_WHITE,1.8);
             Row(348,"CIELO DE BUENOS AIRES",Font.CR_GOLD,2.1);
             Row(394,"D   Fecha siguiente        O / P   Media hora antes o después       G   Avance del reloj",Font.CR_WHITE,1.8);
             Row(433,"V   Horizonte       N   Seguir al Sol       M   Seguir a la Luna       Y   Disco real o x8",Font.CR_WHITE,1.8);
-            Row(472,"Rojo lunar con la tecla 0       El astro se oculta al bajar del horizonte",Font.CR_WHITE,1.8);
+            Row(472,"7   Sol de mediodía       0   Eclipse lunar       Los astros se ocultan bajo el horizonte",Font.CR_WHITE,1.8);
             Row(521,"Cambiar la luz a mano detiene el control solar. D, O o P lo reactivan.",Font.CR_WHITE,1.75);
             Row(575,"I   Cerrar ayuda",Font.CR_GOLD,2.);
         }
