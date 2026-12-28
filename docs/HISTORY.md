@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.129** - 2026-12-28.
+
+## 5.18.129 - Visibility laboratory (#1161)
+
+2026-12-28. Added a disposable comparison with actual actors, charged light sources, an exterior sky, a cave and adjustable submersion. The first full compile rejected a play-scope query from the HUD. Marking the read-only light query clearscope fixed the launch. GZDoom 4.14.2 on Windows passed 26 arithmetic and sector readings, two image progressions and 18 scenario observations. The corrected interactive session reached MAROOM with 26 sectors. CA1161-01 awaits the author.
 
 ## 5.18.128 - Selene gallery (#1158, 2026-12-26)
 

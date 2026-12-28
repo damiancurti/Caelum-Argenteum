@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.129** - 2026-12-28.
+
+## 5.18.129 - Visibility laboratory (#1161)
+
+Review CA1161-01 before choosing any campaign lighting changes. Production would need viewer-specific rendering independent of shared sector light and creature detection. Keep the existing thresholds and saves until that decision.
 
 ## 5.18.128 - Review Selene (#1158)
 
