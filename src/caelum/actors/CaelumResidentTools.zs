@@ -121,7 +121,7 @@ class CaelumResidentTools : Object play
 
     bool TryStart()
     {
-        if(CaelumBattleCry.Active(Owner))return false;
+        if(CaelumAttackGate.Blocked(Owner))return false;
         if(Owner==null || !BattleActive() || Owner.target==null
             || CaelumBolas.Restrained(Owner) || CaelumBolas.Interrupted(Owner) || !CaelumVisualPerception.Identify(Owner,Owner.target))return false;
         if(Phase!=IDLE)return true;
@@ -223,7 +223,7 @@ class CaelumResidentTools : Object play
 
     void Strike()
     {
-        if(CaelumBattleCry.Active(Owner))return;
+        if(CaelumAttackGate.Blocked(Owner))return;
         LastStrikeDamage=LastStrikeRawDamage=0;LastStrikeCritical=false;
         if(!Available(ActiveItem))return;
         double cost=AttackCost(Secondary,Charged);
@@ -299,7 +299,7 @@ class CaelumResidentTools : Object play
     void Tick()
     {
         if(Owner==null)return;
-        if(CaelumBattleCry.Active(Owner) || !BattleActive() || CaelumBolas.Restrained(Owner) || CaelumBolas.Interrupted(Owner) || (Phase!=IDLE && !CaelumVisualPerception.Identify(Owner,Owner.target)))
+        if(CaelumAttackGate.Blocked(Owner) || !BattleActive() || CaelumBolas.Restrained(Owner) || CaelumBolas.Interrupted(Owner) || (Phase!=IDLE && !CaelumVisualPerception.Identify(Owner,Owner.target)))
         {
             if(Phase!=IDLE)
             {

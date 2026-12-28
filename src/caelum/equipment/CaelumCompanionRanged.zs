@@ -62,7 +62,7 @@ class CaelumCompanionRanged : Object play
         let body=Loadout.Body;let item=Loadout.SelectedWeapon;
         if(body==null || body.health<=0 || CaelumBolas.Interrupted(body) || CaelumBolas.Restrained(body)
             || item==null || item.Owner!=body || item.Durability<=0 || body.target==null
-            || !CaelumVisualPerception.Identify(body,body.target) || CaelumBattleCry.Active(body))return false;
+            || !CaelumVisualPerception.Identify(body,body.target) || CaelumAttackGate.Blocked(body))return false;
         if(Weapon==null){Weapon=new("CaelumWeaponModel");Weapon.InitializeDefaults();}
         Weapon.SourceItem=item;Weapon.WeaponType=item.ItemType;Weapon.Tier=item.Tier;Weapon.Size=item.EquipmentSize;
         Weapon.Durability=item.Durability;Weapon.ContaminationState=item.ContaminationState;

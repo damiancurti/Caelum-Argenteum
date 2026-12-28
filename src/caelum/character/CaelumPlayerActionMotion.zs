@@ -20,7 +20,17 @@ class CaelumPlayerActionMotion : Object play
         if(body.health<=0)return;
         body.VisualGesture=clip;
         body.VisualGestureStart=level.time;
-        body.VisualGestureDuration=clip==EVADE?14:clip==DRAW?20:32;
+        body.VisualGestureDuration=clip==EVADE?CaelumEvasion.DURATION:clip==DRAW?20:32;
+    }
+
+    // Los cinco apoyos de "evade" en generate_player_action_motion.py.
+    static double EvasionBank(double phase)
+    {
+        static const double angles[]={0.0,-3.6,-9.0,28.0,12.88,0.56,0.0};
+        double position=Clamp(phase*SAMPLES+0.5,0.0,5.5);
+        int i=int(position);
+        double t=position-i;
+        return angles[i]+(angles[i+1]-angles[i])*t*t*(3-2*t);
     }
 
     static void ObserveWeapon(CaelumPlayer body)
@@ -38,7 +48,12 @@ class CaelumPlayerActionMotion : Object play
         if(body.health<=0 || body.CharacterProfile==null || CaelumRestState.IsActive(body) || body.ForcedSleepTics>0)return -1;
         int clip=-1;
         double phase=0;
-        if(body.LucidityPhysicalStunRemaining>0 || body.PainImmobilizationRemaining>0
+        if(CaelumEvasion.Active(body))
+        {
+            clip=EVADE;
+            phase=1.0-double(body.EvasionUntil-level.time)/CaelumEvasion.DURATION;
+        }
+        else if(body.LucidityPhysicalStunRemaining>0 || body.PainImmobilizationRemaining>0
             || (body.ElementalStatus!=null && body.ElementalStatus.IsLightningStunned()))
         {
             clip=STAGGER;

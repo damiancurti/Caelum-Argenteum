@@ -15,7 +15,7 @@ class CaelumAbsentBreath : Object play
         let body=row.Body;
         if(!CaelumDemonService.Supports(body))return false;
         bool ropes=CaelumBolas.Restrained(body);
-        bool blocked=CaelumBattleCry.Active(body) || CaelumTelekinesisRules.Held(body)
+        bool blocked=CaelumAttackGate.Blocked(body) || CaelumTelekinesisRules.Held(body)
             || body.health<=0 || body.ForcedSleepTics>0 || body.CombatLucidityPhysicalStunRemaining>0
             || body.RecoveryPhase==1 || row.PainRemaining>0
             || body.CaelumDiagnosticPassiveAI || body.CaelumMassAIScheduleActive
@@ -25,7 +25,7 @@ class CaelumAbsentBreath : Object play
         bool combat=!blocked && body.RecoveryPhase==0 && row.Enemy(row.Opponent)
             && row.Opponent.Body.bShootable && CaelumDemonBreath.CanReach(body,row.Opponent.Body);
         if(blocked || (!ropes && !cold && !combat))
-        {CaelumDemonService.StopBreath(body,!CaelumBattleCry.Active(body),false);return false;}
+        {CaelumDemonService.StopBreath(body,!CaelumAttackGate.Blocked(body),false);return false;}
         // La preparacion y recuperacion de un ataque ya iniciado se completan.
         if(!ropes && body.DemonBreath==null && (row.Preparing || row.Remaining>0))return false;
         double cost=body.GetMagicAnimaCost(CaelumDemonBreathRules.ANIMA_PER_SECOND);

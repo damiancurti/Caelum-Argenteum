@@ -58,7 +58,7 @@ class CaelumCompanionMagic : Object play
     {
         let body=Loadout.Body;let item=Loadout.SelectedWeapon;
         if(body==null || body.health<=0 || CaelumBolas.Interrupted(body) || CaelumBolas.Restrained(body)
-            || item==null || item.Owner!=body || item.Durability<=0 || CaelumBattleCry.Active(body))return false;
+            || item==null || item.Owner!=body || item.Durability<=0 || CaelumAttackGate.Blocked(body))return false;
         if(Pending!=null)return true;
         if(!CaelumSupportImplementData.ValidEssence(item.ItemType,item.EssenceType))return false;
         Actor receiver=body.target;
@@ -83,7 +83,7 @@ class CaelumCompanionMagic : Object play
         let body=Loadout.Body;
         if(Pending!=Loadout.SelectedWeapon || Pending.Owner!=body || Pending.Durability<=0
             || body.health<=0 || CaelumBolas.Interrupted(body) || CaelumBolas.Restrained(body)
-            || CaelumBattleCry.Active(body)){Cancel();return;}
+            || CaelumAttackGate.Blocked(body)){Cancel();return;}
         Remaining=Max(0,Remaining-1.0/TICRATE);
         if(Remaining>0)return;
         if(body.CurrentCombatAnima>=Cost && ValidRecipient(Recipient,Pending.ItemType) && Release())

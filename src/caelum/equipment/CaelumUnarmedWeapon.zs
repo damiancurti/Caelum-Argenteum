@@ -26,7 +26,7 @@ class CaelumUnarmedWeapon : Weapon
         let user=CaelumPlayer(invoker.Owner);
         if(user==null || !user.CharacterCreationComplete || user.CreationWizardOpen
             || user.EquipmentMenuOpen || user.CraftingMenuOpen || user.IsPhysicallyImmobilized()
-            || CaelumClassCastView.Active(user) || CaelumBattleCry.Active(user))return;
+            || CaelumClassCastView.Active(user) || CaelumAttackGate.Blocked(user))return;
         invoker.Punching=false;
         if (user.DerivedStats==null) return;
         double cost=CaelumAttackRules.NaturalAir()*user.DerivedStats.AirConsumptionMultiplier;
@@ -43,7 +43,7 @@ class CaelumUnarmedWeapon : Weapon
         if(!invoker.Punching)return;
         let user=CaelumPlayer(invoker.Owner);
         if(user==null || user.health<=0 || user.IsPhysicallyImmobilized()
-            || CaelumClassCastView.Active(user) || CaelumBattleCry.Active(user))return;
+            || CaelumClassCastView.Active(user) || CaelumAttackGate.Blocked(user))return;
         int damage=RollDamage(user.FindInventory("PowerStrength")!=null);
         double direction=user.Angle+DirectionOffset();
         double distance=user.MeleeRange+MELEEDELTA;

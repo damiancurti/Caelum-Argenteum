@@ -5,7 +5,7 @@ class CaelumCombatDispatch : Object play
     static void PerformEquippedWeaponPrimaryAttack(CaelumPlayer user)
     {
         if (!CaelumPlayerAuthority.CanMutate(user)) return;
-        if(CaelumBattleCry.Active(user))return;
+        if(CaelumAttackGate.Blocked(user))return;
         if(CaelumClassCastView.Active(user))return;
         if(user.WeaponModel!=null && user.WeaponModel.WeaponType==CaelumConstants.WEAPON_TYPE_BOLAS)
         {CaelumBolas.Throw(user);return;}
@@ -66,7 +66,7 @@ class CaelumCombatDispatch : Object play
     static void PerformEquippedWeaponSecondaryAttack(CaelumPlayer user)
     {
         if (!CaelumPlayerAuthority.CanMutate(user)) return;
-        if(CaelumBattleCry.Active(user))return;
+        if(CaelumAttackGate.Blocked(user))return;
         if(CaelumClassCastView.Active(user))return;
         if(user.WeaponModel!=null && user.WeaponModel.WeaponType==CaelumConstants.WEAPON_TYPE_BOLAS)return;
         if(user.WeaponModel!=null && user.WeaponModel.WeaponType==CaelumConstants.WEAPON_TYPE_UTILITY_STAFF)

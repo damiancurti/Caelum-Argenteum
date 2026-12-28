@@ -99,7 +99,7 @@ class CaelumDemonBreath : Actor
 
     void PaidTick()
     {
-        if(Emitter==null || CaelumBattleCry.Active(Emitter))return;
+        if(Emitter==null || CaelumAttackGate.Blocked(Emitter))return;
         EnsureContactHeat();
         // Contacto y coste siguen cada tic. Sólo los cuerpos tocados reciben
         // potencia de quemadura; ningún barrido global ni radiación a distancia.

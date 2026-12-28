@@ -150,7 +150,7 @@ class CaelumMachineOwnership : Object play
         if(user!=null)return !user.isFrozen() && user.ForcedSleepTics<=0 && !CaelumSleepRules.IsSleeping(user)
             && user.player!=null && user.player.playerstate==PST_LIVE;
         let npc=CaelumCombatActor(body);let guard=CaelumPortDefender(npc);
-        return CaelumFormation.Capable(npc) && (!attacking || !CaelumBattleCry.Active(npc))
+        return CaelumFormation.Capable(npc) && (!attacking || !CaelumAttackGate.Blocked(npc))
             && !(guard!=null && guard.Residence!=null && guard.Residence.Suspended);
     }
     static bool EnemyOperators(CaelumHostileMachine machine)

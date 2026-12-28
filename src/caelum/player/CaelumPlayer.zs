@@ -94,6 +94,7 @@ class CaelumPlayer : DoomPlayer
     transient int VisualLaunch, VisualLanding;
     transient CaelumGestureSpriteBody GestureSpriteBody;
     int VisualGesture, VisualGestureStart, VisualGestureDuration;
+    int EvasionUntil, EvasionHeldButtons;
     transient int WornVisualKeys[6];
     bool AppearanceHasGloves,AppearanceDeathGloves;
     // #861: referencias de presentación reconstruidas tras cargar o cambiar inventario.
@@ -4450,6 +4451,7 @@ class CaelumPlayer : DoomPlayer
     override void PreTravelled()
     {
         VisualGestureDuration=0;
+        EvasionUntil=EvasionHeldButtons=0;
         VisualWeaponKey=0;
         CaelumTargetSubscriptions.Invalidate(self);
         VoluntaryJumpActive = false;
@@ -5977,6 +5979,7 @@ class CaelumPlayer : DoomPlayer
             return;
         }
         VisualGestureDuration=0;
+        EvasionUntil=EvasionHeldButtons=0;
         CaelumUtilityStaff.EndEmission(self);
         let tarotDeathRecord=GetPersistentCharacterState(false);
         if(tarotDeathRecord!=null)tarotDeathRecord.UnifiedTarotTics=0;
@@ -6195,13 +6198,13 @@ class CaelumPlayer : DoomPlayer
         if (IsEvadableDamage(inflictor, source, damage, mod, flags))
         {
             LastEvasionAttempted = true;
-            LastEvasionChancePercent = Clamp(EffectiveEvasionChance, 0.0, 100.0);
+            LastEvasionChancePercent = LiveEvasionChance();
             int evasionRoll = Random[CaelumEvasion](0, 999999);
             LastEvasionRollPercent = evasionRoll / 10000.0;
             if (LastEvasionRollPercent < LastEvasionChancePercent)
             {
                 LastEvasionSucceeded = true;
-                CaelumPlayerActionMotion.Begin(self,CaelumPlayerActionMotion.EVADE);
+                CaelumEvasion.PlayerDodge(self);
                 AddCombatAdrenaline(
                     CaelumConstants.ADRENALINE_GAIN_ON_EVASION,
                     CaelumConstants.ADRENALINE_EVENT_EVASION
@@ -7022,6 +7025,9 @@ class CaelumPlayer : DoomPlayer
     // Only directed physical attacks enter the current evasion roll. Missiles,
     // hitscan fire, and melee qualify. Explosions, hazards, floors, drowning,
     // telefrags, and other unclassified damage deliberately bypass evasion.
+    clearscope double LiveEvasionChance()
+    {return CombatChannelModeActive ? 0.0 : Clamp(EffectiveEvasionChance,0.0,100.0);}
+
     bool IsEvadableDamage(
         Actor inflictor,
         Actor source,
@@ -7033,6 +7039,7 @@ class CaelumPlayer : DoomPlayer
         if (health <= 0
             || player == null
             || player.playerstate != PST_LIVE
+            || CombatChannelModeActive
             || damage <= 0
             || (flags & DMG_EXPLOSION))
         {
@@ -7274,6 +7281,7 @@ class CaelumPlayer : DoomPlayer
             CheckPitch();HandleMovement();CalcHeight();
             player.playerstate=PST_DEAD;return;
         }
+        CaelumEvasion.FilterInput(self);
         // El cursor evita movimientos nuevos; también hay que neutralizar
         // los giros que estaban retenidos antes de abrir estos paneles.
         let journalOpen=player==null?null:CVar.GetCVar("ca_journal_open",player);
@@ -8003,7 +8011,7 @@ class CaelumPlayer : DoomPlayer
 
     bool BeginPhysicalAttackCycle(bool secondary, bool sweep=false)
     {
-        if(CaelumBattleCry.Active(self))return false;
+        if(CaelumAttackGate.Blocked(self))return false;
         if(CaelumClassCastView.Active(self))return false;
         RefreshWeaponAttackClock();
         double duration=GetEquippedAttackDurationTics();
@@ -8046,7 +8054,7 @@ class CaelumPlayer : DoomPlayer
         if(AttackAnimationMap!=level.MapName || health<=0 || WeaponModel==null || !WeaponModel.Equipped || WeaponModel.Durability<=0
             || ActiveWeaponItemId!=AttackAnimationItemId || WeaponModel.WeaponType!=AttackAnimationKind
             || EquipmentMenuOpen || CraftingMenuOpen || CreationWizardOpen || IsPhysicallyImmobilized()
-            || switching || CombatBlockModeActive || CombatChannelModeActive)
+            || switching || CombatBlockModeActive || CombatChannelModeActive || CaelumEvasion.Active(self))
         {
             PhysicalAttackPending=false;
             AttackAnimationDurationTics=0;
@@ -8294,7 +8302,7 @@ class CaelumPlayer : DoomPlayer
 
     void PerformJavelinThrow()
     {
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if (GetEquippedAttackDurationTics() <= 0) return;
         if (WeaponModel == null || !WeaponModel.Equipped
             || WeaponModel.WeaponType != CaelumConstants.WEAPON_TYPE_JAVELIN
@@ -8607,7 +8615,7 @@ class CaelumPlayer : DoomPlayer
             RequestRangedReload(requestedWeaponType);
             return;
         }
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if (WeaponModel == null || !WeaponModel.Equipped
             || WeaponModel.WeaponType != requestedWeaponType
             || DerivedStats == null || CombatBlockModeActive
@@ -8749,7 +8757,7 @@ class CaelumPlayer : DoomPlayer
 
     void PerformCarbineAttack()
     {
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if(CaelumClassCastView.Active(self))return;
         if (GetEquippedAttackDurationTics() <= 0) return;
         LastCarbineFired = false;
@@ -8952,7 +8960,7 @@ class CaelumPlayer : DoomPlayer
 
     void CompletePendingStaffCast()
     {
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if(CaelumClassCastView.Active(self))return;
         if (!StaffCastPending) { return; }
         bool secondaryAttack = PendingStaffSecondaryAttack;
@@ -8997,7 +9005,7 @@ class CaelumPlayer : DoomPlayer
         if(WeaponModel!=null && !CaelumSupportImplementData.ValidEssence(WeaponModel.WeaponType,WeaponModel.EssenceType))return;
         if(WeaponModel!=null && CaelumSupportImplementData.IsSupport(WeaponModel.WeaponType)
             && secondaryAttack && !CaelumSupportImplementData.Beneficial(CaelumSupportImplementData.RoleForWeapon(WeaponModel.WeaponType)))return;
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if(CaelumClassCastView.Active(self))return;
         if (GetEquippedAttackDurationTics() <= 0) return;
         LastStaffHit = false;
@@ -9077,7 +9085,7 @@ class CaelumPlayer : DoomPlayer
         bool chargedAttack
     )
     {
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if(!CaelumSupportImplementData.ValidEssence(activeMagicType,activeEssenceType))return;
         if(CaelumSupportImplementData.IsSupport(activeMagicType))
         {CaelumSupportMagic.Release(self,activeMagicType,secondaryAttack);return;}
@@ -9603,7 +9611,7 @@ class CaelumPlayer : DoomPlayer
     // inicial de Caella. La consulta no consume ni concede Adrenalina.
     bool CanStartSealChannel()
     {
-        if(CaelumBattleCry.Active(self))return false;
+        if(CaelumAttackGate.Blocked(self))return false;
         if (CombatChannelCooldownRemaining > 0.0 || player == null
             || player.playerstate != PST_LIVE || health <= 0
             || EquipmentMenuOpen || CreationWizardOpen || CraftingMenuOpen
@@ -10273,7 +10281,7 @@ class CaelumPlayer : DoomPlayer
     // is live; status effects and the final Caelum armor stage remain separate.
     void PerformDebugSwordAttack(bool secondaryAttack, bool areaSweep = false)
     {
-        if(CaelumBattleCry.Active(self))return;
+        if(CaelumAttackGate.Blocked(self))return;
         if(CaelumClassCastView.Active(self))return;
         if (GetEquippedAttackDurationTics() <= 0) return;
         LastMeleeCalculatedDamage = 0.0;

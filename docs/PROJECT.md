@@ -1,6 +1,14 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.128 - Selene review (#1158)
+
+The author chose a queen three times an adult Caelith’s height, lunar skin, royal dress, visible demonic corruption and a crescent weapon held with both hands in the center. The isolated gallery rehearses a full turning sweep. Her in-game reveal, encounter scripts, attack rules and balance remain pending. The author approved the visual design on 2026-12-26. CA1158-01 retains only the motion check.
+
+## 5.18.127 - Evasion and seal channels (#1157)
+
+The author chose interrupted preparation and a new attack after a visible dodge for players and NPCs, including enemies. CA1157-01 awaits play review.
 
 ## 5.18.126 - Folklore and wardrobe review (#1155)
 
@@ -241,7 +249,7 @@ The campaign layouts follow the numbered atlas. The two large cities each occupy
 
 ### Selene encounter proposal for author review
 
-At landmark 3 on sheet 80, Selene appears as the figure behind the voice heard in the mansion. Her face uses painted planes in the style of the existing witches. The silver crescent of her mantle makes her silhouette readable from the opposite gallery. A dark inner lining becomes visible as she turns. Both attacks give a visual cue before their sound, so the fight can be played muted.
+At landmark 3 on sheet 80, Selene appears as the figure behind the voice heard in the mansion. The initial proposal used painted planes in the style of the witches. The approved #1158 design uses a modeled Caelith face with lunar skin. The silver crescent of her mantle makes her silhouette readable from the opposite gallery. A dark inner lining becomes visible as she turns. Both attacks give a visual cue before their sound, so the fight can be played muted.
 
 | Moment | What the player sees and can do |
 | --- | --- |

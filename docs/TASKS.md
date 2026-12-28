@@ -1,6 +1,22 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.126** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+Rebuild the private index after the next rules revision. Keep personal Word sources and generated references outside the repository. Record any further manual test confirmations separately.
+
+## 5.18.129 - Visibility laboratory (#1161)
+
+CA1161-01 passed for the laboratory. Production would need viewer-specific rendering independent of shared sector light and creature detection. Keep the existing thresholds and saves until that decision.
+
+## 5.18.128 - Review Selene (#1158)
+
+The author approved Selene’s visual design. CA1158-01 now covers only the grip and trailing hem in motion. Keep the campaign encounter pending and carry forward CA1149-01, CA1153-01, CA1155-01 and CA1157-01.
+
+## 5.18.127 - Evasion review (#1157)
+
+Check CA1157-01 in combat, including a held attack and a seal. Carry forward the outstanding checks for social interactions, Mikilo and the pipe.
 
 ## 5.18.126 - Review the revised figures (#1155)
 
