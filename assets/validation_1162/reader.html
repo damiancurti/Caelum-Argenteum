@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Caelum Argenteum · Reglas y datos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e6;color:#202e31;font:15px/1.48 system-ui}header{background:#132f37;color:#fff9e8;padding:19px 3.6vw;border-bottom:3px solid #b98035;display:flex;align-items:center;justify-content:space-between;gap:15px}
+h1,h2,p{margin:0}h1{font:normal 29px Georgia;letter-spacing:.02em}header small{color:#ebca92;letter-spacing:.13em;text-transform:uppercase;font-size:11px}header span{font-size:13px;text-align:right}main{max-width:1800px;padding:20px 3.6vw;margin:auto}
+input,button,select{color:inherit;font:inherit;outline-offset:3px;background:#fffcf5;border-radius:5px;border:1px solid #ccc5b6;padding:9px 12px;min-width:0}button,summary,select{cursor:pointer}
+button:hover,button:focus-visible{background:#e6efec;border-color:#527369}form{display:flex;gap:10px;flex-wrap:wrap}#search{flex:1 0 200px}form button,.chosen{color:#fffaf1!important;background:#225657!important}
+#topics{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}#topics button{font-size:13px;border:none;background:transparent;text-decoration:underline;text-underline-offset:4px;color:#235454;padding:5px 7px}
+#topics button:hover{background:#ece2cc}#info{font-size:13px;color:#525b53;margin:9px 0}
+#tool{border-block:1px solid #d8c9ad;padding:10px 0;margin-top:12px}summary{font-weight:650;color:#714716}#tool div{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:9px 0}#tool input{width:83px;margin-left:4px;padding:6px}output{font-variant-numeric:tabular-nums;color:#184e4c;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(240px,29%) minmax(0,1fr);gap:15px;height:max(430px,calc(100vh - 335px))}
+nav,article{overflow:auto;scrollbar-color:#a09885 transparent;border:1px solid #d9d2c5;border-radius:7px;background:#fffdf7}nav button{border:0;border-radius:0;display:block;width:100%;text-align:left;padding:12px 14px;background:transparent;border-bottom:1px solid #e9e3d8;overflow-wrap:anywhere}
+nav small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;opacity:.8}nav strong{font-size:14px;font-weight:620}article{position:relative}
+#heading{position:sticky;top:0;z-index:1;overflow-wrap:anywhere;padding:13px 20px;background:#ece4d5;border-bottom:1px solid #cabc9e}h2{font:normal 20px/1.32 Georgia}
+#heading span,footer{font-size:12px;color:#485852}#heading button{font-size:12px;padding:3px 8px;margin-right:5px}#lines{padding:10px 0}
+.row{display:grid;grid-template-columns:60px 1fr;gap:12px;padding:2px 17px 2px 0;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.55 Consolas,monospace;tab-size:4}
+.row span{color:#7f765e;text-align:right;cursor:pointer;user-select:none;font:12px/1.7 system-ui}.row:hover{background:#f6f2eb}.prose .row{font:16px/1.6 Georgia;padding-block:6px}.row.active{background:#fff0c6}.row mark{color:#18261c;background:#ffdb77}footer{padding:12px 0}#note{margin-top:5px;font-size:13px;color:#5d5147}
+@media(max-width:760px){.grid{grid-template-columns:1fr;height:auto}nav{max-height:210px}article{max-height:65vh}.row{grid-template-columns:41px 1fr}header{flex-wrap:wrap}h1{font-size:24px}header span{text-align:left}}
+</style>
+<header><div><small>Archivo personal &nbsp; / &nbsp; @VERSION@</small><h1>Caelum Argenteum</h1></div><span>Reglas, fórmulas y datos del juego<br>Edición de consulta sin conexión</span></header>
+<main><form><input id="search" disabled type="search" placeholder="Buscar un término o nombre de archivo" aria-label="Buscar"><select id="filter" aria-label="Colección"><option value="">Todas las colecciones</option></select><select id="part" aria-label="Tipo de dato"><option value="">Todos los datos</option><option value="const">Constantes de ZScript</option><option value="math">Cálculos en ZScript</option></select><button id="clear" type="button">Limpiar</button></form>
+<div id="topics"></div><details id="tool"><summary>Calculadora de luz, crecimiento y Dureza</summary>
+<div><label>Luz base <input id="base" type="number" value="112" min="0" max="255"></label>
+<label>Adaptación (s) <input id="secs" type="number" value="30" min="0" max="30"></label>
+<label>Perspicacia <input id="ins" type="number" value="50" min="0" max="100"></label>
+<output id="light"></output></div>
+<p>Ensayo de visión. La adaptación suma hasta un 50 % de la luz base, con tope de 192. Mantiene intacta una escena más clara. Perspicacia suma una fracción de lo que falta hasta 255.</p>
+<div><label>Atributo <input id="level" type="number" value="50" min="0"></label>
+<label>Masa natural (kg) <input id="mass" type="number" min="0" value="80"></label><output id="stats"></output></div>
+<p>Para la resistencia se interpreta el atributo como Dureza. La resta se aplica después de las defensas y se reduce a la mitad ante magia directa.</p></details>
+<p id="info" aria-live="polite">Abriendo el índice local…</p>
+<div class="grid"><nav aria-label="Resultados" id="results"></nav><article id="pane"><div id="heading"></div><div id="lines"></div></article></div>
+<p id="note">El manual explica las reglas en español. Los documentos conservan revisiones históricas en inglés. Los filtros de cálculos y constantes son atajos por patrón de texto. Elegí Todos los datos para ver también las expresiones que abarcan varias líneas. Cada número lleva al contexto de la línea. El laboratorio es una prueba aparte.</p>
+<footer>Corte de trabajo · @COMMIT@ · Uso personal. Incluye las fuentes lógicas y sus comentarios. Los mapas binarios, modelos, imágenes, sonidos y el motor se consultan por separado.</footer>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s), make=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;return el};
+const fmt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:4});
+const val=(id,max=Infinity)=>Math.min(max,Math.max(0,Number($(id).value)||0));
+function calc(){
+ const l=val('base',255),a=Math.max(l,Math.min(192,l*(1+val('secs',30)/60))),v=a+(255-a)*val('ins',100)/100;
+ $('light').textContent='Adaptada '+fmt(a)+'   ·   Percibida '+fmt(v)+'   ·   Motor '+Math.round(v);
+ const x=val('level'),b=x*(x+25)/125,m=1+7*b/100,r=val('mass')*m;
+ $('stats').textContent='B '+fmt(b)+' %   ·   M₁ '+fmt(1+b/100)+'   ·   M₂ '+fmt(1+3*b/100)+'   ·   M₃ '+fmt(m)+'   ·   R física '+fmt(r)+'   ·   R mágica '+fmt(r/2)
+}
+$('tool').oninput=calc;calc();
+const fold=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let books=[],idx=[],hits=[],q='',active=0,page=0,delay;
+function render(j,pos=0,around=false){
+ const [i,ls]=hits[j], [kind,path,lines]=books[i];
+ active=j;page=pos;
+ document.querySelectorAll('nav .chosen').forEach(e=>e.classList.remove('chosen'));
+ $('results').children[j].classList.add('chosen');
+ const cut=120, start=around?Math.max(0,pos-18):pos, count=around?lines.length:ls.length;
+ const title=$('heading');title.replaceChildren(make('h2',path));
+ const ctl=(msg,fn)=>{const b=make('button',msg);b.onclick=fn;title.append(b)};
+ if(around&&q)ctl('Volver a coincidencias',()=>render(j,Math.floor(Math.max(0,ls.indexOf(pos))/cut)*cut));
+ if(start>0)ctl('← Anteriores',()=>render(j,Math.max(0,start-cut)+(around?18:0),around));
+ if(count>start+cut)ctl('Siguientes →',()=>render(j,start+cut+(around?18:0),around));
+ title.append(make('span',kind+'   /   '+(start+1)+'–'+Math.min(start+cut,count)+' de '+count+(around||!q?' líneas':' resultados')));
+ const out=$('lines');out.replaceChildren();out.className=['Manual','Documentos'].includes(kind)?'prose':'';
+ for(let k=start;k<Math.min(start+cut,count);k++){
+  const n=around?k:ls[k],row=make('div',''),num=make('span',String(n+1)),txt=make('div','');
+  num.title='Ver en contexto';num.onclick=()=>render(j,n,true);row.className='row'+(around&&n===pos?' active':'');row.append(num,txt);
+  const line=lines[n],at=q?idx[i][n].indexOf(q):-1;
+  if(at===-1)txt.textContent=line;else txt.append(line.slice(0,at),make('mark',line.slice(at,at+q.length)),line.slice(at+q.length));
+  out.append(row);
+ }
+ $('pane').scrollTop=0;
+ if(around){const el=out.querySelector('.active');if(el)$('pane').scrollTop=Math.max(0,el.offsetTop-title.offsetHeight-65)}
+}
+function search(){
+ q=fold($('search').value.trim());const f=$('filter').value,nav=$('results');nav.replaceChildren();hits=[];let total=0;
+ books.forEach(([kind,path,lines],i)=>{
+  if(f&&kind!==f)return;
+  const part=$('part').value;
+  if(part&&kind!=='ZScript')return;
+  const match=!q||fold(path).includes(q),ls=[];
+  for(let k=0;k<lines.length;k++){
+   if(!match&&!idx[i][k].includes(q))continue;
+   if(part==='const'&&!/\bconst\s+\w+/.test(idx[i][k]))continue;
+   if(part==='math'&&!/(?:\breturn\b|=).*?(?:[+*\/%-]|\b(?:min|max|clamp|sqrt|floor|abs|pow|ceil|sin|cos)\s*\()/.test(idx[i][k].split('//')[0]))continue;
+   ls.push(k)
+  }
+  if(!ls.length)return;
+  const j=hits.length,b=make('button','');hits.push([i,ls]);total+=ls.length;
+  b.append(make('small',kind+'  ·  '+fmt(ls.length)),make('strong',path.split('/').pop()));b.onclick=()=>render(j);nav.append(b)
+ });
+ $('info').textContent=fmt(hits.length)+' entradas   ·   '+fmt(total)+' líneas   ·   La búsqueda ignora tildes y mayúsculas.';
+ nav.scrollTop=0;
+ if(hits.length)render(0);else{$('heading').textContent='Sin resultados. Probá con otro término o colección.';$('lines').replaceChildren()}
+}
+async function init(){
+ const raw=Uint8Array.from(atob('@DATA@'),c=>c.charCodeAt(0));
+ books=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))).json();
+ idx=books.map(b=>b[2].map(fold));
+ const kinds=[...new Set(books.map(b=>b[0]))];
+ for(const k of kinds)$('filter').add(new Option(k+' ('+books.filter(b=>b[0]===k).length+')',k));
+ const guide={'Crecimiento':'CaelumGrowthRules.zs','Atributos':'CaelumDerivedStats.zs','Constantes':'CaelumConstants.zs','Visión':'Perspicacia','Armas':'WeaponCatalogue','Recetas':'CRAFTING_NETWORK_PLAYABLE_RECIPE_COUNT','Bestiario':'bestiary/CATALOGUE.json','Fauna':'Wildlife','Atlas':'CaelumAtlasData','Viajes':'travel_chart.json','Facciones':'Faction','Agua':'Buoyancy','Asedio':'Siege','Tarot':'Tarot','Trucazo':'TrucazoRules','Cielo':'sky.py'};
+ const jump=v=>{$('search').value=v;$('filter').value='';$('part').value='';search()};
+ for(const [name,v] of Object.entries(guide)){const b=make('button',name);b.onclick=()=>jump(v);$('topics').append(b)}
+ $('search').disabled=false;
+ $('search').oninput=()=>{clearTimeout(delay);delay=setTimeout(search,180)};
+ document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};
+ $('filter').onchange=()=>{$('part').value='';search()};$('part').onchange=()=>{$('filter').value=$('part').value?'ZScript':'';search()};$('clear').onclick=()=>jump('');search()
+}
+init().catch(e=>{$('info').textContent='No se pudo abrir el índice local. Usá una versión actual de Edge, Chrome o Firefox. '+e.message})
+</script></html>

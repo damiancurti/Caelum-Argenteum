@@ -1,6 +1,14 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.129** - 2026-12-28.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+Run `python -B assets/validation_1162/appendix.py <private-output.html>` from a Git checkout. Optionally append `--manual <private-input.docx>` to include the numbered chapters, paragraphs and table cells of the author’s edition. The reader embeds the selected document text. Keep the result private and outside the package. No personal file is needed for builds or players.
+
+The source snapshot comes from committed Git objects at HEAD. It includes every tracked ZScript file and selected language, dialogue, configuration, catalogue, trial and reference files, with original paths and line numbers. The eight maintained reference selections include archived rules in their original chapters. For growth, mass-based resistance and support implements, consult #154, #188 and #479 before older numerical examples. The trial calculator follows #1161. Production vision still uses #1133.
+
+Open the generated file in a current browser with DecompressionStream support. Searching ignores case and accents. Choose a line to read surrounding instructions. Calculation and constant filters are text shortcuts. Use unrestricted search to find multiline expressions or assignments. Binary maps, media, engine sources, active player data, credentials and working-tree changes are outside this reference.
 
 ## 5.18.129 - Visibility laboratory (#1161)
 

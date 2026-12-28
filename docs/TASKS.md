@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.129** - 2026-12-28.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+Rebuild the private index after the next rules revision. Keep personal Word sources and generated references outside the repository. Record any further manual test confirmations separately.
 
 ## 5.18.129 - Visibility laboratory (#1161)
 
