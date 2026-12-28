@@ -22,3 +22,9 @@ Prerequisites: A development profile with a melee weapon, a seal and an opponent
 1. Hold attack as the player dodges during preparation. Watch the opponent dodge during its own attack.
 2. Release attack and press it again after the gesture. Channel a seal and inspect evasion while the channel is active.
 Expected: Each successful dodge cancels preparation for 14 tics. Held input cannot resume the attack. A fresh press works. No dodge occurs during a seal channel.
+
+CA1158-01 | 5.18.128 | #1158 | Selene’s spinning motion
+Prerequisites: Launch Selene 3D.cmd from the development checkout with the local standalone game.
+1. Press Space to play the attack or G to loop it. Use Enter to inspect the overhead and hand views.
+2. Pause with P and advance with F to check the hands and trailing hem through the sweep.
+Expected: Both hands stay on the central grip and the blade clears the hem as Selene turns and returns to rest.
