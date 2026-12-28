@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.129** - 2026-12-28.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+2026-12-28. Rebuilt the private edition separately from the public tree. The original was preserved. The Word edition retains 18 linked thematic chapters and 36 native tables. Reviewed the Microsoft Word rendering and checked all chapter destinations. The standalone HTML reader passed offline searches, context navigation, both code filters, topic shortcuts and light and growth examples in Microsoft Edge. Source coverage includes 722 ZScript files and 66 selected catalogue files. No manual, media or generated HTML is shipped. The author requested integration of the open issues after approving the revised lighting trial. Other pending checks retain their own scope.
 
 ## 5.18.129 - Visibility laboratory (#1161)
 

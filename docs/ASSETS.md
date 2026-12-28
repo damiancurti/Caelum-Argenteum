@@ -1,6 +1,6 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.129** - 2026-12-28.
+Documentation version: **5.18.130** - 2026-12-28.
 
 ## 5.18.128 - Selene gallery (#1158)
 
