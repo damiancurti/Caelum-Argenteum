@@ -1,6 +1,26 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+Run `python -B assets/validation_1162/appendix.py <private-output.html>` from a Git checkout. Optionally append `--manual <private-input.docx>` to include the numbered chapters, paragraphs and table cells of the author’s edition. The reader embeds the selected document text. Keep the result private and outside the package. No personal file is needed for builds or players.
+
+The source snapshot comes from committed Git objects at HEAD. It includes every tracked ZScript file and selected language, dialogue, configuration, catalogue, trial and reference files, with original paths and line numbers. The eight maintained reference selections include archived rules in their original chapters. For growth, mass-based resistance and support implements, consult #154, #188 and #479 before older numerical examples. The trial calculator follows #1161. Production vision still uses #1133.
+
+Open the generated file in a current browser with DecompressionStream support. Searching ignores case and accents. Choose a line to read surrounding instructions. Calculation and constant filters are text shortcuts. Use unrestricted search to find multiline expressions or assignments. Binary maps, media, engine sources, active player data, credentials and working-tree changes are outside this reference.
+
+## 5.18.129 - Visibility laboratory (#1161)
+
+The single-player fixture samples an adapted view A = max(L, min(192, L × (1 + recovery))), where recovery grows to 0.5 in 30 s and falls to zero in 5 s. Perceived light V = A + (255 − A) × clamp(Insight, 0, 100) / 100. Round once for the sector. At L = 112, full adaptation gives 168. Insight 50 then gives 211.5, displayed as 212. Insight 75 gives 233.25. Natural adaptation leaves total darkness at zero. Magical Insight 50 still gives 127.5, rounded to 128. This trial changes the adaptation formula only in the room. Space temporarily sets Insight to zero. The room writes the resulting light to its test sectors and suppresses the extra view boost in a temporary overlay. These sectors can also affect actors. This is a visual comparison, with no multiplayer or campaign change.
+
+Launch `Luz y distancia.cmd` in a development checkout with Python, Pillow, NumPy, the local standalone install under build/approval120/upgrade, or pass --engine and --game paths. The IPK3 needs its companion packages. I shows help. C cycles through the gallery, cave, water and exterior. Up and Down pick light levels, Page Up and Page Down refine them. 1 through 5 set Insight in quarters. Z, A and T choose zero, full or timed adaptation. W/S set range from 5 to 100 m in 5 m steps, Q/E change actor, B hides a random choice and R reveals it. F releases the actor into combat, so range can change. K/L fire controlled flame/light shots. X toggles dynamic lights.
+
+Test gradients decrease linearly to zero over 100 m, in 5 m bands along the cave and by eye depth in the submerged chamber (U/J). The observer stays at the cave entrance. Press 6 for an unassisted daylight dive. Water changes the chamber as a whole for the selected depth. Distance fog follows the remaining light. A wall gauge marks the actual descent. Neither gradient is a calibrated extinction law. Check the unassisted baseline with 1 and Z.
+
+V/N/M aim at the horizon, Sun or Moon. D selects one of eleven dates. O/P shift 30 minutes, G advances time, Y magnifies the discs eightfold. 7 selects solar noon with a white core and additive corona. 0 selects totality on 15 November 1891. Five-minute topocentric samples for Buenos Aires interpolate through the day on a fixed UTC−3 clock. Clear light peaks at 255 at local solar transit with a square-root elevation response and civil twilight. Moonlight uses the positive sine of altitude, phase dimming and an approximate umbra ramp, capped at 32. Sun and Moon use the greater contribution. The red eclipse tint is illustrative. Engine brightness is not proportional to lux.
+
+Regenerate assets/validation_1161/ephemeris.json only with [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 (Don Cross, MIT) installed for sky.py. The Moon phase approximation follows Krisciunas & Schaefer (1991). The launcher reads baked data offline.
 
 ## 5.18.128 - Selene rehearsal boundary (#1158)
 

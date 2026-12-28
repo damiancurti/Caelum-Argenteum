@@ -6,9 +6,13 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.128.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.130.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 A successful dodge cancels an attack in progress. Release the attack control and press it again after the 14-tic gesture. Channeling a seal prevents evasion.
+
+**Search the rules offline** with the [private appendix builder](docs/SYSTEMS.md#518130---offline-reference-1162). Only the builder belongs in this checkout. Keep personal output outside the game.
+
+**Compare visibility** in a local development checkout with `Luz y distancia.cmd`. Press I for controls. [Light, cave, water and sky](docs/SYSTEMS.md#518129---visibility-laboratory-1161) are isolated from campaign saves.
 
 **Preview Queen Selene** with `Selene 3D.cmd` from a development checkout. Space plays her spinning attack. Enter changes the camera. [Gallery controls and prerequisites](docs/ASSETS.md#518128---selene-gallery-1158). This review room leaves her campaign identity concealed.
 

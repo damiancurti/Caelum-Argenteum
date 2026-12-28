@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
+
+## 5.18.130 - Offline reference (#1162)
+
+2026-12-28. Rebuilt the private edition separately from the public tree. The original was preserved. The Word edition retains 18 linked thematic chapters and 36 native tables. Reviewed the Microsoft Word rendering and checked all chapter destinations. The standalone HTML reader passed offline searches, context navigation, both code filters, topic shortcuts and light and growth examples in Microsoft Edge. Source coverage includes 722 ZScript files and 66 selected catalogue files. No manual, media or generated HTML is shipped. The author requested integration of the open issues after approving the revised lighting trial. Other pending checks retain their own scope.
+
+## 5.18.129 - Visibility laboratory (#1161)
+
+2026-12-28. Added a disposable comparison with actual actors, charged light sources, an exterior sky, a cave and adjustable submersion. The first full compile rejected a play-scope query from the HUD. Marking the read-only light query clearscope fixed the launch. GZDoom 4.14.2 on Windows passed 26 arithmetic and sector readings, two image progressions and 18 scenario observations. The corrected interactive session reached MAROOM with 26 sectors. The author reported that the solar disk looked flat, depth changes were hard to see, and natural vision recovered light in total darkness. The revised laboratory uses a luminous corona, graduated walls and water scattering tied to ambient brightness. Natural recovery now adds up to 50% of the available light, capped at 192 without lowering brighter inputs. Insight remains independent. The second GZDoom suite passed 38 light readings, two rendered progressions and 40 scenarios including solar halo and 21 decreasing image readings from the surface to 100 m. On 2026-12-28 the author confirmed that the revised tests passed. CA1161-01 (5.18.129, #1161) passed for the isolated room. The campaign lighting remains unchanged.
 
 ## 5.18.128 - Selene gallery (#1158, 2026-12-26)
 

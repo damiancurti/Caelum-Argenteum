@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
 
-Selene’s design is approved. Pending checks cover social life, Mikilo, the pipe, evasion and Selene’s spin (CA1158-01).
+#1162 indexes rules offline. Selene’s design and CA1161-01 passed. Pending: social life, Mikilo, pipe, evasion and spin.
 
 On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
 

@@ -1,6 +1,6 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.128** - 2026-12-26.
+Documentation version: **5.18.130** - 2026-12-28.
 
 ## 5.18.128 - Selene review (#1158)
 
