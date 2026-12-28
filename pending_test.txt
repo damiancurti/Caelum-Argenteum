@@ -28,10 +28,3 @@ Prerequisites: Launch Selene 3D.cmd from the development checkout with the local
 1. Press Space to play the attack or G to loop it. Use Enter to inspect the overhead and hand views.
 2. Pause with P and advance with F to check the hands and trailing hem through the sweep.
 Expected: Both hands stay on the central grip and the blade clears the hem as Selene turns and returns to rest.
-
-CA1161-01 | 5.18.129 | #1161 | Visibility, range and sky
-Prerequisites: Open Luz y distancia.cmd with the local standalone game.
-1. Select 112 with Up or Down. Press A, then 3 and 4. Compare with Space. Press 1 and Z.
-2. Use B, W/S and R to identify a distant enemy. Use Q/E, F, K/L and X to compare actual attacks and local lights.
-3. Cycle with C. Try the 100 m cave, 6 then U/J underwater, 7 for solar noon and 0 for the eclipse. Use D, O/P and G to compare skies.
-Expected: The two readings are 212 and 233. Natural adaptation preserves zero. Insight 50 gives 128 there. Reveal keeps the same enemy. The unassisted cave end and 100 m depth reach zero. The water dims as the wall depth increases. The Sun has a visible halo. The Moon turns red in totality and the sky changes with time.
