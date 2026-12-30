@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+## 5.18.131 - Cover and farewell (#1165)
+
+The GitHub cover and the in-game exit now show [Palomo, Zupay and the approach to Barracas al Sud](ASSETS.md#518131---cover-and-farewell-1165). CA1165-01 awaits the author’s visual review.
 
 ## 5.18.128 - Selene review (#1158)
 
@@ -6194,7 +6198,7 @@ are complete; HISTORY records their explicit acceptance. Earlier #103/#98/#96 ac
 
 ## 4.37.21 - Approved narrative artwork and introduction (#103)
 
-The author's title-bearing PNG is the README banner; the exact two illustrations
+The author's title-bearing PNG was the README banner until #1165. Both illustrations
 embedded in the supplied narrative deck are preserved separately with hashes.
 No slide text establishes canon. After initially reserving the story background,
 the author requested an opening only after confirming a new character, then

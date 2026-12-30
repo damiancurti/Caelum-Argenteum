@@ -1,6 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+#1165 updates the README cover and the quit screens. The opening illustration stays in place. Visual review is pending under CA1165-01.
 
 #1162 indexes rules offline. Selene’s design and CA1161-01 passed. Pending: social life, Mikilo, pipe, evasion and spin.
 

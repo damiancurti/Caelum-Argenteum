@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+## 5.18.131 - Cover and farewell (#1165)
+
+2026-12-29. The author requested a new illustration grounded in the game. The README and both stages of Quit show Palomo with the Ace of Cups, Zupay and a gaucho approaching Barracas al Sud. The introduction, credits and recap retain the #103 artwork. No changes to saved data, timing, audio or controls.
+
+Static comparison verified identical PNG bytes for the README and the new game image and checked the preserved originals against their recorded hashes. In isolated GZDoom 4.14.2 sessions, cancelling returned to the menu and confirmation showed the farewell before shutdown. CA1165-01 awaits the author?s visual review.
 
 ## 5.18.130 - Offline reference (#1162)
 

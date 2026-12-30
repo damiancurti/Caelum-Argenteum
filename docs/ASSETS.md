@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+## 5.18.131 - Cover and farewell (#1165)
+
+[Palomo and Zupay](../assets/branding/github_banner.png) frame a gaucho approaching Barracas al Sud. Palomo holds the Ace of Cups. This painting brings together elements from different parts of the campaign. It does not depict a new encounter or prescribe a player appearance.
+
+OpenAI ImageGen used the original title treatment, the project's Palomo and Zupay sprites and Tarot card 36. Zupay wears his current bordered mantle. The [art record](../assets/branding/PROVENANCE.json) identifies each source and the hashes. The 1672 × 941 banner is the master. Copy it unchanged to `src/graphics/caelum/narrative/farewell.png` for the game.
+
+Only the exit question and farewell select this file. Keep the title above the middle third for the localized question and leave the bottom strip clear for the final prompt. The menu scales the entire image uniformly. The introduction, recap and credits still use the original #103 illustration.
 
 ## 5.18.128 - Selene gallery (#1158)
 
@@ -9545,8 +9553,8 @@ The author accepted the revised gauntlet guard and two-glove icons on 2026-10-05
 ## 4.37.21 - Approved narrative artwork sources and presentation (#103)
 
 The author supplied assets/art_source/Caelum Argenteum.png for the README
-banner on 2026-10-04. Its exact bytes are retained there and copied to
-assets/branding/github_banner.png. This title-bearing variant supersedes
+banner on 2026-10-04. The original remains there. The copy at
+assets/branding/github_banner.png served as the cover until #1165. This title-bearing variant supersedes
 the plain first illustration in the issue's original banner mapping.
 
 Both unmodified 1672 x 941 embedded originals are also retained: slide 1,
@@ -9570,8 +9578,8 @@ approved welcome/awakening and current controls/survival. Play the former MAP01
 track CA_MUS01 there; preserve MAP01's CA_MUS02 and the port's completion cue.
 There is no fixed presentation duration, new track, audio edit or sound default.
 
-The same illustration is used for the native quit question and confirmed
-farewell. MessageBoxClass delegates every unrelated message box to its base.
+The native quit question and farewell shared that illustration until #1165.
+MessageBoxClass delegates every unrelated message box to its base.
 The retained handler owns QuitSound and shutdown; CaelumExitMenu still starts
 the existing 4.0222-second unmodified strings cue when opening the main-menu
 question. TitlePage/CreditPage and all licenses remain unchanged. Native ENDOOM

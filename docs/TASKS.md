@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+## 5.18.131 - Cover and farewell (#1165)
+
+Review the README and the illustrated exit together under CA1165-01. The earlier #103 acceptance covers the original art.
 
 ## 5.18.130 - Offline reference (#1162)
 
