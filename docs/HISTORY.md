@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.130** - 2026-12-28.
+Documentation version: **5.18.131** - 2026-12-29.
+
+## 5.18.131 - Cover and farewell (#1165)
+
+2026-12-29. The author approved the illustration of Palomo holding the Ace of Cups, Zupay and a gaucho approaching Barracas al Sud. The initial review covered GitHub and the exit. The author then requested the same artwork everywhere the earlier illustration appeared. The final change uses one runtime image for the introduction, travel recap, credits, quit confirmation and farewell. The separate flag title screen, saved data, timing, audio and controls remain unchanged.
+
+Static checks verified the original assets against their hashes and the new game image against the README banner. The independent build contained 63,848 files, with five development maps excluded. Isolated GZDoom 4.14.2 sessions ran with sound disabled in Spanish at 1280 × 720 and 1680 × 720 and in English at 1024 × 768. Captures covered the typing and revealed introduction, all three recap pages, credits and both exit screens. An unrelated confirmation kept its normal background. Cancellation returned to the menu. The next menu action or click after confirmation closed the game. CA1165-01 (5.18.131, #1165) records the approved art separately from the outstanding manual check.
+
+Full validation flagged the context length and 43 asset discrepancies. After shortening CONTEXT, the word count passed. Separate checks reproduced all 43 discrepancies on both this branch and main at dcc18d4bb. They concern inventory source hashes, the weapon alias source and Domingo’s underbody model. Their provenance records remain unchanged.
 
 ## 5.18.130 - Offline reference (#1162)
 

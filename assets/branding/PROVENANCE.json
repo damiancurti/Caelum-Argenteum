@@ -32,19 +32,40 @@
       "sha256": "03793f80d694e9188d1e99e7ec62b663b154975f7df11b55b4a475c66304c66d"
     }
   ],
-  "github_banner": {
+  "original_github_banner": {
     "source": "assets/art_source/Caelum Argenteum.png",
-    "asset": "github_banner.png",
     "bytes": 2353333,
     "sha256": "714fef7167efd132916601ec840040292ea6b3d1a5cacc359fb1e4e467d77022",
-    "transform": "None; exact supplied bytes."
+    "transform": "None; exact supplied bytes.",
+    "former_asset": "github_banner.png"
   },
   "extraction": "Python zipfile reads the slide-1 and slide-3 image relationships and copies their PNG members byte for byte. No re-encoding, slide text, crop, stretch or redraw.",
   "intermission_decision": "2026-10-04: final author request is one Doom-style typewriter page after a valid new character, with actual controls/survival and exact supplied welcome/awakening. First key reveals all; next begins. Play former MAP01 music CA_MUS01, then normal MAP01/CA_MUS02. Never replay on load; keep port completion unchanged.",
-  "runtime_status": "Implemented for 4.37.21; verification in assets/validation_43721/RESULTS.json. Author acceptance pending.",
+  "runtime_status": "The author accepted the original #103 artwork and exit on 2026-10-04. See assets/validation_43721/RESULTS.json. On 2026-12-29 the author chose the #1165 illustration for every use of the earlier cover and narrative image. The embedded originals remain in assets/branding.",
   "runtime_asset": {
     "path": "src/graphics/caelum/narrative/intermission_exit.png",
-    "sha256": "03793f80d694e9188d1e99e7ec62b663b154975f7df11b55b4a475c66304c66d",
-    "transform": "None; exact PNG. Native uniform fit with bars and separate UI overlays."
+    "sha256": "f522bdd9608e893b1e0c38f1cb845b03f47837b48fb5c995b51f3347a6acde80",
+    "transform": "Identical to the approved README cover. The introduction, recap, credits, quit question and farewell fit this image to their available space."
+  },
+  "github_banner": {
+    "issue": 1165,
+    "release": "5.18.131",
+    "asset": "github_banner.png",
+    "runtime_asset": "src/graphics/caelum/narrative/intermission_exit.png",
+    "tool": "OpenAI ImageGen",
+    "references": [
+      "assets/art_source/Caelum Argenteum.png",
+      "src/sprites/caelum/actors/palomo/PAIDA2.png",
+      "src/sprites/caelum/actors/zupay_colossus/ZUIDA1.png",
+      "src/graphics/caelum/tarot/ca_tarot_36.png"
+    ],
+    "description": "Original painted interpretation of Palomo, the Ace of Cups, Zupay and the approach to Barracas al Sud. The #103 banner supplied the title style. The individual sprites and card belong to the project.",
+    "png_size": [
+      1672,
+      941
+    ],
+    "bytes": 2929708,
+    "sha256": "f522bdd9608e893b1e0c38f1cb845b03f47837b48fb5c995b51f3347a6acde80",
+    "transform": "The runtime copy matches the banner byte for byte. The menu fits it to the screen and draws localized prompts separately."
   }
 }

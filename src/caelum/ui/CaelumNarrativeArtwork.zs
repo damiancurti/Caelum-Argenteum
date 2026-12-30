@@ -1,4 +1,4 @@
-// #103: una sola ilustración original para la introducción y la despedida.
+// #1165: la introducción, el resumen, los créditos y la despedida comparten la portada.
 // Las medidas de composición no modifican los píxeles ni recortan la imagen.
 class CaelumNarrativeArtwork : Object
 {

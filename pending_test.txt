@@ -28,3 +28,9 @@ Prerequisites: Launch Selene 3D.cmd from the development checkout with the local
 1. Press Space to play the attack or G to loop it. Use Enter to inspect the overhead and hand views.
 2. Pause with P and advance with F to check the hands and trailing hem through the sweep.
 Expected: Both hands stay on the central grip and the blade clears the hem as Selene turns and returns to rest.
+
+CA1165-01 | 5.18.131 | #1165 | GitHub cover and farewell
+Prerequisites: Open the README and a game build from the same revision.
+1. Check the text over the approved cover in the introduction and credits. Compare the travel recap with the README. Select Quit and cancel with Escape.
+2. Open the question again with F10, confirm and inspect the illustration before pressing a key or clicking to finish.
+Expected: All screens show the approved illustration. The instructions, credits, recap and exit prompts are legible. The image keeps its proportions. Escape returns to the prior screen and the final input closes the game.

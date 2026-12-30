@@ -1,4 +1,4 @@
-![Caelum Argenteum](assets/branding/github_banner.png)
+![Caelum Argenteum — Palomo holds the Ace of Cups opposite Zupay as a gaucho approaches Barracas al Sud](assets/branding/github_banner.png)
 
 # Caelum Argenteum
 
@@ -6,7 +6,7 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.130.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.131.** The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 A successful dodge cancels an attack in progress. Release the attack control and press it again after the 14-tic gesture. Channeling a seal prevents evasion.
 
@@ -3246,13 +3246,14 @@ Sources: [shield composition](assets/first_person_shields/COMPOSITION.json).
 Tests: [4.37.22 evidence](assets/validation_43722/RESULTS.json).
 All #106 author checks passed on 2026-10-05; merge and closure authorized.
 
-Issue [#103](https://github.com/damiancurti/Caelum-Argenteum/issues/103) adds
-the author's banner and a **single-page introduction after character creation**.
+The [cover illustration](assets/branding/PROVENANCE.json) appears in the introduction, travel recap, credits, quit confirmation and farewell. Escape cancels the question. After confirming, press a key or click to close the game.
+
+Issue [#103](https://github.com/damiancurti/Caelum-Argenteum/issues/103) introduced
+the original banner and a **single-page introduction after character creation**.
 Text appears gradually: one key reveals it all, the next starts MAP01. It shows
 your actual controls, survival guidance and the author's awakening text, with
 the former MAP01 music (CA_MUS01). Loading a save never repeats it.
-Normal confirmed exit uses the same approved illustration before shutting down;
-cancel still returns normally. No inherited Doom II ENDOOM follows.
+Closing the game skips the inherited Doom II ENDOOM.
 Sources: [provenance](assets/branding/PROVENANCE.json). Agent verification and
 limits: [4.37.21 evidence](assets/validation_43721/RESULTS.json).
 The author accepted all three checks on 2026-10-04 and authorized issue closure
