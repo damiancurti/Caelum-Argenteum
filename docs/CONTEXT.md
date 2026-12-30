@@ -2,20 +2,19 @@
 
 Documentation version: **5.18.131** - 2026-12-29.
 
-#1165 updates the README cover and the quit screens. The opening illustration stays in place. Visual review is pending under CA1165-01.
+#1165 README and farewell artwork awaits CA1165-01.
+#1162 offline rules index. Selene’s design and CA1161-01 passed.
+Pending: social life, Mikilo, pipe, evasion and spin.
 
-#1162 indexes rules offline. Selene’s design and CA1161-01 passed. Pending: social life, Mikilo, pipe, evasion and spin.
+5.18.120 accepted 2026-12-24: CA1133-01, CA1135-01, CA1141-01 and CA1143-01.
 
-On 2026-12-24 the author accepted CA1133-01, CA1135-01, CA1141-01 and CA1143-01 for the 5.18.120 update.
+Barracas allows 500 combatants, optimizes at 200 and fell below 60 FPS at 500. The #1141 renderer stays private. Large-city houses use solid shells and separate maps.
 
-Barracas admits 500 combatants. Optimizations start at 200. Tests fell below 60 FPS at 500. The #1141 renderer stays private. Large-city houses use solid shells and separate maps.
+Immersion uses density, carried mass and Air. Outdoor and local light affect sight and aim. The torch is map-only.
 
-Immersion accounts for density, carried mass and Air. Exterior and local light affect sight and aim. The torch is map-only.
+5.18.114 accepted 2026-12-24: CA1125-01 through CA1128-01 covered Windows identity, character materials, workshop and siege models, and Caelith streets. The launcher prepares a local game executable beside the verified upstream engine.
 
-The author confirmed CA1125-01 through CA1128-01 on 2026-12-24. The combined 5.18.114 review covers Windows identity, character materials, workshop and siege models, and Caelith streets. The Windows launcher prepares a local game executable beside the verified upstream engine.
-
-#1123 documents the approved 3D checks and Suno single-master workflow.
-Start at AGENTS.md for the two production guides.
+AGENTS.md links both #1123 guides on approved 3D checks and the Suno single-master workflow.
 
 CA1121-01 and CA1119-01 accepted 2026-12-24. 5.18.108/#1117 published. 5.18.82–107 accepted 2026-12-22.
 5.18.79–81 accepted (#1057/59/60). #1063 auto-publishes approvals.

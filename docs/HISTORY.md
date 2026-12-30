@@ -6,7 +6,9 @@ Documentation version: **5.18.131** - 2026-12-29.
 
 2026-12-29. The author requested a new illustration grounded in the game. The README and both stages of Quit show Palomo with the Ace of Cups, Zupay and a gaucho approaching Barracas al Sud. The introduction, credits and recap retain the #103 artwork. No changes to saved data, timing, audio or controls.
 
-Static comparison verified identical PNG bytes for the README and the new game image and checked the preserved originals against their recorded hashes. In isolated GZDoom 4.14.2 sessions, cancelling returned to the menu and confirmation showed the farewell before shutdown. CA1165-01 awaits the author?s visual review.
+Static comparison verified identical PNG bytes for the README and the new game image and checked the preserved originals against their recorded hashes. The standalone build contained 63,849 files and excluded five development maps. Isolated GZDoom 4.14.2 tests with sound disabled checked Spanish at 1280 × 720 and 1680 × 720 and English at 1024 × 768. Cancelling returned to the menu. Confirmation showed the farewell before the next menu action or click closed the game. Credits and an unrelated confirmation kept their backgrounds. CA1165-01 awaits the author’s visual review.
+
+Full validation flagged the context length and 43 asset discrepancies. After shortening CONTEXT, the word count passed. Separate checks reproduced all 43 discrepancies on both this branch and main at dcc18d4bb. They concern inventory source hashes, the weapon alias source and Domingo’s underbody model. Their provenance records remain unchanged.
 
 ## 5.18.130 - Offline reference (#1162)
 
