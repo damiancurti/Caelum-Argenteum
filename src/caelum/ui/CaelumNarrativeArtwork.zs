@@ -1,9 +1,8 @@
-// La introducción, los créditos y el resumen conservan el original de #103.
+// #1165: la introducción, el resumen, los créditos y la despedida comparten la portada.
 // Las medidas de composición no modifican los píxeles ni recortan la imagen.
 class CaelumNarrativeArtwork : Object
 {
     const IMAGE = "graphics/caelum/narrative/intermission_exit.png";
-    const EXIT_IMAGE = "graphics/caelum/narrative/farewell.png";
     const INTRO_MUSIC = "CA_MUS01";
     const CANVAS_HEIGHT = 600;
     const TEXT_TOP = 76;
@@ -19,11 +18,11 @@ class CaelumNarrativeArtwork : Object
         return double(Screen.GetWidth()) * CANVAS_HEIGHT / Screen.GetHeight();
     }
 
-    static ui void DrawBackground(String imagePath = IMAGE)
+    static ui void DrawBackground()
     {
         double width = Screen.GetWidth(), height = Screen.GetHeight();
         Screen.Dim(0, 1, 0, 0, int(width), int(height));
-        let texture = TexMan.CheckForTexture(imagePath, TexMan.Type_MiscPatch);
+        let texture = TexMan.CheckForTexture(IMAGE, TexMan.Type_MiscPatch);
         if (!texture.IsValid()) return;
         let size = TexMan.GetScaledSize(texture);
         double scale = Min(width / size.X, height / size.Y);
@@ -82,7 +81,7 @@ class CaelumNarrativeMessageBox : MessageBoxMenu
     override void Drawer()
     {
         if (!IsCaelumExit) { Super.Drawer(); DrawKeyHints(); return; }
-        CaelumNarrativeArtwork.DrawBackground(CaelumNarrativeArtwork.EXIT_IMAGE);
+        CaelumNarrativeArtwork.DrawBackground();
         if (!Farewell)
         {
             // Conserva las opciones, teclas y coordenadas de la pregunta nativa.
