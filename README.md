@@ -3246,14 +3246,14 @@ Sources: [shield composition](assets/first_person_shields/COMPOSITION.json).
 Tests: [4.37.22 evidence](assets/validation_43722/RESULTS.json).
 All #106 author checks passed on 2026-10-05; merge and closure authorized.
 
-The [cover illustration](assets/branding/PROVENANCE.json) also appears when you choose **Quit** and when you confirm. You can still cancel the question with Escape. After confirming, press a key or click to close the game.
+The [cover illustration](assets/branding/PROVENANCE.json) appears in the introduction, travel recap, credits, quit confirmation and farewell. Escape cancels the question. After confirming, press a key or click to close the game.
 
 Issue [#103](https://github.com/damiancurti/Caelum-Argenteum/issues/103) introduced
 the original banner and a **single-page introduction after character creation**.
 Text appears gradually: one key reveals it all, the next starts MAP01. It shows
 your actual controls, survival guidance and the author's awakening text, with
 the former MAP01 music (CA_MUS01). Loading a save never repeats it.
-The introduction retains its original artwork. No inherited Doom II ENDOOM follows.
+Closing the game skips the inherited Doom II ENDOOM.
 Sources: [provenance](assets/branding/PROVENANCE.json). Agent verification and
 limits: [4.37.21 evidence](assets/validation_43721/RESULTS.json).
 The author accepted all three checks on 2026-10-04 and authorized issue closure

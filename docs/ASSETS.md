@@ -6,9 +6,9 @@ Documentation version: **5.18.131** - 2026-12-29.
 
 [Palomo and Zupay](../assets/branding/github_banner.png) frame a gaucho approaching Barracas al Sud. Palomo holds the Ace of Cups. This painting brings together elements from different parts of the campaign. It does not depict a new encounter or prescribe a player appearance.
 
-OpenAI ImageGen used the original title treatment, the project's Palomo and Zupay sprites and Tarot card 36. Zupay wears his current bordered mantle. The [art record](../assets/branding/PROVENANCE.json) identifies each source and the hashes. The 1672 × 941 banner is the master. Copy it unchanged to `src/graphics/caelum/narrative/farewell.png` for the game.
+OpenAI ImageGen used the original title treatment, the project's Palomo and Zupay sprites and Tarot card 36. Zupay wears his current bordered mantle. The [art record](../assets/branding/PROVENANCE.json) identifies each source and the hashes. The 1672 × 941 banner is the master. The single game copy at `src/graphics/caelum/narrative/intermission_exit.png` is byte-identical.
 
-Only the exit question and farewell select this file. Keep the title above the middle third for the localized question and leave the bottom strip clear for the final prompt. The menu scales the entire image uniformly. The introduction, recap and credits still use the original #103 illustration.
+The author approved this cover on 2026-12-29 for every screen that used the earlier artwork. The introduction and credits dim it behind the text. The travel recap fits it beside the text on all three pages. Quit shows the question in the middle third, then the farewell prompt along the bottom. The title screen uses a separate flag design. The #103 originals remain in the source folders.
 
 ## 5.18.128 - Selene gallery (#1158)
 
@@ -9566,9 +9566,9 @@ PROVENANCE.json records its hash and the individual image hashes. Extraction
 copies ZIP member bytes, without rendering slide text, cropping or re-encoding.
 The deck is an art source only and supplies no new narrative canon.
 
-The artwork belongs to Damián Curti's project under LICENSE.md. The sole runtime
-copy is src/graphics/caelum/narrative/intermission_exit.png, byte-identical to the
-second original. GZDoom draws it centered with uniform fit and letter/pillarbox
+The artwork belongs to Damián Curti's project under LICENSE.md. Before #1165, the game
+used a byte-identical copy of the second original at
+src/graphics/caelum/narrative/intermission_exit.png. GZDoom draws it centered with uniform fit and letter/pillarbox
 bars, never stretching or cropping. Existing Caelum fonts, silver framing and a
 dark overlay keep text legible; type scales to fit one page in both languages.
 

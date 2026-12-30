@@ -31,6 +31,6 @@ Expected: Both hands stay on the central grip and the blade clears the hem as Se
 
 CA1165-01 | 5.18.131 | #1165 | GitHub cover and farewell
 Prerequisites: Open the README and a game build from the same revision.
-1. Compare the cover with the image behind Quit. Cancel with Escape.
+1. Check the text over the approved cover in the introduction and credits. Compare the travel recap with the README. Select Quit and cancel with Escape.
 2. Open the question again with F10, confirm and inspect the illustration before pressing a key or clicking to finish.
-Expected: Palomo, the Ace of Cups, Zupay and Barracas are recognizable and suit the game. The title and both prompts are legible. The image keeps its proportions. Escape returns to the prior screen and the final input closes the game.
+Expected: All screens show the approved illustration. The instructions, credits, recap and exit prompts are legible. The image keeps its proportions. Escape returns to the prior screen and the final input closes the game.

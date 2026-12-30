@@ -4,7 +4,7 @@ Documentation version: **5.18.131** - 2026-12-29.
 
 ## 5.18.131 - Cover and farewell (#1165)
 
-The GitHub cover and the in-game exit now show [Palomo, Zupay and the approach to Barracas al Sud](ASSETS.md#518131---cover-and-farewell-1165). CA1165-01 awaits the author’s visual review.
+The author approved [Palomo, Zupay and the approach to Barracas al Sud](ASSETS.md#518131---cover-and-farewell-1165) for GitHub, the introduction, travel recap, credits and exit. CA1165-01 still covers manual input and readability.
 
 ## 5.18.128 - Selene review (#1158)
 

@@ -12432,7 +12432,7 @@ costs or controls. Strings are bilingual; exact author-supplied Spanish opening
 and ending remain in LANGUAGE. No text is imported from the narrative slides.
 
 Main-menu Quit and F10 use the native confirmation with a project prompt.
-The question and farewell use the [README cover](ASSETS.md#518131---cover-and-farewell-1165) as of #1165.
+The question and farewell share the [README cover](ASSETS.md#518131---cover-and-farewell-1165) with the introduction, travel recap and credits.
 No or Escape cancels normally. Yes reveals the full illustration with a prompt.
 The next key or left click invokes the retained native callback, QuitSound and shutdown.
 ENDOOM is disabled per game because that legacy surface accepts text, not PNG.

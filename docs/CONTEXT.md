@@ -2,7 +2,7 @@
 
 Documentation version: **5.18.131** - 2026-12-29.
 
-#1165 README and farewell artwork awaits CA1165-01.
+#1165 shared cover approved. CA1165-01 input check pending.
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
 Pending: social life, Mikilo, pipe, evasion and spin.
 
