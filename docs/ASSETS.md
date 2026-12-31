@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.131** - 2026-12-29.
+Documentation version: **5.18.132** - 2026-12-30.
+
+## 5.18.132 - Source verification (#1167)
+
+For shared inputs under `inventory_models_647`, compare the source revision and the exact change before updating a fingerprint. Review downstream design, provenance and export records together. Generate into a fresh directory under `build/` and compare each export manifest and installed resource. The lock generator now applies the existing Git text line-ending rule to its inputs. Binary resources still require byte identity.
+
+Domingo's wardrobe keeps the fingerprint of the body used for fitting. The underbody record stores that input in `before_fit_1155` and the installed result in `sha256`. Run `python -B assets/validation_1155/bodies.py --check` with the original Git revision available to reproduce the fit without installing any files. The [audit record](../assets/validation_code_audit/audit_1167.json) lists the earlier fingerprints and reviewed revisions.
 
 ## 5.18.131 - Cover and farewell (#1165)
 

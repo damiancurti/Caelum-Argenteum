@@ -1,0 +1,262 @@
+{
+  "issue": 1167,
+  "release": "5.18.132",
+  "date": "2026-12-30",
+  "baseline": "b5276678bdcfae9b5eb0dcff77290a344c222180",
+  "static_review": {
+    "baseline_files": {
+      "root:.cmd": 6,
+      "support:.js": 4,
+      "support:.py": 1957,
+      "generators:.py": 458,
+      "generators:.ps1": 2,
+      "support:.zs": 3045,
+      "support:.ps1": 413,
+      "support:.bat": 1,
+      "support:.cmd": 16,
+      "support:.cpp": 5,
+      "root:.py": 22,
+      "root:.ps1": 2,
+      "root:.bat": 2,
+      "runtime:ZSCRIPT": 1,
+      "runtime:.zs": 722
+    },
+    "runtime_lines_before": 199110,
+    "runtime_lines_after": 199120,
+    "reachable_zscript": 720,
+    "unreachable_zscript": [
+      "crafting/CaelumCraftingStation.zs",
+      "caelum/prototypes/CaelumDomingoFirstPersonPrototype.zs"
+    ],
+    "case_collisions": 0,
+    "duplicate_includes": 0,
+    "retained_validation_directories": 549,
+    "runtime_comparison": "All 25 modified runtime files match the baseline after newline normalization, stripping whole-line comments and normalizing the two release log labels.",
+    "syntax": "Compiled 2,437 baseline Python files and ran the new regression module. Parsed 417 PowerShell scripts and four JavaScript files. The Python syntax trees showed no duplicate literal dictionary keys or duplicate undecorated top-level or class definitions.",
+    "candidates": "The same 207 heuristic hits remain. Conditional returns, the bounded chart loop and the contamination pass do not demonstrate errors. Native probes cover field binding and the three local initializers. Of 188 iterator candidates, 31 are TID lookups, 137 use narrower types and 20 request Actor. Performance costs require separate profiling.",
+    "language": "Spanish gameplay comments. English tooling and documentation. Keep engine identifiers, proper names, card terminology, bilingual text and machine delimiters intact."
+  },
+  "inventory_inputs": {
+    "src/TEXTURES": {
+      "source_revision": "d53d6406615410b3b39174069a46bc47dfadaeb7",
+      "old_sha256": "33538360f05ff3ff021f14b811e6d1085f9131086332c91ee39a39dfc6cba41a",
+      "line_endings": "lf",
+      "reviewed_sha256": "3da64cdee8698de493cc31d22245b3808cca6858bcac725a80a1a1c34047097b",
+      "families": [
+        "ammunition",
+        "armor_feet",
+        "armor_hands",
+        "armor_helmets",
+        "armor_torso",
+        "articulated_weapons",
+        "axes",
+        "bladed_weapons",
+        "ingots",
+        "polearms",
+        "ranged_weapons",
+        "effective_weapon_references"
+      ]
+    },
+    "src/caelum/equipment/CaelumEquipmentPickups.zs": {
+      "source_revision": "251d79716958f35d12eb3b234a0e710e73c79e82",
+      "old_sha256": "907edc813d870af4554c862574f868f25054fb41397b6f3dca3c29e59ad95328",
+      "line_endings": "crlf",
+      "reviewed_sha256": "d535327955badbd83646feef356dbe99edeb11cf6eecaeabb9e06edfc9bf028c",
+      "families": [
+        "armor_feet",
+        "armor_hands",
+        "armor_helmets",
+        "armor_torso",
+        "articulated_weapons",
+        "axes",
+        "bladed_weapons",
+        "books",
+        "effigies",
+        "magic_tiers",
+        "magic_weapons",
+        "orbs",
+        "polearms",
+        "ranged_weapons",
+        "shields"
+      ]
+    },
+    "src/caelum/equipment/CaelumSpecialItems.zs": {
+      "source_revision": "49d64dc114624216f8cda8d3962e75b9c74ccd61",
+      "old_sha256": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
+      "line_endings": "crlf",
+      "reviewed_sha256": "374d6ae7251dc34e456380a17742a697d550cdc8620c5d36630b2fbdeab68213",
+      "families": [
+        "books",
+        "cartridge_kits",
+        "documents",
+        "elemental_essences",
+        "ingots",
+        "locks",
+        "magic_bases",
+        "magic_tiers",
+        "orbs",
+        "plates"
+      ]
+    },
+    "src/caelum/core/CaelumConstants.zs": {
+      "source_revision": "5cbb6e84d8175cf19f1c3f339c0a9d3772d6a2c2",
+      "old_sha256": "b3a1b5cd772f6cfbf83c898ae1340cba79c71fd7b82ac9b9d5d85a0eff91c3a2",
+      "line_endings": "crlf",
+      "reviewed_sha256": "a14fbc6f517415d0aeb917100345cdf660b04c88d79d628a5756954125a17f1d",
+      "families": [
+        "ingots",
+        "plates"
+      ]
+    },
+    "src/caelum/equipment/CaelumUtilityStaff.zs": {
+      "source_revision": "01a8ff85e82f3f7cf78dcc587e81b5dd09e27a31",
+      "old_sha256": "6507d4a8a146be1b9f63db1e76915cf9c9c09f3b7b61ed5b9778ee130dbef83b",
+      "line_endings": "crlf",
+      "reviewed_sha256": "42bf976f663dd5de91103d591006852da93fa8bbfc0a13004208d5058db70199",
+      "families": [
+        "polearms"
+      ]
+    },
+    "src/caelum/equipment/CaelumConsumables.zs": {
+      "source_revision": "65dce964b58b5cfc88f14b05fc5af7cd5c79f204",
+      "old_sha256": "2bc9b36b68cf6048f5832959c89c5c4cfff632c6bd295206e9ac591ea33c0ecb",
+      "line_endings": "crlf",
+      "reviewed_sha256": "28a32a964e4801325daf8e96ef9dacf847092356d79fbd6028f08a2f30228325",
+      "families": [
+        "waterskin"
+      ]
+    },
+    "src/caelum/equipment/CaelumShieldModel.zs": {
+      "source_revision": "b5276678bdcfae9b5eb0dcff77290a344c222180",
+      "old_sha256": "42ed5838d4141c6f28985c148a0aa01f00254e784084d482981c3c469d764085",
+      "line_endings": "crlf",
+      "reviewed_sha256": "fb1c7c1c97e4ba03092b7cf97c482e4abc7b5e11ea0c8ba25293895160ac9c2d",
+      "families": [
+        "shields"
+      ]
+    }
+  },
+  "verification": {
+    "review": "Each historical revision supplies the previous file bytes at the specified line endings. Reviewed changes cover water motion, siege settings, pipe definitions, attack gates and comments.",
+    "reproduction": "Run the relevant inventory generators with --output in a fresh build directory. Compare manifest.json with EXPORT.json, the installed files with src and retained editable sources with their family directories.",
+    "regenerated_family_files": {
+      "ammunition": 16,
+      "armor_feet": 15,
+      "armor_hands": 14,
+      "armor_helmets": 17,
+      "armor_torso": 19,
+      "articulated_weapons": 14,
+      "axes": 14,
+      "bladed_weapons": 13,
+      "books": 1,
+      "cartridge_kits": 6,
+      "documents": 12,
+      "effigies": 12,
+      "elemental_essences": 17,
+      "ingots": 16,
+      "locks": 1,
+      "magic_bases": 15,
+      "magic_tiers": 14,
+      "magic_weapons": 1,
+      "orbs": 9,
+      "plates": 22,
+      "polearms": 14,
+      "ranged_weapons": 16,
+      "shields": 16,
+      "waterskin": 4
+    },
+    "refit": "python -B assets/validation_1155/bodies.py --check reproduced 1447 fitted meshes from 4f84fdfa9619cb2a750722e7885840fe573696cb.",
+    "generated_zscript": "Regenerated kitchen, bookshelf, transport vehicle and transport scene scripts in a disposable directory and compared bytes.",
+    "regression_command": "python -B -m unittest assets.validation_code_audit.test_integrity",
+    "release": {
+      "sha256": "418fab3831ae65bda35bf5da1e138ded2cf2aa729c54d481269a7759d8d23bd5",
+      "art_sha256": "0469affe72ea60c8b9c4c33dfed550efe160efe1e36c348fd398ce939fc533f3",
+      "appearance_sha256": "0dcf24c706344f44301bcac889f475b108e905fd150ad44dce4e672b6aeccfe7",
+      "source_tree_sha256": "87e48e5444ce1b2c2fff5da18c41e11cee92b7df917022e33f252afad36e7ca8",
+      "excluded_development_maps": [
+        "maps/TACTORS.wad",
+        "maps/THAZARD.wad",
+        "maps/TMAINT.wad",
+        "maps/TRESERV.wad",
+        "maps/TTAROT.wad"
+      ]
+    },
+    "archives": [
+      {
+        "name": "caelum_argenteum.ipk3",
+        "entries": 27658,
+        "changed": 25
+      },
+      {
+        "name": "caelum_art.pk3",
+        "entries": 16237,
+        "changed": 0
+      },
+      {
+        "name": "caelum_appearance.pk3",
+        "entries": 19953,
+        "changed": 0
+      }
+    ],
+    "archive_check": "Every ZIP member passed CRC verification. File lists match 5.18.131. Both art package hashes are unchanged.",
+    "project_validation": {
+      "command": "python -B validate_project.py",
+      "version": "5.18.132",
+      "errors": [],
+      "previous_asset_errors": 43
+    },
+    "passing_unit_tests": {
+      "integrity, recovery, standalone launcher, dialogue editor, updater, siege report": 48,
+      "profile store": 8,
+      "campaigns": 23,
+      "profile graph": 7,
+      "sessions": 12,
+      "tooling and launchers": 11,
+      "ranked transfer": 4,
+      "prize transfer": 4
+    },
+    "vacancy_checks": 7,
+    "localization": "The source dialogue order, generated runtime, localization index and document index passed their freshness checks."
+  },
+  "native": {
+    "engine": "GZDoom 4.14.2 on Windows, standalone IPK3, -noautoload -nosound, isolated profiles and saves.",
+    "solo": "Saved MAP02 on 5.18.131, loaded and saved again on 5.18.132. Both saves contain one player and 6579 objects. Pass a leaf filename to -loadgame under the selected -savedir.",
+    "fields": "The #1036 probe passed fermentation, legacy recipe, escort, rest and travel checks on MAP02.",
+    "cooperative": "Both local peers applied exactly 4060 planned tics and arrived on MAP03. All four clock copies in the two native saves agreed at day 0, tic 4172.",
+    "card_checks_per_peer": {
+      "wagers": {
+        "players": 2,
+        "checks": 24
+      },
+      "wagers-load": {
+        "players": 2,
+        "checks": 38
+      },
+      "ranked": {
+        "players": 2,
+        "checks": 17
+      },
+      "ranked-load": {
+        "players": 2,
+        "checks": 24
+      },
+      "tournament": {
+        "players": 4,
+        "checks": 26
+      },
+      "team/wagers": {
+        "players": 4,
+        "checks": 29
+      },
+      "team/wagers-load": {
+        "players": 4,
+        "checks": 47
+      }
+    },
+    "profile_fixtures": "Use the #1036 two-peer host checkpoint for campaign, session and graph checks. For test_profile_claims.py use four-player #444 saves before and after restoring the active wager. The two-player game gives both prizes to the same player, while the team fixture checks equipment in slot 0 and food in slot 2. For test_profile_ranked.py use the two-player ranked saves before and after the result, then the four-player tournament checkpoint between rounds."
+  },
+  "limits": [
+    "The code survey is heuristic. Syntax and include checks do not exercise every branch, generator, map or historical fixture.",
+    "Retained all historical sources and pending manual tests. Native diagnostics do not establish author acceptance or frame-time performance."
+  ]
+}

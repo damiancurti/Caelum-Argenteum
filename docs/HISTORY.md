@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.131** - 2026-12-29.
+Documentation version: **5.18.132** - 2026-12-30.
+
+## 5.18.132 - Project audit (#1167)
+
+2026-12-30. Reviewed runtime sources, support tools, package boundaries and the 43 asset errors recorded in 5.18.131. The pipe sprite and item, water motion, attack gate and combatant limits had changed six shared source files. Compared those files with the exact revisions recorded by the inventory families. Refreshed the input hashes and dependent records without changing exported meshes or textures. Reproduced Domingo's fitted underbody from the #1155 base mesh. The refit now records both digests and the wardrobe validator checks its original source separately from the installed mesh.
+
+Translated explanatory gameplay comments into Spanish, including four templates for generated ZScript and the root include file. The generators retain English tooling text and emit Spanish explanations. Preserved bilingual strings, saved fields and all pending author checks. The lock generator now accepts equivalent Git line endings while still rejecting source edits. The previous full check had accepted the binding even though its generator could not reproduce it from a Windows checkout.
+
+Reproduced all 24 affected inventory families and 1,447 fitted meshes. The standalone package has 63,848 entries and excludes five development maps. All 25 modified runtime files match their previous instructions after removing comment lines and normalizing the two release messages. The nested include graph reaches 720 files once each. The earlier crafting station and Domingo prototype remain inactive. Full validation reported zero errors. All 117 automated tests and seven additional checks for vacant campaign slots passed. In isolated GZDoom 4.14.2 sessions with sound disabled, the standalone game reopened a 5.18.131 save and saved it again. Two clients reached MAP03 with matching clocks. Wager, prize, ranking and tournament probes used two or four clients as appropriate. See the [audit record](../assets/validation_code_audit/audit_1167.json) for tests, source revisions and limitations.
 
 ## 5.18.131 - Cover and farewell (#1165)
 

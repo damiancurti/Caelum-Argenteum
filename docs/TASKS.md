@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.131** - 2026-12-29.
+Documentation version: **5.18.132** - 2026-12-30.
+
+## 5.18.132 - Project audit (#1167)
+
+When changing shared inventory inputs, review the affected families and their dependent manifests together. Keep the original wardrobe input distinct from the fitted mesh. Pending manual tests retain their original versions. Review the old crafting station and the Domingo prototype separately before retiring either source. Measure the actor searches in channel and area effects in a dedicated performance task before changing their behavior.
 
 ## 5.18.131 - Cover and farewell (#1165)
 
