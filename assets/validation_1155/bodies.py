@@ -113,7 +113,8 @@ def digest(blob):
 def record_exports(results, originals, check):
     # Keep the Blender output fingerprints as provenance. The installed files
     # are the derived meshes. Validators still check their exact bytes.
-    for rel in ("character_modules_458/EXPORT.json","rest_motion_460/MODELS.json"):
+    for rel in ("character_modules_458/EXPORT.json","rest_motion_460/MODELS.json",
+                "underbody_827/EXPORT.json"):
         target=ROOT/"assets/source/art"/rel
         text=target.read_text(encoding="utf8")
         report=json.loads(text)

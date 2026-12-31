@@ -15787,9 +15787,12 @@
     }
   ],
   "sha256": {
-    "models/caelum/characters/domingo/underbody.md3": "a302f33dd64917a02d7cf30df90a501de2b8e8dc9212c9cfa5fe2ec0414fab38",
+    "models/caelum/characters/domingo/underbody.md3": "a5052bff1ba93d0bb636285baa1c58418b9db254e6803fc0270e3b39e31108d1",
     "models/caelum/characters/domingo/left_hand.md3": "7bbc4920e8e334f44aff629f58658a88da4f70ca3e09e3f83d9d04b7cbdcd69f",
     "models/caelum/characters/domingo/right_hand.md3": "176dbb11b44ec71f0290f605322347c5c49667250d649d5df7362975f7e11b54",
     "MODELDEF": "ac46475d65d56507c0849cb58247474f61c39982d04633bee06e6fe8c3fdf984"
+  },
+  "before_fit_1155": {
+    "models/caelum/characters/domingo/underbody.md3": "a302f33dd64917a02d7cf30df90a501de2b8e8dc9212c9cfa5fe2ec0414fab38"
   }
 }
