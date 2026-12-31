@@ -24,9 +24,9 @@ class CaelumSilentDetectionPuff : BulletPuff
     }
 }
 
-// Immutable offensive metadata stored by a Caelum projectile at launch.
-// Keeping this base independent from CaelumCombatActor avoids circular class
-// dependencies while allowing the receiver to inspect the result at impact.
+// El proyectil conserva los datos ofensivos del lanzamiento. La clase base es
+// independiente de CaelumCombatActor para evitar dependencias circulares y permitir
+// que el receptor consulte los datos al impacto.
 class CaelumActorProjectile : Actor
 {
     // Solo vive durante DamageMobj; evita repetir el dano y desgaste nativos.

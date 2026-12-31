@@ -1,5 +1,5 @@
-// This user setting remembers whether the attribute debug panel is visible.
-// "user" means that each local GZDoom profile stores its own value.
+// Esta opción conserva la visibilidad del panel de depuración de atributos.
+// Con "user", cada perfil local de GZDoom guarda su propio valor.
 user bool ca_debug_attributes = false;
 
 // Estado exclusivamente local del Diario. La interfaz puede modificar estos

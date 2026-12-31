@@ -378,7 +378,7 @@ def write_model_definitions(path: Path) -> None:
         stem = variant['stem']
         models.append((variant['actor'], f'{stem}_intact.obj', f'{stem}_damaged.obj',
                        f'{stem}_broken.obj', None, variant['sprite'], 'ABC'))
-    lines = [MODEL_BEGIN, "// Reusable siege preview meshes; states only, no mechanics."]
+    lines = [MODEL_BEGIN, "// Mallas reutilizables para la vista previa del asedio. Solo representan estados, sin mecánicas."]
     for actor, m0, m1, m2, m3, sprite_prefix, frames in models:
         # Slots are simultaneous model parts, not alternative visual states.
         # Each frame gets an independent definition containing only slot zero.

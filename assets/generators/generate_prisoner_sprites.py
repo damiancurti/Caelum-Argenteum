@@ -310,13 +310,13 @@ def ensure_textures_block(generated_by_faction):
         TEXTURES_PATH.read_text(encoding="utf-8")
     ).rstrip("\n")
     lines = [
-        TEXTURES_MARKER + " - recolored prisoner appearances (#13, 4.36.7).",
-        "// Reuses every accepted mansion actor pose with the deterministic",
-        "// faction palette ramps recorded in assets/validation_4367/.",
+        TEXTURES_MARKER + " - variantes de color de los prisioneros (#13, 4.36.7).",
+        "// Se reutiliza cada pose aprobada de la mansión con las paletas de facción",
+        "// registradas en assets/validation_4367/ para reproducir los mismos colores.",
     ]
     for prisoner in PRISONERS:
         lines.append(
-            f"// {prisoner['source_char'].title()} actor poses -> {prisoner['faction']} prisoner."
+            f"// Poses de {prisoner['source_char'].title()} para el prisionero de la facción {prisoner['faction']}."
         )
         for sprite_name in generated_by_faction[prisoner["faction"]]:
             lines.append(texture_lines(prisoner, sprite_name))

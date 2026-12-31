@@ -1,6 +1,5 @@
-// This file contains values shared by several gameplay systems.
-// Centralizing them prevents the same unexplained number from appearing in
-// many different source files.
+// Los sistemas del juego comparten estos valores para que cada magnitud quede
+// definida en un solo lugar.
 class CaelumConstants : Object
 {
     // Autor, #207: el personaje no muere durante MAP01.
@@ -21,7 +20,7 @@ class CaelumConstants : Object
     const SIEGE_RESERVE_TICS = ACTOR_MAINTENANCE_TICS;
     const DEBUG_ALL_ATTRIBUTES_LEVEL_75 = 75;
     const DEBUG_ALL_ATTRIBUTES_LEVEL_100 = 100;
-    // The design document defines twelve primary character attributes.
+    // El diseño establece doce atributos primarios por personaje.
     const PRIMARY_ATTRIBUTE_COUNT = 12;
     const ATTRIBUTE_LAYER_COUNT = 4;
 
@@ -266,46 +265,50 @@ class CaelumConstants : Object
     const PRISONER_THREAT_RADIUS = 512.0;
     const PRISONER_BOSS_STAYBACK_RADIUS = 1400.0;
 
-    // Character creation allocation limits from the design document.
+    // Límites de distribución de puntos durante la creación del personaje.
     const FREE_LAYER_POINTS = 4;
     const MAX_LAYER_BASE = 15;
     const INDIVIDUAL_ATTRIBUTE_POINTS = 30;
     const MAX_INDIVIDUAL_BONUS = 5;
 
-    // Temporary equipment-weight controls use five-unit steps.
+    // Los controles de prueba del peso del equipo avanzan de cinco en cinco.
     const DEBUG_WEIGHT_STEP = 5;
 
-    // The confirmed overload state and accelerated air use both begin after
-    // the player exceeds 75% of carry capacity.
+    // La sobrecarga y el consumo acelerado de aire comienzan al superar el 75 % de
+    // la capacidad de carga.
     const OVERLOAD_THRESHOLD = 0.75;
 
-    // Provisional air-resource tests spend ten base units per key press.
+    // La prueba de consumo de aire gasta diez unidades base por pulsación.
     const DEBUG_AIR_ACTION_COST = 10;
 
-    // Until real spells exist, the Anima test action spends ten units so the
-    // resource, saving, clamping, and regeneration can be verified safely.
+    // La acción de prueba consume diez unidades de Ánima para comprobar el guardado,
+    // los límites y la regeneración del recurso.
     const DEBUG_ANIMA_ACTION_COST = 100;
 
-    // Health, Anima, weapon damage, and Anima costs use a ten-times larger
-    // integer scale. Percentages and unrelated resources remain unchanged.
+    // La salud, el Ánima, el daño de armas y los costos de Ánima usan enteros en
+    // escala de diez a uno. Los porcentajes y los demás recursos conservan su
+    // escala.
     const HEALTH_ANIMA_DAMAGE_SCALE = 10.0;
 
-    // Adrenaline capacity keeps its ten-times scale. Gameplay gains use their
-    // original values again; post-combat decay deliberately remains 10/s.
+    // La capacidad de adrenalina mantiene la escala por diez. Las ganancias
+    // recuperaron sus valores originales y la pérdida tras el combate sigue en diez
+    // puntos por segundo.
     const ADRENALINE_CAPACITY_SCALE = 10.0;
     const ADRENALINE_GAIN_ON_DAMAGE = 10.0;
     const ADRENALINE_GAIN_ON_PAIN = 20.0;
     const DEBUG_ADRENALINE_GAIN = 100.0;
     const DEBUG_SEAL_COOLDOWN_REDUCTION_SECONDS = 10.0;
 
-    // Combat ends thirty seconds after the latest confirmed event. Adrenaline
-    // then decays by ten points per second until it reaches zero.
+    // El combate termina treinta segundos después del último evento confirmado. A
+    // partir de entonces la adrenalina baja diez puntos por segundo hasta llegar a
+    // cero.
     const COMBAT_TIMEOUT_SECONDS = 30.0;
     const ADRENALINE_DECAY_PER_SECOND = 10.0;
     const DEBUG_PAIN_HEALTH_LOSS_RATIO = 0.05;
     const DEBUG_EVASION_DAMAGE_RATIO = 0.01;
 
-    // Isolated combat test: standard sword damage plus humanoid regions.
+    // Prueba aislada de combate con el daño de la espada estándar y las regiones del
+    // cuerpo humanoide.
     const DEBUG_SWORD_BASE_DAMAGE = 120.0;
     const DEBUG_SWORD_RANGE = 64.0;
     const DEBUG_SWORD_PRIMARY_AIR_COST = 5.0;
@@ -382,7 +385,8 @@ class CaelumConstants : Object
     const WEAPON_BELL_BASE_DAMAGE = 50.0;
     const WEAPON_BELL_ANIMA_COST = 100.0;
     const WEAPON_BELL_PROJECTILE_COUNT = 12;
-    // Provisional trace distance until final magical-weapon ranges are authored.
+    // Alcance provisional de la traza hasta definir los alcances de las armas
+    // mágicas.
     const DEBUG_STAFF_TRACE_RANGE = 1024.0;
     const DEBUG_STAFF_BASE_CRITICAL_CHANCE_PERCENT = 8.0;
     const ESSENCE_BASE_RANGE_MAP_UNITS = 3200.0;
@@ -457,7 +461,7 @@ class CaelumConstants : Object
     const ADRENALINE_GAIN_ON_EVASION = 8.0;
     const ADRENALINE_GAIN_ON_ENEMY_KILL = 5.0;
     const ADRENALINE_GAIN_ON_NEARBY_ALLY_DEATH = 10.0;
-    // Development scale: 32 map units represent one meter.
+    // Escala de desarrollo de 32 unidades de mapa por metro.
     const ALLY_DEATH_ADRENALINE_RANGE = 320.0;
     const ADRENALINE_EVENT_OTHER = 0;
     const ADRENALINE_EVENT_DAMAGE = 1;
@@ -1250,7 +1254,7 @@ class CaelumConstants : Object
     const LOCK_CAELUM_SILVER = 200;
     const LOCK_CAELUM_SILVER_STASH = 201;
 
-    // Lucidity is a fixed 100-point resource that refills in one minute.
+    // La lucidez tiene un máximo fijo de 100 puntos y se recupera en un minuto.
     const MAXIMUM_LUCIDITY = 100.0;
     const LUCIDITY_FULL_RECOVERY_SECONDS = 60.0;
     const DEBUG_LUCIDITY_LOSS = 10.0;
@@ -1259,12 +1263,12 @@ class CaelumConstants : Object
     const LUCIDITY_SLEEP_CRITICAL_INTENSITY_MULTIPLIER = 4.0;
     const LUCIDITY_DIZZY_THRESHOLD = 0.50;
     const LUCIDITY_STUNNED_THRESHOLD = 0.10;
-    // Dizzy and stunned characters retain half of their effective accuracy.
-    // The provisional sword uses a small angular error so this shared factor
-    // already affects a real attack before final weapon cones exist.
+    // Un personaje mareado o aturdido conserva la mitad de su precisión efectiva. El
+    // pequeño error angular de la espada de prueba permite observar este factor
+    // compartido en un ataque real.
     const LUCIDITY_DIZZY_ACCURACY_MULTIPLIER = 0.50;
-    // Running retains one quarter of the accuracy available after attributes
-    // and lucidity. Walking and standing retain the complete value.
+    // Al correr se conserva un cuarto de la precisión que resulta de los atributos y
+    // la lucidez. Al caminar o estar quieto se conserva toda.
     const RUNNING_ACCURACY_MULTIPLIER = 0.25;
     const CROUCH_ACCURACY_MULTIPLIER = 2.0;
     const CROUCH_CRITICAL_CHANCE_MULTIPLIER = 2.0;
@@ -1286,7 +1290,7 @@ class CaelumConstants : Object
     // Escala exterior: una hora de juego son tres minutos reales; Limbo usa 1:1.
     const REAL_SECONDS_PER_GAME_HOUR = 180.0;
     const GAME_HOURS_PER_DAY = 24.0;
-    // Every loaded natural source recovers 0.1% of its own maximum per day.
+    // Cada fuente natural cargada recupera el 0,1 % de su máximo por día.
     const NATURAL_RESOURCE_RECOVERY_PER_GAME_DAY = 0.001;
     const HUNGER_EMPTY_GAME_HOURS = 24.0;
     const THIRST_EMPTY_GAME_HOURS = 12.0;
@@ -1309,12 +1313,12 @@ class CaelumConstants : Object
     // Hambre, Sed y Sueño críticos invierten esta tasa sin modificadores.
     const HEALTH_BASE_RECOVERY_REAL_SECONDS = 3600.0;
 
-    // Every successful physical jump spends five base air units. Equipment
-    // load modifies this value through the shared air-consumption multiplier.
+    // Un salto efectivo consume cinco unidades base de aire. La carga del equipo
+    // modifica el costo mediante el multiplicador común.
     const JUMP_AIR_COST = 5;
 
-    // Running spends two base air units per second. Walking remains free.
-    // Equipment load modifies this rate through the shared multiplier.
+    // Correr consume dos unidades base de aire por segundo. Caminar es gratis. La
+    // carga modifica el consumo con el multiplicador común.
     const RUN_AIR_COST_PER_SECOND = 2.0;
 
     // #154: calibración de input nativo, no asignación directa de velocidad.
@@ -1332,7 +1336,7 @@ class CaelumConstants : Object
     // Aire parte de 1000; Resiliencia aplica el multiplicador Tipo 2.
     const BASE_AIR_CAPACITY = 1000.0;
 
-    // The design defines a complete air recovery time of eight minutes.
+    // El tiempo de recuperación completa del aire es de ocho minutos.
     const AIR_FULL_RECOVERY_SECONDS = 480;
     // Coste por reserva completa, independiente de su capacidad máxima.
     const HEALTH_FULL_RECOVERY_HUNGER_COST = 100.0;
@@ -1361,20 +1365,21 @@ class CaelumConstants : Object
     const DROWNING_HEALTH_PERCENT_INCREASE_PER_SECOND = 0.1;
     const DROWNING_MAX_HEALTH_PERCENT_PER_SECOND = 10.0;
 
-    // Anima also takes eight minutes to refill at its base regeneration speed.
+    // A la velocidad base, el Ánima también tarda ocho minutos en recuperarse por
+    // completo.
     const ANIMA_FULL_RECOVERY_SECONDS = 480;
     const AIR_TIRED_THRESHOLD = 0.5;
     const AIR_BREATHLESS_THRESHOLD = 0.1;
 
-    // Stable state indices let gameplay and UI share a stored result without
-    // making cross-context function calls.
+    // Los índices estables permiten que la interfaz lea el estado calculado en el
+    // juego sin invocar funciones de otro ámbito.
     const AIR_STATE_NORMAL = 0;
     const AIR_STATE_TIRED = 1;
     const AIR_STATE_BREATHLESS = 2;
     const AIR_STATE_NO_OXYGEN = 3;
 
-    // Movement, jump height, and evasion retain the same share in each
-    // documented low-air state.
+    // El movimiento, la altura del salto y la evasión conservan la misma proporción
+    // en cada estado de falta de aire.
     const TIRED_PERFORMANCE_MULTIPLIER = 0.75;
     const BREATHLESS_PERFORMANCE_MULTIPLIER = 0.25;
 
@@ -1424,8 +1429,8 @@ class CaelumConstants : Object
     const MIN_SIZE_TIER = 1;
     const MAX_SIZE_TIER = 7;
 
-    // Stable indices for the twelve primary attributes. These let the creation
-    // system select an attribute without duplicating twelve separate functions.
+    // Los índices estables de los doce atributos permiten elegir uno en el creador
+    // sin duplicar las funciones.
     const ATTRIBUTE_STRENGTH = 0;
     const ATTRIBUTE_TOUGHNESS = 1;
     const ATTRIBUTE_CONSTITUTION = 2;

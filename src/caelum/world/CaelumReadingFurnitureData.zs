@@ -1,4 +1,4 @@
-// Generated from assets/map01_mansion/READING.json; #378.
+// Generado a partir de assets/map01_mansion/READING.json (#378).
 class CaelumReadingFurnitureData : Object
 {
     const RADIUS = 30;

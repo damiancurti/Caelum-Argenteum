@@ -1,4 +1,4 @@
-// #410: generated from kitchen_stations/DATA.json; dimensions and placements.
+// #410. Dimensiones y posiciones generadas a partir de kitchen_stations/DATA.json.
 class CaelumKitchenFurnitureData : Object
 {
     const REVISION=1;

@@ -292,9 +292,8 @@ class CaelumPlayerCharacter : Object play
             );
             user.UpdateLucidityAccuracyEffects();
 
-            // Recalculation never grants free healing. Increasing the maximum
-            // leaves current health unchanged; decreasing it only clamps an
-            // amount that no longer fits under the new maximum.
+            // Recalcular el máximo nunca cura. Si aumenta, la salud actual queda
+            // igual. Si disminuye, solo se recorta lo que exceda el nuevo límite.
             if (user.HealthResourceInitialized)
             {
                 user.CaelumMaximumHealth = Max(1, int(user.DerivedStats.MaximumHealth));
@@ -308,8 +307,8 @@ class CaelumPlayerCharacter : Object play
                 }
             }
 
-            // Profile changes never refill Anima for free; they only enforce a
-            // newly reduced capacity, matching the health and air behavior.
+            // Un cambio de perfil solo limita el Ánima a la nueva capacidad si
+            // disminuyó, igual que la salud y el aire.
             if (user.AnimaResourceInitialized)
             {
                 user.CurrentAnima = migrateGrowth && oldAnima>0
@@ -326,8 +325,8 @@ class CaelumPlayerCharacter : Object play
                 );
             }
 
-            // A profile change may lower maximum air. Never leave the current
-            // resource above its newly calculated maximum.
+            // Si el nuevo perfil reduce el máximo de aire, ajusta la reserva para
+            // que no lo supere.
             if (user.AirResourceInitialized)
             {
                 user.CurrentAir = migrateGrowth && oldAir>0

@@ -1,5 +1,5 @@
-// Provisional shield data used by the blocking test. The documented values are
-// tier 2; tier 1 subtracts ten points and tier 3 adds ten points.
+// Datos provisionales de la prueba de bloqueo. Los valores documentados corresponden
+// al nivel 2. El nivel 1 resta diez puntos y el nivel 3 suma diez.
 class CaelumShieldModel : Object
 {
     CaelumContaminationState ContaminationState;

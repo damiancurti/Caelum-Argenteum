@@ -1,6 +1,6 @@
-// Ordered, normalized anatomy regions. Multiple entries may share one
-// vulnerability grade, so unusual actors can expose several heads, weak
-// points, tails, or other authored regions without changing combat code.
+// Regiones anatómicas normalizadas y ordenadas. Varias pueden compartir el mismo
+// grado de vulnerabilidad para representar más de una cabeza, puntos débiles, colas
+// u otras partes sin cambiar el combate.
 class CaelumAnatomyProfile : Object
 {
     const MAXIMUM_REGIONS = 16;
@@ -77,7 +77,7 @@ class CaelumAnatomyProfile : Object
     void InitializeHumanoid()
     {
         ClearRegions();
-        // Specific overlapping regions must precede broader ones.
+        // Si dos regiones se superponen, la más específica debe ir primero.
         AddRegion(
             CaelumConstants.HIT_LOCATION_HEAD,
             CaelumConstants.VULNERABILITY_CRITICAL_POINT,

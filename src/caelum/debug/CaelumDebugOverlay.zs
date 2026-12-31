@@ -1,5 +1,5 @@
-// CaelumDebugOverlay draws development information over the game view.
-// It is deliberately separate from the final HUD and can be toggled off.
+// CaelumDebugOverlay superpone información de desarrollo a la vista del juego. Es
+// independiente del HUD y puede desactivarse.
 class CaelumDebugOverlay : EventHandler
 {
     // La depuración usa la variante monoespaciada propia del proyecto.
@@ -708,8 +708,8 @@ class CaelumDebugOverlay : EventHandler
         }
     }
 
-    // UI-scope mirrors of the shield data keep the overlay compatible with
-    // GZDoom's play/UI scope separation.
+    // La interfaz mantiene copias de los datos del escudo para respetar la
+    // separación de ámbitos de GZDoom.
     ui int GetShieldMaximumDurabilityForPanel(CaelumShieldModel shield)
     {
         int baseDurability = 100;
@@ -756,14 +756,15 @@ class CaelumDebugOverlay : EventHandler
         return Max(0, defense + tierOffset);
     }
 
-    // OnRegister runs once when GZDoom registers this event handler.
+    // GZDoom llama una vez a OnRegister al registrar este controlador de eventos.
     override void OnRegister()
     {
         DebugFont = Font.GetFont("CaelumMono");
     }
 
-    // Confirmed enemy kills reward the player responsible. An allied death
-    // rewards every living friendly player within the documented ten meters.
+    // La baja confirmada de un enemigo recompensa al jugador responsable. La muerte
+    // de un aliado recompensa a los jugadores amigos vivos que estén a diez metros o
+    // menos.
     override void WorldThingDied(WorldEvent e)
     {
         Actor dead = e.Thing;
@@ -774,9 +775,9 @@ class CaelumDebugOverlay : EventHandler
 
         if(CaelumRedemption.PreviouslyRaised(dead)){ForgetRecordedDamageOwner(dead);return;}
 
-        // A Doom monster keeps the player it was fighting in Target. This is
-        // the reliable owner for ordinary player kills, including LineAttack.
-        // Inflictor remains a fallback for actors without a combat target.
+        // Los monstruos de Doom conservan en Target al jugador con el que peleaban.
+        // Así se atribuyen las bajas comunes, incluso con LineAttack. Si falta el
+        // objetivo, se consulta Inflictor.
         Actor killOwner = GetRecordedDamageOwner(dead);
         // El blanco de una criatura no demuestra quién la mató. Sólo se anotan daños atribuidos.
         let author=CaelumPlayer(killOwner);
@@ -827,9 +828,9 @@ class CaelumDebugOverlay : EventHandler
         ForgetRecordedDamageOwner(dead);
     }
 
-    // DrawAttribute prints one localized attribute label and its current value.
-    // The virtual 640x360 coordinate system keeps the layout consistent across
-    // different screen resolutions and aspect ratios.
+    // DrawAttribute muestra el nombre localizado y el valor del atributo. El lienzo
+    // virtual de 640 × 360 mantiene la distribución con distintas resoluciones y
+    // proporciones de pantalla.
     ui void DrawAttribute(String languageKey, double value, double x, double y)
     {
         String label = StringTable.Localize(languageKey, false);
@@ -2231,12 +2232,13 @@ class CaelumDebugOverlay : EventHandler
         return true;
     }
 
-    // RenderOverlay runs whenever GZDoom draws the player's game view.
+    // GZDoom llama a RenderOverlay cada vez que dibuja la vista del jugador.
     override void RenderOverlay(RenderEvent event)
     {
         CaelumPlayer localPlayer = CaelumPlayer(players[consoleplayer].mo);
 
-        // The creation wizard is independent from the optional debug panel.
+        // El asistente de creación funciona independientemente del panel de
+        // diagnóstico.
         if (localPlayer != null && localPlayer.CreationWizardOpen)
         {
             return;
@@ -2247,7 +2249,7 @@ class CaelumDebugOverlay : EventHandler
             return;
         }
 
-        // User CVars store a separate preference for each local player.
+        // Las variables de usuario guardan una preferencia por jugador local.
         CVar showPanel = CVar.GetCVar(
             "ca_debug_attributes",
             players[consoleplayer]
@@ -2258,7 +2260,7 @@ class CaelumDebugOverlay : EventHandler
             return;
         }
 
-        // Obtain the local player and confirm that the attribute data exists.
+        // Obtiene el jugador local y comprueba que existan sus atributos.
         localPlayer = CaelumPlayer(players[consoleplayer].mo);
 
         if (localPlayer == null || localPlayer.Attributes == null || DebugFont == null)
@@ -2284,7 +2286,8 @@ class CaelumDebugOverlay : EventHandler
         else if (debugPage == 4) { debugPageKey = "CA_DEBUG_PAGE_MAGIC"; }
         else if (debugPage == 5) { debugPageKey = "CA_DEBUG_PAGE_ACTORS"; }
 
-        // Draw one compact thematic page instead of every diagnostic at once.
+        // Muestra una página temática por vez para facilitar la lectura de los
+        // diagnósticos.
         Screen.DrawText(
             DebugFont,
             Font.CR_GOLD,
@@ -3234,22 +3237,22 @@ class CaelumDebugOverlay : EventHandler
         /* Legacy full-panel layout retained temporarily as a reference while
            the compact pages are tested. Every valid page returns above, so
            this block is intentionally unreachable and cannot overflow the HUD.
-        // Physical attributes: left column.
+        // Primera columna de atributos físicos.
         DrawAttribute("CA_ATTRIBUTE_STRENGTH", attributes.Strength, 20.0, 58.0);
         DrawAttribute("CA_ATTRIBUTE_TOUGHNESS", attributes.Toughness, 20.0, 70.0);
         DrawAttribute("CA_ATTRIBUTE_CONSTITUTION", attributes.Constitution, 20.0, 82.0);
 
-        // Technical attributes: second column.
+        // Segunda columna de atributos técnicos.
         DrawAttribute("CA_ATTRIBUTE_DEXTERITY", attributes.Dexterity, 180.0, 58.0);
         DrawAttribute("CA_ATTRIBUTE_RESILIENCE", attributes.Resilience, 180.0, 70.0);
         DrawAttribute("CA_ATTRIBUTE_AGILITY", attributes.Agility, 180.0, 82.0);
 
-        // Social attributes: third column.
+        // Tercera columna de atributos sociales.
         DrawAttribute("CA_ATTRIBUTE_CHARISMA", attributes.Charisma, 340.0, 58.0);
         DrawAttribute("CA_ATTRIBUTE_EMPATHY", attributes.Empathy, 340.0, 70.0);
         DrawAttribute("CA_ATTRIBUTE_ELOQUENCE", attributes.Eloquence, 340.0, 82.0);
 
-        // Mental attributes: fourth column.
+        // Cuarta columna de atributos mentales.
         DrawAttribute("CA_ATTRIBUTE_INTELLIGENCE", attributes.Intelligence, 500.0, 58.0);
         DrawAttribute("CA_ATTRIBUTE_PATIENCE", attributes.Patience, 500.0, 70.0);
         DrawAttribute("CA_ATTRIBUTE_INSIGHT", attributes.Insight, 500.0, 82.0);
@@ -3309,7 +3312,7 @@ class CaelumDebugOverlay : EventHandler
             );
         }
 
-        // Allocation status and currently selected targets.
+        // Estado de la asignación y destinos seleccionados.
         String layerAllocationLine = String.Format(
             "%s: %d/4   %s: %s",
             StringTable.Localize("CA_CREATION_LAYER_POINTS", false),
@@ -3679,8 +3682,8 @@ class CaelumDebugOverlay : EventHandler
         */
     }
 
-    // KEYCONF aliases send synchronized events here. e.Player identifies the
-    // player who pressed the bound key, which is important for future co-op.
+    // Los alias de KEYCONF envían eventos sincronizados. En cooperativo, e.Player
+    // identifica al jugador que pulsó la tecla.
     override void NetworkProcess(ConsoleEvent e)
     {
         if (e.Name == "ca_debug_maze_report") { CaelumSewerMaze.Report(); return; }

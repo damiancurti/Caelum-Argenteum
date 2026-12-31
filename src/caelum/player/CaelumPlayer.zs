@@ -35,17 +35,18 @@ class CaelumPlayer : DoomPlayer
     const FORMAL_INVENTORY_VISIBLE_ROWS = 6;
     const FORMAL_INVENTORY_FILTER_COUNT = 11;
 
-    // This object owns the twelve primary attributes for this player.
-    // Each player receives a separate instance, including in multiplayer.
+    // Cada jugador tiene una instancia propia con sus doce atributos primarios,
+    // incluso en multijugador.
     CaelumAttributes Attributes;
 
     // Raza, dos clases, sexo y altura se guardan en un unico perfil.
     CaelumCharacterProfile CharacterProfile;
 
-    // Stores the four layer points and thirty individual points.
+    // Guarda los cuatro puntos de capa y los treinta puntos individuales.
     CaelumCharacterAllocation CharacterAllocation;
 
-    // Derived values are recalculated whenever primary creation data changes.
+    // Los valores derivados se recalculan cuando cambian los datos primarios de
+    // creación.
     CaelumDerivedStats DerivedStats;
     // Copia directa para HUD/UI. Evita que la interfaz conserve una lectura
     // anterior del objeto auxiliar mientras el inventario cambia en play scope.
@@ -107,8 +108,9 @@ class CaelumPlayer : DoomPlayer
     bool DebugAttributesAt100;
     int DebugPanelPage;
 
-    // Four independently configured armor pieces provide uniform defense by
-    // armor type/tier, slot-specific reinforcement, bonuses, and durability.
+    // Las cuatro piezas de armadura se configuran por separado. La defensa es
+    // uniforme por tipo y nivel, mientras que el refuerzo, las bonificaciones y la
+    // durabilidad dependen de la pieza.
     CaelumArmorModel ArmorModel;
     CaelumShieldModel ShieldModel;
     CaelumWeaponModel WeaponModel;
@@ -550,9 +552,9 @@ class CaelumPlayer : DoomPlayer
     double LastIncomingActorCriticalRollPercent;
     bool DebugShieldBlocking;
 
-    // V4.24 combat-state foundation. DebugShieldBlocking remains as a
-    // compatibility mirror while existing shield hit/durability code is
-    // migrated incrementally.
+    // Base del estado de combate de V4.24. DebugShieldBlocking refleja el bloqueo
+    // por compatibilidad mientras se migra el cálculo de golpes y durabilidad del
+    // escudo.
     bool CombatBlockModeActive;
     int CombatBlockInputGraceTics;
     bool CombatZoomInputLatched;
@@ -600,8 +602,8 @@ class CaelumPlayer : DoomPlayer
     int LastExplosionTouchedRegionCount;
     double LastExplosionRadius;
 
-    // CaelumMaximumHealth is the integer gameplay maximum calculated from
-    // Constitution. GZDoom damage still changes the inherited health field.
+    // CaelumMaximumHealth es el máximo entero que se calcula a partir de
+    // Constitución. El daño de GZDoom sigue modificando el campo health heredado.
     int CaelumMaximumHealth;
     bool HealthResourceInitialized;
     int HealthState;
@@ -614,13 +616,14 @@ class CaelumPlayer : DoomPlayer
     int LowHealthHeartbeatTimer;
     bool LowHealthHeartbeatActive;
 
-    // Stored diagnostic values expose the latest real-damage pain calculation
-    // without changing its result. They also survive saves with the player.
+    // Estos valores permiten consultar el último cálculo de dolor por daño real sin
+    // alterar el resultado. Se guardan con el jugador.
     double LastHealthLossPercent;
     double LastPainChancePercent;
     bool LastPainTriggered;
 
-    // Latest isolated melee test data shown by the development panel.
+    // Última prueba aislada de combate cuerpo a cuerpo que muestra el panel de
+    // desarrollo.
     double LastMeleeCalculatedDamage;
     int LastMeleeActualDamage;
     int LastMeleeSweepHitCount;
@@ -731,14 +734,14 @@ class CaelumPlayer : DoomPlayer
     double CurrentAnima;
     bool AnimaResourceInitialized;
 
-    // Adrenaline begins empty and persists with the player. The combat timer
-    // stores how long remains before its automatic decay may begin.
+    // La adrenalina comienza en cero y se guarda con el jugador. El temporizador de
+    // combate indica cuánto falta para que empiece a disminuir automáticamente.
     double CurrentAdrenaline;
     double CombatTimeRemaining;
     bool AdrenalineResourceInitialized;
 
-    // Lucidity is stored independently from health and begins at its fixed
-    // maximum. LucidityState is cached so UI code never calls play functions.
+    // La lucidez es independiente de la salud y comienza en su máximo fijo. La
+    // interfaz consulta LucidityState sin llamar a funciones del ámbito de juego.
     double CurrentLucidity;
     int ForcedSleepTics;
     CaelumSpellSleepState SpellSleep;
@@ -784,8 +787,8 @@ class CaelumPlayer : DoomPlayer
     double RestPeriodicPainRemaining,RestNonPeriodicPainRemaining;
     double LastPainAnimationDuration;
 
-    // Survival values represent the percentage remaining, not accumulated
-    // need. All three begin full and decay according to the world-time rules.
+    // Los tres indicadores de supervivencia expresan el porcentaje restante.
+    // Comienzan llenos y disminuyen según las reglas del tiempo del mundo.
     double CurrentHunger;
     double CurrentThirst;
     double CurrentSleep;
@@ -802,8 +805,8 @@ class CaelumPlayer : DoomPlayer
     int MiracleRecoveryRevision;
     double MiracleHealthRemainder;
 
-    // CurrentAir is the first live Caelum resource. It is stored on the player
-    // actor so ordinary GZDoom saves preserve it automatically.
+    // CurrentAir es el primer recurso activo de Caelum. Al guardarlo en el actor del
+    // jugador, GZDoom lo conserva automáticamente en las partidas.
     double CurrentAir;
     bool AirResourceInitialized;
     int AirState;
@@ -830,29 +833,29 @@ class CaelumPlayer : DoomPlayer
     double EffectiveMovementPercent;
     double EffectiveJumpHeightPercent;
 
-    // Stored in play scope so the UI can report the real running state without
-    // calling gameplay functions from UI scope.
+    // El estado real de carrera se guarda en el ámbito de juego para que la interfaz
+    // pueda consultarlo sin llamar a funciones de ese ámbito.
     bool IsSpendingRunningAir;
 
-    // Jump tracking detects one grounded-to-rising transition. It prevents a
-    // held jump key from spending air repeatedly on consecutive game tics.
+    // Se detecta una sola transición del suelo al ascenso para que mantener pulsado
+    // el salto no consuma aire en cada tic.
     bool JumpTrackingInitialized;
     bool WasGroundedLastTick;
 
-    // Temporary state for the step-by-step character creation interface.
+    // Estado temporal del asistente de creación del personaje.
     bool CreationWizardOpen;
     int CreationWizardPage;
 
-    // These backups preserve the last confirmed state while the wizard edits
-    // the live preview values.
+    // Estas copias conservan el último estado confirmado mientras el asistente
+    // modifica los valores de la vista previa.
     CaelumCharacterProfile CreationProfileBackup;
     CaelumCharacterAllocation CreationAllocationBackup;
     bool CharacterCreationComplete;
 
     Default
     {
-        // The $ prefix means that GZDoom obtains the visible name from LANGUAGE.
-        // This prevents user-facing text from being hard-coded in ZScript.
+        // El prefijo $ indica que GZDoom debe buscar el nombre visible en LANGUAGE.
+        // Así el texto se puede traducir sin modificar ZScript.
         Player.DisplayName "$CA_PLAYER_DISPLAY_NAME";
 
         // Declara de nuevo los StartItem para reemplazar la lista heredada de
@@ -873,11 +876,11 @@ class CaelumPlayer : DoomPlayer
         Player.ColorRange 0, 0;
         +NOSKIN
 
-        // Caelum performs one custom pain roll after engine mitigation. This
-        // disables DoomPlayer's independent native roll and prevents duplicates.
+        // Caelum realiza una única tirada de dolor después de la mitigación del
+        // motor. Se desactiva la tirada propia de DoomPlayer para evitar duplicados.
         PainChance 0;
-        // The selected pain cue is emitted once by the custom roll; silence
-        // DoomPlayer's inherited gender sound so the two never overlap.
+        // La tirada de Caelum reproduce una vez el sonido de dolor elegido. Se
+        // silencia la voz heredada de DoomPlayer para evitar que se superpongan.
         PainSound "";
 
     }
@@ -4491,8 +4494,8 @@ class CaelumPlayer : DoomPlayer
         CaelumArena.Arrive(self);
     }
 
-    // PostBeginPlay runs after this player actor has entered the game world.
-    // It is a suitable place for first-time initialization of owned objects.
+    // PostBeginPlay se ejecuta después de que el jugador entra al mundo. Aquí se
+    // inicializan sus objetos por primera vez.
     override void PostBeginPlay()
     {
         Super.PostBeginPlay();
@@ -4501,12 +4504,12 @@ class CaelumPlayer : DoomPlayer
         ActiveCraftingStationActor = null;
         CraftingTaskProgressing = false;
 
-        // Create the attribute container only when it does not already exist.
-        // This guard helps prevent accidental replacement of stored data.
+        // Solo se crea el contenedor de atributos si falta, para conservar los datos
+        // de una partida guardada.
         if (Attributes == null)
         {
-            // new creates a generic Object, and the explicit cast confirms that
-            // the new object is specifically a CaelumAttributes container.
+            // new crea un Object genérico. La conversión explícita comprueba que sea
+            // un contenedor CaelumAttributes.
             Attributes = CaelumAttributes(new("CaelumAttributes"));
         }
 
@@ -4571,7 +4574,7 @@ class CaelumPlayer : DoomPlayer
         }
         if (!ArmorDurabilityMultiplierInitialized)
         {
-            // Reserved hook for future durability-loss mitigation effects.
+            // Reservado para futuros efectos que reduzcan la pérdida de durabilidad.
             ArmorDurabilityDamageMultiplier = 1.0;
             ArmorDurabilityMultiplierInitialized = true;
         }
@@ -4603,8 +4606,8 @@ class CaelumPlayer : DoomPlayer
 
         if (!HealthResourceInitialized)
         {
-            // A newly created or respawned player begins at full calculated
-            // health. Existing saved players keep their stored current value.
+            // Al crear o reaparecer al jugador se aplica el máximo de salud
+            // calculado. Al cargar una partida se conserva la salud guardada.
             CaelumMaximumHealth = Max(1, int(DerivedStats.MaximumHealth));
             health = CaelumMaximumHealth;
 
@@ -4658,8 +4661,8 @@ class CaelumPlayer : DoomPlayer
             JumpTrackingInitialized = true;
         }
 
-        // Report the current calculated sum. It begins at 108 before allocating
-        // free points and increases as the player customizes the character.
+        // La suma parte de 108 antes del reparto de puntos libres y aumenta al
+        // personalizar el personaje.
         Console.Printf(
             "[Caelum] Character creation values loaded. Attribute total: %.2f",
             Attributes.GetTotalPrimaryLevels()
@@ -4674,9 +4677,10 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // GZDoom calls this virtual function when health pickups and other engine
-    // systems need the player's current maximum. Returning the Constitution
-    // value makes ordinary Doom healing respect Caelum's dynamic limit.
+    // GZDoom consulta esta función virtual cuando necesita el máximo de salud
+    // actual, por ejemplo al recoger un objeto curativo. Devolver el valor según
+    // Constitución permite que la curación habitual respete el límite dinámico de
+    // Caelum.
     override int GetMaxHealth(bool withupgrades) const
     {
         if (CaelumMaximumHealth > 0)
@@ -4849,8 +4853,8 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // Directed combat damage now uses the complete Caelum defensive order.
-    // Environmental and unclassified damage stays on GZDoom's native route.
+    // El daño de combate dirigido sigue el orden completo de defensas de Caelum. El
+    // daño ambiental o sin clasificar sigue la ruta de GZDoom.
     double GetImpactMaximumHealth()
     {
         if (CaelumMaximumHealth > 0) { return CaelumMaximumHealth; }
@@ -6607,8 +6611,8 @@ class CaelumPlayer : DoomPlayer
         double damageAngle
     )
     {
-        // Invulnerability must reject the complete hit before block rewards or
-        // custom durability are calculated.
+        // La invulnerabilidad descarta el golpe completo antes de calcular la
+        // recompensa por bloqueo o el desgaste.
         if (bInvulnerable)
         {
             return ApplyNativeHealthDamage(
@@ -6720,9 +6724,9 @@ class CaelumPlayer : DoomPlayer
         return result;
     }
 
-    // Melee actors deliver their pending critical synchronously. Projectiles
-    // carry an immutable copy because the shooter may launch another attack
-    // before the first missile reaches its target.
+    // En cuerpo a cuerpo se entrega el crítico pendiente de inmediato. Cada
+    // proyectil guarda una copia inmutable porque el atacante puede volver a atacar
+    // antes del impacto.
     bool ResolveIncomingActorCritical(Actor inflictor, Actor source)
     {
         LastIncomingActorCriticalHit = false;
@@ -7022,9 +7026,9 @@ class CaelumPlayer : DoomPlayer
         if (ArmorModel.Durability[slot] <= 0) { ApplyCharacterProfile(); }
     }
 
-    // Only directed physical attacks enter the current evasion roll. Missiles,
-    // hitscan fire, and melee qualify. Explosions, hazards, floors, drowning,
-    // telefrags, and other unclassified damage deliberately bypass evasion.
+    // Solo los ataques físicos dirigidos permiten esquivar. Se incluyen proyectiles,
+    // disparos instantáneos y golpes cuerpo a cuerpo. Se excluyen explosiones,
+    // peligros, pisos, ahogamiento, telefrag y daños sin clasificar.
     clearscope double LiveEvasionChance()
     {return CombatChannelModeActive ? 0.0 : Clamp(EffectiveEvasionChance,0.0,100.0);}
 
@@ -7094,7 +7098,8 @@ class CaelumPlayer : DoomPlayer
             100.0
         );
 
-        // Use a dedicated deterministic random stream for network-safe play.
+        // Se usa una secuencia aleatoria determinista e independiente para mantener
+        // la sincronización en red.
         int painRoll = Random[CaelumPain](0, 999999);
         if (painRoll < int(LastPainChancePercent * 10000.0))
         {
@@ -7128,8 +7133,8 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // The applicable player voice follows the created character profile:
-    // male uses the human/Caelith grunt, female uses its selected counterpart.
+    // El perfil del personaje determina la voz. El masculino usa el quejido humano o
+    // Caelith y el femenino usa la variante elegida.
     Sound ResolvePlayerPainSound()
     {
         if (CaelumCharacterIdentity.VoiceSex(self) == CaelumConstants.SEX_FEMALE)
@@ -7148,10 +7153,9 @@ class CaelumPlayer : DoomPlayer
         if(SoundClass!=expected)SoundClass=expected;
     }
 
-    // Sum the finite states from Pain until the sequence returns to Spawn.
-    // DoomPlayer uses two four-tic pain frames, so its live duration is 8/35 s.
-    // Future player actors can use a different animation without duplicating a
-    // hard-coded control-lock duration here.
+    // Suma los estados de duración finita desde Pain hasta volver a Spawn. En
+    // DoomPlayer son dos cuadros de cuatro tics (8/35 s). Así, al cambiar la
+    // animación también se ajusta la duración del bloqueo de controles.
     double CalculatePainAnimationDuration(State painState)
     {
         if (painState == null) { return 0.0; }
@@ -7353,9 +7357,9 @@ class CaelumPlayer : DoomPlayer
         CaelumHygienePose.UpdateViewInput(self);
     }
 
-    // Tick runs once per game tic. GZDoom uses 35 tics per second, so dividing
-    // the documented per-second rate by TICRATE produces frame-independent
-    // regeneration that also pauses when the game itself is paused.
+    // Tick se ejecuta 35 veces por segundo de juego. Dividir la tasa por TICRATE
+    // independiza la regeneración de los cuadros por segundo y la detiene durante la
+    // pausa.
     override bool UseInventory(Inventory item)
     {
         if(health<=0)return false;
@@ -7679,9 +7683,8 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // GZDoom exposes the effective run state through BT_RUN after combining
-    // the physical speed key with the player's Always Run option. Requiring
-    // directional input and ground contact keeps all non-running states free.
+    // BT_RUN combina la tecla de carrera con la opción de correr siempre. Solo se
+    // cobra el costo si hay una dirección de movimiento y contacto con el suelo.
     bool IsRunningOnGround()
     {
         if (player == null
@@ -7954,9 +7957,9 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // Functional straight-line staff test. Its trace distance and temporary
-    // puff are presentation scaffolding; documented damage, Anima, timing,
-    // Intelligence, Insight, critical, and status multipliers are live.
+    // Prueba funcional del bastón en línea recta. El alcance de la traza y el efecto
+    // visual son provisionales. Ya se aplican el daño, el ánima, los tiempos, la
+    // inteligencia, la perspicacia, los críticos y los multiplicadores de estado.
     double GetEquippedWeaponDamageScale(int weaponType)
     {
         if (WeaponModel == null || !WeaponModel.Equipped
@@ -9315,8 +9318,8 @@ class CaelumPlayer : DoomPlayer
         MarkCombatActivity();
     }
 
-    // Convert the documented per-second running cost into a per-tic cost.
-    // Regeneration pauses during these tics so the displayed rate is exact.
+    // Convierte el costo de carrera por segundo a costo por tic. Durante esos tics
+    // se suspende la regeneración para respetar la tasa indicada.
     double RunningAirCostPerSecond()
     {
         return DerivedStats==null?0:CaelumConstants.RUN_AIR_COST_PER_SECOND
@@ -9826,15 +9829,15 @@ class CaelumPlayer : DoomPlayer
             if (ShieldModel.Durability <= 0) { CancelCombatBlockMode(); }
         }
 
-        // The damage not stopped by the shield now enters the selected body
-        // region's complete armor, health, lucidity, and pain test pipeline.
+        // El daño que atraviesa el escudo pasa por las pruebas de armadura, salud,
+        // lucidez y dolor de la región alcanzada.
         ApplyDebugArmorPipeline(LastShieldHealthDamage);
     }
 
-    // Charge air only after GZDoom confirms a real takeoff: the player was on
-    // the ground, is now airborne, is rising, and pressed the jump control.
-    // The prediction guard prevents client-side prediction from charging the
-    // persistent resource in addition to the authoritative game tic.
+    // El salto consume aire cuando GZDoom confirma que el jugador estaba en el
+    // suelo, pulsó salto y ahora asciende en el aire. Se omite la predicción del
+    // cliente para que solo se descuente el recurso en el tic de la simulación
+    // autorizada.
     override void CheckMoveUpDown()
     {
         if(CaelumTarotRooted.Active(self))return;
@@ -9915,8 +9918,8 @@ class CaelumPlayer : DoomPlayer
         MovementAccelerationSeconds += 1.0 / TICRATE;
     }
 
-    // Apply the verified effective values to GZDoom's real movement fields.
-    // Forward/backward, sideways, swimming, and flight share this movement.
+    // Aplica los valores efectivos a los campos de movimiento de GZDoom, compartidos
+    // por los desplazamientos hacia delante, atrás y los lados, el nado y el vuelo.
     void ApplyPhysicalMovement()
     {
         double movementFactor = Max(0.0, EffectiveMovementPercent / 100.0) * CaelumThermalEffects.Speed(self);
@@ -9929,9 +9932,9 @@ class CaelumPlayer : DoomPlayer
             jumpFactor *= elementalMovement;
         }
 
-        // Crossing the critical lucidity threshold causes one two-second
-        // physical stun. Zeroing horizontal velocity prevents residual sliding
-        // while movement and jumping are disabled.
+        // Al cruzar el umbral crítico de lucidez se produce un único aturdimiento
+        // físico de dos segundos. Anular la velocidad horizontal evita el
+        // deslizamiento mientras se bloquean el movimiento y el salto.
         if (IsPhysicallyImmobilized())
         {
             movementFactor = 0.0;
@@ -9997,7 +10000,7 @@ class CaelumPlayer : DoomPlayer
                 && ElementalStatus.IsLightningStunned());
     }
 
-    // Recalculate base attributes whenever a debug profile choice changes.
+    // Recalcula los atributos base cuando cambia una opción del perfil de prueba.
     void AddJewelryFamilyBonus(CaelumAttributes a, int family, int amount)
     {
         if (family == CaelumConstants.LAYER_PHYSICAL) { a.Strength+=amount; a.Toughness+=amount; a.Constitution+=amount; }
@@ -10045,8 +10048,8 @@ class CaelumPlayer : DoomPlayer
         CaelumPlayerCharacter.ApplyCharacterProfile(self);
     }
 
-    // Spend one provisional action cost after applying the current load
-    // multiplier. This validates the resource before real actions use it.
+    // Descuenta el costo provisional de una acción con el multiplicador de carga
+    // actual para probar el recurso antes de usarlo en acciones reales.
     void ConsumeDebugAir()
     {
         if (DerivedStats == null)
@@ -10095,8 +10098,8 @@ class CaelumPlayer : DoomPlayer
         CaelumPlayerResources.AddAdrenaline(self, amount,applyAbility);
     }
 
-    // Health state multiplies only gameplay-earned adrenaline. The manual
-    // development fill control remains exact so resource testing stays useful.
+    // El estado de salud solo multiplica la adrenalina ganada al jugar. La recarga
+    // manual del panel conserva el valor exacto para facilitar las pruebas.
     void AddCombatAdrenaline(
         double amount,
         int eventType = CaelumConstants.ADRENALINE_EVENT_OTHER
@@ -10105,7 +10108,7 @@ class CaelumPlayer : DoomPlayer
         CaelumPlayerResources.AddCombatAdrenaline(self, amount, eventType);
     }
 
-    // Every confirmed combat event restarts the entire thirty-second timer.
+    // Cada evento de combate confirmado reinicia el plazo de treinta segundos.
     void MarkCombatActivity()
     {
         CaelumPlayerResources.MarkCombatActivity(self);
@@ -10119,8 +10122,8 @@ class CaelumPlayer : DoomPlayer
         CaelumPlayerResources.UpdateAdrenalineDecay(self);
     }
 
-    // Temporary helpers make capacity and timing easy to verify before Tarot
-    // cards and the remaining combat event types are programmed.
+    // Funciones temporales para verificar la capacidad y los tiempos antes de
+    // implementar las cartas del Tarot y los demás eventos de combate.
     void AddDebugAdrenaline()
     {
         AddAdrenaline(CaelumConstants.DEBUG_ADRENALINE_GAIN,false);
@@ -10187,10 +10190,10 @@ class CaelumPlayer : DoomPlayer
         MarkCombatActivity();
     }
 
-    // Apply a non-lethal loss equal to five percent of maximum health. Direct
-    // subtraction deliberately bypasses provisional Doom armor, then routes
-    // through the exact same Caelum pain and adrenaline calculation as a real
-    // mitigated hit. Keeping one health point makes repeated testing convenient.
+    // Resta un 5 % de la salud máxima sin matar al jugador. La resta directa omite
+    // la armadura provisional de Doom y usa el mismo cálculo de dolor y adrenalina
+    // que un golpe real mitigado. Se conserva un punto de salud para poder repetir
+    // la prueba.
     void ApplyDebugPainDamage()
     {
         if (player == null
@@ -10233,8 +10236,8 @@ class CaelumPlayer : DoomPlayer
         MarkCombatActivity();
     }
 
-    // Cycle exact health thresholds without simulating an impact. This keeps
-    // pain and adrenaline diagnostics separate while testing state penalties.
+    // Recorre los umbrales exactos de salud sin simular un impacto. Permite probar
+    // penalizaciones por estado sin mezclar los diagnósticos de dolor y adrenalina.
     void CycleDebugHealthState()
     {
         if (player == null || player.playerstate != PST_LIVE || CaelumMaximumHealth <= 0)
@@ -10259,8 +10262,8 @@ class CaelumPlayer : DoomPlayer
         UpdateAirStateEffects();
     }
 
-    // Sends a small directed test hit through DamageMobj so the exact live
-    // evasion gate can be repeated without waiting for a monster to attack.
+    // Envía un golpe dirigido leve por DamageMobj para repetir la prueba real de
+    // evasión sin esperar el ataque de un monstruo.
     void ApplyDebugEvasionAttack()
     {
         if (player == null || player.playerstate != PST_LIVE || health <= 1)
@@ -10275,10 +10278,10 @@ class CaelumPlayer : DoomPlayer
         DamageMobj(self, self, testDamage, 'Hitscan', DMG_NO_ARMOR, Angle);
     }
 
-    // Perform the documented sword primary attack with simplified localization.
-    // LineAttack supplies the actor actually reached and the damage remaining
-    // after the target's current engine mitigation. The physical critical roll
-    // is live; status effects and the final Caelum armor stage remain separate.
+    // Ejecuta el ataque primario de espada con localización simplificada. LineAttack
+    // informa el actor alcanzado y el daño restante tras la mitigación del motor. Se
+    // aplica la tirada de crítico físico. Los efectos de estado y la etapa final de
+    // armadura de Caelum se resuelven aparte.
     void PerformDebugSwordAttack(bool secondaryAttack, bool areaSweep = false)
     {
         if(CaelumAttackGate.Blocked(self))return;
@@ -10356,9 +10359,9 @@ class CaelumPlayer : DoomPlayer
             DerivedStats.PhysicalPushMultiplier*EffectiveOffensiveDamageMultiplier,chargedAttack);
         FTranslatedLineTarget targetData;
         UpdateLucidityAccuracyEffects();
-        // Running applies after attributes and lucidity, retaining 25% of the
-        // accuracy available at the instant the attack begins. Walking and
-        // standing do not add a movement penalty.
+        // Correr conserva el 25 % de la precisión disponible al inicio del ataque,
+        // una vez aplicados los atributos y la lucidez. Caminar o quedarse quieto no
+        // penaliza la precisión.
         UpdateCrouchEffects();
         LastMeleeMovementAccuracyMultiplier = IsCrouching
             ? CrouchAccuracyMultiplier
@@ -10392,8 +10395,9 @@ class CaelumPlayer : DoomPlayer
         double attackAngle = Angle + LastMeleeYawOffset;
         double attackPitch = Pitch + LastMeleePitchOffset;
 
-        // First trace detects the actor under the crosshair without changing it.
-        // Using the player's real pitch makes vertical aiming select body zones.
+        // La primera traza detecta el actor bajo la mira sin modificarlo. La
+        // inclinación real del jugador permite seleccionar zonas del cuerpo al
+        // apuntar.
         Actor detectionPuff;
         int ignoredDamage;
         [detectionPuff, ignoredDamage] = LineAttack(
@@ -10696,9 +10700,9 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // Estimates the ray's contact point on the target cylinder, then asks an
-    // original actor's reusable anatomy profile to classify that normalized
-    // impact. Other actors retain the humanoid fallback used by the dummy.
+    // Estima el contacto del rayo con el cilindro del objetivo y clasifica el
+    // impacto normalizado según el perfil anatómico del actor. Si falta el perfil,
+    // usa la anatomía humanoide del muñeco de prueba.
     void CalculateDebugMeleeHitLocation(
         Actor target,
         double attackAngle,
@@ -10795,8 +10799,8 @@ class CaelumPlayer : DoomPlayer
                 break;
         }
 
-        // This interpolation reproduces every endpoint of the original
-        // critical ranges while accepting the newly fixed normal values.
+        // La interpolación admite los valores normales fijados y conserva los
+        // extremos de los intervalos críticos originales.
         if (criticalHit)
         {
             return normalMultiplier * (normalMultiplier + 1.0);
@@ -10866,9 +10870,9 @@ class CaelumPlayer : DoomPlayer
         BeginRepairSelectedEquipment();
     }
 
-    // Applies one confirmed 1000-point hit to the selected humanoid region.
-    // Vulnerability and reinforcement resolve first, defense absorbs its
-    // percentage next, and only post-defense health loss enters pain logic.
+    // Aplica un golpe confirmado de 1000 puntos a la región humanoide elegida.
+    // Primero se resuelven vulnerabilidad y refuerzo. Luego la defensa absorbe su
+    // porcentaje y solo la pérdida de salud restante interviene en el dolor.
     void ApplyDebugArmorHit()
     {
         ApplyDebugArmorPipeline(CaelumConstants.DEBUG_ARMOR_HIT_DAMAGE);
@@ -10984,10 +10988,10 @@ class CaelumPlayer : DoomPlayer
         }
     }
 
-    // Any confirmed damage type can call this shared localized rule. Natural
-    // anatomy decides eligibility even after reinforcement. Defense absorbs
-    // the same percentage of lucidity, while reinforcement reduces a critical
-    // hit's relative multiplier through the effective vulnerability grade.
+    // Todos los tipos de daño confirmados pueden usar esta regla localizada. La
+    // anatomía natural determina si corresponde incluso con refuerzo. La defensa
+    // absorbe el mismo porcentaje de lucidez y el refuerzo reduce el multiplicador
+    // relativo del crítico mediante la vulnerabilidad efectiva.
     void ApplyLocalizedLucidityLoss(
         int naturalVulnerabilityGrade,
         int effectiveVulnerabilityGrade,
@@ -11005,8 +11009,9 @@ class CaelumPlayer : DoomPlayer
         return CaelumPlayerResources.GetLuciditySleepDebuffMultiplier(self);
     }
 
-    // Provisional loss validates regeneration and thresholds. Dureza is shown
-    // in the panel but will be applied only to classified real loss sources.
+    // La pérdida provisional permite comprobar la regeneración y los umbrales. El
+    // panel muestra Dureza, que solo se aplica a fuentes de pérdida real
+    // clasificadas.
     void LoseDebugLucidity()
     {
         CurrentLucidity = Max(
@@ -11022,8 +11027,8 @@ class CaelumPlayer : DoomPlayer
         UpdateLucidityState();
     }
 
-    // Select the exact thresholds needed to inspect accuracy and visual state
-    // without waiting for recovery or pressing the ten-point loss key repeatedly.
+    // Selecciona umbrales exactos para revisar la precisión y los efectos visuales
+    // sin esperar la recuperación ni repetir la pérdida de diez puntos.
     void CycleDebugLucidityState()
     {
         if (LucidityState == CaelumConstants.LUCIDITY_STATE_NORMAL)
@@ -11048,9 +11053,9 @@ class CaelumPlayer : DoomPlayer
         CaelumPlayerResources.UpdateLucidityState(self);
     }
 
-    // Lucidity owns one reusable accuracy factor. Both dizzy and stunned
-    // states retain 50%; the critical state additionally has its finite
-    // physical immobilization when the threshold is crossed.
+    // La lucidez aporta un único factor de precisión. El mareo y el aturdimiento
+    // conservan el 50 %. Al cruzar el umbral crítico se agrega una inmovilización
+    // física temporal.
     void UpdateLucidityAccuracyEffects()
     {
         CaelumPlayerResources.UpdateLucidityAccuracyEffects(self);
@@ -11129,16 +11134,16 @@ class CaelumPlayer : DoomPlayer
         LowHealthHeartbeatActive = true;
     }
 
-    // Patience first mitigates the harmful part of wounded states. Adrenaline
-    // then restores the same share of the remaining penalty and suppresses
-    // pain intensity. Beneficial adrenaline gains remain x2/x4.
+    // Paciencia atenúa primero los efectos perjudiciales de las heridas. Después, la
+    // adrenalina compensa la misma fracción de la penalización restante y reduce el
+    // dolor. Se conservan las ganancias de adrenalina x2/x4.
     void UpdateHealthStateEffects()
     {
         CaelumPlayerResources.UpdateHealthStateEffects(self);
     }
 
-    // One stored result keeps every present and future offensive action on the
-    // same rule. Health and survival are independent penalties, so they multiply.
+    // Todas las acciones ofensivas usan el mismo resultado. Las penalizaciones de
+    // salud y supervivencia son independientes y se multiplican.
     void UpdateEffectiveOffensiveDamageMultiplier()
     {
         CaelumPlayerResources.UpdateEffectiveOffensiveDamageMultiplier(self);
@@ -11218,21 +11223,21 @@ class CaelumPlayer : DoomPlayer
         UpdateSurvivalStates();
     }
 
-    // A successful jump spends five base air units. It uses the same load
-    // multiplier as every other physical air-consuming action.
+    // Un salto efectivo consume cinco unidades base de aire con el mismo
+    // multiplicador de carga que las demás acciones físicas que gastan aire.
     void ConsumeJumpAir()
     {
         CaelumPlayerResources.ConsumeJumpAir(self);
     }
 
-    // Keep the temporary debug control routed through the exact same function
-    // so it remains useful when testing air costs without repeatedly jumping.
+    // El control de prueba llama a la misma función para comprobar el costo de aire
+    // sin tener que saltar repetidamente.
     void ConsumeDebugJumpAir()
     {
         ConsumeJumpAir();
     }
 
-    // Restore the current resource to the calculated maximum.
+    // Repone el recurso hasta el máximo calculado.
     void RefillAir()
     {
         if (DerivedStats != null)
@@ -11255,8 +11260,8 @@ class CaelumPlayer : DoomPlayer
         return CaelumPlayerResources.GetAirRatio(self);
     }
 
-    // Store the state and effective evasion in play scope. The UI reads these
-    // fields directly, avoiding forbidden play-to-UI function calls.
+    // Guarda el estado y la evasión efectiva en el ámbito de juego. La interfaz lee
+    // los campos directamente para respetar la separación entre ámbitos.
     void UpdateAirStateEffects()
     {
         CaelumPlayerResources.UpdateAirStateEffects(self);
@@ -11306,8 +11311,8 @@ class CaelumPlayer : DoomPlayer
         ApplyCharacterProfile();
     }
 
-    // Toggle a reversible development override. The normal creation profile
-    // and point allocation remain untouched and return when toggled off.
+    // Activa o desactiva una modificación de prueba reversible. Al desactivarla se
+    // recuperan el perfil y el reparto de puntos originales.
     void ToggleDebugAttributes75()
     {
         DebugAttributesAt75 = !DebugAttributesAt75;
@@ -11326,7 +11331,8 @@ class CaelumPlayer : DoomPlayer
         UpdateAirStateEffects();
     }
 
-    // Add five provisional weight units and refresh all derived mass values.
+    // Agrega cinco unidades de peso provisional y actualiza los valores derivados de
+    // masa.
     void AddDebugEquipmentWeight()
     {
         if (DerivedStats == null)
@@ -11338,7 +11344,7 @@ class CaelumPlayer : DoomPlayer
         ApplyCharacterProfile();
     }
 
-    // Clear provisional equipment weight without changing character creation.
+    // Quita el peso provisional del equipo sin alterar la creación del personaje.
     void ResetDebugEquipmentWeight()
     {
         if (DerivedStats == null)
@@ -11389,7 +11395,7 @@ class CaelumPlayer : DoomPlayer
         CreationWizardOpen = false;
     }
 
-    // Change the choice represented by the current wizard page.
+    // Cambia la opción de la página actual del asistente.
     void CycleCurrentCreationChoice()
     {
         if(CreationWizardPage>=CaelumPersonalityRules.FIRST_PAGE && CreationWizardPage<=CaelumPersonalityRules.LAST_PAGE)
@@ -11670,14 +11676,14 @@ class CaelumPlayer : DoomPlayer
             return;
         }
 
-        // Every one of the four free layer points must be assigned.
+        // Hay que asignar los cuatro puntos libres de capa.
         if (CreationWizardPage == CaelumConstants.CREATION_PAGE_LAYERS
             && CharacterAllocation.GetRemainingLayerPoints() > 0)
         {
             return;
         }
 
-        // Every one of the thirty individual points must be assigned.
+        // Hay que asignar los treinta puntos individuales.
         if (CreationWizardPage == CaelumConstants.CREATION_PAGE_ATTRIBUTES
             && CharacterAllocation.GetRemainingAttributePoints() > 0)
         {

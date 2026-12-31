@@ -14,7 +14,7 @@ Model CaelumTarotRoots
     FrameIndex CAHC A 0 0
 }
 
-// Original covered cart, centered and scaled deterministically for #440.
+// Carreta cubierta original, centrada y escalada de forma determinista para #440.
 Model CaelumTarotChariot
 {
     Path "models/caelum/vehicles"
@@ -3345,7 +3345,7 @@ Model CaelumLeverColumn
 }
 
 // --- BEGIN GENERATED CAELUM SIEGE MODELS ---
-// Reusable siege preview meshes; states only, no mechanics.
+// Mallas reutilizables para la vista previa del asedio. Solo representan estados, sin mecánicas.
 Model CaelumSiegeCannon
 {
     Path "models/caelum/siege"
@@ -4531,7 +4531,7 @@ Model CaelumFermentationStation
     FrameIndex CFER A 0 0
 }
 
-// #479: rejected model bindings retained in source; active equipment uses sprites.
+// #479: se conservan las asociaciones descartadas en la fuente. El equipo activo usa sprites.
 
 #include "caelum/data/chemistry_resources.modeldef"
 
@@ -4541,7 +4541,7 @@ Model CaelumFermentationStation
 Model CaelumDeployedTent { Path "models/caelum/world/camp" Model 0 "tent_legacy.obj" Scale 1 1 1 AngleOffset 90 CorrectPixelStretch DontCullBackFaces FrameIndex CPTN A 0 0 }
 Model CaelumDeployedTent { Path "models/caelum/world/camp" Model 0 "tent.obj" Scale 1 1 1 AngleOffset 90 CorrectPixelStretch DontCullBackFaces FrameIndex CPTN B 0 0 }
 
-// #411 original campfire models
+// #411 modelos originales de fogata
 Model CaelumCampFire { Path "models/caelum/world/camp" Model 0 "fire_0.obj" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CPTN A 0 0 }
 Model CaelumCampFire { Path "models/caelum/world/camp" Model 0 "fire_1.obj" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CPTN B 0 0 }
 Model CaelumCampFire { Path "models/caelum/world/camp" Model 0 "fire_2.obj" Scale 1 1 1 CorrectPixelStretch DontCullBackFaces FrameIndex CPTN C 0 0 }
@@ -4710,7 +4710,7 @@ Model CaelumOrnamentalStatue
     DontCullBackFaces
     FrameIndex COAS A 0 0
 }
-// Project-owned travel vehicles and riding horse.
+// Vehículos de viaje y caballo de montar propios del proyecto.
 Model CaelumLargeLandscapePainting
 {
     Path "models/caelum/props/ornamental"
@@ -4739,7 +4739,7 @@ Model CaelumBarricadeVisual
 }
 // END GENERATED BARRICADE
 
-// #647: explicit native denomination bindings.
+// #647: asociaciones nativas explícitas de cada denominación.
 #include "caelum/data/inventory_coins.modeldef"
 
 // #647: representaciones de botiquines y frascos, sin reglas nuevas.

@@ -1,32 +1,29 @@
-// CaelumAttributes stores the twelve primary attributes belonging to one
-// character. It contains data and attribute-related calculations only.
-//
-// Keeping this logic outside CaelumPlayer prevents the player class from
-// becoming one enormous file as the game grows.
+// Los doce atributos primarios de cada personaje y sus cálculos se agrupan aquí para
+// mantenerlos separados de las demás responsabilidades de CaelumPlayer.
 class CaelumAttributes : Object
 {
-    // Physical layer.
+    // Capa física.
     double Strength;
     double Toughness;
     double Constitution;
 
-    // Technical layer.
+    // Capa técnica.
     double Agility;
     double Dexterity;
     double Resilience;
 
-    // Social layer.
+    // Capa social.
     double Charisma;
     double Empathy;
     double Eloquence;
 
-    // Mental layer.
+    // Capa mental.
     double Intelligence;
     double Patience;
     double Insight;
 
-    // Development-only shortcut. It deliberately bypasses character-creation
-    // budgets without changing the saved allocation that will be restored.
+    // Atajo de desarrollo que omite los límites de creación sin modificar la
+    // distribución guardada que se restaurará después.
     void SetAllForDebug(int level)
     {
         Strength = level;
@@ -43,8 +40,8 @@ class CaelumAttributes : Object
         Insight = level;
     }
 
-    // Applies the four combined profile layers. All three attributes inside a
-    // layer begin with the same base value, as specified by the design document.
+    // Aplica las cuatro capas del perfil. Los tres atributos de cada capa parten del
+    // mismo valor base.
     void InitializeFromCreation(
         CaelumCharacterProfile profile,
         CaelumCharacterAllocation allocation
@@ -110,8 +107,8 @@ class CaelumAttributes : Object
         Insight *= factor;
     }
 
-    // Returns the sum of all twelve primary attributes. For neutral test values
-    // of 3, the expected result is 36.
+    // Suma los doce atributos primarios. Con el valor neutro de prueba de 3, el
+    // resultado esperado es 36.
     double GetTotalPrimaryLevels()
     {
         return Strength + Toughness + Constitution
