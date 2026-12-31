@@ -3672,8 +3672,8 @@
     "src/graphics/caelum/icons/materials/ca_material_tower_plate.png": "10942f564a5b3f8e7dd363c65fb6b99244b0681e994a7bf567b8916df21ccd2b",
     "src/graphics/caelum/icons/materials/ca_material_magic_plate.png": "74deb8a7a5f494b40ee9cdca69f9ae755f8b72cf4aa5e139dae43541c603bfa3",
     "src/graphics/caelum/icons/materials/ca_material_large_plate.png": "1ec39ac36b71e0a6d3ef474d3924dfb9762efa812acbbfee3aa284a5385d8515",
-    "src/caelum/equipment/CaelumSpecialItems.zs": "a7bfdbfeb1963546819c5a1e5cf4585b5f6ecbc34c9bc46e2d88571f00c28433",
-    "src/caelum/core/CaelumConstants.zs": "b3a1b5cd772f6cfbf83c898ae1340cba79c71fd7b82ac9b9d5d85a0eff91c3a2"
+    "src/caelum/equipment/CaelumSpecialItems.zs": "374d6ae7251dc34e456380a17742a697d550cdc8620c5d36630b2fbdeab68213",
+    "src/caelum/core/CaelumConstants.zs": "a14fbc6f517415d0aeb917100345cdf660b04c88d79d628a5756954125a17f1d"
   },
   "texture_sources": {
     "models/caelum/actors/training/ca_training_dummy.png": "src/models/caelum/actors/training/ca_training_dummy.png",
