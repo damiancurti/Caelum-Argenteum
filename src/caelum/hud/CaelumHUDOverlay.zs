@@ -1,6 +1,5 @@
-// CaelumHUDOverlay is the first permanent gameplay HUD component.
-// It remains separate from the optional development panel so future health,
-// Anima, adrenaline, and lucidity displays can be added without debug code.
+// CaelumHUDOverlay mantiene la presentación de los recursos del jugador separada del
+// panel de diagnóstico opcional.
 class CaelumHUDOverlay : EventHandler
 {
     Font HUDFont;
@@ -254,7 +253,8 @@ class CaelumHUDOverlay : EventHandler
         );
     }
 
-    // Convert the stored play-scope state into a localized UI label.
+    // Convierte el estado guardado en el juego en una etiqueta localizada de la
+    // interfaz.
     ui String GetAirStateKey(int airState)
     {
         if (airState == CaelumConstants.AIR_STATE_NO_OXYGEN)
@@ -275,7 +275,7 @@ class CaelumHUDOverlay : EventHandler
         return "CA_AIR_STATE_NORMAL";
     }
 
-    // Match the visible color to the confirmed air thresholds.
+    // El color indica el umbral de aire alcanzado.
     ui int GetAirColor(int airState)
     {
         if (airState == CaelumConstants.AIR_STATE_NO_OXYGEN)
@@ -519,8 +519,8 @@ class CaelumHUDOverlay : EventHandler
         [pos, size] = ResourceRect(448, 326);
         int barX=int(pos.X), barY=int(pos.Y);
         int barWidth=Max(1,int(size.X)), barHeight=Max(1,int(size.Y));
-        // Read stored fields directly. Calling a play-scope function such as
-        // GetAirRatio from this UI context is forbidden by ZScript.
+        // La interfaz lee los campos guardados porque ZScript prohíbe llamar desde
+        // aquí a funciones del ámbito del juego como GetAirRatio.
         double ratio = 0.0;
 
         if (localPlayer.DerivedStats.MaximumAir > 0.0)
@@ -533,7 +533,7 @@ class CaelumHUDOverlay : EventHandler
         }
         int fillWidth = int(barWidth * ratio);
 
-        // The dark outer rectangle acts as a background and thin border.
+        // El rectángulo oscuro exterior forma el fondo y el borde fino.
         Screen.Dim(0x101820, 0.85, barX, barY, barWidth, barHeight);
 
         if (fillWidth > 0)
@@ -603,9 +603,9 @@ class CaelumHUDOverlay : EventHandler
         }
     }
 
-    // Adrenaline is shown in gold above the other resources. The stored combat
-    // timer is displayed in text so its confirmed thirty-second delay is easy
-    // to verify without opening the development panel.
+    // La adrenalina aparece en dorado sobre los demás recursos. El contador de
+    // combate permite comprobar la espera de treinta segundos sin abrir el panel de
+    // diagnóstico.
     ui void DrawAdrenalineBar(CaelumPlayer localPlayer)
     {
         Vector2 pos, size;
@@ -805,9 +805,9 @@ class CaelumHUDOverlay : EventHandler
         }
     }
 
-    // RenderOverlay draws only client-side information and never changes the
-    // gameplay resource. A 640x360 virtual canvas keeps the placement stable
-    // on Damian's 1920x1080 display and other aspect ratios.
+    // RenderOverlay solo muestra información del cliente. El lienzo virtual de 640 ×
+    // 360 conserva la ubicación en la pantalla de 1920 × 1080 de Damián y en otras
+    // proporciones.
     override void RenderOverlay(RenderEvent event)
     {
         if (HUDFont == null || consoleplayer < 0)

@@ -69,6 +69,6 @@
     "src/graphics/caelum/icons/kitchen_stations/counter.png": "ce171ef87f623efcd9928b964af113c1fc8879d5dbcf236b0acc3f7adfd011af",
     "src/caelum/data/kitchen_stations.modeldef": "90ac2d562d802675996cc5163a54f88547e285d9dbf2deb8b78f57e7215ba943",
     "src/caelum/data/kitchen_stations.textures": "f5bddb750fccee62822476f0283c93b84f8e6fd42fa3c96751dbca677f299b9b",
-    "src/caelum/data/CaelumKitchenFurnitureData.zs": "2ac72e498ea24aca6549cf3a3e489957f7cb37bbaa18f094faf0423e7a514a39"
+    "src/caelum/data/CaelumKitchenFurnitureData.zs": "f094fef6d4731c2574ff9da1d46f6f116e71524923049b8847c4e149bd01755a"
   }
 }

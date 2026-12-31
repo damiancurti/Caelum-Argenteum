@@ -25,12 +25,20 @@ def validate(root=ROOT):
         selections=[visibility['body_absent_hidden'],*visibility['body_items_hidden'].values()]
         selections.extend(names for rule in visibility['other_regions'].values() for names in rule.values())
         if any(len(names)!=len(set(names)) or set(names)-set(slots) for names in selections):errors.append('Worn clothing invalid visibility module')
+        # The wardrobe was fitted to the original Blender export. Check that
+        # input separately from the derived mesh installed by the #1155 refit.
+        body='models/caelum/characters/domingo/underbody.md3'
+        anatomy=json.loads((art.parent/'underbody_827/EXPORT.json').read_bytes())
+        installed=anatomy['sha256'][body]
+        original=anatomy.get('before_fit_1155',{}).get(body,installed)
+        if report['body_source_sha256']!=original:
+            errors.append('Worn clothing stale original body input')
         pairs=[(art/'wardrobe.blend',report['source_sha256']),(art/'wardrobe.blend',author['editable_sha256']),
                (art/'DESIGN.json',report['config_sha256']),(art/'DESIGN.json',author['config_sha256']),
                (root/'assets/generators/export_worn_clothing.py',report['generator_sha256']),
                (root/'assets/generators/author_worn_clothing.py',author['authoring_sha256']),
                (root/cfg['anatomy_source'],cfg['anatomy_sha256']),
-               (root/'src/models/caelum/characters/domingo/underbody.md3',report['body_source_sha256'])]
+               (root/'src'/body,installed)]
         pairs.extend((root/name,expected) for name,expected in cfg['source_sha256'].items())
         pairs.extend((root/row['source'],row['sha256']) for row in author['packed_images'].values())
         for path,expected in pairs:

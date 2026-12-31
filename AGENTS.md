@@ -1,6 +1,6 @@
 # AGENTS.md — Caelum Argenteum
 
-Documentation version: **5.18.131** - 2026-12-29.
+Documentation version: **5.18.132** - 2026-12-30.
 
 Startup guide for AI agents and human contributors. This file describes **how
 to work** on the project, not what balance or design it contains. Balance
@@ -25,7 +25,7 @@ values, recipes, and design decisions live in the canonical documents in
 | `assets/` | Art and audio sources, climate data, first-person views, optional generators (`generators/`), manifests, and validation records. Not packaged at runtime. |
 | `build/` | Regenerable PK3 (`caelum_argenteum_dev.pk3`), rebuilt with `build_dev.ps1`. |
 | `archive/` | Known backups of previous versions, kept for recovery. |
-| Root | `README.md`, `build_dev.ps1`, `run_dev.bat`, `validate_project.py`, `build_document_index.py`. |
+| Root | Project instructions, licenses, pending author checks, launchers and their Python modules, build and release tools. See the entry points in [Repository navigation](docs/GZDOOM_DEVELOPMENT.md#repository-navigation). |
 
 Only `src/` goes into `build/caelum_argenteum_dev.pk3`. `assets/generators/`
 are optional editing utilities; their outputs are already in `src/`.

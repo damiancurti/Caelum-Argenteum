@@ -5,13 +5,18 @@ import hashlib
 import json
 import zipfile
 
+try:
+    from .source_integrity import matches_source_digest
+except ImportError:
+    from source_integrity import matches_source_digest
+
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'assets/source/art/inventory_models_647/locks'
 def digest(blob):return hashlib.sha256(blob).hexdigest()
 def output_files():
     config=json.loads((SOURCE/'DESIGN.json').read_text())
     for path,checksum in config['source_sha256'].items():
-        if digest((ROOT/path).read_bytes())!=checksum:raise ValueError('Changed original key source: '+path)
+        if not matches_source_digest(ROOT/path, checksum):raise ValueError('Changed original key source: '+path)
     original=json.loads((ROOT/config['source_export']).read_text())
     record=dict(original['variants'][config['source_variant']]);record['class']='CaelumLockItem'
     definition=b'Model CaelumLockItem { Path "models/caelum/inventory/documents" Model 0 "key.md3" Scale 1 1 1 CorrectPixelStretch FrameIndex CKEY A 0 0 }\n'

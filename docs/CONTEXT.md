@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.131** - 2026-12-29.
+Documentation version: **5.18.132** - 2026-12-30.
 
-#1165 shared cover approved. CA1165-01 input check pending.
+#1167 asset checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
 Pending: social life, Mikilo, pipe, evasion and spin.
 

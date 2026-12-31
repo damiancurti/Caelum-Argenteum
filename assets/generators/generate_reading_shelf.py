@@ -31,7 +31,7 @@ model.parent.mkdir(parents=True, exist_ok=True)
 mesh.write(model)
 model.write_text(model.read_text(encoding='utf-8').replace('o CaelumStashChest', 'o CaelumReadingShelf'), encoding='utf-8')
 position = ','.join(str(value) for value in data['position'])
-source = f'''// Generated from assets/map01_mansion/READING.json; #378.
+source = f'''// Generado a partir de assets/map01_mansion/READING.json (#378).
 class CaelumReadingFurnitureData : Object
 {{
     const RADIUS = {data['radius']};

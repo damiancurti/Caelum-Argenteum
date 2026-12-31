@@ -3489,10 +3489,10 @@ class CaelumCombatActor : Actor
         return result;
     }
 
-    // Natural anatomy decides whether lucidity is affected even when armor
-    // reinforcement changes the effective grade. Defense and Toughness reduce
-    // the loss; a critical uses the same effective vulnerability relation as
-    // the player's localized rule.
+    // La anatomía natural decide si el golpe afecta la lucidez, aunque el refuerzo
+    // de la armadura cambie el grado efectivo. La defensa y la dureza reducen la
+    // pérdida. Los críticos usan la misma relación de vulnerabilidad efectiva que el
+    // daño localizado del jugador.
     void ApplyActorLocalizedLucidityLoss(
         int naturalVulnerabilityGrade,
         int effectiveVulnerabilityGrade,
@@ -3512,8 +3512,8 @@ class CaelumCombatActor : Actor
         );
         if (criticalHit)
         {
-            // Critical multiplier = normal * (normal + 1), therefore its
-            // relative lucidity factor is normal + 1.
+            // El multiplicador crítico es el normal por (normal + 1). Por eso la
+            // pérdida relativa de lucidez se multiplica por (normal + 1).
             LastCombatLucidityCriticalFactor = normalMultiplier + 1.0;
         }
         double defenseRatio = Clamp(
@@ -3601,9 +3601,9 @@ class CaelumCombatActor : Actor
         }
         PendingLocalizedImpact = false;
 
-        // Sword/staff traces already include the authored region multiplier.
-        // Damage without contact metadata adopts the sensitive torso fallback
-        // here so ordinary attacks still enter the same vulnerability order.
+        // Las trazas de espada y bastón ya incluyen el multiplicador de la región.
+        // Sin datos de contacto se toma el torso sensible para resolver los ataques
+        // comunes en el mismo orden de vulnerabilidad.
         let preparedProjectile=CaelumActorProjectile(inflictor);
         bool deferredAnatomy=hadLocalizedImpact && preparedProjectile!=null
             && preparedProjectile.CaelumDefenseReceiver==self;

@@ -85,7 +85,7 @@ def main():
     iron=folder/'iron-painted-v1.png'
     Image.open(ART/'iron-painted-v1.png').convert('RGB').resize((256,256),Image.Resampling.LANCZOS).save(iron)
     models=[];textures=[];records=[];outputs=[iron]
-    code=['// #410: generated from kitchen_stations/DATA.json; dimensions and placements.','class CaelumKitchenFurnitureData : Object','{','    const REVISION=1;','    const COUNT=3;']
+    code=['// #410. Dimensiones y posiciones generadas a partir de kitchen_stations/DATA.json.','class CaelumKitchenFurnitureData : Object','{','    const REVISION=1;','    const COUNT=3;']
     rows=DATA['stations']
     for row in rows:
         key=row['key'];mesh,mass=counter() if key=='counter' else cooker(key=='stove')

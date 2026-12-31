@@ -240,9 +240,9 @@ class CaelumPlayerResources : Object play
 
         user.UpdateLucidityAccuracyEffects();
 
-        // Trigger once only when entering the critical state from above. The
-        // timer does not restart merely because lucidity remains at or below
-        // ten percent, and it persists through ordinary saves with the player.
+        // Se activa una sola vez al entrar en estado crítico desde arriba. El
+        // contador no se reinicia mientras la lucidez siga en el 10 % o menos y se
+        // guarda con el jugador.
         if (previousState != CaelumConstants.LUCIDITY_STATE_STUNNED
             && user.LucidityState == CaelumConstants.LUCIDITY_STATE_STUNNED)
         {
@@ -411,9 +411,9 @@ class CaelumPlayerResources : Object play
             * user.GetSurvivalStateMultiplier(user.ThirstState)
             * user.GetSurvivalStateMultiplier(user.SleepState);
 
-        // Adrenaline ignores the same percentage of the missing performance
-        // as its current share of maximum. Example: raw x0.50 with 50%
-        // adrenaline becomes x0.75.
+        // La adrenalina compensa la misma fracción del rendimiento perdido que
+        // representa respecto de su máximo. Con un 50 % de adrenalina, un factor de
+        // 0,50 pasa a 0,75.
         user.AdrenalinePenaltyIgnoreRatio = 0.0;
         if (user.DerivedStats != null && user.DerivedStats.MaximumAdrenaline > 0.0)
         {
@@ -542,8 +542,8 @@ class CaelumPlayerResources : Object play
             CaelumRestSafety.PeriodicLoss(user,wholeDamage);
         CaelumRestState.Interrupt(user, "CA_REST_NEEDS");
 
-        // Direct health loss deliberately bypasses armor and this class's
-        // ordinary-damage adrenaline gain. Death still uses GZDoom's pipeline.
+        // La pérdida directa de salud omite la armadura y la ganancia de adrenalina
+        // por daño común. La muerte sigue el proceso de GZDoom.
         if (user.health <= 0)
         {
             user.health = 0;

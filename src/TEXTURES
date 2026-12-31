@@ -51,9 +51,9 @@ Texture "CMPNL36", 128, 128
     Patch "graphics/caelum/textures/mansion/CMDT02.png", 0, 0
 }
 
-// One texture pixel equals one map unit at the default sprite scale. Matching
-// this 72-pixel canvas to the actor's 72-unit Height keeps every visible body
-// region inside the collision cylinder.
+// En la escala predeterminada, un píxel equivale a una unidad del mapa.
+// El lienzo de 72 píxeles coincide con las 72 unidades de altura del actor
+// para que todo el cuerpo quede dentro del cilindro de colisión.
 // Recursos planos de alcantarilla. Se almacenan bajo graphics para evitar la
 // colisión de Windows entre el archivo TEXTURES y una carpeta textures.
 Texture "CASWRWAL", 256, 256
@@ -490,7 +490,7 @@ Sprite "CDMYA0", 48, 72
 // Maestros recompuestos V4.29.0r. Los 216 cuadros comparten lienzo
 // 256x256 y línea de suelo Y=244. Los offsets explícitos evitan depender
 // de metadata PNG o del editor; Scale en cada actor conserva su tamaño mundial.
-// Rulo: A idle, B move, C walk, D run, E attack, F pain, G-L death.
+// Rulo: A reposo, B movimiento, C caminar, D correr, E ataque, F dolor, G-L muerte.
 Sprite "RULOA1", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOA1.png", 0, 0 }
 Sprite "RULOA2", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOA2.png", 0, 0 }
 Sprite "RULOA3", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOA3.png", 0, 0 }
@@ -546,7 +546,7 @@ Sprite "RULOJ0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOJ0.pn
 Sprite "RULOK0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOK0.png", 0, 0 }
 Sprite "RULOL0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rulo/RULOL0.png", 0, 0 }
 
-// Ronnie: A idle, B move, C walk, D run, E attack, F pain, G-L death.
+// Ronnie: A reposo, B movimiento, C caminar, D correr, E ataque, F dolor, G-L muerte.
 Sprite "RONIA1", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIA1.png", 0, 0 }
 Sprite "RONIA2", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIA2.png", 0, 0 }
 Sprite "RONIA3", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIA3.png", 0, 0 }
@@ -604,7 +604,7 @@ Sprite "RONIJ0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIJ0.
 Sprite "RONIK0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIK0.png", 0, 0 }
 Sprite "RONIL0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/ronnie/RONIL0.png", 0, 0 }
 
-// Argento: A idle, B move, C walk, D run, E attack, F pain, G-L death.
+// Argento: A reposo, B movimiento, C caminar, D correr, E ataque, F dolor, G-L muerte.
 Sprite "ARGOA1", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOA1.png", 0, 0 }
 Sprite "ARGOA2", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOA2.png", 0, 0 }
 Sprite "ARGOA3", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOA3.png", 0, 0 }
@@ -660,7 +660,7 @@ Sprite "ARGOJ0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOJ0
 Sprite "ARGOK0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOK0.png", 0, 0 }
 Sprite "ARGOL0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/argento/ARGOL0.png", 0, 0 }
 
-// Caella: A idle, B move, C walk, D run, E attack, F pain, G-L death.
+// Caella: A reposo, B movimiento, C caminar, D correr, E ataque, F dolor, G-L muerte.
 Sprite "CAELA1", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELA1.png", 0, 0 }
 Sprite "CAELA2", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELA2.png", 0, 0 }
 Sprite "CAELA3", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELA3.png", 0, 0 }
@@ -716,7 +716,7 @@ Sprite "CAELJ0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELJ0.
 Sprite "CAELK0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELK0.png", 0, 0 }
 Sprite "CAELL0", 256, 256 { Offset 128, 244 Patch "sprites/caelum/caella/CAELL0.png", 0, 0 }
 // -----------------------------------------------------------------------------
-// V4.29.0s - Domingo player sprites
+// V4.29.0s - sprites de Domingo como jugador
 Sprite "DOMIA1", 256, 256 { Offset 128, 244 Patch "sprites/caelum/domingo/DOMIA1.png", 0, 0 }
 Sprite "DOMIA2", 256, 256 { Offset 128, 244 Patch "sprites/caelum/domingo/DOMIA2.png", 0, 0 }
 Sprite "DOMIA3", 256, 256 { Offset 128, 244 Patch "sprites/caelum/domingo/DOMIA3.png", 0, 0 }
@@ -757,7 +757,7 @@ Sprite "DOMIX0", 185, 114 { XScale 1.130681818 YScale 1.130681818 Offset 95, 98 
 Sprite "DOMIY0", 170, 108 { XScale 1.130681818 YScale 1.130681818 Offset 86, 92 Graphic "CA518_DOMIY0_0", 0, 70 Graphic "CA518_DOMIY0_1", 11, 65 Graphic "CA518_DOMIY0_2", 12, 0 Graphic "CA518_DOMIY0_3", 155, 0 }
 Sprite "DOMIZ0", 157, 88 { XScale 1.130681818 YScale 1.130681818 Offset 76, 73 Graphic "CA518_DOMIZ0_0", 0, 45 Graphic "CA518_DOMIZ0_1", 15, 0 }
 
-// V4.29.0s - canonical 128x128 world pickup aliases
+// V4.29.0s - alias canónicos de 128x128 para objetos recogibles
 Sprite "CAMUA0", 128, 128 { Offset 64, 114 Patch "graphics/caelum/icons/ca_javelin.png", 0, 0 }
 Sprite "CARRA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_arrow_ammo.png", 0, 0 }
 Sprite "CBOLA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/ca_bolt_ammo.png", 0, 0 }
@@ -975,7 +975,7 @@ Sprite "XWATA6", 64, 64 { Offset 32, 32 Patch "sprites/caelum/projectiles/elemen
 Sprite "XWATA7", 64, 64 { Offset 32, 32 Patch "sprites/caelum/projectiles/elemental/XWATA7.png", 0, 0 }
 Sprite "XWATA8", 64, 64 { Offset 32, 32 Patch "sprites/caelum/projectiles/elemental/XWATA8.png", 0, 0 }
 
-// V4.23.2 - dedicated crafting-station sprites.
+// V4.23.2 - sprites propios de las estaciones de fabricación.
 Sprite "CWBKA0", 128, 128
 {
     Offset 64, 124
@@ -1048,7 +1048,7 @@ Sprite "CMSTA0", 128, 128
     Patch "sprites/caelum/crafting/stations/CMSTA0.png", 0, 0
 }
 
-// V4.23.4 jewelry
+// V4.23.4 joyería
 Sprite "AMRBA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/ca_amulet_ruby.png", 0, 0 }
 Sprite "AMSAA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/ca_amulet_sapphire.png", 0, 0 }
 Sprite "AMEMA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/ca_amulet_emerald.png", 0, 0 }
@@ -1059,7 +1059,7 @@ Sprite "SLEAA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/
 Sprite "SLAIA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/ca_seal_air.png", 0, 0 }
 Sprite "SLQUA0", 128, 128 { Offset 64, 120 Patch "graphics/caelum/icons/jewelry/ca_seal_quintessence.png", 0, 0 }
 
-// V4.23.5 - eight-direction physical projectile sprites.
+// V4.23.5 - sprites de proyectiles físicos en ocho direcciones.
 
 Sprite "ARROA1", 128, 128
 {
@@ -1684,8 +1684,8 @@ Sprite "RSDOB6", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rest/domingo/R
 Sprite "RSDOB7", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rest/domingo/RSDOB3.png", 0, 0 }
 Sprite "RSDOB8", 256, 256 { Offset 128, 244 Patch "sprites/caelum/rest/domingo/RSDOB2.png", 0, 0 }
 
-// Caelum Argenteum - texture add-on, 2026-09-16
-// 4 image pixels per map unit; load after the base game.
+// Caelum Argenteum - texturas adicionales, 2026-09-16
+// Cuatro píxeles por unidad del mapa. Se carga después del juego base.
 
 Texture "CVCI01", 512, 512
 {
@@ -4792,10 +4792,10 @@ Graphic "CA_LB_THICK_3_D", 512, 1024
 Graphic "CA_LB_THICK_3", 512, 1024
 { Graphic "CA_LB_THICK_3_D", 0, 0 { Blend 194, 186, 174 } }
 
-// CAELUM_PRISONERS_V2 - recolored prisoner appearances (#13, 4.36.7).
-// Reuses every accepted mansion actor pose with the deterministic
-// faction palette ramps recorded in assets/validation_4367/.
-// Caella actor poses -> unitario prisoner.
+// CAELUM_PRISONERS_V2 - variantes de color de los prisioneros (#13, 4.36.7).
+// Se reutiliza cada pose aprobada de la mansión con las paletas de facción
+// registradas en assets/validation_4367/ para reproducir los mismos colores.
+// Poses de Caella para el prisionero de la facción unitario.
 Sprite "PUNIA1", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNIA1.png", 0, 0 }
 Sprite "PUNIA2", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNIA2.png", 0, 0 }
 Sprite "PUNIA3", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNIA3.png", 0, 0 }
@@ -4954,7 +4954,7 @@ Sprite "PUNRG5", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe
 Sprite "PUNRG6", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNRG6.png", 0, 0 }
 Sprite "PUNRG7", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNRG7.png", 0, 0 }
 Sprite "PUNRG8", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/unitario/PUNRG8.png", 0, 0 }
-// Ronnie actor poses -> federal prisoner.
+// Poses de Ronnie para el prisionero de la facción federal.
 Sprite "PFEDA1", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFEDA1.png", 0, 0 }
 Sprite "PFEDA2", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFEDA2.png", 0, 0 }
 Sprite "PFEDA3", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFEDA3.png", 0, 0 }
@@ -5113,7 +5113,7 @@ Sprite "PFERG5", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe
 Sprite "PFERG6", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFERG6.png", 0, 0 }
 Sprite "PFERG7", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFERG7.png", 0, 0 }
 Sprite "PFERG8", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/federal/PFERG8.png", 0, 0 }
-// Rulo actor poses -> bestia prisoner.
+// Poses de Rulo para el prisionero de la facción bestia.
 Sprite "PBESA1", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBESA1.png", 0, 0 }
 Sprite "PBESA2", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBESA2.png", 0, 0 }
 Sprite "PBESA3", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBESA3.png", 0, 0 }
@@ -5272,7 +5272,7 @@ Sprite "PBERG5", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe
 Sprite "PBERG6", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBERG6.png", 0, 0 }
 Sprite "PBERG7", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBERG7.png", 0, 0 }
 Sprite "PBERG8", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/bestia/PBERG8.png", 0, 0 }
-// Argento actor poses -> tarot prisoner.
+// Poses de Argento para el prisionero de la facción tarot.
 Sprite "PTARA1", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/tarot/PTARA1.png", 0, 0 }
 Sprite "PTARA2", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/tarot/PTARA2.png", 0, 0 }
 Sprite "PTARA3", 256, 256 { Offset 128, 244 Patch "graphics/caelum/port_wardrobe/prisoners/tarot/PTARA3.png", 0, 0 }
@@ -5749,7 +5749,7 @@ Graphic "graphics/caelum/icons/ca_giant_gauntlets_t3.png", 1280, 1280
     Graphic "CA_GAUNTLET_ICON_3_MUTED", 0, 0
 }
 
-// #135: dedicated medium silver / large silver-and-gold potion variants.
+// #135: variantes de poción mediana de plata y grande de plata y oro.
 #include "graphics/caelum/demon_breath.textures"
 #include "graphics/caelum/vfx/elemental.textures"
 #include "graphics/caelum/vfx/breath.textures"

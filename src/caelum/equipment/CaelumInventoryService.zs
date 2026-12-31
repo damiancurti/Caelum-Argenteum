@@ -6833,9 +6833,9 @@ class CaelumInventoryService : Object play
         selected.SetOrigin(spawnPos, false);
         selected.TossItem();
 
-        // Jewelry was visibly launched upward by Inventory.TossItem().
-        // Preserve the horizontal toss, but make seals/amulets begin falling
-        // immediately from the small +8 MU spawn offset.
+        // Inventory.TossItem() lanzaba las joyas hacia arriba. Los sellos y amuletos
+        // conservan el impulso horizontal, pero caen enseguida desde las ocho
+        // unidades de altura adicionales de aparición.
         if (user.EquipmentSelectionKind == CaelumConstants.EQUIPMENT_KIND_AMULET
             || user.EquipmentSelectionKind == CaelumConstants.EQUIPMENT_KIND_SEAL)
         {

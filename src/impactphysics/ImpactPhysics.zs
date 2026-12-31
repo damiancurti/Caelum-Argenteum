@@ -1,10 +1,8 @@
-// Impact Physics Core API — GZDoom 4.14-compatible implementation.
-// Generic collision mathematics; no Caelum-specific types are referenced.
-//
-// ZScript 4.14 treats user structs as reference-like values in function calls
-// and does not support the C/C++-style struct return/value initialization that
-// the first V4.26.0 draft used. These small Object classes keep the API generic
-// while using semantics supported by the target engine.
+// API de física de impactos compatible con GZDoom 4.14. Los cálculos de colisión son
+// independientes de los tipos de Caelum. ZScript 4.14 trata las estructuras de
+// usuario como referencias al pasarlas a funciones y no admite su devolución e
+// inicialización por valor al estilo de C y C++ del borrador V4.26.0. Estas clases
+// pequeñas derivadas de Object mantienen la API genérica.
 
 class ImpactBody : Object
 {
@@ -123,9 +121,9 @@ class ImpactContactState : Object
             return;
         }
 
-        // A callback refreshes LastCollisionTick through BeginResolutionTick.
-        // Expire stale graph edges even when both actors remain inside the
-        // generous geometric rearm radius but no longer collide natively.
+        // Cada aviso de colisión actualiza LastCollisionTick mediante
+        // BeginResolutionTick. Se descartan los enlaces caducos aunque los actores
+        // sigan dentro del radio de rearme, si el motor ya no detecta contacto.
         if (LastCollisionTick >= 0
             && currentTick - LastCollisionTick
                 >= Max(1, requiredSeparatedTics))
@@ -209,10 +207,10 @@ class ImpactPhysics
 
     static double EquivalentTics(double height, double deltaSpeed)
     {
-        // V4.26.2: universal physical reference. `height` remains in the
-        // signature for API compatibility and contact geometry, but no longer
-        // changes kinetic severity. 56 MU is the standard 1.8 m Caelum actor;
-        // half that height is the fixed 28 MU reference distance.
+        // V4.26.2. Se conserva height para la geometría y la compatibilidad de la
+        // API. La gravedad del impacto usa una distancia fija de 28 unidades de
+        // mapa, la mitad de la altura de referencia de 56 unidades para un actor de
+        // 1,8 m.
         double referenceDistance = 28.0;
         if (deltaSpeed <= 0.0001) { return 1.0e9; }
         return referenceDistance / deltaSpeed;
@@ -271,7 +269,8 @@ class ImpactPhysics
             targetBody.Height, result.TargetDeltaSpeed
         );
 
-        // Neutral geometric contact interval from vertical cylinder overlap.
+        // El solapamiento vertical de los cilindros determina el intervalo
+        // geométrico de contacto.
         double sourceBottom = sourceBody.Position.Z;
         double sourceTop = sourceBottom + SanitizeHeight(sourceBody.Height);
         double targetBottom = targetBody.Position.Z;

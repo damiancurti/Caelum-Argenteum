@@ -1,12 +1,13 @@
-// Stores the two player-controlled allocation phases of character creation:
-// four free layer points and thirty individual attribute points.
+// La creación tiene dos etapas de asignación a cargo del jugador. Primero reparte
+// cuatro puntos de capa y luego treinta puntos individuales.
 class CaelumCharacterAllocation : Object
 {
-    // Arrays are indexed with constants defined in CaelumConstants.
+    // Los índices de los arreglos se definen en CaelumConstants.
     int LayerBonus[4];
     int AttributeBonus[12];
 
-    // Debug selectors are stored so saving and loading restores the same UI state.
+    // Guardar los selectores de diagnóstico permite recuperar la misma pantalla al
+    // cargar la partida.
     int SelectedLayer;
     int SelectedAttribute;
 
@@ -135,8 +136,8 @@ class CaelumCharacterAllocation : Object
         SelectedAttribute = (SelectedAttribute + 1) % CaelumConstants.PRIMARY_ATTRIBUTE_COUNT;
     }
 
-    // Adds one free point only when the pool has points and the resulting layer
-    // base would not exceed 15.
+    // Agrega un punto libre si queda saldo y la base resultante de la capa no supera
+    // 15.
     bool TryAddSelectedLayerPoint(CaelumCharacterProfile profile)
     {
         if (GetRemainingLayerPoints() <= 0)
@@ -156,7 +157,7 @@ class CaelumCharacterAllocation : Object
         return true;
     }
 
-    // Returns the layer to which one attribute belongs.
+    // Devuelve la capa a la que pertenece el atributo.
     int GetAttributeLayer(int attributeIndex)
     {
         return attributeIndex / 3;
@@ -167,8 +168,8 @@ class CaelumCharacterAllocation : Object
         return profile.GetCombinedLayerValue(layer) + LayerBonus[layer];
     }
 
-    // An individual attribute may gain at most +5, but may also never exceed
-    // twice its base. Example: base 3 permits only +3, while base 15 permits +5.
+    // Cada atributo puede subir hasta cinco puntos sin superar el doble de su base.
+    // Una base de 3 admite hasta +3 y una base de 15 admite hasta +5.
     int GetMaximumIndividualBonus(CaelumCharacterProfile profile, int attributeIndex)
     {
         int layer = GetAttributeLayer(attributeIndex);

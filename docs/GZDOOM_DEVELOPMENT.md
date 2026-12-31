@@ -91,6 +91,18 @@ All paths in this section are relative to the repository root and were inspected
 
 Only src/ is packaged by the normal builder. assets/ contains sources, generators and manifests; docs/ is documentation; build/ is regenerable output. Adding a source image to assets/ does not itself make it available in-game.
 
+The root scripts keep their public import names and relative launch paths. Check these consumers before relocating a module.
+
+| Responsibility | Root Python files | Consumers |
+| --- | --- | --- |
+| Development and indexes | `validate_project.py`, `generate_battle_routes.py`, `build_document_index.py`, `build_dialogue_index.py` | Builders, maintainers and validation |
+| Editing | `dialogue_editor.py`, `dialogue_branches.py` | `Editor de dialogos.cmd` and editor tests |
+| Distribution | `build_release.py`, `build_playtest.py`, `build_portable.py`, `publish_portable.py`, `portable_delta.py` | Release packaging and the portable workflow |
+| Sessions and profiles | `caelum_standalone.py`, `caelum_campaigns.py`, `caelum_new_campaign.py`, `caelum_profiles.py`, `caelum_profile_graph.py`, `caelum_sessions.py`, `caelum_session_menu.py`, `caelum_transfer_verify.py` | Windows launchers and the standalone support file list |
+| Save compatibility | `migrate_standalone_save.py`, `migrate_arena_save.py`, `atlas_save_compat.py` | Release launcher and migration tools |
+
+Keep retained test inputs and results in their existing `assets/validation_*` directories so that references in history continue to resolve. Put local runs under `build/`. From a complete checkout, run `python -B -m unittest assets.validation_code_audit.test_integrity` to check nested ZScript inclusion, the lock binding and the wardrobe's source and installed mesh. The include check reports new unreferenced files, incorrect path case and double inclusion. It keeps the divergent historical crafting station and the Domingo test weapon inactive.
+
 ## Build and launch on Windows
 
 Run from the repository root. Use the installed Python command described by the current README; no additional Python installation is required solely for this guide.

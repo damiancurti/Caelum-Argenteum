@@ -88,12 +88,12 @@
     }
   },
   "source_sha256": {
-    "DESIGN.json": "241cbb15cfd5e234b60bc6937d922847530d966fa607bbf6478cdbcfa03b5491",
+    "DESIGN.json": "e60dfbb111b232177c1f992a35d1026de5cdc34fa6fb97444bfd84aedd6b20f8",
     "PROVENANCE.json": "336e2000ecb42a80c8e81199b14019d848cd4c075399e689c43a7b3a57160670"
   },
   "external_source_sha256": {
     "src/graphics/caelum/icons/ca_water_ration.png": "85aef1a0d31ad1466ea6362ea81c4752bf8f738259a2fbf4264f32813608dbd8",
-    "src/caelum/equipment/CaelumConsumables.zs": "2bc9b36b68cf6048f5832959c89c5c4cfff632c6bd295206e9ac591ea33c0ecb",
+    "src/caelum/equipment/CaelumConsumables.zs": "28a32a964e4801325daf8e96ef9dacf847092356d79fbd6028f08a2f30228325",
     "assets/source/art/inventory_models_647/water/DESIGN.json": "dc1938077f441a4c7a39940d890c39688893471b9c07760d91715a9e25f227f9",
     "assets/source/art/inventory_models_647/water/PROVENANCE.json": "9a321763cc73c72d41e253b86f6e29d18781bc4b8d363602def86889113364e7",
     "assets/source/art/inventory_models_647/consumables/DESIGN.json": "688ea50e9f9c8db852c3ba4db99f06234e2b316e6d489f19429f4ff3070353ae",
