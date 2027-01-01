@@ -1,6 +1,6 @@
 # Caelum Argenteum - 3D models, realistic materials and sprite art direction
 
-Documentation version: **5.18.135** - 2027-01-01.
+Documentation version: **5.18.136** - 2027-01-01.
 
 ## Adult silhouettes (#1155)
 
