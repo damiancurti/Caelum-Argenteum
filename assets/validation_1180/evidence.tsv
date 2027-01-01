@@ -1,0 +1,108 @@
+Station	Actor	Body in hall	Motion samples (distinct positions per stage)	Same first two tracks	Visible pixels	Changed pixels
+1	CaelumPlayer	HallForm0	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	52111	49177
+2	CaelumPlayer	HallForm1	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	50248	47091
+3	CaelumPlayer	HallForm2	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	57279	53728
+4	CaelumPlayer	HallForm3	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	55166	51583
+5	CaelumPlayer	HallForm4	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	64081	59834
+6	CaelumPlayer	HallForm5	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	61009	56605
+7	CaelumPlayer	HallForm6	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	58134	54663
+8	CaelumPlayer	HallForm7	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	55622	51766
+9	CaelumPlayer	HallForm8	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	61457	57781
+10	CaelumPlayer	HallForm9	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	57675	53841
+11	CaelumPlayer	HallForm10	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	57030	53909
+12	CaelumPlayer	HallForm11	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	54301	50686
+13	CaelumPlayer	HallForm12	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	57819	54628
+14	CaelumPlayer	HallForm13	Racial=5 Summon=5 Discharge=5 Seal=5 Tarot=5 Stun=5 Dodge=5 Swap=5 Reload=5	0	55054	51574
+15	CaelumBestiary001	CaelumBestiary001	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	108601	84116
+16	CaelumBestiary002	CaelumBestiary002	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	71316	67270
+17	CaelumBestiary003	CaelumBestiary003	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	71688	62347
+18	CaelumBestiary004	CaelumBestiary004	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	83139	76208
+19	CaelumBestiary005	CaelumBestiary005	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	92951	79332
+20	CaelumBestiary006	CaelumBestiary006	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	97024	84265
+21	CaelumBestiary007	CaelumBestiary007	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	54989	52899
+22	CaelumBestiary008	CaelumBestiary008	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	93435	88118
+23	CaelumBestiary009	CaelumBestiary009	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	80496	71260
+24	CaelumBestiary010	CaelumBestiary010	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	72553	68339
+25	CaelumBestiary011	CaelumBestiary011	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	78453	75791
+26	CaelumBestiary012	CaelumBestiary012	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	75005	72056
+27	CaelumBestiary013	CaelumBestiary013	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	113957	104739
+28	CaelumBestiary014	CaelumBestiary014	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	73859	69351
+29	CaelumBestiary015	CaelumBestiary015	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	75346	68957
+30	CaelumBestiary016	CaelumBestiary016	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	81791	79782
+31	CaelumBestiary017	CaelumBestiary017	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	68629	65069
+32	CaelumMandinga	CaelumMandinga	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	104243	94503
+33	CaelumZupayColossus	CaelumZupayColossus	Attack=24 Alternate=6 Move=4 Pain=2 Fall=6 Rest=1	0	117835	106691
+34	CaelumBestiary020	CaelumBestiary020	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	91953	81113
+35	CaelumBestiary021	CaelumBestiary021	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	71589	65896
+36	CaelumBestiary022	CaelumBestiary022	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	46221	44719
+37	CaelumBestiary023	CaelumBestiary023	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	110072	105272
+38	CaelumBestiary024	CaelumBestiary024	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	49177	47046
+39	CaelumBestiary025	CaelumBestiary025	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	51415	45639
+40	CaelumBestiary026	CaelumBestiary026	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	48365	47055
+41	CaelumBestiary027	CaelumBestiary027	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	85605	75062
+42	CaelumBestiary028	CaelumBestiary028	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	155580	137910
+43	CaelumBestiary029	CaelumBestiary029	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	63752	50012
+44	CaelumBestiary030	CaelumBestiary030	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	201112	173303
+45	CaelumBestiary031	CaelumBestiary031	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	90926	55144
+46	CaelumBestiary032	CaelumBestiary032	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	80713	77818
+47	CaelumBestiary033	CaelumBestiary033	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	88791	80478
+48	CaelumBestiary034	CaelumBestiary034	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	58184	57092
+49	CaelumBestiary035	CaelumBestiary035	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	242474	225989
+50	CaelumBestiary036	CaelumBestiary036	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	41089	38447
+51	CaelumBestiary037	CaelumBestiary037	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	66092	64322
+52	CaelumBestiary038	CaelumBestiary038	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	63341	59518
+53	CaelumBestiary039	CaelumBestiary039	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	88528	80887
+54	CaelumBestiary040	CaelumBestiary040	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	61107	57744
+55	CaelumBestiary041	CaelumBestiary041	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	82898	79449
+56	CaelumBestiary042	CaelumBestiary042	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	51039	48168
+57	CaelumBestiary043	CaelumBestiary043	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	134658	94374
+58	CaelumBestiary044	CaelumBestiary044	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	93934	90464
+59	CaelumBestiary045	CaelumBestiary045	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	162911	147481
+60	CaelumBestiary046	CaelumBestiary046	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	158467	147712
+61	CaelumBestiary047	CaelumBestiary047	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	154083	141892
+62	CaelumBestiary048	CaelumBestiary048	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	66762	59078
+63	CaelumBestiary049	CaelumBestiary049	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	60932	44012
+64	CaelumBestiary050	CaelumBestiary050	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	145226	119424
+65	CaelumBestiary051	CaelumBestiary051	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	72431	57990
+66	CaelumBestiary052	CaelumBestiary052	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	58648	50672
+67	CaelumBestiary053	CaelumBestiary053	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	18813	17992
+68	CaelumBestiary054	CaelumBestiary054	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	148662	138334
+69	CaelumBestiary055	CaelumBestiary055	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	4312	2982
+70	CaelumBestiary056	CaelumBestiary056	Attack=8 Alternate=8 Move=3 Pain=2 Fall=6 Rest=1	0	163812	158804
+71	CaelumBestiary057	CaelumBestiary057	Attack=8 Alternate=8 Move=4 Pain=2 Fall=5 Rest=1	0	104263	88019
+72	CaelumBestiary058	CaelumBestiary058	Attack=8 Alternate=8 Move=4 Pain=2 Fall=6 Rest=1	0	150491	138243
+73	CaelumGiantRat	CaelumGiantRat	Attack=8 Alternate=8 Move=2 Pain=2 Fall=8 Rest=2	1	43096	38062
+74	CaelumArgento	CaelumArgento	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	69386	54868
+75	CaelumCaella	CaelumCaella	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	69235	59687
+76	CaelumRonnie	CaelumRonnie	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	62414	49538
+77	CaelumRulo	CaelumRulo	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	68427	54986
+78	CaelumPrisonerUnitario	CaelumPrisonerUnitario	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	63845	58473
+79	CaelumPrisonerFederal	CaelumPrisonerFederal	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	60560	54189
+80	CaelumPrisonerBestia	CaelumPrisonerBestia	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	62958	57712
+81	CaelumPrisonerTarot	CaelumPrisonerTarot	Attack=3 Alternate=3 Move=4 Pain=2 Fall=6 Rest=1	1	61277	53414
+82	CaelumPortDefender	CaelumPortDefender	Attack=4 Alternate=4 Move=2 Pain=2 Fall=6 Rest=1	0	74393	60171
+83	CaelumTravelBandit	CaelumTravelBandit	Attack=4 Alternate=4 Move=2 Pain=2 Fall=6 Rest=1	1	58007	48310
+84	CaelumTravelCarbineBandit	CaelumTravelCarbineBandit	Attack=4 Alternate=4 Move=2 Pain=2 Fall=6 Rest=1	1	52817	46450
+85	CaelumCompanionSubcaptain	CaelumCompanionSubcaptain	Attack=4 Alternate=4 Move=2 Pain=2 Fall=6 Rest=1	0	75802	69815
+86	CaelumPortCommander	CaelumZupayColossus	Attack=24 Alternate=6 Move=4 Pain=2 Fall=6 Rest=1	0	116464	105421
+87	CaelumBull	CaelumBullModelBody	Attack=3 Alternate=16 Move=16 Pain=8 Fall=14 Rest=20	0	307240	193580
+88	CaelumM00Bull	CaelumBullModelBody	Attack=3 Alternate=16 Move=16 Pain=8 Fall=14 Rest=20	0	307288	193672
+89	CaelumSummonedZupay	CaelumZupayColossus	Attack=24 Alternate=6 Move=4 Pain=2 Fall=6 Rest=1	0	116547	105384
+90	CaelumHuntGuardian	CaelumZupayColossus	Attack=24 Alternate=6 Move=4 Pain=2 Fall=6 Rest=1	0	116889	105499
+91	CaelumTarotAutomaton	CaelumAutomatonModelBody	Attack=5 Alternate=5 Move=5 Pain=1 Fall=4 Rest=1	1	138880	129017
+92	CaelumTarotClone	HallForm0	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	58311	52043
+93	CaelumTarotClone	HallForm1	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	58551	52840
+94	CaelumTarotClone	HallForm4	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	61701	55342
+95	CaelumTarotClone	HallForm5	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	62132	56009
+96	CaelumTarotClone	HallForm2	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	59275	53031
+97	CaelumTarotClone	HallForm3	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	59097	53440
+98	CaelumTarotClone	HallForm6	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	59618	53441
+99	CaelumTarotClone	HallForm7	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	60075	54374
+100	CaelumTarotClone	HallForm8	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	61450	55738
+101	CaelumTarotClone	HallForm9	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	60289	54770
+102	CaelumTarotClone	HallForm10	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	57523	51556
+103	CaelumTarotClone	HallForm11	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	58233	52699
+104	CaelumTarotClone	HallForm12	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	58842	52752
+105	CaelumTarotClone	HallForm13	Attack=3 Alternate=3 Move=2 Pain=1 Fall=4 Rest=1	0	59033	53578
+106	CaelumDomingoPilotBody	CaelumDomingoPilotBody	Sit=10 Eat=14 Drink=14 Stand=10 Lie_down=10 Get_up=10	0	157196	122898
+107	CaelumPalomo	CaelumPalomo	Breathe=1 Walk=2 Run=4 Talk=1 Laugh=4 Anger=4 Joy=4 Surprise=4 Sadness=4 Thought=4 Pain=3 Fall=5 Seated=1 Lying=1	0	58144	49153

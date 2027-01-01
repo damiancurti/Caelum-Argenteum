@@ -58,3 +58,10 @@ Prerequisites: Open the #1177 studio and native images or start the comparison r
 1. Compare the base and textured figure. Inspect the face and scarf at close range, then rotate to check the cloak, steel and shield.
 2. Review the sword and shield grips from the side. Press 4 to compare the original pilot.
 Expected: Domingo remains recognizable. Cloth, leather, dark steel and brass read distinctly. The hands hold both grips and the blade clears the leg. Confirm the look or identify changes.
+
+CA1180-01 | 5.18.138 | #1180 | Animated cast review
+Prerequisites: Generate the offline gallery and hall following ASSETS, or use the supplied local Elenco gallery and Sala-Elenco.cmd.
+1. Compare player forms, the residents, Teju Jagua, Cuero and the guard in matching before and after views.
+2. In the hall, change figures with Page Up and Page Down. Switch gestures with the arrows and resume the cycle with R.
+3. Check skin, equipment, feet, foliage, feathers and scales during motion. Inspect Palomo's expressions and the Domingo pilot's rest gestures.
+Expected: The forms remain recognizable and retain their previous timing. Surface detail follows the figure. Identify any contacts or individual designs needing further work.

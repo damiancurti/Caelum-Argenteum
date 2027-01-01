@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caelum Argenteum · Elenco y animaciones</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f4ecda;--muted:#bcbbb5;--gold:#eac182;--line:#40444b}
+body{margin:0;background:#10141a;color:var(--ink);font:15px/1.45 system-ui}a{color:var(--gold);text-underline-offset:4px}button,input,select{color:inherit;font:inherit}button,select,input[type=search]{background:#1c222b;border:1px solid var(--line);border-radius:.35rem;padding:8px 12px;cursor:pointer}input[type=search]{cursor:text}
+button:hover,button:focus-visible,select:hover{border-color:var(--gold)}header{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:18px 3vw;flex-wrap:wrap}header b{font:600 17px Georgia;letter-spacing:.13em;color:var(--gold)}nav{display:flex;gap:20px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(235px,21vw) minmax(0,1fr);max-width:1850px;margin:auto;gap:2vw;padding:1.5vw 3vw}aside{position:sticky;top:15px;align-self:start;max-height:92vh;display:flex;flex-direction:column;gap:10px}#list{min-height:0;overflow:auto;scrollbar-color:#786747 #15191f}#list button{border:0;border-bottom:1px solid #2a3037;display:flex;align-items:baseline;gap:13px;width:100%;background:transparent;text-align:left;padding:10px}#list button:hover{background:#252c33}#list button[aria-current=true]{background:#342b20;color:#ffd496}#list small{color:#cfa973;font-variant-numeric:tabular-nums}
+h1,h2{font:400 clamp(26px,3vw,44px)/1.14 Georgia;margin:.1em 0 .3em}h2{font-size:23px;margin:1em 0 .25em}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.kicker,.caps{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:600}p{margin:.3em 0 .9em;color:var(--muted)}#note{color:#ead5b0}#stage{display:grid;grid-template-columns:1fr 1fr;gap:9px}figure{margin:0;min-width:0;position:relative;overflow:hidden;aspect-ratio:1.1;background:#1b212b}figure a{display:block;width:100%;height:100%;cursor:zoom-in}img{height:auto;display:block;position:absolute;top:50%;left:50%;max-width:none}figcaption{position:absolute;top:0;left:0;padding:7px 12px;background:#0d1016ec;font-size:12px;letter-spacing:.09em;color:#ffe3b1;pointer-events:none;text-transform:uppercase}
+#steps{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}.clip{background:#1c222b;padding:10px 13px;border-top:2px solid #759f94}.still{border-color:#b79361}.clip span{display:block;font-size:13px;color:#b9ceca}.still span{color:#e1c290}.fine,footer{font-size:13px;color:var(--muted);margin:11px 0 16px}summary{cursor:pointer;color:var(--gold)}details{margin-top:16px}#paths{overflow-wrap:anywhere;white-space:pre-wrap}section{min-width:0}kbd{font:13px system-ui;color:var(--ink)} .links{display:flex;gap:10px}
+@media(max-width:820px){main{display:block;padding:14px}aside{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;margin-bottom:15px}aside>*{min-width:0}#list{grid-column:1/-1;display:flex;overflow-x:auto}#list button{white-space:nowrap;width:auto}.count{display:none}#stage{gap:4px}figure{aspect-ratio:.76}h1{font-size:27px}header{padding:12px 14px}nav{font-size:13px}#steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><b>CAELUM ARGENTEUM</b><nav><a href="Animaciones.csv">Informe por personaje</a><a href="Complementarios.csv">Otros modelos</a><a href="Archivos.csv">Archivos 3D</a><a href="#metodo">Cómo leer la prueba</a></nav></header>
+<main>
+<aside><input id="query" type="search" aria-label="Buscar por nombre o número" placeholder="Buscar por nombre o número">
+<select id="group" aria-label="Filtrar elenco"><option value="">Todo el elenco</option><option>Jugador</option><option>Bestiario</option><option>Residentes y presos</option><option>Guardia y bandidos</option><option>Otros enemigos</option><option>Clones</option><option>Domingo y Palomo</option></select>
+<div class="count kicker" id="count"></div><div id="list"></div></aside>
+<section>
+<div class="row"><div><div class="kicker" id="category"></div><h1 id="name"></h1></div><div class="links"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div></div>
+<p id="note"></p>
+<div id="stage">
+<figure><a id="oldLink" target="_blank"><img id="old" alt="Versión anterior"></a><figcaption>Anterior</figcaption></figure>
+<figure><a id="newLink" target="_blank"><img id="new" alt="Malla revisada"></a><figcaption>Revisión 3D</figcaption></figure>
+</div>
+<div class="fine">Misma cámara y mismo instante en GZDoom 4.14.2. Hacé clic para ver la captura completa.</div>
+<h2>Animaciones del modelo</h2>
+<p id="status"></p><div id="steps"></div><p class="fine">Cada número cuenta poses distintas de la malla durante ese gesto. Una pose fija ya estaba así antes de esta revisión.</p>
+<details><summary>Modelo y archivos que usa la sala</summary><pre id="paths"></pre></details>
+<div id="metodo"><h2>Alcance de la prueba</h2>
+<p>Se compararon los mismos 107 puestos de la sala antes y después. En __MULTI__ de __TOTAL__ gestos se observaron varias poses. Los otros __FIXED__ mostraron una sola. La cantidad de puestos incluye variantes que comparten modelo.</p>
+<p>La revisión agrega geometría y materiales sobre los cuerpos animados actuales. Para comprobar el movimiento se cotejaron los estados y sus tiempos, las coordenadas de los vértices originales y la visibilidad en pantalla. Las capturas muestran una pose de cada figura. Una animación puede compartir cuadros con otra. La prueba no mide el rendimiento en combate.</p>
+<p>El Domingo de guardia baja, los cuatro bustos de la reunión y el minotauro siguen siendo estudios estáticos. Selene conserva su ensayo de 24 poses en otra sala. Los archivos de trabajo, vida social, vestuario y fauna fuera de la sala tuvieron verificación estructural.</p>
+<footer>Para verlo en movimiento, abrí <kbd>Sala-Elenco.cmd</kbd>. Usá RePág y AvPág para cambiar de figura, las flechas para los gestos, Espacio para pausar y R para volver al ciclo completo.</footer>
+</div></section>
+</main>
+<script>
+const data=__ACTORS__;
+const $=id=>document.getElementById(id),pad=i=>String(i).padStart(3,'0');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let shown=[],current=Number(location.hash.slice(1))||61;
+function frame(){
+ const [x,y,w,h]=data[current-1].focus, box=$('oldLink');
+ const a=box.clientWidth/box.clientHeight;
+ const zoom=Math.min(4.3,Math.max(16/9/a,1/Math.max(w*1.24,h*1.20*a*9/16)));
+ const cy=Math.min(1-8/(9*a*zoom),Math.max(8/(9*a*zoom),y));
+ for(let id of ['old','new']){
+   $(id).style.width=zoom*100+'%';$(id).style.transform='translate('+(-x*100)+'%,'+(-cy*100)+'%)';
+ }
+}
+window.addEventListener('resize',frame);
+function show(i){
+ let row=data[i-1]; if(!row)return; current=i;
+ $('name').textContent=row.title;$('category').textContent=pad(i)+' / 107 · '+row.category;
+ $('note').textContent=row.note;
+ for(let key of ['old','new']){let url=(key==='old'?'Anterior/':'Revisión/')+pad(i)+'.png';$(key).src=url;$(key+'Link').href=url}
+ frame();
+ $('status').textContent=row.steps.length+' gestos examinados · Misma secuencia y tiempos que el original';
+ $('steps').replaceChildren();
+ for(const step of row.steps){let box=document.createElement('div'),sub=document.createElement('span');box.className='clip'+(step.unique===1?' still':'');box.textContent=step.title;sub.textContent=step.unique===1?'Pose fija':step.unique+' poses';box.append(sub);$('steps').append(box)}
+ $('paths').textContent=row.model+'\n\n'+row.files.join('\n');
+ for(let b of $('list').children)b.setAttribute('aria-current',Number(b.dataset.slot)===i);
+ let active=$('list').querySelector('[aria-current=true]');if(active){if(innerWidth>820)$('list').scrollTop=active.offsetTop-$('list').offsetTop-$('list').clientHeight*.42;else $('list').scrollLeft=active.offsetLeft-18}
+}
+function filter(){
+ const q=norm($('query').value.trim()),g=$('group').value;
+ shown=data.filter(x=>(!g||g===x.category)&&norm(pad(x.slot)+' '+x.title+' '+x.model).includes(q));
+ $('list').replaceChildren();$('count').textContent=shown.length+' de 107 puestos';
+ for(let r of shown){let b=document.createElement('button'),s=document.createElement('small');b.dataset.slot=r.slot;s.textContent=pad(r.slot);b.append(s,document.createTextNode(r.title));b.onclick=()=>show(r.slot);$('list').append(b)}
+ if(!shown.length){$('list').textContent='Sin resultados. Probá con otro nombre.'}
+ if(shown.length)show(shown.some(r=>r.slot===current)?current:shown[0].slot);
+}
+function advance(d){if(shown.length)show(shown[(shown.findIndex(r=>r.slot===current)+d+shown.length)%shown.length].slot)}
+$('query').oninput=filter;$('group').onchange=filter;$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}});filter();
+</script></html>
