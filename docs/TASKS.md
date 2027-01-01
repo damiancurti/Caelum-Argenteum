@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.132** - 2026-12-30.
+Documentation version: **5.18.133** - 2027-01-01.
+
+## 5.18.133 - Domingo design study (#1169)
+
+CA1169-01 is a visual decision. After approval, scope retopology, material baking, all equipment contacts and motion checks separately. Keep campaign changes and the prologue plan in #1170 separate from art.
 
 ## 5.18.132 - Project audit (#1167)
 

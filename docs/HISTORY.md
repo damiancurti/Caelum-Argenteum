@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.132** - 2026-12-30.
+Documentation version: **5.18.133** - 2027-01-01.
+
+## 5.18.133 - Domingo design study (#1169)
+
+2027-01-01. Blender 5.3.1 produced 119 review meshes, 553,563 evaluated vertices and 1,089,062 triangles. Inspected the portrait, front, profile, shield and rear. The isolated GZDoom 4.14.2 overlay on the 5.18.132 standalone game captured six room views and three MAP03 angles with the static mesh. This does not certify motion, performance or author acceptance. Production models, controls, story and saves remain unchanged.
 
 ## 5.18.132 - Project audit (#1167)
 

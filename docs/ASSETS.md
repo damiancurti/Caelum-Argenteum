@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.132** - 2026-12-30.
+Documentation version: **5.18.133** - 2027-01-01.
+
+## 5.18.133 - Domingo design study (#1169)
+
+The [Domingo prototype](../assets/validation_1169/hero.png) uses the #283 project rig, a reshaped copy of its MakeHuman-derived CC0 head, and the author's Domingo turnaround under `assets/source/art/death_repair_518`. Preserve the source notices with any derived work. The hair, full beard, fingers, layered plate, scarf, boots, straps, sword, shield and embroidered cape were built for this study. The original pilot is hidden in the editable file. No third-party game mesh was used.
+
+From the checkout root run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1169/studio.py -- before new pose save`. Tested with Blender 5.3.1. The output under `build/domingo1169` includes a packed editable scene, a static GLB with base materials, a static MD3 with a generated shading ramp, and the camera views. The [pilot](../assets/validation_1169/before.png) and [study](../assets/validation_1169/after.png) use the same studio, camera and framing. The study bends the arms to present the shield. The previous pilot is a modeling reference, not a rendering of the current campaign wardrobe.
+
+For isolated checks run `python -B assets/validation_1169/native_check.py --game PATH_TO_IPK3 --engine PATH_TO_GZDOOM` with the two matching art packs beside the local standalone game. The diagnostic writes disposable profiles and captures under the same build folder. Compare the [room](../assets/validation_1169/room.png) and [Barracas](../assets/validation_1169/street.png) with the studio views. The preview uses fixed shading and has visible aliasing on hair, embroidery and bright edges. The high-density mesh is unsuitable for routine play without retopology, texture baking and a new motion and performance review.
 
 ## 5.18.132 - Source verification (#1167)
 
