@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.133** - 2027-01-01.
+Documentation version: **5.18.134** - 2027-01-01.
+
+## 5.18.134 - Resident portrait study (#1171)
+
+Review CA1171-01 against the intro. Preserve the four recognizable faces through the meeting, the spiritual mansion and captivity when implementing #1170. Do not infer horns for Caella from generic fantasy references. Plan full-body geometry, animation and native review separately.
 
 ## 5.18.133 - Domingo design study (#1169)
 

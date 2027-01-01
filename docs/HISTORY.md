@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.133** - 2027-01-01.
+Documentation version: **5.18.134** - 2027-01-01.
+
+## 5.18.134 - Resident portrait study (#1171)
+
+2027-01-01. Compared four static Blender 5.3.1 portrait studies with the meeting in the edited project intro. Reviewed hood and ear placement, hair color, clothing and Rulo's fur and armor. No engine test for these busts. The #978 production appearances, prisoner presets, animations and existing story remain active pending separate approval and integration.
 
 ## 5.18.133 - Domingo design study (#1169)
 
