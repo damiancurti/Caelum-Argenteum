@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.136** - 2027-01-01.
+Documentation version: **5.18.137** - 2027-01-01.
+
+## 5.18.137 - Domingo surface study (#1177)
+
+2027-01-01. Reopened the packed Blender 5.3.1 file, verified the four source hashes, 119 visible character meshes and 23 assigned textured materials. Adjusted grain on the skin and fabric and the response of steel and brass after the first engine review. GZDoom 4.14.2 on the local 5.18.132 independent build completed 14 private captures including profile, rear, close-up, original pilot and HUD toggle. The interactive launch produced the same fixture and initial capture hashes. Static visual evidence only. No campaign, animation, compatibility or performance sign-off.
 
 ## 5.18.136 - Domingo in low guard (#1176)
 

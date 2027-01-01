@@ -52,3 +52,9 @@ Prerequisites: Open assets/validation_1174/Minotauro.png and the author's edited
 1. Compare the sideward sweep of the horns, muzzle, red eyes, mane, straps and shoulder silhouette.
 2. Check that this creature is recognizable separately from Rulo and Zupay.
 Expected: The bust recalls the Minotaur seen during the attack. Confirm the design or identify changes before the full-body phase.
+
+CA1177-01 | 5.18.137 | #1177 | Domingo materials and low guard
+Prerequisites: Open the #1177 studio and native images or start the comparison room described in ASSETS.
+1. Compare the base and textured figure. Inspect the face and scarf at close range, then rotate to check the cloak, steel and shield.
+2. Review the sword and shield grips from the side. Press 4 to compare the original pilot.
+Expected: Domingo remains recognizable. Cloth, leather, dark steel and brass read distinctly. The hands hold both grips and the blade clears the leg. Confirm the look or identify changes.
