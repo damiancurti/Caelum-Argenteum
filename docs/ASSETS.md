@@ -1,6 +1,21 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.138** - 2027-01-01.
+Documentation version: **5.18.139** - 2027-01-01.
+
+## 5.18.139 - Opening cast rehearsal (#1182)
+
+The [opening rehearsal](../assets/validation_1182/) gives Domingo, Caella, Argento, Ronnie, Rulo and the Minotaur full animated studies. It uses the project's Domingo pilot armature and its DESIGN.json, the #1169 costume, #1171 likenesses, #1174 horns and muzzle, #1176 hand placement and #1177 texture studies. No external game meshes, animations or textures enter these figures. The [studio samples](../assets/validation_1182/proof/) and [per-body measurements](../assets/validation_1182/evidence.tsv) cover the same six designs.
+
+The original studies remain available. The new bodies use separate upper and lower sleeves, leg panels, boots and equipment. Domingo keeps the buckler forward. The four residents carry their own implements. Argento's flail head pivots at the handle with a keyed swing. The Minotaur stands on cloven hooves, braces with both arms and lowers its horns. These are visual studies. The common library supplies 24 test selections, including three single poses. A shared seated or ranged demonstration does not give an actor a new gameplay ability. The Minotaur uses a bipedal adaptation instead of the campaign bull's motion.
+
+The rehearsal reduces the meshes for IQM, flattens joint transforms relative to bind pose and keeps surface grain in bind-space UVs. The hand and its equipment move together. Elbows adjust for floor clearance. The review export also lifts floor penetrations in prone or crouched poses. These offsets belong to the IQM preview. Rigid seams, cloth and close weapon contacts still need visual review. The viewer exposes every motion sample, so jump preparation can play more slowly than the game. No campaign frame mapping or gameplay timing changes here.
+
+To reproduce from the checkout root on Windows with Blender 5.3.1, Python, NumPy, SciPy, Pillow, a local independent build and GZDoom 4.14.2, use the following sequence.
+
+1. For each of `Domingo Caella Argento Ronnie Rulo Minotauro`, run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1182/scene.py -- role=Domingo save native` with the corresponding name. Replace `save native` with `skipviews native check` for the byte comparison of the mesh and track archive. The editable Blender scenes and review renders are local derivatives.
+2. Run `python -B assets/validation_1182/pack.py`, repeat with `--check`, then run `python -B assets/validation_1182/verify.py`. This decodes the IQM tracks, compares quantization against Blender, classifies the poses and measures minimum vertex height across all exported samples.
+3. Run `python -B assets/validation_1182/terminal.py --check` for a private test or omit `--check` to inspect the actors. Both accept `--game` and `--engine`. The room uses its own settings and save directory. Use 1 through 6 for the figures, left and right for actions, up and down for zoom, A and D to turn, R to rotate, Space to pause, N to step, H to hide the panel and Home to reset.
+4. For the offline viewer run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1182/loops.py -- Domingo Caella Argento Ronnie Rulo Minotauro`. Run `python -B assets/validation_1182/publish.py SESSION`, substituting the successful private test directory printed by the launcher. Open `build/rehearsal1182/Ensayo/index.html`. The interactive launcher in that folder depends on the local checkout, engine and build.
 
 ## 5.18.138 - Animated cast review (#1180)
 

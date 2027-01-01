@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.138** - 2027-01-01.
+Documentation version: **5.18.139** - 2027-01-01.
+
+## 5.18.139 - Opening cast rehearsal (#1182)
+
+Review the six moving studies under CA1182-01 alongside the earlier cast review. The isolated models contain 154,130 to 421,107 triangles each. Before campaign adoption, review silhouettes, seams, grips, robe contacts and the horn attack, prepare lower-detail versions, check actor-specific timing and measure actual presentation in representative scenes. Keep the remaining individual redesigns and existing author checks open.
 
 ## 5.18.138 - Animated cast review (#1180)
 

@@ -226,7 +226,7 @@ def muzzle():
         horn(s)
 
 
-def regalia():
+def regalia(articulated=False):
     bodypiece(
         "chest",
         "Ox",
@@ -238,9 +238,11 @@ def regalia():
         oval("Russet", (7.33, 12.41 * s, 119.88), (12.13, 15.78, 11.34))
         oval("Ruff", (-4, s * 22.46, 136), (18.76, 22.64, 12.62))
         bodypiece(
-            "chest",
+            ("upper_arm.L" if s > 0 else "upper_arm.R") if articulated else "chest",
             "Ox",
-            [(94.92, 9.46, 9.57), (104, 10.68, 10.29), (113, 10.64, 10.48), (127, 10.01, 9.79)],
+            [(107, 9.46, 9.57), (113, 10.64, 10.48), (127, 10.01, 9.79), (135, 10.31, 9.86)]
+            if articulated
+            else [(94.92, 9.46, 9.57), (104, 10.68, 10.29), (113, 10.64, 10.48), (127, 10.01, 9.79)],
             (1, s * 33.61),
             flute=0.031,
         )
@@ -256,11 +258,16 @@ def regalia():
                     )
                 )
 
-            rings(key("Iron"), [path(lambda t: pos(t * tau, i / 18), 62, True) for i in range(19)])
+            def shoulder(label):
+                if not articulated:
+                    return key(label)
+                return ("upper_arm.L" if s > 0 else "upper_arm.R", label)
+
+            rings(shoulder("Iron"), [path(lambda t: pos(t * tau, i / 18), 62, True) for i in range(19)])
             for t, r in [(0, 0.44), (0.12, 0.21)]:
-                rim(key("Bronze"), lambda a: pos(a, t), r, 62)
+                rim(shoulder("Bronze"), lambda a: pos(a, t), r, 62)
             for i in range(15):
-                bead(key("Bronze"), pos(i * tau / 15, 0.22), 0.421)
+                bead(shoulder("Bronze"), pos(i * tau / 15, 0.22), 0.421)
         for j in range(1420):
             a = U(-0.71, 1.77)
             t = U(-0.52, 1.57)
@@ -330,22 +337,23 @@ def regalia():
             )
 
 
-muzzle()
-regalia()
-c.assemble()
-for obj in c.objects:
-    obj.name = "Minotaur | " + obj.name
-    obj.modifiers.clear()
-studio.scene.world.node_tree.nodes.get("Background").inputs[0].default_value = (0.058, 0.043, 0.068, 1)
-studio.lamp("Embers", (59, 3, 87), 165000, 43, (1, 0.114, 0.039), (12, 0, 149))
-studio.lamp("Night", (-22, -83, 213), 335000, 41, (0.34, 0.55, 1), (6, 0, 157))
-studio.scene.view_settings.exposure = -1.49
-px = 756 if "draft" in studio.args else 1480
-studio.picture("Minotauro", -14, 141, 109, 123, px, 0.017, 4)
-studio.picture("Frente", 0, 141, 109, 123, px, 0.061, 4)
-studio.picture("Perfil", 61, 141, 109, 123, px, 0.062)
-if "save" in studio.args:
-    import exchange
+if __name__ == "__main__":
+    muzzle()
+    regalia()
+    c.assemble()
+    for obj in c.objects:
+        obj.name = "Minotaur | " + obj.name
+        obj.modifiers.clear()
+    studio.scene.world.node_tree.nodes.get("Background").inputs[0].default_value = (0.058, 0.043, 0.068, 1)
+    studio.lamp("Embers", (59, 3, 87), 165000, 43, (1, 0.114, 0.039), (12, 0, 149))
+    studio.lamp("Night", (-22, -83, 213), 335000, 41, (0.34, 0.55, 1), (6, 0, 157))
+    studio.scene.view_settings.exposure = -1.49
+    px = 756 if "draft" in studio.args else 1480
+    studio.picture("Minotauro", -14, 141, 109, 123, px, 0.017, 4)
+    studio.picture("Frente", 0, 141, 109, 123, px, 0.061, 4)
+    studio.picture("Perfil", 61, 141, 109, 123, px, 0.062)
+    if "save" in studio.args:
+        import exchange
 
-    studio.view(-14, 141, 109, 123, px, 0.017, 4)
-    exchange.editable(out, c.objects, studio.rig, studio.cam, "Minotauro")
+        studio.view(-14, 141, 109, 123, px, 0.017, 4)
+        exchange.editable(out, c.objects, studio.rig, studio.cam, "Minotauro")

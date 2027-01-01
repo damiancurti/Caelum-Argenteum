@@ -321,7 +321,7 @@ def hair(old):
         )
 
 
-def coat(role):
+def coat(role, articulated=False):
     mat = {"Caella": "Cream", "Argento": "Habit", "Ronnie": "Wine", "Rulo": "Steel"}[role]
     r = {"Caella": 0.79, "Argento": 0.94, "Ronnie": 0.91, "Rulo": 1.18}[role]
     bodypiece(
@@ -340,6 +340,8 @@ def coat(role):
         number=17,
     )
     for s in (-1, 1):
+        if articulated:
+            continue
         if role == "Caella":
             bead(k("Cream"), (0.5, s * 12.47, 118.6), (4.25, 3.85, 10.21), n=27, m=14)
             continue
@@ -422,10 +424,10 @@ def coat(role):
             bead(k("Brass"), (x, 0, z), (0.87, 0.93, 0.62), X, 20, 10)
             bead(k("Gilt"), (x + 0.53, 0, z), 0.31)
     if role == "Caella":
-        hood()
+        hood(articulated)
 
 
-def hood():
+def hood(articulated=False):
     # The opening pulls forward at the brow and sweeps behind the nape.
     def opening(a, t):
         b = cos(a)
@@ -474,6 +476,11 @@ def hood():
     for t in [0, 1]:
         rim(k("Cord"), lambda a: shawl(a, t), 0.177, 84)
     c.rosette("chest", (16.26, 0, 133.84), X, 2.31)
+    if not articulated:
+        wand()
+
+
+def wand():
     p = V((16.55, -15.96, 143))
     line("Oak", [p - Z * 34, p - Z * 14 + X, p - Z * 7, p - Z * 3], 0.97)
     for s in [-1, 1]:
@@ -488,7 +495,7 @@ def hood():
     c.lathe(k("Quartz"), p, Z, [(-5.33, 0.04), (0.63, 3.19), (1.13, 3.05), (7.76, 0.04)], 6)
 
 
-def ucumar():
+def ucumar(articulated=False):
     def fur(color, center, size, ax=Z):
         bead(k(color), center, size, ax, 32, 17)
 
@@ -592,11 +599,16 @@ def ucumar():
                     )
                 )
 
-            rings(k("Steel"), [path(lambda u: shell(u * tau, i / 20), 72, True) for i in range(21)])
+            def shoulder(label):
+                if not articulated:
+                    return k(label)
+                return ("upper_arm.L" if s > 0 else "upper_arm.R", label)
+
+            rings(shoulder("Steel"), [path(lambda u: shell(u * tau, i / 20), 72, True) for i in range(21)])
             for t, m, b in [(0, "Brass", 0.46), (0.051, "Edge", 0.231), (0.14, "Gunmetal", 0.216)]:
-                rim(k(m), lambda a: shell(a, t), b, 72)
+                rim(shoulder(m), lambda a: shell(a, t), b, 72)
             for i in range(15):
-                bead(k("Brass"), shell(i * tau / 15, 0.235), 0.362)
+                bead(shoulder("Brass"), shell(i * tau / 15, 0.235), 0.362)
 
     def sash(t, u):
         return V(
@@ -610,6 +622,11 @@ def ucumar():
     rings(k("Leaf"), [path(lambda t: sash(t, i / 24), 52) for i in range(25)], caps=False, periodic=False)
     for i in [0, 1]:
         cable(k("Cord"), path(lambda t: sash(t, i)), 0.184)
+    if not articulated:
+        poleaxe()
+
+
+def poleaxe():
     staff = V((-11, 26.1, 145))
     shaft = V((-0.15, 0.39, 1)).normalized()
     c.lathe(k("Oak"), staff, shaft, [(-35, 1.6), (18, 1.49)], 18)

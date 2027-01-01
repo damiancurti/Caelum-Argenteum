@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El prólogo en movimiento · Caelum Argenteum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161e;color:#f1e7d8;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main,header{width:min(1390px,94%);margin:auto}
+header,nav,.actions,.timing,.links,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #8f754f55}
+h1,h2,header b{font-family:Georgia,serif;font-weight:normal;margin:0}
+header b,.marker{letter-spacing:.19em;color:#dab982;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(37px,4vw,63px);line-height:1.1;margin:.6rem 0 1rem}
+h2{font-size:1.5rem}
+a{color:#eac38c;text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{cursor:pointer;font:inherit;background:#1c2732;color:#eee3d2;border:1px solid #47515c;border-radius:4px;padding:.48em .95em}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#d7af72;color:#151b22;border-color:#d7af72}
+nav{padding:20px 0 16px;gap:8px}
+nav button{flex:1;min-width:7em}
+.stage{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,76px);align-items:center}
+figure{margin:0;background:#222d38;position:relative;border-radius:4px;overflow:hidden}
+figure img{object-fit:contain;width:100%;height:min(71vh,805px);display:block}
+figure small{position:absolute;bottom:12px;left:14px;background:#10161ecc;border-radius:2px;padding:4px 10px}
+.copy{max-width:570px}
+p{color:#c9cdd0;margin:14px 0}
+.actions{gap:7px}
+.timing{margin:1em 0}
+input{accent-color:#d7af72;flex:1;min-width:90px}
+aside{border-top:1px solid #8f754f55;margin-top:22px;padding:18px 0 0}
+.links{font-size:.91em;margin-top:16px}
+footer{margin:32px 0;border-top:1px solid #8f754f55;padding:15px 0}
+kbd{color:#f5d2a0;font:inherit}
+#caption{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.stage{display:block}.copy{padding-top:18px}figure img{height:51vh}button,select{font-size:.94rem;padding:.43em .65em}}
+</style>
+<header><b>Caelum Argenteum</b><span>Prólogo &nbsp; / &nbsp; Ensayo de personajes</span></header>
+<main>
+<nav id="cast" aria-label="Personajes"></nav>
+<div class="stage">
+<figure><img id="view" alt=""><small id="caption"></small></figure>
+<section class="copy">
+<div class="marker" id="tag"></div>
+<h1 id="name"></h1>
+<p id="about"></p>
+<div class="actions" id="actions" aria-label="Acciones">
+<button>Marcha</button><button>Ataque</button><button>Retrato</button><button>En GZDoom</button>
+</div>
+<div class="timing">
+<button id="play">Pausa</button><input id="seek" type="range" aria-label="Fotograma" min="0" max="7" value="0">
+<select id="speed" aria-label="Velocidad de revisión"><option value="173">Lenta</option><option selected value="94">Media</option><option value="49">Rápida</option></select>
+</div>
+<p id="hint"></p>
+<div class="links"><a id="full">Ampliar figura</a> · <a id="attack">Ampliar ataque</a> · <a id="file">Abrir archivo de Blender</a></div>
+<aside>
+<h2>Las 24 acciones en el motor</h2>
+<p>Abrí <kbd>Ensayo.cmd</kbd> en esta carpeta. Elegí un personaje con <kbd>1–6</kbd>. Usá <kbd>← →</kbd> para cambiar de acción y <kbd>↑ ↓</kbd> para acercar o alejar la cámara.</p>
+<p><kbd>Espacio</kbd> pausa el movimiento. <kbd>N</kbd> avanza un paso. Girá con <kbd>A</kbd> y <kbd>D</kbd> o activá el giro continuo con <kbd>R</kbd>. Ocultá los controles con <kbd>H</kbd>.</p>
+</aside>
+</section>
+</div>
+<footer>La sala usa los modelos de prueba de forma aislada. Las partidas y la campaña siguen intactas.</footer>
+</main>
+<script>
+const roles=['Domingo','Caella','Argento','Ronnie','Rulo','Minotauro'];
+const notes=[
+'La espada descansa a un costado. El antebrazo izquierdo sostiene el escudo en guardia baja mientras respira y camina.',
+'La capucha y el manto enmarcan el rostro. El cristal del báculo acompaña la rotación de la muñeca.',
+'El mayal tiene un punto de giro propio en el extremo del mango. Mirá cómo cambia la dirección de la cadena al levantar el brazo.',
+'Los cuernos, el pelo y las orejas giran con la cabeza. La mano derecha conserva el agarre de la espada al atacar.',
+'Las hombreras articuladas acompañan el hacha. Las rodilleras cubren la unión de las grebas con el faldón.',
+'Las pezuñas partidas sostienen un cuerpo bípedo. Al atacar adelanta los brazos, inclina el torso y baja los cuernos.'];
+const byId=id=>document.getElementById(id);
+const cast=byId('cast'),actions=byId('actions'),view=byId('view'),seek=byId('seek'),play=byId('play');
+let selected=0,action=0,index=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer,images=[];
+function draw(){
+ clearTimeout(timer);
+ const single=action>=2;
+ view.src=images[index].src;
+ seek.value=index;
+ play.textContent=running?'Pausa':'Reproducir';
+ byId('caption').textContent=single?(action===2?'Blender · Estudio':'GZDoom · Captura'):'Blender    /    '+String(index+1).padStart(2,'0')+' de '+images.length;
+ if(running&&!single)timer=setTimeout(()=>{index=(index+1)%images.length;draw()},+byId('speed').value);
+}
+function show(person,mode){
+ selected=person;action=mode;index=0;
+ const role=roles[person],dir=role+'/';
+ byId('name').textContent=role;
+ byId('tag').textContent='0'+(person+1)+'   /   '+(person===0?'Capitán de la guardia':person===5?'Bestiario':'Residentes de la mansión');
+ byId('about').textContent=notes[person];
+ byId('hint').textContent=mode===3?'Captura de la versión para el motor con las texturas del proyecto.':mode===2?'Iluminación de estudio sobre la malla de alta resolución.':'Secuencia de Blender en cámara lenta. Podés arrastrar la barra para revisar cada pose.';
+ for(const [id,path] of Object.entries({full:role+'.png',attack:'Ataque.png',file:role+'.blend'}))byId(id).href=dir+path;
+ [cast,actions].forEach((element,k)=>Array.from(element.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===(k?mode:person))));
+ view.alt=role+' · '+actions.children[mode].textContent;
+ images=Array.from({length:[8,14,1,1][mode]},(_,i)=>{const img=new Image();img.src=dir+['Walk'+i+'.jpg','Melee'+i+'.jpg',role+'.png','GZDoom.png'][mode];return img});
+ seek.max=images.length-1;
+ for(const ctrl of [seek,play,byId('speed')])ctrl.disabled=mode>=2;
+ draw();
+}
+roles.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i,action);cast.append(b)});
+Array.from(actions.children).forEach((b,i)=>b.onclick=()=>show(selected,i));
+play.onclick=()=>{running=!running;draw()};
+seek.oninput=()=>{running=false;index=+seek.value;draw()};
+document.onkeydown=e=>{if(e.key>='1'&&e.key<='6'&&e.key.length===1)show(+e.key-1,action)};
+show(0,0);
+</script>
+</html>

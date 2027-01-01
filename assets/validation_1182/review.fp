@@ -1,0 +1,53 @@
+// Projection in the bind pose keeps grain attached to the moving mesh.
+float swatch(vec2 p,int sheet,vec2 cell,vec2 grid)
+{
+    vec2 uv=(cell+.043+.914*(1.-abs(mod(p,2.)-1.)))/grid;
+    vec3 sampleColor;
+    if(sheet==0)sampleColor=texture(periodTex,uv).rgb;
+    else if(sheet==1)sampleColor=texture(weaveTex,uv).rgb;
+    else if(sheet==2)sampleColor=texture(equipmentTex,uv).rgb;
+    else sampleColor=texture(fittingsTex,uv).rgb;
+    return dot(sampleColor,vec3(.30,.58,.12));
+}
+void SetupMaterial(inout Material material)
+{
+    vec2 uv=vTexCoord.st;
+    int row=int(floor(uv.x*8.))+8*int(floor(uv.y*8.));
+    SetMaterialProps(material,uv);
+    material.Bright=vec4(0.);
+    vec3 base=vec3(.31);
+    int sheet=-1,kind=-1;
+    vec2 cell=vec2(0.),grid=vec2(1.);
+    float mean=1.,span=20.,strength=1.,glow=0.;
+    ROW_SCHEDULE
+    vec3 n=normalize(vWorldNormal.xyz);
+    vec3 v=normalize(uCameraPos.xyz-pixelpos.xyz);
+    if(dot(n,v)<0.)n=-n;
+    vec3 key=normalize(vec3(.74,.67,-.31));
+    float light=dot(key,n);
+    float rim=pow(clamp(1.-dot(n,v),0.,1.),3.);
+    vec3 r=reflect(-v,n);
+    float shine=pow(max(dot(key,r),0.),12.);
+    vec2 q=fract(uv*8.)*360./span;
+    if(kind==1)q.y*=.67;
+    float grain=0.;
+    if(sheet>=0)grain=clamp(swatch(q,sheet,cell,grid)/mean-1.,-.61,.80)*strength;
+    vec3 color=base*clamp(.67+.33*light+.10*n.y+.71*grain,.35,1.37);
+    if(kind==2 || kind==3)
+    {
+        float horizon=.5+.5*tanh(5.5*r.y);
+        float window=exp(-18.*pow(abs(r.y-.41+dot(r.xz,vec2(.22,-.31))),2.));
+        vec3 sky=kind==3?vec3(1.,.77,.41):vec3(.83,.91,1.);
+        color=base*clamp(.43+.33*light+.32*horizon+grain,.16,1.48);
+        color+=sky*(.12*rim+.31*window+.33*shine)*clamp(1.-grain,.32,1.7);
+        color+=vec3(.050,.032,.021)*(1.-horizon);
+    }
+    else
+    {
+        if(kind==0)color=base*clamp(.73+.32*light+.4*grain,.42,1.17);
+        if(kind==1)color+=vec3(.87,.79,.72)*.052*exp(-15.*pow(abs(r.y-.44),2.));
+        color+=vec3(.97,.81,.62)*((kind==6?.088:.037)*shine+.052*rim);
+    }
+    material.Base.rgb=clamp(mix(color,base*1.5,glow),0.,1.);
+    material.Bright.rgb=base*glow;
+}
