@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.134** - 2027-01-01.
+Documentation version: **5.18.135** - 2027-01-01.
+
+## 5.18.135 - Minotaur portrait (#1174)
+
+2027-01-01. Reviewed the original Caelum Minotaur study using Blender 5.3.1. Rendered frontal, three-quarter and side views and reopened the packed source. Reimported the GLB and checked all 19 meshes. No gameplay or production art replacement. There was no native test for this bust. The encounter plan remains in #1170.
 
 ## 5.18.134 - Resident portrait study (#1171)
 

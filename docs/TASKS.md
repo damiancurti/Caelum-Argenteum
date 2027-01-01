@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.134** - 2027-01-01.
+Documentation version: **5.18.135** - 2027-01-01.
+
+## 5.18.135 - Minotaur portrait (#1174)
+
+CA1174-01 covers silhouette and character direction. After visual approval, handle the full body, movement, equipment contacts, combat presentation and native performance separately. Keep the mandatory mansion defeat, optional labyrinth battle and Zupay siege behavior in the #1170 game plan.
 
 ## 5.18.134 - Resident portrait study (#1171)
 
