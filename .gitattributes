@@ -1810,3 +1810,8 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/validation_1197/** text eol=lf
 /src/caelum/data/automaton.gldefs text eol=lf
 /src/shaders/chapter/automaton.fp text eol=lf
+
+# Palomo's traveling clothes and chapter inspection (#1199).
+/assets/validation_1186/palomo_costume.py text eol=lf
+/assets/validation_1199/** text eol=lf
+/src/shaders/chapter/Palomo.fp text eol=lf

@@ -443,7 +443,8 @@ def biped(i):
     s.paint("HairLight", row["hair"], "Ash")
     s.colors["HairLight"][0] = [min(1, c * 1.4 + 0.01) for c in tint(row["hair"])]
     custom = i in COSTUME or i in OUTFITS
-    for (bone, mat), (p, f, color) in splits(base).items():
+    pieces = splits(base)
+    for (bone, mat), (p, f, color) in (() if k == "palomo" else pieces.items()):
         if custom and not bone.startswith("hand."):
             continue
         if custom:
@@ -467,7 +468,11 @@ def biped(i):
         s.set(bone)
         s.colors.setdefault(mat, color)
         s.add(mat, p, f)
-    if custom:
+    if k == "palomo":
+        from palomo_costume import outfit
+        face(s, row)
+        outfit(s, pieces)
+    elif custom:
         from tailoring import dress
 
         clean = dict(row, details=" ".join(v for v in row["details"].split() if v not in ("hat", "kepi")))

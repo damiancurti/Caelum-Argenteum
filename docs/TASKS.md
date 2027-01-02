@@ -1,10 +1,14 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.147** - 2027-01-02.
+Documentation version: **5.18.148** - 2027-01-02.
+
+## 5.18.148 - Palomo’s traveling clothes (#1199)
+
+Check Palomo's original clothing in the gallery and in the Lanús ruins under CA1199-01.
 
 ## 5.18.147 - Mechanical Tarot guardian (#1197)
 
-Review the mechanical Tarot guardian's silhouette, grip, shield and swing in the campaign and at station 91 under CA1197-01.
+The automaton's appearance is approved. Natural campaign behavior remains to be confirmed under CA1197-01.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

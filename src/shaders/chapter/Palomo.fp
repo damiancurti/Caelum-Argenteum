@@ -19,31 +19,34 @@ void SetupMaterial(inout Material material)
     int sheet=-1,kind=-1;
     vec2 cell=vec2(0.),grid=vec2(1.);
     float mean=1.,span=20.,strength=1.,glow=0.;
-    if(row==0){ base=vec3(0.69412,0.47843,0.23922); sheet=0; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.38; span=12.0; strength=0.74; kind=3; }
-    else if(row==1){ base=vec3(0.70980,0.50980,0.23529); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
-    else if(row==2){ base=vec3(0.70980,0.50980,0.23529); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
-    else if(row==3){ base=vec3(0.14902,0.14510,0.20784); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
-    else if(row==4){ base=vec3(0.07451,0.08627,0.12549); sheet=2; cell=vec2(1.,0.); grid=vec2(3.,2.); mean=0.228; span=23.0; strength=0.93; kind=2; }
-    else if(row==5){ base=vec3(0.90588,0.70588,0.39216); sheet=0; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.38; span=12.0; strength=0.74; kind=3; }
-    else if(row==6){ base=vec3(0.25882,0.14118,0.10980); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
-    else if(row==7){ base=vec3(0.45882,0.25098,0.16471); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
-    else if(row==8){ base=vec3(0.08235,0.08627,0.13725); sheet=1; cell=vec2(1.,1.); grid=vec2(3.,3.); mean=0.192; span=16.0; strength=0.89; kind=5; }
-    else if(row==9){ base=vec3(0.15294,0.18824,0.25098); sheet=2; cell=vec2(1.,0.); grid=vec2(3.,2.); mean=0.228; span=23.0; strength=0.93; kind=2; }
-    else if(row==10){ base=vec3(0.15294,0.10588,0.10196); sheet=1; cell=vec2(2.,2.); grid=vec2(3.,3.); mean=0.176; span=13.0; strength=0.98; kind=6; }
-    else if(row==11){ base=vec3(0.27451,0.32157,0.39608); sheet=2; cell=vec2(0.,0.); grid=vec2(3.,2.); mean=0.395; span=30.0; strength=1.28; kind=2; }
-    else if(row==12){ base=vec3(0.44314,0.48627,0.54118); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
-    else if(row==13){ base=vec3(0.32157,0.31373,0.41569); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
-    else if(row==14){ base=vec3(0.25882,0.36471,0.34902); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
-    else if(row==15){ base=vec3(0.50980,0.53333,0.60000); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
-    else if(row==16){ base=vec3(0.09020,0.07059,0.10196); }
-    else if(row==17){ base=vec3(0.82745,0.51765,0.20392); }
-    else if(row==18){ base=vec3(1.00000,0.96471,0.87451); }
-    else if(row==19){ base=vec3(0.18824,0.20000,0.23922); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
-    else if(row==20){ base=vec3(0.92157,0.85882,0.72549); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
-    else if(row==21){ base=vec3(0.14902,0.14510,0.20784); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
-    else if(row==22){ base=vec3(0.70980,0.50980,0.23529); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
-    else if(row==23){ base=vec3(0.81176,0.61176,0.31373); sheet=0; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.38; span=12.0; strength=0.74; kind=3; }
-    else if(row==24){ base=vec3(0.38039,0.23137,0.13725); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
+    if(row==0){ base=vec3(0.44314,0.48627,0.54118); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
+    else if(row==1){ base=vec3(0.32157,0.31373,0.41569); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
+    else if(row==2){ base=vec3(0.25882,0.36471,0.34902); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
+    else if(row==3){ base=vec3(0.50980,0.53333,0.60000); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
+    else if(row==4){ base=vec3(0.09020,0.07059,0.10196); }
+    else if(row==5){ base=vec3(0.82745,0.51765,0.20392); }
+    else if(row==6){ base=vec3(1.00000,0.96471,0.87451); }
+    else if(row==7){ base=vec3(0.18824,0.20000,0.23922); sheet=0; cell=vec2(1.,0.); grid=vec2(3.,3.); mean=0.127; span=11.0; strength=0.58; kind=1; }
+    else if(row==8){ base=vec3(0.92157,0.85882,0.72549); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
+    else if(row==9){ base=vec3(0.24314,0.15686,0.13725); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
+    else if(row==10){ base=vec3(0.10980,0.10980,0.13725); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
+    else if(row==11){ base=vec3(0.12549,0.11765,0.12941); sheet=1; cell=vec2(2.,1.); grid=vec2(3.,3.); mean=0.37; span=7.0; strength=0.76; kind=4; }
+    else if(row==12){ base=vec3(0.21961,0.20784,0.23529); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
+    else if(row==13){ base=vec3(0.21961,0.20784,0.21961); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
+    else if(row==14){ base=vec3(0.15686,0.14902,0.16863); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
+    else if(row==15){ base=vec3(0.46275,0.38431,0.33725); sheet=1; cell=vec2(2.,1.); grid=vec2(3.,3.); mean=0.37; span=7.0; strength=0.76; kind=4; }
+    else if(row==16){ base=vec3(0.92549,0.88235,0.83529); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
+    else if(row==17){ base=vec3(0.72157,0.53725,0.32549); sheet=0; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.38; span=12.0; strength=0.74; kind=3; }
+    else if(row==18){ base=vec3(0.56471,0.52157,0.48235); sheet=1; cell=vec2(2.,0.); grid=vec2(3.,3.); mean=0.101; span=18.0; strength=0.66; kind=5; }
+    else if(row==19){ base=vec3(0.36078,0.21961,0.16078); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
+    else if(row==20){ base=vec3(0.33725,0.38824,0.49412); sheet=1; cell=vec2(2.,2.); grid=vec2(3.,3.); mean=0.176; span=13.0; strength=0.98; kind=6; }
+    else if(row==21){ base=vec3(0.21961,0.20784,0.21961); sheet=1; cell=vec2(2.,1.); grid=vec2(3.,3.); mean=0.37; span=7.0; strength=0.76; kind=4; }
+    else if(row==22){ base=vec3(0.15686,0.33725,0.29804); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
+    else if(row==23){ base=vec3(0.09804,0.23922,0.21569); sheet=1; cell=vec2(2.,1.); grid=vec2(3.,3.); mean=0.37; span=7.0; strength=0.76; kind=4; }
+    else if(row==24){ base=vec3(0.10980,0.09804,0.11765); sheet=1; cell=vec2(0.,1.); grid=vec2(3.,3.); mean=0.156; span=16.0; strength=0.62; kind=5; }
+    else if(row==25){ base=vec3(0.82745,0.82745,0.80784); sheet=2; cell=vec2(0.,0.); grid=vec2(3.,2.); mean=0.395; span=31.0; strength=0.74; kind=2; }
+    else if(row==26){ base=vec3(0.45882,0.47843,0.50196); sheet=2; cell=vec2(0.,0.); grid=vec2(3.,2.); mean=0.395; span=30.0; strength=1.28; kind=2; }
+    else if(row==27){ base=vec3(0.52157,0.33725,0.23137); sheet=2; cell=vec2(0.,1.); grid=vec2(3.,2.); mean=0.3; span=19.0; strength=1.1; kind=6; }
     vec3 n=normalize(vWorldNormal.xyz);
     vec3 v=normalize(uCameraPos.xyz-pixelpos.xyz);
     if(dot(n,v)<0.)n=-n;
