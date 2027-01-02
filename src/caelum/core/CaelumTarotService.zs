@@ -208,10 +208,11 @@ class CaelumTarotService : Object play
             && record.QuestState[CaelumConstants.QUEST_MAIN_M00_THE_FOOL] == CaelumConstants.QUEST_STATE_ACTIVE
             && record.QuestStage[CaelumConstants.QUEST_MAIN_M00_THE_FOOL] == CaelumConstants.MAIN_M00_STATE_BOX_RECEIVED
             && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_MAGIC_BOX_GRANTED)
-            && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_ARGENTO_COMPLETE)
+            && (CaelumChapter.MandatoryTrialPassed(record)
+                || (record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_ARGENTO_COMPLETE)
             && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_CAELLA_COMPLETE)
             && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_RONNIE_COMPLETE)
-            && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_RULO_COMPLETE)
+            && record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_RULO_COMPLETE)))
             && !record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_THE_FOOL_CAPTURED)
             && !HasTarotCard(record, CaelumConstants.TAROT_THE_FOOL);
     }
@@ -263,7 +264,7 @@ class CaelumTarotService : Object play
         if (record == null || card < 0 || card >= CaelumConstants.TAROT_CARD_COUNT
             || HasTarotCard(record, card)) return false;
         if (card == CaelumConstants.TAROT_CUPS_ACE)
-            return level.MapName == "MAP02" && record.SewerZupayDefeated;
+            return level.MapName == "MAP02" && (record.SewerZupayDefeated || CaelumChapter.MandatoryTrialPassed(record));
         if (card == CaelumConstants.TAROT_WANDS_KNIGHT)
             return level.MapName == "MAP03" && record.ArcanaAvailable[card]
                 && CaelumDemoNarrative.PortCardReady(record);

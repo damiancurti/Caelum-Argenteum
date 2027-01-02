@@ -2,7 +2,20 @@
 // Inventory viajero de cada personaje y sólo ejecuta presentaciones pendientes.
 class CaelumMainM00QuestController : EventHandler
 {
+    CaelumChapterSet ChapterSet;
     bool RuloWorldPrepared;
+
+    override bool InputProcess(InputEvent e)
+    {return CaelumChapterView.Input(e);}
+    override void RenderOverlay(RenderEvent e)
+    {CaelumChapterView.Draw();}
+    override void NetworkProcess(ConsoleEvent e)
+    {
+        if(e.Name!="ca_chapter" || multiplayer)return;
+        let user=CaelumPlayerAuthority.FromNetworkPlayer(e.Player);
+        let chapter=CaelumChapter.Read(user);
+        if(chapter!=null)chapter.Answer(user,e.Args[0],e.Args[1],e.Args[2]);
+    }
     int ResidentRegistryRevision;
     CaelumAnchoredResident StoryResidents[4];
 
@@ -144,7 +157,7 @@ class CaelumMainM00QuestController : EventHandler
             if (FoolEssence == null)
             {
                 FoolEssence = CaelumM00FoolEssence(Actor.Spawn("CaelumM00FoolEssence",
-                    CaelumMainM00FoolCapture.GetSpot(), NO_REPLACE));
+                    CaelumChapter.Active()!=null?CaelumChapterData.Arena():CaelumMainM00FoolCapture.GetSpot(), NO_REPLACE));
                 if (FoolEssence != null) FoolEssence.StoryPlaced = true;
             }
         }
@@ -595,15 +608,25 @@ class CaelumMainM00QuestController : EventHandler
             {
                 continue;
             }
-            caelumPlayer.UpdateMainM00Prologue();
+            let chapter=CaelumChapter.Read(caelumPlayer);
+            if(chapter!=null)
+            {
+                if(ChapterSet==null)ChapterSet=new("CaelumChapterSet");
+                ChapterSet.Update(self,caelumPlayer,chapter);
+                if(level.MapName=="CAPRE" || level.MapName=="CALANUS")continue;
+            }
+            else caelumPlayer.UpdateMainM00Prologue();
             CaelumWorldProgress.Update(caelumPlayer);
             CaelumSideQuestRules.Update(caelumPlayer);
-            CaelumMainM00Loadout.EnsureMigration(caelumPlayer);
-            CaelumMainM00Gifts.Update(caelumPlayer);
-            CaelumMainM00Necklace.Update(caelumPlayer);
-            CaelumMainM00MagicTrial.Update(caelumPlayer);
-            CaelumMainM00RonnieTrial.Update(caelumPlayer);
-            CaelumMainM00RuloTrial.Update(caelumPlayer);
+            if(chapter==null)
+            {
+                CaelumMainM00Loadout.EnsureMigration(caelumPlayer);
+                CaelumMainM00Gifts.Update(caelumPlayer);
+                CaelumMainM00Necklace.Update(caelumPlayer);
+                CaelumMainM00MagicTrial.Update(caelumPlayer);
+                CaelumMainM00RonnieTrial.Update(caelumPlayer);
+                CaelumMainM00RuloTrial.Update(caelumPlayer);
+            }
             CaelumMainM00FoolCapture.Sync(caelumPlayer);
             CaelumMainM00Return.Update(caelumPlayer);
             CaelumQuestCatalogue.RefreshObserved(caelumPlayer);
@@ -614,7 +637,7 @@ class CaelumMainM00QuestController : EventHandler
             foolRevealed = foolRevealed || record.MainM00FoolRevealed;
             returnReady = returnReady || record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_EXIT_READY);
             started = started || record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_CAELLA_STARTED);
-            opened = opened || record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_SECRET_PASSAGE_OPEN);
+            opened = opened || chapter!=null || record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_SECRET_PASSAGE_OPEN);
             sequence = Max(sequence, record.MainM00RuneSequenceIndex);
         }
         if (level.MapName == "MAP01")
@@ -701,7 +724,7 @@ class CaelumM00Bull : CaelumBull
                 let user = CaelumPlayer(players[n].mo);
                 user.GetPersistentCharacterState(true).SetMainM00Flag(CaelumConstants.MAIN_M00_FLAG_BULL_DEFEATED);
                 CaelumMainM00RuloTrial.Sync(user);
-                CaelumMainM00MagicTrial.Feedback(user, "CA_M01_RULO_BULL_WON");
+                if(CaelumChapter.Read(user)==null)CaelumMainM00MagicTrial.Feedback(user, "CA_M01_RULO_BULL_WON");
             }
     }
 

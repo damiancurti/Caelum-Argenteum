@@ -558,3 +558,20 @@ include "caelum/data/atlas_layouts.mapinfo"
 gameinfo { AddEventHandlers = "CaelumAtlasHubEvents", "CaelumAtlasHabitatEvents" }
 include "caelum/data/urban_houses.mapinfo"
 gameinfo { AddEventHandlers = "CaelumWorldPropAppearance" }
+
+map CAPRE "$CA_CH_ESTATE"
+{
+    cluster = 434
+    UnFreezeSinglePlayerConversations
+    music = "CA_MUS02"
+    sky1 = "CMLMSKY", 0
+    nointermission
+}
+map CALANUS "$CA_CH_RUINS"
+{
+    cluster = 434
+    UnFreezeSinglePlayerConversations
+    music = "CA_MUS02"
+    sky1 = "CMLMSKY", 0
+    nointermission
+}

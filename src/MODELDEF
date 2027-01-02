@@ -4873,3 +4873,6 @@ Model CaelumBarricadeVisual
 #include "caelum/data/folktales.modeldef"
 #include "caelum/data/world_mineral_pickups.modeldef"
 #include "caelum/data/inventory_lock_tools.modeldef"
+
+#include "caelum/data/chapter.modeldef"
+#include "caelum/data/chapter_arms.modeldef"

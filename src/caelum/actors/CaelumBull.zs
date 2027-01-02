@@ -14,7 +14,8 @@ class CaelumBull : CaelumCombatActor
     {
         // Revisión visual idempotente: no altera estados, salud ni recursos.
         if(BullModelRevision<1)BullModelRevision=1;
-        if(!CaelumBullModelBody.Enabled() || (health<=0 && CaelumCorpseArchive.Suspended(self)))
+        if(self is "CaelumChapterBeast" || (self is "CaelumM00Bull" && CaelumChapter.Active()!=null)
+            || !CaelumBullModelBody.Enabled() || (health<=0 && CaelumCorpseArchive.Suspended(self)))
         {
             if(BullModel!=null)BullModel.ReleaseOwner();
             return;

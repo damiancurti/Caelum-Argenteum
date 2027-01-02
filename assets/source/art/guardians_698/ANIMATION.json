@@ -963,11 +963,11 @@
   "source_sha256": {
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/07_yasi_yatere.png": "55aae2de72a91d55d946661ef249883a25fd05e548305a1ae80b50b1ec957845",
     "assets/source/bestiary_453/imagenes/03_Duendes_demonios/11_yastay.png": "0be77caebce561fff1b6a11ab22d19b28195330cfe7672b77c23a6d8bd04bb45",
-    "src/caelum/actors/CaelumFolkloreCharacters.zs": "d1fe9b6dcf96cd2e03878f5a65474294267dedc846233b074c84ae29490bafe9",
+    "src/caelum/actors/CaelumFolkloreCharacters.zs": "aa4fcf7b25d21f10e0f7662745960f10339020014300fb89acb28c5796d4ae87",
     "assets/bestiary/BEHAVIOR.json": "a017c151836f6df1934be6762e708e0759101c0daa8e2b77bb61bbfcb77e7576",
     "assets/bestiary/CATALOGUE.json": "0268ef0c0c108b3bb8f517231b44a82281f3218fba45462740b66f8bfed38911",
     "assets/source/art/duendes_690/mikilo.json": "06e520256e6d5a7e235fbed758c051eae6bf9ea2b2b330f0774ffb71412c7e5d",
-    "assets/source/art/duendes_690/ANIMATION.json": "d767657607729612541601d5ca23ee5deb3e31c8efb3543741910b2561387a9a",
+    "assets/source/art/duendes_690/ANIMATION.json": "b8a7eef5bd581d52e54a3323b030ee35cb3f6a0a9c564d15ddb5db4fa629af7c",
     "assets/generators/generate_pombero_model.py": "d5594c5a8dfc3e6e6144479ff635757bfebbd887043d7f4030fbb89c844d0be2",
     "assets/generators/generate_nahuelito_model.py": "487e5e84f5739620a77ee83892b949e260df62e6298119dd1f748a4946342281",
     "assets/source/art/guardians_698/materials-PROMPT.json": "62a633f54a156e486d6a5a989d9d6ef14441384188b60342bc4d8d7c5296b8e1",

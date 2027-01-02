@@ -1880,7 +1880,7 @@
     "src/models/caelum/inventory/weapon_components/metals.png": "563d339e5309b725608c5470cc53abf902a30075859e44bb3793acb2cb3f1291",
     "src/models/caelum/inventory/magic_bases/materials.png": "10a848f89f7efd32cbf2b4ca9fe3c96a5ad4dd09079d19b80c878565f7d91041",
     "src/models/caelum/inventory/effigies/wood.png": "c186cefb3af13d75886ff2fb201687465665f6d4e1b05052b90bf053423a2fc1",
-    "src/caelum/equipment/CaelumEquipmentPickups.zs": "d535327955badbd83646feef356dbe99edeb11cf6eecaeabb9e06edfc9bf028c",
+    "src/caelum/equipment/CaelumEquipmentPickups.zs": "0d250f719254f769e1d07b81c6a7603db408126d977fa331a1c8d25519994f5e",
     "src/caelum/world/CaelumSecretPassage.zs": "93ea9d818194830719027edc43f05dbfcf04306ba3a93073bd53b6bcf18cb247",
     "src/caelum/quests/CaelumMainM00RonnieTrial.zs": "069883e1d45396a0669b2a878a73f25211cf5d6a22f1117e1df69815ac76021d",
     "src/caelum/data/CaelumSupportImplementData.zs": "a4b0381a2bf2f7ada432c44d81d6c987307a89172c5ce7b240486e8bbe406ad6",

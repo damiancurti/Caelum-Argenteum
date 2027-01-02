@@ -510,8 +510,7 @@ class CaelumAbsentCombatant : Object play
             || CaelumTelekinesisRules.Held(Body))return;
         let boss=CaelumZupayColossus(Body);
         let entry=Body.SiegeCombatant;
-        bool wounded=boss!=null && boss.IsRetreatBoss()
-            && double(Body.health)/Max(1,Body.CombatMaximumHealth)<=CaelumConstants.HEALTH_WOUNDED_THRESHOLD;
+        bool wounded=boss!=null && boss.ShouldRetreat();
         if(wounded || (entry!=null && entry.Withdrawing))
         {
             Retreated=true;if(boss!=null)boss.SewerFleeing=true;

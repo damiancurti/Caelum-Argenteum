@@ -12,6 +12,14 @@ class CaelumPortCommander : CaelumZupayColossus
 
     override bool IsSewerBoss() { return false; }
 
+    override bool ShouldRetreat()
+    {
+        let port=SiegeCombatant!=null?CaelumPortSiege(SiegeCombatant.Encounter):null;
+        if(port==null || !port.ChapterSiege)return Super.ShouldRetreat();
+        // La victoria necesita una retirada física. Una herida no la inicia.
+        return IsRetreatBoss() && port.ArmyBroken;
+    }
+
     override bool IsRetreatBoss()
     {
         return SiegeCombatant != null && SiegeCombatant.Encounter != null
@@ -76,6 +84,24 @@ class CaelumPortSiege : CaelumSiegeEncounter
     int TargetingRevision;
     // Sólo la revisión geométrica 3 tiene fase de paz y viviendas.
     bool SiegeStarted;
+    bool ChapterSiege,ArmyBroken;
+
+    void CheckChapterArmy()
+    {
+        if(!ChapterSiege || ArmyBroken || !RosterSealed || Boss==null || Victory)return;
+        if(Reinforcements!=null && Reinforcements.Enabled
+            && (Reinforcements.Remaining>0 || Reinforcements.Pending>0))return;
+        // El registro del encuentro incluye las dotaciones y las reservas desplegadas.
+        for(int i=0;i<Machines.Size();i++)
+            if(Machines[i]==null || !Machines[i].ObjectiveNeutralized())return;
+        for(int i=0;i<Attackers.Size();i++)
+        {
+            let entry=Attackers[i];
+            if(entry==null || entry==Boss || entry.ConfirmedDead || entry.Exited)continue;
+            if(entry.Body==null || (entry.Body.health>0 && !entry.Body.bFriendly))return;
+        }
+        ArmyBroken=true;
+    }
     bool SubcaptainCreated;
     CaelumCompanionSubcaptain Subcaptain;
     CaelumMilitaryCommand Military;
@@ -337,6 +363,8 @@ class CaelumPortSiege : CaelumSiegeEncounter
         if(Director!=null)Director.ObserveStart(civil>=0?civil:CaelumBattleDirector.CivilNow(self));
         if(separateHomes)CaelumHouseResidents.Get(true).BeginDeployment(self,civil);
         let commander=CaelumPortCommander(Spawn("CaelumPortCommander",CaelumPortData.BossPosition()));
+        ChapterSiege=CaelumChapter.Active()!=null && level.MapName=="MAP03";
+        if(ChapterSiege && commander!=null)commander.bBuddha=true;
         Boss=RegisterAttacker(commander);Boss.Lane=NearestLaneAt(commander.Pos);Boss.ExitNode=Exits[Boss.Lane];
         if(slots!=null)slots.Raiders++;
         if(revised)CaelumBarracasMarch.Pending(Boss);
@@ -967,15 +995,17 @@ class CaelumPortSiege : CaelumSiegeEncounter
         CaelumBattleConsequences.Calendar(user);
         let agenda=CaelumScheduleState.Get(user,true);if(agenda==null)return;
         bool lost=Director!=null && Director.Defeated && !Victory;
+        bool revised=CaelumChapter.Read(user)!=null;
+        String attackTitle=revised?"CA_CH_17_0":"CA_PORT_OBJECTIVES";
         if(CaelumCityData.Enabled() && !Victory && !lost)
         {
-            let scheduled=agenda.Add("port16_siege_start",CaelumScheduleRules.SIEGE,"CA_PORT_OBJECTIVES","MAP03",
+            let scheduled=agenda.Add("port16_siege_start",CaelumScheduleRules.SIEGE,attackTitle,"MAP03",
                 CaelumCityWorld.SiegeDay(),CaelumCityData.SIEGE_HOUR*CaelumWorldClock.TicsPerHour(),0,1,"port16_siege");
             if(scheduled!=null)scheduled.Value=1;
             CaelumScheduleState.Sync(user);return;
         }
         String key=lost?"port447_siege_defeat":Victory ? "port16_siege_end" : "port16_siege_start";
-        String title=lost?"CA_BATTLE_DEFEAT":Victory ? "CA_PORT_AFTER" : "CA_PORT_OBJECTIVES";
+        String title=lost?"CA_BATTLE_DEFEAT":Victory ? (revised?"CA_CH_18_0":"CA_PORT_AFTER") : attackTitle;
         if(lost && actualCivil<0)actualCivil=Director.DefeatCivil;
         if(agenda.FindKey(key)!=null)return;
         CaelumScheduledEvent e;
@@ -1097,6 +1127,17 @@ class CaelumPortCompletion : Actor
         let user=CaelumPlayer(activator);let port=CaelumPortSiege.Get();
         if(user==null || !CaelumUseGeometry.AimedAt(user,self))return false;
         let record=user.GetPersistentCharacterState(false);
+        let chapter=CaelumChapter.Read(user);
+        if(chapter!=null)
+        {
+            if(port!=null && port.Victory && !chapter.Completed)
+            {
+                chapter.Returned=false;
+                chapter.Change(user,CaelumChapterData.VICTORY);
+            }
+            else CaelumNotifications.Notify(user,StringTable.Localize(chapter.Completed?"CA_CH_21_0":"CA_CH_17_0",false));
+            return true;
+        }
         bool ready=port!=null && port.Victory && record!=null && record.HasTarotCard(CaelumConstants.TAROT_WANDS_KNIGHT);
         CaelumNotifications.Notify(user,StringTable.Localize(ready ? "CA_PORT_END" : "CA_PORT_OBJECTIVES",false));
         if(ready && !Complete){Complete=true;S_ChangeMusic("CA_MUS01");}

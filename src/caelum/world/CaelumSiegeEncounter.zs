@@ -227,6 +227,13 @@ class CaelumSiegeEncounter : Actor
             if (Machines[i] == null) return; // Ausencia no implica neutralización.
             if (Machines[i].ObjectiveNeutralized()) NeutralizedCount++;
         }
+        let port=CaelumPortSiege(self);
+        if(port!=null && port.ChapterSiege)
+        {
+            if(NeutralizedCount==12 && (summarized || level.time%CaelumPortData.COMMAND_UPDATE_TICS==0))
+                port.CheckChapterArmy();
+            if(!port.ArmyBroken || !BossRetreated)return;
+        }
         if (NeutralizedCount != 12 || !BossDefeated()) return;
         Victory = true; VictoryCount++;
         for (int i = 0; i < Attackers.Size(); i++)

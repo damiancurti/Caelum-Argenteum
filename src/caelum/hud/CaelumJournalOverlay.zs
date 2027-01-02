@@ -405,6 +405,8 @@ class CaelumJournalOverlay : EventHandler
 
     ui String GetQuestDetailText(CaelumPlayer localPlayer, int questId)
     {
+        if(CaelumChapter.Read(localPlayer)!=null && (questId==CaelumConstants.QUEST_MAIN_M00_THE_FOOL
+            || questId==CaelumConstants.QUEST_PORT_SIEGE))return CaelumQuestTrackingView.Objective(localPlayer,questId);
         if (CaelumPortQuestData.Defined(questId)) return CaelumPortQuestView.Detail(localPlayer,questId);
         if (questId == CaelumConstants.QUEST_GUARD_CAPTAIN || questId == CaelumConstants.QUEST_SEWERS)
             return CaelumQuestTrackingView.Objective(localPlayer,questId);
@@ -1606,7 +1608,8 @@ class CaelumJournalOverlay : EventHandler
                 );
                 DrawTextLine(SmallFont, Font.CR_WHITE, 64, 154,
                     QuestClassification(localPlayer, questId));
-                if (questId >= CaelumConstants.QUEST_SEWERS)
+                if (questId >= CaelumConstants.QUEST_SEWERS
+                    || (questId==CaelumConstants.QUEST_MAIN_M00_THE_FOOL && CaelumChapter.Read(localPlayer)!=null))
                 {
                     let lines = SmallFont.BreakLines(GetQuestDetailText(localPlayer, questId), 512);
                     for (int row = 0; row < Min(7, lines.Count()); row++)

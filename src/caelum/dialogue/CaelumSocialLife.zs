@@ -287,6 +287,7 @@ class CaelumSocialWorld : Object play
     }
     static bool FreeTable(CaelumDiningTable t)
     {
+        if(level.MapName=="CAPRE")return false;
         if(t==null || t.bDestroyed || t.LayoutSlot<=0 || t.SeatCount()<CaelumDailyRules.MinChairs)return false;
         int free=0;
         for(int i=0;i<t.SeatCount();i++)if(t.Chairs[i]!=null && t.Chairs[i].Occupant==null)free++;

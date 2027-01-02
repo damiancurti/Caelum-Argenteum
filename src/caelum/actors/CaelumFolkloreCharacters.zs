@@ -298,6 +298,10 @@ class CaelumPalomo : CaelumInteractiveFolkloreActor
 
     override void Tick()
     {
+        if(level.MapName=="MAP01" && CaelumChapter.Active()!=null)
+        {
+            bInvisible=true;bSolid=false;bShootable=false;return;
+        }
         if(CaelumRedemption.Pending(self))return;
         Super.Tick();
         // Al cargar un cuerpo antiguo, el sprite guardado puede seguir de pie.
@@ -696,6 +700,11 @@ class CaelumZupayColossus : CaelumFolkloreCombatActor
     virtual bool IsSewerBoss() { return level.MapName == "MAP02" && tid == 43799; }
 
     virtual bool IsRetreatBoss() { return IsSewerBoss(); }
+    virtual bool ShouldRetreat()
+    {
+        return IsRetreatBoss() && health>0 && CombatMaximumHealth>0
+            && double(health)/CombatMaximumHealth<=CaelumConstants.HEALTH_WOUNDED_THRESHOLD;
+    }
     virtual vector3 EscapePosition()
     {
         if(CaelumMazeLayout.IsRedesigned())return CaelumMazeLayout6.BossEscapePosition();
@@ -740,8 +749,7 @@ class CaelumZupayColossus : CaelumFolkloreCombatActor
                 return;
             }
         }
-        if (!CaelumRedemption.PreviouslyRaised(self) && IsRetreatBoss() && health > 0 && CombatMaximumHealth > 0
-            && double(health) / CombatMaximumHealth <= CaelumConstants.HEALTH_WOUNDED_THRESHOLD)
+        if (!CaelumRedemption.PreviouslyRaised(self) && ShouldRetreat())
             SewerFleeing = true;
         if (!CaelumBolas.Restrained(self) && !CaelumTelekinesisRules.Held(self) && SewerFleeing && IsRetreatBoss() && health > 0)
         {
