@@ -299,7 +299,12 @@ class CaelumCardDuel : Inventory
         if(operation==CaelumTrucazoRules.NPC_STEP || operation==CaelumTrucazoRules.BEGIN
             || operation==CaelumTrucoRules.TOGGLE_FLOR)return false;
         bool changed=Game==GAME_TRUCO?Truco.Act(side,operation,index):Trucazo.Act(side,operation,index);
-        if(changed)AdvanceSerial();
+        if(changed)
+        {
+            if(operation==(Game==GAME_TRUCO?CaelumTrucoRules.PLAY_CARD:CaelumTrucazoRules.PLAY_CARD))
+                CaelumPlayableSocial.Start(user,CaelumGestures.G_CARDS);
+            AdvanceSerial();
+        }
         return changed;
     }
     bool DispatchAdvanced(CaelumPlayer user,int operation,int argument,int expectedSerial)
@@ -314,7 +319,13 @@ class CaelumCardDuel : Inventory
             if(Finished() && AllClosed())Release();return true;
         }
         if(Suspended || Paused || !AllSeated())return false;
-        bool changed=Advanced.Act(side,operation,argument);if(changed){SettleResults();AdvanceSerial();}return changed;
+        bool changed=Advanced.Act(side,operation,argument);
+        if(changed)
+        {
+            if(operation==CaelumTrucazoRules.PLAY_CARD)CaelumPlayableSocial.Start(user,CaelumGestures.G_CARDS);
+            SettleResults();AdvanceSerial();
+        }
+        return changed;
     }
     void SettleResults()
     {

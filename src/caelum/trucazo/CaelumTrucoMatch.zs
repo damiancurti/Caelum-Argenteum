@@ -357,7 +357,9 @@ class CaelumTrucoMatch : Inventory
         }
         if(operation==CaelumTrucoRules.BEGIN && !CaelumTarotService.HasPhysicalDeck(CaelumPlayer(Owner)))
         {CaelumTarotService.Feedback(CaelumPlayer(Owner),"CA_TC_NEED_DECK");Serial++;return;}
-        if(operation==CaelumTrucoRules.NPC_STEP)NPCAction();else Act(0,operation,index);
+        if(operation==CaelumTrucoRules.NPC_STEP)NPCAction();
+        else if(Act(0,operation,index) && operation==CaelumTrucoRules.PLAY_CARD)
+            CaelumPlayableSocial.Start(CaelumPlayer(Owner),CaelumGestures.G_CARDS);
         // Aun el rechazo confirma recepción: el menú puede corregir su orden
         // sin quedar esperando una revisión que nunca llegará. No usa azar.
         Serial++;

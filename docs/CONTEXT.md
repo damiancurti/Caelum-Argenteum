@@ -1,10 +1,10 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
 
 Art reviews passed 2027-01-02 (5.18.133–144). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
-Pending: social life, Mikilo, pipe, evasion and spin.
+Pending: social life, Mikilo, pipe, evasion, spin and playable gestures (#1195).
 
 5.18.120 accepted 2026-12-24: CA1133-01, CA1135-01, CA1141-01 and CA1143-01.
 

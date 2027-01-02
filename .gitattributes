@@ -1794,3 +1794,9 @@ src/fonts/caelumpress/font.inf text eol=lf
 /src/caelum/data/folktales*.modeldef text eol=lf
 /src/caelum/data/pipe.modeldef text eol=lf
 /src/graphics/caelum/icons/pipe*.png binary
+
+# Playable social bindings and isolated regression checks (#1195).
+/assets/validation_1195/** text eol=lf
+/assets/generators/build_playable_social.py text eol=lf
+/src/caelum/data/playable_social.gldefs text eol=lf
+/src/shaders/chapter/social*.fp text eol=lf

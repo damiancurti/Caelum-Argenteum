@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
+
+## 5.18.146 - Playable social gestures (#1195)
+
+The author requested completion of the social animation set for the new playable bodies after #1194. The chapter now presents the 14 player forms and the playable captain through the shared social motion. It also provides a bilingual gesture menu.
+
+The generator reproduced all 46 outputs byte for byte. Project validation and dialogue index checks passed. The independent package matched all 66 affected runtime files, and the delivery passed all 28 file checks. The [assisted GZDoom 4.14.2 test](../assets/validation_1195/review.py) runs on a private Windows desktop at 5% volume. It supplies a disposable profile, scripted poses, furniture, a pipe, a conversation state and a Chinchón turn. The 840 checks cover 15 bodies in two postures, 26 cues including rest and two folded-arm variants. The standing table strike must be refused. The test checks sample selection, props and equipped item IDs. Separate checks cover a greeting, a reply inside and outside conversation, valid and stale card requests, a walking sample, attack interruption, camera recovery after travel and a save reloaded during a celebration.
+
+The visual review remains open under CA1195-01. The projection uses the study outfit during each gesture. The assisted run does not evaluate every costume, natural conversation or live multiplayer session.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 

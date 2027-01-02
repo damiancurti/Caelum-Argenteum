@@ -318,7 +318,11 @@ class CaelumHistoryConversationMenu : ConversationMenu
         if(key!=MKEY_Enter)return Super.MenuEvent(key,fromcontroller);
         int selected=SelectedNativeReply();
         if(selected==-1)return true;
-        if(selected<=AUTHORED){FollowBranch(AUTHORED-selected);return true;}
+        if(selected<=AUTHORED)
+        {
+            EventHandler.SendNetworkEvent("ca_reply_pose",CaelumGestures.G_TALK);
+            FollowBranch(AUTHORED-selected);return true;
+        }
         if(AuthoredPage>0)
         {
             if(selected==MORE){PageOffset=NextOffset;DrawBranch();}
@@ -340,6 +344,9 @@ class CaelumHistoryConversationMenu : ConversationMenu
         for(int i=0;i<selected && reply!=null;i++)reply=reply.Next;
         if(reply!=null)
         {
+            String words=reply.Reply;
+            if(words.Left(1)=="$")words=StringTable.Localize(words.Mid(1),false);
+            EventHandler.SendNetworkEvent("ca_reply_pose",CaelumDailyRules.Infer(words));
             int id=CaelumDialogueHistoryData.Find(mCurNode.Dialogue,reply.Reply);
             if(id>=0)EventHandler.SendNetworkEvent("ca_dialogue_seen",id);
         }

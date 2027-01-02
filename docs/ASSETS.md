@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
+
+## 5.18.146 - Playable social gestures (#1195)
+
+The [social binding generator](../assets/generators/build_playable_social.py) reads the 14 paired playable identities and Domingo from the #1186 actor archives. Run it after the #1170 cast generator, with the same dependencies. The --check switch compares its output byte for byte. The body and clothing follow the existing social skeleton, including the alternative right arm for longer reaches. The common hand attachments carry the articulated fingers, cards and pipe. The weapon and shield from the rehearsal do not follow the palms. Skin materials reuse the original Caelum swatches.
+
+The gestures use the existing 26 cue IDs including rest, two additional crossed-arm head variations and the standing, seated and walking samples. The social projection uses the revised body for the selected form, with its study outfit. Character creation details and equipped armor remain on the underlying gameplay model. The projection ends when the gesture ends. No extra animation clock or duplicate movement bank is needed.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 

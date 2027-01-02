@@ -41,6 +41,7 @@ class CaelumChapterView : Object ui
         // El objetivo sigue en el Diario. La cartela deja libre la vista al pelear.
         if(!c.Dialog() && !c.Returned && c.Step>=CaelumChapterData.GUIDES && c.Step<=CaelumChapterData.SIEGE
             && level.time>=c.HintUntil)return;
+        if(user.SocialVisual!=null && user.SocialVisual.Portrait!=null)return;
         String title=Text(String.Format("CA_CH_HEAD_%d",c.Step));
         String hint="";
         if(c.Step==CaelumChapterData.QUIZ || c.Step==CaelumChapterData.PRACTICE)

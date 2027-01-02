@@ -23,6 +23,11 @@ ListMenu "MainMenu"
     TextItem "$CA_MENU_QUIT", "s", "CaelumExitMenu"
 }
 
+ListMenu "CaelumSocialMenu"
+{
+    Class "CaelumSocialMenu"
+}
+
 ListMenu "CaelumCreditsMenu"
 {
     Class "CaelumCreditsMenu"
@@ -57,6 +62,7 @@ ListMenu "CaelumSinglePlayerMenu"
     TextItem "$CA_NAV_TITLE", "e", "CaelumNavigationMenu"
     TextItem "$CA_NOTE_TITLE", "m", "CaelumMapNoteMenu"
     TextItem "$CA_TC3_ACCOUNT", "t", "CaelumTrucazoAccountMenu"
+    TextItem "$CA_PS_TITLE", "s", "CaelumSocialMenu"
 }
 
 ListMenu "CaelumMultiplayerMenu"
@@ -67,6 +73,7 @@ ListMenu "CaelumMultiplayerMenu"
     TextItem "$CA_ARENA_TITLE", "c", "CaelumArenaMenu"
     TextItem "$CA_MATCH_STANDINGS", "p", "CaelumStandaloneScoreMenu"
     TextItem "$CA_TC3_ACCOUNT", "t", "CaelumTrucazoAccountMenu"
+    TextItem "$CA_PS_TITLE", "s", "CaelumSocialMenu"
 }
 
 OptionValue "CaelumMatchRoles" { 0, "$CA_MATCH_HOST" 1, "$CA_MATCH_JOIN" }

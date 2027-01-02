@@ -42,3 +42,11 @@ Prerequisites: A fresh solo campaign and an independent copy of an older save. K
 3. Try leaving with no rescues and no rematch. In a separate run rescue each captive and compare the meeting, Limbo and prison. Inspect the Ace and the optional fight.
 4. Check the city, guest access, calendar, siege and Zupay’s withdrawal. Visit Lanús and speak with Palomo. Save and reload at the transitions. Compare the older save.
 Expected: Only the basic lesson is skippable by the quiz. The guard retains memory, the delegates do not recognize the guard in prison and the epilogue plays once. Older saves retain their objective gates.
+
+CA1195-01 | 5.18.146 | #1195 | Playable social gestures
+Prerequisites: Use a disposable character and the new prologue for Domingo. Enable 3D models. Keep the original profile and any old save separately.
+1. During Domingo's practice, open Single Player > Social gestures. Wave, clap and return to rest. Confirm that the tutorial resumes with the captain and no duplicate body.
+2. Repeat on the player forms. Check a nod or shake immediately after folding the arms, walking while gesturing and interrupting with an attack.
+3. Compare a seated table strike, a real card turn, a greeting, a dialogue reply and smoking from inventory. Try the strike away from a table and the pipe without the item.
+4. Check a save, reload and travel. Verify camera, inventory, armor and controls after the gesture.
+Expected: The shared social actions follow the appropriate body and posture. A blocked action cannot create an item or alter a game. Equipment and control return when the gesture ends.

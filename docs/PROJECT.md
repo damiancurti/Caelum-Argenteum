@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
+
+## 5.18.146 - Playable social gestures (#1195)
+
+The revised playable cast now uses the common social animation bank in the campaign. See SYSTEMS for controls and ASSETS for the model binding. CA1195-01 is pending.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 
