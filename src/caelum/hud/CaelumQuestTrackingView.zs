@@ -7,6 +7,17 @@ class CaelumQuestTrackingView : Object ui
         if(user==null || quest<0 || quest>=CaelumConstants.QUEST_DEFINED_COUNT
             || user.JournalQuestState[quest]==CaelumConstants.QUEST_STATE_UNDISCOVERED)return "";
         String key;
+        let chapter=CaelumChapter.Read(user);
+        if(chapter!=null)
+        {
+            if(quest==CaelumConstants.QUEST_MAIN_M00_THE_FOOL)
+                return chapter.Step>=CaelumChapterData.SEWER?CaelumChapterView.Text("CA_CH_MANSION_DONE"):CaelumChapterView.Objective(user);
+            if(quest==CaelumConstants.QUEST_SEWERS)
+                return CaelumChapterView.Text(chapter.Step>=CaelumChapterData.SHELTER?"CA_CH_SEWER_DONE":"CA_CH_14_0");
+            if(quest==CaelumConstants.QUEST_PORT_SIEGE)
+                return CaelumChapterView.Text(chapter.Completed?"CA_CH_21_0":chapter.Returned?"CA_CH_LANUS":
+                    chapter.Step>=CaelumChapterData.VICTORY?"CA_CH_18_0":"CA_CH_17_0");
+        }
         if(CaelumPortQuestData.Defined(quest))return CaelumPortQuestView.Objective(user,quest);
         if(quest==CaelumConstants.QUEST_MAIN_M00_THE_FOOL)
             key=CaelumJournalOverlay.GetQuestDetailStageKey(user,quest);

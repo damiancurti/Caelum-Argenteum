@@ -1,6 +1,16 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+2027-01-02. The author requested implementation of the revised prologue after approving the isolated art studies. The new solo route uses the earlier campaign maps and two earthly estate scenes. The old quest path remains for existing saves. The actor and weapon studies supplied the reduced in-game geometry. CA1170-01 awaits author review.
+
+The two generators reproduced all 216 generated assets and definitions byte for byte. The source records for the inventory and regional art were refreshed after changes to their shared actor classes. The map catalogue now includes both estate scenes. Tests use GZDoom 4.14.2 on a private Windows desktop at 5% volume. [Assisted rehearsals](../assets/validation_1170/review.py) use a disposable character, input events, scripted positioning, forced damage, capture setup and simulated battle outcomes. They exercise the lesson, a failed and perfect quiz, the warning, the meeting and the fall, the actual silver key, Box, deck and return gate, four independent extraction records, the optional rematch and bypass, guest access and the one-time epilogue. A separate small roster tests the commander against active engines, personnel, reserves and a pending wave. It confirms the retreat event explicitly. A saved quiz resumed at the correct question. A MAP01 save produced by 5.18.132 loaded and saved again with no new chapter record. The 99 compared fields covering main quest, profile and prisoner progress were unchanged. This covers an early save only.
+
+The independent review build contains 64,068 packaged members. All 251 changed game files matched the working source byte for byte, and all 28 delivery checksums matched. The IPK3 SHA-256 is `6579fe80f50c5f14de67c8597fa7042b81fb04d387ae7095d3581542cdbee7b7`. Run `python -B assets/validation_1170/review.py <path-to-ipk3>` with both companion packs in the same directory to reproduce the assisted checks. Use a new solo character for manual review.
+
+These checks do not establish an unassisted playthrough, route finding for each escort, full occupation recovery or live siege performance. New dialogue uses localized text. The chapter reuses the current first-person equipment and does not import external game assets. CA1170-01 remains separate from the accepted art studies.
 
 ## 5.18.144 - New weapon models and fitted hands (#1192)
 

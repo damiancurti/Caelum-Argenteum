@@ -1,0 +1,675 @@
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w0.iqm"
+    Skin 0 "w0_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW00 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w0.iqm"
+    Skin 0 "w0_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW00 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w0.iqm"
+    Skin 0 "w0_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW00 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w1.iqm"
+    Skin 0 "w1_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW01 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w1.iqm"
+    Skin 0 "w1_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW01 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w1.iqm"
+    Skin 0 "w1_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW01 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w2.iqm"
+    Skin 0 "w2_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW02 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w2.iqm"
+    Skin 0 "w2_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW02 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w2.iqm"
+    Skin 0 "w2_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW02 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w3.iqm"
+    Skin 0 "w3_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW03 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w3.iqm"
+    Skin 0 "w3_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW03 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w3.iqm"
+    Skin 0 "w3_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW03 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w4.iqm"
+    Skin 0 "w4_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW04 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w4.iqm"
+    Skin 0 "w4_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW04 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w4.iqm"
+    Skin 0 "w4_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW04 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w5.iqm"
+    Skin 0 "w5_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW05 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w5.iqm"
+    Skin 0 "w5_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW05 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w5.iqm"
+    Skin 0 "w5_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW05 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w6.iqm"
+    Skin 0 "w6_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW06 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w6.iqm"
+    Skin 0 "w6_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW06 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w6.iqm"
+    Skin 0 "w6_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW06 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w7.iqm"
+    Skin 0 "w7_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW07 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w7.iqm"
+    Skin 0 "w7_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW07 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w7.iqm"
+    Skin 0 "w7_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW07 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w8.iqm"
+    Skin 0 "w8_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW08 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w8.iqm"
+    Skin 0 "w8_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW08 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w8.iqm"
+    Skin 0 "w8_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW08 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w9.iqm"
+    Skin 0 "w9_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW09 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w9.iqm"
+    Skin 0 "w9_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW09 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w9.iqm"
+    Skin 0 "w9_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW09 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w10.iqm"
+    Skin 0 "w10_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW10 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w10.iqm"
+    Skin 0 "w10_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW10 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w10.iqm"
+    Skin 0 "w10_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW10 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w11.iqm"
+    Skin 0 "w11_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW11 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w11.iqm"
+    Skin 0 "w11_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW11 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w11.iqm"
+    Skin 0 "w11_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW11 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w12.iqm"
+    Skin 0 "w12_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW12 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w12.iqm"
+    Skin 0 "w12_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW12 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w12.iqm"
+    Skin 0 "w12_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW12 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w13.iqm"
+    Skin 0 "w13_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW13 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w13.iqm"
+    Skin 0 "w13_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW13 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w13.iqm"
+    Skin 0 "w13_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW13 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w14.iqm"
+    Skin 0 "w14_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW14 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w14.iqm"
+    Skin 0 "w14_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW14 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w14.iqm"
+    Skin 0 "w14_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW14 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w15.iqm"
+    Skin 0 "w15_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW15 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w15.iqm"
+    Skin 0 "w15_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW15 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w15.iqm"
+    Skin 0 "w15_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW15 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w16.iqm"
+    Skin 0 "w16_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW16 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w16.iqm"
+    Skin 0 "w16_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW16 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w16.iqm"
+    Skin 0 "w16_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW16 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w17.iqm"
+    Skin 0 "w17_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW17 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w17.iqm"
+    Skin 0 "w17_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW17 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w17.iqm"
+    Skin 0 "w17_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW17 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w18.iqm"
+    Skin 0 "w18_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW18 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w18.iqm"
+    Skin 0 "w18_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW18 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w18.iqm"
+    Skin 0 "w18_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW18 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w19.iqm"
+    Skin 0 "w19_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW19 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w19.iqm"
+    Skin 0 "w19_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW19 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w19.iqm"
+    Skin 0 "w19_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW19 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w20.iqm"
+    Skin 0 "w20_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW20 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w21.iqm"
+    Skin 0 "w21_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW21 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w22.iqm"
+    Skin 0 "w22_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW22 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w23.iqm"
+    Skin 0 "w23_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW23 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w23.iqm"
+    Skin 0 "w23_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW23 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w23.iqm"
+    Skin 0 "w23_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW23 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w24.iqm"
+    Skin 0 "w24_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW24 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w24.iqm"
+    Skin 0 "w24_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW24 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w24.iqm"
+    Skin 0 "w24_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW24 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w25.iqm"
+    Skin 0 "w25_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW25 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w25.iqm"
+    Skin 0 "w25_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW25 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w25.iqm"
+    Skin 0 "w25_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW25 C 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w26.iqm"
+    Skin 0 "w26_0.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW26 A 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w26.iqm"
+    Skin 0 "w26_1.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW26 B 0 0
+}
+Model CaelumWeaponPickup
+{
+    Path "models/caelum/chapter"
+    Model 0 "w26.iqm"
+    Skin 0 "w26_2.png"
+    DontCullBackFaces
+    Scale 0.34 0.34 0.34
+    FrameIndex QW26 C 0 0
+}

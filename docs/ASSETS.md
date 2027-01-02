@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+[Estate and actor builder](../assets/generators/build_prologue_cast.py) derives CAPRE and CALANUS from MAP01, retains the player starts and rebuilds the damaged finishes and partially collapsed upper roof in the ruins. Broken masonry and joists are generated as two nonblocking surfaces using the mansion's existing CMST03 and CMWD03 textures. The meshes use the #1186–1190 Caelum archives, #1177 swatches and #1182 IQM encoder. Simplification is per joint and swatch. The nine exports cover the captain, four delegates, Palomo, Minotaur, Zupay and Mandinga. [Weapon builder](../assets/generators/build_prologue_arms.py) isolates the #1192 weapon geometry in its rest pose, projects it onto its broad face and builds the 75 material variants for all 27 ground models. Rebuild in that order with the retained source archives, NumPy, SciPy and fast-simplification 0.2.0. Existing first-person animations and the wider roster remain separate. No commercial RPG files were used.
 
 ## 5.18.144 - New weapon models and fitted hands (#1192)
 

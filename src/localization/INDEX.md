@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `8f694e1d2b04f64258752eb65a55c7abe4c85952f9d11ac959a3f9d692d33a15`. Locations include every definition; the last one per language wins.
+SHA-256: `a539434ed4d67546bba808a17016c1434e3bd0ea14cdcf08de082fd06071e8fc`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -47,6 +47,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_CARAVAN | 18 | CA_CARAVAN_BACK | CA_CARAVAN_WORLD_HELP |
 | CA_CARD | 20 | CA_CARD_ACCEPTED | CA_CARD_WITH_FLOR |
 | CA_CAST | 4 | CA_CAST_STATE_COMPLETED | CA_CAST_STATE_PREPARING |
+| CA_CH | 103 | CA_CH_10_0 | CA_CH_ZUPAY |
 | CA_CHARACTER | 10 | CA_CHARACTER_EVASION | CA_CHARACTER_THERMAL |
 | CA_CHART | 34 | CA_CHART_ARROWS | CA_CHART_ZUPAY |
 | CA_CHEMISTRY | 27 | CA_CHEMISTRY_ALCOHOL | CA_CHEMISTRY_WATER |

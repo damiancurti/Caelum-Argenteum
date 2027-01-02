@@ -734,6 +734,12 @@ class CaelumWeaponPickup : CaelumEquipmentItem
     {
         int weaponType = EquipmentKind == CaelumConstants.EQUIPMENT_KIND_WEAPON
             ? ItemType : Clamp(args[0], 0, CaelumConstants.WEAPON_TYPE_COUNT - 1);
+        if(weaponType>=0 && weaponType<CaelumConstants.WEAPON_TYPE_COUNT && CaelumChapter.Active()!=null)
+        {
+            sprite=GetSpriteIndex(String.Format("QW%02d",weaponType));
+            frame=CaelumWeaponModel.IsSingleTierType(weaponType)?0:WorldFinishTier()-1;
+            return;
+        }
         int supportIndex=CaelumSupportArt.Index(weaponType);
         int legacy=CaelumSupportArt.Legacy(weaponType);
         if(legacy>=0){sprite=GetSpriteIndex(legacy==18?"CBOO":"CSTA");frame=WorldFinishFrame();return;}

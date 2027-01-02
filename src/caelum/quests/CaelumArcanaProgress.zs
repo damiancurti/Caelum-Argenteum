@@ -76,7 +76,7 @@ class CaelumArcanaProgress : Object play
     static void WorldTick()
     {
         let controller = CaelumMainM00QuestController(EventHandler.Find("CaelumMainM00QuestController"));
-        if (level.MapName == "MAP02")
+        if (level.MapName == "MAP02" && CaelumChapter.Active()==null)
         {
             // Cubre cadáveres de partidas anteriores sin confundir un borrado
             // o un actor ausente con una derrota confirmada.

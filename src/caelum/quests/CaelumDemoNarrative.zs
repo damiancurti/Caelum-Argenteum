@@ -120,6 +120,7 @@ class CaelumDemoNarrative : Object play
         CaelumSiegeIntelligence.ObservePayment(user);
         let encounter = PortEncounter();
         ObservePort(user, encounter);
+        if(CaelumChapter.Read(user)!=null)return;
         record.DemoNarrativePending |= ObservedEvents(record) & ~record.DemoNarrativeDelivered;
         let rest = CaelumRestState.Get(user);
         if (record.PalomoSleepLessonStarted && !record.PalomoSleepLessonComplete

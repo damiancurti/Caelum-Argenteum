@@ -219,7 +219,15 @@ class CaelumHousePortal : Actor
         if(user==null || user.player==null || user.health<=0 || !user.CharacterCreationComplete
             || user.FolkloreInteractionUseLatched || !CaelumUseGeometry.AimedAt(user,self))return false;
         if(!ReadyForUse())return false;
-        if(OffersProperty())
+        let chapter=CaelumChapter.Read(user);
+        if(chapter!=null && chapter.Returned && !chapter.Completed && level.MapName=="MAP03"
+            && OffersProperty() && args[0]==chapter.GuestHouse)
+        {
+            chapter.Returned=false;
+            chapter.Change(user,CaelumChapterData.VICTORY);
+            return true;
+        }
+        if(OffersProperty() && !CaelumChapter.Guest(user,args[0]))
         {
             if(!CaelumPropertySession.Open(user,self))return false;
         }

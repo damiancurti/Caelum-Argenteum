@@ -49,6 +49,7 @@ class CaelumQuestCatalogue : Object
         // ni borrar progreso antiguo para corregir su presentación.
         if(id==CaelumConstants.QUEST_MAIN_M00_THE_FOOL
             && record.QuestState[id]==CaelumConstants.QUEST_STATE_ACTIVE
+            && CaelumChapter.Read(record.Owner)==null
             && record.QuestStage[id]<=CaelumConstants.MAIN_M00_STATE_MET_PALOMO
             && !record.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_PALOMO_MET))
             return CaelumConstants.QUEST_STATE_UNDISCOVERED;
@@ -57,7 +58,9 @@ class CaelumQuestCatalogue : Object
         if (id == CaelumConstants.QUEST_SEWERS)
         {
             // La carta es evidencia admitida por #33 para guardados antiguos.
-            if (record.SewerZupayDefeated || record.HasTarotCard(CaelumConstants.TAROT_CUPS_ACE))
+            let chapter=CaelumChapter.Read(record.Owner);
+            if(chapter!=null && chapter.Step>=CaelumChapterData.SHELTER)return CaelumConstants.QUEST_STATE_COMPLETED;
+            if (chapter==null && (record.SewerZupayDefeated || record.HasTarotCard(CaelumConstants.TAROT_CUPS_ACE)))
                 return CaelumConstants.QUEST_STATE_COMPLETED;
             return record.WorldLocationVisited[CaelumWorldCatalogue.LOCATION_SEWERS]
                 ? CaelumConstants.QUEST_STATE_ACTIVE : CaelumConstants.QUEST_STATE_UNDISCOVERED;

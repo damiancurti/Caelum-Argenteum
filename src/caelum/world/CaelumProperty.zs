@@ -37,7 +37,7 @@ class CaelumPropertyRules : Object play
     static bool ResidenceAllowed(CaelumPlayer user)
     {
         int house=CaelumHouseHubData.HouseForMap(level.MapName);
-        if(!CaelumPropertyData.Offered(house))return true;
+        if(!CaelumPropertyData.Offered(house) || CaelumChapter.Guest(user,house))return true;
         let record=Find(house);return Holds(user,record) && record.Current(CaelumScheduleState.Now(user));
     }
     static bool Acquire(CaelumPlayer user,int house,bool purchase)

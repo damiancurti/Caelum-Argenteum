@@ -18,10 +18,11 @@ class CaelumMainM00Return : Object play
                 || r.QuestStage[0] == CaelumConstants.MAIN_M00_STATE_EXIT_CONFIRMED)
             && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_EXIT_READY)
             && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_THE_FOOL_CAPTURED)
-            && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_RULO_COMPLETE)
-            && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_STARTER_WEAPON_CRAFTED)
             && r.HasTarotCard(CaelumConstants.TAROT_THE_FOOL)
-            && r.MainM00StarterChosen && r.MainM00StarterWeaponId > 0
+            && (CaelumChapter.MandatoryTrialPassed(r)
+                || (r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_RULO_COMPLETE)
+                    && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_STARTER_WEAPON_CRAFTED)
+                    && r.MainM00StarterChosen && r.MainM00StarterWeaponId>0))
             && CaelumMainM00FoolCapture.HasOwnedBox(user);
     }
 
@@ -136,7 +137,7 @@ class CaelumMainM00Return : Object play
             first.AttachToOwner(user);
             CaelumNotifications.Acquired(user, first, 1);
         }
-        if (!CaelumOnboarding.PackDeparture(user)) return false;
+        if (CaelumChapter.Read(user)==null && !CaelumOnboarding.PackDeparture(user)) return false;
         for (Inventory cursor = user.Inv; cursor != null;)
         {
             Inventory next = cursor.Inv;
@@ -204,7 +205,7 @@ class CaelumMainM00Return : Object play
             user.PendingTravelWipe = 2;
             CaelumDeadTraveler.ChangeMap("MAP02", 0, CHANGELEVEL_NOINTERMISSION);
         }
-        if (level.MapName == "MAP02" && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_COMPLETE)
+        if (level.MapName == "MAP02" && CaelumChapter.Read(user)==null && r.HasMainM00Flag(CaelumConstants.MAIN_M00_FLAG_COMPLETE)
             && !r.MainM00SewerVoiceHeard && user.health > 0 && !user.HasActiveConversation())
         {
             let voice = CaelumUnknownVoiceSpeaker(Actor.Spawn("CaelumUnknownVoiceSpeaker", user.Pos, NO_REPLACE));
@@ -227,6 +228,20 @@ class CaelumM00ReturnDoor : Actor
         let user = CaelumPlayer(activator);
         if (!CaelumMainM00Return.CanApproach(user, self) || bInConversation
             || user.HasActiveConversation()) return false;
+        if(CaelumChapter.Read(user)!=null)
+        {
+            if(user.CraftingTaskActive)return false;
+            let r=user.GetPersistentCharacterState(false);
+            if(r==null || r.QuestStage[0]!=CaelumConstants.MAIN_M00_STATE_FOOL_CAPTURED)return false;
+            r.QuestStage[0]=CaelumConstants.MAIN_M00_STATE_EXIT_CONFIRMED;
+            r.SetMainM00Flag(CaelumConstants.MAIN_M00_FLAG_EXIT_CONFIRMED);
+            r.MainM00ReturnTics=CaelumMainM00Return.FADE_TICS;
+            r.MainM00ReturnOwnsFreeze=(user.player.cheats&CF_TOTALLYFROZEN)==0;
+            user.player.cheats|=CF_TOTALLYFROZEN;
+            user.Vel=(0,0,0);
+            user.PersistCharacterState();
+            return true;
+        }
         user.CloseCraftingStationSession(); user.SetCraftingJournalState(false);
         user.EquipmentMenuOpen = false;
         Level.ExecuteSpecial(CaelumConstants.GZDOOM_THING_SET_CONVERSATION_SPECIAL,

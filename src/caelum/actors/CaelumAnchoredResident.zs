@@ -656,6 +656,8 @@ class CaelumAnchoredResident : CaelumCombatActor abstract
         traveler.FolkloreInteractionUseLatched = true;
         traveler.FolkloreInteractionReleaseGuardTics = 0;
         if (RuloPartyMode == 1 || RuloPartyMode == 2) return true;
+        let chapter=CaelumChapter.Read(traveler);
+        if(chapter!=null)return chapter.Guide(traveler,self);
         return CaelumMainM00SocialDialogue.Open(traveler, self);
     }
 

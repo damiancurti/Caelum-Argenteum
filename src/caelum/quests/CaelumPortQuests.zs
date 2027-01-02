@@ -8,6 +8,7 @@ class CaelumPortQuests : Object play
     }
     static bool Begin(CaelumPlayer user,int quest)
     {
+        if(quest==CaelumConstants.QUEST_FIND_HOUSE && CaelumChapter.Read(user)!=null)return false;
         if(!CaelumPlayerAuthority.CanMutate(user) || user.health<=0 || !CaelumPortQuestData.Defined(quest))return false;
         let record=user.GetPersistentCharacterState(false);if(record==null)return false;Ensure(record);
         int state=record.QuestState[quest];
@@ -61,6 +62,7 @@ class CaelumPortQuests : Object play
     }
     static bool VerifyHouse(CaelumPlayer user)
     {
+        if(CaelumChapter.Read(user)!=null)return false;
         if(!CaelumRentalAgent.ValidSpeaker(user))return false;
         let record=user.GetPersistentCharacterState(false);if(record==null)return false;Ensure(record);
         int quest=CaelumConstants.QUEST_FIND_HOUSE;

@@ -21,15 +21,17 @@ class CaelumGuardCaptainDialogue : Object play
         if (record == null) return false;
         record.EnsureQuestStateInitialized();
         int clue = CaelumConstants.QUEST_GUARD_CAPTAIN;
-        int conversation = record.QuestState[clue] == CaelumConstants.QUEST_STATE_UNDISCOVERED
-            ? CaelumPortStoryData.GUARD_FIRST : CaelumPortStoryData.GUARD_REPEAT;
+        let chapter=CaelumChapter.Read(user);
+        bool first=chapter!=null?!chapter.GuardIntroduced:
+            record.QuestState[clue]==CaelumConstants.QUEST_STATE_UNDISCOVERED;
+        int conversation=first?CaelumPortStoryData.GUARD_FIRST:CaelumPortStoryData.GUARD_REPEAT;
         guard.bInCombat = false;
         bool opened = CaelumFactionCondition.OpenDialogue(user, guard, conversation);
         guard.bInCombat = fighting;
         if (!opened) return false;
-        // Abrir ya revela el cargo, incluso si se sale sin elegir respuesta.
-        // Completar esta pista no significa recuperar la memoria ni otra misión.
-        record.QuestState[clue] = CaelumConstants.QUEST_STATE_COMPLETED;
+        // El saludo del guardia no transfiere el cargo de Domingo.
+        if(chapter!=null)chapter.GuardIntroduced=true;
+        else record.QuestState[clue]=CaelumConstants.QUEST_STATE_COMPLETED;
         CaelumPortQuests.Observe(user);
         user.RefreshSocialJournalSnapshot();
         return true;

@@ -1,0 +1,600 @@
+material texture "models/caelum/chapter/w0_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w0_0.fp"
+}
+material texture "models/caelum/chapter/w0_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w0_1.fp"
+}
+material texture "models/caelum/chapter/w0_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w0_2.fp"
+}
+material texture "models/caelum/chapter/w1_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w1_0.fp"
+}
+material texture "models/caelum/chapter/w1_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w1_1.fp"
+}
+material texture "models/caelum/chapter/w1_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w1_2.fp"
+}
+material texture "models/caelum/chapter/w2_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w2_0.fp"
+}
+material texture "models/caelum/chapter/w2_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w2_1.fp"
+}
+material texture "models/caelum/chapter/w2_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w2_2.fp"
+}
+material texture "models/caelum/chapter/w3_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w3_0.fp"
+}
+material texture "models/caelum/chapter/w3_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w3_1.fp"
+}
+material texture "models/caelum/chapter/w3_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w3_2.fp"
+}
+material texture "models/caelum/chapter/w4_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w4_0.fp"
+}
+material texture "models/caelum/chapter/w4_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w4_1.fp"
+}
+material texture "models/caelum/chapter/w4_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w4_2.fp"
+}
+material texture "models/caelum/chapter/w5_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w5_0.fp"
+}
+material texture "models/caelum/chapter/w5_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w5_1.fp"
+}
+material texture "models/caelum/chapter/w5_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w5_2.fp"
+}
+material texture "models/caelum/chapter/w6_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w6_0.fp"
+}
+material texture "models/caelum/chapter/w6_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w6_1.fp"
+}
+material texture "models/caelum/chapter/w6_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w6_2.fp"
+}
+material texture "models/caelum/chapter/w7_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w7_0.fp"
+}
+material texture "models/caelum/chapter/w7_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w7_1.fp"
+}
+material texture "models/caelum/chapter/w7_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w7_2.fp"
+}
+material texture "models/caelum/chapter/w8_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w8_0.fp"
+}
+material texture "models/caelum/chapter/w8_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w8_1.fp"
+}
+material texture "models/caelum/chapter/w8_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w8_2.fp"
+}
+material texture "models/caelum/chapter/w9_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w9_0.fp"
+}
+material texture "models/caelum/chapter/w9_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w9_1.fp"
+}
+material texture "models/caelum/chapter/w9_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w9_2.fp"
+}
+material texture "models/caelum/chapter/w10_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w10_0.fp"
+}
+material texture "models/caelum/chapter/w10_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w10_1.fp"
+}
+material texture "models/caelum/chapter/w10_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w10_2.fp"
+}
+material texture "models/caelum/chapter/w11_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w11_0.fp"
+}
+material texture "models/caelum/chapter/w11_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w11_1.fp"
+}
+material texture "models/caelum/chapter/w11_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w11_2.fp"
+}
+material texture "models/caelum/chapter/w12_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w12_0.fp"
+}
+material texture "models/caelum/chapter/w12_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w12_1.fp"
+}
+material texture "models/caelum/chapter/w12_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w12_2.fp"
+}
+material texture "models/caelum/chapter/w13_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w13_0.fp"
+}
+material texture "models/caelum/chapter/w13_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w13_1.fp"
+}
+material texture "models/caelum/chapter/w13_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w13_2.fp"
+}
+material texture "models/caelum/chapter/w14_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w14_0.fp"
+}
+material texture "models/caelum/chapter/w14_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w14_1.fp"
+}
+material texture "models/caelum/chapter/w14_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w14_2.fp"
+}
+material texture "models/caelum/chapter/w15_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w15_0.fp"
+}
+material texture "models/caelum/chapter/w15_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w15_1.fp"
+}
+material texture "models/caelum/chapter/w15_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w15_2.fp"
+}
+material texture "models/caelum/chapter/w16_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w16_0.fp"
+}
+material texture "models/caelum/chapter/w16_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w16_1.fp"
+}
+material texture "models/caelum/chapter/w16_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w16_2.fp"
+}
+material texture "models/caelum/chapter/w17_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w17_0.fp"
+}
+material texture "models/caelum/chapter/w17_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w17_1.fp"
+}
+material texture "models/caelum/chapter/w17_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w17_2.fp"
+}
+material texture "models/caelum/chapter/w18_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w18_0.fp"
+}
+material texture "models/caelum/chapter/w18_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w18_1.fp"
+}
+material texture "models/caelum/chapter/w18_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w18_2.fp"
+}
+material texture "models/caelum/chapter/w19_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w19_0.fp"
+}
+material texture "models/caelum/chapter/w19_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w19_1.fp"
+}
+material texture "models/caelum/chapter/w19_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w19_2.fp"
+}
+material texture "models/caelum/chapter/w20_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w20_0.fp"
+}
+material texture "models/caelum/chapter/w21_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w21_0.fp"
+}
+material texture "models/caelum/chapter/w22_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w22_0.fp"
+}
+material texture "models/caelum/chapter/w23_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w23_0.fp"
+}
+material texture "models/caelum/chapter/w23_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w23_1.fp"
+}
+material texture "models/caelum/chapter/w23_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w23_2.fp"
+}
+material texture "models/caelum/chapter/w24_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w24_0.fp"
+}
+material texture "models/caelum/chapter/w24_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w24_1.fp"
+}
+material texture "models/caelum/chapter/w24_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w24_2.fp"
+}
+material texture "models/caelum/chapter/w25_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w25_0.fp"
+}
+material texture "models/caelum/chapter/w25_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w25_1.fp"
+}
+material texture "models/caelum/chapter/w25_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w25_2.fp"
+}
+material texture "models/caelum/chapter/w26_0.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w26_0.fp"
+}
+material texture "models/caelum/chapter/w26_1.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w26_1.fp"
+}
+material texture "models/caelum/chapter/w26_2.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/w26_2.fp"
+}

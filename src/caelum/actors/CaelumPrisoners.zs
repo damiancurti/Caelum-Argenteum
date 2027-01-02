@@ -23,6 +23,7 @@ class CaelumPrisonerUnitario : CaelumCaella
     {
         Super.PostBeginPlay();
         BecomePrisoner(CaelumConstants.PRISONER_UNITARIO);
+        if(CaelumChapter.Active()!=null)CaelumSceneFigure.Fit(self,"CaelumSceneCaella");
     }
 
     States
@@ -114,6 +115,7 @@ class CaelumPrisonerFederal : CaelumRonnie
     {
         Super.PostBeginPlay();
         BecomePrisoner(CaelumConstants.PRISONER_FEDERAL);
+        if(CaelumChapter.Active()!=null)CaelumSceneFigure.Fit(self,"CaelumSceneRonnie");
     }
 
     States
@@ -205,6 +207,7 @@ class CaelumPrisonerBestia : CaelumRulo
     {
         Super.PostBeginPlay();
         BecomePrisoner(CaelumConstants.PRISONER_BESTIA);
+        if(CaelumChapter.Active()!=null)CaelumSceneFigure.Fit(self,"CaelumSceneRulo");
     }
 
     States
@@ -296,6 +299,7 @@ class CaelumPrisonerTarot : CaelumArgento
     {
         Super.PostBeginPlay();
         BecomePrisoner(CaelumConstants.PRISONER_TAROT);
+        if(CaelumChapter.Active()!=null)CaelumSceneFigure.Fit(self,"CaelumSceneArgento");
     }
 
     States

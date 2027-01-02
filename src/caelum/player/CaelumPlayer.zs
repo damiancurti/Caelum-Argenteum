@@ -6058,6 +6058,15 @@ class CaelumPlayer : DoomPlayer
 
     override int DamageMobj(Actor inflictor,Actor source,int damage,Name mod,int flags,double angle)
     {
+        if(level.MapName=="CAPRE" && damage>0)
+        {
+            let chapter=CaelumChapter.Read(self);
+            if(chapter!=null)
+            {
+                if(chapter.Step==CaelumChapterData.SORTIE && source is "CaelumChapterBeast")chapter.Fall(self);
+                return 0;
+            }
+        }
         if(!CaelumArcaneSun.AllowsDamage(inflictor,self)
             || (!(flags & DMG_FORCED) && !CaelumRedemption.AllowsDamage(source,self,mod)))return 0;
         CaelumBolas.FireAttack(self,inflictor,mod);
@@ -11511,6 +11520,7 @@ class CaelumPlayer : DoomPlayer
             persistentState.InitializeNewPalomoDiscount();
             persistentState.InitializeNewQuestState();
             persistentState.InitializeNewFactionState();
+            CaelumChapter.Start(self);
         }
         MagicBoxOwned = false;
         PalomoMerchantDiscountGranted = false;
