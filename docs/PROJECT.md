@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.149** - 2027-01-02.
+Documentation version: **5.18.150** - 2027-01-02.
+
+## 5.18.150 - Female Caelith silhouette (#1204)
+
+The female Caelith study and social figure now match the hornless creator. See CA1204-01 for visual review.
 
 ## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
 

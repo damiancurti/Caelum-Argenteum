@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.149** - 2027-01-02.
+Documentation version: **5.18.150** - 2027-01-02.
+
+## 5.18.150 - Female Caelith silhouette (#1204)
+
+The author identified an incorrect pair of horns on the female Caelith. Removing the accessory from station 4 also corrects station 97 and social body 3. The ears, hair and poses remain unchanged. Studio and social regeneration passed, as did the 145-body audit. Isolated GZDoom 4.14.2 on the 5.18.149 package with the updated gallery passed 48 selections and six captures. CA1204-01 awaits author review.
 
 ## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
 

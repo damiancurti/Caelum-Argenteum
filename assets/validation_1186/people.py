@@ -233,7 +233,7 @@ def face(s, row):
             s.oval("Accent", (0, 0, 177), (4, 4, 4))
     for a in (-1, 1):
         if "horns" in features or "tallhorns" in features:
-            r = 2.0 if k == "caelith" else 4.04
+            r = 4.04
             tip = 191 if "tallhorns" in features else 183
             horn(
                 s,

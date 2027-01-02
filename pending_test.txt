@@ -67,3 +67,8 @@ Prerequisites: Open assets/validation_1201/hair.html locally in a full checkout.
 1. Compare both human heads in the eight cuts. Rotate the studies and check the styles and colors in the creator tab.
 2. Compare the old and new close-ups, then turn stations 2, 7, 43, 73, 107 and 129 in the gallery.
 Expected: Hair covers the gap above the forehead. The eyes sit in the skull and stay readable in profile. Palomo keeps his hat. The viewer shows the shared human hairstyle choices in menu order.
+
+CA1204-01 | 5.18.150 | #1204 | Female Caelith
+Prerequisites: Open the hair viewer or the cast gallery.
+1. Inspect the current female Caelith in the comparison or turn stations 4 and 97.
+Expected: The pointed ears and hair remain visible with no horns above the crown.

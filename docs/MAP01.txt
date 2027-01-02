@@ -1,6 +1,6 @@
 CAELUM ARGENTEUM — STORY AND MAP01
 
-Documentation version: **5.18.149** - 2027-01-02.
+Documentation version: **5.18.150** - 2027-01-02.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 
