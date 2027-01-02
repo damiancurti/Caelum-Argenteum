@@ -267,7 +267,7 @@ def render(i):
     cam.location = (cos(angle) * 640, sin(angle) * 640, z * 96.5 / fit + 52)
     aim(cam, (0, 0, z * 96.5 / fit))
     cam.data.lens = 36 * 640 / 193
-    if shot:
+    if shot in ("faces", "profiles"):
         head = v[mask]
         center = Vector((head.min(0) + head.max(0)) * 0.5) * obj.scale.x + obj.location
         direction = -0.56 if shot == "faces" else -1.52
@@ -276,6 +276,20 @@ def render(i):
         cam.location = center + Vector((cos(direction) * 640, sin(direction) * 640, 36))
         aim(cam, center)
         cam.data.lens = 36 * 640 / distance
+    if shot in ("rear", "cover", "head", "hands", "feet", "bodypiece"):
+        # Use the same idle pose and lights for all product views.
+        point, span, angle, elevation = {
+            "cover": ((2, 0, 169), 137, -0.78, 92),
+            "rear": ((0, 0, z * 0.51), z * 1.2, -2.89, 32),
+            "head": ((0, 0, 159), 52, -0.65, 75),
+            "hands": ((2, -28, 94), 49, -1.04, 52),
+            "feet": ((3, 0, 25), 70, -0.68, 116),
+            "bodypiece": ((1, 0, 106), 110, -0.4, 54),
+        }[shot]
+        center = Vector(point) * obj.scale.x + obj.location
+        cam.location = center + Vector((640 * cos(angle), 640 * sin(angle), elevation))
+        aim(cam, center)
+        cam.data.lens = 36 * 640 / (span * obj.scale.x)
     s.render.filepath = str(target / f"{i:03}.jpg")
     if save:
         editable(i, obj)
@@ -293,7 +307,14 @@ animal_ids = {
 }
 args = sys.argv[sys.argv.index("--") + 1 :]
 save = "editable" in args
-shot = next((view for view in ("faces", "profiles") if view in args), None)
+shot = next(
+    (
+        view
+        for view in ("faces", "profiles", "rear", "cover", "head", "hands", "feet", "bodypiece")
+        if view in args
+    ),
+    None,
+)
 if shot:
     target = folder / shot
     target.mkdir(exist_ok=True)

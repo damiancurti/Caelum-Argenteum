@@ -1,13 +1,24 @@
 class CACast1186 : EventHandler
 {
     Actor figure,lens;
-    int choice, clip, phase, zoom;
+    int choice, clip, phase, zoom, part;
+    bool wardrobe;
+    const ClothingStart=@WARDROBE@;
+    const ArmorStart=@ARMOR@;
     double turn;
     bool playing,hudVisible,rotateView,measuring,fauna,canInspect;
     void Cycle(int step)
     {
         // Recorrer solo las fichas del catálogo cuando está activa la ruta de fauna.
         static const int order[]={@FAUNA@};
+        if(wardrobe)
+        {
+            int total=@TOTAL@-ClothingStart;
+            int savedPart=part;
+            SelectFigure(ClothingStart+(choice-ClothingStart+step+total)%total);
+            part=savedPart;
+            return;
+        }
         if(!fauna){SelectFigure(choice+step);return;}
         int i=0;
         while(i<order.Size() && choice+1!=order[i])i++;
@@ -32,6 +43,15 @@ class CACast1186 : EventHandler
         figure.sprite=Actor.GetSpriteIndex(String.Format("YW%02d",index/26));
         figure.frame=index%26;
     }
+    void InspectItem(int selectedPart, int modelHeight)
+    {
+        // Mantener la mirada sobre el guante al girar el modelo en reposo.
+        static const int depth[]={0,28,49,22,29,48};
+        static const int heightPermille[]={0,890,590,510,145,765};
+        double lateral=selectedPart==3?-modelHeight*.19/1.2:0.;
+        double vertical=modelHeight*heightPermille[selectedPart]/1200.;
+        lens.SetOrigin((depth[selectedPart]+lateral*sin(turn),lateral*cos(turn),vertical),false);
+    }
     void Place()
     {
         static const int eye[]={@EYE@};
@@ -52,7 +72,8 @@ class CACast1186 : EventHandler
             // La escala vertical del modelo en esta sala es de cinco sextos.
             z=hz[choice]/1200.;
         }
-        lens.SetOrigin((d,side,z),false);
+        if(part==0)lens.SetOrigin((d,side,z),false);
+        else InspectItem(part,eye[choice]);
         lens.Angle=180;
         lens.Pitch=0;
         figure.Angle=-turn;
@@ -69,7 +90,7 @@ class CACast1186 : EventHandler
         if(figure!=null)figure.Destroy();
         figure=Actor.Spawn(String.Format("CAExhibit1186_%d",choice+1),(0,0,0),NO_REPLACE);
         if(previous!=ClipCount())clip=0;
-        zoom=phase=0;
+        part=zoom=phase=0;
         turn=ClipCount()==8?-49:-22;
         rotateView=false;
     }
@@ -79,7 +100,7 @@ class CACast1186 : EventHandler
         if(rotateView)
         {
             turn=(turn+1)%360;
-            if(zoom==4)Place();else figure.Angle=-turn;
+            if(zoom==4 || part>0)Place();else figure.Angle=-turn;
         }
         if(playing)
         {
@@ -115,18 +136,40 @@ class CACast1186 : EventHandler
             SelectFigure(74);
         }
         if(lens==null)return;
-        if(e.Name=='stage_role'){fauna=false;SelectFigure(e.Args[0]-1);}
+        if(e.Name=='stage_role'){wardrobe=fauna=false;SelectFigure(e.Args[0]-1);}
+        if(e.Name=='stage_dress' || e.Name=='stage_armor')
+        {
+            wardrobe=playing=true;
+            fauna=false;
+            SelectFigure(e.Name=='stage_dress'?ClothingStart:ArmorStart);
+            clip=0;
+        }
+        if(e.Name=='stage_zupay')
+        {
+            wardrobe=fauna=playing=false;
+            SelectFigure(32);
+            clip=0;
+            part=5;
+            turn=-41;
+        }
+        if(e.Name=='stage_item' && (choice>=ClothingStart || choice==32 || choice==88 || choice==89))
+        {
+            part=choice>=ClothingStart?(part+1)%5:part==5?0:5;
+            zoom=phase=clip=0;
+            playing=part==0;
+        }
         if(e.Name=='stage_cycle')Cycle(e.Args[0]);
         if(e.Name=='stage_fauna')
         {
             static const int route[]={@FAUNA@};
+            wardrobe=false;
             fauna=playing=true;
             SelectFigure(route[0]-1);
             clip=0;
         }
         if(e.Name=='stage_pair')
         {
-            fauna=false;
+            wardrobe=fauna=false;
             bool closeup=zoom==4;
             SelectFigure(choice==42?72:42);
             if(closeup)zoom=4;
@@ -152,15 +195,16 @@ class CACast1186 : EventHandler
         }
         if(e.Name=='stage_pause')playing=!playing;
         if(e.Name=='stage_next'){playing=false;phase++;}
-        if(e.Name=='stage_zoom')zoom=(zoom+4+e.Args[0])%4;
+        if(e.Name=='stage_zoom'){part=0;zoom=(zoom+4+e.Args[0])%4;}
         if(e.Name=='stage_turn'){rotateView=false;turn+=15*e.Args[0];}
         if(e.Name=='stage_spin')rotateView=!rotateView;
         if(e.Name=='stage_hud')hudVisible=!hudVisible;
-        if(e.Name=='stage_home'){phase=clip=zoom=0;turn=0;rotateView=false;hudVisible=playing=true;}
+        if(e.Name=='stage_home'){part=phase=clip=zoom=0;turn=0;rotateView=false;hudVisible=playing=true;}
 
         if(e.Name=='stage_test')
         {
-            fauna=false;
+            wardrobe=fauna=false;
+            part=0;
             if(choice!=e.Args[0]-1)SelectFigure(e.Args[0]-1);
             clip=clamp(e.Args[1],0,ClipCount()-1);
             phase=max(0,e.Args[2]);
@@ -169,6 +213,7 @@ class CACast1186 : EventHandler
         if(e.Name=='stage_measure')measuring=!measuring;
         turn=(turn+360)%360;
         Place();
+        if(part>0)Console.Printf("CA1190 ITEM %d %d %.4f %.4f %.4f",choice+1,part,lens.Pos.X,lens.Pos.Y,lens.Pos.Z);
         if(zoom==4)Console.Printf("CA1188 FACE %d %.4f %.4f %.4f",choice+1,lens.Pos.X,lens.Pos.Y,lens.Pos.Z);
         Console.Printf("CA1186 VIEW %d %d %d %d",choice,clip,phase,figure.sprite);
     }
@@ -196,11 +241,14 @@ class CACast1186 : EventHandler
         Screen.Dim(0xBD955F,1,0,int(k*649),w,2);
 
         Label(15,String.Format("%03d / @TOTAL@    %s          %02d   %s%s",choice+1,names[choice],clip+1,actions[clip+(limits[choice]==8?24:0)],playing?"":"     [Pausa]"),Font.CR_GOLD,2.16);
-        if(canInspect)
+        if(choice>=ClothingStart || choice==32 || choice==88 || choice==89)
+            Label(659,"Re Pág / Av Pág   Modelo     T   Detalle     A D   Giro     R   Rotar     Flechas   Acción y zoom     Espacio   Pausa     N   Paso     H   Panel",Font.CR_GOLD,1.53);
+        else if(canInspect)
             Label(659,"Re Pág / Av Pág   Modelo     F   Cara     M   Rata / Mulánima     A D   Giro     R   Rotar     Flechas   Acción y zoom     Espacio   Pausa     N   Paso     H   Panel",Font.CR_GOLD,1.53);
         else
             Label(659,"Re Pág / Av Pág   Modelo      Flechas   Acción y zoom      A D   Giro      R   Rotar      G   Guardia      Espacio   Pausa      N   Paso      H   Panel",Font.CR_GOLD,1.53);
         if(fauna)Label(690,"FAUNA     9   Volver a la rata       1   Reparto completo       2   Bestiario       0   Caella",Font.CR_WHITE,1.56);
-        else Label(690,"1  Jugables     2  Bestiario     3  Residentes     4  Prisioneros     5  Puerto     6  Clones     7  Domingo     8  Palomo     9  Fauna     0  Caella",Font.CR_WHITE,1.56);
+        else if(wardrobe || choice==32)Label(690,"V   Vestuario      B   Armaduras      Z   Zupay      1   Reparto completo      9   Fauna",Font.CR_WHITE,1.56);
+        else Label(690,"1  Jugables   2  Bestiario   3  Residentes   4  Presos   5  Puerto   6  Clones   7  Domingo   8  Palomo   9  Fauna   0  Caella   V  Ropa   B  Armaduras   Z  Zupay",Font.CR_WHITE,1.56);
     }
 }

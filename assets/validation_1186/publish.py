@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse, csv, json, os, re, shutil
 from PIL import Image, ImageChops
+from wardrobe import OUTFITS, PIECES, SLOTS, UPDATED
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "build/atelier1186"
@@ -40,6 +41,34 @@ def verify_session(session, rows):
 
         assert ImageChops.difference(center(0), center(8)).getbbox(), n
     return sorted(captures)
+
+
+def garments(target, rows):
+    """Publish all four fitted views of each set and a cover comparison."""
+    details = target / "Vestuario"
+    details.mkdir(exist_ok=True)
+    for i in [33, *OUTFITS]:
+        for mode in ["rear", "cover"] if i == 33 else ["rear", "bodypiece", "head", "hands", "feet"]:
+            name = f"{i:03}.jpg"
+            image = OUT / mode / name
+            with Image.open(image) as im:
+                im.verify()
+            shutil.copyfile(image, details / (mode + "-" + name))
+    shutil.copyfile(HERE.parent / "branding/github_banner.png", details / "Portada.png")
+    shutil.copyfile(HERE / "proof/previous-033.jpg", details / "Anterior.jpg")
+    stamps = [dict(id=i, **spec) for i, spec in OUTFITS.items()]
+    assert all(rows[r["id"] - 1]["name"] == r["name"] for r in stamps)
+    assert {p["slot"] for p in PIECES} == set(SLOTS)
+    page = (
+        (HERE / "wardrobe.html")
+        .read_text("utf8")
+        .replace("__LOOKS__", json.dumps(stamps, ensure_ascii=False))
+        .replace("__ITEMS__", json.dumps(PIECES, ensure_ascii=False))
+    )
+    cast = [dict(id=i, name=rows[i - 1]["name"]) for i in UPDATED if i not in OUTFITS]
+    page = page.replace("__CAST_DRESS__", json.dumps(cast, ensure_ascii=False))
+    (target / "Vestuario.html").write_text(page, "utf8")
+    (target / "Vestuario.cmd").write_text('@echo off\ncall "%~dp0Elenco.cmd" --wardrobe %*\n', "ascii")
 
 
 def gallery(target, rows):
@@ -84,6 +113,7 @@ def gallery(target, rows):
     )
     (target / "Fauna.html").write_text(page, "utf8")
     (target / "Fauna.cmd").write_text('@echo off\ncall "%~dp0Elenco.cmd" --fauna %*\n', "ascii")
+    garments(target, rows)
     entry = os.path.relpath(HERE / "terminal.py", target)
     (target / "Elenco.cmd").write_text(
         f'@echo off\npython -B "%~dp0{entry}" %*\nif errorlevel 1 pause\n', "ascii"
@@ -94,7 +124,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("session", type=Path)
     cli.add_argument("--destination", type=Path, default=OUT / "Elenco")
-    cli.add_argument("--repeat", type=Path, help="Replace stations from a verified isolated retest")
+    cli.add_argument(
+        "--repeat",
+        type=Path,
+        action="append",
+        default=[],
+        help="Replace stations from a verified retest, in order",
+    )
     args = cli.parse_args()
     rows = json.loads((OUT / "cast.json").read_bytes())
     captures = verify_session(args.session, rows)
@@ -103,12 +139,12 @@ def main():
     (target / "Motor").mkdir(exist_ok=True)
     for f in captures:
         shutil.copyfile(args.session / f, target / "Motor" / f)
-    if args.repeat:
-        ids = {int(p.stem[4:]) for p in args.repeat.glob("pose*.png")}
+    for session in args.repeat:
+        ids = {int(p.stem[4:]) for p in session.glob("pose*.png")}
         assert ids and ids.issubset({row["id"] for row in rows})
         subset = [row for row in rows if row["id"] in ids]
-        for f in verify_session(args.repeat, subset):
-            shutil.copyfile(args.repeat / f, target / "Motor" / f)
+        for f in verify_session(session, subset):
+            shutil.copyfile(session / f, target / "Motor" / f)
     print(len(captures), "native views and", len(rows), "entries in", target)
 
 

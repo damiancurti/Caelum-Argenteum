@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.142** - 2027-01-01.
+Documentation version: **5.18.143** - 2027-01-02.
+
+## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
+
+The author asked for more Argentine period clothing, a complete wardrobe preview and a revision of Zupay's horns and costume against the cover. The isolated cast rehearsal gained 23 outfit stations and 29 refitted character studies. The catalogue shows 25 garments and all 48 armor variants on a common adult frame, with front, rear and detail views. The cover sets the visible design of Zupay's head and mantle. The clothing below the crop is an interpretation. The original banner, campaign actors, equipment rules and saves are unchanged.
+
+The project validator reported no errors. Repeat generation and package verification passed. The audit decoded 40,011 action samples across 145 distinct bodies in 162 stations, including 19,500 samples from the 52 new or revised sources. The 93 unaffected bodies retained byte-identical IQMs. Blender 5.3.1 reopened all 145 editable scenes and checked packed textures, markers and an evaluated pose. The local gallery check exercised 730 view selections and found all 274 distinct wardrobe resources. The existing cast and animal pages also passed their resource checks.
+
+GZDoom 4.14.2 ran the 3,008 model and action selections. Close views exposed a gap at the summer trouser knee, short gauntlet coverage and a detail control that changed the selection without moving the camera. The follow-up run covered 12 stations, including every revised fit, with 288 selections, 36 regular captures, five detail captures and camera position assertions. The rehearsal also checked the 23-outfit circuit and shortcuts. The published set uses 486 native views. On the local retest, four rotating exhibits recorded 59.97–60.01 render callbacks per second, p95 intervals of 16.89–17.28 ms, p99 of 17.08–17.72 ms and 34.81–34.84 tics per second. These callbacks provide no measurement of display presentation or campaign performance. CA1190-01 remains open for author review, especially rigid cloth and equipment intersections in motion.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 

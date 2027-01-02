@@ -29,7 +29,7 @@ summary{cursor:pointer;padding:.6em 0}details{font-size:14px;color:#d8cfbf}#clip
 @media(max-width:1010px){main{grid-template-columns:245px 1fr}section{grid-column:2}nav{max-height:60vh}figure img{height:55vh}}
 @media(max-width:690px){main{display:flex;flex-direction:column}header{gap:1em;font-size:13px}nav{height:132px}figure img{height:50vh}main,header{width:92vw}}
 </style>
-<header><strong>Caelum Argenteum</strong><a href="Fauna.html">Rata y Mulánima</a><a href="index.html#fauna" id="wild">Fauna · 32</a><a href="../Ensayo/index.html#caella">Caella de cerca</a><a href="../Ensayo/index.html#guardia">Guardia de Domingo</a><a href="Movimientos.tsv">Registro de animaciones</a></header>
+<header><strong>Caelum Argenteum</strong><a href="Vestuario.html">Vestuario y armaduras</a><a href="Vestuario.html#zupay">Zupay</a><a href="Fauna.html">Rata y Mulánima</a><a href="index.html#fauna" id="wild">Fauna · 32</a><a href="../Ensayo/index.html#caella">Caella de cerca</a><a href="../Ensayo/index.html#guardia">Guardia de Domingo</a><a href="Movimientos.tsv">Registro de animaciones</a></header>
 <main>
 <div>
 <input id="search" type="search" placeholder="Nombre o número…" aria-label="Buscar personaje">
@@ -49,6 +49,7 @@ summary{cursor:pointer;padding:.6em 0}details{font-size:14px;color:#d8cfbf}#clip
 <p>Abrí <kbd>Elenco.cmd</kbd> en esta carpeta. Con <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd> cambiás de modelo. El número de cada ficha coincide con el de la sala.</p>
 <p><kbd>1</kbd> Jugables · <kbd>2</kbd> Bestiario · <kbd>3</kbd> Residentes · <kbd>4</kbd> Prisioneros · <kbd>5</kbd> Puerto · <kbd>6</kbd> Clones · <kbd>7</kbd> Domingo · <kbd>8</kbd> Palomo · <kbd>9</kbd> Fauna · <kbd>0</kbd> Caella</p>
 <p><kbd>← →</kbd> Acción · <kbd>↑ ↓</kbd> Zoom · <kbd>A D</kbd> Giro · <kbd>G</kbd> Guardia · <kbd>R</kbd> Rotación · <kbd>Espacio</kbd> Pausa · <kbd>N</kbd> Paso</p>
+<p><kbd>V</kbd> Vestuario · <kbd>B</kbd> Armaduras · <kbd>Z</kbd> Zupay · <kbd>T</kbd> Detalle. <a href="Vestuario.html">Ver las piezas por separado</a></p>
 <p>En <kbd>Fauna.cmd</kbd> recorrés las 32 fichas con <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd>. <kbd>F</kbd> acerca la cara en reposo. <kbd>M</kbd> alterna entre la rata y la Mulánima. <kbd>9</kbd> vuelve a la fauna.</p>
 <p>La sala y estas capturas son estudios de animación. La campaña conserva las versiones anteriores.</p>
 </aside>
@@ -59,8 +60,8 @@ const data=__CAST__;
 const previousAvailable=__BEFORE__;
 for(const a of document.querySelectorAll('header a[href^="../Ensayo"]'))a.hidden=!__OPENING__;
 const $=id=>document.getElementById(id),pad=i=>String(i).padStart(3,'0');
-const groups=['Todos los modelos','Protagonistas','Bestiario','Residentes y aliados','Prisioneros','Puerto y caminos','Clones lunares','Fauna'];
-const family=i=>data[i-1].fauna?7:i<=14?1:i<=73||[87,88,89,90,91,108].includes(i)?2:i<=77||i===106||i===107?3:i<=81?4:i<=86||i===138?5:i<=105?6:7;
+const groups=['Todos los modelos','Protagonistas','Bestiario','Residentes y aliados','Prisioneros','Puerto y caminos','Clones lunares','Fauna','Ropa','Armaduras'];
+const family=i=>data[i-1].outfit?(data[i-1].outfit.tier?9:8):data[i-1].fauna?7:i<=14?1:i<=73||[87,88,89,90,91,108].includes(i)?2:i<=77||i===106||i===107?3:i<=81?4:i<=86||i===138?5:i<=105?6:7;
 let selected=data.find(v=>v.id===Number(location.hash.slice(1)))||data[4],mode='studio',list=data;
 const label={studio:'Estudio',faces:'Cara',profiles:'Perfil',pose:'En GZDoom',ready:'Preparación',strike:'Ataque',before:'Anterior en la sala'};
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

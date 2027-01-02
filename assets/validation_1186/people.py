@@ -4,6 +4,8 @@ import csv, json
 from functools import lru_cache
 from sculpt import V, X, Y, Z, np, Mesh, defaults, pilot, HERE, tint, tilt, sin, cos, pi, tau
 from heads import bill, mammal, horn, eyes, palomo
+from wardrobe import OUTFITS, COSTUME, WRAPS
+from mantles import wrap
 
 figures = {
     int(row["station"]): row
@@ -69,6 +71,11 @@ def face(s, row):
     s.set("head")
     if k == "empty":
         return
+    if k == "demon":
+        from zupay import portrait
+
+        portrait(s, splits("Domingo"))
+        return
     if k == "palomo":
         palomo(s)
     elif k in ("wolf", "bear", "puma", "jaguar", "wolfman", "tiger", "guanaco", "owl", "vulture"):
@@ -124,7 +131,6 @@ def face(s, row):
                     s.oval("Dark", (5 * cos(i * pi / 6), a * 10, 5 * sin(i * pi / 6)), (1.2, 1.66, 1.01))
     else:
         source = {
-            "demon": "Domingo",
             "fair": "Argento",
             "human": "Caella",
             "spirit": "Caella",
@@ -161,43 +167,6 @@ def face(s, row):
                 v = (v - [0, 0, 155]) * 1.21 + [0, 0, 155]
             s.colors.setdefault(m, col)
             s.add(m, v, f)
-        if k == "demon":
-            s.oval("Coat", (0, 0, 142), (8, 8, 10))
-            s.paint("Ember", "f37c33", "Brass")
-            for sign in [-1, 1]:
-                s.path(
-                    "Dark",
-                    [(9, sign, 157), (9, 4.2 * sign, 158.5), (4, 8 * sign, 161)],
-                    [0.36, 1.3, 0.05],
-                    11,
-                    12,
-                )
-                s.path(
-                    "Coat",
-                    [(9, 2 * sign, 151), (8.24, 5.19 * sign, 152.88), (3, 8 * sign, 154)],
-                    [0.08, 1.29, 0.52],
-                    11,
-                    12,
-                )
-                for j in range(9):
-                    s.path(
-                        "Dark",
-                        [
-                            (5, sign * (2 + j * 0.61), 148),
-                            (8 - j * 0.29, sign * (2 + j * 0.62), 144),
-                            (8.3, sign * j * 0.38, 133 + 0.94 * j),
-                        ],
-                        [1.12, 1.57, 0.03],
-                        9,
-                        11,
-                    )
-                s.path(
-                    "Bone",
-                    [(8.41, sign * 3.28, 148.12), (9.38, 3.31 * sign, 149.5), (9.67, 3.36 * sign, 151.36)],
-                    [0.78, 0.49, 0.03],
-                    12,
-                    10,
-                )
         if source == "Caella" and k != "Caella":
             scalp(s, female or "braid" in features, "braid" in features)
         if source == "Caella" and not female:
@@ -259,10 +228,10 @@ def face(s, row):
                 )
         if "tears" in features:
             s.path("Light", [(8, 3 * a, 155), (9, 4 * a, 152), (7, 5 * a, 149)], [0.22, 0.14, 0.02])
-    if set(features) & {"plumes", "crest", "spine", "royal"}:
+    if set(features) & {"plumes", "crest", "spine"}:
         for j in range(-6, 7):
             s.path(
-                "GoldTrim" if "royal" in features else "Accent" if j % 2 else "Dye",
+                "Accent" if j % 2 else "Dye",
                 [
                     (0, j, 161),
                     (-2, 1.65 * j, 168),
@@ -283,7 +252,9 @@ def cloth(s, row):
     female = row["frame"] == "Caella"
     w = 22 if female else 28 if row["frame"] in ("Domingo", "Rulo") else 24
     s.set("chest")
-    if d & {"poncho", "shawl", "mantle", "cape", "cloak", "veil", "lace", "tails", "rags"}:
+    if int(row["station"]) in WRAPS:
+        wrap(s, w, 13 if female else 14, short="shawl" in d)
+    elif d & {"mantle", "cape", "cloak", "veil", "lace", "tails", "rags"}:
         # Pleated shoulder wrap, cut away at the front for a cloak.
         q = np.linspace(0, 1, 22)[:, None]
         a = np.arange(96)[None, :] * tau / 96
@@ -382,34 +353,13 @@ def cloth(s, row):
                 9,
                 0.36,
             )
-    if "poncho" in d:
-        s.set("chest")
-        for j in range(18):
-            a = tau * j / 18
-            pt = points[-1, round(96 * j / 18)]
-            s.path(
-                "Accent",
-                [pt, pt + V([cos(a), sin(a), -2]), pt + V([2 * cos(a), 2 * sin(a), -6.7])],
-                [0.26, 0.61, 0.14],
-                7,
-            )
     if "sash" in d or "apron" in d:
         s.set("pelvis")
         s.loft(
             "Accent", [(0, 0, 91, 16.4, 20), (0, 0, 94, 16.32, 20), (0, 0, 96, 16.1, 20)], 48, 7, 14, 0.019
         )
         s.path("Dye", [(14, -9, 94), (16, -11, 86), (18, -12, 75)], [2, 3, 1.65], 12, 11, 0.26, Y)
-    if "royal" in d:
-        for j in range(8):
-            for a1 in [-1, 1]:
-                s.path(
-                    "GoldTrim",
-                    [(13, 5 * a1, 143 - j), (14, 13 * a1, 140 - j), (11, 21 * a1, 134 - j)],
-                    0.53,
-                    8,
-                    11,
-                )
-    if "royal" in d or "gears" in d:
+    if "gears" in d:
         s.set("chest")
         for j in range(12):
             t = tau * j / 12
@@ -482,7 +432,7 @@ def cloth(s, row):
 
 
 def biped(i):
-    row = figures[i]
+    row = figures[i] if i not in OUTFITS else dict(figures[1], station=i, details="")
     base = row["frame"]
     k = row["face"]
     d = set(row["details"].split())
@@ -492,7 +442,18 @@ def biped(i):
     s.paint("Accent", row["trim"], "Velvet")
     s.paint("HairLight", row["hair"], "Ash")
     s.colors["HairLight"][0] = [min(1, c * 1.4 + 0.01) for c in tint(row["hair"])]
+    custom = i in COSTUME or i in OUTFITS
     for (bone, mat), (p, f, color) in splits(base).items():
+        if custom and not bone.startswith("hand."):
+            continue
+        if custom:
+            # Keep the equipped blade, axe, staff and guard on their original grip.
+            if bone == "hand.L" and base != "Domingo":
+                continue
+            if bone == "hand.R" and not (d & {"blade", "axe", "flail", "staff"}):
+                continue
+            if mat == "Glove":
+                continue
         if bone == "head" or (bone == "flail" and "flail" not in d):
             continue
         if (
@@ -506,8 +467,15 @@ def biped(i):
         s.set(bone)
         s.colors.setdefault(mat, color)
         s.add(mat, p, f)
-    face(s, row)
-    cloth(s, row)
+    if custom:
+        from tailoring import dress
+
+        clean = dict(row, details=" ".join(v for v in row["details"].split() if v not in ("hat", "kepi")))
+        face(s, clean)
+        dress(s, i, row)
+    else:
+        face(s, row)
+        cloth(s, row)
     if i == 51:
         for a, b in [(1, "L"), (-1, "R")]:
             s.set("foot." + b)
@@ -524,7 +492,7 @@ def biped(i):
                     10,
                     12,
                 )
-    if i in (83, 84, 138):
+    if i in (83, 84):
         s.set("chest")
         for x in range(3):
             s.path(
