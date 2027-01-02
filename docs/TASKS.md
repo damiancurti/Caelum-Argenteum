@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
+
+## 5.18.144 - New weapon models and fitted hands (#1192)
+
+Review the new weapons using CA1192-01. Preserve the hand count for each implement when fitting other bodies. In particular, keep the bandit's second hand under the carbine fore-end during use. Check sleeve and weapon clearances through motion before replacing campaign equipment. Weapon geometry, contact poses and three visual gestures are available for review. Campaign integration remains pending.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 

@@ -1,6 +1,6 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
 
 ## 5.18.130 - Offline reference (#1162)
 

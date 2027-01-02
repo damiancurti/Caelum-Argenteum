@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armería · Caelum Argenteum</title>
+<style>
+:root{color-scheme:dark;--gold:#e7bd77;--line:#374450;--light:#e6e0d6;--bg:#101821;--dim:#a7b6c3}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 35% 0,#223546,transparent 52%),#0a1016;color:var(--light);font:16px/1.45 "Segoe UI",sans-serif;margin:0}
+main,header{width:min(94%,1630px);margin:auto}
+header,nav,.row,footer,.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid #836843;padding:17px 0;color:var(--gold);letter-spacing:.075em;font:19px Georgia,serif}
+header a{font:14px 'Segoe UI',sans-serif;color:var(--dim);letter-spacing:0}
+a{color:var(--gold);text-decoration:none}a:hover{color:white}
+h1,h2,p,figure{margin:0}h1,h2{font:clamp(32px,4vw,54px)/1.15 Georgia,serif}h2{font-size:clamp(25px,3vw,37px)}
+h1{margin:18px 0 5px}p,footer{color:var(--dim);font-size:14px}
+main>.row{margin:18px 0 15px}.row nav{gap:6px}
+button{cursor:pointer;font:inherit;font-size:14px;background:#14212e;border:1px solid #435360;color:#e8e7e4;border-radius:5px;padding:8px 13px}
+button:hover,button[aria-pressed=true]{background:#382d21;color:#ffe4af;border-color:#c8a269}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,229px),1fr));gap:12px}
+#grid button{text-align:left;overflow:hidden;padding:0 0 11px;border:1px solid var(--line);background:#131d27;max-width:430px;transition:border-color .14s}
+#grid button:hover{border-color:var(--gold)}#grid img{width:100%;display:block;aspect-ratio:1.52;object-fit:contain;background:#0d131b}
+#grid strong{display:block;font:19px Georgia,serif;margin:10px 12px 5px;color:#fff4df}
+#grid span{display:block;margin:0 12px;font-size:13px;color:var(--dim)}#grid em{color:var(--gold);font:13px 'Segoe UI',sans-serif;padding-right:9px}
+small{display:block;color:var(--gold);font:600 12px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:3px 0 7px}
+footer{margin:18px 0;padding:13px 0;border-top:1px solid var(--line)}
+dialog{width:min(1430px,96vw);padding:20px;background:#0d151e;color:var(--light);border:1px solid #977644;border-radius:9px}
+dialog::backdrop{background:#03080ddc}#pics{display:grid;grid-template-columns:1fr 1.24fr;gap:12px;margin:15px 0}figure{border:1px solid var(--line);background:#0b1119;overflow:hidden;border-radius:6px}
+figure img{width:100%;height:clamp(230px,54vh,700px);object-fit:contain;display:block;cursor:zoom-in}
+figcaption{background:#17222d;padding:9px 13px;font-size:14px;color:#d4dee5}
+.links{margin-top:16px;font-size:14px;justify-content:space-between}
+#variants{margin-top:10px}
+@media(max-width:740px){#pics{grid-template-columns:1fr}figure img{height:31vh}dialog{padding:10px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid strong{font-size:16px}button{padding:6px 8px}}
+</style>
+<header>Caelum Argenteum<nav><a href="Vestuario.html">Vestuario</a><a href="index.html">Reparto</a></nav></header>
+<main>
+<h1>Armería</h1>
+<p>27 modelos nuevos · Elegí un arma para ver cómo se empuña. Cada ficha incluye una captura en GZDoom y la escena de Blender.</p>
+<div class="row"><nav id="groups"></nav><nav id="styles"></nav></div>
+<section id="grid"></section>
+<footer><span>En GZDoom abrí Armeria.cmd. Usá A/D para cambiar de arma y Z para ver el agarre.</span><a href="Armeria.html#3">Ver la carabina del bandido</a></footer>
+</main>
+<dialog id="study">
+<div class="row"><div><small id="id"></small><h2 id="title"></h2></div>
+<nav><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><button id="close">Cerrar ×</button></nav></div>
+<section id="pics">
+<figure><a id="l" target="_blank" rel="noopener"><img id="figure"></a><figcaption id="desc"></figcaption></figure>
+<figure><a id="r" target="_blank" rel="noopener"><img id="plate"></a><figcaption id="view"></figcaption></figure>
+</section>
+<nav id="actions"></nav><nav id="variants"></nav>
+<div class="links"><p id="note"></p><a id="blend">Escena editable en Blender ↗</a></div>
+</dialog>
+<script>
+const items=__CATALOGUE__;
+const $=id=>document.getElementById(id),pad=i=>String(i).padStart(2,'0');
+let group=0,style=0,active=0,level=1,mode='detail',pool=[];
+const photos=['solo','wear','detail','use'];
+const types=['Todas','Una mano','Dos manos','Par'];
+const labels={solo:'Pieza',detail:'Agarre',reverse:'Otro lado',use:'Gesto de uso',native:'En GZDoom'};
+function url(x,v,t=1){return 'Armeria/'+pad(x.id)+(v==='native'?'.png':'-'+v+(v==='solo'?t:'')+'.jpg')}
+function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+function buttons(id,options,index,fn){
+ $(id).replaceChildren(...options.map((text,i)=>{let b=button(text,()=>fn(i));b.setAttribute('aria-pressed',String(i===index));return b}))
+}
+function grid(){
+ pool=items.filter(x=>!group||x.hands===group);
+ buttons('groups',types.map((s,i)=>s+' · '+items.filter(x=>!i||x.hands===i).length),group,i=>{group=i;grid()});
+ buttons('styles',['Piezas','Personajes','Manos','Gesto de uso'],style,i=>{style=i;grid()});
+ $('grid').replaceChildren(...pool.map((x,i)=>{
+    const b=button('',()=>{active=i;mode=style===3?'use':'detail';level=1;show()});
+    let image=document.createElement('img'),name=document.createElement('strong'),num=document.createElement('em'),hand=document.createElement('span');
+    num.textContent=pad(x.id);name.append(num,x.title);hand.textContent=types[x.hands]+' · '+(x.levels===1?'Nivel único':'Niveles I, II y III');
+    image.alt=x.title;image.src=url(x,photos[style]);image.loading='lazy';b.append(image,name,hand);return b
+ }))
+}
+function show(){
+ let x=pool[active],left=mode==='use'?'use':'wear',right=mode==='use'?'detail':mode;
+ if(level>x.levels)level=1;
+ $('id').textContent=pad(x.id)+' / 27   ·   '+types[x.hands];$('title').textContent=x.title;
+ $('desc').textContent=mode==='use'?'Gesto de uso':'Porte';
+ $('figure').alt=x.title+' · '+$('desc').textContent;
+ $('l').href=$('figure').src=url(x,left);
+ $('plate').alt=$('view').textContent=labels[right]+(right==='solo'?' · Nivel '+level:'');
+ $('r').href=$('plate').src=url(x,right,level);
+ $('blend').href='Armeria/'+pad(x.id)+'.blend';
+ $('note').textContent=x.key==='carbine'?'Bandido de la ficha 084. Mano derecha junto al gatillo e izquierda bajo el guardamanos.':x.style==='palm'?'La palma abierta sostiene la pieza.':x.key==='longbow'?'Izquierda en el arco y derecha en la cuerda.':x.hands===3?'Un guantelete por mano.':'Ampliá cualquiera de las dos vistas con un clic.';
+ buttons('actions',Object.values(labels),Object.keys(labels).indexOf(mode),j=>{mode=Object.keys(labels)[j];show()});
+ buttons('variants',['I','II','III'].slice(0,x.levels).map(t=>'Pieza · '+t),mode==='solo'?level-1:-1,j=>{level=j+1;mode='solo';show()});
+ if(!$('study').open)$('study').showModal();
+}
+function cycle(step){active=(active+step+pool.length)%pool.length;show()}
+$('next').onclick=()=>cycle(1);$('prev').onclick=()=>cycle(-1);
+$('close').onclick=()=>$('study').close();
+$('study').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}};
+function deepLink(){
+ const n=Number(location.hash.slice(1));if(n>=1&&n<=items.length&&Number.isInteger(n)){group=0;grid();active=n-1;mode='detail';show()}
+}
+grid();deepLink();window.addEventListener('hashchange',deepLink);
+</script></html>

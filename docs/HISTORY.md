@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
+
+## 5.18.144 - New weapon models and fitted hands (#1192)
+
+The author requested newly modeled weapons after seeing the older modular fitting room. The isolated armory now covers 27 distinct models on four existing costume studies. The bandit grips the carbine with two hands. The sword has a swept brass guard, the flail head follows its own joint and the longbow has separate string and grip contacts. A visual pass adjusted forearm reach, elbow coverage and bow clearance. Previous equipment, attack rules, player bindings and saves are unchanged.
+
+The repeat export matched all 27 IQMs, motion arrays, the ledger and the review PK3. The audit decoded 2,376 samples with a maximum relative grip drift below 0.001 cm for weapons with handles or supports. This measures target stability only. Blender 5.3.1 reopened the 27 packed scenes and compared 54 evaluated poses with their source tracks. The gallery check visited 210 detail controls and resolved all 237 resources. GZDoom 4.14.2 ran 139 selections and 306 events, including all 75 finishes, filtered cycles, two camera angles, three motions and automatic selection. The check recorded 41 native views. CA1192-01 remains open for author review.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 

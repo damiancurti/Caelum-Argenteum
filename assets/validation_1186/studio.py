@@ -188,7 +188,9 @@ def editable(i, obj):
             b.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=b.name)
             b.keyframe_insert(data_path="location", frame=frame, group=b.name)
             prev = q
-    for frame in [1 + int(sum(lengths[:3])) + 8, 1]:
+    # The weapon rehearsal has three clips and ends with the use gesture.
+    sample = int(sum(lengths[:3])) + 8 if len(lengths) > 3 else len(tracks) - 1 - int(lengths[-1]) // 2
+    for frame in [min(len(tracks), sample + 1), 1]:
         s.frame_set(frame)
         graph = bpy.context.evaluated_depsgraph_get()
         tested = obj.evaluated_get(graph)
@@ -213,16 +215,23 @@ def editable(i, obj):
     bpy.data.actions.remove(action)
 
 
-def render(i):
+def render(i, *, sample=0, setup=None, isolate=None, finish=None):
     with np.load(folder / "actors" / f"{i}.npz") as a:
         v, f = a["position"], a["faces"]
         if shot:
             prefix = "head3" if i == 61 else "head"
             mask = np.array([str(name).startswith(prefix) for name in a["joints"]])[a["bone"]]
-        m = a["matrices"][0, a["bone"]]
+        m = a["matrices"][sample, a["bone"]]
         v = (m[:, :3, :3] @ v[:, :, None])[:, :, 0] + m[:, :3, 3]
         dye = a["material"][f[:, 0]]
         palette = json.loads(str(a["palette"]))
+        if finish:
+            palette = finish(palette)
+        if isolate:
+            keep = isolate(a)
+            subset = keep[f[:, 0]]
+            idx, remap = np.unique(f[subset], return_inverse=True)
+            v, f, dye = v[idx], remap.reshape(-1, 3).astype("i4"), dye[subset]
     mesh = bpy.data.meshes.new("Exhibit")
     mesh.vertices.add(len(v))
     mesh.vertices.foreach_set("co", np.ascontiguousarray(v.ravel(), dtype="f4"))
@@ -291,6 +300,8 @@ def render(i):
         aim(cam, center)
         cam.data.lens = 36 * 640 / (span * obj.scale.x)
     s.render.filepath = str(target / f"{i:03}.jpg")
+    if setup:
+        setup(s, cam, obj, v)
     if save:
         editable(i, obj)
     else:
@@ -322,6 +333,7 @@ if save:
     bpy.context.preferences.filepaths.save_version = 0
     for img in maps.values():
         img.pack()
-for n in args:
-    if n.isdigit():
-        render(int(n))
+if __name__ == "__main__":
+    for n in args:
+        if n.isdigit():
+            render(int(n))

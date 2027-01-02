@@ -1,6 +1,19 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
+
+## 5.18.144 - New weapon models and fitted hands (#1192)
+
+The [armory](../assets/validation_1192/) presents newly modeled geometry for all 27 playable types, including the support implements. The older modular fitting room supplied the list and hand rules. All new blades, handles, stocks, cords, implements, gloves and gauntlets are original geometry in [forms.py](../assets/validation_1192/forms.py) and [rig.py](../assets/validation_1192/rig.py). These use Caelum's existing steel, wood, cloth and leather atlases from #1177. Sun motifs, chased metal borders, turned fittings, winding and the swept knuckle bow belong to the new studies. The 75 finishes show the available levels through material changes. The pickaxe, utility staff and bolas each have one level. Essence, size and appearance combinations are outside this count.
+
+The [cast](../assets/validation_1192/evidence.tsv) uses fitted versions of #1190 studies 142, 145 and 146 and the carbine bandit from 084. Both hand meshes are replaced. The right hand closes around the grip or supports an open-palm implement in 19 studies. The [greatsword](../assets/validation_1192/proof/11-detail.jpg), war axe, halberd, [carbine](../assets/validation_1192/proof/03-use.jpg), shotgun, longbow and crossbow require both hands. The [giant gauntlets](../assets/validation_1192/proof/14-solo1.jpg) fit a shell to each fist. A two-segment arm solve joins the shoulders to the hand targets. The bow carries a nocked arrow. The flail has a separate swing joint. Each rig has three looping visual studies for carry, preparation and use. These gestures only illustrate the fit. Projectile release, reloading, campaign timing, body variants and runtime equipment bindings remain separate. The previous cast room, older modular equipment and campaign are unchanged.
+
+For reproduction use the #1186 and #1190 actor archives, their Python dependencies, Blender 5.3.1, the independent local build and GZDoom 4.14.2. From the root, set `$arm = "assets/validation_1192"` and run these commands in PowerShell. Output lives in build/armory1192.
+
+1. Run `python -B "$arm/rig.py"`, repeat with `--check`, then run `python -B "$arm/register.py"` and `python -B "$arm/stage.py"`. Repeat the last command with `--check` to verify the review package and ledger.
+2. Run `python -B "$arm/terminal.py" --check`. Note the printed session path. Use `--tour` instead to browse visually. A/D select weapons, Z and I focus on grips, the arrows turn the figure, T cycles finishes, Q/G/E select poses, Space pauses motion, N steps and V toggles automatic selection. Use 0 for all types, 1 or 2 for hand count and 3 for the pair.
+3. Set `$ids = 1..27` and run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$arm/portraits.py" -- wear detail reverse solo1 solo2 solo3 use $ids`. Repeat with `editable $ids` after the separator.
+4. Run `python -B "$arm/publish.py" SESSION --destination build/Revision-3D/Reparto` with the verified test folder. Add `--proof` only to refresh the tracked review images. Armeria.html and Armeria.cmd are the local entry points. Keep the derivative files and engine out of the campaign package.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 
