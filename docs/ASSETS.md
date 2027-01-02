@@ -1,6 +1,21 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.140** - 2027-01-01.
+Documentation version: **5.18.141** - 2027-01-01.
+
+## 5.18.141 - Full cast rehearsal (#1186)
+
+The [rehearsal](../assets/validation_1186/) covers the 107 entries from #1180 in their original order. The Minotaur follows at 108. The remaining entries include the riding horse, native and domestic fauna and the scheduled worker. The 139 selections use 122 distinct bodies. Fourteen lunar copies refer to the corresponding player meshes with a cool material treatment. The two bulls share one body and the summoned and guardian forms use Zupay. The port commander has a separate uniformed model. The early bull remains available for comparison. Display scale is fitted to the camera.
+
+[Caella](../assets/validation_1182/proof/Caella-Rostro.jpg) now has a heavier brow and jaw, a broader, asymmetric hooked nose and more pronounced cheek planes. Her existing costume, ear shape and natural skin tone remain. The four prisoners retain the residents' features with worn clothing. [Human and biped studies](../assets/validation_1186/figures.tsv) use the opening armatures with individual head, costume, silhouette and equipment changes. Palomo uses the project's rock dove profile. [Other creatures](../assets/validation_1186/animals.tsv) have independent articulated rigs, including a seven-headed Tejú Jaguá, Cuero's moving edges and segmented serpents. Sources include the owned #1182 meshes, #1177 material atlases, #1180 station table, the existing folklore design files under assets/source/art and the player and Palomo studies. A small opaque project texture provides the required per-skin binding. The shader samples shared swatches. No game files from third parties enter the models.
+
+The [ledger](../assets/validation_1186/evidence.tsv) distinguishes geometric hashes from full IQM hashes. [Studio views](../assets/validation_1186/proof/) use three-digit body IDs. Each of 68 bipedal studies has 21 moving tracks and three single poses. Each of 54 creature studies has seven moving tracks and one held pose. The new tracks are review sets. The original hall still demonstrates actor-specific attacks, gestures and transformations. The new sets do not imply equivalent timing or new combat abilities. The accepted Selene study, existing player customization options, equipment variants, campaign assets, logic and saves stay separate.
+
+To reproduce on Windows, follow #1182 through generation of the six motion archives. Use Python with NumPy, SciPy and Pillow, Blender 5.3.1, the independent development build and GZDoom 4.14.2. From the repository root, run the following commands. Output goes under build/atelier1186.
+
+1. Run `python -B assets/validation_1186/build.py`, repeat with `--check`, then run `python -B assets/validation_1186/stage.py` and repeat with `--check`. Check the published inventory with `python -B assets/validation_1186/audit.py --check`. Omit the last flag only to refresh evidence after changes.
+2. Run `python -B assets/validation_1186/terminal.py --check` for all stations. Pass `--only 53` for a focused retest. Omit the switches for an interactive session. Use Page Up and Page Down for selection, arrows for action and zoom, A and D to turn, G for the biped guard, Space to pause and N to step. The optional `--slot 75` selects Caella on launch.
+3. In PowerShell, set `$ids = (Get-ChildItem build/atelier1186/actors -Filter *.iqm).BaseName`. Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1186/studio.py -- $ids` and repeat with `-- editable $ids` after the script path. The editable files contain packed swatches and one timeline with named clip markers. They retain the flattened review joints. The binary scenes, PK3 and engine screenshots are local derivatives.
+4. Run `python -B assets/validation_1186/publish.py SESSION --destination build/Revision-3D/Reparto`, substituting the full test directory for SESSION. A verified retest directory can be supplied via `--repeat`. The offline gallery links to the old Elenco and Ensayo galleries when present. Elenco.cmd starts the interactive rehearsal.
 
 ## 5.18.140 - Caella and the forward guard (#1184)
 

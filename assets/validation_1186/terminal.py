@@ -1,0 +1,200 @@
+"""Launch a private smoke test or an interactive GZDoom rehearsal for the full cast."""
+
+from pathlib import Path
+import argparse
+import sys, time, subprocess
+
+source = Path(__file__).resolve().parent
+root = source.parents[1]
+here = root / "build/atelier1186"
+here.mkdir(exist_ok=True, parents=True)
+overlay = here / "elenco.pk3"
+sys.path[:0] = [str(root), str(root / "assets/validation_urban_door_visibility")]
+
+from check_street_views import run_private
+
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument("--check", action="store_true")
+cli.add_argument("--engine", type=Path, default=Path("C:/Program Files (x86)/GZDoom/gzdoom.exe"))
+cli.add_argument("--game", type=Path, default=root / "build/final/caelum_argenteum.ipk3")
+cli.add_argument("--slot", type=int, default=5, choices=range(1, 140))
+cli.add_argument("--quick", action="store_true")
+cli.add_argument("--only", type=int, nargs="+", choices=range(1, 140), help="Test a subset of the cast")
+cli.add_argument("--overlay", type=Path, default=overlay)
+flags = cli.parse_args()
+engine, game, test = (
+    flags.engine.resolve(),
+    flags.game.resolve(),
+    flags.check or flags.quick or bool(flags.only),
+)
+overlay = flags.overlay.resolve()
+for f in [engine, game, overlay]:
+    if not f.is_file():
+        raise FileNotFoundError(f)
+out = here / (("test-" if test else "view-") + str(time.time_ns()))
+out.mkdir()
+print(out, flush=True)
+ini = """[GlobalSettings]
+vid_preferbackend=1
+r_models=true
+vid_fullscreen=false
+vid_activeinbackground=true
+i_pauseinbackground=false
+vid_lowerinbackground=false
+snd_mastervolume=0.05
+snd_musicvolume=0
+vid_maxfps=60
+language=es
+show_messages=false
+use_mouse=false
+"""
+(out / "session.ini").write_text(ini)
+keys = {str((i + 1) % 10): "role " + str(n) for i, n in enumerate([1, 15, 74, 78, 82, 92, 106, 107, 109, 75])}
+keys.update({"pgup": "cycle -1", "pgdn": "cycle 1", "[": "cycle -1", "]": "cycle 1"})
+keys.update(
+    {
+        "leftarrow": "clip -1",
+        "rightarrow": "clip 1",
+        "a": "turn -1",
+        "d": "turn 1",
+        "uparrow": "zoom 1",
+        "downarrow": "zoom -1",
+        "h": "hud",
+        "g": "guard",
+        "r": "spin",
+        "home": "home",
+        "space": "pause",
+        "n": "next",
+    }
+)
+cfg = [
+    "disableautosave 2",
+    "wait 78",
+    "event stage_close",
+    "netevent stage_start",
+    "wait 10",
+    "event stage_close",
+    "r_drawplayersprites 0",
+    "crosshair 0",
+    "fov 75",
+    "show_messages 0",
+    "screenblocks 12",
+]
+cfg += ["bind " + key + ' "netevent stage_' + value + '"' for key, value in keys.items()]
+import json
+
+records = json.loads((here / "cast.json").read_bytes())
+checks = []
+expected = set()
+cfg += ["wait 6", f"netevent stage_role {flags.slot}", "wait 5"]
+if test:
+    import re
+
+    selection = (
+        [5, 6, 33, 61, 67, 75, 94, 106, 107, 109, 139] if flags.quick else list(range(1, len(records) + 1))
+    )
+    if flags.only:
+        selection = flags.only
+    for n in selection:
+        for clip in range(len(records[n - 1]["clips"])):
+            if flags.quick and clip not in [0, 1, 3]:
+                continue
+            expected.add((n - 1, clip))
+            cfg += [f"netevent stage_test {n} {clip} 0", "wait 1"]
+            if clip == 0:
+                cfg += ["wait 21", f"screenshot pose{n:03}.png", "wait 5"]
+                checks.append(f"pose{n:03}")
+        for phase in (0, 8):
+            cfg += [
+                f"netevent stage_test {n} 3 {phase}",
+                "wait 14",
+                f"screenshot strike{n:03}-{phase}.png",
+                "wait 3",
+            ]
+            checks.append(f"strike{n:03}-{phase}")
+    for n in [6, 33, 61, 67, 106, 107]:
+        cfg += [
+            "netevent stage_home",
+            f"netevent stage_role {n}",
+            "netevent stage_clip 2",
+            "netevent stage_spin",
+            "wait 20",
+            "netevent stage_measure",
+            "wait 106",
+            "netevent stage_measure",
+        ]
+    cfg += ["quit"]
+# GZDoom reads bounded command lines. Chain short groups without breaking the waits.
+for i in range(0, len(cfg), 48):
+    group = cfg[i : i + 48]
+    if i + 48 < len(cfg):
+        group.append(f"exec part{i + 48}.cfg")
+    (out / ("stage.cfg" if i == 0 else f"part{i}.cfg")).write_text("; ".join(group) + "\n")
+args = [
+    str(engine),
+    "-nosound",
+    "-noerrordialog",
+    "-noautoload",
+    "-iwad",
+    str(game),
+    "-file",
+    str(overlay),
+    "-config",
+    str(out / "session.ini"),
+    "-savedir",
+    str(out),
+    "-window",
+    "-width",
+    "1280",
+    "-height",
+    "720",
+    "+logfile",
+    str(out / "engine.log"),
+    "+map",
+    "MAROOM",
+    "+exec",
+    str(out / "stage.cfg"),
+]
+if test:
+    code = run_private(args, out, out / "engine.log", time.monotonic() + 690)
+    log = (out / "engine.log").read_text("utf8", errors="replace")
+    print(code, log[-238:], flush=True)
+    if code or any(
+        error in log
+        for error in ("Script error", "VM execution aborted", "Shader compilation failed", "Unknown command")
+    ):
+        raise RuntimeError(f"GZDoom failed, see {out / 'engine.log'}")
+    visits = re.findall(r"CA1186 VIEW (\d+) (\d+) (\d+) (-?\d+)", log)
+    missing = expected - {(int(i), int(j)) for i, j, _, b in visits if int(b) > 0}
+    if missing:
+        raise ValueError(sorted(missing)[:8])
+    for name in checks:
+        assert (out / (name + ".png")).stat().st_size > 0
+    for n in selection:
+        assert (out / f"strike{n:03}-0.png").read_bytes() != (out / f"strike{n:03}-8.png").read_bytes(), n
+    import numpy as np
+
+    for i in [5, 32, 60, 66, 105, 106]:
+        t = np.array(re.findall(rf"CA1186 RENDER {i} (\d+) ([\d.]+)", log), float)
+        assert len(t) > 1
+        dt = np.diff(t[:, 1])
+        print(
+            i,
+            "callbacks/s",
+            round(1000 / dt.mean(), 2),
+            "p95 p99 ms",
+            np.percentile(dt, [95, 99]).round(2),
+            "tics/s",
+            round(1000 * np.ptp(t[:, 0]) / dt.sum(), 2),
+        )
+    print(len(checks), "captures,", len(expected), "selections")
+else:
+    proc = subprocess.Popen(
+        args,
+        cwd=out,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
+    )
+    print("GZDoom", proc.pid, flush=True)

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caelum Argenteum · Archivo de personajes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#e8e3d9;font:16px/1.52 system-ui,sans-serif}
+header,main{width:min(1570px,96vw);margin:auto}header{padding:20px 0;display:flex;gap:1.5em;align-items:center;border-bottom:1px solid #91794f80;flex-wrap:wrap}
+b,small,header strong{color:#e1be80}header strong{text-transform:uppercase;letter-spacing:.2em;margin-right:auto}
+a{color:#daba89;text-underline-offset:.24em}a:hover{color:#fff0d5}
+main{padding:24px 0;display:grid;grid-template-columns:min(30%,320px) minmax(360px,1.5fr) minmax(300px,1fr);gap:clamp(16px,2vw,38px)}
+input,select,button{color:inherit;background:#19222e;border:1px solid #394656;border-radius:5px;padding:10px 14px;font:inherit}
+button,select{cursor:pointer}input,select{width:100%;margin-bottom:10px}
+button:hover,button:focus-visible{border-color:#d0ae72}
+button[aria-current=true]{background:#ddba80;color:#19191a;border-color:#ddba80}
+nav{height:calc(100vh - 260px);overflow:auto;scrollbar-color:#8f795b #1c2430;min-height:150px}
+nav button{width:100%;border:1px solid transparent;background:transparent;display:flex;text-align:left;margin:3px 0;align-items:center;gap:.68em;font-size:14px;padding:6px}
+nav img{width:45px;height:52px;object-fit:cover;border-radius:3px}
+#count{margin:5px 0;font-size:14px;color:#b4b9c4}
+figure{margin:0;background:#18212b;border-radius:6px;overflow:hidden}
+figure img{display:block;width:100%;height:clamp(345px,72vh,930px);object-fit:contain}
+figcaption{font-size:14px;color:#d2c1ab;text-align:center;padding:10px}
+h1{font:normal clamp(33px,3vw,56px)/1.08 Georgia,serif;letter-spacing:-.023em;margin:.31em 0 .55em}
+small{text-transform:uppercase;font-size:12px;letter-spacing:.16em}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.row button{font-size:14px;padding:.5em .85em}
+p{color:#c4ccd1;font-size:14px}kbd{color:#eed4aa;font:inherit}aside{border-top:1px solid #977c594d;margin-top:1.3em;padding-top:1em}
+summary{cursor:pointer;padding:.6em 0}details{font-size:14px;color:#d8cfbf}#clips{font-size:14px;color:#bfc7d0}
+@media(max-width:1010px){main{grid-template-columns:245px 1fr}section{grid-column:2}nav{max-height:60vh}figure img{height:55vh}}
+@media(max-width:690px){main{display:flex;flex-direction:column}header{gap:1em;font-size:13px}nav{height:132px}figure img{height:50vh}main,header{width:92vw}}
+</style>
+<header><strong>Caelum Argenteum</strong><a href="../Ensayo/index.html#caella">Caella de cerca</a><a href="../Ensayo/index.html#guardia">Guardia de Domingo</a><a href="Movimientos.tsv">Registro de animaciones</a></header>
+<main>
+<div>
+<input id="search" type="search" placeholder="Nombre o número…" aria-label="Buscar personaje">
+<select id="group" aria-label="Familia"></select>
+<div id="count"></div><nav id="cast" aria-label="Personajes"></nav>
+</div>
+<figure><a id="full" target="_blank" rel="noopener"><img id="art" alt=""></a><figcaption id="caption"></figcaption></figure>
+<section>
+<small id="number"></small><h1 id="name"></h1>
+<div class="row" id="modes"></div>
+<div class="row"><button id="previous">← Anterior</button><button id="next">Siguiente →</button></div>
+<aside>
+<b id="motions"></b><p id="stats"></p><a id="edit">Abrir modelo animado en Blender</a><p id="share"></p>
+<details><summary>Ver las acciones del modelo</summary><div id="clips"></div></details>
+</aside>
+<aside><b>Ver en movimiento</b>
+<p>Abrí <kbd>Elenco.cmd</kbd> en esta carpeta. Con <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd> cambiás de modelo. El número de cada ficha coincide con el de la sala.</p>
+<p><kbd>1</kbd> Jugables · <kbd>2</kbd> Bestiario · <kbd>3</kbd> Residentes · <kbd>4</kbd> Prisioneros · <kbd>5</kbd> Puerto · <kbd>6</kbd> Clones · <kbd>7</kbd> Domingo · <kbd>8</kbd> Palomo · <kbd>9</kbd> Fauna · <kbd>0</kbd> Caella</p>
+<p><kbd>← →</kbd> Acción · <kbd>↑ ↓</kbd> Zoom · <kbd>A D</kbd> Giro · <kbd>G</kbd> Guardia · <kbd>R</kbd> Rotación · <kbd>Espacio</kbd> Pausa · <kbd>N</kbd> Paso</p>
+<p>La sala y estas capturas son estudios de animación. La campaña conserva las versiones anteriores.</p>
+</aside>
+</section>
+</main>
+<script>
+const data=__CAST__;
+const previousAvailable=__BEFORE__;
+for(const a of document.querySelectorAll('header a[href^="../Ensayo"]'))a.hidden=!__OPENING__;
+const $=id=>document.getElementById(id),pad=i=>String(i).padStart(3,'0');
+const groups=['Todos los modelos','Protagonistas','Bestiario','Residentes y aliados','Prisioneros','Puerto y caminos','Clones lunares','Fauna'];
+const family=i=>i<=14?1:i<=73||[87,88,89,90,91,108].includes(i)?2:i<=77||i===106||i===107?3:i<=81?4:i<=86||i===138?5:i<=105?6:7;
+let selected=data.find(v=>v.id===Number(location.hash.slice(1)))||data[4],mode='studio',list=data;
+const label={studio:'Estudio',pose:'En GZDoom',ready:'Preparación',strike:'Ataque',before:'Anterior en la sala'};
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function display(row){
+ if(!row)return;
+ selected=row;
+ if((row.id>107||!previousAvailable)&&mode==='before')mode='studio';
+ const id=pad(row.id),base=pad(row.base);
+ $('name').textContent=row.name;
+ $('edit').href='Blender/'+base+'.blend';
+ $('number').textContent=id+'   /   '+groups[family(row.id)];
+ $('motions').textContent=row.moving+' animaciones · '+row.held+(row.held===1?' pose fija':' poses fijas');
+ $('stats').textContent=row.triangles.toLocaleString('es-AR')+' triángulos · '+row.joints+' articulaciones · '+row.samples+' muestras';
+ $('clips').textContent=row.clips.map((text,i)=>text+(row.length[i]===1?' (fija)':'')).join(' · ');
+ $('share').textContent=row.id!==row.base?'Comparte el cuerpo de '+data[row.base-1].name+'. '+(family(row.id)===6?'El tono lunar se ve dentro de GZDoom.':''):'';
+ $('full').href=$('art').src=({studio:'Estudio/'+base+'.jpg',pose:'Motor/pose'+id+'.png',ready:'Motor/strike'+id+'-0.png',strike:'Motor/strike'+id+'-8.png',before:'../Elenco/Revisión/'+id+'.png'})[mode];
+ $('art').alt=row.name+' · '+label[mode];
+ $('caption').textContent=mode==='studio'?'Blender · Modelo de la sala con iluminación de estudio':mode==='before'?'GZDoom · Ensayo anterior':'GZDoom · '+label[mode];
+ for(const b of $('modes').children){b.hidden=b.value==='before'&&(!previousAvailable||row.id>107);b.setAttribute('aria-current',b.value===mode)}
+ for(const b of $('cast').children){const active=Number(b.value)===row.id;b.setAttribute('aria-current',active);if(active)b.scrollIntoView({block:'nearest'})}
+}
+function filter(){
+ const term=fold($('search').value.trim()),g=Number($('group').value);
+ list=data.filter(x=>(!g||family(x.id)===g)&&fold(pad(x.id)+' '+x.name).includes(term));
+ $('count').textContent=list.length+' de '+data.length;
+ $('cast').replaceChildren();
+ for(const row of list){
+  const b=document.createElement('button'),im=document.createElement('img');
+  im.src='Estudio/'+pad(row.base)+'.jpg';im.alt='';im.loading='lazy';
+  b.value=row.id;b.append(im,pad(row.id)+'   '+row.name);b.onclick=()=>display(row);
+  $('cast').append(b);
+ }
+ if(!list.length)$('count').textContent='Sin coincidencias';
+ else display(list.includes(selected)?selected:list[0]);
+}
+for(const [i,g] of groups.entries())$('group').append(new Option(g,String(i)));
+for(const [id,title] of Object.entries(label)){const b=document.createElement('button');b.textContent=title;b.value=id;b.onclick=()=>{mode=id;display(selected)};$('modes').append(b)}
+function cycle(step){if(list.length)display(list[(list.indexOf(selected)+step+list.length)%list.length])}
+$('previous').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);
+$('group').onchange=$('search').oninput=filter;
+document.onkeydown=e=>{if(!['SELECT','INPUT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))cycle(e.key==='ArrowLeft'?-1:1)};
+filter();
+</script>
+</html>

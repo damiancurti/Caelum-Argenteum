@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.140** - 2027-01-01.
+Documentation version: **5.18.141** - 2027-01-01.
+
+## 5.18.141 - Full cast rehearsal (#1186)
+
+Revised Caella's face and completed a separate full-cast inspection room. Added 116 articulated studies to the six opening figures. The 122 source bodies and 139 selections include distinct uniforms, creature anatomy and shared lunar forms. During review, seven captures preceded the requested pose. Extended the wait and checked each screenshot against its logged actor and phase. Orko Maman received separate stone plates after a geometry comparison identified a shared surface with Zapam Zucum. Swatch sharing reduced the uncompressed review package from about 1.26 GB to 718 MB.
+
+The project validator returned no errors. All 122 motion archives, IQMs and the room package reproduced. The [decoded ledger](../assets/validation_1186/evidence.tsv) contains 31,386 samples over the unique bodies. The lowest point was -0.00328 cm and the largest translation component error 0.00252 cm. Domingo's maximum guard deviation remained 0.00021 degrees over 107 samples. All 122 Blender scenes reopened with packed material maps and named markers. Checked a deformed attack pose against the source vertices in each.
+
+GZDoom 4.14.2 visited all 2,456 actor and action combinations and produced 417 ordered captures. The two attack samples differed at every station. Repeated the 24 selections and three captures for Orko Maman after the final geometry change. Only her model and shader differed between packages. In six single-actor samples across both runs the renderer called back 59.99–60.03 times/s, with p95 intervals of 16.88–17.04 ms, p99 of 16.96–17.25 ms and 34.81–35.01 simulation tics/s. Display presentation and campaign performance remain unmeasured. Visual review is pending.
 
 ## 5.18.140 - Caella and the forward guard (#1184)
 

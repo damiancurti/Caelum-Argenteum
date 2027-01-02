@@ -1,0 +1,63 @@
+station	frame	face	coat	trim	hair	skin	details
+1	Ronnie	Domingo	354051	b88757	473023	b47c58	blade scarf sash
+2	Caella	human	714239	c59767	3e2218	bc8062	staff pony collar
+3	Ronnie	Ronnie	36364b	d1b67c	d7b58e	527984	blade pauldron
+4	Caella	caelith	462746	b9a7b7	e9d7ba	548172	staff mantle horns
+5	Ronnie	goblin	604d32	ae7131	2d1f17	935a39	hat beard blade sash
+6	Caella	goblin	525635	caa160	653a26	b57852	braid staff collar
+7	Rulo	wolf	3f4855	b0ae9d	222129	847769	axe fur
+8	Caella	wolf	3b5158	d6c9ba	2d272b	947b72	staff fur
+9	Rulo	bear	5c4433	cf9c63	301f1c	6c4835	axe pauldron
+10	Caella	bear	735138	f3dbab	442c23	93654a	staff mantle
+11	Rulo	puma	544538	c19e6d	654435	b1824b	axe sash
+12	Caella	puma	773527	ebd4a3	5b3825	c59056	staff collar
+13	Rulo	jaguar	293735	e8c78a	241c1b	c28438	axe fur
+14	Caella	jaguar	363545	ebd293	221918	d09a47	staff mantle
+15	Caella	hag	302932	866752	b7ad9e	9d715c	braid shawl herbs
+16	Ronnie	Argento	723626	dfb767	35302e	9b654c	beard poncho herbs
+17	Rulo	wolfman	301f23	6e5041	15151b	514340	fur claws ruff
+18	Rulo	tiger	3f3328	e3bc7d	241411	c18031	fur claws stripes
+19	Rulo	bear	39241d	ad8259	251911	67432b	ruff claws fur
+20	Ronnie	goblin	493629	aa642f	271811	804227	bighat beard rough bare
+21	Ronnie	fair	efe0ba	cdb16e	e6c468	e1b388	staff gold sash
+22	Rulo	goblin	34442b	96713f	1d1914	955335	braid leaves bare
+23	Ronnie	goblin	7e542e	a83629	271b14	af6c45	bighat poncho beard
+24	Ronnie	goblin	b93528	d4a759	36302d	98593e	chullo poncho scarf
+25	Ronnie	guanaco	bb885b	ecdabb	654939	ad835d	mantle sash
+26	Rulo	Argento	4e482b	818654	52502e	775236	branches leaves beard
+27	Rulo	goblin	4b402e	817144	24211b	5e5433	ruff beard claws
+28	Caella	human	3b663f	a4aa4b	241819	a4694d	leaves braid
+29	Caella	human	974538	c99c65	302121	94553d	shawl leaves
+30	Caella	hag	423832	a09585	948977	80634e	shawl claws
+31	Caella	hag	4e3030	88674e	ccc1a9	9b6e50	hat braid claws
+32	Ronnie	Ronnie	251e24	b82018	201619	993c29	blade horns cape goatee
+33	Rulo	demon	311a23	b47733	21141c	893025	royal cape horns claws
+34	Rulo	Argento	464350	8e8374	2b232a	827d82	beard bare stone
+36	Rulo	mask	33171a	f1e0cc	211719	a83828	crest spur stripes claws
+37	Rulo	mask	7e3321	ecd4ac	2c1919	854229	sidehorns veil stripes
+38	Rulo	mask	342e2c	f4e5d4	171419	713d32	tallhorns claws stripes
+39	Ronnie	mask	844d35	b7996b	212128	b06544	plumes sash stripes
+40	Ronnie	mask	2e2828	e8dec6	151419	423739	spine stripes claws
+45	Caella	human	191821	534450	221b1e	ab8577	veil lace
+46	Caella	human	c1c4c5	dfd9cf	272331	99a5b2	shawl tears
+47	Ronnie	empty	1b1c29	762a34	272122	b37665	collar sash tails
+48	Caella	spirit	cbb992	eac572	61351e	c27b36	amber rags
+50	Ronnie	skull	564f46	beb58b	332b28	928168	branches ribs claws
+51	Ronnie	Argento	af7445	e1c18b	b88e58	956448	poncho beard
+52	Caella	human	276a75	e2dfce	182736	7195a0	leaves mantle braid
+53	Caella	human	75605b	b39773	633c30	958072	stone mantle
+54	Ronnie	owl	364357	d5d4bc	242734	58525b	plumes wings claws
+55	Rulo	Argento	80674e	e3d8bf	ccc2ac	9e6042	beard mantle bare
+56	Ronnie	vulture	3f3841	bfb7a1	19151d	776f6b	spikes ribs claws
+78	Caella	Caella	5a5954	968057	50341e	a36a49	staff torn
+79	Ronnie	Ronnie	573333	9e694f	cebdac	816386	blade torn
+80	Rulo	Rulo	594936	90744f	482c25	845134	axe torn
+81	Argento	Argento	554d43	9a8258	c3ad89	ab7551	flail torn
+82	Domingo	Domingo	233a58	c29146	422622	a67049	blade kepi sash
+83	Ronnie	Domingo	3d342e	842a29	2f211c	8c5b40	hat scarf blade
+84	Ronnie	Argento	574131	983a2f	292021	935832	hat carbine beard
+85	Domingo	Argento	213351	bc9756	463124	a57655	blade kepi shoulder
+86	Domingo	Domingo	1f3043	d0ae68	938273	916446	kepi shoulder sash beard blade
+91	Rulo	iron	424c56	d1a15c	273443	6a787f	gears pauldron
+107	Argento	palomo	262535	b5823c	30333d	717c8a	cape collar tarot
+138	Ronnie	Domingo	846448	cbb48a	4e3831	b6764f	hat apron sash

@@ -55,12 +55,12 @@ def check_guard(source, points, ids, matrices):
     print(f"{count} defensive samples, maximum plate angle {worst:.5f} degrees")
 
 
-def decode(buf, source, role):
+def decoded_tracks(buf, source):
     header = struct.unpack_from("<16s27I", buf)
     assert header[0] == b"INTERQUAKEMODEL\0" and header[1:3] == (2, len(buf))
     count, joint_count, n, channels = header[9], header[14], header[20], header[21]
     assert joint_count == header[16] and channels == joint_count * 7
-    assert n == sum(len(clip["frames"]) for clip in clips.values())
+    assert n == len(source["matrices"])
     elem = {}
     for k in range(header[8]):
         key, _, kind, size, pos = struct.unpack_from("<5I", buf, header[10] + 20 * k)
@@ -80,6 +80,13 @@ def decode(buf, source, role):
     decoded = keys * np.array(scales) + np.array(offsets)
     rot = Rotation.from_quat(decoded[:, :, 3:].reshape(-1, 4)).as_matrix().reshape(n, joint_count, 3, 3)
     matrices = np.concatenate((rot, decoded[:, :, :3, None]), 3)
+    return points, ids, matrices
+
+
+def decode(buf, source, role):
+    points, ids, matrices = decoded_tracks(buf, source)
+    n, joint_count = matrices.shape[:2]
+    assert n == sum(len(clip["frames"]) for clip in clips.values())
     if role == "Domingo":
         check_guard(source, points, ids, matrices)
     reference = source["matrices"][:, :, :3]

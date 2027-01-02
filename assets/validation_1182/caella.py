@@ -9,10 +9,10 @@ from captain import X, Y, Z, bead, rings, cable, band, bodypiece
 # landmarks to keep both side views independent of the human captain's jaw.
 SKULL = [
     (144.43, 0.52, 6.41, 4.23),
-    (144.96, 2.52, 7.59, 1.1),
-    (146.32, 4.34, 7.94, -2.37),
-    (148.35, 6.17, 8.14, -5.73),
-    (152.7, 7.75, 8.34, -8.37),
+    (144.96, 3.18, 8.04, 1.1),
+    (146.32, 4.94, 8.64, -2.37),
+    (148.35, 6.37, 8.41, -5.73),
+    (152.7, 7.91, 8.33, -8.37),
     (155.7, 7.72, 8.39, -9.23),
     (159.15, 7.87, 8.89, -9.54),
     (162.5, 7.48, 8.22, -8.61),
@@ -41,23 +41,30 @@ def section(profile, z):
 
 
 def relief(y, z):
+    side = y
     y = abs(y)
+    # Slightly off-axis bridge, a hooked tip, heavy orbit and nasolabial groove.
+    nose = abs(side - 0.23 * cos((z - 151.8) * 0.94))
 
     def g(h, k, w, d):
         return exp(-(((h - y) / w) ** 2) - ((k - z) / d) ** 2)
 
     # High cheek, recessed orbit, nose bridge, tip and wings, lips and chin.
     return (
-        0.85 * g(4.27, 153.14, 2.94, 2.14)
-        - 0.77 * g(3.45, 155.56, 2.32, 1.21)
-        + 0.56 * g(3.5, 157.44, 2.84, 1.2)
-        + 0.95 * g(0, 154, 1.02, 3.52)
-        + 1.96 * g(0, 151.83, 1.19, 0.99)
-        + 0.95 * g(1.19, 151.53, 0.55, 0.67)
-        + 0.44 * g(0, 149.44, 2.94, 1.64)
+        1.29 * g(4.62, 152.87, 2.27, 1.38)
+        - 0.70 * g(4.81, 150.25, 1.35, 1.11)
+        - 1.02 * g(3.36, 155.45, 2.48, 1.08)
+        + 1.18 * g(2.52, 157.13 + side * 0.04, 2.67, 0.97)
+        + 0.47 * g(0.6, 158.3, 0.39, 1.24)
+        + 1.69 * exp(-((nose / 1.05) ** 2) - ((z - 154.42) / 3.6) ** 2)
+        + 3.15 * exp(-((nose / 1.41) ** 2) - ((z - 151.7) / 1.4) ** 2)
+        + 1.65 * g(1.55, 151.60, 0.71, 0.81)
+        - 0.36 * g(2.09 + 0.41 * (151.71 - z), 150.36, 0.29, 1.69)
+        + 0.62 * g(0, 149.44, 3.24, 1.54)
         + 0.23 * g(0.39, 150.16, 0.23, 0.54)
         - 0.41 * g(0, 147.3, 1.85, 0.44)
-        + 0.16 * g(0, 146.18, 2.07, 1.03)
+        + 0.54 * g(0, 146.18, 2.37, 1.03)
+        - 0.24 * g(0, 146.05, 0.49, 0.8)
     )
 
 
@@ -77,8 +84,8 @@ def arch(t):
 
 def eye(s):
     def lid(t, upper):
-        h = 0.247 * (2 * t - 1) + 155.22
-        return h + (0.79 if upper else -0.47) * arch(t) ** 0.78
+        h = 0.16 * (2 * t - 1) + 155.22 + 0.079 * s
+        return h + (0.618 if upper else -0.425) * arch(t) ** 0.78
 
     def lens(t, z, offset=0):
         y = 1.54 + 3.71 * t
@@ -130,7 +137,7 @@ def eye(s):
             caps=False,
             periodic=False,
         )
-    for j in range(6):
+    for j in range(3):
         t = 0.722 + j * 0.048
         p = surface(t, 1) + X * 0.07
         cable(
@@ -141,12 +148,14 @@ def eye(s):
         )
 
     def brow(t):
-        return facepoint(s * (1.36 + t * 4.74), 157.72 + 0.63 * sin(t * pi * 0.97) - 0.095 * t, 0.086)
+        return facepoint(
+            s * (0.93 + t * 4.98), 156.96 + 0.83 * sin(t * pi * 0.77) + 0.21 * s - 0.23 * t, 0.086
+        )
 
     cable(
         head("Umber"),
         [brow(i / 36) for i in range(37)],
-        lambda t: 0.013 + 0.251 * arch(t) ** 0.38 + 0.059 * arch(t) ** 0.68,
+        lambda t: 0.013 + 0.374 * arch(t) ** 0.27 + 0.059 * arch(t) ** 0.68,
         10,
     )
     for i in range(28):
@@ -203,7 +212,7 @@ def portrait(cast):
         ("Ivory", "c6afa0", 0.53),
         ("Hazel", "66371d", 0.49),
         ("Lash", "261313", 0.6),
-        ("Petal", "a04c42", 0.41),
+        ("Petal", "8d4739", 0.41),
         ("Catchlight", "fff4de", 0.19),
     ]:
         c.material(label, hexcolor, 0, rough, 4.4, 0.05, 0.081)
@@ -227,13 +236,34 @@ def portrait(cast):
     for s in (-1, 1):
         eye(s)
         ear(s)
+        # Lower lid and a broken fold along the cheek, fitted to the sculpture.
+        for shape in [
+            lambda t: (1.86 + t * 3.35, 154.72 - 0.74 * arch(t) ** 0.77 + 0.09 * s),
+            lambda t: (2.16 + t * 1.29, 151.35 - 2.82 * t),
+            lambda t: (0.32 + 0.46 * t, 157.54 + t * 1.57),
+        ]:
+            points = [shape(i / 27) for i in range(28)]
+            cable(
+                head("Terra"),
+                [facepoint(s * y, z, 0.013) for y, z in points],
+                lambda t: 0.011 + 0.063 * arch(t),
+                7,
+            )
+        for y, z, r in [
+            (4.93, 152.72, 0.115),
+            (5.47, 152.54, 0.083),
+            (4.18, 152.69, 0.061),
+            (3.61, 153.06, 0.086),
+            (5.15, 151.93, 0.073),
+        ]:
+            bead(head("Terra"), facepoint(s * y + 0.17, z + s * 0.12), (0.04, r, r), X, 10, 6)
         cable(
             head("Line"),
             [
-                facepoint(s * (0.61 + 1.01 * i / 21), 151.18 + 0.12 * sin(pi * i / 21), 0.034)
+                facepoint(s * (0.93 + 1.03 * i / 21), 151.07 + 0.24 * sin(pi * i / 21), 0.055)
                 for i in range(22)
             ],
-            lambda t: 0.019 + 0.107 * arch(t),
+            lambda t: 0.019 + 0.154 * arch(t),
             9,
         )
         cast.lock(
@@ -261,9 +291,9 @@ def portrait(cast):
         )
 
     def lip(t, u, sign):
-        y = (2 * t - 1) * 2.45
-        h = 148.85 + 0.107 * (2 * t - 1) ** 2 - 0.054 * cos(y * 2.32)
-        z = h + sign * arch(t) ** 0.79 * u * (0.551 if sign < 0 else 0.45 - 0.091 * cos(y * 3.18))
+        y = (2 * t - 1) * 3.19
+        h = 148.77 - 0.29 * (2 * t - 1) ** 2 - 0.054 * cos(y * 2.32) + y * 0.045
+        z = h + sign * arch(t) ** 0.79 * u * (0.467 if sign < 0 else 0.31 - 0.091 * cos(y * 3.18))
         return facepoint(y, z, 0.035 + arch(t) ** 0.61 * (0.27 * arch(u) + 0.17 * (1 - u)))
 
     for s in (-1, 1):
