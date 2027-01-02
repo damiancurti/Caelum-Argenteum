@@ -4,6 +4,7 @@ import json, zipfile, hashlib
 import numpy as np
 from sculpt import HERE, OUT, pack
 from build import names, copies, animals
+from wardrobe import OUTFITS
 import sys
 from anatomy import BIRDS, SKULL, IDENTITY
 
@@ -57,6 +58,7 @@ def setup(target):
                     length=length,
                     tics=tics,
                     eye=round(height * scale),
+                    outfit=OUTFITS.get(i),
                     fauna=i in FAUNA,
                     detail=detail,
                     focus=[
@@ -109,6 +111,9 @@ def setup(target):
     States {{ Spawn: {banks} Stop; }}
 }}""")
         script = (HERE / "room.zs").read_text("utf8").replace("@TOTAL@", str(len(records)))
+        script = script.replace("@WARDROBE@", str(min(OUTFITS) - 1)).replace(
+            "@ARMOR@", str(min(i for i, o in OUTFITS.items() if o["tier"]) - 1)
+        )
         first = records[0]
         second = records[min(animals) - 1]
         for row in records:

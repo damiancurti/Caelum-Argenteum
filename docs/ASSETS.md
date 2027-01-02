@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.142** - 2027-01-01.
+Documentation version: **5.18.143** - 2027-01-02.
+
+## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
+
+The [rehearsal wardrobe](../assets/validation_1186/wardrobe.tsv) uses the 25 native clothing codes and the existing names in LANGUAGE. Eleven combinations show the formal, urban, country and patched wardrobes across seasons. The new cuts include a [frock coat](../assets/validation_1186/proof/140.jpg), waistcoats, neckerchiefs, [bombachas with a sash and silver-studded belt](../assets/validation_1186/proof/145.jpg), [wool poncho](../assets/validation_1186/proof/147.jpg), felt hats, alpargatas and riding boots. Other studies include long skirts, fringed shawls and [port uniforms](../assets/validation_1186/proof/082.jpg) with kepis and shoulder trim. These are nineteenth-century Argentine-inspired proposals for the existing fantasy setting. The 14 player studies and selected guards, townsfolk and folklore figures use the new clothing. The four original opening identities, their prisoner counterparts, Domingo and Palomo retain their established studies.
+
+The 12 complete armor displays use four families and three finishes. Fitted headwear follows #932 and body, hand and foot coverage follows #998. Compare the [magic robe](../assets/validation_1186/proof/151.jpg), [light guards](../assets/validation_1186/proof/154.jpg), [medium plates](../assets/validation_1186/proof/158.jpg) and [heavy set](../assets/validation_1186/proof/162.jpg). Catalogue combinations use one unarmed adult human armature to keep scale consistent. The 73 catalogue entries represent 25 ordinary items and 16 armor pieces at three tiers. Each can be inspected on its wearer. A single representative fit avoids counting size variants as extra designs.
+
+[Zupay](../assets/validation_1186/proof/cover-033.jpg) now follows the [approved cover](../assets/branding/github_banner.png) with broad swept, ridged dark horns, pointed ears, ember eyes, short tusks and a wine-red wool mantle with a lozenge border and twisted fringe. [The previous study](../assets/validation_1186/proof/previous-033.jpg) had pale horns, a crest and rigid shoulder pieces. The lower outfit is an interpretation where the painting ends. All three existing manifestations still share the same body. Geometry is original, using the project's face, armatures and material swatches. The cover remains unchanged.
+
+Follow the #1186 and #1188 generation procedures. For the additional detail renders use the same Blender command with `-- cover 33`, `-- rear 33 $sets` and `-- VIEW $sets`, where `$sets = 140..162` in PowerShell and VIEW is each of head, bodypiece, hands and feet. Use `terminal.py --check --wardrobe` for the full room, detail cameras and wardrobe circuit. The publisher accepts successive verified retests through repeated `--repeat` arguments. Open Vestuario.html for the local piece catalogue or Vestuario.html#zupay to compare with the cover. Vestuario.cmd opens Zupay in the isolated room. V and B jump to clothing and armor, Z returns to Zupay and T cycles detail views. This room uses rigid joint attachments. Dynamic fabric, individual equipment changes on all body types, combat timings and campaign integration remain separate work.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 

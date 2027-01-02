@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vestuario · Caelum Argenteum</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#10171e;--paper:#ecdfc7;--gold:#d6ad71;--line:#3d4141}
+body{margin:0;background:#0c1218;color:var(--paper);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+header,main,footer{width:min(1500px,94%);margin:auto}
+header,.bar,.row,footer{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid #83633c}
+header strong{font:18px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-right:auto}
+a{color:#e2bd86;text-underline-offset:4px}
+main{padding:26px 0 8px}
+h1{font:clamp(30px,3.6vw,52px)/1.08 Georgia,serif;margin:0 0 8px}
+h2{font:29px Georgia,serif;margin:0 0 12px}
+h3{font-size:inherit;font-weight:500;margin:0;padding:10px 12px 14px}
+p{margin:5px 0;color:#bdb8ae}
+button,select,input{border:1px solid #4d5359;background:#18222d;color:inherit;font:inherit;border-radius:4px;padding:9px 14px;max-width:100%}
+select,button{cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#181713;border-color:var(--gold)}
+.bar{margin:16px 0;gap:8px}#total{margin-left:auto;color:var(--gold)}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(218px,100%),1fr));gap:14px}
+.tile{position:relative;padding:0;text-align:left;border-color:#373f46;background:#111921;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:684/788;object-fit:cover;background:#16212c}
+.tile small{position:absolute;top:10px;left:10px;background:#10171ef0;color:var(--gold);padding:3px 8px;letter-spacing:.08em;border-radius:3px}
+.tile:hover h3{color:#ffd493}
+#zupay{margin:4px 0 24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}figcaption{margin:8px 0;color:var(--gold)}
+.duo img{display:block;width:100%;height:clamp(320px,59vh,820px);object-fit:contain;background:var(--bg);border:1px solid var(--line)}
+#painting{object-fit:cover;object-position:100% 0}
+footer{padding:15px 0 22px;font-size:15px;border-top:1px solid var(--line);margin-top:18px}
+kbd{font-size:.91em;color:#e3bd84;border:1px solid #685541;padding:2px 6px;border-radius:4px}
+dialog{background:#101720;color:inherit;max-width:97vw;width:min(1230px,96vw);max-height:94vh;padding:18px;border:1px solid #78613f}
+dialog::backdrop{background:#03080cdc}
+.viewer{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:22px}
+.viewer img{width:100%;object-fit:contain;height:76vh;display:block}
+aside{padding:12px 4px}aside .bar{margin-top:20px}
+#close{float:right;margin:0 0 10px 12px}#meta{color:var(--gold);font-size:14px;letter-spacing:.12em;margin:6px 0 12px}
+#empty{padding:20px 0}
+@media(max-width:740px){main{padding-top:18px}header{font-size:14px;gap:10px}header strong{flex-basis:100%}#tiles{grid-template-columns:1fr 1fr;gap:7px}.viewer{display:block}.viewer img{height:42vh}.duo{gap:6px}.duo img{height:38vh}h2{font-size:23px}button,input,select{padding:8px 10px}h3{font-size:14px}#total{margin:0}aside .bar{margin-top:9px}}
+</style>
+<header><strong>Caelum Argenteum</strong><a href="#zupay" id="compare">Zupay y la portada</a><a href="index.html">Elenco completo</a><a href="Fauna.html">Fauna</a></header>
+<main>
+<section id="zupay" hidden>
+<h1>Zupay / Supay</h1>
+<div class="bar" id="demon"></div>
+<div class="duo">
+<figure><a id="ref" target="_blank" rel="noopener" href="Vestuario/Portada.png"><img id="painting" src="Vestuario/Portada.png" alt="Zupay en el extremo derecho de la portada"></a><figcaption>Portada original · Abrir el cuadro completo</figcaption></figure>
+<figure><a id="enlarge" target="_blank" rel="noopener"><img id="study" alt="Modelo de Zupay"></a><figcaption id="viewName"></figcaption></figure>
+</div>
+<div class="row"><a href="index.html#33">Ficha 033 y animaciones</a><a href="Blender/033.blend">Abrir en Blender</a><a href="#ropa">Bajar al vestuario</a></div>
+</section>
+<section id="ropa">
+<h1>Vestuario y armaduras</h1>
+<p>Ropa de ciudad y de campo, uniformes de la guardia y equipo de fantasía. Elegí una ficha para girar entre vistas y ver cada pieza de cerca.</p>
+<div class="bar" id="categories"></div>
+<div class="bar">
+<input id="query" type="search" aria-label="Buscar una prenda" placeholder="Poncho, guantes, botas…">
+<select id="region" aria-label="Parte del cuerpo"><option value="">Todas las piezas</option><option value="head">Cabeza</option><option value="body">Cuerpo</option><option value="hands">Manos</option><option value="feet">Pies</option></select>
+<select id="tier" aria-label="Nivel"><option value="">Todos los niveles</option><option value="1">T1 · Base</option><option value="2">T2 · Plata</option><option value="3">T3 · Plata y oro</option></select>
+<span id="total" role="status"></span>
+</div>
+<div id="tiles"></div><p id="empty" hidden>No hay coincidencias. Probá con otro nombre o nivel.</p>
+</section>
+</main>
+<footer><span>En <b>Vestuario.cmd</b> usá <kbd>V</kbd> Ropa · <kbd>B</kbd> Armaduras · <kbd>Z</kbd> Zupay · <kbd>T</kbd> Detalles · <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd> para recorrer.</span><a href="#zupay">Comparar al Zupay</a></footer>
+<dialog id="detail" aria-labelledby="title">
+<div class="viewer">
+<a id="full" target="_blank" rel="noopener"><img id="photo" alt=""></a>
+<aside>
+<button id="close" aria-label="Cerrar">Cerrar ×</button>
+<div id="meta"></div><h2 id="title"></h2><p id="note"></p>
+<div class="bar" id="modes"></div>
+<div class="bar"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+<div class="row"><a id="character">Ver animaciones</a><a id="blend">Abrir en Blender</a></div>
+</aside>
+</div>
+</dialog>
+<script>
+const looks=__LOOKS__,items=__ITEMS__;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(3,'0');
+const labels={front:'Conjunto',rear:'Espalda',head:'Cabeza',bodypiece:'Cuerpo',hands:'Manos',feet:'Pies',engine:'En GZDoom'};
+const notes={
+F:'Camisa, chaleco, pantalón y levita.',FW:'Traje formal con sobretodo de lana.',
+CS:'Camisa de algodón y pantalón liviano.',CE:'Camisa, pantalón y chaqueta corta.',CW:'Camisa, pantalón de lana, chaleco y abrigo.',
+RS:'Camisa de trabajo, bombachas, faja y tirador.',RE:'Camisa, bombachas, faja y chaqueta corta de lana.',RW:'Camisa, bombachas, faja y poncho con guarda y flecos.',
+PS:'Camisa remendada y pantalón gastado.',PE:'Camisa, pantalón y chaqueta remendados.',PW:'Camisa, pantalón remendado y abrigo de paño grueso.',
+MAGIC:'Sombrero de fieltro, túnica larga abierta, guantes ajustados y zapatos bajos.',
+LIGHT:'Casco corto, protecciones de antebrazo y muslo, guantes con puño y botines.',
+MEDIUM:'Casco abierto con protección de nuca, hombros, codos, rodillas, guanteletes y botas altas.',
+HEAVY:'Yelmo cerrado, placas reforzadas, guanteletes hasta el codo y botas hasta la rodilla.'};
+const cast=__CAST_DRESS__;
+const art=(id,mode)=>mode==='front'?'Estudio/'+pad(id)+'.jpg':mode==='engine'?'Motor/pose'+pad(id)+'.png':'Vestuario/'+mode+'-'+pad(id)+'.jpg';
+const type={looks:'Conjuntos · 23',clothing:'Prendas · 25',armor:'Armaduras · 48',cast:'Personajes'};
+const demon={cover:'Primer plano',front:'Cuerpo entero',rear:'Espalda',engine:'En GZDoom',old:'Modelo anterior'};
+function buttons(id,options,fn){
+ for(const [key,text] of Object.entries(options)){
+  const b=document.createElement('button');b.value=key;b.textContent=text;b.onclick=()=>fn(key);$(id).append(b);
+ }
+}
+function mark(id,value){for(const b of $(id).children)b.setAttribute('aria-pressed',b.value===value)}
+function compare(mode){
+ mark('demon',mode);
+ $('study').src=$('enlarge').href=mode==='old'?'Vestuario/Anterior.jpg':art(33,mode);
+ $('viewName').textContent=demon[mode]+' · Zupay';
+}
+function reveal(){
+ if(location.hash==='#zupay'){$('zupay').hidden=false;$('zupay').scrollIntoView({block:'start'})}
+}
+buttons('demon',demon,compare);compare('cover');window.addEventListener('hashchange',reveal);reveal();
+let category='looks',current=[],index=0,mode='front';
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const getLook=id=>looks.find(x=>x.id===id);
+function filter(){
+ const q=fold($('query').value.trim()),slot=$('region').value,tier=$('tier').value;
+ const showSlot=category==='clothing'||category==='armor';
+ $('region').hidden=!showSlot;$('tier').hidden=category!=='armor'&&category!=='looks';
+ const pool=category==='looks'?looks:category==='cast'?cast:items.filter(x=>category==='armor'?x.tier:!x.tier);
+ current=pool.filter(x=>{
+   const n=x.station||x.id,desc=(!x.slot||x.slot==='body')?notes[getLook(n)?.style]||'':'';
+   return (!showSlot||!slot||slot===x.slot)&&($('tier').hidden||!tier||Number(tier)===x.tier)&&fold([x.name,x.code,pad(n),desc].join(' ')).includes(q)
+ });
+ $('total').textContent=current.length+' de '+pool.length;
+ $('tiles').replaceChildren();$('empty').hidden=!!current.length;
+ current.forEach((x,j)=>{
+  const n=x.station||x.id,b=document.createElement('button'),im=document.createElement('img'),h=document.createElement('h3'),code=document.createElement('small');
+  const view=x.slot==='body'?'bodypiece':x.slot||'front';
+  im.src=art(n,view);im.loading='lazy';im.alt='';h.textContent=x.name;code.textContent=pad(n);
+  b.className='tile';b.append(im,code,h);b.onclick=()=>{index=j;display(view);$('detail').showModal()};$('tiles').append(b);
+ });
+}
+function choose(key){category=key;mark('categories',key);$('query').value=$('region').value=$('tier').value='';filter()}
+function display(view){
+ const row=current[index],n=row.station||row.id,look=getLook(n);
+ mode=view;mark('modes',mode);
+ for(const b of $('modes').children)b.hidden=!look&&!['front','engine'].includes(b.value);
+ $('meta').textContent='FICHA '+pad(n)+'  /  '+(index+1)+' DE '+current.length;
+ $('title').textContent=row.name;$('note').textContent=look?notes[look.style]:'Modelo de la sala de ensayo.';
+ $('photo').src=$('full').href=art(n,view);$('photo').alt=row.name+' · '+labels[view];
+ $('character').href='index.html#'+n;$('blend').href='Blender/'+pad(n)+'.blend';
+}
+function cycle(step){
+ index=(index+step+current.length)%current.length;
+ const slot=current[index].slot;
+ display(slot&&!['front','rear','engine'].includes(mode)?(slot==='body'?'bodypiece':slot):mode)
+}
+buttons('categories',type,choose);buttons('modes',labels,display);
+$('query').oninput=$('region').onchange=$('tier').onchange=filter;
+$('prev').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);$('close').onclick=()=>$('detail').close();
+$('detail').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}};
+choose(location.hash==='#armaduras'?'armor':'looks');
+</script>
+</html>

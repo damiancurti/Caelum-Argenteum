@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.142** - 2027-01-01.
+Documentation version: **5.18.143** - 2027-01-02.
+
+## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
+
+Preserve the accepted clothing, armor and Zupay designs from CA1190-01. Review weapon handling separately. Before campaign use, check cuffs, boots and rigid cloth in motion on each fitted body. Campaign equipment binding and per-body optimization remain pending.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 

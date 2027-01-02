@@ -12,15 +12,20 @@ overlay = here / "elenco.pk3"
 sys.path[:0] = [str(root), str(root / "assets/validation_urban_door_visibility")]
 
 from check_street_views import run_private
+from wardrobe import OUTFITS
 
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument("--check", action="store_true")
 cli.add_argument("--engine", type=Path, default=Path("C:/Program Files (x86)/GZDoom/gzdoom.exe"))
 cli.add_argument("--game", type=Path, default=root / "build/final/caelum_argenteum.ipk3")
-cli.add_argument("--slot", type=int, default=5, choices=range(1, 140))
+cli.add_argument("--slot", type=int, default=5, choices=range(1, max(OUTFITS) + 1))
 cli.add_argument("--quick", action="store_true")
-cli.add_argument("--fauna", action="store_true")
-cli.add_argument("--only", type=int, nargs="+", choices=range(1, 140), help="Test a subset of the cast")
+route_args = cli.add_mutually_exclusive_group()
+route_args.add_argument("--fauna", action="store_true")
+route_args.add_argument("--wardrobe", action="store_true")
+cli.add_argument(
+    "--only", type=int, nargs="+", choices=range(1, max(OUTFITS) + 1), help="Test a subset of the cast"
+)
 cli.add_argument("--overlay", type=Path, default=overlay)
 flags = cli.parse_args()
 engine, game, test = (
@@ -55,6 +60,10 @@ keys.update({"pgup": "cycle -1", "pgdn": "cycle 1", "[": "cycle -1", "]": "cycle
 keys.update(
     {
         "9": "fauna",
+        "v": "dress",
+        "b": "armor",
+        "z": "zupay",
+        "t": "item",
         "f": "face",
         "m": "pair",
         "leftarrow": "clip -1",
@@ -90,7 +99,15 @@ import json
 records = json.loads((here / "cast.json").read_bytes())
 checks = []
 expected = set()
-cfg += ["wait 6", "netevent stage_fauna" if flags.fauna else f"netevent stage_role {flags.slot}", "wait 5"]
+cfg += [
+    "wait 6",
+    "netevent stage_fauna"
+    if flags.fauna
+    else "netevent stage_zupay"
+    if flags.wardrobe
+    else f"netevent stage_role {flags.slot}",
+    "wait 5",
+]
 if flags.fauna and not test:
     cfg += ["netevent stage_face", "wait 3"]
 if test:
@@ -141,7 +158,31 @@ if test:
         checks += ["face073", "face043"]
         cfg += ["netevent stage_cycle 1", "wait 2"] * len(route)
         cfg += ["netevent stage_cycle -1", "wait 2"]
-    for n in [73, 43, 61, 117] if flags.fauna else [6, 33, 61, 67, 106, 107]:
+    if flags.wardrobe:
+        cfg += [
+            "netevent stage_zupay",
+            "wait 20",
+            "screenshot cover033.png",
+            "wait 6",
+            "netevent stage_dress",
+            "wait 4",
+        ]
+        checks.append("cover033")
+        for n in OUTFITS:
+            cfg += ["netevent stage_cycle 1", "wait 3"]
+        cfg += ["netevent stage_cycle -1", "wait 6"]
+        for part in range(1, 5):
+            cfg += ["netevent stage_item", "wait 17", f"screenshot item{part}.png", "wait 5"]
+            checks.append(f"item{part}")
+        cfg += ["netevent stage_armor", "wait 6"]
+    samples = (
+        [73, 43, 61, 117]
+        if flags.fauna
+        else [33, 147, 151, 162]
+        if flags.wardrobe
+        else [6, 33, 61, 67, 106, 107]
+    )
+    for n in samples:
         cfg += [
             "netevent stage_home",
             f"netevent stage_role {n}",
@@ -218,7 +259,32 @@ if test:
         steps = [int(v[0]) + 1 for v in visits]
         circuit = [73, 73, 43, 73, 73, *route, 73, route[-1]]
         assert any(steps[j : j + len(circuit)] == circuit for j in range(len(steps)))
-    for i in [72, 42, 60, 116] if flags.fauna else [5, 32, 60, 66, 105, 106]:
+    if flags.wardrobe:
+        steps = [int(v[0]) + 1 for v in visits]
+        circuit = [
+            33,
+            *OUTFITS,
+            min(OUTFITS),
+            max(OUTFITS),
+            *([max(OUTFITS)] * 4),
+            min(n for n, o in OUTFITS.items() if o["tier"]),
+        ]
+        assert any(steps[j : j + len(circuit)] == circuit for j in range(len(steps))), steps[-60:]
+        cameras = re.findall(r"CA1190 ITEM (\d+) (\d+) ([-.\d]+) ([-.\d]+) ([-.\d]+)", log)
+        detail_views = [(n, mode) for n, mode, *_ in cameras]
+        for n, mode, x, y, z in cameras:
+            h = records[int(n) - 1]["eye"] / 1.2
+            index = int(mode)
+            angle = np.radians(-41 if index == 5 else -22)
+            lateral = -0.19 * h if index == 3 else 0.0
+            distance = [0, 28, 49, 22, 29, 48][index]
+            aim = [0, 0.89, 0.59, 0.51, 0.145, 0.765][index]
+            target = [distance + lateral * np.sin(angle), lateral * np.cos(angle), h * aim]
+            assert np.allclose(np.array([x, y, z], float), target, atol=0.01), (n, mode, x, y, z, target)
+        assert detail_views[-5:] == [("33", "5")] + [(str(max(OUTFITS)), str(n)) for n in range(1, 5)], (
+            detail_views
+        )
+    for i in [n - 1 for n in samples]:
         t = np.array(re.findall(rf"CA1186 RENDER {i} (\d+) ([\d.]+)", log), float)
         assert len(t) > 1
         dt = np.diff(t[:, 1])

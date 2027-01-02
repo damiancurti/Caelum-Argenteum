@@ -10,6 +10,7 @@ from scipy.spatial import ConvexHull
 import numpy as np
 from sculpt import HERE, OUT, pack, pilot
 from people import biped, figures
+from wardrobe import OUTFITS
 
 sys.path.insert(0, str(HERE.parent / "validation_1180"))
 import catalog
@@ -23,7 +24,10 @@ copies = {88: 87, 89: 33, 90: 33, **dict(enumerate([1, 2, 5, 6, 3, 4, 7, 8, 9, 1
 names = [t for _, t in catalog.room.roster()]
 names[105] = "Domingo"
 names += ["Minotauro"] + [animals[i]["name"] if i in animals else "Trabajador" for i in range(109, 140)]
-assert set(range(1, len(names) + 1)) == set(figures) | set(animals) | set(copies) | set(retained)
+names += [outfit["name"] for outfit in OUTFITS.values()]
+assert set(range(1, len(names) + 1)) == set(figures) | set(animals) | set(copies) | set(retained) | set(
+    OUTFITS
+)
 
 
 def settle(a):
@@ -48,7 +52,7 @@ def settle(a):
 def body(slot):
     if slot in retained:
         data = dict(pilot(retained[slot]))
-    elif slot in figures:
+    elif slot in figures or slot in OUTFITS:
         data = biped(slot)
         settle(data)
     else:
@@ -106,7 +110,7 @@ def save(i):
 if __name__ == "__main__":
     (OUT / "actors").mkdir(parents=True, exist_ok=True)
     order = [int(x) for x in sys.argv[1:] if x.isdigit()] or sorted(
-        set(figures) | set(retained) | (set() if "--people" in sys.argv else set(animals))
+        set(figures) | set(retained) | set(OUTFITS) | (set() if "--people" in sys.argv else set(animals))
     )
     with ProcessPoolExecutor(4) as pool:
         for i, n in pool.map(save, order):
