@@ -78,3 +78,10 @@ Prerequisites: Updated #1182 local rehearsal and gallery, GZDoom 4.14.2.
 1. Launch Ensayo.cmd. Press Home, then 2. Inspect Caella head-on and in profile with A and D. Check the face and outfit up close in the gallery and compare the silhouette with Domingo in motion.
 2. Press Home, then 1. Toggle G at rest and while walking and running. Check the front and the back of the shield. Step through guarded jump and landing with Space and N.
 Expected: Caella matches the female goblin studies. The hood, shoulders, waist and skirt read clearly as she moves. Domingo closes his hand on the bar, lowers the shield outside his torso and turns its decorated face straight forward over his chest in every guard phase.
+
+CA1186-01 | 5.18.141 | #1186 | Full cast and rougher goblin features
+Prerequisites: Local Reparto gallery and updated Ensayo, GZDoom 4.14.2, optional Blender 5.3.1.
+1. Open Reparto/index.html. Compare 005, 006 and 075 with the earlier hall and Caella's close-up. Check natural skin, jaw, nose, brow and ear silhouette. Inspect 074–081 for resident and prisoner identities.
+2. Launch Reparto/Elenco.cmd. Use 1–9 or 0 for groups, Page Up and Page Down for models, arrows for action and zoom, A/D for rotation, Space and N for individual samples. Review all groups including 033, 053, 061, 067, 070, 091, 107 and the animals. On 106 use G while moving.
+3. Open an editable scene from the gallery. Review the clip markers and textures.
+Expected: Distinct goblin and human features, sex-specific silhouettes, stable grips and readable equipment. Domingo faces the shield forward. Observe the creature-specific motions, surface seams and contacts in transition. Record any model and action that need another pass before campaign use.

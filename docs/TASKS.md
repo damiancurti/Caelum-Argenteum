@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.140** - 2027-01-01.
+Documentation version: **5.18.141** - 2027-01-01.
+
+## 5.18.141 - Full cast rehearsal (#1186)
+
+Review CA1186-01 with the author. The high-detail rehearsal spans 16,880–435,359 triangles per body. Inspect outline, prop contact, clipping, gait and model-specific expression and action requirements. Keep the original hall and accepted designs available. Production requires optimized meshes, actor-specific state mapping and timing, equipment and material verification, and measured presentation in representative scenes. Earlier manual checks remain open.
 
 ## 5.18.140 - Caella and the forward guard (#1184)
 

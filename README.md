@@ -6,7 +6,7 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.140.** The [opening rehearsal](assets/validation_1182/proof/) revises Caella’s goblin features and clothing and aligns Domingo’s guard. The [107-exhibit cast review](assets/validation_1180/evidence.tsv) remains available. The models under review are isolated from play. The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
+**Current release: 5.18.141.** The [cast rehearsal](assets/validation_1186/) expands the [six opening studies](assets/validation_1182/proof/) to 139 selections, including the 107 original exhibits and companion fauna. The earlier [motion ledger](assets/validation_1180/evidence.tsv) remains available. The models under review are isolated from play. The campaign layouts follow the numbered atlas. The two large cities each occupy one campaign slot. The established opening and the existing Barracas and Buenos Aires services remain the starting point for travel.
 
 A successful dodge cancels an attack in progress. Release the attack control and press it again after the 14-tic gesture. Channeling a seal prevents evasion.
 

@@ -1,0 +1,55 @@
+station	name	kind	frame	coat	light	dark	shape
+35	-	xalpen	lizard	414550	c5ba9b	24212a	1.12
+41	-	skull	float	87d9aa	b2ffc6	1a3136	1
+42	-	umita	float	aa7457	d7aa72	241918	1
+43	-	mule	horse	44231e	eca14c	1e1720	1
+44	-	boar	pig	656d76	c49148	262734	1
+49	-	chonchon	float	966347	c1a475	331b1c	1
+57	-	familiar	wolf	302a2c	74514c	15121a	1.18
+58	-	basilisk	serpent	577143	d4ba78	af392c	1
+59	-	condor	bird	2b2830	967444	1c1522	1.21
+60	-	kakuy	bird	725842	c7ae87	331f1a	1
+61	-	teju	lizard	5c623a	bdb478	322622	1.22
+62	-	parrot	serpent	47814d	e2b749	c33532	1.08
+63	-	monai	serpent	507366	cbb671	1a352e	1
+64	-	ao	sheep	846347	d7be92	4d3727	1.22
+65	-	fire	serpent	c44715	ffb43b	5e1c16	1
+66	-	yagua	serpent	4c5e46	c9ba86	2e231d	.98
+67	-	cuero	ray	674438	d9b184	2b171b	1
+68	-	peuchen	serpent	364451	a37257	251d30	1.09
+69	-	nahuel	serpent	34525a	acc0a5	182e38	1.25
+70	-	dragon	lizard	717682	d8d0b9	242231	1.01
+71	-	kasogonaga	pig	74513b	d0ab82	402d2b	.81
+72	-	kelenken	bird	834329	dab877	2b2126	1.14
+73	-	rat	rat	544343	ad7e70	2d2229	1
+87	-	bull	bovine	4f2d1f	b28161	211a19	1.13
+109	Caballo de montar	horse	horse	81472c	c48d51	2e1b1b	1
+110	Carpincho	capybara	pig	9a633d	cf9f72	51382c	.96
+111	Ñandú	rhea	bird	75685c	d8d2c0	362e2b	1.05
+112	Guanaco	guanaco	horse	ad6c37	e8d1ac	513521	.83
+113	Aguará guazú	maned	wolf	b2572e	ead2b2	251f22	.87
+114	Yacaré	caiman	lizard	555841	afa36c	222619	1
+115	Hornero	hornero	bird	b56739	e3c39a	673a22	.94
+116	Puma	puma	cat	b27a45	e6cd9c	4b3429	1.15
+117	Yaguareté	jaguar	cat	c28437	e4c38c	201b19	1.26
+118	Cóndor andino	condor	bird	37363a	e2d3bc	1d1b24	1.1
+119	Perro criollo · leonado	dog	wolf	b07548	dab489	442d22	1
+120	Perro criollo · negro	dog	wolf	2a2524	836145	141419	.99
+121	Galgo · leonado	hound	wolf	ba9166	e4ceb0	54402e	.76
+122	Galgo · atigrado	hound	wolf	8e6545	d7ac80	39261d	.78
+123	Mastín · pío	mastiff	wolf	e0cdae	b39b79	423028	1.27
+124	Mastín · cibelino	mastiff	wolf	a37645	c69e70	3c3027	1.29
+125	Gato · atigrado	cat	cat	9c7956	d4b490	46382c	.99
+126	Gato · esmoquin	cat	cat	24212a	eee8dd	131319	1
+127	Angora · crema	angora	cat	dab98c	f1dcca	967152	1.08
+128	Angora · azul	angora	cat	707b8e	bdc6cf	39404c	1.07
+129	Paloma bravía · azul	dove	bird	73829a	bac5d1	2a3548	1
+130	Paloma bravía · roja	dove	bird	9d5e49	d7ad91	523332	1.02
+131	Paloma buchona · negra	cropper	bird	312e36	775b65	1f1e27	1.14
+132	Paloma buchona · pía	cropper	bird	cdd3d4	e3dfc9	303741	1.13
+133	Paloma colipava · blanca	fan	bird	e7dfd2	f6eddf	bfaf9c	1
+134	Paloma colipava · bronce	fan	bird	976446	d7af82	4b3534	.99
+135	Oveja	ewe	sheep	dacdba	f2e8d6	88735d	1.06
+136	Carnero	ram	sheep	886248	cba97f	4c332c	1.12
+137	Vaca overa	cow	bovine	dbcfb9	eee4d0	513526	1
+139	Cerdo	pig	pig	d8a498	e6bdb2	874d46	1
