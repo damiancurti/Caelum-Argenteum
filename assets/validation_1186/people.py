@@ -31,6 +31,34 @@ def splits(name):
     return data
 
 
+def crown_hair(s):
+    # Wrap the part over the temples and under the two existing face-framing locks.
+    def point(a, b, lift):
+        return np.stack([
+            (10.64 + lift) * np.sin(a) * np.cos(b),
+            (9.35 + lift) * np.sin(b),
+            156.8 + (13.1 + lift) * np.cos(a) * np.cos(b),
+        ], axis=-1)
+
+    # Follow the sweep from the part to each ear. Sink both ends into the back hair.
+    t = np.linspace(-1, 1, 57)
+    b = t * 1.81
+    edge = 1.01 + 0.47 * abs(t) + 0.69 * t**2
+    a = np.linspace(-1.21, edge, 41)
+    shell = point(a, b, np.broadcast_to(0., a.shape))
+    shell = np.concatenate([shell, point(edge + 0.016, b, -1.48)[None]])
+    s.grid("Umber", shell, closed=False, flip=True)
+    for side in (-1, 1):
+        u = np.linspace(0, 1, 27)
+        for j in range(29):
+            arc = 0.98 - 0.065 * j + u * (0.3 - j * 0.01) + 0.58 * u**2
+            arc += 0.034 * sin(j * 3.5) * np.sin(u * pi)
+            lift = (-0.09 + 0.063 * cos(j * 3.7)) * np.sin(pi * u)
+            path = point(arc, side * (0.006 + 1.78 * u), lift)
+            s.path("Chestnut" if j % 4 else "HairLight", path,
+                   [0.03 + 0.29 * sin(pi * t) ** 0.65 for t in u], 7)
+
+
 def scalp(s, long, braided):
     s.oval("Dark", (-3.1, 0, 158), (8.8, 8.87, 11.35), n=34, h=24)
     for i in range(28):
@@ -149,7 +177,7 @@ def face(s, row):
                 if k != "goblin":
                     y[:] = np.sign(y) * (
                         np.minimum(abs(y), 7.5)
-                        + np.maximum(abs(y) - 7.5, 0) * (0.48 if k == "caelith" else 0.112)
+                        + np.maximum(abs(y) - 7.5, 0) * (0.48 if k == "caelith" else 0.038 if k == "human" else 0.112)
                     )
                     # Reduce the hooked bridge only for the non-goblin casts.
                     if k != "hag":
@@ -169,6 +197,8 @@ def face(s, row):
             s.add(m, v, f)
         if source == "Caella" and k != "Caella":
             scalp(s, female or "braid" in features, "braid" in features)
+            if female and k != "spirit":
+                crown_hair(s)
         if source == "Caella" and not female:
             s.oval("Coat", (0, 0, 142), (6.23, 6.45, 8.35))
     s.set("head")

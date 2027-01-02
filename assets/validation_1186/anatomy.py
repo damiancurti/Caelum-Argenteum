@@ -4,6 +4,7 @@ from scipy.interpolate import PchipInterpolator
 from sculpt import X, Y, Z, V, tilt, unit, cos, sin, pi, tau, np
 from profiles import SKULL, EYES, BIRDS
 from heads import horn
+from orbits import socket
 
 CATS = ("cat", "puma", "jaguar")
 EQUINES = ("horse", "mule")
@@ -33,45 +34,6 @@ def side(f, x, z, a):
     w, lo, hi = f(x)
     v = 2 * (z - lo) / (hi - lo) - 1
     return V([x, a * w * max(0, 1 - v * v) ** 0.5, z])
-
-
-def socket(s, p, n, w, h, slit=False, round_eye=False):
-    n = unit(n)
-    e = unit(np.cross(Z, n))
-    up = np.cross(n, e)
-    # Lens and orbital rims overlap the cheeks, including their inner corners.
-    frame = np.stack([n, e, up], 1)
-    s.oval("Pitch", p - 0.21 * n, (w * 0.51, w * 1.09, h * 1.06), frame, 32, 18)
-    s.oval("Iris", p + n * w * 0.19, (w * 0.26, w * 0.86, h * 0.89), frame, 32, 19)
-    s.oval(
-        "Pupil",
-        p + 0.38 * w * n,
-        (w * 0.105, w * (0.22 if slit else 0.59), h * (0.78 if slit or round_eye else 0.67)),
-        frame,
-        24,
-        16,
-    )
-    s.oval("Glint", p + 0.46 * w * n + up * h * 0.33 + e * w * 0.13, (0.08, 0.125, 0.105), frame, 10, 7)
-    for sign in (-1, 1):
-        theta = np.linspace(0, pi, 32)
-        rows = []
-        for j in range(9):
-            t = j / 8
-            r = 1 + 0.71 * t
-            depth = 0.24 + 0.04 * sin(t * pi) - 0.83 * t * t
-            rows.append(
-                [
-                    p
-                    + n * w * depth
-                    + e * cos(q) * w * r
-                    + up * sign * h * (r * (sin(q) ** (0.94 if round_eye else 1.31)) + 0.46 * t)
-                    for q in theta
-                ]
-            )
-        s.grid("Coat", rows, False, flip=sign == 1)
-        s.path("Liner", rows[0], h * (0.08 if sign == -1 else 0.122), 8)
-        if not round_eye:
-            s.path("Coat", rows[2], h * 0.165, 9)
 
 
 def ear(s, base, tip, width, spread, droop=0, front=0.82, material="Coat"):
@@ -339,15 +301,15 @@ def animal_head(s, k):
     if kind not in SKULL:
         return False
     x, z, w, h, _ = EYES[kind]
-    shape = section(s, "Coat", SKULL[kind])
+    shape = section(s, "Coat", SKULL[kind], 86, 72)
+    skull = s.parts[-3]
     for a in [-1, 1]:
         pt = side(shape, x, z, a)
         dx = side(shape, x + 0.02, z, a) - pt
         dz = side(shape, x, z + 0.02, a) - pt
         n = unit(np.cross(dz, dx)) * a
         n = unit(n + X * (0.33 if kind in CATS else 0.16 if kind in DOGS else 0.05))
-        inset = 0.29 if kind in DOGS + CATS else -0.09
-        socket(s, pt - n * inset, n, w, h, kind == "cat", kind in ("rat", "cat"))
+        socket(s, [skull], pt, n, w, h, slit=kind == "cat", round_eye=kind in ("rat", "cat"))
         if kind in CATS + DOGS:
             inner = pt + X * 1.51 - Y * a * 1.44
             outer = pt - X * 2.56 + Y * a * 1.19
@@ -582,7 +544,9 @@ def avian(s, k):
             (10, 0.32 * w, -0.54 * h, 0.15 * h),
             (11, 0.21, -3, -2),
         ],
+        sides=72,
     )
+    skull = s.parts[-3]
     x = 6
     # Separate maxilla and mandible. A raptor's hook extends below the gape.
     section(
@@ -610,8 +574,10 @@ def avian(s, k):
     )
     for a in (-1, 1):
         p = side(f, 5.52 if k == "kakuy" else 3.74, 2, a)
-        n = unit(V([0.74 if k == "kakuy" else 0.31, a, 0.19]))
-        socket(s, p, n, r, r * 0.97, False, True)
+        dx = side(f, p[0] + 0.02, 2, a) - p
+        dz = side(f, p[0], 2.02, a) - p
+        n = unit(np.cross(dz, dx)) * a
+        socket(s, [skull], p, n, r, r * 0.97, round_eye=True, skin=skin)
         if k in ("fan", "dove", "cropper"):
             s.oval("Bone", (10, a * 0.89, 1.46), (2.43, 1.41, 1.12), tilt(y=15))
         s.oval("Pitch", (x + 0.33 * l, d * 0.86 * a, 0.21 * d), (0.17 * l, 0.29, 0.34), tilt(y=13, z=-a * 11))
@@ -659,9 +625,9 @@ def caiman(s):
     )
     for a in (-1, 1):
         p = V([5, a * 7, 5])
-        s.oval("Coat", p, (4, 3.48, 3.33))
+        s.oval("Coat", p, (4, 3.48, 3.33), n=40, h=28)
         n = unit(V([0.67, a, 0.34]))
-        socket(s, p + 2.95 * n, n, 1.92, 1.32, True)
+        socket(s, [s.parts[-1]], p + 3.53 * n, n, 1.92, 1.32, slit=True)
         s.oval("Dark", (27.94, 2 * a, 1.9), (1.77, 1.41, 0.93))
         s.oval("Pitch", (28.61, 2 * a, 2.53), (0.83, 0.56, 0.42))
         line = [side(f, x, -2.54, a) for x in np.linspace(4, 29, 29)]

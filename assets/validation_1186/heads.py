@@ -1,5 +1,6 @@
 """Local anatomy in centimetres. The origin is between the ears, facing X."""
 
+from orbits import socket
 from sculpt import V, Y, Z, pi, sin, cos, tau, tilt, unit, np
 
 
@@ -33,7 +34,8 @@ def eyes(s, x, y, z, r, angle=36):
 def bill(s, kind):
     dove = kind in ("dove", "cropper", "fan", "palomo")
     owl = kind in ("owl", "kakuy")
-    s.oval("Coat", (0, 0, 0), (10, 9.3, 10.3), n=32, h=23)
+    s.oval("Coat", (0, 0, 0), (10, 9.3, 10.3), n=64, h=43)
+    skull = s.parts[-1]
     s.oval("Light", (3.3, 0, -5.8), (6.93, 8.24, 5.36))
     beak = "Dark" if dove or kind == "condor" else "GoldTrim"
     reach = 16 if dove else 14 if owl else 23 if kind in ("kelenken", "hornero", "rhea") else 18
@@ -56,7 +58,12 @@ def bill(s, kind):
         )
     for side in [-1, 1]:
         if owl:
-            s.oval("Light", (7, side * 4.96, 1), (3.4, 4.5, 5.72), tilt(z=side * 22))
+            s.oval("Light", (7, side * 4.96, 1), (3.4, 4.5, 5.72), tilt(z=side * 22), 48, 32)
+        n = unit(V([0.91, side * 0.42, 0.12] if owl else [0.57, side * 0.81, 0.14]))
+        p = V([10.10, side * 5.84, 1.47] if owl else [5.84, side * 7.42, 1.47])
+        r = 2.83 if owl else 1.53
+        socket(s, [skull, s.parts[-1]] if owl else [skull], p, n, r, r * 0.95,
+               round_eye=True, skin="Light" if owl else "Coat", iris="Eye")
         if dove:
             s.oval("Bone", (10.5, side * 1.26, 1.02), (2.14, 1.29, 1.3))
         for j in range(9):
@@ -68,7 +75,6 @@ def bill(s, kind):
                 6,
                 0.37,
             )
-    eyes(s, 9.33 if owl else 5.77, 4.78 if owl else 7.1, 1.47, 2.83 if owl else 1.53, 24 if owl else 51)
 
 
 def mammal(s, k):
@@ -82,7 +88,8 @@ def mammal(s, k):
         r = 19
     h = -9 if long else -6.9 if ox else -4
     w = 2.7 if k in ("rat", "hound") else 6.6 if k in ("mastiff", "bull", "cow") else 4.78
-    s.oval("Coat", (0, 0, 0), (11, 10, 11), n=34, h=24)
+    start = len(s.parts)
+    s.oval("Coat", (0, 0, 0), (11, 10, 11), n=72, h=49)
     if long:
         s.path(
             "Coat", [(2, 0, 0), (7, 0, -2), (13, 0, -6), (17, 0, -9)], [7.3, 7, 5.37, 4.2], 24, 17, 0.91, Y
@@ -90,7 +97,8 @@ def mammal(s, k):
         s.path("Dark", [(5, 0, -5), (11, 0, -8.5), (17, 0, -11)], [4.94, 3.62, 2.82], 19, 14, 0.64, Y)
     else:
         s.oval("Dark", (r * 0.67, 0, h - 3.1), (r * 0.59, w * 0.95, 3.24))
-    s.path("Coat", [(1, 0, 1), (r * 0.48, 0, h * 0.48 + 1.4), (r, 0, h)], [7, 5.38, w * 0.77], 22, 16, 1.2, Z)
+    s.path("Coat", [(1, 0, 1), (r * 0.48, 0, h * 0.48 + 1.4), (r, 0, h)], [7, 5.38, w * 0.77], 38, 26, 1.2, Z)
+    shells = s.parts[start:]
     for a in [-1, 1]:
         s.oval("Dark" if long else "Light", (r - 0.3, a * w * 0.51, h - 1.4), (w * 0.86, w * 0.82, 3.46))
         if k in ("pig", "boar"):
@@ -166,7 +174,9 @@ def mammal(s, k):
                     7,
                 )
         s.path("Dark", [(9, 2 * a, 4), (8.1, 6 * a, 5.48), (4, 9 * a, 5.2)], [0.5, 1.21, 0.22], 10, 9)
-    eyes(s, 8.34, 6.04, 2.17, 1.49 if not rodent else 2.1)
+        p = V([8.23, 6.22 * a, 2.35])
+        n = unit(V([0.75, 0.65 * a, 0.22]))
+        socket(s, shells, p, n, 1.71, 1.23, iris="Eye")
     if cat:
         feline(s, k)
 
@@ -174,10 +184,11 @@ def mammal(s, k):
 def palomo(s):
     # Use the exact approved neck profile. Replace the low-detail throat with
     # overlapping coverts, retaining the waxy cere and lateral pupil position.
-    from palomo_art import face as profile
+    from palomo_art import EYE_ANGLE, EYE_HEIGHT, face as profile
 
     angles = np.linspace(-pi, pi, 56, endpoint=False)
     s.grid("Coat", [[profile(a, z) for a in angles] for z in np.linspace(133, 170.8, 41)])
+    skull = s.parts[-1]
     s.paint("Gorget", "425d59", "Ash")
     s.paint("Mantle", "52506a", "Sable")
     s.paint("Feather", "828899", "Sable")
@@ -197,7 +208,12 @@ def palomo(s):
                 0.23,
                 side,
             )
-    eyes(s, 8.9, 9.22, 160.18, 1.91, 58)
+    for side in (-1, 1):
+        angle = side * EYE_ANGLE
+        n = unit(V([cos(angle), sin(angle), 0.04]))
+        # The original pigeon profile already includes a shallow depression.
+        center = profile(angle, EYE_HEIGHT) + 0.49 * n
+        socket(s, [skull], center, n, 1.91, 1.86, round_eye=True, iris="Eye")
     s.path(
         "Dark",
         [
