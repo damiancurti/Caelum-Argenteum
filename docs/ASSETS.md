@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.134** - 2027-01-01.
+Documentation version: **5.18.135** - 2027-01-01.
+
+## 5.18.135 - Minotaur portrait (#1174)
+
+The [Minotaur bust](../assets/validation_1174/Minotauro.png) follows the attack at 00:15.25 in the author's edited intro. Its broad curving horns, lowered brow, red eyes, bovine muzzle, dark mane, torso, armor and crossed straps are original geometry. The Minotaur is visually distinct from Rulo and Zupay. No commercial game model or texture, video or audio is included. This is a visual study through the belt. The dimensions are studio coordinates and establish no encounter or collision values.
+
+Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1174/minotaur.py -- save` from the checkout root. This reuses the #1169 studio and geometry tools. The packed editable scene retains the hidden pilot and its credits. The static GLB exports the bust alone with simplified materials. Find both files and three angles under `build/minotaur1174`.
 
 ## 5.18.134 - Resident portrait study (#1171)
 
