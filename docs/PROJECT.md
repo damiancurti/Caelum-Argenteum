@@ -1,6 +1,6 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.132** - 2026-12-30.
+Documentation version: **5.18.133** - 2027-01-01.
 
 ## 5.18.131 - Cover and farewell (#1165)
 

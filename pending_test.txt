@@ -34,3 +34,9 @@ Prerequisites: Open the README and a game build from the same revision.
 1. Check the text over the approved cover in the introduction and credits. Compare the travel recap with the README. Select Quit and cancel with Escape.
 2. Open the question again with F10, confirm and inspect the illustration before pressing a key or clicking to finish.
 Expected: All screens show the approved illustration. The instructions, credits, recap and exit prompts are legible. The image keeps its proportions. Escape returns to the prior screen and the final input closes the game.
+
+CA1169-01 | 5.18.133 | #1169 | Domingo design
+Prerequisites: Open the images in assets/validation_1169 or regenerate the local scene as described in ASSETS.
+1. Compare before.png and after.png, then inspect hero.png, room.png and street.png.
+2. Check the face, guard silhouette, scarf, grip, shield and sun against the original character and the intro.
+Expected: Domingo is recognizable in close-up and across the street. Confirm the direction or identify changes before any replacement.
