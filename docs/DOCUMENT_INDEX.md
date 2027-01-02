@@ -601,9 +601,9 @@ SHA-256: `112c1add3721b06761120ddda4e519490f53c1a1554a9c0e309da30819186fb9`
 - Lines 488-555 - [Private 4.14.2 native candidate and presentation capture (#435)](GZDOOM_DEVELOPMENT.md#private-4142-native-candidate-and-presentation-capture-435) - context: GZDoom development guide — Caelum Argenteum
 - Lines 556-577 - [Repeating the Barracas subsystem comparison (#1010)](GZDOOM_DEVELOPMENT.md#repeating-the-barracas-subsystem-comparison-1010) - context: GZDoom development guide — Caelum Argenteum > Private 4.14.2 native candidate and presentation capture (#435)
 
-## [HISTORY.md](HISTORY.md) - 345436 words
+## [HISTORY.md](HISTORY.md) - 345468 words
 
-SHA-256: `37dc837ab928d5f9c7b3cf27e3a04f1b1c4068dadbdf177da54aa4ef3ddb366c`
+SHA-256: `1f4f2770c7b3f0ec33889546ec778f51ec8bdbb2e057d5cefb81302ef49ebcdd`
 
 - Lines 1-4 - [Caelum Argenteum — Consolidated history](HISTORY.md#caelum-argenteum--consolidated-history) - context: -
 - Lines 5-12 - `5.18.143 - Argentine wardrobe and cover Zupay (#1190)` - context: Caelum Argenteum — Consolidated history
@@ -3106,9 +3106,9 @@ SHA-256: `018a7b71773a6f902214bf515b36578542e2dd359d1cf93a6a6642873b113db8`
 - Lines 18615-18639 - [7. Integration with Mission Log](SYSTEMS.md#7-integration-with-mission-log) - context: Caelum Argenteum — Current systems and rules > Economy
 - Lines 18640-18678 - [Native dialogues and audio](SYSTEMS.md#native-dialogues-and-audio) - context: Caelum Argenteum — Current systems and rules
 
-## [TASKS.md](TASKS.md) - 57377 words
+## [TASKS.md](TASKS.md) - 57362 words
 
-SHA-256: `f7440bbf5e054d182df09345142d7feaff4125acd91c471ade72ab0e018a8cb3`
+SHA-256: `f0f2c4ce20e8d222305cd98bbf15a8bfef9d70155b6a255d40ba3aec2a9da46c`
 
 - Lines 1-4 - [TASKS.md — Active tasks](TASKS.md#tasksmd--active-tasks) - context: -
 - Lines 5-8 - `5.18.143 - Argentine wardrobe and cover Zupay (#1190)` - context: TASKS.md — Active tasks
@@ -3669,6 +3669,6 @@ SHA-256: `f7440bbf5e054d182df09345142d7feaff4125acd91c471ade72ab0e018a8cb3`
 - Lines 6988-7000 - [Integration and closing of 4.36](TASKS.md#integration-and-closing-of-436) - context: TASKS.md — Active tasks
 
 <!-- DOCUMENT_INDEX_META
-{"documents": [{"path": "ASSETS.md", "sha256": "cef84866db86c54bd8af57761b4330e15fa05ebeca2d98099c3f7ef71ec0d69d", "words": 111423}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "112c1add3721b06761120ddda4e519490f53c1a1554a9c0e309da30819186fb9", "words": 5496}, {"path": "HISTORY.md", "sha256": "37dc837ab928d5f9c7b3cf27e3a04f1b1c4068dadbdf177da54aa4ef3ddb366c", "words": 345436}, {"path": "KNOWN_PITFALLS.md", "sha256": "c0ac232adb7849407838e69cccc37071c5e2fb5a966503ff93a215b798024e23", "words": 73814}, {"path": "MAP01.txt", "sha256": "5bbb312a5c98c02ce3a673724119c28301b126899c112ff2d284039d898979a4", "words": 43363}, {"path": "PROJECT.md", "sha256": "1b42e0c5adb50ab5f3d200861f3e8e286ceede7f6ddeb62d9764c77aac9e3f7c", "words": 93404}, {"path": "SYSTEMS.md", "sha256": "018a7b71773a6f902214bf515b36578542e2dd359d1cf93a6a6642873b113db8", "words": 185318}, {"path": "TASKS.md", "sha256": "f7440bbf5e054d182df09345142d7feaff4125acd91c471ade72ab0e018a8cb3", "words": 57377}], "generated_by": "build_document_index.py", "threshold_words": 5000}
+{"documents": [{"path": "ASSETS.md", "sha256": "cef84866db86c54bd8af57761b4330e15fa05ebeca2d98099c3f7ef71ec0d69d", "words": 111423}, {"path": "GZDOOM_DEVELOPMENT.md", "sha256": "112c1add3721b06761120ddda4e519490f53c1a1554a9c0e309da30819186fb9", "words": 5496}, {"path": "HISTORY.md", "sha256": "1f4f2770c7b3f0ec33889546ec778f51ec8bdbb2e057d5cefb81302ef49ebcdd", "words": 345468}, {"path": "KNOWN_PITFALLS.md", "sha256": "c0ac232adb7849407838e69cccc37071c5e2fb5a966503ff93a215b798024e23", "words": 73814}, {"path": "MAP01.txt", "sha256": "5bbb312a5c98c02ce3a673724119c28301b126899c112ff2d284039d898979a4", "words": 43363}, {"path": "PROJECT.md", "sha256": "1b42e0c5adb50ab5f3d200861f3e8e286ceede7f6ddeb62d9764c77aac9e3f7c", "words": 93404}, {"path": "SYSTEMS.md", "sha256": "018a7b71773a6f902214bf515b36578542e2dd359d1cf93a6a6642873b113db8", "words": 185318}, {"path": "TASKS.md", "sha256": "f0f2c4ce20e8d222305cd98bbf15a8bfef9d70155b6a255d40ba3aec2a9da46c", "words": 57362}], "generated_by": "build_document_index.py", "threshold_words": 5000}
 DOCUMENT_INDEX_META -->
 

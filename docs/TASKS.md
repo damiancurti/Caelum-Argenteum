@@ -4,7 +4,7 @@ Documentation version: **5.18.143** - 2027-01-02.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 
-Review the fitted clothing, armor and Zupay using CA1190-01. Check the period silhouette, face and horn shape against the cover, then inspect cuffs, boots, the hem and shawls in motion. Keep earlier wardrobe controls and acceptance checks available. The new sets are inspection outfits. Campaign equipment binding and per-body optimization remain pending.
+Preserve the accepted clothing, armor and Zupay designs from CA1190-01. Review weapon handling separately. Before campaign use, check cuffs, boots and rigid cloth in motion on each fitted body. Campaign equipment binding and per-body optimization remain pending.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 
