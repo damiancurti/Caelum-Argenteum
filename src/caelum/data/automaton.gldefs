@@ -1,0 +1,8 @@
+material texture "models/caelum/tarot/automaton/finish.png"
+{
+    texture periodTex "graphics/ca_period/portstudy.png"
+    texture weaveTex "models/caelum/rig/weave46.png"
+    texture equipmentTex "models/caelum/chapter/equipment.png"
+    texture fittingsTex "graphics/ca_period/surfaces.png"
+    shader "shaders/chapter/automaton.fp"
+}

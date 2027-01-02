@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.146** - 2027-01-02.
+Documentation version: **5.18.147** - 2027-01-02.
+
+## 5.18.147 - Mechanical Tarot guardian (#1197)
+
+Review the mechanical Tarot guardian's silhouette, grip, shield and swing in the campaign and at station 91 under CA1197-01.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

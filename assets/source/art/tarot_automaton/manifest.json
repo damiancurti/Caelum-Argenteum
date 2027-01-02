@@ -1,34 +1,34 @@
 {
-  "issue": 1127,
+  "issue": 1197,
   "author": "Damián Curti",
-  "provenance": "Original project geometry. Unmodified owned period atlas, surfaces.json. Original #440 source and dimensions retained. No third-party or development-IWAD art.",
-  "design_sha256": "eb406db6aba96d772ae2fa04641a8ac224800abd0ba5d10fd6974e7aadd54a61",
+  "provenance": "Original project geometry. Caelum studio finish recipes and unmodified project atlases. Mechanical modules shared with station 91. Original #440 dimensions and #1127 melee timing retained. No third-party or development-IWAD art.",
+  "design_sha256": "25d0241a4929c01dbef72b6f18c640216e522de65b9c74f5f6bde213e77c06c5",
   "frames": [
     {
       "action": "inactive",
       "sample": 0,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
-        93.50991724929835
+        24.54984072052273,
+        35.0,
+        93.06929192980216
       ]
     },
     {
       "action": "idle",
       "sample": 0,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
+        24.54984072052273,
+        35.0,
         93.333333
       ]
     },
@@ -36,13 +36,13 @@
       "action": "walk",
       "sample": 0,
       "min": [
-        -9.398502806653413,
-        -33.0,
+        -12.32,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
+        24.54984072052273,
+        35.0,
         93.333333
       ]
     },
@@ -50,55 +50,55 @@
       "action": "walk",
       "sample": 1,
       "min": [
-        -25.40640268431052,
-        -33.0,
+        -26.087294830036043,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        24.028312691609834,
-        39.65,
-        93.87429703179292
+        25.13565159032631,
+        35.0,
+        94.3831053315378
       ]
     },
     {
       "action": "walk",
       "sample": 2,
       "min": [
-        -31.701319831919065,
-        -33.0,
+        -32.22463208594588,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        28.758885615555418,
-        39.65,
-        91.39010726693863
+        29.701807928934137,
+        35.0,
+        91.73583341355307
       ]
     },
     {
       "action": "walk",
       "sample": 3,
       "min": [
-        -25.40640268431052,
-        -33.0,
+        -26.087294830036043,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        24.028312691609834,
-        39.65,
-        93.8742970317929
+        25.13565159032631,
+        35.0,
+        94.3831053315378
       ]
     },
     {
       "action": "walk",
       "sample": 4,
       "min": [
-        -9.398502806653413,
-        -33.0,
+        -12.32,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
+        24.54984072052273,
+        35.0,
         93.333333
       ]
     },
@@ -106,55 +106,55 @@
       "action": "walk",
       "sample": 5,
       "min": [
-        -25.406402684310518,
-        -33.0,
+        -26.087294830036043,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        25.600106512162576,
-        39.65,
-        93.87429703179292
+        26.09801465857589,
+        35.0,
+        94.38310533153782
       ]
     },
     {
       "action": "walk",
       "sample": 6,
       "min": [
-        -31.701319831919065,
-        -33.0,
+        -32.22463208594588,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        28.758885615555418,
-        39.65,
-        91.39010726693863
+        29.701807928934137,
+        35.0,
+        91.73583341355307
       ]
     },
     {
       "action": "walk",
       "sample": 7,
       "min": [
-        -25.40640268431052,
-        -33.0,
+        -26.087294830036043,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        25.600106512162576,
-        39.65,
-        93.8742970317929
+        26.09801465857589,
+        35.0,
+        94.3831053315378
       ]
     },
     {
       "action": "attack",
       "sample": 0,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
+        24.54984072052273,
+        35.0,
         93.333333
       ]
     },
@@ -162,41 +162,41 @@
       "action": "attack",
       "sample": 1,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        41.881343700292696,
-        39.65,
-        103.57554536321135
+        41.902915377616715,
+        35.0,
+        103.09422422424109
       ]
     },
     {
       "action": "attack",
       "sample": 2,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        32.808211780836686,
-        39.65,
-        118.19952679916298
+        33.365140260884615,
+        35.0,
+        118.72298049280299
       ]
     },
     {
       "action": "attack",
       "sample": 3,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        55.22938134360551,
-        39.65,
+        55.42818595063953,
+        35.0,
         93.333333
       ]
     },
@@ -204,13 +204,13 @@
       "action": "attack",
       "sample": 4,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        48.76444466756154,
-        39.65,
+        49.25231856757977,
+        35.0,
         93.333333
       ]
     },
@@ -218,13 +218,13 @@
       "action": "attack",
       "sample": 5,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        24.387810298196037,
-        39.65,
+        24.54984072052273,
+        35.0,
         93.333333
       ]
     },
@@ -232,13 +232,13 @@
       "action": "guard",
       "sample": 0,
       "min": [
-        -9.398502806653413,
-        -33.0,
-        0
+        -12.32,
+        -32.260392489977235,
+        0.0
       ],
       "max": [
-        31.912529183972474,
-        39.65,
+        32.65692624626121,
+        30.288,
         93.333333
       ]
     },
@@ -246,42 +246,42 @@
       "action": "fallen",
       "sample": 0,
       "min": [
-        -4.531538935183249,
-        -33.0,
+        -5.301900554164402,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        47.026752159593066,
-        39.65,
-        90.50538215235453
+        46.20652291303951,
+        35.0,
+        90.39345807656156
       ]
     },
     {
       "action": "fallen",
       "sample": 1,
       "min": [
-        -2.6495963211660243,
-        -33.0,
+        -3.1000276957642483,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        80.74091315128335,
-        39.65,
-        62.10955141564769
+        80.64875348763456,
+        35.0,
+        63.58106997668947
       ]
     },
     {
       "action": "fallen",
       "sample": 2,
       "min": [
-        -0.4357787137382907,
-        -33.0,
+        -0.5098610950738001,
+        -32.260392489977235,
         0.0
       ],
       "max": [
-        93.23963871807433,
-        39.65,
-        34.6134198068315
+        93.06532723257901,
+        35.0,
+        38.32565395947755
       ]
     }
   ],
@@ -289,90 +289,106 @@
     {
       "modules": [
         "head",
-        "left_thigh",
-        "right_arm",
-        "right_forearm",
-        "right_hand",
-        "right_shin",
-        "right_thigh",
-        "torso"
-      ],
-      "material": "iron",
-      "vertices": 4094,
-      "triangles": 1692
-    },
-    {
-      "modules": [
         "left_arm",
+        "left_foot",
         "left_forearm",
+        "left_hand",
         "left_shin",
         "left_thigh",
         "mace",
-        "shield"
-      ],
-      "material": "iron",
-      "vertices": 1282,
-      "triangles": 548
-    },
-    {
-      "modules": [
-        "head",
-        "left_arm",
-        "left_forearm",
-        "left_shin",
-        "left_thigh",
         "right_arm",
+        "right_foot",
         "right_forearm",
         "right_hand",
         "right_shin",
         "right_thigh",
         "shield",
+        "spine",
         "torso"
       ],
-      "material": "brass",
-      "vertices": 4093,
-      "triangles": 1641
-    },
-    {
-      "modules": [
-        "mace",
-        "shield"
-      ],
-      "material": "brass",
-      "vertices": 1243,
-      "triangles": 499
+      "material": "iron",
+      "vertices": 1934,
+      "triangles": 3452
     },
     {
       "modules": [
         "head",
+        "left_arm",
+        "left_foot",
+        "left_forearm",
+        "left_hand",
+        "left_shin",
         "left_thigh",
         "mace",
+        "pelvis",
+        "right_arm",
+        "right_foot",
         "right_forearm",
+        "right_hand",
+        "right_shin",
         "right_thigh",
+        "shield",
+        "spine",
         "torso"
       ],
-      "material": "dark",
-      "vertices": 1000,
-      "triangles": 412
+      "material": "brass",
+      "vertices": 3266,
+      "triangles": 5784
     },
     {
       "modules": [
-        "shield"
+        "head",
+        "left_arm",
+        "left_foot",
+        "left_forearm",
+        "left_hand",
+        "left_shin",
+        "left_thigh",
+        "mace",
+        "pelvis",
+        "right_arm",
+        "right_foot",
+        "right_forearm",
+        "right_hand",
+        "right_shin",
+        "right_thigh",
+        "shield",
+        "spine",
+        "torso"
+      ],
+      "material": "dark",
+      "vertices": 1118,
+      "triangles": 2036
+    },
+    {
+      "modules": [
+        "head",
+        "left_arm",
+        "left_shin",
+        "mace",
+        "pelvis",
+        "right_arm",
+        "right_shin",
+        "shield",
+        "torso"
       ],
       "material": "wood",
-      "vertices": 24,
-      "triangles": 8
+      "vertices": 430,
+      "triangles": 792
     }
   ],
   "materials": {
-    "graphics/ca_period/surfaces.png": "a38c485b2a6373ba4c48b83c9243648db7b06f213fe6635d3c41e06304658de8"
+    "models/caelum/tarot/automaton/finish.png": "929afb62eedd7c00e0305f8276bca7d45d8b0777dab7084437bcfae2f049b159"
   },
   "outputs": {
-    "src/models/caelum/tarot/automaton/automaton.md3": "ec6f56e0e696bbe5576a13f0f16697b30c43cbdcababf1ec9d2aa347aa680b62",
+    "src/models/caelum/tarot/automaton/automaton.md3": "26647f8a1b9c08e2fc76b087f2f5b645579e41949d34b52eb1a5f49596d84b3e",
     "src/models/caelum/tarot/automaton/iron-painted-ramp.png": "8898f3d9ebd4962af50be3b5f0816101dccfc5ac006080392aa737d201e4dae9",
     "src/caelum/data/tarot_automaton.modeldef": "8b83d58136b6955260bcb93ac6391098ebca68ea4563b1f74431bd1268c51092",
     "src/caelum/data/tarot_automaton.textures": "b31a3075a4cfa937d2fb5c9a536dd042f3758227c4cda6b891474c0c09bb08b6",
     "src/caelum/core/CaelumAutomatonModelBody.zs": "b809d0ec8851fbbeb3e8e0b7a9cbf04a1c11b8f2b16d9e1b83b499577dc90f82",
-    "assets/source/art/tarot_automaton/automaton.obj": "2974a14d783179c508b8c8b708fc498113f115d0d6444f902751c2e4db534cae"
+    "src/models/caelum/tarot/automaton/finish.png": "929afb62eedd7c00e0305f8276bca7d45d8b0777dab7084437bcfae2f049b159",
+    "src/shaders/chapter/automaton.fp": "c13f7ba1b4a9d93a544d27e23c620e833d283cb0cb3694ade5311715b86da7db",
+    "src/caelum/data/automaton.gldefs": "6472c3522289a938c1bd259d14754be5b76fbac8cd58dac86d0778e1b0c7e76e",
+    "assets/source/art/tarot_automaton/automaton.obj": "4570caa076ef8c25525e21ac4a1118db99be8c58e64894ecd6da84b61efabd7f"
   }
 }

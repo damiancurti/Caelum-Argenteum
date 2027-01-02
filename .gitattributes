@@ -1800,3 +1800,13 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/generators/build_playable_social.py text eol=lf
 /src/caelum/data/playable_social.gldefs text eol=lf
 /src/shaders/chapter/social*.fp text eol=lf
+
+# Shared Tarot automaton geometry, native finishes and review (#1197).
+/assets/generators/automaton_forge.py text eol=lf
+/assets/source/art/tarot_automaton/automaton.obj text eol=lf
+/assets/source/art/tarot_automaton/DESIGN.json text eol=lf
+/assets/source/art/tarot_automaton/manifest.json text eol=lf
+/assets/validation_1186/evidence.tsv text eol=lf
+/assets/validation_1197/** text eol=lf
+/src/caelum/data/automaton.gldefs text eol=lf
+/src/shaders/chapter/automaton.fp text eol=lf

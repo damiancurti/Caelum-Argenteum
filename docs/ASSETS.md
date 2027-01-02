@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.146** - 2027-01-02.
+Documentation version: **5.18.147** - 2027-01-02.
+
+## 5.18.147 - Mechanical Tarot guardian (#1197)
+
+The [mechanical modules](../assets/generators/automaton_forge.py) supply the [campaign generator](../assets/generators/generate_tarot_automaton.py) and the [studio binding](../assets/validation_1186/automaton.py) at different tessellation levels. The optical housing, open brass escapement, joint bearings and finger plates replace the rehearsal's human figure. The right hand carries a six-flanged mace. The left hand wraps the vertical handle of a tower shield. The shield stays upright as the arm folds in guard. The campaign still uses the original state indices and timing. No new blocking behavior was added.
+
+Public views of [Bernard](https://bg3.wiki/wiki/Bernard) and the [Steel Watcher](https://bg3.wiki/wiki/Steel_Watcher) in Baldur's Gate 3 informed the study of open joints and plate spacing. All geometry is original to Caelum. The studio and campaign share the project's steel, brass, wood and enamel finish recipes. A dedicated skin binds the existing swatches without changing other period materials. The export uses NumPy and the #1182 shader builder.
+
+Run `python -B assets/generators/generate_tarot_automaton.py --check` and `python -B assets/validation_v5_13_3/check_automaton_asset.py` for the campaign mesh. Follow the #1186 process below for the studio version, rebuilding slot 91 with `build.py 91` before packaging the cast. The [portrait](../assets/validation_1186/proof/091.jpg) shows the studio mesh. Run `python -B assets/validation_1186/terminal.py --slot 91 --game <package>` for an interactive inspection. Press G to toggle guard, Space to pause or N to advance a sample. The [campaign rehearsal](../assets/validation_1197/review.py) takes the independent IPK3 as its argument and uses the studio room as an isolated fixture. Use Blender 5.3.1 with `-b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1197/render.py --` for four high-resolution views.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

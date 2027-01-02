@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.146** - 2027-01-02.
+Documentation version: **5.18.147** - 2027-01-02.
+
+## 5.18.147 - Mechanical Tarot guardian (#1197)
+
+The Tarot guardian and cast station 91 use the same mechanical design. See ASSETS for the source and test procedure. CA1197-01 is pending.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

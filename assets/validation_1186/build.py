@@ -50,7 +50,11 @@ def settle(a):
 
 
 def body(slot):
-    if slot in retained:
+    if slot == 91:
+        import automaton
+        data = automaton.build()
+        settle(data)
+    elif slot in retained:
         data = dict(pilot(retained[slot]))
     elif slot in figures or slot in OUTFITS:
         data = biped(slot)
