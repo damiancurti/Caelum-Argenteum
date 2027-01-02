@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.149** - 2027-01-02.
+Documentation version: **5.18.150** - 2027-01-02.
+
+## 5.18.150 - Female Caelith silhouette (#1204)
+
+Female Caelith have pointed ears and no horns. The [playable study](../assets/validation_1201/changes/4-1.jpg), station 97 and social model p3 follow the existing hornless creator head. The horned image in the left comparison column is historical. The previously approved queen's separate regalia under #1158 remain outside the playable catalog.
 
 ## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
 
