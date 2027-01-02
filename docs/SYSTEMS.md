@@ -1,6 +1,14 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+New solo campaigns attach CaelumChapter revision 1 to the traveler at character creation on MAP01. A missing record is a legacy route, including existing saves and cooperative games. Never infer a new run from a missing record when loading. Map-local actors stay with the hub. The ten questions read the active bindings. The training path demonstrates the same inputs. Press Enter to continue a practice prompt if the action has no binding. Objective banners follow the notification duration. The Journal retains quest information after the banner expires. Both paths join before the warning and the guard's meeting. CAPRE and CALANUS use independent copies of the estate geometry.
+
+The short route uses the guard’s standard sword. Argento transfers the actual silver key. Advice and practice are optional. No crafted-item flags are granted as a substitute for the former workshop. Victory against the mansion Minotaur opens the Box and deck path. The native Fool capture and return door check ownership. The Ace remains at the maze source and the rescues retain their individual escort and payment records. Neither the second battle nor the card gates travel.
+
+The central Barracas home grants guest access before the siege without a title transfer or a refund. The protagonist no longer gains military authority by talking to a guard. The siege uses the existing roster, twelve neutralized engines and exhausted pending and remaining reinforcements. Active hostile personnel other than Zupay prevent retreat. Defeated, converted and departed entries do not. The commander survives lethal blows and follows the existing retreat route. Victory requires confirmed escape. Late arrivals follow the existing siege state without replaying the days before the siege. The return to Lanús can wait. The invitation is available again at the central residence and at the old port sign. Palomo's final conversation records completion once.
 
 ## 5.18.130 - Offline reference (#1162)
 

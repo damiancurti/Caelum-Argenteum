@@ -1,6 +1,18 @@
 CAELUM ARGENTEUM — STORY AND MAP01
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+The revised prologue takes precedence over the earlier captain, amnesia, prisoner death, compulsory workshop, sewer Zupay and property restitution passages for new solo characters. Those passages describe the earlier campaign and saved route. The Box is unique. Selene is the unseen voice. Her identity, the cause of the reflection and the fate of the souls are not explained to the player at the outset.
+
+1. Ask whether to skip basic training. Palomo tests the ten controls outside the fiction. A perfect score bypasses the playable captain lesson. Otherwise Selene guides Captain Domingo. Both paths retain her warning before the attack.
+2. Return control to the created guard. Caella, Argento, Ronnie and Rulo are the four delegates at the earthly mansion in present-day Lanús. The guard witnesses the meeting and fights beside Domingo. Both guards die. The delegates are captured alive for implantation of other souls. Their captors' intention does not establish that implantation has taken place.
+3. The protagonist remembers the attack and death. Limbo reflects the earthly estate. Its four residents recall their own arrival only vaguely, but saw Domingo awaken and leave days earlier. Palomo opened his way directly. He kept the chosen bearer of the Box asleep longer under his protection. The protagonist follows Domingo’s route with the residents’ help. Mandatory combat is against the Minotaur. The way out still requires the Box and the Fool.
+4. Selene speaks again as the guard enters the sewers. The labyrinth is the first exploration dungeon. The four living captives do not recognize the guard. Rescue is optional for each. The Minotaur can be faced and killed again or bypassed. The Ace of Cups cannot force a fight or prevent departure.
+5. Domingo offers shelter at his home in Barracas before the siege. City services, prices, everyday routines, weather and the event calendar introduce the wider world. Zupay appears in this prologue only at the siege and flees when his army falls. The guard returns to the earthly ruins. Palomo is waiting there, unruffled, and congratulates the player on finishing the beginning.
+
+The script gives no definitive account of how the living delegates appear in Limbo or how the Minotaur reappears. Those remain deliberate mysteries pending author direction. The dialogue never assigns the guard a new faction, profession, title or second Box.
 
 ## 5.18.126 - Dining room prop (#1155)
 

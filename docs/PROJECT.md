@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+The new solo opening follows [the revised prologue](MAP01.txt) from the guard lesson to the ruins in Lanús. Use a fresh character. Existing saves without the chapter record stay on their original quest gates. The branch also includes the fitted opening cast and ground weapons. The rest of the high-detail rehearsal is still a separate art source. See SYSTEMS and TASKS for integration boundaries and pending author review.
 
 ## 5.18.131 - Cover and farewell (#1165)
 

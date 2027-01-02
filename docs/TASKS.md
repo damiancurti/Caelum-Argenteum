@@ -1,10 +1,14 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
+
+## 5.18.145 - Domingo and the two mansions (#1170)
+
+Review CA1170-01 before adopting the new route. Preserve the old save path, four independent rescues and optional rematch. The full rehearsal beyond these scenes still needs individual body bindings, combat timing and representative performance checks. Do not infer the moment of implantation or a reason for the repeated Minotaur.
 
 ## 5.18.144 - New weapon models and fitted hands (#1192)
 
-The author confirmed the art reviews through CA1192-01 on 2027-01-02. See HISTORY for the original checks and their scope. Preserve the hand count for each implement when fitting other bodies. In particular, keep the bandit's second hand under the carbine fore-end during use. Check sleeve and weapon clearances through motion before replacing campaign equipment. Campaign integration remains pending.
+The author confirmed the art reviews through CA1192-01 on 2027-01-02. See HISTORY for the original checks and their scope. Preserve the hand count for each implement when fitting other bodies. In particular, keep the bandit's second hand under the carbine fore-end during use. Check sleeve and weapon clearances through motion before replacing held equipment. The #1170 chapter uses the new ground models. The wider roster and first-person fittings still need review.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 
@@ -40,11 +44,11 @@ Keep the wrist angles and clearance accepted with the finish study (#1177). Test
 
 ## 5.18.135 - Minotaur portrait (#1174)
 
-Preserve the accepted Minotaur silhouette from CA1174-01. Verify movement, equipment contacts, combat presentation and native performance on the production body. Keep the mandatory mansion defeat, optional labyrinth battle and Zupay siege behavior in the #1170 game plan.
+Preserve the accepted Minotaur silhouette from CA1174-01. Verify movement, equipment contacts, combat presentation and native performance on the production body. Verify the new #1170 route through both Minotaur fights and Zupay’s withdrawal.
 
 ## 5.18.134 - Resident portrait study (#1171)
 
-Preserve the four recognizable faces through the meeting, the spiritual mansion and captivity when implementing #1170. Do not infer horns for Caella from generic fantasy references. Validate production geometry and animation in the campaign separately.
+Verify the four faces across the meeting, spiritual mansion and prison in #1170. Do not infer horns for Caella from generic fantasy references. Validate production geometry and animation in the campaign separately.
 
 ## 5.18.133 - Domingo design study (#1169)
 

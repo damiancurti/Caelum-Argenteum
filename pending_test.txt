@@ -34,3 +34,11 @@ Prerequisites: Open the README and a game build from the same revision.
 1. Check the text over the approved cover in the introduction and credits. Compare the travel recap with the README. Select Quit and cancel with Escape.
 2. Open the question again with F10, confirm and inspect the illustration before pressing a key or clicking to finish.
 Expected: All screens show the approved illustration. The instructions, credits, recap and exit prompts are legible. The image keeps its proportions. Escape returns to the prior screen and the final input closes the game.
+
+CA1170-01 | 5.18.145 | #1170 | Captain Domingo and the two mansions
+Prerequisites: A fresh solo campaign and an independent copy of an older save. Keep existing profiles separate.
+1. Try the lesson, a failed quiz and a perfect quiz. Check the voice, meeting, attack, deaths and the created guard’s identity on waking.
+2. Ask the delegates for advice, get the key, defeat the Minotaur, capture the Fool and leave without completing the old workshop.
+3. Try leaving with no rescues and no rematch. In a separate run rescue each captive and compare the meeting, Limbo and prison. Inspect the Ace and the optional fight.
+4. Check the city, guest access, calendar, siege and Zupay’s withdrawal. Visit Lanús and speak with Palomo. Save and reload at the transitions. Compare the older save.
+Expected: Only the basic lesson is skippable by the quiz. The guard retains memory, the delegates do not recognize the guard in prison and the epilogue plays once. Older saves retain their objective gates.

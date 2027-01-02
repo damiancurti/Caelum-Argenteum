@@ -1,6 +1,6 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.144** - 2027-01-02.
+Documentation version: **5.18.145** - 2027-01-02.
 
 Art reviews passed 2027-01-02 (5.18.133–144). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
@@ -102,7 +102,7 @@ old/full armies remain. Evidence: validation_512; geometry and 10 km route: SYST
 **#131/#130/#128 accepted.** Fluency/multiplayer remain pending.
 
 
-**Accepted #79/#78 (2026-10-04):** guards recognize the amnesiac captain; one
+**Legacy #79/#78 (2026-10-04):** guards recognize the amnesiac captain; one
 Journal clue. Paid prisoners share siege/calendar guidance; future timing pending.
 Selene service/implanted souls stay concealed. Zupay retreats in Chapter I,
 dies in II. Evidence: assets/validation_43711 and validation_43710.
@@ -129,9 +129,7 @@ the existing divisions and weaken the resistance. Both threats come from the
 plan of an infernal prince who, after repeatedly failing to conquer the Earth
 by force, decided to corrupt the Moon and break the Earth from within.
 
-In play, Barracas al Sud's amnesiac captain awakens in Limbo's mansion.
-Guards recognize him. Captaincy preserves customization, class and faction.
-In [#1170](https://github.com/damiancurti/Caelum-Argenteum/issues/1170), Domingo commands and the protagonist remembers everything.
+5.18.145/#1170: Domingo commands. The guard remembers everything. New solo route through Lanús, legacy saves retain #79. See MAP01. CA1170-01 pending.
 The main species are allegorical of nineteenth-century Argentina: the Beast Men
 represent the native peoples, the Caelith European colonialism, the duendes
 the gauchos and rural culture, and the humans the urban porteño society.
