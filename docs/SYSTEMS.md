@@ -1,6 +1,10 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
+
+## 5.18.151 - Facial detail choices (#1203)
+
+The fifth row selects no detail or one of four styles by sex. Women have rouge, kohl, rose shades and evening makeup. Men have a goatee, circle beard, short beard or long beard. Profile revision 4 preserves revision 3 faces, tones, hair and beast choices, defaulting the new field to zero. The edit event stores the selection above the existing hair color. Legacy packed values retain their meaning.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

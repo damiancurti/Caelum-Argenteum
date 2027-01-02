@@ -4,7 +4,7 @@ class CaelumCreationDraft : Object ui
 {
     int Page, Race, FirstClass, SecondClass, Sex, HeightChoice;
     int SkinTone, BeastForm;
-    int Face, HairStyle, HairColor;
+    int Face, HairStyle, HairColor, FaceDetail;
     int SelectedLayer, SelectedAttribute;
     int Personality[4];
     int LayerBonus[4];
@@ -75,7 +75,9 @@ class CaelumCharacterSettings : StaticEventHandler
         profile.Face=packed%CaelumAppearance.FACE_COUNT;
         packed/=CaelumAppearance.FACE_COUNT;
         profile.HairStyle=packed%CaelumAppearance.HAIR_COUNT;
-        profile.HairColor=profile.Race==CaelumConstants.RACE_BEAST_MAN?0:packed/CaelumAppearance.HAIR_COUNT;
+        packed/=CaelumAppearance.HAIR_COUNT;
+        profile.HairColor=profile.Race==CaelumConstants.RACE_BEAST_MAN?0:packed%CaelumAppearance.HAIR_COLOR_COUNT;
+        profile.FaceDetail=packed/CaelumAppearance.HAIR_COLOR_COUNT;
         profile.AppearanceEditSerial++;
         user.UpdateWorldCarbineVisual();
     }

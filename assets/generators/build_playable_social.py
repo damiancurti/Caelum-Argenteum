@@ -75,6 +75,13 @@ def outputs():
         with np.load(ROOT / f"build/atelier1186/actors/{station}.npz") as data:
             body = dict(data)
         yield f"{FOLDER}/p{index}.iqm", fit(body, index)
+        if index < 14:
+            # The customized head replaces the study head on this shell.
+            with np.load(ROOT / f"build/atelier1186/actors/{station}.npz") as data:
+                shell = dict(data)
+            head = shell["joints"].tolist().index("head")
+            shell["faces"] = shell["faces"][shell["bone"][shell["faces"][:,0]] != head]
+            yield f"{FOLDER}/shell{index}.iqm", fit(shell, index)
         yield f"{FOLDER}/p{index}.png", (SRC / MODEL / "Domingo.png").read_bytes()
         shader = f"shaders/chapter/social{index}.fp"
         yield shader, pack.shader(json.loads(str(body["palette"]))).encode()

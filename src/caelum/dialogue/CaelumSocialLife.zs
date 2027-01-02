@@ -41,6 +41,11 @@ class CaelumSocialBody : CaelumSocialMesh
             "models/caelum/portraits/players",Name(String.Format("hskin%d.png",tone)));
     }
 
+    override void WearDetail(int id,int face,int choice)
+    {
+        CaelumFamilyModels.BindDetail(self,13,id,face,choice,true,false);
+    }
+
     void CivilianLook(int serial)
     {
         int id=serial%2;
@@ -51,6 +56,7 @@ class CaelumSocialBody : CaelumSocialMesh
         int tone=(serial/5)%CaelumAppearance.TONE_COUNT;
         String head=String.Format("head%d_%d",id,face);
         String cut=String.Format("hair%d_%d",id,hair);
+        WearDetail(id,face,(serial/2)%CaelumAppearance.DETAIL_COUNT);
         A_ChangeModel('None',4,"models/caelum/social/players",Name(String.Format("b%d_hands.iqm",id)),4,
             "models/caelum/portraits/players",Name(String.Format("hskin%d.png",tone)));
         A_ChangeModel('None',5,"models/caelum/rig/portraits/players",Name(head..".iqm"),5,
@@ -113,6 +119,7 @@ class CaelumSocialBody : CaelumSocialMesh
         }
         else if(!Ready)
         {
+            WearDetail(0,0,0);
             int look=CaelumGestures.Resident(a);
             if(c!=null)
             {

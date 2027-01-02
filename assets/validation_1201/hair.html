@@ -31,14 +31,16 @@ dialog{width:min(90vw,73vh,700px);padding:0;background:#1c232b;color:var(--ink);
 dialog::backdrop{background:#090e15de}dialog .frame{cursor:zoom-out}
 dialog .controls{justify-content:center;margin:10px}
 [hidden]{display:none!important}
+@media(min-width:1200px){#gallery.features{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1120px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){#gallery{grid-template-columns:1fr}button,select{font-size:13px;padding:7px}}
 </style>
 <header>
- <div><small>Caelum Argenteum · Vestuario</small><h1>Peinados y pelajes</h1></div>
+ <div><small>Caelum Argenteum · Vestuario</small><h1>Peinados y rasgos</h1></div>
  <nav aria-label="Colección">
   <button data-tab="study">Modelos nuevos</button>
   <button data-tab="creator">Creador y civiles</button>
+  <button data-tab="details">Maquillaje y barbas</button>
   <button data-tab="changes">Antes y después</button>
  </nav>
 </header>
@@ -47,6 +49,8 @@ dialog .controls{justify-content:center;margin:10px}
  <label>Forma<select id="family"></select></label>
  <label>Mostrar<select id="sex"><option>Ambos</option><option>Femenino</option><option>Masculino</option></select></label>
  <label>Cara<select id="face"></select></label>
+ <label>Peinado<select id="style"></select></label>
+ <label>Rasgos<select id="features"></select></label>
  <label>Color<select id="color"></select></label>
  <label>Tono<select id="tone"></select></label>
  <button id="prev" aria-label="Girar a la izquierda">←</button>
@@ -72,6 +76,9 @@ function options(name, labels, index=0) {
  select.replaceChildren(...labels.map((text,i) => new Option(text,i)));
  select.selectedIndex = index;
 }
+const features = [['Sin barba','Perilla','Candado','Barba corta','Barba larga'],['Sin maquillaje','Rubor','Delineado','Tonos rosa','De noche']];
+options('features',features[0].map((item,i) => features[1][i]+' / '+item));
+options('style',styles);
 options('family',families);
 options('face',styles.map((_,i) => String(i+1)));
 options('color',['Negro','Castaño','Rubio','Pelirrojo','Gris','Blanco'],1);
@@ -97,24 +104,30 @@ function expanded(id) {
 function render() {
  const gallery = el('gallery');
  gallery.replaceChildren();
- const creator = tab==='creator', compare = tab==='changes';
+ const details = tab==='details';
+ gallery.classList.toggle('features',details);
+ const creator = tab==='creator'||details, compare = tab==='changes';
  const family = Number(el('family').value), beast = creator && family>=3;
  const angle = Number(el('angle').value), tone = Number(el('tone').value);
+ el('style').parentElement.hidden = !details;
+ el('features').parentElement.hidden = tab!=='creator';
+ if(el('style').options[0].text !== (beast?coats:styles)[0]) options('style',beast?coats:styles,el('style').selectedIndex);
  for(const id of ['family','face','tone','color'])
    el(id).parentElement.hidden = !creator || (id==='color' && beast);
  for(const id of ['angle','sex']) el(id).parentElement.hidden = compare;
  for(const id of ['next','prev','turn']) el(id).hidden = compare;
  el('note').textContent = compare ? 'A la izquierda, el modelo anterior. A la derecha, la corrección en la misma pose.' :
+  details ? 'El mismo rostro con cuatro variantes y una vista sin rasgos añadidos. Elegí el peinado y girá la cabeza para ver el perfil.' :
   creator ? 'Retratos del juego en el orden del menú. Los civiles humanos usan estos mismos peinados, caras y colores.' :
   'Prueba de los ocho peinados del juego en las nuevas cabezas humanas. El vestuario y el color se mantienen para comparar el corte.';
  el('help').textContent = 'Elegí un retrato para ampliarlo. '+(compare?'':'Las flechas giran todas las cabezas. ')+'Esc cierra la ampliación.';
- const labels = compare ? before.map(item=>item[0]) : beast ? coats : styles;
+ const labels = details ? ['Al natural','Variante I','Variante II','Variante III','Variante IV'] : compare ? before.map(item=>item[0]) : beast ? coats : styles;
  labels.forEach((label,i) => {
    const card = document.createElement('article');
    card.innerHTML = '<div class="title"><h2>'+label+'</h2><b>'+String(i+1).padStart(2,'0')+'</b></div>';
    const pair = compare ? [0,1] : [[1,0],[1],[0]][el('sex').selectedIndex];
    for(const sex of pair) {
-     const name = (compare ? ['Antes','Ahora'] : ['Masculino','Femenino'])[sex];
+     const name = details ? features[sex][i] : (compare ? ['Antes','Ahora'] : ['Masculino','Femenino'])[sex];
      const frame = document.createElement('figure');
      const button = document.createElement('button');
      button.className = 'frame'+(creator?' native':compare?' compare':'');
@@ -136,7 +149,10 @@ function render() {
        const layer = part => image(folder+part+'_'+angle+'.png');
        layer('shoulders');
        layer('f'+el('face').value+'_'+tone);
-       if(!beast || i>0) layer('h'+i+'_'+(beast?tone:el('color').value));
+       const hair = details ? Number(el('style').value) : i;
+       const feature = details ? i : Number(el('features').value);
+       if(feature) layer('d'+el('face').value+'_'+feature);
+       if(!beast || hair>0) layer('h'+hair+'_'+(beast?tone:el('color').value));
      }
      const caption = document.createElement('figcaption');
      caption.textContent = name;
@@ -163,6 +179,7 @@ document.onkeydown = event => {
  if(event.key==='ArrowRight') turn(1);
  if(event.key==='ArrowLeft') turn(-1);
 };
-setTab(['creator','changes'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'study');
+window.onhashchange = () => setTab(['creator','changes','details'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'study');
+window.onhashchange();
 </script>
 </html>

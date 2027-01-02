@@ -19,6 +19,7 @@ Model CaelumPlayer
     Model 11 "players/b0_shirt.iqm"
     Model 12 "players/b0_shirt.iqm"
     Model 13 "players/b0_shirt.iqm"
+    Model 14 "players/b0_shirt.iqm"
     Animation 0 "motion.iqm"
     FrameIndex J5AM A 1 0
     FrameIndex J5AM A 2 0
@@ -33,6 +34,7 @@ Model CaelumPlayer
     FrameIndex J5AM A 11 0
     FrameIndex J5AM A 12 0
     FrameIndex J5AM A 13 0
+    FrameIndex J5AM A 14 0
     FrameIndex J5AM A 0 0
     FrameIndex J5AM B 0 1
     FrameIndex J5AM C 0 2

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
+
+## 5.18.151 - Facial detail choices (#1203)
+
+Four female makeup variants and four male beards share a neutral fifth menu entry. The [sculptor](../assets/generators/face_detail_sculpt.py) projects each style onto the matching head. The [generator](../assets/generators/build_face_details.py) builds 448 fitted attachments from the 14 forms, eight faces and four nonzero styles. Run it with Python and repeat with --check. It supplies both MD3 banks, rigid IQM attachments, eight creator views per fit and software sprite atlases. The social exporter also makes headless copies of the revised bodies for customized players. The separate [review](../assets/validation_1201/hair.html) uses the creator layers.
 
 ## 5.18.150 - Female Caelith silhouette (#1204)
 

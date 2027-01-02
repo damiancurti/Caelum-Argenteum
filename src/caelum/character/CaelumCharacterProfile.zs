@@ -12,7 +12,7 @@ class CaelumCharacterProfile : Object
     int AppearanceRevision;
     int SkinTone;
     int BeastForm;
-    int Face, HairStyle, HairColor;
+    int Face, HairStyle, HairColor, FaceDetail;
     int AppearanceEditSerial;
 
     // El tono y la variante pertenecen al perfil
@@ -22,7 +22,10 @@ class CaelumCharacterProfile : Object
         if(AppearanceRevision>=CaelumAppearance.REVISION)return;
         if(AppearanceRevision<1){SkinTone=0;BeastForm=0;}
         // Las versiones anteriores no mostraban cara ni peinado en las formas animales.
-        if(AppearanceRevision<2 || Race==CaelumConstants.RACE_BEAST_MAN){Face=0;HairStyle=0;HairColor=0;}
+        if(AppearanceRevision<2 || (AppearanceRevision<3 && Race==CaelumConstants.RACE_BEAST_MAN))
+        {Face=0;HairStyle=0;HairColor=0;}
+        // Los perfiles anteriores conservan sus facciones y empiezan sin adornos.
+        if(AppearanceRevision<4)FaceDetail=0;
         AppearanceRevision=CaelumAppearance.REVISION;
     }
 
@@ -47,7 +50,7 @@ class CaelumCharacterProfile : Object
         AppearanceRevision=source.AppearanceRevision;
         SkinTone=source.SkinTone;
         BeastForm=source.BeastForm;
-        Face=source.Face;HairStyle=source.HairStyle;HairColor=source.HairColor;
+        Face=source.Face;HairStyle=source.HairStyle;HairColor=source.HairColor;FaceDetail=source.FaceDetail;
         AppearanceEditSerial=source.AppearanceEditSerial;
         EnsureAppearance();
     }
@@ -62,7 +65,7 @@ class CaelumCharacterProfile : Object
         AppearanceRevision=CaelumAppearance.REVISION;
         SkinTone=0;
         BeastForm=0;
-        Face=0;HairStyle=0;HairColor=0;
+        Face=0;HairStyle=0;HairColor=0;FaceDetail=0;
     }
 
     void CycleRace() { Race = (Race + 1) % 5; }

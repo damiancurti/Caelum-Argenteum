@@ -85,6 +85,11 @@ class CaelumTownFigure : Actor
         Dressed=true;
     }
 
+    virtual void WearDetail(int id,int face,int choice)
+    {
+        CaelumFamilyModels.BindDetail(self,9,id,face,choice,true,false);
+    }
+
     void WardrobeFor(int cut,int serial)
     {
         // Los testigos usan la pareja de bytes ficha/punto. La mezcla es visual
@@ -96,6 +101,7 @@ class CaelumTownFigure : Actor
         int tone=(seed/5+cut)%CaelumAppearance.TONE_COUNT;
         int color=(seed/7+cut*2)%CaelumAppearance.HAIR_COLOR_COUNT;
         Dress(cut,id,tone,face,hair,color,false,-1);
+        WearDetail(id,face,(seed/2)%CaelumAppearance.DETAIL_COUNT);
     }
 
     static int Outfit(int kind,int serial)
@@ -171,8 +177,11 @@ class CaelumTownFigure : Actor
                 if(item!=null)weapon=item.ItemType*3+Clamp(item.Tier,1,3);
             }
             if(!Dressed || WeaponKey!=weapon)
+            {
                 Dress(Outfit(Wardrobe,IdentitySeed),CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm),
                     look.SkinTone,look.Face,look.HairStyle,look.HairColor,moon!=null?moon.Gloves:fading.Gloves,weapon);
+                WearDetail(BodyIndex,look.Face,look.FaceDetail);
+            }
             Scale=body.Scale;
         }
         else

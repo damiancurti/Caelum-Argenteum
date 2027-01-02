@@ -1821,3 +1821,13 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/validation_1201/*.py text eol=lf
 /assets/validation_1201/*.html text eol=lf
 /assets/validation_1201/**/*.jpg binary
+
+# Fitted facial details and their review (#1203).
+/src/caelum/data/face_details.* text eol=lf
+/assets/generators/build_face_details.py text eol=lf
+/assets/generators/face_detail_sculpt.py text eol=lf
+/assets/generators/face_details.json text eol=lf
+/assets/validation_1203/*.py text eol=lf
+/src/caelum/data/player_actions.modeldef text eol=lf
+/src/caelum/data/player_motion.modeldef text eol=lf
+/src/caelum/data/town.modeldef text eol=lf

@@ -111,12 +111,19 @@ class CaelumPlayableSocial : Object play
         int skin=hand>=6?6+((hand-6)/2)*3+tone:hand>=2 && hand<=3?3+tone:tone;
         String skinFolder=skin<3?"models/caelum/portraits/players":"models/caelum/players";
         String folder="models/caelum/social/cast";
-        v.A_ChangeModel('None',0,folder,Name(String.Format("p%d.iqm",id)),0,folder,Name(String.Format("p%d.png",id)));
+        let look=u.CharacterProfile;
+        int detail=id==DOMINGO?0:look.FaceDetail;
+        // Con un detalle elegido usamos la cabeza del perfil en el mismo esqueleto social.
+        String model=detail>0?"shell%d.iqm":"p%d.iqm";
+        v.A_ChangeModel('None',0,folder,Name(String.Format(model,id)),0,folder,Name(String.Format("p%d.png",id)));
         for(int slot=1;slot<=7;slot++)
             v.A_ChangeModel('None',slot,"models/caelum/social/players",'b0_shirt.iqm',slot,
                 "models/caelum/portraits/players",'hskin0.png',CMDL_HIDEMODEL);
         v.A_ChangeModel('None',4,"models/caelum/social/players",Name(String.Format("b%d_hands.iqm",hand)),4,
             skinFolder,Name(String.Format("hskin%d.png",skin)));
+        if(detail>0)
+            CaelumFamilyModels.BindHead(v,id,look.Face,tone,look.HairStyle,look.HairColor,false,false,true,false);
+        v.WearDetail(hand,look.Face,detail);
         v.Stool(false);v.Cards(false);
         v.LastFrame=-1;v.Dealing=false;v.Smoking=false;v.Ready=true;
     }

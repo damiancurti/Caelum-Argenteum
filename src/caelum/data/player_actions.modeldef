@@ -59,6 +59,10 @@ Model CaelumPlayer
     Model 13 "tarot.md3"
     Path "graphics/caelum/icons"
     Skin 13 "ca_tarot_back.png"
+    Path "models/caelum/actions"
+    Model 14 "b0_shirt.md3"
+    Path "models/caelum/players"
+    Skin 14 "invisible.png"
     FrameIndex J9PA A 0 0
     FrameIndex J9PA A 1 0
     FrameIndex J9PA A 2 0
@@ -72,6 +76,7 @@ Model CaelumPlayer
     FrameIndex J9PA A 10 0
     FrameIndex J9PA A 11 0
     FrameIndex J9PA A 12 0
+    FrameIndex J9PA A 14 0
     FrameIndex J9PA B 0 1
     FrameIndex J9PA B 1 1
     FrameIndex J9PA B 2 1
@@ -85,6 +90,7 @@ Model CaelumPlayer
     FrameIndex J9PA B 10 1
     FrameIndex J9PA B 11 1
     FrameIndex J9PA B 12 1
+    FrameIndex J9PA B 14 1
     FrameIndex J9PA C 0 2
     FrameIndex J9PA C 1 2
     FrameIndex J9PA C 2 2
@@ -98,6 +104,7 @@ Model CaelumPlayer
     FrameIndex J9PA C 10 2
     FrameIndex J9PA C 11 2
     FrameIndex J9PA C 12 2
+    FrameIndex J9PA C 14 2
     FrameIndex J9PA D 0 3
     FrameIndex J9PA D 1 3
     FrameIndex J9PA D 2 3
@@ -111,6 +118,7 @@ Model CaelumPlayer
     FrameIndex J9PA D 10 3
     FrameIndex J9PA D 11 3
     FrameIndex J9PA D 12 3
+    FrameIndex J9PA D 14 3
     FrameIndex J9PA E 0 4
     FrameIndex J9PA E 1 4
     FrameIndex J9PA E 2 4
@@ -124,6 +132,7 @@ Model CaelumPlayer
     FrameIndex J9PA E 10 4
     FrameIndex J9PA E 11 4
     FrameIndex J9PA E 12 4
+    FrameIndex J9PA E 14 4
     FrameIndex J9PA F 0 5
     FrameIndex J9PA F 1 5
     FrameIndex J9PA F 2 5
@@ -137,6 +146,7 @@ Model CaelumPlayer
     FrameIndex J9PA F 10 5
     FrameIndex J9PA F 11 5
     FrameIndex J9PA F 12 5
+    FrameIndex J9PA F 14 5
     FrameIndex J9PA G 0 6
     FrameIndex J9PA G 1 6
     FrameIndex J9PA G 2 6
@@ -150,6 +160,7 @@ Model CaelumPlayer
     FrameIndex J9PA G 10 6
     FrameIndex J9PA G 11 6
     FrameIndex J9PA G 12 6
+    FrameIndex J9PA G 14 6
     FrameIndex J9PA H 0 7
     FrameIndex J9PA H 1 7
     FrameIndex J9PA H 2 7
@@ -163,6 +174,7 @@ Model CaelumPlayer
     FrameIndex J9PA H 10 7
     FrameIndex J9PA H 11 7
     FrameIndex J9PA H 12 7
+    FrameIndex J9PA H 14 7
     FrameIndex J9PA I 0 8
     FrameIndex J9PA I 1 8
     FrameIndex J9PA I 2 8
@@ -176,6 +188,7 @@ Model CaelumPlayer
     FrameIndex J9PA I 10 8
     FrameIndex J9PA I 11 8
     FrameIndex J9PA I 12 8
+    FrameIndex J9PA I 14 8
     FrameIndex J9PA J 0 9
     FrameIndex J9PA J 1 9
     FrameIndex J9PA J 2 9
@@ -189,6 +202,7 @@ Model CaelumPlayer
     FrameIndex J9PA J 10 9
     FrameIndex J9PA J 11 9
     FrameIndex J9PA J 12 9
+    FrameIndex J9PA J 14 9
     FrameIndex J9PA K 0 10
     FrameIndex J9PA K 1 10
     FrameIndex J9PA K 2 10
@@ -202,6 +216,7 @@ Model CaelumPlayer
     FrameIndex J9PA K 10 10
     FrameIndex J9PA K 11 10
     FrameIndex J9PA K 12 10
+    FrameIndex J9PA K 14 10
     FrameIndex J9PA L 0 11
     FrameIndex J9PA L 1 11
     FrameIndex J9PA L 2 11
@@ -215,6 +230,7 @@ Model CaelumPlayer
     FrameIndex J9PA L 10 11
     FrameIndex J9PA L 11 11
     FrameIndex J9PA L 12 11
+    FrameIndex J9PA L 14 11
     FrameIndex J9PA M 0 12
     FrameIndex J9PA M 1 12
     FrameIndex J9PA M 2 12
@@ -228,6 +244,7 @@ Model CaelumPlayer
     FrameIndex J9PA M 10 12
     FrameIndex J9PA M 11 12
     FrameIndex J9PA M 12 12
+    FrameIndex J9PA M 14 12
     FrameIndex J9PA N 0 13
     FrameIndex J9PA N 1 13
     FrameIndex J9PA N 2 13
@@ -241,6 +258,7 @@ Model CaelumPlayer
     FrameIndex J9PA N 10 13
     FrameIndex J9PA N 11 13
     FrameIndex J9PA N 12 13
+    FrameIndex J9PA N 14 13
     FrameIndex J9PA O 0 14
     FrameIndex J9PA O 1 14
     FrameIndex J9PA O 2 14
@@ -254,6 +272,7 @@ Model CaelumPlayer
     FrameIndex J9PA O 10 14
     FrameIndex J9PA O 11 14
     FrameIndex J9PA O 12 14
+    FrameIndex J9PA O 14 14
     FrameIndex J9PA P 0 15
     FrameIndex J9PA P 1 15
     FrameIndex J9PA P 2 15
@@ -267,6 +286,7 @@ Model CaelumPlayer
     FrameIndex J9PA P 10 15
     FrameIndex J9PA P 11 15
     FrameIndex J9PA P 12 15
+    FrameIndex J9PA P 14 15
     FrameIndex J9PA Q 0 16
     FrameIndex J9PA Q 1 16
     FrameIndex J9PA Q 2 16
@@ -280,6 +300,7 @@ Model CaelumPlayer
     FrameIndex J9PA Q 10 16
     FrameIndex J9PA Q 11 16
     FrameIndex J9PA Q 12 16
+    FrameIndex J9PA Q 14 16
     FrameIndex J9PA R 0 17
     FrameIndex J9PA R 1 17
     FrameIndex J9PA R 2 17
@@ -293,6 +314,7 @@ Model CaelumPlayer
     FrameIndex J9PA R 10 17
     FrameIndex J9PA R 11 17
     FrameIndex J9PA R 12 17
+    FrameIndex J9PA R 14 17
     FrameIndex J9PA S 0 18
     FrameIndex J9PA S 1 18
     FrameIndex J9PA S 2 18
@@ -306,6 +328,7 @@ Model CaelumPlayer
     FrameIndex J9PA S 10 18
     FrameIndex J9PA S 11 18
     FrameIndex J9PA S 12 18
+    FrameIndex J9PA S 14 18
     FrameIndex J9PA T 0 19
     FrameIndex J9PA T 1 19
     FrameIndex J9PA T 2 19
@@ -319,6 +342,7 @@ Model CaelumPlayer
     FrameIndex J9PA T 10 19
     FrameIndex J9PA T 11 19
     FrameIndex J9PA T 12 19
+    FrameIndex J9PA T 14 19
     FrameIndex J9PA U 0 20
     FrameIndex J9PA U 1 20
     FrameIndex J9PA U 2 20
@@ -332,6 +356,7 @@ Model CaelumPlayer
     FrameIndex J9PA U 10 20
     FrameIndex J9PA U 11 20
     FrameIndex J9PA U 12 20
+    FrameIndex J9PA U 14 20
     FrameIndex J9PA V 0 21
     FrameIndex J9PA V 1 21
     FrameIndex J9PA V 2 21
@@ -345,6 +370,7 @@ Model CaelumPlayer
     FrameIndex J9PA V 10 21
     FrameIndex J9PA V 11 21
     FrameIndex J9PA V 12 21
+    FrameIndex J9PA V 14 21
     FrameIndex J9PA W 0 22
     FrameIndex J9PA W 1 22
     FrameIndex J9PA W 2 22
@@ -358,6 +384,7 @@ Model CaelumPlayer
     FrameIndex J9PA W 10 22
     FrameIndex J9PA W 11 22
     FrameIndex J9PA W 12 22
+    FrameIndex J9PA W 14 22
     FrameIndex J9PA X 0 23
     FrameIndex J9PA X 1 23
     FrameIndex J9PA X 2 23
@@ -371,6 +398,7 @@ Model CaelumPlayer
     FrameIndex J9PA X 10 23
     FrameIndex J9PA X 11 23
     FrameIndex J9PA X 12 23
+    FrameIndex J9PA X 14 23
     FrameIndex J9PA Y 0 24
     FrameIndex J9PA Y 1 24
     FrameIndex J9PA Y 2 24
@@ -384,6 +412,7 @@ Model CaelumPlayer
     FrameIndex J9PA Y 10 24
     FrameIndex J9PA Y 11 24
     FrameIndex J9PA Y 12 24
+    FrameIndex J9PA Y 14 24
     FrameIndex J9PA Z 0 25
     FrameIndex J9PA Z 1 25
     FrameIndex J9PA Z 2 25
@@ -397,6 +426,7 @@ Model CaelumPlayer
     FrameIndex J9PA Z 10 25
     FrameIndex J9PA Z 11 25
     FrameIndex J9PA Z 12 25
+    FrameIndex J9PA Z 14 25
     FrameIndex J9PB A 0 26
     FrameIndex J9PB A 1 26
     FrameIndex J9PB A 2 26
@@ -410,6 +440,7 @@ Model CaelumPlayer
     FrameIndex J9PB A 10 26
     FrameIndex J9PB A 11 26
     FrameIndex J9PB A 12 26
+    FrameIndex J9PB A 14 26
     FrameIndex J9PB B 0 27
     FrameIndex J9PB B 1 27
     FrameIndex J9PB B 2 27
@@ -423,6 +454,7 @@ Model CaelumPlayer
     FrameIndex J9PB B 10 27
     FrameIndex J9PB B 11 27
     FrameIndex J9PB B 12 27
+    FrameIndex J9PB B 14 27
     FrameIndex J9PB C 0 28
     FrameIndex J9PB C 1 28
     FrameIndex J9PB C 2 28
@@ -436,6 +468,7 @@ Model CaelumPlayer
     FrameIndex J9PB C 10 28
     FrameIndex J9PB C 11 28
     FrameIndex J9PB C 12 28
+    FrameIndex J9PB C 14 28
     FrameIndex J9PB D 0 29
     FrameIndex J9PB D 1 29
     FrameIndex J9PB D 2 29
@@ -449,6 +482,7 @@ Model CaelumPlayer
     FrameIndex J9PB D 10 29
     FrameIndex J9PB D 11 29
     FrameIndex J9PB D 12 29
+    FrameIndex J9PB D 14 29
     FrameIndex J9PB E 0 30
     FrameIndex J9PB E 1 30
     FrameIndex J9PB E 2 30
@@ -462,6 +496,7 @@ Model CaelumPlayer
     FrameIndex J9PB E 10 30
     FrameIndex J9PB E 11 30
     FrameIndex J9PB E 12 30
+    FrameIndex J9PB E 14 30
     FrameIndex J9PB F 0 31
     FrameIndex J9PB F 1 31
     FrameIndex J9PB F 2 31
@@ -475,6 +510,7 @@ Model CaelumPlayer
     FrameIndex J9PB F 10 31
     FrameIndex J9PB F 11 31
     FrameIndex J9PB F 12 31
+    FrameIndex J9PB F 14 31
     FrameIndex J9PB G 0 32
     FrameIndex J9PB G 1 32
     FrameIndex J9PB G 2 32
@@ -488,6 +524,7 @@ Model CaelumPlayer
     FrameIndex J9PB G 10 32
     FrameIndex J9PB G 11 32
     FrameIndex J9PB G 12 32
+    FrameIndex J9PB G 14 32
     FrameIndex J9PB H 0 33
     FrameIndex J9PB H 1 33
     FrameIndex J9PB H 2 33
@@ -501,6 +538,7 @@ Model CaelumPlayer
     FrameIndex J9PB H 10 33
     FrameIndex J9PB H 11 33
     FrameIndex J9PB H 12 33
+    FrameIndex J9PB H 14 33
     FrameIndex J9PB I 0 34
     FrameIndex J9PB I 1 34
     FrameIndex J9PB I 2 34
@@ -514,6 +552,7 @@ Model CaelumPlayer
     FrameIndex J9PB I 10 34
     FrameIndex J9PB I 11 34
     FrameIndex J9PB I 12 34
+    FrameIndex J9PB I 14 34
     FrameIndex J9PB J 0 35
     FrameIndex J9PB J 1 35
     FrameIndex J9PB J 2 35
@@ -527,6 +566,7 @@ Model CaelumPlayer
     FrameIndex J9PB J 10 35
     FrameIndex J9PB J 11 35
     FrameIndex J9PB J 12 35
+    FrameIndex J9PB J 14 35
     FrameIndex J9PB J 13 35
     FrameIndex J9PB K 0 36
     FrameIndex J9PB K 1 36
@@ -541,6 +581,7 @@ Model CaelumPlayer
     FrameIndex J9PB K 10 36
     FrameIndex J9PB K 11 36
     FrameIndex J9PB K 12 36
+    FrameIndex J9PB K 14 36
     FrameIndex J9PB K 13 36
     FrameIndex J9PB L 0 37
     FrameIndex J9PB L 1 37
@@ -555,6 +596,7 @@ Model CaelumPlayer
     FrameIndex J9PB L 10 37
     FrameIndex J9PB L 11 37
     FrameIndex J9PB L 12 37
+    FrameIndex J9PB L 14 37
     FrameIndex J9PB L 13 37
     FrameIndex J9PB M 0 38
     FrameIndex J9PB M 1 38
@@ -569,6 +611,7 @@ Model CaelumPlayer
     FrameIndex J9PB M 10 38
     FrameIndex J9PB M 11 38
     FrameIndex J9PB M 12 38
+    FrameIndex J9PB M 14 38
     FrameIndex J9PB M 13 38
     FrameIndex J9PB N 0 39
     FrameIndex J9PB N 1 39
@@ -583,6 +626,7 @@ Model CaelumPlayer
     FrameIndex J9PB N 10 39
     FrameIndex J9PB N 11 39
     FrameIndex J9PB N 12 39
+    FrameIndex J9PB N 14 39
     FrameIndex J9PB N 13 39
     FrameIndex J9PB O 0 40
     FrameIndex J9PB O 1 40
@@ -597,6 +641,7 @@ Model CaelumPlayer
     FrameIndex J9PB O 10 40
     FrameIndex J9PB O 11 40
     FrameIndex J9PB O 12 40
+    FrameIndex J9PB O 14 40
     FrameIndex J9PB P 0 41
     FrameIndex J9PB P 1 41
     FrameIndex J9PB P 2 41
@@ -610,6 +655,7 @@ Model CaelumPlayer
     FrameIndex J9PB P 10 41
     FrameIndex J9PB P 11 41
     FrameIndex J9PB P 12 41
+    FrameIndex J9PB P 14 41
     FrameIndex J9PB Q 0 42
     FrameIndex J9PB Q 1 42
     FrameIndex J9PB Q 2 42
@@ -623,6 +669,7 @@ Model CaelumPlayer
     FrameIndex J9PB Q 10 42
     FrameIndex J9PB Q 11 42
     FrameIndex J9PB Q 12 42
+    FrameIndex J9PB Q 14 42
     FrameIndex J9PB R 0 43
     FrameIndex J9PB R 1 43
     FrameIndex J9PB R 2 43
@@ -636,6 +683,7 @@ Model CaelumPlayer
     FrameIndex J9PB R 10 43
     FrameIndex J9PB R 11 43
     FrameIndex J9PB R 12 43
+    FrameIndex J9PB R 14 43
     FrameIndex J9PB S 0 44
     FrameIndex J9PB S 1 44
     FrameIndex J9PB S 2 44
@@ -649,6 +697,7 @@ Model CaelumPlayer
     FrameIndex J9PB S 10 44
     FrameIndex J9PB S 11 44
     FrameIndex J9PB S 12 44
+    FrameIndex J9PB S 14 44
     FrameIndex J9PB T 0 45
     FrameIndex J9PB T 1 45
     FrameIndex J9PB T 2 45
@@ -662,6 +711,7 @@ Model CaelumPlayer
     FrameIndex J9PB T 10 45
     FrameIndex J9PB T 11 45
     FrameIndex J9PB T 12 45
+    FrameIndex J9PB T 14 45
     FrameIndex J9PB U 0 46
     FrameIndex J9PB U 1 46
     FrameIndex J9PB U 2 46
@@ -675,6 +725,7 @@ Model CaelumPlayer
     FrameIndex J9PB U 10 46
     FrameIndex J9PB U 11 46
     FrameIndex J9PB U 12 46
+    FrameIndex J9PB U 14 46
     FrameIndex J9PB V 0 47
     FrameIndex J9PB V 1 47
     FrameIndex J9PB V 2 47
@@ -688,6 +739,7 @@ Model CaelumPlayer
     FrameIndex J9PB V 10 47
     FrameIndex J9PB V 11 47
     FrameIndex J9PB V 12 47
+    FrameIndex J9PB V 14 47
     FrameIndex J9PB W 0 48
     FrameIndex J9PB W 1 48
     FrameIndex J9PB W 2 48
@@ -701,6 +753,7 @@ Model CaelumPlayer
     FrameIndex J9PB W 10 48
     FrameIndex J9PB W 11 48
     FrameIndex J9PB W 12 48
+    FrameIndex J9PB W 14 48
     FrameIndex J9PB X 0 49
     FrameIndex J9PB X 1 49
     FrameIndex J9PB X 2 49
@@ -714,6 +767,7 @@ Model CaelumPlayer
     FrameIndex J9PB X 10 49
     FrameIndex J9PB X 11 49
     FrameIndex J9PB X 12 49
+    FrameIndex J9PB X 14 49
     FrameIndex J9PB Y 0 50
     FrameIndex J9PB Y 1 50
     FrameIndex J9PB Y 2 50
@@ -727,6 +781,7 @@ Model CaelumPlayer
     FrameIndex J9PB Y 10 50
     FrameIndex J9PB Y 11 50
     FrameIndex J9PB Y 12 50
+    FrameIndex J9PB Y 14 50
     FrameIndex J9PB Z 0 51
     FrameIndex J9PB Z 1 51
     FrameIndex J9PB Z 2 51
@@ -740,6 +795,7 @@ Model CaelumPlayer
     FrameIndex J9PB Z 10 51
     FrameIndex J9PB Z 11 51
     FrameIndex J9PB Z 12 51
+    FrameIndex J9PB Z 14 51
     FrameIndex J9PC A 0 52
     FrameIndex J9PC A 1 52
     FrameIndex J9PC A 2 52
@@ -753,6 +809,7 @@ Model CaelumPlayer
     FrameIndex J9PC A 10 52
     FrameIndex J9PC A 11 52
     FrameIndex J9PC A 12 52
+    FrameIndex J9PC A 14 52
     FrameIndex J9PC B 0 53
     FrameIndex J9PC B 1 53
     FrameIndex J9PC B 2 53
@@ -766,6 +823,7 @@ Model CaelumPlayer
     FrameIndex J9PC B 10 53
     FrameIndex J9PC B 11 53
     FrameIndex J9PC B 12 53
+    FrameIndex J9PC B 14 53
     FrameIndex J9PC C 0 54
     FrameIndex J9PC C 1 54
     FrameIndex J9PC C 2 54
@@ -779,6 +837,7 @@ Model CaelumPlayer
     FrameIndex J9PC C 10 54
     FrameIndex J9PC C 11 54
     FrameIndex J9PC C 12 54
+    FrameIndex J9PC C 14 54
     FrameIndex J9PC D 0 55
     FrameIndex J9PC D 1 55
     FrameIndex J9PC D 2 55
@@ -792,6 +851,7 @@ Model CaelumPlayer
     FrameIndex J9PC D 10 55
     FrameIndex J9PC D 11 55
     FrameIndex J9PC D 12 55
+    FrameIndex J9PC D 14 55
     FrameIndex J9PC E 0 56
     FrameIndex J9PC E 1 56
     FrameIndex J9PC E 2 56
@@ -805,6 +865,7 @@ Model CaelumPlayer
     FrameIndex J9PC E 10 56
     FrameIndex J9PC E 11 56
     FrameIndex J9PC E 12 56
+    FrameIndex J9PC E 14 56
     FrameIndex J9PC F 0 57
     FrameIndex J9PC F 1 57
     FrameIndex J9PC F 2 57
@@ -818,6 +879,7 @@ Model CaelumPlayer
     FrameIndex J9PC F 10 57
     FrameIndex J9PC F 11 57
     FrameIndex J9PC F 12 57
+    FrameIndex J9PC F 14 57
     FrameIndex J9PC G 0 58
     FrameIndex J9PC G 1 58
     FrameIndex J9PC G 2 58
@@ -831,6 +893,7 @@ Model CaelumPlayer
     FrameIndex J9PC G 10 58
     FrameIndex J9PC G 11 58
     FrameIndex J9PC G 12 58
+    FrameIndex J9PC G 14 58
     FrameIndex J9PC H 0 59
     FrameIndex J9PC H 1 59
     FrameIndex J9PC H 2 59
@@ -844,4 +907,5 @@ Model CaelumPlayer
     FrameIndex J9PC H 10 59
     FrameIndex J9PC H 11 59
     FrameIndex J9PC H 12 59
+    FrameIndex J9PC H 14 59
 }

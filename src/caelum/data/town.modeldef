@@ -14,6 +14,7 @@ Model CaelumTownFigure
     Model 6 "players/b0_shirt.iqm"
     Model 7 "players/b0_shirt.iqm"
     Model 8 "players/b0_shirt.iqm"
+    Model 9 "players/b0_shirt.iqm"
     Animation 0 "town/work.iqm"
     FrameIndex J5AM A 1 0
     FrameIndex J5AM A 2 0
@@ -23,6 +24,7 @@ Model CaelumTownFigure
     FrameIndex J5AM A 6 0
     FrameIndex J5AM A 7 0
     FrameIndex J5AM A 8 0
+    FrameIndex J5AM A 9 0
     FrameIndex J5AM A 0 0
     FrameIndex J5AM B 0 1
     FrameIndex J5AM C 0 2

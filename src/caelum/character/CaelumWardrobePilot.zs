@@ -14,7 +14,7 @@ class CaelumWardrobeVisual : Object play
             return originalSupport && body!=null && body.LastSupported && body.SnapshotReady;
         bool supported=originalSupport && user.ArmorModel!=null
             && user.CharacterProfile.SkinTone==0 && user.CharacterProfile.Face==0
-            && user.CharacterProfile.HairStyle==0 && user.CharacterProfile.HairColor==0;
+            && user.CharacterProfile.HairStyle==0 && user.CharacterProfile.HairColor==0 && user.CharacterProfile.FaceDetail==0;
         if(user.ArmorModel!=null)
             for(int slot=0;slot<CaelumConstants.ARMOR_SLOT_COUNT;slot++)
                 if(user.ArmorModel.ArmorType[slot]!=CaelumConstants.ARMOR_TYPE_BASE_CLOTHING)supported=false;

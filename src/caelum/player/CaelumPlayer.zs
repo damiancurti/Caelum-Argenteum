@@ -89,7 +89,7 @@ class CaelumPlayer : DoomPlayer
     CaelumAppearanceHead AppearanceHead;
     CaelumSocialBody SocialVisual;
     int AppearancePose;
-    transient int FamilyVisualKey;
+    transient int FamilyVisualKey, FaceDetailVisualKey;
     transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;
     transient int VisualPipeUntil;
     transient bool VisualActionBank, VisualMotionBank, VisualAirborne;
