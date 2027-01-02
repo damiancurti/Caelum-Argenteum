@@ -3,7 +3,17 @@ class CACast1186 : EventHandler
     Actor figure,lens;
     int choice, clip, phase, zoom;
     double turn;
-    bool playing,hudVisible,rotateView,measuring;
+    bool playing,hudVisible,rotateView,measuring,fauna,canInspect;
+    void Cycle(int step)
+    {
+        // Recorrer solo las fichas del catálogo cuando está activa la ruta de fauna.
+        static const int order[]={@FAUNA@};
+        if(!fauna){SelectFigure(choice+step);return;}
+        int i=0;
+        while(i<order.Size() && choice+1!=order[i])i++;
+        int nextIndex=(i+step+order.Size())%order.Size();
+        SelectFigure(order[nextIndex]-1);
+    }
     int ClipCount()
     {
         static const int counts[]={@COUNTS@};
@@ -29,7 +39,20 @@ class CACast1186 : EventHandler
         double d=zoom==0?(clip==3 || clip==4?127:94):zoom==1?52:zoom==2?25:148;
         double z=zoom==0?eye[choice]*.55:zoom==1?eye[choice]*.76:zoom==2?eye[choice]*.915:28.;
         if(low && zoom==0)z+=5;
-        lens.SetOrigin((d,0,z),false);
+        static const int hx[]={@HX@};
+        static const int hy[]={@HY@};
+        static const int hz[]={@HZ@};
+        static const int hd[]={@HD@};
+        // En el primer plano, el punto de mira gira junto con el cráneo.
+        double side=0;
+        if(zoom==4)
+        {
+            d=(hx[choice]*cos(turn)+hy[choice]*sin(turn)+hd[choice])*.001;
+            side=(hy[choice]*cos(turn)-hx[choice]*sin(turn))*.001;
+            // La escala vertical del modelo en esta sala es de cinco sextos.
+            z=hz[choice]/1200.;
+        }
+        lens.SetOrigin((d,side,z),false);
         lens.Angle=180;
         lens.Pitch=0;
         figure.Angle=-turn;
@@ -39,8 +62,10 @@ class CACast1186 : EventHandler
     void SelectFigure(int slot)
     {
         // La sala conserva un solo cuerpo activo, incluso al recorrer la lista completa.
+        static const int detail[]={@HD@};
         int previous=ClipCount();
         choice=(slot+@TOTAL@)%@TOTAL@;
+        canInspect=detail[choice]!=0;
         if(figure!=null)figure.Destroy();
         figure=Actor.Spawn(String.Format("CAExhibit1186_%d",choice+1),(0,0,0),NO_REPLACE);
         if(previous!=ClipCount())clip=0;
@@ -54,7 +79,7 @@ class CACast1186 : EventHandler
         if(rotateView)
         {
             turn=(turn+1)%360;
-            figure.Angle=-turn;
+            if(zoom==4)Place();else figure.Angle=-turn;
         }
         if(playing)
         {
@@ -90,8 +115,31 @@ class CACast1186 : EventHandler
             SelectFigure(74);
         }
         if(lens==null)return;
-        if(e.Name=='stage_role')SelectFigure(e.Args[0]-1);
-        if(e.Name=='stage_cycle')SelectFigure(choice+e.Args[0]);
+        if(e.Name=='stage_role'){fauna=false;SelectFigure(e.Args[0]-1);}
+        if(e.Name=='stage_cycle')Cycle(e.Args[0]);
+        if(e.Name=='stage_fauna')
+        {
+            static const int route[]={@FAUNA@};
+            fauna=playing=true;
+            SelectFigure(route[0]-1);
+            clip=0;
+        }
+        if(e.Name=='stage_pair')
+        {
+            fauna=false;
+            bool closeup=zoom==4;
+            SelectFigure(choice==42?72:42);
+            if(closeup)zoom=4;
+            clip=0;
+        }
+        if(e.Name=='stage_face')
+        {
+            if(canInspect)
+            {
+                if(zoom==4){zoom=0;playing=true;}
+                else {zoom=4;playing=false;phase=clip=0;}
+            }
+        }
         if(e.Name=='stage_clip'){clip=(clip+ClipCount()+e.Args[0])%ClipCount();phase=0;}
         if(e.Name=='stage_guard' && ClipCount()==24)
         {
@@ -112,6 +160,7 @@ class CACast1186 : EventHandler
 
         if(e.Name=='stage_test')
         {
+            fauna=false;
             if(choice!=e.Args[0]-1)SelectFigure(e.Args[0]-1);
             clip=clamp(e.Args[1],0,ClipCount()-1);
             phase=max(0,e.Args[2]);
@@ -120,6 +169,7 @@ class CACast1186 : EventHandler
         if(e.Name=='stage_measure')measuring=!measuring;
         turn=(turn+360)%360;
         Place();
+        if(zoom==4)Console.Printf("CA1188 FACE %d %.4f %.4f %.4f",choice+1,lens.Pos.X,lens.Pos.Y,lens.Pos.Z);
         Console.Printf("CA1186 VIEW %d %d %d %d",choice,clip,phase,figure.sprite);
     }
     ui void Label(double y,String text,int ink,double size)
@@ -146,7 +196,11 @@ class CACast1186 : EventHandler
         Screen.Dim(0xBD955F,1,0,int(k*649),w,2);
 
         Label(15,String.Format("%03d / @TOTAL@    %s          %02d   %s%s",choice+1,names[choice],clip+1,actions[clip+(limits[choice]==8?24:0)],playing?"":"     [Pausa]"),Font.CR_GOLD,2.16);
-        Label(659,"Re Pág / Av Pág   Modelo      Flechas   Acción y zoom      A D   Giro      R   Rotar      G   Guardia      Espacio   Pausa      N   Paso      H   Panel",Font.CR_GOLD,1.53);
-        Label(690,"1  Jugables     2  Bestiario     3  Residentes     4  Prisioneros     5  Puerto     6  Clones     7  Domingo     8  Palomo     9  Fauna     0  Caella",Font.CR_WHITE,1.56);
+        if(canInspect)
+            Label(659,"Re Pág / Av Pág   Modelo     F   Cara     M   Rata / Mulánima     A D   Giro     R   Rotar     Flechas   Acción y zoom     Espacio   Pausa     N   Paso     H   Panel",Font.CR_GOLD,1.53);
+        else
+            Label(659,"Re Pág / Av Pág   Modelo      Flechas   Acción y zoom      A D   Giro      R   Rotar      G   Guardia      Espacio   Pausa      N   Paso      H   Panel",Font.CR_GOLD,1.53);
+        if(fauna)Label(690,"FAUNA     9   Volver a la rata       1   Reparto completo       2   Bestiario       0   Caella",Font.CR_WHITE,1.56);
+        else Label(690,"1  Jugables     2  Bestiario     3  Residentes     4  Prisioneros     5  Puerto     6  Clones     7  Domingo     8  Palomo     9  Fauna     0  Caella",Font.CR_WHITE,1.56);
     }
 }

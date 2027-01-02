@@ -216,6 +216,9 @@ def editable(i, obj):
 def render(i):
     with np.load(folder / "actors" / f"{i}.npz") as a:
         v, f = a["position"], a["faces"]
+        if shot:
+            prefix = "head3" if i == 61 else "head"
+            mask = np.array([str(name).startswith(prefix) for name in a["joints"]])[a["bone"]]
         m = a["matrices"][0, a["bone"]]
         v = (m[:, :3, :3] @ v[:, :, None])[:, :, 0] + m[:, :3, 3]
         dye = a["material"][f[:, 0]]
@@ -264,6 +267,15 @@ def render(i):
     cam.location = (cos(angle) * 640, sin(angle) * 640, z * 96.5 / fit + 52)
     aim(cam, (0, 0, z * 96.5 / fit))
     cam.data.lens = 36 * 640 / 193
+    if shot:
+        head = v[mask]
+        center = Vector((head.min(0) + head.max(0)) * 0.5) * obj.scale.x + obj.location
+        direction = -0.56 if shot == "faces" else -1.52
+        width = np.ptp(head @ np.array([-sin(direction), cos(direction), 0]))
+        distance = max(np.ptp(head[:, 2]) * 1.38, width * 1.55, np.ptp(head[:, 0]) * 1.06) * obj.scale.x
+        cam.location = center + Vector((cos(direction) * 640, sin(direction) * 640, 36))
+        aim(cam, center)
+        cam.data.lens = 36 * 640 / distance
     s.render.filepath = str(target / f"{i:03}.jpg")
     if save:
         editable(i, obj)
@@ -281,6 +293,10 @@ animal_ids = {
 }
 args = sys.argv[sys.argv.index("--") + 1 :]
 save = "editable" in args
+shot = next((view for view in ("faces", "profiles") if view in args), None)
+if shot:
+    target = folder / shot
+    target.mkdir(exist_ok=True)
 if save:
     bpy.context.preferences.filepaths.save_version = 0
     for img in maps.values():

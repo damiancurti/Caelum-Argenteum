@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.141** - 2027-01-01.
+Documentation version: **5.18.142** - 2027-01-01.
+
+## 5.18.142 - Distinct animal profiles (#1188)
+
+The #1186 filter had grouped the rat and both bull stations with the bestiary. #1188 restores one of each to the fauna route. Replaced the shared animal face construction for 44 bodies. The other 78 IQMs match the previous rehearsal byte for byte. The review found a stale Andean condor export, a raised rhea neck, raised jaguar markings and a camera that selected the distant view. Regenerated the condor, corrected the geometry and added a numerical check of the camera positions after inspecting the rendered pair.
+
+The project validator reported no errors on the release markers. The model archives, IQMs and review PK3 reproduced. The decoded ledger verified 31,386 samples across 122 bodies, including 4,796 across the 44 revised models. Each of those models has seven moving clips and one held pose. Blender 5.3.1 reopened all 122 packed scenes and checked the evaluated attack pose. In GZDoom 4.14.2 the focused retest covered 432 action selections on 48 stations, 144 ordinary captures, two close views and the complete 32-entry circuit including wraparound. Native rotation samples for the giant rat, Mulánima, Tejú Jaguá and jaguar measured 59.97–60.01 render callbacks/s, 17.03–17.19 ms p95, 17.28–17.45 ms p99 and 34.79–34.86 tics/s. These measure callbacks in the isolated room only. Author review and campaign integration remain pending.
 
 ## 5.18.141 - Full cast rehearsal (#1186)
 

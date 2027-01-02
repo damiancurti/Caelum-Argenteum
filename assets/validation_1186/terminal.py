@@ -19,6 +19,7 @@ cli.add_argument("--engine", type=Path, default=Path("C:/Program Files (x86)/GZD
 cli.add_argument("--game", type=Path, default=root / "build/final/caelum_argenteum.ipk3")
 cli.add_argument("--slot", type=int, default=5, choices=range(1, 140))
 cli.add_argument("--quick", action="store_true")
+cli.add_argument("--fauna", action="store_true")
 cli.add_argument("--only", type=int, nargs="+", choices=range(1, 140), help="Test a subset of the cast")
 cli.add_argument("--overlay", type=Path, default=overlay)
 flags = cli.parse_args()
@@ -53,6 +54,9 @@ keys = {str((i + 1) % 10): "role " + str(n) for i, n in enumerate([1, 15, 74, 78
 keys.update({"pgup": "cycle -1", "pgdn": "cycle 1", "[": "cycle -1", "]": "cycle 1"})
 keys.update(
     {
+        "9": "fauna",
+        "f": "face",
+        "m": "pair",
         "leftarrow": "clip -1",
         "rightarrow": "clip 1",
         "a": "turn -1",
@@ -86,7 +90,9 @@ import json
 records = json.loads((here / "cast.json").read_bytes())
 checks = []
 expected = set()
-cfg += ["wait 6", f"netevent stage_role {flags.slot}", "wait 5"]
+cfg += ["wait 6", "netevent stage_fauna" if flags.fauna else f"netevent stage_role {flags.slot}", "wait 5"]
+if flags.fauna and not test:
+    cfg += ["netevent stage_face", "wait 3"]
 if test:
     import re
 
@@ -112,7 +118,30 @@ if test:
                 "wait 3",
             ]
             checks.append(f"strike{n:03}-{phase}")
-    for n in [6, 33, 61, 67, 106, 107]:
+    if flags.fauna:
+        route = [row["id"] for row in records if row["fauna"]]
+        cfg += [
+            "netevent stage_fauna",
+            "wait 3",
+            "netevent stage_face",
+            "wait 18",
+            "screenshot face073.png",
+            "wait 4",
+            "netevent stage_pair",
+            "wait 19",
+            "screenshot face043.png",
+            "wait 4",
+            "netevent stage_pair",
+            "wait 4",
+            "netevent stage_face",
+            "wait 3",
+            "netevent stage_fauna",
+            "wait 2",
+        ]
+        checks += ["face073", "face043"]
+        cfg += ["netevent stage_cycle 1", "wait 2"] * len(route)
+        cfg += ["netevent stage_cycle -1", "wait 2"]
+    for n in [73, 43, 61, 117] if flags.fauna else [6, 33, 61, 67, 106, 107]:
         cfg += [
             "netevent stage_home",
             f"netevent stage_role {n}",
@@ -174,7 +203,22 @@ if test:
         assert (out / f"strike{n:03}-0.png").read_bytes() != (out / f"strike{n:03}-8.png").read_bytes(), n
     import numpy as np
 
-    for i in [5, 32, 60, 66, 105, 106]:
+    if flags.fauna:
+        faces = re.findall(r"CA1188 FACE (\d+) ([-.\d]+) ([-.\d]+) ([-.\d]+)", log)
+        assert [int(row[0]) for row in faces] == [73, 43, 73]
+        angle = np.radians(-49)
+        for n, x, y, z in faces:
+            cx, cy, cz, distance = records[int(n) - 1]["focus"]
+            expected_camera = [
+                cx * np.cos(angle) + cy * np.sin(angle) + distance,
+                cy * np.cos(angle) - cx * np.sin(angle),
+                cz / 1.2,
+            ]
+            assert np.allclose(expected_camera, np.array([x, y, z], float), atol=0.01), n
+        steps = [int(v[0]) + 1 for v in visits]
+        circuit = [73, 73, 43, 73, 73, *route, 73, route[-1]]
+        assert any(steps[j : j + len(circuit)] == circuit for j in range(len(steps)))
+    for i in [72, 42, 60, 116] if flags.fauna else [5, 32, 60, 66, 105, 106]:
         t = np.array(re.findall(rf"CA1186 RENDER {i} (\d+) ([\d.]+)", log), float)
         assert len(t) > 1
         dt = np.diff(t[:, 1])

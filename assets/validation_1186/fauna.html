@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fauna · Caelum Argenteum</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d141b;color:#ebdfc8;margin:0;font:16px/1.5 system-ui}
+header,nav,main,footer{width:min(1240px,94%);margin:auto}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+header{padding:18px 0;border-bottom:1px solid #594634}
+strong{letter-spacing:.18em;font:18px Georgia,serif;text-transform:uppercase;margin-right:auto}
+a{color:#ebc48a;text-underline-offset:4px}
+nav{padding:18px 0;gap:8px}
+h1{font:clamp(22px,3vw,38px) Georgia,serif;margin:0 auto 0 0}
+button,select{color:inherit;background:#1a242f;border:1px solid #545765;border-radius:4px;cursor:pointer;padding:10px 15px;font:inherit;max-width:100%}
+button:hover,select:hover{border-color:#dbb477}
+button[aria-pressed=true]{background:#dbb477;color:#0d141b;border-color:transparent}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{min-width:0;border:1px solid #343f4a;background:#101922}
+section div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px}
+select{flex:1;min-width:0}
+img{width:100%;display:block;object-fit:contain;height:clamp(300px,62vh,800px)}
+footer{padding:14px 0;font-size:15px;color:#c7c6bc}
+kbd{color:#edc283;border:1px solid #725b48;padding:1px 5px;border-radius:3px}
+@media(max-width:740px){section div{flex-direction:column}main{gap:5px}img{height:auto}nav{gap:4px}button,select{font-size:14px;padding:6px}h1{flex-basis:100%}}
+</style>
+<header><strong>Caelum Argenteum</strong><a href="index.html#fauna">Recorrer la fauna</a><a href="index.html">Elenco completo</a></header>
+<nav><h1>Fauna y bestiario</h1>
+<button data-view="Caras" aria-pressed="true">Cara</button><button data-view="Perfiles">Perfil</button><button data-view="Estudio">Cuerpo entero</button><button data-view="Motor">En GZDoom</button>
+</nav>
+<main>
+<section><div><select aria-label="Primer modelo"></select><a>Ver ficha</a></div><a target="_blank" rel="noopener"><img alt=""></a></section>
+<section><div><select aria-label="Segundo modelo"></select><a>Ver ficha</a></div><a target="_blank" rel="noopener"><img alt=""></a></section>
+</main>
+<footer><span>En <b>Fauna.cmd</b> usá <kbd>F</kbd> para acercarte y <kbd>M</kbd> para alternar entre la rata y la Mulánima.</span><span>Las vistas están encuadradas por separado.</span></footer>
+<script>
+const choices=__FAUNA__;
+let mode='Caras';
+const panels=Array.from(document.querySelectorAll('section'));
+function draw(panel){
+ const id=panel.querySelector('select').value;
+ const image=panel.querySelector('img');
+ const [card,full]=panel.querySelectorAll('a');
+ const digits=id.padStart(3,'0');
+ card.href='index.html#'+id;
+ image.src=full.href=mode==='Motor'?'Motor/pose'+digits+'.png':mode+'/'+digits+'.jpg';
+ image.alt=choices.find(c=>String(c.id)===id).name+' · '+mode;
+}
+panels.forEach((panel,i)=>{
+ const selector=panel.querySelector('select');
+ for(const fauna of [true,false]){
+  const group=document.createElement('optgroup');
+  group.label=fauna?'Fauna':'Bestiario';
+  for(const row of choices)if(fauna===row.fauna)group.append(new Option(row.name,row.id));
+  selector.append(group);
+ }
+ selector.value=i?'43':'73';
+ selector.onchange=()=>draw(panel);
+ draw(panel);
+});
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+ mode=button.dataset.view;
+ for(const b of buttons)b.setAttribute('aria-pressed',b===button);
+ panels.forEach(draw);
+};
+</script>
+</html>

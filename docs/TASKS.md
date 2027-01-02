@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.141** - 2027-01-01.
+Documentation version: **5.18.142** - 2027-01-01.
+
+## 5.18.142 - Distinct animal profiles (#1188)
+
+Review the 32 fauna entries and the 12 associated monster studies using CA1188-01. Check differences in muzzle, ear shape, foot contact and coat markings, especially in motion. Preserve the #1186 campaign integration gates and prior review tasks.
 
 ## 5.18.141 - Full cast rehearsal (#1186)
 

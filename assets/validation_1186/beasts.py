@@ -1,7 +1,8 @@
 """Build creature-specific rest meshes, joint chains and independent rehearsal tracks."""
 
 from sculpt import Mesh, defaults, V, X, Y, Z, tilt, unit, np, sin, cos, tau, pi
-from heads import mammal, bill, horn, eyes
+from heads import horn, eyes
+from anatomy import animal_head, animal_palette, section
 
 # Hip height, trunk length and depth, neck reach, head height and head scale.
 BODY = {
@@ -24,35 +25,10 @@ def joint(s, name, point, kind, parent="body", direction=1):
 def crown(s, k, scale, center):
     s.offset = V(center, dtype=float)
     s.axes = np.eye(3) * scale
-    if k in (
-        "basilisk",
-        "parrot",
-        "kakuy",
-        "kelenken",
-        "dove",
-        "fan",
-        "cropper",
-        "hornero",
-        "condor",
-        "rhea",
-    ):
-        bill(s, k)
-        if k in ("parrot", "basilisk", "kelenken"):
-            for j in range(9):
-                s.path(
-                    "Dark",
-                    [(4 - j, 0, 8 - j * 0.2), (2 - j, 0, 12), (-j * 1.3, 0, 14 + 2 * sin(j * 0.66))],
-                    [2.63, 1.74, 0.2],
-                    9,
-                    8,
-                    0.55,
-                    X,
-                )
-        if k == "basilisk":
-            for a in (-1, 1):
-                s.oval("Dark", (6, a * 2, -9), (2, 1.9, 5))
-    elif k in ("monai", "nahuel", "fire", "peuchen", "caiman"):
-        length = 29 if k == "caiman" else 17
+    if animal_head(s, k):
+        return
+    if k in ("monai", "nahuel", "fire", "peuchen"):
+        length = 17
         s.oval("Coat", (0, 0, 0), (13, 10, 8), n=32, h=20)
         s.path("Light", [(1, 0, -4), (length * 0.65, 0, -5), (length, 0, -4)], [8, 6, 4.67], 24, 22, 0.39, Y)
         s.path("Coat", [(1, 0, 0), (length * 0.64, 0, -1), (length, 0, -1)], [10, 7.3, 4.74], 24, 20, 0.48, Y)
@@ -79,7 +55,7 @@ def crown(s, k, scale, center):
                     [1.8, 2, 0.1],
                 )
     else:
-        mammal(s, k)
+        raise ValueError(k)
 
 
 def plume(s, start, end, width, material):
@@ -149,7 +125,13 @@ def leg(s, a, front, p, height, kind, style):
     p = V(p)
     knee = p + V([(-0.02 if front else 0.13) * h, 0, -0.43 * h])
     heel = p + V([(-0.013 if front else -0.14) * h, 0, -0.78 * h])
-    r = (6.1 if ox else 4.4) if not bird else 3.8
+    r = (6.1 if ox else 4.4) if not bird else (2.44 if kind in ("rhea", "kelenken") else 1.71)
+    if kind == "rat":
+        knee[0] += -3 if front else 5
+        heel[0] += -1 if front else -4
+        r = 2.48 if front else 3.5
+    if kind in ("hound", "maned", "guanaco"):
+        r *= 0.78
     if style == "lizard":
         knee += Y * a * 15
         heel += Y * a * 13
@@ -166,11 +148,42 @@ def leg(s, a, front, p, height, kind, style):
     j = name + "hock"
     joint(s, j, knee, "lower", name, a if front else -a)
     foot = [heel[0] + h * 0.08, heel[1], max(2.68, r * 0.65)]
-    m = "GoldTrim" if bird else "Dark" if kind in ("maned", "horse", "ram") else "Coat"
+    m = "VelvetNose" if bird else "Dark" if kind in ("maned", "horse", "ram") else "Coat"
     s.path(m, [knee, (knee + heel) / 2, heel, foot], [r, r * 0.73, r * 0.69, r * 0.61], 16, 16)
     s.oval(m, knee, (r * 0.97, r * 0.95, r * 1.18))
     s.oval(m, heel, (r * 0.89, r * 0.79, r * 0.82))
-    if ox:
+    if kind in ("horse", "mule"):
+        x, y, z = foot
+        s.loft(
+            "HornTip",
+            [
+                (x + 2, y, 0, 0.01, 0.01),
+                (x + 2, y, 0, 7.51, 5.89),
+                (x + 2, y, 0.72, 7.77, 6.05),
+                (x + 0.71, y, z + 1.42, 6.42, 5.32),
+                (x, y, z + 2.53, 5.1, 4.49),
+                (x, y, z + 3.1, 0.1, 0.1),
+            ],
+            36,
+        )
+        s.oval("Dark", (x, y, z + 1.64), (5.49, 4.91, 2.69))
+    elif kind == "rat":
+        palm = V(foot) - Z * 1.08
+        s.oval("Paw", palm + X * 2.56, (2.47, 2.17, 1.68))
+        s.path("Paw", [heel, palm, palm + X * 3], [r * 0.71, r * 0.81, 1.52], 12, 9)
+        count = 4 if front else 5
+        for i in range(count):
+            t = i - (count - 1) * 0.5
+            tip = palm + V([9 - 1.27 * t * t, t * 2.44, -0.92])
+            s.path(
+                "Shell",
+                [palm, palm + V([3, t * 1.48, -0.56]), tip - X + Z * 0.48, tip],
+                [1.05, 0.81, 0.58, 0.39],
+                9,
+                11,
+            )
+            s.path("Tooth", [tip, tip + X * 0.82, tip + X * 1.61 - Z * 0.6], [0.42, 0.32, 0.017], 9, 6)
+    elif ox:
         for d in (-1, 1):
             s.oval(
                 "HornTip",
@@ -201,6 +214,21 @@ def tail(s, coords, radii, k, parent="body"):
         joint(s, name, a, "tail", parent, j)
         s.path("Flesh" if k == "rat" else "Dark" if k == "horse" else "Coat", [a, b], radii[j : j + 2], 18)
         s.oval("Flesh" if k == "rat" else "Dark" if k == "horse" else "Coat", a, radii[j], n=16, h=10)
+        if k == "rat":
+            for t in np.linspace(0.06, 0.97, 9):
+                p = a * (1 - t) + b * t
+                radius = radii[j] * (1 - t) + radii[j + 1] * t
+                s.path("Paw", [p, p + unit(b - a) * 0.19], radius * 1.023, 15)
+        if k == "mule":
+            for i in range(7):
+                p = a + V([cos(i) * 2, sin(i) * 4, 0])
+                s.path(
+                    "Heat" if i % 3 else "Core",
+                    [p + Z, p - X * 3 - Z * 3, p - X * (8 + 5 * sin(i + j)) - Z * 9],
+                    [1.53, 2.46, 0.04],
+                    10,
+                    9,
+                )
         if k in ("wolf", "maned", "horse", "angora", "dragon", "wolfman"):
             for r in range(7):
                 q = V([0, radii[j] * cos(r), radii[j] * sin(r)])
@@ -223,8 +251,30 @@ def quadruped(s, k, f, shape):
         n = 56
     r *= shape
     q = l * 0.5
-    s.oval("Coat", (0, 0, h + 3), (q + r * 0.8, r * 0.89, r), n=44, h=30)
-    s.oval("Light", (3, 0, h - r * 0.31), (q * 0.94, r * 0.75, r * 0.65), n=34, h=22)
+    torso = None
+    if k in ("dragon", "xalpen", "teju"):
+        s.oval("Coat", (0, 0, h + 3), (q + r * 0.8, r * 0.89, r), n=44, h=30)
+        s.oval("Light", (3, 0, h - r * 0.31), (q * 0.94, r * 0.75, r * 0.65), n=34, h=22)
+    else:
+        rear = q + r * 0.72
+        tucked = k in ("hound", "maned", "dog", "puma")
+        arch = 1.29 if k == "rat" else 1.12
+        torso = section(
+            s,
+            "Coat",
+            [
+                (-rear, 0.33, h, h + 1),
+                (-q - 0.44 * r, r * 0.65, h - r * 0.46, h + r * 0.89),
+                (-q * 0.84, r * 0.89, h - r * 0.61, h + r * arch),
+                (-q * 0.41, r * 0.82, h - r * (0.35 if tucked else 0.74), h + r * arch),
+                (q * 0.23, 0.91 * r, h - 0.93 * r, h + r),
+                (q * 0.78, 0.86 * r, h - 0.84 * r, h + r * 1.13),
+                (q + 0.49 * r, r * 0.58, h - r * 0.51, h + r * 0.66),
+                (rear, 0.43, h - 0.91, h + 0.31),
+            ],
+            78,
+            48,
+        )
     for a in (-1, 1):
         for front in (False, True):
             leg(s, a, front, [q * (0.83 if front else -0.86), r * 0.59 * a, h], h, k, f)
@@ -240,17 +290,27 @@ def quadruped(s, k, f, shape):
         s.path("Coat", [end - [0, 0, 26], end - [0, 0, 11], end], [12.31, 6.41, 6.23], 20, 12)
     else:
         s.path("Coat", [start, (start + end) / 2 + Z * 4, end], [r * 0.96, r * 0.67, scale * 7], 26, 19)
-    if f == "horse":
+    if k in ("horse", "mule"):
         for j in range(24):
             t = j / 24
-            pt = start * (1 - t) + end * t + V([-8, 0, r * 0.63])
-            s.path(
-                "Light" if k == "mule" else "Dark",
-                [pt - Z * 6, pt + Z * 5, pt - X * 9 - Z * 7],
-                [2.3, 3.6, 0.1],
-                10,
-                8,
-            )
+            pt = start * (1 - t) + end * t + V([-7, 0, r * (0.8 - 0.37 * t) + sin(t * pi) * 6])
+            if k == "mule":
+                for side in (-1, 0, 1):
+                    base = pt + Y * side * 2.33
+                    s.path(
+                        "Heat" if side == 0 or j % 4 == 0 else "Core",
+                        [
+                            base - Z * 6,
+                            base + Z * 3,
+                            base - X * 3 + Z * (6 + sin(j) * 3),
+                            base - X * (9 + 3 * cos(j)) + Z * (10 + 6 * cos(j * 0.82)),
+                        ],
+                        [2.6, 2.71, 1.38, 0.04],
+                        9,
+                        12,
+                    )
+            else:
+                s.path("Dark", [pt - Z * 6, pt + Z * 3, pt - X * 9 - Y * 7 - Z * 8], [2.3, 3.6, 0.1], 9, 12)
     if k in ("dragon", "xalpen"):
         from people import splits
 
@@ -334,14 +394,36 @@ def quadruped(s, k, f, shape):
         x = (j / 157 - 0.5) * 1.87
         v = (1 - x * x) ** 0.5
         pt = V([x * (q + r * 0.8), r * 0.89 * v * cos(t), h + 3 + r * v * sin(t)])
+        if torso is not None:
+            xx = x * rear
+            width, bottom, top = torso(xx)
+            pt = V([xx, width * cos(t), (top + bottom) * 0.5 + (top - bottom) * 0.5 * sin(t)])
         rot = tilt(x=np.degrees(t) - 90, y=np.degrees(np.arcsin(x)))
         if k in ("jaguar", "cat", "cow", "mastiff") and (j % 3 == 0 or k == "jaguar"):
-            s.oval("Dark", pt, (3.75, 2.61, 0.71), rot, 11, 7)
-            if k == "jaguar":
-                s.oval("Coat", pt + rot[:, 2] * 0.62, (1.92, 1.51, 0.44), rot, 10, 6)
+            # Fit irregular markings to the same cross sections as the coat.
+            theta = np.arange(22) * tau / 22
+            rad = np.linspace(0.41 if k == "jaguar" and j % 4 else 0.015, 1, 5)[:, None]
+            rad = rad * (1 + 0.16 * np.sin(3 * theta + j) + 0.12 * np.cos(5 * theta - j))
+            size = 0.85 + 0.25 * sin(31 * j)
+            if k == "cow":
+                size *= 2.6
+            xx = np.clip(x * rear + rad * np.cos(theta) * size * 3.55, -0.97 * rear, 0.97 * rear)
+            angle = t + rad * np.sin(theta) * size * 0.15
+            w, lo, hi = torso(xx).transpose(2, 0, 1)
+            s.grid(
+                "Dark",
+                np.stack(
+                    [
+                        xx,
+                        (w + 0.084) * np.cos(angle),
+                        (lo + hi) * 0.5 + ((hi - lo) * 0.5 + 0.084) * np.sin(angle),
+                    ],
+                    2,
+                ),
+            )
         elif f == "sheep" or k in ("angora", "kasogonaga"):
             s.oval("Light" if j % 7 == 1 else "Coat", pt, (5.1, 3.72, 3.8), rot, 12, 8)
-        elif k not in ("pig", "caiman", "bull", "horse", "cow") and sin(t) > -0.32:
+        elif k in ("dragon", "teju", "xalpen") and sin(t) > -0.32:
             s.path(
                 "Dark" if j % 8 == 0 else "Coat",
                 [pt - Z * 1.3, pt, pt - X * 8 - Z * 2.1],
@@ -363,6 +445,22 @@ def quadruped(s, k, f, shape):
         for u in t
     ]
     radius = 2.41 if k == "rat" else 13.41 if f == "lizard" else 6.1
+    if k == "rat":
+        pos = [
+            V([-q - r * 0.41 - u * 112, 17 * sin(u * pi * 1.5), h + 4 - 23 * sin(1.57 * u) ** 0.78])
+            for u in t
+        ]
+    elif k in ("horse", "mule"):
+        pos = [
+            V([-q - 0.51 * r - 28 * u**0.67, 3 * sin(5 * u), h + 0.53 * r - (h + 0.42 * r) * u]) for u in t
+        ]
+        if k == "mule":
+            radius = 3.81
+    elif k == "pig":
+        pos = [V([-q - 0.52 * r - 16 * u, 5 * sin(u * 11), h + 11 - 5 * cos(u * 11)]) for u in t]
+        radius = 2.06
+    elif k in ("capybara", "guanaco", "ram", "ewe", "ao"):
+        pos = [V([-q - 0.52 * r - 9 * u, 1.1 * sin(5 * u), h + 4 - 13 * u]) for u in t]
     tail(s, pos, radius * (1 - t) ** 0.67 + 0.18, k)
 
 
@@ -375,6 +473,15 @@ def bird(s, k, w):
         leg(s, a, False, [0, a * 7, z], z, k, "bird")
         for i in range(11):
             t = i / 10
+            if tall:
+                plume(
+                    s,
+                    (-9, a * 7, z + 11),
+                    (-29 - 6 * sin(t * pi), a * 14 * t, z - 10 - t * 6),
+                    4.33,
+                    "Coat" if i % 3 else "Light",
+                )
+                continue
             if k == "fan":
                 end = V([-38, 39 * (t - 0.5), z + 23 + 19 * sin(pi * t)])
             else:
@@ -385,8 +492,10 @@ def bird(s, k, w):
     joint(s, "neck", neck, "neck")
     s.path(
         "Coat",
-        [neck, neck + [6, 0, 9], end + [-5, 0, -5], end],
-        [15 if k == "cropper" else 12, 15 if k == "cropper" else 9, 6 if tall else 9, 7],
+        [neck, neck + [6, 0, 16], end + [-7, 0, -16], end - X * 3]
+        if tall
+        else [neck, neck + [6, 0, 9], end + [-5, 0, -5], end],
+        [11, 7, 4.7, 4.32] if tall else [15 if k == "cropper" else 12, 15 if k == "cropper" else 9, 8, 7],
         24,
         20,
     )
@@ -397,7 +506,25 @@ def bird(s, k, w):
         s.paint("Coat", "392d32", "Sable")
     joint(s, "head", end, "head", "neck")
     crown(s, k, 1.11 if k == "kelenken" else 0.87, end)
-    wings(s, [8, 0, z + 10], 35 if not tall and k != "condor" else 56)
+    if k == "condor":
+        wings(s, [8, 0, z + 10], 68)
+    else:
+        for a in (-1, 1):
+            root = V([9, 9 * a, z + 7])
+            joint(s, "wing" + str(a), root, "wing", "body", a)
+            s.oval("Coat", root + V([-12, 3 * a, -3]), (19, 5, 11), tilt(y=-19))
+            for layer in range(3):
+                for j in range(14):
+                    t = j / 13
+                    p = root + V([-layer * 3, 4 * a, 4 - 11 * t])
+                    tip = V(
+                        [
+                            -36 + layer * 9 + 13 * t,
+                            a * (7 + layer * 4 + sin(t * pi) * 5),
+                            z - 13 * t + layer * 3,
+                        ]
+                    )
+                    plume(s, p, tip, 2.6, "Dark" if layer == 0 or (j in (4, 8) and k == "dove") else "Coat")
 
 
 def serpent(s, k, w):
@@ -567,6 +694,8 @@ def pose(s, f, action, t):
                 4 * sin(a + sign * 0.63) + 29 * thrust - 19 * pain,
                 6 * sin(a + sign) + 27 * thrust * (action == 4),
             )
+        elif kind == "mandible":
+            r = tilt(0, 1.4 + 1.37 * sin(a * 2) + 18 * thrust + 8 * pain + 5 * fallen)
         elif kind == "neck":
             r = tilt(0, 3 * cos(a) + 12 * thrust + 28 * fallen, 2 * sin(a))
         elif kind == "tail":
@@ -591,6 +720,7 @@ def creature(i, row):
     s = Mesh()
     defaults(s, row["coat"], row["light"], row["dark"])
     k = row["kind"]
+    animal_palette(s, k)
     f = row["frame"]
     w = float(row["shape"])
     if f in BODY:
