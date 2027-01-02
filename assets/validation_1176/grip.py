@@ -97,7 +97,7 @@ def align_group(bone, old, new, rotation):
         verts[:] = [tuple(new + rotation @ (V(p) - old)) for p in verts]
 
 
-def armament():
+def armament(grip_center=SHIELD, outward=NORMAL, handle=HANDLE, dorsal=NORMAL):
     # Keep shield and blade designs. Construct the new fittings in grip space.
     c.weapons(with_handle=False)
     old = V((0.287, -0.322, -1)).normalized()
@@ -105,26 +105,26 @@ def armament():
     align_group("sword", V((5.84, -29.03, 86.28)), SWORD, rot)
     n0 = V((0.509, 0.86, 0.037)).normalized()
     oldcenter = V((5, 29, 86.34)) + 10.81 * n0
-    centre = SHIELD + 10.54 * NORMAL
-    align_group("shield", oldcenter, centre, n0.rotation_difference(NORMAL).to_matrix())
-    lathe(("shield", "Oak"), centre, NORMAL, [(-2.53, 19.85), (-2.46, 20.13), (-2.13, 20.27)], 80)
-    loop(("shield", "Brass"), centre - NORMAL * 2.49, 19.54, 0.26, NORMAL, 72)
-    lathe(("shield", "Hide"), SHIELD, HANDLE, [(-6.75, 1.23), (6.75, 1.23)], 20)
+    centre = grip_center + 10.54 * outward
+    align_group("shield", oldcenter, centre, n0.rotation_difference(outward).to_matrix())
+    lathe(("shield", "Oak"), centre, outward, [(-2.53, 19.85), (-2.46, 20.13), (-2.13, 20.27)], 80)
+    loop(("shield", "Brass"), centre - outward * 2.49, 19.54, 0.26, outward, 72)
+    lathe(("shield", "Hide"), grip_center, handle, [(-6.75, 1.23), (6.75, 1.23)], 20)
     for s in [-1, 1]:
-        p = SHIELD + HANDLE * 6.01 * s
-        loop(("shield", "Gilt"), p, 1.29, 0.23, HANDLE)
+        p = grip_center + handle * 6.01 * s
+        loop(("shield", "Gilt"), p, 1.29, 0.23, handle)
         cable(
             ("shield", "Brass"),
-            smooth([p, p + NORMAL * 3.07 + HANDLE * 0.97 * s, p + NORMAL * 9.48 + HANDLE * 1.36 * s]),
+            smooth([p, p + outward * 3.07 + handle * 0.97 * s, p + outward * 9.48 + handle * 1.36 * s]),
             0.96,
             12,
         )
-        bead(("shield", "Brass"), p + NORMAL * 8.38 + HANDLE * 1.36 * s, (2.32, 2.32, 0.79), NORMAL)
+        bead(("shield", "Brass"), p + outward * 8.38 + handle * 1.36 * s, (2.32, 2.32, 0.79), outward)
     glove(-1, SWORD, EDGE, -Y)
-    glove(1, SHIELD, HANDLE, NORMAL)
+    glove(1, grip_center, handle, dorsal)
 
 
-def prepare():
+def prepare(*shield_fit):
     rig = studio.rig
     for obj in studio.body:
         obj.hide_render = True
@@ -138,7 +138,7 @@ def prepare():
         c.legs(side)
     c.skirt()
     c.cloak()
-    armament()
+    armament(*shield_fit)
     c.assemble()
     c.groom()
     c.stance(rig, low_guard=True)

@@ -23,7 +23,7 @@ rig = studio.rig
 scene = studio.scene
 clips = json.loads((studio.SOURCE.parent / "DESIGN.json").read_text("utf8"))["export_actions"]
 aliases = {
-    "Skin": "Ochre Violet VioletShadow Porcelain Snout Ox",
+    "Skin": "Ochre Violet VioletShadow Porcelain Sienna Terra Snout Ox",
     "Sable": "Ruff Russet Coal SilverHair Frost Shadow Copper Fur Fawn DarkFur Muzzle",
     "Broadcloth": "Leaf Habit Cream Teal Petrol",
     "Velvet": "Wine Scarlet",
@@ -57,7 +57,8 @@ def paint():
 
 def prepare():
     if role == "Domingo":
-        grip.prepare()
+        # Keep the palm, knuckles and vertical bar together when the wrist turns.
+        grip.prepare(c.V((3, 29, 81.9)), -c.Z, c.X, c.Y)
     elif role == "Minotauro":
         bodies.brute()
     else:
@@ -118,6 +119,7 @@ def tailor():
                 bend = {"Caella": -23, "Ronnie": -9, "Argento": -12, "Rulo": -14, "Domingo": -5}[role]
                 edits = [
                     ("forearm.R", "Y", bend * release),
+                    # Preserve the original elbow keys before baking the shield grip.
                     ("forearm.L", "Y", (-51 if role == "Domingo" else -11) * release),
                     ("head", "Z", -4 * release),
                 ]
@@ -302,11 +304,28 @@ def sample(palette):
 def rehearsal():
     palette = prepare()
     tailor()
+    if role == "Domingo":
+        import guard
+
+        guard.fit(rig, scene, clips, key_rotation)
     clearance()
     pose("IdleBreathing", 0)
     print("MADE", role, len(c.objects), len(palette), sum(len(ob.data.vertices) for ob in c.objects))
     pixels = 710 if "draft" in studio.args else 1390
     if "skipviews" not in studio.args:
+        if role in ("Caella", "Domingo"):
+            if role == "Caella":
+                studio.picture("Rostro", -12, 154, 37, 46, pixels, 0.017, 4)
+                studio.picture("Perfil", -66, 154, 42, 50, pixels, 0.018, 1)
+            else:
+                pose("GuardIdleBreathing", 0)
+                studio.picture("Guardia", 0, 93, 209, 164, pixels, 0.02, 6)
+                studio.picture("Agarre", 79, 122, 84, 104, pixels, 0.128, 20)
+                pose("IdleBreathing", 0)
+            studio.picture("Frente", 0, 93, 207, 143, pixels, 0.018, 4)
+            if role == "Caella":
+                studio.picture("Costado", 90, 93, 207, 163, pixels, 0.02, 4)
+                studio.picture("Espalda", 180, 93, 207, 163, pixels, 0.02, 4)
         studio.picture(role, -25, 94, 215, 182, pixels, 0.045, 4)
         pose("Melee", 8)
         studio.picture("Ataque", -52, 122, 272, 261, pixels, 0.08, 11)

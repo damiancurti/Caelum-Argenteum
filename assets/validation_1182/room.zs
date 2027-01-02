@@ -79,6 +79,15 @@ class CARehearsal1182 : EventHandler
         if(lens==null)return;
         if(e.Name=='stage_role'){choice=clamp(e.Args[0],0,5);phase=0;}
         if(e.Name=='stage_clip'){clip=(clip+24+e.Args[0])%24;phase=0;}
+        if(e.Name=='stage_guard')
+        {
+            // Conservar la fase al pasar entre las versiones de una misma acción.
+            int idleClip=clip>=18?clip-18:clip;
+            if(clip>=18)clip=idleClip<3?idleClip:idleClip+12;
+            else if(clip<3)clip+=18;
+            else if(clip>=15)clip+=6;
+            else {clip=18;phase=0;}
+        }
         if(e.Name=='stage_pause')playing=!playing;
         if(e.Name=='stage_next'){playing=false;phase++;}
         if(e.Name=='stage_zoom')zoom=(zoom+4+e.Args[0])%4;
@@ -121,6 +130,6 @@ class CARehearsal1182 : EventHandler
         Screen.Dim(0xBD955F,1,0,int(k*649),w,2);
         Label(16,String.Format("%d   %s        /        %02d   %s%s",choice+1,names[choice],clip+1,actions[clip],playing?"":"     [Pausa]"),Font.CR_GOLD,2.3);
         Label(660,"1   Domingo      2   Caella      3   Argento      4   Ronnie      5   Rulo      6   Minotauro",Font.CR_WHITE,1.85);
-        Label(690,"Flechas   Acción y zoom     A D   Giro     R   Rotar     Espacio   Pausa     N   Paso     H   Panel     Inicio   Reiniciar",Font.CR_GOLD,1.59);
+        Label(690,"Flechas   Acción y zoom    G   Guardia    A D   Giro    R   Rotar    Espacio   Pausa    N   Paso    H   Panel    Inicio   Reiniciar",Font.CR_GOLD,1.59);
     }
 }

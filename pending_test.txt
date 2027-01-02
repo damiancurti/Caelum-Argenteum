@@ -72,3 +72,9 @@ Prerequisites: Use the local Ensayo gallery and Ensayo.cmd or reproduce the open
 2. In the room, select each figure with 1 through 6. Cycle actions with left and right. Pause with Space, step with N and inspect the back and sides with A and D.
 3. Inspect the Minotaur's horns, shoulders and split hooves during the attack. Check equipment and cloth in crouch, fall and recovery on the other five bodies.
 Expected: Each likeness and weapon stays readable as it moves. Grips, armor and feet should maintain convincing contact. Identify specific figures, actions and angles needing further work.
+
+CA1184-01 | 5.18.140 | #1184 | Caella and Domingo's shield
+Prerequisites: Updated #1182 local rehearsal and gallery, GZDoom 4.14.2.
+1. Launch Ensayo.cmd. Press Home, then 2. Inspect Caella head-on and in profile with A and D. Check the face and outfit up close in the gallery and compare the silhouette with Domingo in motion.
+2. Press Home, then 1. Toggle G at rest and while walking and running. Check the front and the back of the shield. Step through guarded jump and landing with Space and N.
+Expected: Caella matches the female goblin studies. The hood, shoulders, waist and skirt read clearly as she moves. Domingo closes his hand on the bar, lowers the shield outside his torso and turns its decorated face straight forward over his chest in every guard phase.

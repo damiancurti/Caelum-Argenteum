@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.139** - 2027-01-01.
+Documentation version: **5.18.140** - 2027-01-01.
+
+## 5.18.140 - Caella and the forward guard (#1184)
+
+Review Caella's goblin features and clothed silhouette and Domingo's lowered and raised shield in the private rehearsal (CA1184-01). Retain the existing cast review and campaign integration gates from #1182.
 
 ## 5.18.139 - Opening cast rehearsal (#1182)
 

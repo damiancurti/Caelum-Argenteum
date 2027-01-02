@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.139** - 2027-01-01.
+Documentation version: **5.18.140** - 2027-01-01.
+
+## 5.18.140 - Caella and the forward guard (#1184)
+
+Rebuilt Caella's face and tailored her silhouette. Corrected Domingo's grip and the shield angle, previously about 75 degrees off forward in standing guard. Added a guard shortcut and nine focused room views. The [measurements](../assets/validation_1182/evidence.tsv) and [proofs](../assets/validation_1182/proof/) now reflect this rehearsal.
+
+The IQM decoder found a maximum shield deviation of 0.00021 degrees across 107 guard samples. Six bodies retained 21 moving clips and three held poses each. Across 2,250 samples the lowest point was -0.0032 cm and the largest translation component error was 0.0022 cm. GZDoom 4.14.2 selected all 144 combinations and captured 63 views. The isolated room recorded 60 render callbacks per second per test, p95 intervals of 17.00–17.52 ms, p99 of 17.13–17.99 ms and 34.89–34.90 simulation tics/s. These are callback measurements for one visible study at a time. Display presentation, campaign performance and author acceptance remain unverified.
 
 ## 5.18.139 - Opening cast rehearsal (#1182)
 

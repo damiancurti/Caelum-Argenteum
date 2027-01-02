@@ -104,19 +104,20 @@ def sleeve(role, s, offset):
         flute=0.055,
     )
     shell = "Gunmetal" if role == "Rulo" else "Hide" if role == "Ronnie" else contrast
+    cuff = 1.09 if role == "Caella" else 0
     band(
         fore,
         shell,
         95.7,
         11,
-        6.13 * r + 0.34,
-        6.01 * r + 0.51,
-        (2.67, s * (28.5 + offset)),
+        6.13 * r + 0.34 + cuff,
+        6.01 * r + 0.51 + cuff,
+        (1.44 if role == "Caella" else 2.67, s * (28.5 + offset - 1.22 * (role == "Caella"))),
         metal,
         (-0.09, -0.09 * s),
     )
     for h in (92, 95, 98):
-        bead((fore, metal), (2.61 + 6.14 * r, s * (28.7 + offset), h), 0.42, X)
+        bead((fore, metal), (2.61 + 6.14 * r + 0.34 * (role == "Caella"), s * (28.7 + offset), h), 0.42, X)
     if role == "Ronnie":
         for j in range(2):
             band(
@@ -195,7 +196,12 @@ def chausses(role, s, width):
         n=48,
     )
     # The tails separate at the hip and move independently with each leg.
-    h = {"Caella": 36, "Argento": 48, "Ronnie": 29, "Rulo": 22}[role]
+    if role == "Caella":
+        import caella
+
+        caella.panels(s, thigh)
+        return
+    h = {"Argento": 48, "Ronnie": 29, "Rulo": 22}[role]
 
     def panel(a, t):
         f = (0.21 + 0.68 * t) * sin(14 * a + 0.67 * t)
@@ -264,10 +270,15 @@ def waist(role):
 def residents(role):
     import cast
 
-    width = {"Rulo": 3.52, "Caella": -3.63, "Ronnie": -0.54, "Argento": 0.0}[role]
+    width = {"Rulo": 3.52, "Caella": -4.61, "Ronnie": -0.54, "Argento": 0.0}[role]
     legs = 1.56 if role == "Rulo" else -1.3 if role == "Caella" else 0.0
     widen(width, legs)
-    if role != "Rulo":
+    if role == "Caella":
+        import caella
+
+        caella.portrait(cast)
+        transfer("chest", "head")
+    elif role != "Rulo":
         cast.portrait(role)
         transfer("chest", "head")
     else:
@@ -275,18 +286,23 @@ def residents(role):
         for bone, mat in list(c.geometry):
             if mat not in ("Steel", "Brass", "Gunmetal", "Edge", "Leaf", "Cord"):
                 c.geometry["head", mat] = c.geometry.pop((bone, mat))
-    cast.coat(role, articulated=True)
-    waist(role)
+    if role == "Caella":
+        caella.tunic(cast)
+    else:
+        cast.coat(role, articulated=True)
+        waist(role)
     for s in [-1, 1]:
         sleeve(role, s, width)
         chausses(role, s, 11 + legs)
         if s < 0:
             grip.glove(-1, grip.SWORD, grip.EDGE, -Y)
-            transfer("hand.R", "hand.R", 1, V(), -Y * width)
+            anchor = grip.SWORD if role == "Caella" else V()
+            transfer("hand.R", "hand.R", 0.91 if role == "Caella" else 1, anchor, anchor - Y * width)
         else:
             left = V((4.6, 30.4, 82.64))
             grip.glove(1, left, V((0.61, 0.14, 0.78)).normalized(), Y)
-            transfer("hand.L", "hand.L", 1, V(), Y * width)
+            anchor = left if role == "Caella" else V()
+            transfer("hand.L", "hand.L", 0.91 if role == "Caella" else 1, anchor, anchor + Y * width)
     c.assemble()
     armament(role, width, cast)
     c.assemble()

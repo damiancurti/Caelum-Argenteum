@@ -16,6 +16,14 @@ target = args.destination.resolve()
 log = (args.session / "engine.log").read_text("utf8", errors="replace")
 if len(re.findall("Captured role", log)) != 54 or "CA1182 RENDER 5" not in log:
     raise RuntimeError("Incomplete engine run")
+angles = {
+    "Caella": ["Rostro", "Perfil", "Frente", "Costado", "Espalda"],
+    "Domingo": ["Guardia", "Agarre", "Frente"],
+}
+live = {
+    "Caella": ["face", "profile", "fit", "fit-side", "fit-back"],
+    "Domingo": ["guard", "guard-side", "guard-hand", "guard-run"],
+}
 for index, role in enumerate(roles):
     folder = target / role
     folder.mkdir(parents=True, exist_ok=True)
@@ -27,6 +35,10 @@ for index, role in enumerate(roles):
             shutil.copyfile(source, folder / source.name)
     for name in [role + ".png", "Ataque.png", role + ".blend"]:
         shutil.copyfile(OUT / role / name, folder / name)
+    for name in angles.get(role, []):
+        shutil.copyfile(OUT / role / (name + ".png"), folder / (name + ".png"))
+    for name in live.get(role, []):
+        shutil.copyfile(args.session / (name + ".png"), folder / (name + ".png"))
     for clip, end in [(1, 4), (3, 8), (6, 48)]:
 
         def pose(t):
