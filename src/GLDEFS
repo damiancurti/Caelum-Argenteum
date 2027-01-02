@@ -684,3 +684,4 @@ material texture "models/caelum/players/gear/a3_3_t3.png"
 
 #include "caelum/data/chapter.gldefs"
 #include "caelum/data/chapter_arms.gldefs"
+#include "caelum/data/playable_social.gldefs"

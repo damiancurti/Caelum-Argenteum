@@ -45,6 +45,7 @@ class CaelumSmokingPipe : CaelumSpecialInventoryItem
         if(Owner!=user || InMagicBox || user==null || user.health<=0 || !CaelumPlayerAuthority.CanMutate(user))return false;
         if(user.EquipmentMenuOpen)user.ToggleEquipmentMenu();
         user.VisualPipeUntil=level.time+CaelumGestures.Length(CaelumGestures.G_SMOKE);
+        CaelumPlayableSocial.Start(user,CaelumGestures.G_SMOKE);
         return true;
     }
     static int Pose(CaelumPlayer user)

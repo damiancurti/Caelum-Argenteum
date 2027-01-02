@@ -28,6 +28,14 @@ class CaelumClassicAccess : Object
         return seat.SoloOpen ? seat.Solo : null;
     }
 
+    // Sólo las acciones aceptadas con cartas producen un movimiento visible.
+    static play void ShowPlay(CaelumPlayer user,int op)
+    {
+        if(op==CaelumClassicGame.OP_PLACE || op==CaelumClassicGame.OP_THROW_CARD ||
+            op==CaelumClassicGame.OP_TAKE_STOCK || op==CaelumClassicGame.OP_TAKE_DISCARD)
+            CaelumPlayableSocial.Start(user,CaelumGestures.G_CARDS);
+    }
+
     static play bool Request(CaelumPlayer user, int op, int argument, int revision)
     {
         if (user==null) return false;
@@ -47,6 +55,7 @@ class CaelumClassicAccess : Object
             if (!duel.Connected() || !duel.AllSeated() || duel.Suspended) return false;
             if (op==game.OP_LEAVE) { game.Winner=1-side; game.Phase=game.ST_COMPLETE; }
             else if (!game.Act(side,op,argument)) return false;
+            ShowPlay(user,op);
             duel.AdvanceSerial(); return true;
         }
         if (multiplayer || user.health<=0) return false;
@@ -57,6 +66,7 @@ class CaelumClassicAccess : Object
         else if (op==BOT_MOVE && game.Turn==1)
         { if (!game.AutoMove()) return false; }
         else if (!game.Act(0,op,argument)) return false;
+        ShowPlay(user,op);
         game.Revision++; return true;
     }
 }

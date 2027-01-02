@@ -87,6 +87,7 @@ class CaelumPlayer : DoomPlayer
     CaelumAnatomyProfile AnatomyProfile;
     CaelumCharacterProfile AppearanceDeathProfile;
     CaelumAppearanceHead AppearanceHead;
+    CaelumSocialBody SocialVisual;
     int AppearancePose;
     transient int FamilyVisualKey;
     transient int VisualWeaponKey, VisualWeaponItem, VisualCardKey;

@@ -1,7 +1,7 @@
 # LANGUAGE index
 
 Generated from [../LANGUAGE](../LANGUAGE); shared bilingual text remains authoritative there.
-SHA-256: `a539434ed4d67546bba808a17016c1434e3bd0ea14cdcf08de082fd06071e8fc`. Locations include every definition; the last one per language wins.
+SHA-256: `0b17bad56e4610db4c246911b8502454cd620769e6cbf2de9c7a7ad0ef3752fb`. Locations include every definition; the last one per language wins.
 Run `python build_dialogue_index.py check` before using locations.
 
 Use `python build_dialogue_index.py find TERM` to locate keys, then
@@ -179,6 +179,7 @@ including shared UI/system keys and dynamically selected text.
 | CA_PROFILE | 5 | CA_PROFILE_HEIGHT | CA_PROFILE_SEX |
 | CA_PROOF | 5 | CA_PROOF_BEGIN | CA_PROOF_TITLE |
 | CA_PROPERTY | 15 | CA_PROPERTY_BUY | CA_PROPERTY_TITLE |
+| CA_PS | 31 | CA_PS_0 | CA_PS_TITLE |
 | CA_Q | 107 | CA_Q_DETAIL_ABOUT | CA_Q_SIDE_WAIT_TITLE |
 | CA_QUEST | 12 | CA_QUEST_FOUNDATION_NOTE | CA_QUEST_STATUS_OFFERED |
 | CA_QUICK | 8 | CA_QUICK_EMPTY | CA_QUICK_WATER |

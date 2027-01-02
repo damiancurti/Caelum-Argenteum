@@ -7,6 +7,8 @@
 class CaelumSocialBody : CaelumSocialMesh
 {
     Actor HiddenVisual;
+    CaelumSocialCamera Portrait;
+    int PlayerLook;
     int Cue, Started, LastFrame, GestureRevision;
     bool Seated, Folded, Dealing, RestoreModel;
     transient bool Ready, Smoking;
@@ -76,13 +78,16 @@ class CaelumSocialBody : CaelumSocialMesh
     }
     override void OnDestroy()
     {
+        let owner=CaelumPlayer(Master);
+        if(owner!=null && owner.SocialVisual==self)owner.SocialVisual=null;
+        if(Portrait!=null)Portrait.Destroy();
         if(RestoreModel && HiddenVisual!=null)HiddenVisual.RenderHidden&=~2;
         Super.OnDestroy();
     }
     void Act(int next)
     {
         if(next<0 || next>=CaelumGestures.Count)next=CaelumGestures.G_TALK;
-        if(next==CaelumGestures.G_SLAM && (!Seated || !CaelumCivilian(Master).AtTable()))next=CaelumGestures.G_TALK;
+        if(next==CaelumGestures.G_SLAM && (!Seated || (Master is "CaelumCivilian" && !CaelumCivilian(Master).AtTable())))next=CaelumGestures.G_TALK;
         if(Folded && (next==CaelumGestures.G_YES || next==CaelumGestures.G_NO))
             next=CaelumGestures.Count+next-CaelumGestures.G_YES;
         else Folded=next==CaelumGestures.G_CROSS;
@@ -101,7 +106,12 @@ class CaelumSocialBody : CaelumSocialMesh
         let a=Master;
         if(a==null || a.bDestroyed || HiddenVisual==null){Destroy();return;}
         let c=CaelumCivilian(a);
-        if(!Ready)
+        let user=CaelumPlayer(a);
+        if(user!=null)
+        {
+            if(!CaelumPlayableSocial.Frame(self,user)){Destroy();return;}
+        }
+        else if(!Ready)
         {
             int look=CaelumGestures.Resident(a);
             if(c!=null)
@@ -133,7 +143,7 @@ class CaelumSocialBody : CaelumSocialMesh
         }
         if(Pos!=a.Pos)SetOrigin(a.Pos,true);
         Prev=a.Prev;
-        bInvisible=a.bInvisible;
+        if(user==null)bInvisible=a.bInvisible;
         FloorClip=a.FloorClip;
         if(c!=null)Angle=a.Angle;
         int age=level.time-Started;
@@ -148,7 +158,12 @@ class CaelumSocialBody : CaelumSocialMesh
             Smoking=smoke;Dealing=deal;
         }
         int step=CaelumGestures.Sample(Cue,age,Seated);
-        if(c!=null && c.Moving)
+        if(user!=null && !Seated && user.Vel.XY.Length()>0)
+        {
+            int phase=CaelumPlayerMotion.Cycle(CaelumDomingoPilotFrames.WALK)-CaelumDomingoPilotFrames.FrameFor(CaelumDomingoPilotFrames.WALK,0);
+            step+=CaelumGestures.Half*(2+Clamp(phase,0,7))+34;
+        }
+        else if(c!=null && c.Moving)
         {
             int phase=c.WalkTime%8;
             if(c.Fleeing)step=CaelumGestures.Half*2+22+c.WalkTime%12;
@@ -478,6 +493,7 @@ class CaelumSocialWorld : Object play
         let w=hub==null?null:hub.SocialState();
         if(w==null || w.Sheltering || Busy(u) || !Active(a) || !Near(u,a))return;
         let c=CaelumCivilian(a);
+        CaelumPlayableSocial.Start(u,CaelumGestures.G_WAVE);
         if(c==null){w.Interact(u,a,CaelumGestures.G_WAVE,false);return;}
         if(w.First!=null)w.Finish();
         w.Begin(u,c,null,CaelumDailyRules.Greeting,false);

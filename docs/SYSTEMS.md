@@ -1,6 +1,12 @@
 # Caelum Argenteum — Current systems and rules
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
+
+## 5.18.146 - Playable social gestures (#1195)
+
+Open Single Player or Multiplayer and choose Social gestures during play. Use the arrow keys to choose a gesture. Enter plays it and Escape returns. Return to rest cancels the projection. A manual gesture can use the spectator view while the player's camera is free. Rest furniture and other camera owners retain their views. Use a chair at a dining table for a table strike. Smoking requires a physical pipe outside the Box. The card gesture is visual and cannot play a turn. Gestures never change social outcomes.
+
+Greetings, replies, successful card actions and smoking use the same visual path. Seated, walking and folded-arm variants share the existing social timing. Attack, block, death and travel release the presentation. The gesture borrows a model and leaves the character profile, equipped items, inventory and first-person combat intact.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 

@@ -59,6 +59,15 @@ class CaelumHouseHubEvents : EventHandler
     }
     override void NetworkProcess(ConsoleEvent e)
     {
+        if(e.Name=="ca_pose" || e.Name=="ca_reply_pose")
+        {
+            let u=CaelumPlayerAuthority.FromNetworkPlayer(e.Player);
+            if(u==null)return;
+            if(e.Name=="ca_pose")CaelumPlayableSocial.Request(u,e.Args[0]);
+            else if(CaelumSocialization.InConversation(u) && e.Args[0]!=CaelumGestures.G_SMOKE)
+                CaelumPlayableSocial.Start(u,e.Args[0]);
+            return;
+        }
         if(e.Name=="ca_gesture"){SocialState().Receive(e);return;}
         if (CaelumPlayerAuthority.FromNetworkPlayer(e.Player) == null) return;
         if(e.Name=="ca_military_action")
@@ -89,6 +98,11 @@ class CaelumHouseHubEvents : EventHandler
     CaelumHousekeepingWork Housekeeping;
     override void WorldUnloaded(WorldEvent e)
     {
+        for(int i=0;i<MAXPLAYERS;i++)
+        {
+            let u=playeringame[i]?CaelumPlayer(players[i].mo):null;
+            if(u!=null && u.SocialVisual!=null)u.SocialVisual.Destroy();
+        }
         if(Housekeeping==null || Housekeeping.Chest==null)return;
         CaelumHouseStorage.Register(Housekeeping.Chest,Housekeeping.House);
         let entry=Housekeeping.Chest.DomesticStorage;

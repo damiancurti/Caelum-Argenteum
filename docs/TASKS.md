@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.145** - 2027-01-02.
+Documentation version: **5.18.146** - 2027-01-02.
+
+## 5.18.146 - Playable social gestures (#1195)
+
+Check CA1195-01 across the playable bodies and both sexes. Verify gesture readability, sleeve and hand contact, camera recovery, seating, equipment and real interactions. Keep the existing pending checks for the preceding social systems.
 
 ## 5.18.145 - Domingo and the two mansions (#1170)
 
