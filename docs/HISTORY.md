@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.146** - 2027-01-02.
+Documentation version: **5.18.147** - 2027-01-02.
+
+## 5.18.147 - Mechanical Tarot guardian (#1197)
+
+The author asked for a mechanical silhouette in place of the original unarmed rehearsal and requested the tower shield and mace. This art change preserves the #440 combat data and #1127 attack timing.
+
+The generator reproduced all ten outputs byte for byte. The MD3 audit covered 6,748 indexed vertices, 12,064 triangles, four batches and the seven stationary attack and guard samples. Both grips stayed rigid over the 20 poses. The rehearsal uses 62,220 triangles with 16 joints, 21 moving clips and three held poses. Its decoded IQM check measured a maximum shield facing error below 0.001 degrees over 107 guard samples, including jumping and landing. The full cast audit covered 162 stations, 145 distinct models and 40,011 samples.
+
+The project validator returned no errors. The independent 5.18.147 package matched all seven affected runtime files and passed 28 delivery file checks. In isolated GZDoom 4.14.2 sessions, the [campaign test](../assets/validation_1197/review.py) checked the real actor's starting equipment, then forced the 20 visual states on its own display actor. The [gallery](../assets/validation_1186/terminal.py) selected all 24 clips and captured idle, guard and two swing positions. A short rotating run in the gallery recorded 59.99 render callbacks per second, 17.09 ms at p95, 17.57 ms at p99 and 34.85 game tics per second. This sample measures the isolated room only. Natural campaign encounters and visual acceptance remain pending under CA1197-01.
 
 ## 5.18.146 - Playable social gestures (#1195)
 

@@ -6,7 +6,7 @@ An independent dark fantasy FPS-RPG inspired by nineteenth-century Argentina.
 Author and game designer: **Damian Curti**. Development target: **GZDoom 4.14.2**
 on Windows 11. The independent beta uses GZDoom installed separately; it requires no Doom IWAD.
 
-**Current release: 5.18.146.** Choose **Social gestures** in the single-player or multiplayer menu to see the revised playable cast in motion. See [controls](docs/SYSTEMS.md). The [new solo prologue](docs/MAP01.txt) follows Captain Domingo and the player’s guard from the meeting to the ruined estate in Lanús. Start a new campaign to see it. Existing saves keep their previous quest route. The [cast](assets/validation_1186/) and [armory](assets/validation_1192/) studies remain available separately. See [test status](docs/HISTORY.md) and [outstanding checks](pending_test.txt).
+**Current release: 5.18.147.** The [Tarot automaton](assets/validation_1186/proof/091.jpg) now carries its mace and tower shield in both the game and the cast gallery. Choose **Social gestures** in the single-player or multiplayer menu to see the revised playable cast in motion. See [controls](docs/SYSTEMS.md). The [new solo prologue](docs/MAP01.txt) follows Captain Domingo and the player’s guard from the meeting to the ruined estate in Lanús. Start a new campaign to see it. Existing saves keep their previous quest route. The [cast](assets/validation_1186/) and [armory](assets/validation_1192/) studies remain available separately. See [test status](docs/HISTORY.md) and [outstanding checks](pending_test.txt).
 
 A successful dodge cancels an attack in progress. Release the attack control and press it again after the 14-tic gesture. Channeling a seal prevents evasion.
 

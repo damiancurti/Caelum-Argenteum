@@ -50,3 +50,10 @@ Prerequisites: Use a disposable character and the new prologue for Domingo. Enab
 3. Compare a seated table strike, a real card turn, a greeting, a dialogue reply and smoking from inventory. Try the strike away from a table and the pipe without the item.
 4. Check a save, reload and travel. Verify camera, inventory, armor and controls after the gesture.
 Expected: The shared social actions follow the appropriate body and posture. A blocked action cannot create an item or alter a game. Equipment and control return when the gesture ends.
+
+CA1197-01 | 5.18.147 | #1197 | Mechanical Tarot guardian
+Prerequisites: Enable 3D models. Use cast station 91 or a separate save with access to the Tarot automaton.
+1. Rotate the figure and compare the optical head, open waist, knee gears, metal feet and shield handle from both sides.
+2. In the cast room, check the guard pose, then step through the attack. Check the mace head at impact and both hands on the grips.
+3. In the game, inspect the dormant and awakened guardian, its walking, swing and fall.
+Expected: The guardian looks mechanical, holds the mace on its right, and presents the tower shield forward in the guard preview. Neither item detaches or moves independently of the hand.

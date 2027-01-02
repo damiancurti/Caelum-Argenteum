@@ -135,6 +135,9 @@ if test:
                 "wait 3",
             ]
             checks.append(f"strike{n:03}-{phase}")
+        if n == 91:
+            cfg += ["netevent stage_test 91 18 0", "wait 15", "screenshot guard091.png", "wait 4"]
+            checks.append("guard091")
     if flags.fauna:
         route = [row["id"] for row in records if row["fauna"]]
         cfg += [
@@ -182,6 +185,9 @@ if test:
         if flags.wardrobe
         else [6, 33, 61, 67, 106, 107]
     )
+    # A single-model inspection should time the model it actually tests.
+    if flags.only and len(selection) == 1:
+        samples = selection
     for n in samples:
         cfg += [
             "netevent stage_home",

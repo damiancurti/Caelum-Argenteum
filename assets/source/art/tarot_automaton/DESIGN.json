@@ -1,17 +1,19 @@
 {
-  "issue": 440,
+  "issue": 1197,
+  "origin": [440, 1127],
   "author": "Damián Curti",
-  "brief": "Original articulated iron automaton with heavy plate armor, large tower shield and flanged mace; no insignia or human face. Native 3D explicitly requested by the author.",
+  "brief": "Mechanical Tarot guardian with a single optical lens, exposed brass escapement, geared knees, piston limbs and green enamel plates. Flanged mace and tower shield. Original geometry.",
   "units": "GZDoom map units; 32 per metre. Visual dimensions do not derive the approved gameplay mass.",
   "approved": {"body_mass_kg": 1000, "attributes": 30, "armor_kg": 60, "shield_kg": 24, "mace_kg": 12, "size_reference": "CaelumZupay radius 26.666667, height 93.333333"},
   "height": 93.333333,
   "radius": 26.666667,
   "materials": {
-    "iron": "graphics/ca_period/surfaces.png",
-    "brass": "graphics/ca_period/surfaces.png",
-    "dark": "graphics/ca_period/surfaces.png",
-    "wood": "graphics/ca_period/surfaces.png"
+    "iron": "models/caelum/tarot/automaton/finish.png",
+    "brass": "models/caelum/tarot/automaton/finish.png",
+    "dark": "models/caelum/tarot/automaton/finish.png",
+    "wood": "models/caelum/tarot/automaton/finish.png"
   },
+  "surface_groups": {"iron":"iron","edge":"iron","gold":"brass","brass":"brass","dark":"dark","wood":"wood","enamel":"wood","ruby":"wood"},
   "painted_shading": {"light_vector": [-0.5, 0.7, 0.4], "center_u": 0.52, "normal_span": 0.33, "face_span": 0.10},
   "geometry": {
     "torso_rings": [[45, 9, 6], [51, 11, 7], [63, 16, 9], [71, 17, 8], [75, 13, 6]],
@@ -24,7 +26,8 @@
     "shoulder_y": 69,
     "elbow_y": 53,
     "hand_y": 40,
-    "shield_center": [27, 48, 10],
+    "shield_center": [23, 48, 11],
+    "shield_grip_depth": 5,
     "shield_width": 24,
     "shield_height": 52,
     "mace_bottom": [-25, 20, 8],
@@ -40,7 +43,7 @@
     "idle": {"frames": 1, "sample_tics": 1, "loop": false},
     "walk": {"frames": 8, "sample_tics": 4, "loop": true, "hip_degrees": 24, "knee_degrees": 28, "bob_mu": 1.5, "stride_mu": 34},
     "attack": {"frames": 6, "sample_tics": 2, "loop": false, "arm_degrees": [0, -95, -123, -64, -32, 0], "wrist_degrees": [0, 38, 113, 153, 113, 0]},
-    "guard": {"frames": 1, "sample_tics": 1, "loop": false},
+    "guard": {"shoulder_degrees": -42, "elbow_degrees": -61, "frames": 1, "sample_tics": 1, "loop": false},
     "fallen": {"frames": 3, "sample_tics": 5, "loop": false, "degrees": [25, 58, 85]}
   }
 }
