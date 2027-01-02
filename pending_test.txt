@@ -65,3 +65,10 @@ Prerequisites: Generate the offline gallery and hall following ASSETS, or use th
 2. In the hall, change figures with Page Up and Page Down. Switch gestures with the arrows and resume the cycle with R.
 3. Check skin, equipment, feet, foliage, feathers and scales during motion. Inspect Palomo's expressions and the Domingo pilot's rest gestures.
 Expected: The forms remain recognizable and retain their previous timing. Surface detail follows the figure. Identify any contacts or individual designs needing further work.
+
+CA1182-01 | 5.18.139 | #1182 | Opening cast motion and contacts
+Prerequisites: Use the local Ensayo gallery and Ensayo.cmd or reproduce the opening rehearsal per ASSETS.
+1. Compare each studio walk and attack to its in-engine figure. Inspect Domingo's low guard, Caella's staff, Argento's flail, Ronnie's sword and Rulo's axe.
+2. In the room, select each figure with 1 through 6. Cycle actions with left and right. Pause with Space, step with N and inspect the back and sides with A and D.
+3. Inspect the Minotaur's horns, shoulders and split hooves during the attack. Check equipment and cloth in crouch, fall and recovery on the other five bodies.
+Expected: Each likeness and weapon stays readable as it moves. Grips, armor and feet should maintain convincing contact. Identify specific figures, actions and angles needing further work.

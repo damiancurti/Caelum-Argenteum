@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.138** - 2027-01-01.
+Documentation version: **5.18.139** - 2027-01-01.
+
+## 5.18.139 - Opening cast rehearsal (#1182)
+
+2027-01-01. The author requested continuation after the cast-wide review. Added articulated bodies for the six opening studies, a native inspection room and an offline gallery. Kept existing #1180 hall exhibits, scripts for the original portraits, campaign assets, combat and saves intact.
+
+Blender reproduced six identical mesh and motion archives. The review PK3 reproduced byte for byte. Independent IQM decoding found 21 changing tracks and three held poses per body across 2,250 samples. The lowest vertex after quantization was -0.0028 cm and the largest component error in translation was 0.0022 cm. Adjusted the shoulder plates and low equipment contacts. Fixed missing sprite registrations and allowed the renderer to catch up before comparing captures.
+
+An isolated GZDoom 4.14.2 session on the 5.18.132 independent build visited all 144 combinations and saved 54 captures. Walk, melee and fall pairs differed for every body. Each single-figure run covered 140 tics with rotation, Vulkan, RTX 3070 Ti, Ryzen 9 5950X, 1520 by 825 and a 60 FPS cap. RenderOverlay ran 59.99 to 60.01 times per second with 16.87 to 16.94 ms p95 and 16.99 to 17.56 ms p99 intervals. Simulation measured 34.89 to 34.90 tics per second. These log-derived callback intervals do not measure monitor presentation. Campaign performance and CA1182-01 remain open.
 
 ## 5.18.138 - Animated cast review (#1180)
 
