@@ -4,31 +4,31 @@ Documentation version: **5.18.144** - 2027-01-02.
 
 ## 5.18.144 - New weapon models and fitted hands (#1192)
 
-Review the new weapons using CA1192-01. Preserve the hand count for each implement when fitting other bodies. In particular, keep the bandit's second hand under the carbine fore-end during use. Check sleeve and weapon clearances through motion before replacing campaign equipment. Weapon geometry, contact poses and three visual gestures are available for review. Campaign integration remains pending.
+The author confirmed the art reviews through CA1192-01 on 2027-01-02. See HISTORY for the original checks and their scope. Preserve the hand count for each implement when fitting other bodies. In particular, keep the bandit's second hand under the carbine fore-end during use. Check sleeve and weapon clearances through motion before replacing campaign equipment. Campaign integration remains pending.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 
-Preserve the accepted clothing, armor and Zupay designs from CA1190-01. Review weapon handling separately. Before campaign use, check cuffs, boots and rigid cloth in motion on each fitted body. Campaign equipment binding and per-body optimization remain pending.
+Preserve the accepted clothing, armor and Zupay designs from CA1190-01. Preserve the weapon grips approved under #1192. Before campaign use, check cuffs, boots and rigid cloth in motion on each fitted body. Campaign equipment binding and per-body optimization remain pending.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 
-Review the 32 fauna entries and the 12 associated monster studies using CA1188-01. Check differences in muzzle, ear shape, foot contact and coat markings, especially in motion. Preserve the #1186 campaign integration gates and prior review tasks.
+Keep the 32 fauna entries and 12 associated monster studies from CA1188-01 distinct in production. Recheck muzzle, ear shape, foot contact and coat markings in motion during #1186 integration.
 
 ## 5.18.141 - Full cast rehearsal (#1186)
 
-Review CA1186-01 with the author. The high-detail rehearsal spans 16,880–435,359 triangles per body. Inspect outline, prop contact, clipping, gait and model-specific expression and action requirements. Keep the original hall and accepted designs available. Production requires optimized meshes, actor-specific state mapping and timing, equipment and material verification, and measured presentation in representative scenes. Earlier manual checks remain open.
+The high-detail rehearsal spans 16,880–435,359 triangles per body. Inspect outline, prop contact, clipping, gait and model-specific expression and action requirements. Keep the original hall and accepted designs available. Production requires optimized meshes, actor-specific state mapping and timing, equipment and material verification, and measured presentation in representative scenes.
 
 ## 5.18.140 - Caella and the forward guard (#1184)
 
-Review Caella's goblin features and clothed silhouette and Domingo's lowered and raised shield in the private rehearsal (CA1184-01). Retain the existing cast review and campaign integration gates from #1182.
+Preserve Caella's goblin features and clothed silhouette and Domingo's lowered and forward-facing shield from CA1184-01 during #1182 integration.
 
 ## 5.18.139 - Opening cast rehearsal (#1182)
 
-Review the six moving studies under CA1182-01 alongside the earlier cast review. The isolated models contain 154,130 to 421,107 triangles each. Before campaign adoption, review silhouettes, seams, grips, robe contacts and the horn attack, prepare lower-detail versions, check actor-specific timing and measure actual presentation in representative scenes. Keep the remaining individual redesigns and existing author checks open.
+The isolated models contain 154,130 to 421,107 triangles each. Before campaign adoption, review silhouettes, seams, grips, robe contacts and the horn attack, prepare lower-detail versions, check actor-specific timing and measure actual presentation in representative scenes.
 
 ## 5.18.138 - Animated cast review (#1180)
 
-Review CA1180-01 using the paired hall and ledger. Retain original actor mapping and timings during future individual sculpt work. Evaluate the #1171 and #1177 designs on moving rigs and the Minotaur as a separate full-body creature. The review overlay increases mesh density substantially. Measure animation contacts, memory use and frame presentation before adopting any assets for production. Keep the existing Selene design and her separate rehearsal.
+Retain original actor mapping and timings during future individual sculpt work. Keep the #1171 and #1177 designs and the full-body Minotaur consistent with the approved opening studies. The review overlay increases mesh density substantially. Measure animation contacts, memory use and frame presentation before adopting any assets for production. Keep the existing Selene design and her separate rehearsal.
 
 ## 5.18.137 - Domingo surface study (#1177)
 
@@ -36,19 +36,19 @@ CA1177-01 covers the #1176 posture and #1177 surface pass. Keep this high-detail
 
 ## 5.18.136 - Domingo in low guard (#1176)
 
-Review the new wrist angles and clearance in this pose alongside the finish study (#1177). Test guard transitions and grip contact throughout movement on a future gameplay mesh. Keep the #1169 reference available.
+Keep the wrist angles and clearance accepted with the finish study (#1177). Test guard transitions and grip contact throughout movement on a future gameplay mesh. Keep the #1169 reference available.
 
 ## 5.18.135 - Minotaur portrait (#1174)
 
-CA1174-01 covers silhouette and character direction. After visual approval, handle the full body, movement, equipment contacts, combat presentation and native performance separately. Keep the mandatory mansion defeat, optional labyrinth battle and Zupay siege behavior in the #1170 game plan.
+Preserve the accepted Minotaur silhouette from CA1174-01. Verify movement, equipment contacts, combat presentation and native performance on the production body. Keep the mandatory mansion defeat, optional labyrinth battle and Zupay siege behavior in the #1170 game plan.
 
 ## 5.18.134 - Resident portrait study (#1171)
 
-Review CA1171-01 against the intro. Preserve the four recognizable faces through the meeting, the spiritual mansion and captivity when implementing #1170. Do not infer horns for Caella from generic fantasy references. Plan full-body geometry, animation and native review separately.
+Preserve the four recognizable faces through the meeting, the spiritual mansion and captivity when implementing #1170. Do not infer horns for Caella from generic fantasy references. Validate production geometry and animation in the campaign separately.
 
 ## 5.18.133 - Domingo design study (#1169)
 
-CA1169-01 is a visual decision. After approval, scope retopology, material baking, all equipment contacts and motion checks separately. Keep campaign changes and the prologue plan in #1170 separate from art.
+CA1169-01 confirms the visual direction. Scope retopology, material baking, all equipment contacts and motion checks separately. The [prologue plan in #1170](https://github.com/damiancurti/Caelum-Argenteum/issues/1170) still needs its own campaign implementation.
 
 ## 5.18.132 - Project audit (#1167)
 
