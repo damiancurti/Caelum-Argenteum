@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.135** - 2027-01-01.
+Documentation version: **5.18.136** - 2027-01-01.
+
+## 5.18.136 - Domingo in low guard (#1176)
+
+[Domingo's grip](../assets/validation_1176/Espada.png) uses the #1169 rig. The fingers wrap around the hilt with a separate thumb and room for the pommel. The shield has a wooden back, two supports and a hand grip. Its forearm comes forward while the sword drops clear of the thigh. The Fighter imagery on [PlayStation's Dragon's Dogma 2 page](https://www.playstation.com/en-us/games/dragons-dogma-2/) informed the silhouette and posture only. All geometry comes from Caelum. No third-party game data is included.
+
+Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1176/grip.py -- save`. Find the full figure, both hands, a side view and the isolated MD3 and palette under `build/grip1176`. The #1169 build keeps its previous defaults. The hand and equipment coordinates describe this art study only.
 
 ## 5.18.135 - Minotaur portrait (#1174)
 

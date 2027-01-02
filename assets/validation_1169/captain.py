@@ -804,7 +804,7 @@ def scarf():
         rosette(b, (12.49, s * 14.37, 136.5), (1, s * 0.22, 0.2), 2.62)
 
 
-def arms(s):
+def arms(s, with_hands=True):
     suffix = ".L" if s > 0 else ".R"
     arm = "upper_arm" + suffix
     fore = "forearm" + suffix
@@ -895,6 +895,8 @@ def arms(s):
         band(fore, "Hide", z, 3.13, r, r, at)
         for a in [-0.84, 0, 0.84]:
             bead((fore, "Gilt"), (at[0] + r * cos(a), at[1] + r * sin(a), z), 0.33)
+    if not with_hands:
+        return
     # A padded palm, four flexed separate fingers, folded thumb and steel knuckles.
     bead((hand, "Glove"), (4.2, s * 29, 86.23), (5.27, 4.49, 6.28), Z, 24, 16)
     for i in range(4):
@@ -1175,10 +1177,16 @@ def cloak():
             stitch([(u, t - 0.019), (u + 0.04, t), (u, t + 0.019), (u - 0.04, t), (u, t - 0.019)], 0.125)
 
 
-def weapons():
+def weapons(with_handle=True):
     b = "shield"
     w = V((0.509, 0.86, 0.037)).normalized()
     c = V((5, 29, 86.34))
+    if with_handle:
+        shield_handle(b, c, w)
+    shield_and_blade(b, c, w)
+
+
+def shield_handle(b, c, w):
     # A real strap and stand-off on the back hold the boss away from the hand.
     cable((b, "Hide"), [c - Z * 8, c + Z * 8], 1.24, 14)
     for s in [-1, 1]:
@@ -1188,6 +1196,9 @@ def weapons():
             1.01,
             12,
         )
+
+
+def shield_and_blade(b, c, w):
     c += w * 10.81
     lathe((b, "Oak"), c, w, [(-2, 0.1), (-2, 20.92), (-1.91, 21.64), (-0.36, 21.64), (-0.19, 20.94)], 80)
     lathe(
@@ -1263,7 +1274,7 @@ def weapons():
         )
 
 
-def stance(rig):
+def stance(rig, low_guard=False):
     # Keep the original action library and give this file an independent review pose.
     if rig.animation_data and rig.animation_data.action:
         rig.animation_data.action.use_fake_user = True
@@ -1275,10 +1286,11 @@ def stance(rig):
         bone.matrix = pivot @ Matrix.Rotation(radians(angle), 4, axis) @ pivot.inverted() @ bone.matrix
         bpy.context.view_layer.update()
 
-    turn("forearm.L", "Y", -30)
-    turn("shield", "Z", -14)
-    turn("forearm.R", "Y", -9)
-    turn("sword", "Y", 5)
+    turn("forearm.L", "Y", -51 if low_guard else -30)
+    turn("forearm.R", "Y", -5 if low_guard else -9)
+    if not low_guard:
+        turn("shield", "Z", -14)
+        turn("sword", "Y", 5)
     turn("head", "Z", -4)
     turn("head", "Y", 3)
     for s, side in [(-1, ".R"), (1, ".L")]:

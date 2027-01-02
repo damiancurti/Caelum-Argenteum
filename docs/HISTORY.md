@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.135** - 2027-01-01.
+Documentation version: **5.18.136** - 2027-01-01.
+
+## 5.18.136 - Domingo in low guard (#1176)
+
+2027-01-01. The author liked the new Domingo design and requested Caelum's more realistic materials. This feedback concerns the design. CA1169-01 remains open for the broader visual review. Rendered four views in Blender 5.3.1 and inspected the hand contacts. The isolated static export has 119 meshes, 1,098,058 triangles and 25 MD3 surfaces. Checked the pose in a GZDoom 4.14.2 comparison room using the local 5.18.132 independent build. No campaign replacement or animated combat test.
 
 ## 5.18.135 - Minotaur portrait (#1174)
 

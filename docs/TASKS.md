@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.135** - 2027-01-01.
+Documentation version: **5.18.136** - 2027-01-01.
+
+## 5.18.136 - Domingo in low guard (#1176)
+
+Review the new wrist angles and clearance in this pose alongside the finish study (#1177). Test guard transitions and grip contact throughout movement on a future gameplay mesh. Keep the #1169 reference available.
 
 ## 5.18.135 - Minotaur portrait (#1174)
 
