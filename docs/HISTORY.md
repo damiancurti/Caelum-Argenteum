@@ -1,6 +1,12 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.137** - 2027-01-01.
+Documentation version: **5.18.138** - 2027-01-01.
+
+## 5.18.138 - Animated cast review (#1180)
+
+2027-01-01. The author liked Domingo's material study and requested a cast-wide pass and animation report. Kept CA1177-01 pending for explicit confirmation of its complete checklist. Rebuilt 2,754 MD3 files and 1,130 IQM parts outside the campaign. Repeat generation matched all 3,884 outputs. Validated the 39-joint order, weight totals and the 439 movement, 353 work and 11,614 social frame references. The original IQM animation streams remain untouched.
+
+On the 5.18.132 independent build in GZDoom 4.14.2 the original and revised halls produced matching frame keys and transition tics across all 107 stations. Checked the original tracks in the 425 bound MD3s. All 107 selected figures were visible and changed in the matched view. Of 692 stage samples, 585 showed multiple shapes and 107 held a pose. Twelve stations reused both attack sequences. The hall covers 73 single-pose rests, 15 additional figures with held pain and rest poses, and four single-pose Palomo tracks. His six expressions moved. The campaign adds 16 idle keys with 11 unique shapes through CaelumPalomoIdle. The separate Selene check passed 14 camera views and the weapon sweep. No campaign changes, performance acceptance or author sign-off.
 
 ## 5.18.137 - Domingo surface study (#1177)
 

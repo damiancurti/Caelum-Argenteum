@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.137** - 2027-01-01.
+Documentation version: **5.18.138** - 2027-01-01.
 
-#1169 design liked. #1176/#1177 Domingo, #1171 residents and #1174 Minotaur pending. #1167 checks restored. #1165 art approved, input pending (CA1165-01).
+#1180 hall verified. Domingo liked. #1171/#1174/#1177/#1180 reviews pending. #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
 Pending: social life, Mikilo, pipe, evasion and spin.
 

@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.137** - 2027-01-01.
+Documentation version: **5.18.138** - 2027-01-01.
+
+## 5.18.138 - Animated cast review (#1180)
+
+Review CA1180-01 using the paired hall and ledger. Retain original actor mapping and timings during future individual sculpt work. Evaluate the #1171 and #1177 designs on moving rigs and the Minotaur as a separate full-body creature. The review overlay increases mesh density substantially. Measure animation contacts, memory use and frame presentation before adopting any assets for production. Keep the existing Selene design and her separate rehearsal.
 
 ## 5.18.137 - Domingo surface study (#1177)
 
