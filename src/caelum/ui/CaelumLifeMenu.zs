@@ -1,7 +1,7 @@
 // Sólo se consultan hechos del personaje local. Las partidas anteriores no reciben recuerdos inventados.
 class CaelumFormerAppearance : Object play
 {
-    int Race,Sex,BeastForm,SkinTone,Face,HairStyle,HairColor,Day;
+    int Race,Sex,BeastForm,SkinTone,Face,HairStyle,HairColor,FaceDetail,Day;
     static void Keep(CaelumPlayer user,CaelumCharacterProfile profile)
     {
         let r=CaelumChartRoute.Record(user);if(r==null)return;
@@ -9,7 +9,7 @@ class CaelumFormerAppearance : Object play
         CaelumFormerAppearance old=new("CaelumFormerAppearance");
         old.Race=profile.Race;old.Sex=profile.Sex;old.BeastForm=profile.BeastForm;
         old.SkinTone=profile.SkinTone;old.Face=profile.Face;
-        old.HairStyle=profile.HairStyle;old.HairColor=profile.HairColor;
+        old.HairStyle=profile.HairStyle;old.HairColor=profile.HairColor;old.FaceDetail=profile.FaceDetail;
         old.Day=clock!=null?clock.CompletedDays:-1;
         r.FormerLooks.Push(old);
         if(r.ChronicleRevision<1)r.ChronicleRevision=1;
@@ -36,7 +36,7 @@ class CaelumLifeMenu : CaelumFolio
         {
             Portrait.Race=profile.Race;Portrait.Sex=profile.Sex;Portrait.BeastForm=profile.BeastForm;
             Portrait.SkinTone=profile.SkinTone;Portrait.Face=profile.Face;
-            Portrait.HairStyle=profile.HairStyle;Portrait.HairColor=profile.HairColor;
+            Portrait.HairStyle=profile.HairStyle;Portrait.HairColor=profile.HairColor;Portrait.FaceDetail=profile.FaceDetail;
             Portrait.Gloved=Reader.AppearanceHasGloves;Portrait.ActorHeight=Reader.Height;
         }
         ReadChapter(0);
@@ -183,7 +183,7 @@ class CaelumLifeMenu : CaelumFolio
             if(Earlier==null)Earlier=new("CaelumCharacterPreview");
             Earlier.Race=old.Race;Earlier.Sex=old.Sex;Earlier.BeastForm=old.BeastForm;
             Earlier.SkinTone=old.SkinTone;Earlier.Face=old.Face;
-            Earlier.HairStyle=old.HairStyle;Earlier.HairColor=old.HairColor;
+            Earlier.HairStyle=old.HairStyle;Earlier.HairColor=old.HairColor;Earlier.FaceDetail=old.FaceDetail;
             shown=Earlier;
         }
         shown.Draw((MarginX+92*Zoom)*p,434*Zoom*p,(MarginY+505*Zoom)*p,3.7*Zoom*p);

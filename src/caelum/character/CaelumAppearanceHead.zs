@@ -6,14 +6,36 @@ class CaelumHairLayer : Actor
     States {Spawn: TNT1 A -1; Stop;}
 }
 
-// Cada cabeza controla una sola capa adicional. Así el motor carga las
-// piezas una vez en lugar de registrar el producto de caras y peinados.
+class CaelumFaceDetailLayer : CaelumHairLayer {}
+
+// La cara, los detalles y el pelo se ordenan como capas independientes.
 class CaelumLayeredHead : Actor
 {
     CaelumHairLayer HairLayer;
+    CaelumFaceDetailLayer DetailLayer;
+
+    void HideLayers()
+    {
+        if(HairLayer!=null)HairLayer.bInvisible=true;
+        if(DetailLayer!=null)DetailLayer.bInvisible=true;
+    }
 
     void ShowHair(int id,CaelumCharacterProfile profile)
     {
+        int option=profile.FaceDetail;
+        if(option>0 && option<CaelumAppearance.DETAIL_COUNT)
+        {
+            if(DetailLayer==null)DetailLayer=CaelumFaceDetailLayer(Spawn('CaelumFaceDetailLayer',Pos,NO_REPLACE));
+            if(DetailLayer!=null)
+            {
+                int n=(id*CaelumAppearance.FACE_COUNT+profile.Face)*(CaelumAppearance.DETAIL_COUNT-1)+option-1;
+                let info=GetDefaultByType("CaelumDetailFrames");
+                let image=info.FindStateByString(String.Format("Detail%d",n),true);
+                if(image!=null)PlaceLayer(DetailLayer,image.sprite,0.9995);
+                else DetailLayer.bInvisible=true;
+            }
+        }
+        else if(DetailLayer!=null)DetailLayer.bInvisible=true;
         int style=CaelumAppearance.HairSprite(id,profile.SkinTone,profile.HairStyle,profile.HairColor);
         if(style<0)
         {
@@ -25,7 +47,11 @@ class CaelumLayeredHead : Actor
             HairLayer=CaelumHairLayer(Spawn('CaelumHairLayer',Pos,NO_REPLACE));
             if(HairLayer==null)return;
         }
-        let layer=HairLayer;
+        PlaceLayer(HairLayer,style,0.999);
+    }
+
+    void PlaceLayer(CaelumHairLayer layer,int style,double opacity)
+    {
         layer.Master=Master;
         layer.bMasterNoSee=bMasterNoSee;
         layer.RenderHidden=RenderHidden;
@@ -35,13 +61,14 @@ class CaelumLayeredHead : Actor
         layer.WorldOffset=WorldOffset;layer.FloorClip=FloorClip;
         layer.SetOrigin(Pos,true);layer.Prev=Prev;
         // La capa recortada se dibuja después de la cara opaca.
-        if(Alpha==1)layer.A_SetRenderStyle(0.999,STYLE_Translucent);
+        if(Alpha==1)layer.A_SetRenderStyle(opacity,STYLE_Translucent);
         else layer.A_SetRenderStyle(Alpha,GetRenderStyle());
     }
 
     override void OnDestroy()
     {
         if(HairLayer!=null)HairLayer.Destroy();
+        if(DetailLayer!=null)DetailLayer.Destroy();
         Super.OnDestroy();
     }
 }
@@ -66,7 +93,7 @@ class CaelumAppearanceHead : CaelumLayeredHead
         let profile=body.health<=0 && body.AppearanceDeathProfile!=null
             ?body.AppearanceDeathProfile:body.CharacterProfile;
         bInvisible=profile==null || body.bInvisible;
-        if(bInvisible){if(HairLayer!=null)HairLayer.bInvisible=true;return;}
+        if(bInvisible){HideLayers();return;}
         WorldOffset=body.WorldOffset;
         FloorClip=body.FloorClip;
         Angle=body.Angle;

@@ -12,7 +12,7 @@ class CaelumCharacterCreationMenu : ListMenu
     int Sex;
     int HeightChoice;
     int SkinTone, BeastForm;
-    int Face, HairStyle, HairColor;
+    int Face, HairStyle, HairColor, FaceDetail;
     int Personality[4];
     int LayerBonus[4];
     int AttributeBonus[12];
@@ -67,7 +67,7 @@ class CaelumCharacterCreationMenu : ListMenu
         HeightChoice = draft.HeightChoice;
         SkinTone=draft.SkinTone;
         BeastForm=draft.BeastForm;
-        Face=draft.Face;HairStyle=draft.HairStyle;HairColor=draft.HairColor;
+        Face=draft.Face;HairStyle=draft.HairStyle;HairColor=draft.HairColor;FaceDetail=draft.FaceDetail;
         for(int i=0;i<4;i++)Personality[i]=draft.Personality[i];
         SelectedLayer = draft.SelectedLayer;
         SelectedAttribute = draft.SelectedAttribute;
@@ -90,7 +90,7 @@ class CaelumCharacterCreationMenu : ListMenu
         draft.HeightChoice = HeightChoice;
         draft.SkinTone=SkinTone;
         draft.BeastForm=BeastForm;
-        draft.Face=Face;draft.HairStyle=HairStyle;draft.HairColor=HairColor;
+        draft.Face=Face;draft.HairStyle=HairStyle;draft.HairColor=HairColor;draft.FaceDetail=FaceDetail;
         for(int i=0;i<4;i++)draft.Personality[i]=Personality[i];
         draft.SelectedLayer = SelectedLayer;
         draft.SelectedAttribute = SelectedAttribute;
@@ -177,7 +177,8 @@ class CaelumCharacterCreationMenu : ListMenu
         {
             AppearanceRow=Clamp(AppearanceRow,0,AppearanceRows()-1);
             bool beast=Race==CaelumConstants.RACE_BEAST_MAN;
-            if(AppearanceRow==1 && beast)
+            if(AppearanceRow==4)FaceDetail=Wrap(FaceDetail+direction,CaelumAppearance.DETAIL_COUNT);
+            else if(AppearanceRow==1 && beast)
                 BeastForm=Wrap(BeastForm+direction,CaelumAppearance.FORM_COUNT);
             else if(AppearanceRow==(beast?2:1))Face=Wrap(Face+direction,CaelumAppearance.FACE_COUNT);
             else if(AppearanceRow==(beast?3:2))HairStyle=Wrap(HairStyle+direction,CaelumAppearance.HAIR_COUNT);
@@ -550,7 +551,7 @@ class CaelumCharacterCreationMenu : ListMenu
             || players[consoleplayer].mo!=EditSubject))Close();
     }
 
-    int AppearanceRows(){return 4;}
+    int AppearanceRows(){return 5;}
 
     void DrawAppearancePage()
     {
@@ -564,8 +565,13 @@ class CaelumCharacterCreationMenu : ListMenu
             String value=row==0?CaelumAppearance.ToneKey(Race,SkinTone):beast?
                 (row==1?CaelumAppearance.FormKey(BeastForm):String.Format(row==2?"CA_APPEARANCE_BEAST_FACE_%d":"CA_APPEARANCE_COAT_%d",row==2?Face:HairStyle)):
                 String.Format(row==1?"CA_APPEARANCE_FACE_%d":row==2?"CA_APPEARANCE_HAIR_%d":"CA_APPEARANCE_HAIR_COLOR_%d",row==1?Face:row==2?HairStyle:HairColor);
+            if(row==4)
+            {
+                label=Sex==CaelumConstants.SEX_MALE?"CA_APPEARANCE_BEARD":"CA_APPEARANCE_MAKEUP";
+                value=String.Format("%s_%d",label,FaceDetail);
+            }
             int color=AppearanceRow==row?Font.CR_GOLD:Font.CR_WHITE;
-            double y=144+row*66;
+            double y=140+row*55;
             Line(SmallTextFont,color,PanelLeft()+16,y,CaelumInputHints.Navigation(StringTable.Localize(label,false)),LeftWidth(),1.2);
             Line(TextFont,color,PanelLeft()+16,y+24,CaelumInputHints.Navigation(StringTable.Localize(value,false),true),LeftWidth(),1.3);
         }
@@ -576,7 +582,7 @@ class CaelumCharacterCreationMenu : ListMenu
     {
         CaelumNarrativeArtwork.Rect(ContextLeft(),118,ContextWidth(),332,0x152029,0.85);
         Preview.Race=Race;Preview.Sex=Sex;Preview.SkinTone=SkinTone;Preview.BeastForm=BeastForm;
-        Preview.Face=Face;Preview.HairStyle=HairStyle;Preview.HairColor=HairColor;
+        Preview.Face=Face;Preview.HairStyle=HairStyle;Preview.HairColor=HairColor;Preview.FaceDetail=FaceDetail;
         Preview.Gloved=AppearanceOnly && EditSubject!=null && EditSubject.AppearanceHasGloves;
         let profile=new("CaelumCharacterProfile");
         profile.Race=Race;profile.Sex=Sex;profile.HeightChoice=HeightChoice;
@@ -591,7 +597,7 @@ class CaelumCharacterCreationMenu : ListMenu
         Pointer.Clear();
         if(Page==CaelumAppearance.PAGE)
         {
-            for(int row=0;row<AppearanceRows();row++)Pointer.Add(300+row,PanelLeft()+16,138+row*66,LeftWidth(),60);
+            for(int row=0;row<AppearanceRows();row++)Pointer.Add(300+row,PanelLeft()+16,135+row*55,LeftWidth(),54);
         }
         if(ShowsPreview())for(int i=0;i<3;i++)
         {
@@ -717,6 +723,7 @@ class CaelumCharacterCreationMenu : ListMenu
         SetDraft("ca_newchar_face",Face);
         SetDraft("ca_newchar_hairstyle",HairStyle);
         SetDraft("ca_newchar_haircolor",HairColor);
+        SetDraft("ca_newchar_facedetail",FaceDetail);
         int packed=0;for(int i=3;i>=0;i--)packed=packed*3+Personality[i];
         SetDraft("ca_newchar_personality",packed);
         SetDraft("ca_newchar_layer0", LayerBonus[0]);
@@ -758,7 +765,7 @@ class CaelumCharacterCreationMenu : ListMenu
                 && EditSubject.health>0 && EditSubject.CharacterCreationComplete
                 && EditProfile!=null && EditProfile==CaelumCharacterIdentity.Profile(EditSubject)
                 && EditProfile.AppearanceEditSerial==EditSerial)
-                EventHandler.SendNetworkEvent("ca_appearance_commit",SkinTone,CaelumAppearance.Pack(BeastForm,Face,HairStyle,HairColor),EditSerial);
+                EventHandler.SendNetworkEvent("ca_appearance_commit",SkinTone,CaelumAppearance.Pack(BeastForm,Face,HairStyle,HairColor,FaceDetail),EditSerial);
             Close();return true;
         }
         if (mkey == MKEY_Up || mkey == MKEY_Down)

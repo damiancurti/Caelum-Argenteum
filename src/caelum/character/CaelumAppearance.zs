@@ -2,7 +2,8 @@
 // Los índices guardados son semánticos; nunca se serializan TextureID/sprites.
 class CaelumAppearance : Object play
 {
-    const REVISION=3;
+    const REVISION=4;
+    const DETAIL_COUNT=5;
     const PAGE=12;
     const TONE_COUNT=3;
     const FORM_COUNT=4;
@@ -14,15 +15,15 @@ class CaelumAppearance : Object play
     static clearscope bool Valid(int tone,int form)
     {return tone>=0 && tone<TONE_COUNT && form>=0 && form<FORM_COUNT;}
 
-    static clearscope bool ValidDetails(int face,int hair,int color)
-    {return face>=0 && face<FACE_COUNT && hair>=0 && hair<HAIR_COUNT && color>=0 && color<HAIR_COLOR_COUNT;}
+    static clearscope bool ValidDetails(int face,int hair,int color,int detail=0)
+    {return face>=0 && face<FACE_COUNT && hair>=0 && hair<HAIR_COUNT && color>=0 && color<HAIR_COLOR_COUNT && detail>=0 && detail<DETAIL_COUNT;}
 
     // Los tres argumentos nativos incluyen tono, opciones empaquetadas y serial.
-    static clearscope int Pack(int form,int face,int hair,int color)
-    {return form+FORM_COUNT*(face+FACE_COUNT*(hair+HAIR_COUNT*color));}
+    static clearscope int Pack(int form,int face,int hair,int color,int detail=0)
+    {return form+FORM_COUNT*(face+FACE_COUNT*(hair+HAIR_COUNT*(color+HAIR_COLOR_COUNT*detail)));}
 
     static clearscope bool ValidPacked(int tone,int packed)
-    {return tone>=0 && tone<TONE_COUNT && packed>=0 && packed<FORM_COUNT*FACE_COUNT*HAIR_COUNT*HAIR_COLOR_COUNT;}
+    {return tone>=0 && tone<TONE_COUNT && packed>=0 && packed<FORM_COUNT*FACE_COUNT*HAIR_COUNT*HAIR_COLOR_COUNT*DETAIL_COUNT;}
 
     static clearscope int HeadSprite(int id,int tone,int face)
     {

@@ -72,3 +72,10 @@ CA1204-01 | 5.18.150 | #1204 | Female Caelith
 Prerequisites: Open the hair viewer or the cast gallery.
 1. Inspect the current female Caelith in the comparison or turn stations 4 and 97.
 Expected: The pointed ears and hair remain visible with no horns above the crown.
+
+CA1203-01 | 5.18.151 | #1203 | Facial detail selection
+Prerequisites: Open assets/validation_1201/hair.html#details and start the game with models enabled.
+1. Compare the four makeup styles and four beards with the bare faces. Rotate the previews and change hairstyles.
+2. Choose a face detail in character creation. Inspect the sprite, turn the portrait and open appearance editing after entering the world. Cancel one change and confirm the next.
+3. Use a gesture, save and reload. Check a civilian and a returning character.
+Expected: Each choice stays with the face, including during a gesture. Cancelling preserves the previous appearance. Old profiles start neutral and retain their face and hair.

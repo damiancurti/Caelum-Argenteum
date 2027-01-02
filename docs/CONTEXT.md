@@ -1,6 +1,6 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
 
 Art reviews passed 2027-01-02 (5.18.133–144). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.

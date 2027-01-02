@@ -42,7 +42,7 @@ class CaelumCharacterPreview : Object ui
     bool Walking;
     bool Gloved;
     int Race, Sex, SkinTone, BeastForm;
-    int Face, HairStyle, HairColor;
+    int Face, HairStyle, HairColor, FaceDetail;
     double ActorHeight;
 
     void Reset()
@@ -94,14 +94,17 @@ class CaelumCharacterPreview : Object ui
         double hy=floorY-center.Z*unit;
         String facePart=String.Format("f%d_%d",Face,SkinTone);
         String hairPart=String.Format("h%d_%d",HairStyle,id>=6?SkinTone:HairColor);
+        String detailPart=String.Format("d%d_%d",Face,FaceDetail);
         bool hasHair=id<6 || HairStyle>0;
         Layer(folder,facePart,hx,hy,64*unit);
+        if(FaceDetail>0)Layer(folder,detailPart,hx,hy,64*unit);
         if(hasHair)Layer(folder,hairPart,hx,hy,64*unit);
         // Retrato de detalle con las mismas capas y orientación que la figura.
         double side=Min(300.0,width*0.55);
         double cx=left+width*0.705;
         Layer(folder,"shoulders",cx,278,side);
         Layer(folder,facePart,cx,278,side);
+        if(FaceDetail>0)Layer(folder,detailPart,cx,278,side);
         if(hasHair)Layer(folder,hairPart,cx,278,side);
     }
 }

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
+
+## 5.18.151 - Facial detail choices (#1203)
+
+Selectable makeup and beards are available alongside hair and coat choices. The neutral appearance is the default. The creator, appearance editor and human civilian wardrobe share the choices.
 
 ## 5.18.150 - Female Caelith silhouette (#1204)
 

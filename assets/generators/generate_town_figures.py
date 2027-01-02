@@ -785,9 +785,9 @@ def generate(check):
             continue
         if tokens[0] == "FrameIndex" and tokens[3] == "0" and int(tokens[4]) >= end:
             break
-        if tokens[0] == "Model" and int(tokens[1]) > 8:
+        if tokens[0] == "Model" and int(tokens[1]) > 9:
             continue
-        if tokens[0] == "FrameIndex" and int(tokens[3]) > 8:
+        if tokens[0] == "FrameIndex" and int(tokens[3]) > 9:
             continue
         lines.append(line)
     emit(

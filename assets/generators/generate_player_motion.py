@@ -394,7 +394,7 @@ def generate(check=False):
         "    DontCullBackFaces",
         "    NoInterpolation",
     ]
-    for slot in range(14):
+    for slot in range(15):
         defs.append(f'    Model {slot} "players/b0_shirt.iqm"')
     defs += ['    Animation 0 "motion.iqm"']
     registry = [
@@ -421,7 +421,7 @@ def generate(check=False):
         emit(SRC / f"sprites/caelum/player_motion/{sprite}{frame}0.png", empty)
         # The parent supplies frame zero for the slots sharing its bone buffer.
         if i == 0:
-            for slot in range(1, 14):
+            for slot in range(1, 15):
                 defs.append(f"    FrameIndex {sprite} {frame} {slot} 0")
         defs.append(f"    FrameIndex {sprite} {frame} 0 {i}")
     emit(SRC / "caelum/data/player_motion.modeldef", "\n".join(defs + ["}"]) + "\n")

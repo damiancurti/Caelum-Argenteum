@@ -51,9 +51,9 @@ def prop(files,models,joints,grip,encode):
     # Share the social clips but keep the player's real face, hair and armour.
     lines=['Model CaelumPlayer {','    Path "models/caelum/social"',
            '    CorrectPixelStretch ModelsAreAttachments DontCullBackFaces NoInterpolation']
-    lines.extend(f'    Model {i} "players/b0_shirt.iqm"' for i in range(14))
+    lines.extend(f'    Model {i} "players/b0_shirt.iqm"' for i in range(15))
     lines.append('    Animation 0 "motion.iqm"')
-    lines.extend(f'    FrameIndex QP0A A {i} 0' for i in range(1,14))
+    lines.extend(f'    FrameIndex QP0A A {i} 0' for i in range(1,15))
     return lines
 
 

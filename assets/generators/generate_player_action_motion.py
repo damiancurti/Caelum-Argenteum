@@ -161,7 +161,10 @@ def main(heads_only=False, hair_only=False, additions_only=False, species_only=F
     base=(SRC/"caelum/data/player_families.modeldef").read_text().split("    FrameIndex",1)[0]
     base=re.sub(r'(?m)^    Model ', '    Path "models/caelum/actions"\n    Model ', base)
     base=re.sub(r'(?m)^    Skin ', '    Path "models/caelum/players"\n    Skin ', base)
-    mapping=[base.rstrip(),'    Path "models/caelum/actions"','    Model 13 "tarot.md3"','    Path "graphics/caelum/icons"','    Skin 13 "ca_tarot_back.png"']
+    base=base.replace('Model 13 "b0_shirt.md3"', 'Model 13 "tarot.md3"')
+    base=base.replace('Path "models/caelum/players"\n    Skin 13 "invisible.png"',
+                      'Path "graphics/caelum/icons"\n    Skin 13 "ca_tarot_back.png"')
+    mapping=[base.rstrip()]
     registry=["class CaelumPlayerActionFrames : Actor", "{", "    States (Actor, Weapon, Overlay)", "    {", "    Card:", "        CTAR A -1;", "        Stop;"]
     spritedir=SRC/"sprites/caelum/player_actions"
     spritedir.mkdir(parents=True,exist_ok=True)
@@ -169,7 +172,7 @@ def main(heads_only=False, hair_only=False, additions_only=False, species_only=F
         sprite, letter = SPRITES[i//26], ascii_uppercase[i%26]
         if i%26==0:
             registry += [f"    Bank{i//26}:", f"        {sprite} A -1;", "        Stop;"]
-        for slot in range(13):
+        for slot in (*range(13), 14):
             mapping.append(f"    FrameIndex {sprite} {letter} {slot} {i}")
         if i//5==list(CLIPS).index("tarot"):
             mapping.append(f"    FrameIndex {sprite} {letter} 13 {i}")

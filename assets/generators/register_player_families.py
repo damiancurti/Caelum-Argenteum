@@ -17,6 +17,9 @@ def register():
         lines=[f'Model {cls}', '{',f'    Path "{DIR}"','    CorrectPixelStretch','    DontCullBackFaces']
         for slot,(mesh,skin) in enumerate(SLOTS):
             lines.extend([f'    Model {slot} "{mesh}.md3"',f'    Skin {slot} "{skin}.png"'])
+        # GZDoom requires consecutive model declarations. Slot 13 holds the card during actions.
+        lines.extend(['    Model 13 "b0_shirt.md3"', '    Skin 13 "invisible.png"'])
+        lines.extend(['    Model 14 "b0_shirt.md3"', '    Skin 14 "invisible.png"'])
         for group in ('P','Q'):
             for identity in range(14):
                 for tone in range(3):
@@ -24,7 +27,7 @@ def register():
                         bank=identity*6+tone*2+pose//26
                         sprite=f'{group}{bank:03}'
                         letter=chr(65+pose%26)
-                        for slot in range(len(SLOTS)):
+                        for slot in (*range(len(SLOTS)), 14):
                             lines.append(f'    FrameIndex {sprite} {letter} {slot} {pose}')
         configs.append('\n'.join(lines+['}']))
     # The existing separate head sprite still works in the software renderer.

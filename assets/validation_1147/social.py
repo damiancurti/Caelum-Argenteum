@@ -112,9 +112,9 @@ def export():
     smoking.save_motion(files,lines,starts[smoking_index],half,lengths[smoking_index])
     definition = ['Model CaelumSocialBody {',f'Path "{FOLDER[:-1]}"',
                   'CorrectPixelStretch ModelsAreAttachments DontCullBackFaces NoInterpolation']
-    definition.extend(f'Model {i} "players/b0_shirt.iqm"' for i in range(count))
+    definition.extend(f'Model {i} "players/b0_shirt.iqm"' for i in range(count+1))
     definition.append('Animation 0 "motion.iqm"')
-    definition.extend(f'FrameIndex QS00 A {i} 0' for i in range(1,count))
+    definition.extend(f'FrameIndex QS00 A {i} 0' for i in range(1,count+1))
     labels = []
     for frame in range(half*10+34):
         bank,letter = divmod(frame,26)

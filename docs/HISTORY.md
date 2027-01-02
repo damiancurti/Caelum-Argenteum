@@ -1,6 +1,10 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
+
+## 5.18.151 - Facial detail choices (#1203)
+
+The author requested four makeup options and four beard types on the playable and shared civilian characters. Both retain a neutral option. Rebuilding and checking the face and social generators passed. The 69,184-file release matched all 5,096 changed package entries. [The isolated test](../assets/validation_1203/review_styles.py) passed revision 3 migration, five values, repeated profile copies, 840 gesture checks on 15 bodies, player interaction, travel and a mid-gesture save and reload in GZDoom 4.14.2. An appearance menu capture showed both the full sprite and the portrait. The test used OpenGL after a local Vulkan pipeline cache error (-13). CA1203-01 awaits author review.
 
 ## 5.18.150 - Female Caelith silhouette (#1204)
 

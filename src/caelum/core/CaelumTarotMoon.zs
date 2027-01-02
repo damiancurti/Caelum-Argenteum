@@ -27,7 +27,7 @@ class CaelumMoonHead : CaelumLayeredHead
     {
         RenderHidden|=2;
         bInvisible=body.bInvisible;
-        if(bInvisible){if(HairLayer!=null)HairLayer.bInvisible=true;return;}
+        if(bInvisible){HideLayers();return;}
         Angle=body.Angle;Scale=body.Scale;
         WorldOffset=body.WorldOffset;FloorClip=body.FloorClip;
         int id=CaelumAppearance.Identity(look.Race,look.Sex,look.BeastForm);

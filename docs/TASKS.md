@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.150** - 2027-01-02.
+Documentation version: **5.18.151** - 2027-01-02.
+
+## 5.18.151 - Facial detail choices (#1203)
+
+Review makeup and beard appearance with CA1203-01.
 
 ## 5.18.150 - Female Caelith silhouette (#1204)
 

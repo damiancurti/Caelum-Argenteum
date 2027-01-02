@@ -25,6 +25,17 @@ class CaelumFamilyModels : Object play
         body.A_ChangeModel('None',slot,folder,Name(mesh),slot,skins,Name(skin),visible?0:CMDL_HIDEMODEL);
     }
 
+    // El detalle comparte los movimientos de la cabeza. El casco cerrado lo oculta.
+    static void BindDetail(Actor body,int slot,int id,int face,int detail,bool motion,bool inAction)
+    {
+        String folder="models/caelum/portraits/detail";
+        String mesh=String.Format("d%d_%d_%d",id,face,Max(detail,1));
+        String skin=String.Format("s%d_%d.png",id%2,Max(detail,1));
+        String path=motion?folder:folder..(inAction?"/actions":"/players");
+        body.A_ChangeModel('None',slot,path,Name(mesh..(motion?".iqm":".md3")),slot,folder,Name(skin),
+            detail>0?0:CMDL_HIDEMODEL);
+    }
+
     static bool WearsArmor(CaelumPlayer body,int slot)
     {
         int key=body.WornVisualKeys[2+slot];
@@ -56,7 +67,10 @@ class CaelumFamilyModels : Object play
         int kind=weaponKey>0?(weaponKey-1)/3:-1;
         key=key*(CaelumConstants.WEAPON_TYPE_COUNT+1)+kind+1;
         if(body.VisualMotionBank)key=-key;
-        if(body.FamilyVisualKey==key)return;
+        int detail=enclosed?0:Clamp(profile.FaceDetail,0,CaelumAppearance.DETAIL_COUNT-1);
+        if(body.FamilyVisualKey==key && body.FaceDetailVisualKey==detail)return;
+        body.FaceDetailVisualKey=detail;
+        BindDetail(body,14,id,face,detail,body.VisualMotionBank,body.VisualActionBank);
         body.FamilyVisualKey=key;
         // Al cambiar de cuerpo se vuelve a ajustar cada pieza, incluso si conserva tipo y tier.
         bool gauntlets=kind==CaelumConstants.WEAPON_TYPE_GIANT_GAUNTLETS;
@@ -76,9 +90,15 @@ class CaelumFamilyModels : Object play
         BindSlot(body,3,base..(boots?"_ankles.md3":"_boots.md3"),boots?String.Format("hskin%d.png",skin):cloth);
         BindSlot(body,4,base..(gloves?"_gloves.md3":"_hands.md3"),
             gloves?cloth:String.Format("hskin%d.png",skin),!armouredHands && !gauntlets,pose);
+        BindHead(body,id,face,tone,hair,color,helmet,enclosed,body.VisualMotionBank,body.VisualActionBank);
+    }
+
+    static void BindHead(Actor body,int id,int face,int tone,int hair,int color,bool helmet,bool enclosed,
+                         bool motion,bool inAction)
+    {
         String head=String.Format("head%d_%d",id,face);
         String cut=enclosed?"tuck/":helmet?"open/":"";
-        BindSlot(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone));
+        SetPiece(body,5,cut..head..".md3",String.Format("%s_%d.png",head,tone),inAction,motion,true,"");
         String style=String.Format("hair%d_%d",id<6?id:0,hair);
         String tint=String.Format("%s_%d.png",style,color);
         if(id>=6 && hair>0)
@@ -86,6 +106,6 @@ class CaelumFamilyModels : Object play
             style=String.Format("mane%d_%d",id,hair);
             tint=String.Format("head%d_0_%d.png",id,tone);
         }
-        BindSlot(body,6,(helmet?"tuck/":"")..style..".md3",tint,id<6 || hair>0);
+        SetPiece(body,6,(helmet?"tuck/":"")..style..".md3",tint,inAction,motion,id<6 || hair>0,"");
     }
 }
