@@ -1,6 +1,16 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.136** - 2027-01-01.
+Documentation version: **5.18.137** - 2027-01-01.
+
+## 5.18.137 - Domingo surface study (#1177)
+
+Compare the [studio model](../assets/validation_1177/Domingo.png) and the [GZDoom comparison](../assets/validation_1177/native.png). The controls switch the left character between the #1176 base and the original #283 pilot. The right character uses the same #1176 geometry with the project surface library. The scarf stays red and the cloak stays blue.
+
+`assets/validation_1177/surfaces.json` records source paths, SHA-256 hashes, upper-left tile coordinates and physical scale. #1107 provides complexion, hair and brass, #1046 supplies textiles and glove grain, and #1025 provides brushed steel, iron, leather and wood. The #1121 fitting sample is mapped to the unused Garnet palette entry. All 23 surface finishes assigned to the visible model retain the original dyes. Eyes retain their original materials. Blender applies color modulation and fine bump in rest space. GZDoom samples the sheets on three axes in model space, with separate cloth, skin, hair, leather and metal responses. The highlights approximate studio lighting. The shader targets the static pose only.
+
+1. Generate the #1176 pose as described below. Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1177/finish.py -- save`. The packed editable file, six views and shader bindings are under `build/finish1177`. Use the packed Blender scene for the materials. The exchange GLB has simplified colors.
+2. On Windows, run `python -B assets/validation_1177/terminal.py` with the local independent build. Use `--engine` and `--game` for alternate GZDoom and IPK3 paths. Add `--check` for private captures. The isolated room keeps its settings, saves and evidence under `build/domingo1169/terminal`.
+3. Press 1 for both, 2 for left, 3 for textured and 4 to switch the left reference. Use horizontal arrows to turn and vertical arrows to change distance. Space toggles rotation, Home restores front view and H toggles the overlay.
 
 ## 5.18.136 - Domingo in low guard (#1176)
 

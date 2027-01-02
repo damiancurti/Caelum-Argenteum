@@ -1,6 +1,6 @@
 CAELUM ARGENTEUM — STORY AND MAP01
 
-Documentation version: **5.18.136** - 2027-01-01.
+Documentation version: **5.18.137** - 2027-01-01.
 
 ## 5.18.126 - Dining room prop (#1155)
 

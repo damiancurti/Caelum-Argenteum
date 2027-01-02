@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.136** - 2027-01-01.
+Documentation version: **5.18.137** - 2027-01-01.
+
+## 5.18.137 - Domingo surface study (#1177)
+
+CA1177-01 covers the #1176 posture and #1177 surface pass. Keep this high-detail study isolated. Any production version needs a mesh budget, attachment and texture checks under deformation, lighting checks in play and measured rendering performance.
 
 ## 5.18.136 - Domingo in low guard (#1176)
 
