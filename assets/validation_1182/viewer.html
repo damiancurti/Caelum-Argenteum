@@ -43,17 +43,19 @@ kbd{color:#f5d2a0;font:inherit}
 <h1 id="name"></h1>
 <p id="about"></p>
 <div class="actions" id="actions" aria-label="Acciones">
-<button>Marcha</button><button>Ataque</button><button>Retrato</button><button>En GZDoom</button>
+<button>Marcha</button><button>Ataque</button><button>Cuerpo</button><button>En GZDoom</button>
+<button hidden></button><button hidden></button><button hidden></button><button hidden></button><button hidden></button>
 </div>
 <div class="timing">
 <button id="play">Pausa</button><input id="seek" type="range" aria-label="Fotograma" min="0" max="7" value="0">
 <select id="speed" aria-label="Velocidad de revisión"><option value="173">Lenta</option><option selected value="94">Media</option><option value="49">Rápida</option></select>
 </div>
 <p id="hint"></p>
+<div class="links" id="native"></div>
 <div class="links"><a id="full">Ampliar figura</a> · <a id="attack">Ampliar ataque</a> · <a id="file">Abrir archivo de Blender</a></div>
 <aside>
 <h2>Las 24 acciones en el motor</h2>
-<p>Abrí <kbd>Ensayo.cmd</kbd> en esta carpeta. Elegí un personaje con <kbd>1–6</kbd>. Usá <kbd>← →</kbd> para cambiar de acción y <kbd>↑ ↓</kbd> para acercar o alejar la cámara.</p>
+<p>Abrí <kbd>Ensayo.cmd</kbd> en esta carpeta. Elegí un personaje con <kbd>1–6</kbd>. Pulsá <kbd>G</kbd> para alternar la guardia. Usá <kbd>← →</kbd> para cambiar de acción y <kbd>↑ ↓</kbd> para acercar o alejar la cámara.</p>
 <p><kbd>Espacio</kbd> pausa el movimiento. <kbd>N</kbd> avanza un paso. Girá con <kbd>A</kbd> y <kbd>D</kbd> o activá el giro continuo con <kbd>R</kbd>. Ocultá los controles con <kbd>H</kbd>.</p>
 </aside>
 </section>
@@ -63,12 +65,17 @@ kbd{color:#f5d2a0;font:inherit}
 <script>
 const roles=['Domingo','Caella','Argento','Ronnie','Rulo','Minotauro'];
 const notes=[
-'La espada descansa a un costado. El antebrazo izquierdo sostiene el escudo en guardia baja mientras respira y camina.',
-'La capucha y el manto enmarcan el rostro. El cristal del báculo acompaña la rotación de la muñeca.',
+'La mano izquierda rodea el asa vertical. Al ponerse en guardia, Domingo acerca el codo al cuerpo y cubre el pecho con el escudo de frente.',
+'Los pómulos altos y las orejas largas definen el perfil de Caella. El corte de la túnica acompaña la cintura y se abre en la cadera.',
 'El mayal tiene un punto de giro propio en el extremo del mango. Mirá cómo cambia la dirección de la cadena al levantar el brazo.',
 'Los cuernos, el pelo y las orejas giran con la cabeza. La mano derecha conserva el agarre de la espada al atacar.',
 'Las hombreras articuladas acompañan el hacha. Las rodilleras cubren la unión de las grebas con el faldón.',
 'Las pezuñas partidas sostienen un cuerpo bípedo. Al atacar adelanta los brazos, inclina el torso y baja los cuernos.'];
+const studies=[['Guardia','Agarre','Frente'],['Rostro','Perfil','Frente','Costado','Espalda']];
+const poses=[
+ [['guard','Guardia'],['guard-side','Perfil'],['guard-hand','Mano'],['guard-run','Carrera']],
+ [['face','Rostro'],['profile','Perfil'],['fit','Frente'],['fit-side','Costado'],['fit-back','Espalda']]
+];
 const byId=id=>document.getElementById(id);
 const cast=byId('cast'),actions=byId('actions'),view=byId('view'),seek=byId('seek'),play=byId('play');
 let selected=0,action=0,index=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer,images=[];
@@ -78,20 +85,38 @@ function draw(){
  view.src=images[index].src;
  seek.value=index;
  play.textContent=running?'Pausa':'Reproducir';
- byId('caption').textContent=single?(action===2?'Blender · Estudio':'GZDoom · Captura'):'Blender    /    '+String(index+1).padStart(2,'0')+' de '+images.length;
+ byId('caption').textContent=single?(action===3?'GZDoom · Captura':'Blender · Estudio'):'Blender    /    '+String(index+1).padStart(2,'0')+' de '+images.length;
  if(running&&!single)timer=setTimeout(()=>{index=(index+1)%images.length;draw()},+byId('speed').value);
 }
 function show(person,mode){
+ const details=studies[person]||[];
+ for(let i=4;i<actions.children.length;i++){
+   const button=actions.children[i];
+   button.textContent=details[i-4]||'';
+   button.hidden=!button.textContent;
+ }
+ if(mode>=4+details.length)mode=2;
  selected=person;action=mode;index=0;
  const role=roles[person],dir=role+'/';
+ const live=byId('native');
+ live.textContent='';
+ if(poses[person]){
+    live.textContent='GZDoom';
+    for(const [file,label] of poses[person]){
+       const link=document.createElement('a');
+       link.textContent=label;
+       link.href=dir+file+'.png';
+       live.append(link);
+    }
+ }
  byId('name').textContent=role;
  byId('tag').textContent='0'+(person+1)+'   /   '+(person===0?'Capitán de la guardia':person===5?'Bestiario':'Residentes de la mansión');
  byId('about').textContent=notes[person];
- byId('hint').textContent=mode===3?'Captura de la versión para el motor con las texturas del proyecto.':mode===2?'Iluminación de estudio sobre la malla de alta resolución.':'Secuencia de Blender en cámara lenta. Podés arrastrar la barra para revisar cada pose.';
+ byId('hint').textContent=mode===3?'Captura de la versión para el motor con las texturas del proyecto.':mode>=2?'Iluminación de estudio sobre la malla de alta resolución.':'Secuencia de Blender en cámara lenta. Podés arrastrar la barra para revisar cada pose.';
  for(const [id,path] of Object.entries({full:role+'.png',attack:'Ataque.png',file:role+'.blend'}))byId(id).href=dir+path;
  [cast,actions].forEach((element,k)=>Array.from(element.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===(k?mode:person))));
  view.alt=role+' · '+actions.children[mode].textContent;
- images=Array.from({length:[8,14,1,1][mode]},(_,i)=>{const img=new Image();img.src=dir+['Walk'+i+'.jpg','Melee'+i+'.jpg',role+'.png','GZDoom.png'][mode];return img});
+ images=Array.from({length:mode>=2?1:[8,14][mode]},(_,i)=>{const img=new Image();img.src=dir+['Walk'+i+'.jpg','Melee'+i+'.jpg',role+'.png','GZDoom.png',...details.map(name=>name+'.png')][mode];return img});
  seek.max=images.length-1;
  for(const ctrl of [seek,play,byId('speed')])ctrl.disabled=mode>=2;
  draw();
@@ -101,6 +126,8 @@ Array.from(actions.children).forEach((b,i)=>b.onclick=()=>show(selected,i));
 play.onclick=()=>{running=!running;draw()};
 seek.oninput=()=>{running=false;index=+seek.value;draw()};
 document.onkeydown=e=>{if(e.key>='1'&&e.key<='6'&&e.key.length===1)show(+e.key-1,action)};
-show(0,0);
+if(location.hash==='#caella')show(1,4);
+else if(location.hash==='#guardia')show(0,4);
+else show(0,0);
 </script>
 </html>

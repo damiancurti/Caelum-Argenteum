@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.139** - 2027-01-01.
+Documentation version: **5.18.140** - 2027-01-01.
+
+## 5.18.140 - Caella and the forward guard (#1184)
+
+Caella's [new head and costume](../assets/validation_1182/caella.py) follow the [female goblin studies](../assets/source/art/appearance_5213/goblin_female_faces_v1.png). The face uses a tapered jaw, cheek and eye relief, a short nose, dark brows, warm natural skin and long swept ears with a recessed inner fold. The ear profile also draws on the shape language of a [public Metaphor still](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2679460/ss_dd1158073d02bf6afcbbac46dc8378bdf80f5fa4.1920x1080.jpg). All surfaces and geometry are Caelum's own work. The hood follows the head. Inset shoulders, smaller gauntlets, a fitted bodice and a skirt widening below the belt distinguish her adult silhouette within the shared armature.
+
+Domingo's [left arm](../assets/validation_1182/guard.py) follows the shoulder with a bent elbow and a closed hand around the vertical bar. The shield is lowered and angled out at rest. In all six guard clips the boss points along the actor's forward axis. The [IQM check](../assets/validation_1182/verify.py) measures the actual wood surface and the two ends of the grip after skinning.
+
+Use the #1182 procedure below. When refreshing a complete local set, regenerate Domingo and Caella, then repack all six. In the inspection room G toggles guard from rest, walk, run and jump phases. The gallery adds face, costume and hand views. These are rehearsal assets only. The campaign and the original standalone portrait and grip studies retain their existing models.
 
 ## 5.18.139 - Opening cast rehearsal (#1182)
 

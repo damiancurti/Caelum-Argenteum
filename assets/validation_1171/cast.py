@@ -440,13 +440,20 @@ def hood(articulated=False):
         p.y += w * ((3.64 + 1.11 * sin(5 * a + t)) * sin(t * pi) + 1.12 * t)
         p.z += (5.67 * b - 1.74) * sin(t * pi) + 1.89 * sin(3 * a) * t * (1 - t)
         p.z -= 14.72 * max(0, t - 0.64) * (1 - b)
+        if articulated:
+            # Close the hood at the nape when viewed from the back.
+            p.y -= 1.12 * w * t**4
+            p.z -= 5.2992 * b * t**4
         return p
 
-    rings(k("Teal"), [[opening(i * tau / 92, j / 40) for i in range(92)] for j in range(41)], caps=False)
+    def cloth(mat):
+        return ("head", mat) if articulated else k(mat)
+
+    rings(cloth("Teal"), [[opening(i * tau / 92, j / 40) for i in range(92)] for j in range(41)], caps=False)
     for t, m, r in [(0, "Cord", 0.26), (0.042, "Petrol", 0.264), (0.064, "Teal", 0.29)]:
-        rim(k(m), lambda a: opening(a, t), r, 96)
-    bead(k("Petrol"), (-3.42, 0, 154.1), (9.7, 9.35, 14.8), n=32, m=24)
-    for s in [-1, 1]:
+        rim(cloth(m), lambda a: opening(a, t), r, 96)
+    bead(cloth("Petrol"), (-3.42, 0, 154.1), (9.7, 9.35, 14.8), n=32, m=24)
+    for s in [] if articulated else [-1, 1]:
 
         def fall(u, t):
             a = s * (0.32 + 0.36 * t + u * 2.54)

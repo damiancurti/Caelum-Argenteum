@@ -50,6 +50,7 @@ keys.update(
         "uparrow": "zoom 1",
         "downarrow": "zoom -1",
         "h": "hud",
+        "g": "guard",
         "r": "spin",
         "home": "home",
         "space": "pause",
@@ -89,6 +90,23 @@ if test:
                         "wait 6",
                     ]
     cfg += ["netevent stage_home", "wait 2"]
+    # Repeat the author's inspection from the front and the side.
+    for name, events in [
+        ("guard", ["role 0", "guard"]),
+        ("guard-side", ["turn -6"]),
+        ("guard-hand", ["zoom 1"]),
+        ("guard-run", ["home", "role 0", "clip 2", "guard"]),
+        ("face", ["home", "role 1", "zoom 1", "zoom 1"]),
+        ("profile", ["turn 4"]),
+        ("fit", ["home", "role 1"]),
+        ("fit-side", ["turn 6"]),
+        ("fit-back", ["turn 6"]),
+    ]:
+        for event in events:
+            cfg += ["netevent stage_" + event, "wait 3"]
+        checks.append(name)
+        cfg += ["wait 10", "screenshot " + name + ".png", "wait 6"]
+    cfg += ["netevent stage_home", "wait 3"]
     for command in keys.values():
         cfg += ["netevent stage_" + command, "wait 2"]
     for i in range(6):
