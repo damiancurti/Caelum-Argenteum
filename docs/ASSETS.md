@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.148** - 2027-01-02.
+Documentation version: **5.18.149** - 2027-01-02.
+
+## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
+
+[Open the hairstyle viewer](../assets/validation_1201/hair.html) locally in a full checkout. The studio tab shows all eight modular hair sculpts fitted to both human study heads, with the man's hat and beard hidden for the comparison. These are review fittings only. The creator tab layers the game's shoulders, face and hair at the same rotation as CaelumCharacterPreview. Both sexes have eight choices per form. The human civilian wardrobe takes its face, hair and color from that same catalog through CaelumTownFigure. The revised social figures still wear their fixed study styles.
+
+In the #1186 cast, the hair cap joins the original front locks to the crown on the shared female head. The [orbital sculpt](../assets/validation_1186/orbits.py) recesses the skin below a shallow cornea. The eyelids follow the local surface normal. Palomo retains his original eye landmarks, clothing and head rig. See the [human](../assets/validation_1186/proof/002.jpg), [rat](../assets/validation_1186/proof/faces-073.jpg) and [Mulánima](../assets/validation_1186/proof/faces-043.jpg). Rebuild via #1186, #1170 and #1195 in that order. The separate campaign wildlife assets already use [carved eye sockets](../assets/generators/animal_eye_socket.py). These assets and saved character choices are unchanged.
+
+Run `python -B assets/validation_1201/study.py` after the studio archives are ready. Repeat with `--check` to verify the fittings. Use Blender 5.3.1 with `-b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1201/render.py --`. Copy the 64 JPEGs from build/heads1201/study/views to assets/validation_1201/views. The comparison tab pairs #1199 and #1201 studio captures in the same pose. Use the head preset for the player and Palomo and the faces preset for fauna. Run `python -B assets/validation_1201/check.py` to verify the viewer's labels, studies and portrait layers.
 
 ## 5.18.148 - Palomo’s traveling clothes (#1199)
 

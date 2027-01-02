@@ -1,7 +1,8 @@
 """Build creature-specific rest meshes, joint chains and independent rehearsal tracks."""
 
 from sculpt import Mesh, defaults, V, X, Y, Z, tilt, unit, np, sin, cos, tau, pi
-from heads import horn, eyes
+from heads import horn
+from orbits import socket
 from anatomy import animal_head, animal_palette, section
 
 # Hip height, trunk length and depth, neck reach, head height and head scale.
@@ -29,11 +30,14 @@ def crown(s, k, scale, center):
         return
     if k in ("monai", "nahuel", "fire", "peuchen"):
         length = 17
-        s.oval("Coat", (0, 0, 0), (13, 10, 8), n=32, h=20)
+        start = len(s.parts)
+        s.oval("Coat", (0, 0, 0), (13, 10, 8), n=64, h=42)
         s.path("Light", [(1, 0, -4), (length * 0.65, 0, -5), (length, 0, -4)], [8, 6, 4.67], 24, 22, 0.39, Y)
         s.path("Coat", [(1, 0, 0), (length * 0.64, 0, -1), (length, 0, -1)], [10, 7.3, 4.74], 24, 20, 0.48, Y)
-        eyes(s, 6.7, 7.27, 4.01, 2, 45)
+        shells = s.parts[start:]
         for a in (-1, 1):
+            socket(s, shells, V([6.7, 6.98 * a, 4.01]), V([0.4, 0.7 * a, 0.62]),
+                   2, 1.32, slit=True, iris="Eye")
             s.oval("Dark", (length - 1, 2 * a, 1.1), (1.23, 0.91, 0.51))
             s.path(
                 "Dark",
@@ -635,9 +639,11 @@ def apparition(s, k):
 
 def ray(s):
     z = 15
-    s.oval("Dark", (0, 0, z), (57, 23, 8), n=46, h=20)
-    eyes(s, 47, 6, 20, 2.9, 22)
+    s.oval("Dark", (0, 0, z), (57, 23, 8), n=110, h=68)
+    shell = s.parts[-1]
     for a in [-1, 1]:
+        socket(s, [shell], V([47, 6 * a, 19]), V([0.23, 0.18 * a, 1]),
+               2.9, 1.93, skin="Dark", iris="Eye")
         for j in range(10):
             x = (j - 4.5) * 10
             w = 60 - abs(x) * 0.59

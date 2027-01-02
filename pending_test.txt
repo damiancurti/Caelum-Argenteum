@@ -61,3 +61,9 @@ Prerequisites: Enable 3D models. Select station 107 in the cast gallery or use a
 1. Check the top hat from the front and side, then rotate to the back and inspect the strap, satchel and split coat.
 2. Check the forward step and meet Palomo in the ruins.
 Expected: The hat follows the head. The original traveling outfit is visible, including the green vest, silver brooch and satchel. The scene and conversation remain accessible.
+
+CA1201-01 | 5.18.149 | #1201 | Hairline, animal eyes and civilian hair choices
+Prerequisites: Open assets/validation_1201/hair.html locally in a full checkout. Enable 3D models for the cast gallery.
+1. Compare both human heads in the eight cuts. Rotate the studies and check the styles and colors in the creator tab.
+2. Compare the old and new close-ups, then turn stations 2, 7, 43, 73, 107 and 129 in the gallery.
+Expected: Hair covers the gap above the forehead. The eyes sit in the skull and stay readable in profile. Palomo keeps his hat. The viewer shows the shared human hairstyle choices in menu order.

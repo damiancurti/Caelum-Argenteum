@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.148** - 2027-01-02.
+Documentation version: **5.18.149** - 2027-01-02.
+
+## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
+
+The author identified exposed skin between the part and the crown and requested less prominent eyes on animals, including Palomo. The revised studies carry those changes to eleven playable social figures and the chapter pigeon. The local viewer compares all eight hairstyles or coats in creator order. CA1201-01 awaits visual confirmation.
+
+The independent 5.18.149 package matched all 14 affected sources and all 28 delivery checksums. The 76 revised meshes rebuilt deterministically with identical motion data. The cast audit covered 162 stations, 145 bodies and 40,011 samples. The viewer check verified 6,448 creator layers, 64 study views and 16 pairs of comparison images.
+
+In isolated GZDoom 4.14.2 tests, the revised cast overlay on 5.18.148 passed 1,040 selections with 230 captures. The rat, Mulánima, Tejú Jaguá and jaguar samples recorded 59.89 to 60.00 render callbacks per second, p95 frame intervals of 16.87 to 16.94 ms, p99 of 17.05 to 17.14 ms and 34.74 to 35.00 tics per second. The 5.18.149 campaign passed the three Palomo views, epilogue opening and 840 social checks across 15 figures. A separate mid-gesture save and reload also passed.
 
 ## 5.18.148 - Palomo’s traveling clothes (#1199)
 

@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.148** - 2027-01-02.
+Documentation version: **5.18.149** - 2027-01-02.
+
+## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
+
+The female human hairline and animal eyes have been refitted in the cast study, including the affected playable social figures and Palomo in Lanús. The hairstyle viewer uses the actual creation portraits. Author review is pending under CA1201-01.
 
 ## 5.18.148 - Palomo’s traveling clothes (#1199)
 

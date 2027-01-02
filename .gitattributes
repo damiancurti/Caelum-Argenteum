@@ -1815,3 +1815,9 @@ src/fonts/caelumpress/font.inf text eol=lf
 /assets/validation_1186/palomo_costume.py text eol=lf
 /assets/validation_1199/** text eol=lf
 /src/shaders/chapter/Palomo.fp text eol=lf
+
+# Head sculpt and offline hairstyle inspection (#1201).
+/assets/validation_1186/orbits.py text eol=lf
+/assets/validation_1201/*.py text eol=lf
+/assets/validation_1201/*.html text eol=lf
+/assets/validation_1201/**/*.jpg binary

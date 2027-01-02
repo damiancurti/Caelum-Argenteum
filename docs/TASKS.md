@@ -1,6 +1,10 @@
 # TASKS.md — Active tasks
 
-Documentation version: **5.18.148** - 2027-01-02.
+Documentation version: **5.18.149** - 2027-01-02.
+
+## 5.18.149 - Hairlines, animal eyes and civilian hairstyles (#1201)
+
+Review the female hairline, animal sockets and shared hairstyle catalog under CA1201-01.
 
 ## 5.18.148 - Palomo’s traveling clothes (#1199)
 

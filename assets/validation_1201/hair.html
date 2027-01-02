@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caelum Argenteum · Peinados y pelajes</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc48a;--muted:#b4b8c0;--line:#41464c;--ink:#f3ebda}
+body{margin:auto;padding:clamp(16px,3vw,46px);max-width:1650px;color:var(--ink);background:#10161c;
+ font:15px/1.45 "Segoe UI",sans-serif}
+h1,h2,p{margin:0}h1{font:clamp(28px,3.3vw,54px) Georgia,serif}
+header,nav,.controls,article,.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.title{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:20px}
+small{display:block;color:var(--gold);letter-spacing:3px;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:#1a222c;padding:7px 13px;
+ border-radius:5px;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}
+[aria-pressed=true]{background:var(--gold);color:#191919;border-color:var(--gold)}
+p{color:var(--muted);padding:14px 0}.controls{margin:0 0 20px}label{color:var(--muted)}
+label select{margin-left:6px;color:var(--ink)}
+#gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+article{background:#1c232b;overflow:hidden;border-radius:6px;border:1px solid #353c42;gap:0;align-content:start}
+.title{width:100%;padding:10px 14px}h2{font:19px Georgia,serif}b{color:var(--gold);font:13px Georgia,serif;letter-spacing:1px}
+figure{margin:0;flex:1 1 50%;min-width:0;text-align:center}
+.frame{display:block;width:100%;position:relative;aspect-ratio:1;background:radial-gradient(ellipse at center,#464e58,#222b35);
+ padding:0;border:0;overflow:hidden;border-radius:0;cursor:zoom-in}
+img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.compare{aspect-ratio:684 / 788}
+.native img{transform:scale(1.3);object-position:50% 45%}
+figcaption{padding:7px 0;font-size:12px;color:var(--muted)}
+dialog{width:min(90vw,73vh,700px);padding:0;background:#1c232b;color:var(--ink);border:1px solid var(--line)}
+dialog::backdrop{background:#090e15de}dialog .frame{cursor:zoom-out}
+dialog .controls{justify-content:center;margin:10px}
+[hidden]{display:none!important}
+@media(max-width:1120px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){#gallery{grid-template-columns:1fr}button,select{font-size:13px;padding:7px}}
+</style>
+<header>
+ <div><small>Caelum Argenteum · Vestuario</small><h1>Peinados y pelajes</h1></div>
+ <nav aria-label="Colección">
+  <button data-tab="study">Modelos nuevos</button>
+  <button data-tab="creator">Creador y civiles</button>
+  <button data-tab="changes">Antes y después</button>
+ </nav>
+</header>
+<p id="note"></p>
+<div class="controls">
+ <label>Forma<select id="family"></select></label>
+ <label>Mostrar<select id="sex"><option>Ambos</option><option>Femenino</option><option>Masculino</option></select></label>
+ <label>Cara<select id="face"></select></label>
+ <label>Color<select id="color"></select></label>
+ <label>Tono<select id="tone"></select></label>
+ <button id="prev" aria-label="Girar a la izquierda">←</button>
+ <label>Vista<select id="angle"></select></label>
+ <button id="next" aria-label="Girar a la derecha">→</button>
+</div>
+<main id="gallery"></main>
+<p id="help">Elegí un retrato para ampliarlo. Las flechas giran todas las cabezas. Esc cierra la ampliación.</p>
+<dialog id="zoom" aria-labelledby="caption">
+ <div class="title"><h2 id="caption"></h2><button id="close">Cerrar</button></div>
+ <div id="detail"></div>
+ <div class="controls" id="turn"><button id="left">← Girar</button><button id="right">Girar →</button></div>
+</dialog>
+<script>
+const el = id => document.getElementById(id);
+const styles = ['Corto lacio','Largo lacio','Corto enrulado','Largo enrulado','Rapado','Rodete alto','Cola baja','Ondas de lado'];
+const coats = ['Natural','Ceño claro','Cresta','Patillas','Pechera','Crin en la nuca','Enmarcado','Invernal'];
+const families = ['Humano','Caelith','Duende','Lobo','Oso','Puma','Jaguar'];
+const before = [['Humana',2],['Palomo',107],['Caelith',4],['Duende',6],['Lobo jugable',7],['Rata',73],['Mulánima',43],
+ ['Paloma bravía',129],['Caballo',109],['Yacaré',114],['Puma',116],['Perro criollo',119],['Gato',125],['Oveja',135],['Carpincho',110],['Guanaco',112]];
+function options(name, labels, index=0) {
+ const select = el(name);
+ select.replaceChildren(...labels.map((text,i) => new Option(text,i)));
+ select.selectedIndex = index;
+}
+options('family',families);
+options('face',styles.map((_,i) => String(i+1)));
+options('color',['Negro','Castaño','Rubio','Pelirrojo','Gris','Blanco'],1);
+options('tone',['Natural','Claro','Oscuro']);
+let tab, focusId;
+function setTab(mode) {
+ tab = mode;
+ for(const btn of document.querySelectorAll('[data-tab]')) btn.setAttribute('aria-pressed',btn.dataset.tab===tab);
+ options('angle',tab==='study' ? ['Tres cuartos','Perfil','Nuca','Frente'] :
+  ['Frente','45°','Perfil','135°','Nuca','225°','270°','315°'],tab==='creator'?1:0);
+ render();
+}
+function expanded(id) {
+ focusId = id;
+ const button = el(id);
+ el('caption').textContent = button.title;
+ const copy = button.cloneNode(true);
+ copy.removeAttribute('id');
+ copy.onclick = () => el('zoom').close();
+ el('detail').replaceChildren(copy);
+ if(!el('zoom').open) el('zoom').showModal();
+}
+function render() {
+ const gallery = el('gallery');
+ gallery.replaceChildren();
+ const creator = tab==='creator', compare = tab==='changes';
+ const family = Number(el('family').value), beast = creator && family>=3;
+ const angle = Number(el('angle').value), tone = Number(el('tone').value);
+ for(const id of ['family','face','tone','color'])
+   el(id).parentElement.hidden = !creator || (id==='color' && beast);
+ for(const id of ['angle','sex']) el(id).parentElement.hidden = compare;
+ for(const id of ['next','prev','turn']) el(id).hidden = compare;
+ el('note').textContent = compare ? 'A la izquierda, el modelo anterior. A la derecha, la corrección en la misma pose.' :
+  creator ? 'Retratos del juego en el orden del menú. Los civiles humanos usan estos mismos peinados, caras y colores.' :
+  'Prueba de los ocho peinados del juego en las nuevas cabezas humanas. El vestuario y el color se mantienen para comparar el corte.';
+ el('help').textContent = 'Elegí un retrato para ampliarlo. '+(compare?'':'Las flechas giran todas las cabezas. ')+'Esc cierra la ampliación.';
+ const labels = compare ? before.map(item=>item[0]) : beast ? coats : styles;
+ labels.forEach((label,i) => {
+   const card = document.createElement('article');
+   card.innerHTML = '<div class="title"><h2>'+label+'</h2><b>'+String(i+1).padStart(2,'0')+'</b></div>';
+   const pair = compare ? [0,1] : [[1,0],[1],[0]][el('sex').selectedIndex];
+   for(const sex of pair) {
+     const name = (compare ? ['Antes','Ahora'] : ['Masculino','Femenino'])[sex];
+     const frame = document.createElement('figure');
+     const button = document.createElement('button');
+     button.className = 'frame'+(creator?' native':compare?' compare':'');
+     button.id = 'image-'+i+'-'+sex;
+     button.title = label+' · '+name;
+     button.setAttribute('aria-label',button.title);
+     button.onclick = () => expanded(button.id);
+     function image(path) {
+       const img = new Image();
+       img.alt = '';
+       img.onerror = () => {img.alt = 'Falta la vista '+path;};
+       img.src = path;
+       button.append(img);
+     }
+     if(compare) image('changes/'+before[i][1]+'-'+sex+'.jpg');
+     else if(!creator) image('views/'+(i*2+sex)+'-'+angle+'.jpg');
+     else {
+       const folder = '../../src/graphics/caelum/creator/'+(family*2+sex)+'/';
+       const layer = part => image(folder+part+'_'+angle+'.png');
+       layer('shoulders');
+       layer('f'+el('face').value+'_'+tone);
+       if(!beast || i>0) layer('h'+i+'_'+(beast?tone:el('color').value));
+     }
+     const caption = document.createElement('figcaption');
+     caption.textContent = name;
+     frame.append(button,caption);
+     card.append(frame);
+   }
+   gallery.append(card);
+ });
+ if(el('zoom').open) expanded(focusId);
+}
+function turn(delta) {
+ if(tab==='changes') return;
+ const a = el('angle');
+ a.selectedIndex = (a.selectedIndex + a.length + delta) % a.length;
+ render();
+}
+for(const btn of document.querySelectorAll('[data-tab]')) btn.onclick = () => setTab(btn.dataset.tab);
+for(const select of document.querySelectorAll('select')) select.onchange = render;
+el('prev').onclick = el('left').onclick = () => turn(-1);
+el('next').onclick = el('right').onclick = () => turn(1);
+el('close').onclick = () => el('zoom').close();
+document.onkeydown = event => {
+ if(event.target.tagName==='SELECT') return;
+ if(event.key==='ArrowRight') turn(1);
+ if(event.key==='ArrowLeft') turn(-1);
+};
+setTab(['creator','changes'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'study');
+</script>
+</html>
