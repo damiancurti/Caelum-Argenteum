@@ -184,6 +184,10 @@ def cast():
         m=d["matrices"][0,d["bone"]]
         pos=np.einsum("nij,nj->ni",m[:,:3,:3],d["position"])+m[:,:3,3]
         h=float(pos[:,2].max())
+        if title == "Palomo":
+            # The top hat sits above the approved head height. Preserve eye level.
+            feathers = list(json.loads(str(d["palette"]))).index("Coat")
+            h = float(pos[d["material"] == feathers, 2].max())
         # The review uses 66 units for the normal upright silhouette.
         height=93.333333 if role in (33,108) else 66
         scale=height/h

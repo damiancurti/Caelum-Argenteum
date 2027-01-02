@@ -1,6 +1,10 @@
 # Caelum Argenteum — Project, status and roadmap
 
-Documentation version: **5.18.147** - 2027-01-02.
+Documentation version: **5.18.148** - 2027-01-02.
+
+## 5.18.148 - Palomo’s traveling clothes (#1199)
+
+The chapter and gallery now use Palomo's original traveling outfit. See ASSETS for the source and CA1199-01 for the visual check.
 
 ## 5.18.147 - Mechanical Tarot guardian (#1197)
 

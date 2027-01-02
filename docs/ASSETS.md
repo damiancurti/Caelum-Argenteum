@@ -1,6 +1,12 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.147** - 2027-01-02.
+Documentation version: **5.18.148** - 2027-01-02.
+
+## 5.18.148 - Palomo’s traveling clothes (#1199)
+
+[Palomo’s costume](../assets/validation_1186/palomo_costume.py) follows the original [front](../src/sprites/caelum/actors/palomo/PAIDA1.png), [side](../src/sprites/caelum/actors/palomo/PAIDA7.png) and [rear](../src/sprites/caelum/actors/palomo/PAIDA5.png) PAID drawings. The top hat and its silk band follow the existing pigeon head. The dark split coat, shirt and black cravat, green waistcoat, silver brooch, shoulder strap, satchel, gloves, light breeches and boots replace the cape costume. The former fixed card is absent from this empty-handed traveling pose. The legacy resident, player, social, dialogue and card systems remain unchanged.
+
+Run the #1186 process with station 107, then the #1170 cast export. The chapter exporter takes Palomo's height from the feathers so the hat does not lower his eye line. The [studio portrait](../assets/validation_1186/proof/107.jpg) shows the high detail version. Run `python -B assets/validation_1199/check.py` to compare the exported skeletons and verify the hat and clothing. Use `python -B assets/validation_1186/terminal.py --slot 107 --game <package>` to inspect it and `python -B assets/validation_1199/review.py <package>` for the isolated chapter check. Blender 5.3.1 can render four studio views with `-b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1199/render.py --`.
 
 ## 5.18.147 - Mechanical Tarot guardian (#1197)
 

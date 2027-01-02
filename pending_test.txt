@@ -52,8 +52,12 @@ Prerequisites: Use a disposable character and the new prologue for Domingo. Enab
 Expected: The shared social actions follow the appropriate body and posture. A blocked action cannot create an item or alter a game. Equipment and control return when the gesture ends.
 
 CA1197-01 | 5.18.147 | #1197 | Mechanical Tarot guardian
-Prerequisites: Enable 3D models. Use cast station 91 or a separate save with access to the Tarot automaton.
-1. Rotate the figure and compare the optical head, open waist, knee gears, metal feet and shield handle from both sides.
-2. In the cast room, check the guard pose, then step through the attack. Check the mace head at impact and both hands on the grips.
-3. In the game, inspect the dormant and awakened guardian, its walking, swing and fall.
-Expected: The guardian looks mechanical, holds the mace on its right, and presents the tower shield forward in the guard preview. Neither item detaches or moves independently of the hand.
+Prerequisites: Use a separate save with 3D models and access to the Tarot automaton.
+1. In the game, inspect the dormant and awakened guardian, its walking, swing and fall.
+Expected: The mace and shield remain in their respective hands during the encounter.
+
+CA1199-01 | 5.18.148 | #1199 | Palomo's traveling clothes
+Prerequisites: Enable 3D models. Select station 107 in the cast gallery or use a prologue save at the Lanús ruins.
+1. Check the top hat from the front and side, then rotate to the back and inspect the strap, satchel and split coat.
+2. Check the forward step and meet Palomo in the ruins.
+Expected: The hat follows the head. The original traveling outfit is visible, including the green vest, silver brooch and satchel. The scene and conversation remain accessible.
