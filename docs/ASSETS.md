@@ -1,6 +1,17 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.133** - 2027-01-01.
+Documentation version: **5.18.134** - 2027-01-01.
+
+## 5.18.134 - Resident portrait study (#1171)
+
+The [cast study](../assets/validation_1171/Meeting.png) follows the four seated delegates at 00:07.75 of the author's edited 30-second Caelum intro. The group retains their relative order around the captain. The shot is a visual guide to faces and garments. Hidden sides and details below the table are interpretations. These are static busts with display props. The scene does not establish full-body proportions, prisoner equipment, identities or animation.
+
+- Caella has swept ears, a blue-green hood with warm edging, cream cloth and a blue crystal. No horns are visible in the reference.
+- Argento has a lined face, shoulder-length white hair and dark robes with an ivory and gold panel.
+- Ronnie has violet skin, sharp ears, red hair with silver locks and a high burgundy collar with brass buttons.
+- Rulo has a brown bear muzzle and ruff, a green sash, articulated shoulder plates and an axe.
+
+Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P assets/validation_1171/cast.py -- all save` from the checkout root. The script uses the #1169 studio, the #283 CC0 head source for the three humanoid portraits and an original Ucumar sculpt. Outputs under `build/cast1171` include the four individual views, the group, an editable Blender scene and a static GLB with simplified materials. Keep the source credits. No footage or external game data is packaged.
 
 ## 5.18.133 - Domingo design study (#1169)
 
