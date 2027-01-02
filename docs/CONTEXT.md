@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
 
-#1190 wardrobe and Zupay approved. Reviews pending (#1171/#1174/#1177/#1180/#1182/#1184/#1186/#1188). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
+Art reviews passed 2027-01-02 (5.18.133–144). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
 Pending: social life, Mikilo, pipe, evasion and spin.
 
@@ -129,9 +129,9 @@ the existing divisions and weaken the resistance. Both threats come from the
 plan of an infernal prince who, after repeatedly failing to conquer the Earth
 by force, decided to corrupt the Moon and break the Earth from within.
 
-Barracas al Sud's guard captain awakens unknowingly in Limbo's mansion.
-Returning guards recognize him despite his amnesia.
-Captaincy leaves customization, class and faction unchanged.
+In play, Barracas al Sud's amnesiac captain awakens in Limbo's mansion.
+Guards recognize him. Captaincy preserves customization, class and faction.
+In [#1170](https://github.com/damiancurti/Caelum-Argenteum/issues/1170), Domingo commands and the protagonist remembers everything.
 The main species are allegorical of nineteenth-century Argentina: the Beast Men
 represent the native peoples, the Caelith European colonialism, the duendes
 the gauchos and rural culture, and the humans the urban porteño society.

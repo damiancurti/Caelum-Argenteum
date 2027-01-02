@@ -1,6 +1,14 @@
 # Caelum Argenteum — Consolidated history
 
-Documentation version: **5.18.143** - 2027-01-02.
+Documentation version: **5.18.144** - 2027-01-02.
+
+## 5.18.144 - New weapon models and fitted hands (#1192)
+
+The author requested newly modeled weapons after seeing the older modular fitting room. The isolated armory now covers 27 distinct models on four existing costume studies. The bandit grips the carbine with two hands. The sword has a swept brass guard, the flail head follows its own joint and the longbow has separate string and grip contacts. A visual pass adjusted forearm reach, elbow coverage and bow clearance. Previous equipment, attack rules, player bindings and saves are unchanged.
+
+The repeat export matched all 27 IQMs, motion arrays, the ledger and the review PK3. The audit decoded 2,376 samples with a maximum relative grip drift below 0.001 cm for weapons with handles or supports. This measures target stability only. Blender 5.3.1 reopened the 27 packed scenes and compared 54 evaluated poses with their source tracks. The gallery check visited 210 detail controls and resolved all 237 resources. GZDoom 4.14.2 ran 139 selections and 306 events, including all 75 finishes, filtered cycles, two camera angles, three motions and automatic selection. The check recorded 41 native views.
+
+On 2027-01-02 the author confirmed that CA1192-01 (5.18.144, #1192) passed for the 27 new weapons and implements, their finishes, the one- and two-handed poses and the paired gauntlets. This confirms the isolated reviews in 5.18.133–144. Production integration, campaign performance and the separate prologue plan in [#1170](https://github.com/damiancurti/Caelum-Argenteum/issues/1170) remain outside this approval.
 
 ## 5.18.143 - Argentine wardrobe and cover Zupay (#1190)
 
@@ -8,13 +16,15 @@ The author asked for more Argentine period clothing, a complete wardrobe preview
 
 The project validator reported no errors. Repeat generation and package verification passed. The audit decoded 40,011 action samples across 145 distinct bodies in 162 stations, including 19,500 samples from the 52 new or revised sources. The 93 unaffected bodies retained byte-identical IQMs. Blender 5.3.1 reopened all 145 editable scenes and checked packed textures, markers and an evaluated pose. The local gallery check exercised 730 view selections and found all 274 distinct wardrobe resources. The existing cast and animal pages also passed their resource checks.
 
-GZDoom 4.14.2 ran the 3,008 model and action selections. Close views exposed a gap at the summer trouser knee, short gauntlet coverage and a detail control that changed the selection without moving the camera. The follow-up run covered 12 stations, including every revised fit, with 288 selections, 36 regular captures, five detail captures and camera position assertions. The rehearsal also checked the 23-outfit circuit and shortcuts. The published set uses 486 native views. On the local retest, four rotating exhibits recorded 59.97–60.01 render callbacks per second, p95 intervals of 16.89–17.28 ms, p99 of 17.08–17.72 ms and 34.81–34.84 tics per second. These callbacks provide no measurement of display presentation or campaign performance. On 2027-01-02 the author accepted the visual result for CA1190-01 (5.18.143, #1190), covering the Argentine clothing, armor and revised Zupay. This sign-off covers the presented designs. Weapon grips are under separate review. It does not certify every motion on every body type or authorize campaign integration.
+GZDoom 4.14.2 ran the 3,008 model and action selections. Close views exposed a gap at the summer trouser knee, short gauntlet coverage and a detail control that changed the selection without moving the camera. The follow-up run covered 12 stations, including every revised fit, with 288 selections, 36 regular captures, five detail captures and camera position assertions. The rehearsal also checked the 23-outfit circuit and shortcuts. The published set uses 486 native views. On the local retest, four rotating exhibits recorded 59.97–60.01 render callbacks per second, p95 intervals of 16.89–17.28 ms, p99 of 17.08–17.72 ms and 34.81–34.84 tics per second. These callbacks provide no measurement of display presentation or campaign performance. On 2027-01-02 the author accepted the visual result for CA1190-01 (5.18.143, #1190), covering the Argentine clothing, armor and revised Zupay. This sign-off covers the presented designs. Weapon grips were reviewed separately under #1192. It does not certify every motion on every body type or authorize campaign integration.
 
 ## 5.18.142 - Distinct animal profiles (#1188)
 
 The #1186 filter had grouped the rat and both bull stations with the bestiary. #1188 restores one of each to the fauna route. Replaced the shared animal face construction for 44 bodies. The other 78 IQMs match the previous rehearsal byte for byte. The review found a stale Andean condor export, a raised rhea neck, raised jaguar markings and a camera that selected the distant view. Regenerated the condor, corrected the geometry and added a numerical check of the camera positions after inspecting the rendered pair.
 
-The project validator reported no errors on the release markers. The model archives, IQMs and review PK3 reproduced. The decoded ledger verified 31,386 samples across 122 bodies, including 4,796 across the 44 revised models. Each of those models has seven moving clips and one held pose. Blender 5.3.1 reopened all 122 packed scenes and checked the evaluated attack pose. In GZDoom 4.14.2 the focused retest covered 432 action selections on 48 stations, 144 ordinary captures, two close views and the complete 32-entry circuit including wraparound. Native rotation samples for the giant rat, Mulánima, Tejú Jaguá and jaguar measured 59.97–60.01 render callbacks/s, 17.03–17.19 ms p95, 17.28–17.45 ms p99 and 34.79–34.86 tics/s. These measure callbacks in the isolated room only. Author review and campaign integration remain pending.
+The project validator reported no errors on the release markers. The model archives, IQMs and review PK3 reproduced. The decoded ledger verified 31,386 samples across 122 bodies, including 4,796 across the 44 revised models. Each of those models has seven moving clips and one held pose. Blender 5.3.1 reopened all 122 packed scenes and checked the evaluated attack pose. In GZDoom 4.14.2 the focused retest covered 432 action selections on 48 stations, 144 ordinary captures, two close views and the complete 32-entry circuit including wraparound. Native rotation samples for the giant rat, Mulánima, Tejú Jaguá and jaguar measured 59.97–60.01 render callbacks/s, 17.03–17.19 ms p95, 17.28–17.45 ms p99 and 34.79–34.86 tics/s. These measure callbacks in the isolated room only. Campaign integration remains pending.
+
+On 2027-01-02 the author confirmed that CA1188-01 (5.18.142, #1188) passed for the 32-station fauna circuit and the distinct animal profiles, including the rat and Mulánima.
 
 ## 5.18.141 - Full cast rehearsal (#1186)
 
@@ -22,13 +32,17 @@ Revised Caella's face and completed a separate full-cast inspection room. Added 
 
 The project validator returned no errors. All 122 motion archives, IQMs and the room package reproduced. The [decoded ledger](../assets/validation_1186/evidence.tsv) contains 31,386 samples over the unique bodies. The lowest point was -0.00328 cm and the largest translation component error 0.00252 cm. Domingo's maximum guard deviation remained 0.00021 degrees over 107 samples. All 122 Blender scenes reopened with packed material maps and named markers. Checked a deformed attack pose against the source vertices in each.
 
-GZDoom 4.14.2 visited all 2,456 actor and action combinations and produced 417 ordered captures. The two attack samples differed at every station. Repeated the 24 selections and three captures for Orko Maman after the final geometry change. Only her model and shader differed between packages. In six single-actor samples across both runs the renderer called back 59.99–60.03 times/s, with p95 intervals of 16.88–17.04 ms, p99 of 16.96–17.25 ms and 34.81–35.01 simulation tics/s. Display presentation and campaign performance remain unmeasured. Visual review is pending.
+GZDoom 4.14.2 visited all 2,456 actor and action combinations and produced 417 ordered captures. The two attack samples differed at every station. Repeated the 24 selections and three captures for Orko Maman after the final geometry change. Only her model and shader differed between packages. In six single-actor samples across both runs the renderer called back 59.99–60.03 times/s, with p95 intervals of 16.88–17.04 ms, p99 of 16.96–17.25 ms and 34.81–35.01 simulation tics/s. Display presentation and campaign performance remain unmeasured.
+
+On 2027-01-02 the author confirmed that CA1186-01 (5.18.141, #1186) passed for the full cast rehearsal, creature motion, equipment and revised goblin faces.
 
 ## 5.18.140 - Caella and the forward guard (#1184)
 
 Rebuilt Caella's face and tailored her silhouette. Corrected Domingo's grip and the shield angle, previously about 75 degrees off forward in standing guard. Added a guard shortcut and nine focused room views. The [measurements](../assets/validation_1182/evidence.tsv) and [proofs](../assets/validation_1182/proof/) now reflect this rehearsal.
 
-The IQM decoder found a maximum shield deviation of 0.00021 degrees across 107 guard samples. Six bodies retained 21 moving clips and three held poses each. Across 2,250 samples the lowest point was -0.0032 cm and the largest translation component error was 0.0022 cm. GZDoom 4.14.2 selected all 144 combinations and captured 63 views. The isolated room recorded 60 render callbacks per second per test, p95 intervals of 17.00–17.52 ms, p99 of 17.13–17.99 ms and 34.89–34.90 simulation tics/s. These are callback measurements for one visible study at a time. Display presentation, campaign performance and author acceptance remain unverified.
+The IQM decoder found a maximum shield deviation of 0.00021 degrees across 107 guard samples. Six bodies retained 21 moving clips and three held poses each. Across 2,250 samples the lowest point was -0.0032 cm and the largest translation component error was 0.0022 cm. GZDoom 4.14.2 selected all 144 combinations and captured 63 views. The isolated room recorded 60 render callbacks per second per test, p95 intervals of 17.00–17.52 ms, p99 of 17.13–17.99 ms and 34.89–34.90 simulation tics/s. These are callback measurements for one visible study at a time. Display presentation and campaign performance remain unverified.
+
+On 2027-01-02 the author confirmed that CA1184-01 (5.18.140, #1184) passed for Caella's revised goblin features and silhouette and Domingo's forward-facing guard.
 
 ## 5.18.139 - Opening cast rehearsal (#1182)
 
@@ -36,33 +50,45 @@ The IQM decoder found a maximum shield deviation of 0.00021 degrees across 107 g
 
 Blender reproduced six identical mesh and motion archives. The review PK3 reproduced byte for byte. Independent IQM decoding found 21 changing tracks and three held poses per body across 2,250 samples. The lowest vertex after quantization was -0.0028 cm and the largest component error in translation was 0.0022 cm. Adjusted the shoulder plates and low equipment contacts. Fixed missing sprite registrations and allowed the renderer to catch up before comparing captures.
 
-An isolated GZDoom 4.14.2 session on the 5.18.132 independent build visited all 144 combinations and saved 54 captures. Walk, melee and fall pairs differed for every body. Each single-figure run covered 140 tics with rotation, Vulkan, RTX 3070 Ti, Ryzen 9 5950X, 1520 by 825 and a 60 FPS cap. RenderOverlay ran 59.99 to 60.01 times per second with 16.87 to 16.94 ms p95 and 16.99 to 17.56 ms p99 intervals. Simulation measured 34.89 to 34.90 tics per second. These log-derived callback intervals do not measure monitor presentation. Campaign performance and CA1182-01 remain open.
+An isolated GZDoom 4.14.2 session on the 5.18.132 independent build visited all 144 combinations and saved 54 captures. Walk, melee and fall pairs differed for every body. Each single-figure run covered 140 tics with rotation, Vulkan, RTX 3070 Ti, Ryzen 9 5950X, 1520 by 825 and a 60 FPS cap. RenderOverlay ran 59.99 to 60.01 times per second with 16.87 to 16.94 ms p95 and 16.99 to 17.56 ms p99 intervals. Simulation measured 34.89 to 34.90 tics per second. These log-derived callback intervals do not measure monitor presentation. Campaign performance remains open.
+
+On 2027-01-02 the author confirmed that CA1182-01 (5.18.139, #1182) passed for the six opening studies in motion and their equipment contacts.
 
 ## 5.18.138 - Animated cast review (#1180)
 
 2027-01-01. The author liked Domingo's material study and requested a cast-wide pass and animation report. Kept CA1177-01 pending for explicit confirmation of its complete checklist. Rebuilt 2,754 MD3 files and 1,130 IQM parts outside the campaign. Repeat generation matched all 3,884 outputs. Validated the 39-joint order, weight totals and the 439 movement, 353 work and 11,614 social frame references. The original IQM animation streams remain untouched.
 
-On the 5.18.132 independent build in GZDoom 4.14.2 the original and revised halls produced matching frame keys and transition tics across all 107 stations. Checked the original tracks in the 425 bound MD3s. All 107 selected figures were visible and changed in the matched view. Of 692 stage samples, 585 showed multiple shapes and 107 held a pose. Twelve stations reused both attack sequences. The hall covers 73 single-pose rests, 15 additional figures with held pain and rest poses, and four single-pose Palomo tracks. His six expressions moved. The campaign adds 16 idle keys with 11 unique shapes through CaelumPalomoIdle. The separate Selene check passed 14 camera views and the weapon sweep. No campaign changes, performance acceptance or author sign-off.
+On the 5.18.132 independent build in GZDoom 4.14.2 the original and revised halls produced matching frame keys and transition tics across all 107 stations. Checked the original tracks in the 425 bound MD3s. All 107 selected figures were visible and changed in the matched view. Of 692 stage samples, 585 showed multiple shapes and 107 held a pose. Twelve stations reused both attack sequences. The hall covers 73 single-pose rests, 15 additional figures with held pain and rest poses, and four single-pose Palomo tracks. His six expressions moved. The campaign adds 16 idle keys with 11 unique shapes through CaelumPalomoIdle. The separate Selene check passed 14 camera views and the weapon sweep. No campaign changes or performance acceptance.
+
+On 2027-01-02 the author confirmed that CA1180-01 (5.18.138, #1180) passed for the cast comparison and animation review in the hall.
 
 ## 5.18.137 - Domingo surface study (#1177)
 
 2027-01-01. Reopened the packed Blender 5.3.1 file, verified the four source hashes, 119 visible character meshes and 23 assigned textured materials. Adjusted grain on the skin and fabric and the response of steel and brass after the first engine review. GZDoom 4.14.2 on the local 5.18.132 independent build completed 14 private captures including profile, rear, close-up, original pilot and HUD toggle. The interactive launch produced the same fixture and initial capture hashes. Static visual evidence only. No campaign, animation, compatibility or performance sign-off.
 
+On 2027-01-02 the author confirmed that CA1177-01 (5.18.137, #1177) passed for Domingo's surfaces and the low sword and shield grips from #1176.
+
 ## 5.18.136 - Domingo in low guard (#1176)
 
-2027-01-01. The author liked the new Domingo design and requested Caelum's more realistic materials. This feedback concerns the design. CA1169-01 remains open for the broader visual review. Rendered four views in Blender 5.3.1 and inspected the hand contacts. The isolated static export has 119 meshes, 1,098,058 triangles and 25 MD3 surfaces. Checked the pose in a GZDoom 4.14.2 comparison room using the local 5.18.132 independent build. No campaign replacement or animated combat test.
+2027-01-01. The author liked the new Domingo design and requested Caelum's more realistic materials. This feedback concerns the design. The broader visual review was still open at that point. Rendered four views in Blender 5.3.1 and inspected the hand contacts. The isolated static export has 119 meshes, 1,098,058 triangles and 25 MD3 surfaces. Checked the pose in a GZDoom 4.14.2 comparison room using the local 5.18.132 independent build. No campaign replacement or animated combat test.
 
 ## 5.18.135 - Minotaur portrait (#1174)
 
 2027-01-01. Reviewed the original Caelum Minotaur study using Blender 5.3.1. Rendered frontal, three-quarter and side views and reopened the packed source. Reimported the GLB and checked all 19 meshes. No gameplay or production art replacement. There was no native test for this bust. The encounter plan remains in #1170.
 
+On 2027-01-02 the author confirmed that CA1174-01 (5.18.135, #1174) passed for the Minotaur's facial features, horns and silhouette from the attack.
+
 ## 5.18.134 - Resident portrait study (#1171)
 
 2027-01-01. Compared four static Blender 5.3.1 portrait studies with the meeting in the edited project intro. Reviewed hood and ear placement, hair color, clothing and Rulo's fur and armor. No engine test for these busts. The #978 production appearances, prisoner presets, animations and existing story remain active pending separate approval and integration.
 
+On 2027-01-02 the author confirmed that CA1171-01 (5.18.134, #1171) passed for the likenesses of Caella, Argento, Ronnie and Rulo from the meeting.
+
 ## 5.18.133 - Domingo design study (#1169)
 
 2027-01-01. Blender 5.3.1 produced 119 review meshes, 553,563 evaluated vertices and 1,089,062 triangles. Inspected the portrait, front, profile, shield and rear. The isolated GZDoom 4.14.2 overlay on the 5.18.132 standalone game captured six room views and three MAP03 angles with the static mesh. This does not certify motion, performance or author acceptance. Production models, controls, story and saves remain unchanged.
+
+On 2027-01-02 the author confirmed that CA1169-01 (5.18.133, #1169) passed for Domingo's portrait, guard silhouette and equipment at both viewing distances.
 
 ## 5.18.132 - Project audit (#1167)
 
