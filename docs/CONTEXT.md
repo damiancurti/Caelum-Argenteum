@@ -1,8 +1,8 @@
 # CONTEXT.md — Caelum Argenteum
 
-Documentation version: **5.18.141** - 2027-01-01.
+Documentation version: **5.18.142** - 2027-01-01.
 
-#1186 cast studies. Reviews pending (#1171/#1174/#1177/#1180/#1182/#1184/#1186). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
+#1188 fauna. Reviews pending (#1171/#1174/#1177/#1180/#1182/#1184/#1186/#1188). #1167 checks restored. #1165 art approved, input pending (CA1165-01).
 #1162 offline rules index. Selene’s design and CA1161-01 passed.
 Pending: social life, Mikilo, pipe, evasion and spin.
 

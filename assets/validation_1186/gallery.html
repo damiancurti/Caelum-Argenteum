@@ -29,7 +29,7 @@ summary{cursor:pointer;padding:.6em 0}details{font-size:14px;color:#d8cfbf}#clip
 @media(max-width:1010px){main{grid-template-columns:245px 1fr}section{grid-column:2}nav{max-height:60vh}figure img{height:55vh}}
 @media(max-width:690px){main{display:flex;flex-direction:column}header{gap:1em;font-size:13px}nav{height:132px}figure img{height:50vh}main,header{width:92vw}}
 </style>
-<header><strong>Caelum Argenteum</strong><a href="../Ensayo/index.html#caella">Caella de cerca</a><a href="../Ensayo/index.html#guardia">Guardia de Domingo</a><a href="Movimientos.tsv">Registro de animaciones</a></header>
+<header><strong>Caelum Argenteum</strong><a href="Fauna.html">Rata y Mulánima</a><a href="index.html#fauna" id="wild">Fauna · 32</a><a href="../Ensayo/index.html#caella">Caella de cerca</a><a href="../Ensayo/index.html#guardia">Guardia de Domingo</a><a href="Movimientos.tsv">Registro de animaciones</a></header>
 <main>
 <div>
 <input id="search" type="search" placeholder="Nombre o número…" aria-label="Buscar personaje">
@@ -49,6 +49,7 @@ summary{cursor:pointer;padding:.6em 0}details{font-size:14px;color:#d8cfbf}#clip
 <p>Abrí <kbd>Elenco.cmd</kbd> en esta carpeta. Con <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd> cambiás de modelo. El número de cada ficha coincide con el de la sala.</p>
 <p><kbd>1</kbd> Jugables · <kbd>2</kbd> Bestiario · <kbd>3</kbd> Residentes · <kbd>4</kbd> Prisioneros · <kbd>5</kbd> Puerto · <kbd>6</kbd> Clones · <kbd>7</kbd> Domingo · <kbd>8</kbd> Palomo · <kbd>9</kbd> Fauna · <kbd>0</kbd> Caella</p>
 <p><kbd>← →</kbd> Acción · <kbd>↑ ↓</kbd> Zoom · <kbd>A D</kbd> Giro · <kbd>G</kbd> Guardia · <kbd>R</kbd> Rotación · <kbd>Espacio</kbd> Pausa · <kbd>N</kbd> Paso</p>
+<p>En <kbd>Fauna.cmd</kbd> recorrés las 32 fichas con <kbd>Re Pág</kbd> y <kbd>Av Pág</kbd>. <kbd>F</kbd> acerca la cara en reposo. <kbd>M</kbd> alterna entre la rata y la Mulánima. <kbd>9</kbd> vuelve a la fauna.</p>
 <p>La sala y estas capturas son estudios de animación. La campaña conserva las versiones anteriores.</p>
 </aside>
 </section>
@@ -59,13 +60,14 @@ const previousAvailable=__BEFORE__;
 for(const a of document.querySelectorAll('header a[href^="../Ensayo"]'))a.hidden=!__OPENING__;
 const $=id=>document.getElementById(id),pad=i=>String(i).padStart(3,'0');
 const groups=['Todos los modelos','Protagonistas','Bestiario','Residentes y aliados','Prisioneros','Puerto y caminos','Clones lunares','Fauna'];
-const family=i=>i<=14?1:i<=73||[87,88,89,90,91,108].includes(i)?2:i<=77||i===106||i===107?3:i<=81?4:i<=86||i===138?5:i<=105?6:7;
+const family=i=>data[i-1].fauna?7:i<=14?1:i<=73||[87,88,89,90,91,108].includes(i)?2:i<=77||i===106||i===107?3:i<=81?4:i<=86||i===138?5:i<=105?6:7;
 let selected=data.find(v=>v.id===Number(location.hash.slice(1)))||data[4],mode='studio',list=data;
-const label={studio:'Estudio',pose:'En GZDoom',ready:'Preparación',strike:'Ataque',before:'Anterior en la sala'};
+const label={studio:'Estudio',faces:'Cara',profiles:'Perfil',pose:'En GZDoom',ready:'Preparación',strike:'Ataque',before:'Anterior en la sala'};
 const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function display(row){
  if(!row)return;
  selected=row;
+ if(!row.detail&&['faces','profiles'].includes(mode))mode='studio';
  if((row.id>107||!previousAvailable)&&mode==='before')mode='studio';
  const id=pad(row.id),base=pad(row.base);
  $('name').textContent=row.name;
@@ -75,10 +77,10 @@ function display(row){
  $('stats').textContent=row.triangles.toLocaleString('es-AR')+' triángulos · '+row.joints+' articulaciones · '+row.samples+' muestras';
  $('clips').textContent=row.clips.map((text,i)=>text+(row.length[i]===1?' (fija)':'')).join(' · ');
  $('share').textContent=row.id!==row.base?'Comparte el cuerpo de '+data[row.base-1].name+'. '+(family(row.id)===6?'El tono lunar se ve dentro de GZDoom.':''):'';
- $('full').href=$('art').src=({studio:'Estudio/'+base+'.jpg',pose:'Motor/pose'+id+'.png',ready:'Motor/strike'+id+'-0.png',strike:'Motor/strike'+id+'-8.png',before:'../Elenco/Revisión/'+id+'.png'})[mode];
+ $('full').href=$('art').src=({studio:'Estudio/'+base+'.jpg',faces:'Caras/'+base+'.jpg',profiles:'Perfiles/'+base+'.jpg',pose:'Motor/pose'+id+'.png',ready:'Motor/strike'+id+'-0.png',strike:'Motor/strike'+id+'-8.png',before:'../Elenco/Revisión/'+id+'.png'})[mode];
  $('art').alt=row.name+' · '+label[mode];
- $('caption').textContent=mode==='studio'?'Blender · Modelo de la sala con iluminación de estudio':mode==='before'?'GZDoom · Ensayo anterior':'GZDoom · '+label[mode];
- for(const b of $('modes').children){b.hidden=b.value==='before'&&(!previousAvailable||row.id>107);b.setAttribute('aria-current',b.value===mode)}
+ $('caption').textContent=['studio','faces','profiles'].includes(mode)?'Blender · Modelo de la sala con iluminación de estudio':mode==='before'?'GZDoom · Ensayo anterior':'GZDoom · '+label[mode];
+ for(const b of $('modes').children){b.hidden=(!row.detail&&['faces','profiles'].includes(b.value))||b.value==='before'&&(!previousAvailable||row.id>107);b.setAttribute('aria-current',b.value===mode)}
  for(const b of $('cast').children){const active=Number(b.value)===row.id;b.setAttribute('aria-current',active);if(active)b.scrollIntoView({block:'nearest'})}
 }
 function filter(){
@@ -88,7 +90,7 @@ function filter(){
  $('cast').replaceChildren();
  for(const row of list){
   const b=document.createElement('button'),im=document.createElement('img');
-  im.src='Estudio/'+pad(row.base)+'.jpg';im.alt='';im.loading='lazy';
+  im.src=(g===7?'Caras/':'Estudio/')+pad(row.base)+'.jpg';im.alt='';im.loading='lazy';
   b.value=row.id;b.append(im,pad(row.id)+'   '+row.name);b.onclick=()=>display(row);
   $('cast').append(b);
  }
@@ -101,6 +103,10 @@ function cycle(step){if(list.length)display(list[(list.indexOf(selected)+step+li
 $('previous').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);
 $('group').onchange=$('search').oninput=filter;
 document.onkeydown=e=>{if(!['SELECT','INPUT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))cycle(e.key==='ArrowLeft'?-1:1)};
-filter();
+function showFauna(){
+ $('search').value='';$('group').value='7';mode='faces';selected=data[72];filter();
+}
+$('wild').onclick=()=>{showFauna();return false};
+if(location.hash==='#fauna')showFauna();else filter();
 </script>
 </html>

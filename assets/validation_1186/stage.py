@@ -5,6 +5,11 @@ import numpy as np
 from sculpt import HERE, OUT, pack
 from build import names, copies, animals
 import sys
+from anatomy import BIRDS, SKULL, IDENTITY
+
+# Keep the original stations. The second bull is an alias, the worker is a human.
+FAUNA = [73, 87] + [i for i, row in animals.items() if row["name"] != "-"]
+assert len(set(FAUNA)) == len(FAUNA) == 32
 
 
 def setup(target):
@@ -34,6 +39,12 @@ def setup(target):
                 m = src["matrices"][0, src["bone"]]
                 p = np.einsum("nij,nj->ni", m[:, :3, :3], p) + m[:, :3, 3]
                 pal = json.loads(str(src["palette"]))
+                kind = animals.get(base, {}).get("kind")
+                detail = IDENTITY.get(kind, kind) in SKULL or kind in BIRDS or kind == "caiman"
+                if detail:
+                    prefix = "head3" if kind == "teju" else "head"
+                    mask = np.array([str(j).startswith(prefix) for j in src["joints"]])[src["bone"]]
+                    head = p[mask]
             height = float(p[:, 2].max())
             width = 2 * float(np.linalg.norm(p[:, :2], axis=1).max())
             scale = min(66 / max(1, height), (106 if base in animals else 136) / width)
@@ -46,6 +57,17 @@ def setup(target):
                     length=length,
                     tics=tics,
                     eye=round(height * scale),
+                    fauna=i in FAUNA,
+                    detail=detail,
+                    focus=[
+                        round(float(v) * scale, 4)
+                        for v in [
+                            *((head.max(0) + head.min(0)) * 0.5),
+                            max(np.ptp(head[:, 2]) * 1.57, np.ptp(head[:, :2], axis=0).max() * 1.12),
+                        ]
+                    ]
+                    if detail
+                    else [0] * 4,
                 )
             )
             if base == i:
@@ -94,6 +116,11 @@ def setup(target):
             assert all(row[key] == common[key] for key in ["length", "tics", "clips"])
         for name, items in dict(
             ROLES=names,
+            FAUNA=FAUNA,
+            **{
+                key: [round(r["focus"][j] * 1000) for r in records]
+                for j, key in enumerate(("HX", "HY", "HZ", "HD"))
+            },
             COUNTS=[len(row["length"]) for row in records],
             EYE=[row["eye"] for row in records],
             CLIPS=first["clips"] + second["clips"],

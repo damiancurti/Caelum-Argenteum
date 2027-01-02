@@ -1,6 +1,14 @@
 # Caelum Argenteum — Audio and art
 
-Documentation version: **5.18.141** - 2027-01-01.
+Documentation version: **5.18.142** - 2027-01-01.
+
+## 5.18.142 - Distinct animal profiles (#1188)
+
+The [animal studies](../assets/validation_1186/profiles.py) use original longitudinal cross sections, fitted eyes and ear shells, teeth, beaks and articulated jaws. They use the same Caelum swatches as the #1186 studies. The [giant rat](../assets/validation_1186/proof/faces-073.jpg) has a low arched back, separated toes, a narrow muzzle, folding ear rims and paired incisors. The [Mulánima](../assets/validation_1186/proof/faces-043.jpg) has upright ears, a sloping equine face, single hooves and ember strands in its mane and tail. Compare their [rodent](../assets/validation_1186/proof/profiles-073.jpg) and [equine](../assets/validation_1186/proof/profiles-043.jpg) profiles. Other changes include a low, broad caiman jaw, fitted coat markings and separate head and bill shapes for the birds. Colour variants intentionally retain their breed's anatomy.
+
+The fauna filter now covers the 32 catalogue entries, including the giant rat and one bull. Station 088 shares the bull model, 138 remains the worker, and the Mulánima remains in the bestiary. The offline Fauna.html comparison offers two independent selectors for the 32 exhibits and 12 associated bestiary studies. Compare the faces, profiles, complete figures or native views. Each view is fitted independently. Scale in this room is unsuitable for comparing gameplay sizes.
+
+Use the #1186 build steps below. Before publishing, also render both detail sets with Blender. In PowerShell use `$animals = (Get-Content build/atelier1186/cast.json -Encoding utf8 -Raw | ConvertFrom-Json) | Where-Object { $_.detail -and $_.id -eq $_.base } | Select-Object -ExpandProperty id`. Run the studio command twice with arguments `-- faces $animals` and `-- profiles $animals`. Add `--fauna` to terminal.py for the animal route. With `--check` or `--only` this also tests the route and the close camera. Fauna.cmd starts this route in the published local folder. Use 9 to restart the route, Page Up and Page Down to cycle, F for a still close view and M to alternate the rat and Mulánima. Other group keys return to the general cast. Rehearsal files remain outside the campaign.
 
 ## 5.18.141 - Full cast rehearsal (#1186)
 

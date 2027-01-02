@@ -59,6 +59,13 @@ def gallery(target, rows):
             with Image.open(src) as im:
                 im.verify()
             shutil.copyfile(src, portraits / name)
+            if r["detail"]:
+                for mode, folder in [("faces", "Caras"), ("profiles", "Perfiles")]:
+                    (target / folder).mkdir(exist_ok=True)
+                    image = OUT / mode / name
+                    with Image.open(image) as im:
+                        im.verify()
+                    shutil.copyfile(image, target / folder / name)
             scene = OUT / "editable" / f"{r['id']:03}.blend"
             shutil.copyfile(scene, target / "Blender" / scene.name)
     html = (HERE / "gallery.html").read_text("utf8").replace("__CAST__", json.dumps(rows, ensure_ascii=False))
@@ -68,6 +75,15 @@ def gallery(target, rows):
     html = html.replace("__BEFORE__", json.dumps(before)).replace("__OPENING__", json.dumps(opening))
     (target / "index.html").write_text(html, "utf8")
     shutil.copyfile(HERE / "evidence.tsv", target / "Movimientos.tsv")
+    entries = [
+        {key: r[key] for key in ("id", "name", "fauna")} for r in rows if r["detail"] and r["id"] == r["base"]
+    ]
+    assert sum(row["fauna"] for row in entries) == 32
+    page = (
+        (HERE / "fauna.html").read_text("utf8").replace("__FAUNA__", json.dumps(entries, ensure_ascii=False))
+    )
+    (target / "Fauna.html").write_text(page, "utf8")
+    (target / "Fauna.cmd").write_text('@echo off\ncall "%~dp0Elenco.cmd" --fauna %*\n', "ascii")
     entry = os.path.relpath(HERE / "terminal.py", target)
     (target / "Elenco.cmd").write_text(
         f'@echo off\npython -B "%~dp0{entry}" %*\nif errorlevel 1 pause\n', "ascii"

@@ -85,3 +85,9 @@ Prerequisites: Local Reparto gallery and updated Ensayo, GZDoom 4.14.2, optional
 2. Launch Reparto/Elenco.cmd. Use 1–9 or 0 for groups, Page Up and Page Down for models, arrows for action and zoom, A/D for rotation, Space and N for individual samples. Review all groups including 033, 053, 061, 067, 070, 091, 107 and the animals. On 106 use G while moving.
 3. Open an editable scene from the gallery. Review the clip markers and textures.
 Expected: Distinct goblin and human features, sex-specific silhouettes, stable grips and readable equipment. Domingo faces the shield forward. Observe the creature-specific motions, surface seams and contacts in transition. Record any model and action that need another pass before campaign use.
+
+CA1188-01 | 5.18.142 | #1188 | Animal anatomy and comparison
+Prerequisites: Updated local Reparto folder and GZDoom 4.14.2.
+1. Open Fauna.html. Compare the giant rat and Mulánima in the face, profile and full-body views. Select the hound and mastiff, or the rhea and condor, in the two selectors.
+2. Open Fauna.cmd. Use F for a close view, M to alternate rat and Mulánima, and A/D to turn. Use 9 and Page Up or Page Down to cycle the fauna. Check walking and attack with the left/right arrows and Space.
+Expected: The rat has a short tapered muzzle, rounded ears, whiskers and incisors. The Mulánima has long upright ears, downward muzzle and single hooves. All 32 fauna stations appear once per circuit. Report any remaining facial similarity, body seams or foot sliding by station and action.
