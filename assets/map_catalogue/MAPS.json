@@ -1,7 +1,17 @@
 {
   "issue": 327,
-  "revision": 1,
+  "revision": 2,
   "maps": {
+    "estate_before": {
+      "lump": "CAPRE",
+      "previous": "CAPRE",
+      "kind": "campaign"
+    },
+    "estate_ruins": {
+      "lump": "CALANUS",
+      "previous": "CALANUS",
+      "kind": "campaign"
+    },
     "mansion": {
       "lump": "MAP01",
       "previous": "MAP01",
